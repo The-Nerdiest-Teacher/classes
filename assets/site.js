@@ -19,7 +19,7 @@ const T = EN ? {
   day: "Day", unit: "Unit", sep: ": ", pyDay: (a, b) => `Python day ${a} of ${b}`,
   finished: "I finished this day", back: "Back: ", next: "Next: ", work: "Work period", test: "Test", carry: "Carry on: Day ",
   copy: "Copy", copied: "Copied", select: "Select and press Ctrl+C", run: "Run", reset: "Reset", stop: "Stop", stopped: "Stopped.",
-  code: "Python code", answer: "Type your answer and press Enter", enter: "Enter", thonny: "Run this one in PyCharm",
+  code: "Python code", answer: "Type your answer and press Enter", enter: "Enter", ide: "Run this one in PyCharm",
   flood: "Stopped: the program printed too much. Is there a loop that never ends?",
   silent: "The program finished without printing anything.",
   preview: "Python cannot run inside this preview window. It runs on the real website. For now, copy the code into PyCharm.",
@@ -33,7 +33,7 @@ const T = EN ? {
   day: "Jour", unit: "Unité", sep: " : ", pyDay: (a, b) => `Jour Python ${a} de ${b}`,
   finished: "J'ai terminé ce jour", back: "Précédent : ", next: "Suivant : ", work: "Période de travail", test: "Test", carry: "Continuer : jour ",
   copy: "Copier", copied: "Copié", select: "Sélectionne, puis Ctrl+C", run: "Exécuter", reset: "Réinitialiser", stop: "Arrêter", stopped: "Arrêté.",
-  code: "Code Python", answer: "Tape ta réponse et appuie sur Entrée", enter: "Entrée", thonny: "À exécuter dans PyCharm",
+  code: "Code Python", answer: "Tape ta réponse et appuie sur Entrée", enter: "Entrée", ide: "À exécuter dans PyCharm",
   flood: "Arrêté : le programme a affiché trop de texte. Y a-t-il une boucle qui ne finit jamais?",
   silent: "Le programme s'est terminé sans rien afficher.",
   preview: "Python ne peut pas s'exécuter dans cette fenêtre d'aperçu. Il fonctionne sur le vrai site Web. Pour l'instant, copie le code dans PyCharm.",
@@ -410,7 +410,7 @@ $$("pre.py").forEach((pre, i) => {
   if (pre.classList.contains("run")) return runner(pre, i);
   const text = pre.textContent.replace(/\n$/, "");
   const head = make("div", "codebar");
-  head.append(make("span", "", pre.dataset.name || (pre.classList.contains("ide") ? T.thonny : "Python")), copyButton(() => text));
+  head.append(make("span", "", pre.dataset.name || (pre.classList.contains("ide") ? T.ide : "Python")), copyButton(() => text));
   pre.before(head);
   pre.innerHTML = colour(text);
 });
