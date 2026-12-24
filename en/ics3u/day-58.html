@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 58: A paddle game, part 1: paddles and a ball</title>
-<meta name="description" content="Day 58: A paddle game, part 1: paddles and a ball">
+<title>Day 58: Work period: polish and playtest</title>
+<meta name="description" content="Day 58: Work period: polish and playtest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body data-root="../" data-base="../../" data-day="58" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Day 58</p>
-<h1>A paddle game, part 1: paddles and a ball</h1>
-<p class="lore">1972: two paddles, one ball, and the start of the video game industry.</p>
+<h1>Work period: polish and playtest</h1>
+<p class="lore">Playtest like an arcade owner. If players walk away confused, fix that first.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,116 +20,35 @@
 <section class="goals">
 <h2>By the end of this period</h2>
 <ul>
-<li>Plan the classes for a game yourself</li>
-<li>Give one class different starting values</li>
-<li>Move an object diagonally</li>
+<li>Learn from watching someone else play</li>
+<li>Fix the most important problem first</li>
 </ul>
 </section>
 
-<h2>Plan</h2>
-<p>In 1972, a game of electronic table tennis became one of the first video games to be a hit, and paddle games have filled arcades ever since. Yours is called Neon Rally: two paddles, a ball and a score, in colours you choose.</p>
-<p>With a partner, list the problems and the classes, as you did for your snake game. For each class, write "is a" or "has a" turtle.</p>
-<h2>Paddles</h2>
-<p>One class, two objects. The starting position and the colour are arguments, so each paddle can be different.</p>
-<pre class="py ide" data-name="paddle.py">from turtle import Turtle
-
-
-class Paddle(Turtle):
-    def __init__(self, position, colour):
-        super().__init__()
-        self.shape("square")
-        self.color(colour)
-        self.shapesize(stretch_wid=5, stretch_len=1)    # 100 high, 20 wide
-        self.penup()
-        self.goto(position)
-
-    def go_up(self):
-        self.goto(self.xcor(), self.ycor() + 20)
-
-    def go_down(self):
-        self.goto(self.xcor(), self.ycor() - 20)
-</pre>
-<pre class="py ide" data-name="main.py">from turtle import Screen
-import time
-from paddle import Paddle
-
-screen = Screen()
-screen.setup(width=800, height=600)
-screen.bgcolor("midnight blue")
-screen.title("Neon Rally")
-screen.tracer(0)
-
-right_paddle = Paddle((350, 0), "cyan")
-left_paddle = Paddle((-350, 0), "magenta")
-
-screen.listen()
-screen.onkeypress(right_paddle.go_up, "Up")
-screen.onkeypress(right_paddle.go_down, "Down")
-screen.onkeypress(left_paddle.go_up, "w")
-screen.onkeypress(left_paddle.go_down, "s")
-
-game_is_on = True
-while game_is_on:
-    time.sleep(0.03)
-    screen.update()
-
-screen.exitonclick()
-</pre>
-<p>Run it, and move both paddles before you go on.</p>
-<h2>The ball</h2>
-<p>The ball moves a little in x and a little in y on every frame. Keep those two numbers as attributes. To <strong>bounce</strong>, change the sign of one.</p>
-<div class="scroll"><table>
-<thead>
-<tr>
-<th>Hits</th>
-<th>Changes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Top or bottom wall</td>
-<td><code>y_move *= -1</code></td>
-</tr>
-<tr>
-<td>A paddle</td>
-<td><code>x_move *= -1</code></td>
-</tr>
-</tbody>
-</table></div>
-<p>Write the class <code>Ball</code> in <code>ball.py</code>:</p>
+<h2>Playtest (starts 40 minutes in)</h2>
+<p>Give your game to someone who has never seen it. <strong>Do not explain anything.</strong> Watch and write:</p>
 <ul>
-<li>It inherits from <code>Turtle</code>. It is a yellow circle with the pen up.</li>
-<li>It has the attributes <code>x_move</code> and <code>y_move</code>, which both start at 5.</li>
-<li><code>move()</code> goes to a new position.</li>
-<li><code>bounce_y()</code> and <code>bounce_x()</code> change the sign.</li>
+<li>What did they try first?</li>
+<li>When were they confused?</li>
+<li>How long did they play before they wanted to stop?</li>
 </ul>
-<p>Then, in the game loop, call <code>ball.move()</code>. If <code>ball.ycor()</code> is over 280 or under -280, call <code>ball.bounce_y()</code>.</p>
-<p><strong>Stop when</strong> the ball bounces off the top and bottom, and then flies off the side. Paddle hits and scoring come tomorrow.</p>
-<h2>Extra time</h2>
+<p>Every question they ask shows something that your screen should have told them.</p>
+<p>Then sort your problems: <strong>must fix</strong>, <strong>should fix</strong>, <strong>nice to have</strong>. Start at the top.</p>
+<h2>Before you hand in</h2>
 <ul>
-<li>Stop the paddles from leaving the screen.</li>
-<li>Draw a circle in the centre of the court, as on a hockey rink. You drew circles on Day 49.</li>
+<li>It starts from <code>main.py</code> with no errors.</li>
+<li>The first screen tells the player which keys to use.</li>
+<li>Every class and method has a docstring.</li>
+<li>There are no leftover <code>print()</code> lines from debugging.</li>
+<li>A test plan with at least eight rows is included.</li>
+<li>The whole folder is zipped as <code>lastname_arcade.zip</code>, ready to hand in on Teams.</li>
 </ul>
-<details>
-<summary>Why keep x_move and y_move as attributes, and not type 5 inside move()?</summary>
-<p>The ball needs to remember which way it is going between frames, and a bounce has to be able to change it.</p>
-</details>
+<p><a href="assignment-6.html">Assignment 6</a> is due at the start of Day 60.</p>
+<h2>Get ready for the test</h2>
+<p>Tomorrow's test covers Days 46 to 56. Use the <a href="review-unit-5.html">Unit 5 review</a>.</p>
 <section class="handin">
 <h2>Hand in today</h2>
-<p>Your <code>paddle.py</code>, <code>ball.py</code> and <code>main.py</code> as they are right now.</p>
-<pre class="py run" data-name="My hand-in" data-save="day-58"># Day 58: A paddle game, part 1: paddles and a ball
-# Name: 
-
-</pre>
-<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
-</section>
-<section class="new">
-<h2>New today</h2>
-<dl>
-<div><dt><code>.onkeypress()</code></dt><dd>Like <code>.onkey()</code>, but it keeps firing while the key is held down.</dd></div>
-<div><dt><code>.xcor()</code>, <code>.ycor()</code></dt><dd>Give the turtle's x and y position.</dd></div>
-<div><dt>bounce</dt><dd>Reversing one direction of movement. The ball keeps its x speed and flips its y speed, or the other way round.</dd></div>
-</dl>
+<p>Your playtest notes, sorted into must fix, should fix and nice to have.</p>
 </section>
 </article>
 
@@ -137,15 +56,15 @@ screen.exitonclick()
 <section>
 <h2>Today's 75 minutes</h2>
 <ol class="plan">
-<li><b>10 min</b> Plan</li>
-<li><b>15 min</b> Lesson</li>
-<li><b>45 min</b> Build</li>
-<li><b>5 min</b> Save</li>
+<li><b>5 min</b> Stand-up</li>
+<li><b>35 min</b> Work period</li>
+<li><b>25 min</b> Playtest</li>
+<li><b>10 min</b> Hand in or plan</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B1" title="Define the scope and lifetime of variables">B1.4</a>, <a href="outline.html#B1" title="Describe different kinds of functions: with or without parameters, with or without a return value, recursive">B1.5</a>, <a href="outline.html#C1" title="Use different approaches to solve problems">C1.2</a>, <a href="outline.html#C2" title="Design algorithms for mathematical problems, such as the hypotenuse or prime numbers">C2.1</a>, <a href="outline.html#C3" title="Design functions that meet given needs">C3.1</a>, <a href="outline.html#C3" title="Model a programming problem with a flowchart, UML, a data-flow diagram or pseudocode">C3.2</a>, <a href="outline.html#C3" title="Apply modularity: functions that avoid repeated code, classes, and code split into files">C3.3</a></p>
+<p><a href="outline.html#B3" title="Choose a suitable set of values to test that a program is correct">B3.4</a>, <a href="outline.html#C1" title="Use different approaches to solve problems">C1.2</a>, <a href="outline.html#C1" title="Apply a test plan: scenarios, inputs, predicted results and comparison with the output">C1.5</a>, <a href="outline.html#C1" title="Present deliverables aloud and in writing, using the correct terms">C1.6</a>, <a href="outline.html#C3" title="Design user-friendly interfaces: console, web page or graphical">C3.4</a></p>
 </section>
 </aside>
 </main>

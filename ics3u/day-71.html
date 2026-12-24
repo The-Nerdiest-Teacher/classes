@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 71 : Le minuteur d&#x27;étude d&#x27;un Seigneur du Temps</title>
-<meta name="description" content="Jour 71 : Le minuteur d&#x27;étude d&#x27;un Seigneur du Temps">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
+<title>Jour 71 : L&#x27;analyse : une entrevue et une proposition</title>
+<meta name="description" content="Jour 71 : L&#x27;analyse : une entrevue et une proposition">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Bangers&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body data-root="../" data-base="../" data-day="71" data-world="who">
+<body data-root="../" data-base="../" data-day="71" data-world="marvel">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 71</p>
-<h1>Le minuteur d&#x27;étude d&#x27;un Seigneur du Temps</h1>
-<p class="lore">Le Docteur dit que le temps n'est pas une ligne droite. Ton minuteur en fait une : 25 minutes de travail, puis 5 de repos.</p>
+<h1>L&#x27;analyse : une entrevue et une proposition</h1>
+<p class="lore">Nick Fury commence chaque mission en trouvant ce dont on a besoin. Ta cliente ou ton client le sait. Va le lui demander.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,107 +20,169 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Programmer l'appel d'une fonction pour plus tard avec after()</li>
-<li>Afficher des secondes sous la forme minutes:secondes</li>
-<li>Expliquer comment des pauses régulières protègent tes yeux et ton corps</li>
+<li>Mener une entrevue avec ta cliente ou ton client, et transformer les réponses en exigences</li>
+<li>Planifier le travail avec un diagramme de Gantt</li>
 </ul>
 </section>
 
-<h2>Mise en train</h2>
-<p>Même un Seigneur du Temps ne peut pas ajouter des heures à une journée. La technique Pomodoro tire le meilleur de celles que tu as : travaille 25 minutes, puis prends une pause de 5 minutes. Après quatre tours, prends une pause plus longue, de 20 minutes. Écris l'ordre des huit premières périodes. Lesquelles ont un numéro impair, et lesquelles un numéro pair?</p>
-<h2>Pourquoi les pauses comptent</h2>
-<p>Des heures devant un écran fatiguent les yeux, le cou et les poignets. Les pauses sont le moyen le plus simple de l'éviter.</p>
-<ul>
-<li><strong>Les yeux :</strong> toutes les 20 minutes, regarde quelque chose à 6 mètres pendant 20 secondes.</li>
-<li><strong>Les muscles :</strong> à chaque pause, lève-toi, et étire tes mains, tes épaules et ton dos.</li>
-<li><strong>La posture :</strong> quand tu te rassois, vérifie que tes pieds sont à plat, que ton écran est à la hauteur de tes yeux et que tes coudes sont pliés à environ 90 degrés.</li>
-</ul>
-<p>Ton minuteur te rappellera de faire les trois.</p>
-<h2>Le temps dans un programme événementiel</h2>
-<p>Dans Pixel Python, tu utilisais <code>time.sleep()</code> dans une boucle. Dans une fenêtre, cela ferait tout geler, parce que <code>mainloop()</code> ne pourrait plus remarquer les clics. Tkinter a son propre outil : « appelle cette fonction dans tant de millisecondes ». <em>After</em> veut dire « après ».</p>
-<pre class="py ide" data-name="compte_a_rebours.py">from tkinter import Tk, Label
-
-def decompte(secondes):
-    etiquette.config(text=secondes)
-    if secondes &gt; 0:
-        fenetre.after(1000, decompte, secondes - 1)
-
-fenetre = Tk()
-fenetre.title("Départ dans...")
-fenetre.config(padx=60, pady=40)
-etiquette = Label(fenetre, text="", font=("Arial", 50))
-etiquette.pack()
-decompte(10)
-fenetre.mainloop()
-</pre>
-<p>La fonction organise elle-même son prochain appel, une seconde plus tard. Entre les deux, la fenêtre est libre de réagir.</p>
-<p>Pour l'arrêter, garde l'identifiant que <code>after()</code> renvoie : <code>minuterie = fenetre.after(...)</code>, et plus tard <code>fenetre.after_cancel(minuterie)</code>. <em>Cancel</em> veut dire « annuler ».</p>
-<h2>Les minutes et les secondes</h2>
-<pre class="py run">secondes = 1485
-print(f"{secondes // 60:02}:{secondes % 60:02}")
-secondes = 245
-print(f"{secondes // 60:02}:{secondes % 60:02}")
-</pre>
-<details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">24:45
-04:05
-</pre>
-</details>
-<p><code>:02</code> veut dire « au moins deux chiffres, avec des zéros devant au besoin ».</p>
-<div class="project">
-<h3>Projet du jour : le minuteur du Seigneur du Temps</h3>
-<p>Construis un minuteur, avec les boutons Démarrer et Remettre à zéro, qui passe tout seul des périodes de travail aux pauses.</p>
-</div>
-<figure>
-<img src="../assets/img/timer-fr.png" alt="La fenêtre bleu foncé d'un minuteur d'étude qui affiche Travail, 24:59, les boutons Démarrer et Remettre à zéro, et des crochets" width="320">
-<figcaption>Une conception possible, en bleu TARDIS</figcaption>
-</figure>
-
-<ol>
-<li>Crée des constantes : <code>TRAVAIL_MIN = 25</code>, <code>PAUSE_MIN = 5</code>, <code>LONGUE_PAUSE_MIN = 20</code>. <strong>Pendant tes tests, donne-leur de toutes petites valeurs</strong>, sinon tu attendras toute la journée.</li>
-<li>Dispose une étiquette de titre, le temps, deux boutons et une étiquette pour les crochets.</li>
-<li><code>demarrer()</code> ajoute 1 au tour. Un tour impair est une période de travail. Le huitième est une longue pause. Les autres tours pairs sont de courtes pauses.</li>
-<li><code>decompte()</code> affiche le temps. À 0, elle appelle <code>demarrer()</code> pour la période suivante.</li>
-<li><code>remettre_a_zero()</code> annule la minuterie et remet tout comme au début.</li>
-<li>Après chaque période de travail, affiche un crochet de plus.</li>
-</ol>
-<p>Une classe rend tout cela bien plus facile, parce que toutes les méthodes peuvent partager <code>self.tour</code> et <code>self.minuterie</code>.</p>
-<div class="note">
-<p><strong>Cliquer deux fois sur Démarrer</strong></p>
-<p>Deux minuteries tournent maintenant en même temps, et le temps descend de deux secondes à la fois. Comment vas-tu l'empêcher? Tu peux désactiver un bouton avec <code>bouton.config(state="disabled")</code>.</p>
-</div>
-<p><strong>Pour aller plus loin</strong></p>
-<ul>
-<li>Pendant chaque pause, affiche un conseil santé choisi dans une liste : regarde au loin, étire-toi, bois un peu d'eau.</li>
-<li>Utilise un <code>Canvas</code> avec un cercle qui rétrécit à mesure que le temps passe.</li>
-<li>Laisse la personne régler les durées, ou fais entendre un son avec <code>fenetre.bell()</code>.</li>
-</ul>
-<h2>Billet de sortie</h2>
-<p>Pourquoi un programme à fenêtre ne doit-il jamais utiliser <code>time.sleep(1500)</code>? Nomme aussi deux choses dont ton corps a besoin pendant une pause loin de l'écran.</p>
-<details>
-<summary>De quoi after_cancel a-t-elle besoin, et où le trouves-tu?</summary>
-<p>Elle a besoin de l'identifiant de l'appel programmé. after() renvoie cet identifiant, alors garde-le au moment où tu programmes l'appel.</p>
-</details>
+<h2>De bonnes questions</h2>
+<p>Nick Fury commence chaque mission en trouvant ce dont on a besoin. Ton entrevue est ton breffage de mission : la personne parle, et tu écoutes.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Demande</th>
+<th>Tu apprends</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>« Montrez-moi comment vous faites en ce moment. »</td>
+<td>Les vraies étapes, et où ça fait mal</td>
+</tr>
+<tr>
+<td>« Qu'est-ce qui va mal? »</td>
+<td>Les problèmes qui comptent le plus</td>
+</tr>
+<tr>
+<td>« Si le programme ne pouvait faire qu'une seule chose, ce serait quoi? »</td>
+<td>Le cœur</td>
+</tr>
+<tr>
+<td>« Qui d'autre s'en servirait? Sur quel ordinateur? »</td>
+<td>Les contraintes</td>
+</tr>
+<tr>
+<td>« Comment saurez-vous qu'il vous a aidé? »</td>
+<td>Comment tester la réussite</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ne demande pas : « Aimeriez-vous un bouton qui...? » Les gens ont tendance à dire oui pour être gentils.</p>
+<p>Si la personne n'est pas à l'école, fais l'entrevue par téléphone ou par vidéo ce soir, ou utilise un court questionnaire de cinq questions. Une ou un camarade peut jouer son rôle aujourd'hui pour t'exercer.</p>
+<h2>Transforme les réponses en exigences</h2>
+<p>Une <strong>exigence</strong> (<em>requirement</em>) est une chose que le programme doit faire. Une bonne exigence peut être testée. « Il doit être rapide » ne peut pas l'être. « Il affiche le prochain membre de l'équipe en moins d'une seconde » peut l'être.</p>
+<p>Classe tes exigences en quatre groupes : <strong>indispensable</strong> (sans elle, le programme est inutile), <strong>important</strong>, <strong>souhaitable</strong>, et <strong>pas cette fois</strong>.</p>
+<h2>Fais un diagramme de Gantt</h2>
+<p>Une mission a un échéancier, et un projet aussi. Un <strong>diagramme de Gantt</strong> montre les tâches comme des barres dans le temps. Modifie celui-ci pour ton projet :</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tâche</th>
+<th>J72</th>
+<th>J73</th>
+<th>J74</th>
+<th>J75</th>
+<th>J76</th>
+<th>J77</th>
+<th>J78</th>
+<th>J79</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La conception</td>
+<td>■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Le cœur : les données et les classes</td>
+<td></td>
+<td>■</td>
+<td>■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Le cœur : l'écran</td>
+<td></td>
+<td></td>
+<td>■</td>
+<td>■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Les autres fonctionnalités</td>
+<td></td>
+<td></td>
+<td></td>
+<td>■</td>
+<td>■</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Les tests</td>
+<td></td>
+<td></td>
+<td>■</td>
+<td>■</td>
+<td>■</td>
+<td>■</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Le guide d'utilisation</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>■</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L'essai par le client, les corrections</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>■</td>
+<td></td>
+</tr>
+<tr>
+<td>La présentation</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>■</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quelles tâches doivent en attendre d'autres? La plus longue chaîne de tâches qui dépendent les unes des autres est le <strong>chemin critique</strong>. Un retard sur ce chemin retarde tout. Marque-le sur ton diagramme.</p>
+<h2>Ta proposition</h2>
+<p>Remets ta <strong>proposition</strong>, sur une page : le problème et la personne qui l'a, les notes de l'entrevue, les exigences en quatre groupes, un tableau entrée, traitement, sortie, et ton diagramme de Gantt. Le gabarit se trouve dans <a href="final-project.html#proposal">le projet final</a>.</p>
 <section class="handin">
 <h2>À remettre aujourd'hui</h2>
-<p>Ton minuteur, <code>minuteur.py</code>, tel qu'il est en ce moment.</p>
-<pre class="py run" data-name="Ma remise du jour" data-save="jour-71"># Jour 71 : Le minuteur d&#x27;étude d&#x27;un Seigneur du Temps
-# Nom : 
-
-</pre>
-<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
-</section>
-<section class="quest">
-<h2>Quête secondaire : Doctor Who</h2>
-<p>Ajoute un bouton Passer qui termine la période en cours et commence tout de suite la suivante.</p>
-<p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
+<p>Ta proposition d'une page, avec ton diagramme de Gantt.</p>
 </section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt><code>.after(1000, tic)</code></dt><dd>Dit à la fenêtre d'appeler la fonction <code>tic</code> dans 1000 millisecondes, soit une seconde.</dd></div>
-<div><dt>pourquoi pas <code>time.sleep()</code></dt><dd>Dans une fenêtre, <code>sleep</code> fait tout geler, y compris les boutons. <code>.after()</code> laisse la fenêtre travailler pendant qu'elle attend.</dd></div>
-<div><dt><code>.after_cancel()</code></dt><dd>Annule un appel programmé avec <code>.after()</code>. Elle a besoin de l'identifiant que <code>.after()</code> a renvoyé.</dd></div>
+<div><dt>exigence (<em>requirement</em>)</dt><dd>Une chose que le programme doit faire, écrite de façon à pouvoir être testée.</dd></div>
+<div><dt>proposition</dt><dd>Un court document qui dit ce que tu vas construire, pour qui et pour quand.</dd></div>
+<div><dt>diagramme de Gantt</dt><dd>Un diagramme qui montre les tâches d'un projet comme des barres dans le temps.</dd></div>
+<div><dt>chemin critique</dt><dd>La plus longue chaîne de tâches qui dépendent les unes des autres. Un retard sur ce chemin retarde tout le projet.</dd></div>
 </dl>
 </section>
 </article>
@@ -129,15 +191,14 @@ print(f"{secondes // 60:02}:{secondes % 60:02}")
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Mise en train</li>
-<li><b>20 min</b> Leçon</li>
-<li><b>40 min</b> Projet</li>
-<li><b>5 min</b> Billet de sortie</li>
+<li><b>15 min</b> Mini-leçon : de bonnes questions</li>
+<li><b>20 min</b> Entrevue</li>
+<li><b>40 min</b> Proposition et échéancier</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#B2" title="Expliquer le fonctionnement des structures de contrôle (séquentielle, décisionnelle et itérative) d&#x27;un programme">B2.3</a>, <a href="outline.html#C1" title="Utiliser différentes approches pour résoudre des problèmes">C1.2</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a>, <a href="outline.html#D1" title="Décrire des moyens pour prévenir des problèmes de santé liés à l&#x27;usage des ordinateurs">D1.4</a></p>
+<p><a href="outline.html#C1" title="Décrire les problèmes en termes de données d&#x27;entrée, de traitement de données et de données de sortie">C1.1</a>, <a href="outline.html#C1" title="Décrire les activités principales du développement de logiciels et leurs produits livrables">C1.3</a>, <a href="outline.html#C1" title="Interpréter des échéanciers (calendrier des tâches, diagramme de Gantt, graphique PERT)">C1.4</a>, <a href="outline.html#C1" title="Présenter à l&#x27;oral comme à l&#x27;écrit les produits livrables en utilisant les termes justes en français">C1.6</a></p>
 </section>
 </aside>
 </main>

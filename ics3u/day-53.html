@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 53 : La machine du casse-croûte, reconstruite avec des classes</title>
-<meta name="description" content="Jour 53 : La machine du casse-croûte, reconstruite avec des classes">
+<title>Jour 53 : Un jeu de serpent, partie 2 : l&#x27;héritage, la nourriture et les collisions</title>
+<meta name="description" content="Jour 53 : Un jeu de serpent, partie 2 : l&#x27;héritage, la nourriture et les collisions">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="53" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 53</p>
-<h1>La machine du casse-croûte, reconstruite avec des classes</h1>
-<p class="lore">Même jeu, nouvelle borne. Reconstruire plus proprement du code qui fonctionne, c'est ce que les gens du métier font chaque semaine.</p>
+<h1>Un jeu de serpent, partie 2 : l&#x27;héritage, la nourriture et les collisions</h1>
+<p class="lore">Chaque bonus est une sous-classe : la chose de base, avec un petit quelque chose en plus.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,165 +20,178 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Concevoir plusieurs classes qui travaillent ensemble</li>
-<li>Utiliser des classes à partir de leur documentation seulement</li>
-<li>Comparer une solution procédurale et une solution orientée objet</li>
+<li>Créer une classe qui hérite d'une autre</li>
+<li>Détecter les collisions avec la distance et les coordonnées</li>
+<li>Utiliser une tranche pour sauter une partie d'une liste</li>
 </ul>
 </section>
 
 <h2>Mise en train</h2>
-<p>Ouvre <code>casse_croute_fonctions.py</code>, ton programme du jour 47. Surligne chaque ligne qui modifie <code>ressources</code> ou <code>argent</code>. Combien d'endroits y a-t-il?</p>
-<h2>Conçois d'abord</h2>
-<p>La salle d'arcade a du succès, et on veut une deuxième machine pour le casse-croûte. Avec une ou un camarade, dessine les diagrammes UML de ces quatre classes. Ne regarde pas plus bas avant d'avoir essayé.</p>
+<p>Dans un jeu, un ennemi ordinaire et un boss se déplacent et attaquent tous les deux. Quels détails sont différents? Si tu écrivais une classe pour chacun, qu'est-ce que tu copierais?</p>
+<h2>L'héritage</h2>
+<p>Une classe peut <strong>hériter</strong> d'une autre. Elle reçoit toutes ses méthodes et tous ses attributs, et elle peut en ajouter ou en modifier. C'est l'<strong>héritage</strong> (<em>inheritance</em>).</p>
+<pre class="py run">class Ennemi:
+    def __init__(self):
+        self.vie = 2
+
+    def attaquer(self):
+        print("L'ennemi fonce")
+
+class Boss(Ennemi):
+    def __init__(self):
+        super().__init__()        # fait d'abord la préparation du parent
+        self.boucliers = 7
+
+    def attaquer(self):
+        super().attaquer()
+        print("... et crache du feu")
+
+dragon = Boss()
+dragon.attaquer()
+print(dragon.vie, dragon.boucliers)
+</pre>
+<details class="result"><summary>Afficher la sortie</summary>
+<pre class="out">L'ennemi fonce
+... et crache du feu
+2 7
+</pre>
+</details>
+<p><code>Ennemi</code> est la <strong>superclasse</strong> (le parent) et <code>Boss</code> est la <strong>sous-classe</strong> (l'enfant). <code>super()</code> veut dire « ma classe parente ». En UML, on dessine une flèche à pointe vide de l'enfant vers le parent.</p>
+<p>Le python mange des jetons d'or. Un jeton <strong>est une</strong> tortue, avec une apparence particulière. Il peut donc hériter :</p>
+<pre class="py ide" data-name="jeton.py">import random
+from turtle import Turtle
+
+
+class Jeton(Turtle):
+    def __init__(self):
+        super().__init__()
+        self.shape("circle")
+        self.penup()
+        self.shapesize(0.5)
+        self.color("gold")
+        self.replacer()
+
+    def replacer(self):
+        """Va à un endroit choisi au hasard."""
+        self.goto(random.randint(-14, 14) * 20, random.randint(-14, 14) * 20)
+</pre>
+<h2>Problème 4 : manger</h2>
+<p><code>distance()</code> te dit à quelle distance une tortue se trouve d'une autre. Dans la boucle de jeu :</p>
+<pre class="py">if serpent.tete.distance(jeton) &lt; 15:
+    jeton.replacer()
+    serpent.allonger()
+    tableau.augmenter()
+</pre>
+<p>Écris <code>allonger()</code> dans <code>Serpent</code> : elle ajoute un segment à la position du dernier. Quelle méthode écrite hier permet de le faire en une seule ligne?</p>
+<h2>Problème 5 : le pointage</h2>
+<p><code>TableauPointage</code> hérite aussi de <code>Turtle</code>. Cette tortue est cachée, et elle écrit du texte.</p>
+<pre class="py ide" data-name="tableau_pointage.py">from turtle import Turtle
+
+
+class TableauPointage(Turtle):
+    def __init__(self):
+        super().__init__()
+        self.pointage = 0
+        self.color("white")
+        self.penup()
+        self.hideturtle()
+        self.goto(0, 265)
+        self.afficher()
+
+    def afficher(self):
+        self.clear()
+        self.write(f"Pointage : {self.pointage}", align="center", font=("Arial", 20, "normal"))
+
+    def augmenter(self):
+        self.pointage += 1
+        self.afficher()
+
+    def fin_de_partie(self):
+        self.goto(0, 0)
+        self.write("PARTIE TERMINÉE", align="center", font=("Arial", 28, "bold"))
+</pre>
+<p><code>write</code> veut dire « écrire ». <code>align="center"</code> centre le texte, et <code>font</code> choisit la police, la taille et le style.</p>
+<h2>Problème 6 : les murs</h2>
+<p>La fenêtre va de -300 à 300. La partie se termine si le x ou le y de la tête dépasse 290 ou descend sous -290. Écris un seul <code>if</code> avec <code>or</code>. Ou trouve une façon plus courte avec <code>abs()</code>, qui donne la valeur absolue.</p>
+<h2>Problème 7 : la queue</h2>
+<p>Si la tête est à moins de 10 d'un autre segment, la partie se termine.</p>
+<pre class="py">for segment in serpent.segments[1:]:
+    if serpent.tete.distance(segment) &lt; 10:
+        en_jeu = False
+        tableau.fin_de_partie()
+</pre>
+<p>Pourquoi <code>[1:]</code>? La tête est toujours à une distance de 0 d'elle-même.</p>
+<figure>
+<img src="../assets/img/snake-fr.png" alt="Un serpent vert dans une fenêtre bleu foncé, avec un jeton d'or et le pointage en haut" width="380">
+<figcaption>Le jeu terminé</figcaption>
+</figure>
+
+<h2>Pas fini? Fini tôt?</h2>
+<p>Pixel Python n'est pas noté. Remets ce qui fonctionne aujourd'hui, et termine les sept parties dans tes temps libres si tu le peux : tu auras besoin de ses idées pour le jeu de raquettes et pour le <a href="assignment-6.html">travail 6</a>.</p>
+<p>Quand les sept parties fonctionnent, personnalise ton jeu. Choisis un changement dans cette liste, ou inventes-en un.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Classe</th>
-<th>Ce qu'elle a</th>
-<th>Ce qu'elle fait</th>
+<th>Fonctionnalité</th>
+<th>Par où commencer</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>ArticleMenu</code></td>
-<td>un nom, un prix, des ingrédients</td>
-<td>rien, elle contient seulement des données</td>
+<td>Le jeu accélère à chaque jeton</td>
+<td>Une variable pour la durée de la pause</td>
 </tr>
 <tr>
-<td><code>Menu</code></td>
-<td>une liste d'objets <code>ArticleMenu</code></td>
-<td>donne la liste des articles, en trouve un par son nom</td>
+<td>Le serpent traverse un mur et ressort de l'autre côté</td>
+<td>Changer x en -x, au lieu de terminer la partie</td>
 </tr>
 <tr>
-<td><code>Distributrice</code></td>
-<td>des ressources</td>
-<td>fait un rapport, vérifie les réserves, prépare une commande</td>
+<td>Rejouer sans fermer la fenêtre</td>
+<td>Une méthode <code>recommencer()</code> pour le serpent et pour le pointage</td>
 </tr>
 <tr>
-<td><code>Caisse</code></td>
-<td>le profit, l'argent reçu</td>
-<td>fait un rapport, prend les pièces, accepte ou refuse le paiement</td>
+<td>Un jeton maudit qui raccourcit le python</td>
+<td>Une deuxième classe qui hérite de <code>Jeton</code></td>
+</tr>
+<tr>
+<td>Deux personnes en même temps</td>
+<td>Deux objets <code>Serpent</code>, avec des touches et des points de départ différents</td>
+</tr>
+<tr>
+<td>Une pause</td>
+<td>Un booléen que la barre d'espacement inverse</td>
 </tr>
 </tbody>
 </table></div>
-<h2>Deux des classes sont prêtes</h2>
-<p>Copie-les dans <code>menu.py</code> et <code>caisse.py</code>. <strong>Lis seulement les chaînes de documentation.</strong> C'est ainsi qu'on utilise la classe de quelqu'un d'autre : il faut savoir ce qu'elle fait, pas comment.</p>
-<pre class="py ide" data-name="menu.py">class ArticleMenu:
-    """Un article du menu."""
-    def __init__(self, nom, prix, ingredients):
-        self.nom = nom
-        self.prix = prix
-        self.ingredients = ingredients
-
-
-class Menu:
-    """Tous les articles."""
-    def __init__(self):
-        self.articles = [
-            ArticleMenu("cola", 2.25, {"soda": 300, "sirop": 30}),
-            ArticleMenu("flotteur", 3.50, {"soda": 250, "crème glacée": 150, "sirop": 30}),
-            ArticleMenu("lait frappé", 4.00, {"crème glacée": 250, "sirop": 40}),
-        ]
-
-    def noms(self):
-        """Renvoie les noms de tous les articles en une seule chaîne, comme 'cola/flotteur'."""
-        return "/".join(article.nom for article in self.articles)
-
-    def trouver(self, nom):
-        """Renvoie l'ArticleMenu qui porte ce nom, ou None s'il n'y en a pas."""
-        for article in self.articles:
-            if article.nom == nom:
-                return article
-        return None
-</pre>
-<pre class="py ide" data-name="caisse.py">class Caisse:
-    """Prend les pièces et garde le profit."""
-    PIECES = {"pièces de 2 $": 2, "pièces de 1 $": 1, "pièces de 25 cents": 0.25,
-              "pièces de 10 cents": 0.10, "pièces de 5 cents": 0.05}
-
-    def __init__(self):
-        self.profit = 0
-
-    def rapport(self):
-        """Affiche le profit actuel."""
-        print(f"Argent : {self.profit:.2f} $")
-
-    def encaisser(self, prix):
-        """Demande les pièces. Renvoie True si c'était assez, et rend la monnaie."""
-        recu = 0
-        for piece, valeur in self.PIECES.items():
-            recu += int(input(f"Combien de {piece}? ")) * valeur
-        recu = round(recu, 2)
-        if recu &lt; prix:
-            print("Oups, ce n'est pas assez. L'argent est rendu.")
-            return False
-        if recu &gt; prix:
-            print(f"Voici ta monnaie : {recu - prix:.2f} $")
-        self.profit += prix
-        return True
-</pre>
-<div class="project">
-<h3>Ta tâche</h3>
-<p>Écris <code>distributrice.py</code> et <code>main.py</code>.</p>
-</div>
-<p><code>Distributrice</code> a besoin de :</p>
-<ul>
-<li><code>rapport()</code>, qui affiche les ressources</li>
-<li><code>assez_de_ressources(article)</code>, qui renvoie <code>True</code> ou <code>False</code> et qui nomme l'ingrédient manquant</li>
-<li><code>preparer(article)</code>, qui retire les ingrédients des réserves</li>
-</ul>
-<p><code>main.py</code> construit un objet de chaque classe et fait tourner la boucle : il demande, puis traite <strong>arrêt</strong>, <strong>rapport</strong> ou une commande. Il devrait compter environ 20 lignes.</p>
-<h2>Compare</h2>
-<div class="scroll"><table>
-<thead>
-<tr>
-<th>Question</th>
-<th>Des fonctions (jour 47)</th>
-<th>Des classes (aujourd'hui)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Qui peut modifier l'argent?</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>Que faudrait-il changer pour ajouter du maïs soufflé?</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>Comment ferais-tu fonctionner deux machines côte à côte?</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>Laquelle a été la plus rapide à écrire?</td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table></div>
-<p>Les petits programmes sont souvent meilleurs avec de simples fonctions. Les classes deviennent rentables quand il y a beaucoup de choses de la même sorte, ou quand plusieurs personnes travaillent sur le même programme.</p>
 <details>
-<summary>Dans main.py, comment créerais-tu une deuxième machine avec ses propres réserves?</summary>
-<p>En construisant un autre objet : deuxieme = Distributrice(). Il reçoit ses propres ressources, sans aucun code copié.</p>
+<summary>Pourquoi Jeton hérite-t-il de Turtle, alors que Serpent n'en hérite pas?</summary>
+<p>Un jeton est une tortue qui a une apparence différente. Un serpent a plusieurs tortues, alors il les garde dans une liste. Pour décider, demande-toi « est un » ou « a un ».</p>
 </details>
 <section class="handin">
 <h2>À remettre aujourd'hui</h2>
-<p>Tes fichiers <code>distributrice.py</code> et <code>main.py</code>, avec tes réponses aux quatre questions du tableau de comparaison.</p>
-<pre class="py run" data-name="Ma remise du jour" data-save="jour-53"># Jour 53 : La machine du casse-croûte, reconstruite avec des classes
+<p>Tes fichiers <code>main.py</code> et <code>serpent.py</code>. Dis dans un commentaire lesquelles des sept parties fonctionnent.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-53"># Jour 53 : Un jeu de serpent, partie 2 : l&#x27;héritage, la nourriture et les collisions
 # Nom : 
 
 </pre>
 <p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
 </section>
+<section class="quest">
+<h2>Quête secondaire : Arcade rétro</h2>
+<p>Ajoute un jeton de rubis. Fais-en une sous-classe de <code>Jeton</code> qui a une couleur différente et qui vaut 5 points.</p>
+<p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
+</section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>constante de classe</dt><dd>Une valeur que tous les objets d'une classe partagent, écrite en majuscules dans la classe.</dd></div>
-<div><dt>objet en argument</dt><dd>On peut passer un objet entier à une méthode, comme on passe un nombre ou une chaîne.</dd></div>
+<div><dt>héritage (<em>inheritance</em>)</dt><dd>Créer une nouvelle classe à partir d'une classe qui existe. La nouvelle classe reçoit gratuitement tous ses attributs et toutes ses méthodes.</dd></div>
+<div><dt>superclasse</dt><dd>La classe dont on hérite. On dit aussi la classe parente.</dd></div>
+<div><dt>sous-classe</dt><dd>La nouvelle classe. <code>class Jeton(Turtle):</code> fait de <code>Jeton</code> une sous-classe de <code>Turtle</code>.</dd></div>
+<div><dt><code>super().__init__()</code></dt><dd>Exécute d'abord le constructeur de la superclasse, pour que le nouvel objet soit une tortue complète.</dd></div>
+<div><dt><code>.distance()</code></dt><dd>Donne la distance entre une tortue et une autre tortue, ou un endroit.</dd></div>
+<div><dt><code>.write()</code></dt><dd>Écrit du texte à l'écran, là où se trouve la tortue.</dd></div>
+<div><dt><code>.clear()</code></dt><dd>Efface ce que cette tortue a dessiné ou écrit.</dd></div>
+<div><dt><code>.shapesize()</code></dt><dd>Étire la forme de la tortue.</dd></div>
 </dl>
 </section>
 </article>
@@ -188,14 +201,14 @@ class Menu:
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
 <li><b>10 min</b> Mise en train</li>
-<li><b>20 min</b> Conception</li>
-<li><b>35 min</b> Projet</li>
-<li><b>10 min</b> Comparaison</li>
+<li><b>20 min</b> Leçon</li>
+<li><b>40 min</b> Construction</li>
+<li><b>5 min</b> Enregistrement</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#A3" title="Utiliser l&#x27;aide disponible (aide de l&#x27;EDI, tutoriel, aide en ligne) pour développer des programmes">A3.4</a>, <a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#C1" title="Présenter à l&#x27;oral comme à l&#x27;écrit les produits livrables en utilisant les termes justes en français">C1.6</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Modéliser un problème de programmation en utilisant diverses techniques (organigramme, UML, diagramme de flux, pseudocode)">C3.2</a>, <a href="outline.html#C3" title="Appliquer le principe de modularisation au développement de programmes (fonctions, classes, plusieurs fichiers)">C3.3</a></p>
+<p><a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#C2" title="Concevoir des algorithmes qui répondent à des problèmes mathématiques donnés (hypoténuse, nombres premiers)">C2.1</a>, <a href="outline.html#C2" title="Concevoir des algorithmes de traitement des données (validation des données entrées, manipulation des éléments d&#x27;un tableau)">C2.2</a>, <a href="outline.html#C2" title="Concevoir des imbrications de structures de contrôle (structures décisionnelles imbriquées, valeur sentinelle dans une structure itérative)">C2.3</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Modéliser un problème de programmation en utilisant diverses techniques (organigramme, UML, diagramme de flux, pseudocode)">C3.2</a>, <a href="outline.html#C3" title="Appliquer le principe de modularisation au développement de programmes (fonctions, classes, plusieurs fichiers)">C3.3</a></p>
 </section>
 </aside>
 </main>

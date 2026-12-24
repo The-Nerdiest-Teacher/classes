@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 68 : Les compréhensions : une boucle en une ligne</title>
-<meta name="description" content="Jour 68 : Les compréhensions : une boucle en une ligne">
+<title>Jour 68 : Période de travail : termine ton outil pour le TARDIS</title>
+<meta name="description" content="Jour 68 : Période de travail : termine ton outil pour le TARDIS">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="68" data-world="who">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 68</p>
-<h1>Les compréhensions : une boucle en une ligne</h1>
-<p class="lore">Le TARDIS arrive en un seul saut. Une compréhension fait toute une boucle en une seule ligne.</p>
+<h1>Période de travail : termine ton outil pour le TARDIS</h1>
+<p class="lore">Allons-y! C'est le dernier jour pour terminer ton application.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,157 +20,27 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Transformer une boucle qui construit une liste en compréhension de liste</li>
-<li>Filtrer avec une condition</li>
-<li>Construire des dictionnaires de la même façon</li>
+<li>Terminer les fonctionnalités exigées du travail 7</li>
+<li>Faire un essai avec une vraie personne</li>
 </ul>
 </section>
 
-<h2>Mise en train</h2>
-<p>Le TARDIS arrive toujours un an trop tard. Écris une boucle qui crée une nouvelle liste où chaque année de <code>[1963, 1989, 2005]</code> a augmenté de 1. De combien de lignes as-tu eu besoin?</p>
-<h2>Les compréhensions de liste</h2>
-<p>Le modèle « créer une liste vide, parcourir, ajouter » est si courant que Python a une forme abrégée, la <strong>compréhension de liste</strong> (<em>list comprehension</em>).</p>
-<pre class="py run">annees = [1963, 1989, 2005]
-
-plus_tard = []
-for annee in annees:
-    plus_tard.append(annee + 1)
-
-plus_court = [annee + 1 for annee in annees]
-print(plus_tard, plus_court)
-</pre>
-<details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">[1964, 1990, 2006] [1964, 1990, 2006]
-</pre>
-</details>
-<p>Lis-la ainsi : <em>nouvel élément</em>, <strong>pour</strong> chaque <em>élément</em>, <strong>dans</strong> la <em>liste</em>. Ajoute un <code>if</code> pour filtrer :</p>
-<pre class="py run">equipage = ["Rose", "Martha", "Donna", "Amy", "Clara", "Bill"]
-noms_courts = [nom for nom in equipage if len(nom) &lt; 5]
-en_majuscules = [nom.upper() for nom in equipage if len(nom) &gt; 4]
-print(noms_courts)
-print(en_majuscules)
-print([n * n for n in range(1, 6)])
-print([lettre for lettre in "Gallifrey" if lettre in "aeiouyAEIOUY"])
-</pre>
-<details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">['Rose', 'Amy', 'Bill']
-['MARTHA', 'DONNA', 'CLARA']
-[1, 4, 9, 16, 25]
-['a', 'i', 'e', 'y']
-</pre>
-</details>
-<p><code>.upper()</code> est une méthode des chaînes qui renvoie une copie en majuscules. <em>Upper</em> veut dire « supérieur », comme dans <em>upper case</em>, les majuscules.</p>
-<p>Tu peux remplacer du code que tu as déjà écrit :</p>
-<div class="scroll"><table>
-<thead>
-<tr>
-<th>Avant</th>
-<th>Après</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Lire l'équipage dans un fichier, quatre lignes</td>
-<td><code>equipage = [ligne.strip() for ligne in fichier]</code></td>
-</tr>
-<tr>
-<td>Compter les voyages dans un futur lointain, quatre lignes</td>
-<td><code>sum(1 for annee in annees if annee &gt; 3000)</code></td>
-</tr>
-<tr>
-<td>Les provinces qui restent à apprendre</td>
-<td><code>[p for p in noms if p not in trouvees]</code></td>
-</tr>
-</tbody>
-</table></div>
-<h2>Les compréhensions de dictionnaire</h2>
-<pre class="py run">equipage = ["Rose", "Amy", "Clara"]
-longueurs = {nom: len(nom) for nom in equipage}
-print(longueurs)
-
-voyages = {"Rose": 27, "Amy": 33, "Clara": 4}
-veterans = {nom: nombre for nom, nombre in voyages.items() if nombre &gt;= 10}
-print(veterans)
-</pre>
-<details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">{'Rose': 4, 'Amy': 3, 'Clara': 5}
-{'Rose': 27, 'Amy': 33}
-</pre>
-</details>
-<div class="note">
-<p><strong>Plus court n'est pas toujours mieux</strong></p>
-<p>Si une compréhension ne tient pas sur une ligne, ou si tu dois la lire deux fois, écris la boucle. On lit le code bien plus souvent qu'on ne l'écrit.</p>
-</div>
-<h2>Exercices</h2>
-<p><strong>1.</strong> Le code de la porte du TARDIS est caché dans <code>[1, 1, 2, 3, 5, 8, 13, 21, 34, 55]</code>. Crée la liste des carrés, puis la liste des nombres pairs seulement.</p>
-<p><strong>2.</strong> <code>temp_c = {"Terre": 15, "Mars": -60, "Skaro": 35, "Gallifrey": 20, "Lune": -20}</code>. Crée le même dictionnaire en degrés Fahrenheit : F = C × 9/5 + 32.</p>
-<p><strong>3.</strong> À partir de la phrase « le Docteur adore les nœuds papillon », crée un dictionnaire qui contient chaque mot et son nombre de lettres.</p>
-<p><strong>4.</strong> Récris le programme des deux voyageurs du temps du jour 64 avec des compréhensions.</p>
-<div class="project">
-<h3>Projet du jour : épelle-le à la radio</h3>
-<p>Les soldats qui aident le Docteur épellent les mots à la radio avec l'alphabet de l'OTAN : Alfa, Bravo, Charlie. Les pilotes d'avion et les centres d'appels s'en servent aussi. Demande un mot, et affiche la liste des mots de code de ses lettres.</p>
-</div>
-<pre class="file" data-name="otan.csv">lettre,code
-A,Alfa
-B,Bravo
-C,Charlie
-D,Delta
-E,Echo
-F,Foxtrot
-G,Golf
-H,Hotel
-I,India
-J,Juliett
-K,Kilo
-L,Lima
-M,Mike
-N,November
-O,Oscar
-P,Papa
-Q,Quebec
-R,Romeo
-S,Sierra
-T,Tango
-U,Uniform
-V,Victor
-W,Whiskey
-X,X-ray
-Y,Yankee
-Z,Zulu
-</pre>
+<h2>Aujourd'hui</h2>
+<p>Allons-y! Termine le <a href="assignment-7.html">travail 7 : un outil pour le TARDIS</a>. Il est à remettre au début du jour 70.</p>
+<h2>Vérifie que les données restent</h2>
 <ol>
-<li>Lis le fichier, et utilise une compréhension de dictionnaire pour créer <code>{"A": "Alfa", "B": "Bravo", ...}</code>.</li>
-<li>Utilise une compréhension de liste pour transformer le mot en mots de code.</li>
-<li>Si la personne tape un chiffre, une espace ou une lettre accentuée, attrape la <code>KeyError</code>, explique le problème et redemande.</li>
+<li>Démarre l'application, ajoute des données et ferme-la. Démarre-la de nouveau. Les données sont-elles encore là?</li>
+<li>Supprime le fichier de données et démarre. L'application s'ouvre-t-elle quand même?</li>
+<li>Copie tout le dossier ailleurs, et exécute le programme à cet endroit. S'il plante, tu as utilisé un chemin absolu.</li>
 </ol>
-<h2>Billet de sortie</h2>
-<p>Écris une ligne qui crée la liste de tous les multiples de 7 plus petits que 100.</p>
-<details>
-<summary>Quelle est la différence entre les crochets et les accolades dans une compréhension?</summary>
-<p>Les crochets construisent une liste. Les accolades, avec clé: valeur, construisent un dictionnaire.</p>
-</details>
+<h2>L'essai d'utilisation (les 20 dernières minutes)</h2>
+<p>Donne une seule tâche à une ou un camarade, par exemple : « Ajoute ton devoir de maths pour vendredi. » N'aide pas. Compte les mauvais clics. Ensuite, demande : « Que pensais-tu que ce bouton allait faire? »</p>
+<p>Corrige l'étiquette ou la disposition qui a causé le plus d'ennuis. C'est souvent un changement de deux mots.</p>
+<h2>Prépare-toi pour le test</h2>
+<p>Le test de demain porte sur les jours 60 à 67. Sers-toi de la <a href="review-unit-6.html">révision de l'unité 6</a>.</p>
 <section class="handin">
 <h2>À remettre aujourd'hui</h2>
-<p>Ton programme de l'alphabet radio (le projet du jour).</p>
-<pre class="py run" data-name="Ma remise du jour" data-save="jour-68"># Jour 68 : Les compréhensions : une boucle en une ligne
-# Nom : 
-
-</pre>
-<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
-</section>
-<section class="quest">
-<h2>Quête secondaire : Doctor Who</h2>
-<p>Les Daleks crient tout ce qu'ils disent. Pars de <code>ordres = ["halte", "obéissez", "exterminez"]</code>. En une ligne chaque fois, crée la liste des ordres en majuscules suivis de « ! », puis la liste des ordres qui ont plus de cinq lettres.</p>
-<p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
-</section>
-<section class="new">
-<h2>Nouveau aujourd'hui</h2>
-<dl>
-<div><dt>compréhension de liste (<em>list comprehension</em>)</dt><dd>Une liste construite en une ligne : <code>[annee + 1 for annee in annees]</code>. Lis-la ainsi : « annee plus 1, pour chaque annee dans annees ».</dd></div>
-<div><dt>compréhension avec <code>if</code></dt><dd>Garde seulement certains éléments : <code>[nom for nom in equipage if len(nom) &lt; 5]</code>.</dd></div>
-<div><dt>compréhension de dictionnaire</dt><dd>La même idée avec des clés et des valeurs : <code>{nom: len(nom) for nom in equipage}</code>.</dd></div>
-<div><dt><code>.upper()</code></dt><dd>Une méthode des chaînes qui renvoie une copie en majuscules.</dd></div>
-</dl>
+<p>Tes notes de l'essai d'utilisation : ce que la personne a fait, et ce que tu as changé à cause de cela.</p>
 </section>
 </article>
 
@@ -178,15 +48,15 @@ Z,Zulu
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Mise en train</li>
-<li><b>25 min</b> Leçon</li>
-<li><b>35 min</b> Exercices</li>
-<li><b>5 min</b> Billet de sortie</li>
+<li><b>5 min</b> Mêlée quotidienne</li>
+<li><b>50 min</b> Période de travail</li>
+<li><b>15 min</b> Essai d&#x27;utilisation</li>
+<li><b>5 min</b> Remise ou plan</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B2" title="Expliquer des algorithmes qui permettent de lire ou de modifier les éléments d&#x27;un tableau à une dimension">B2.2</a>, <a href="outline.html#B3" title="Appliquer des règles de mise en page, de rédaction (commentaires) et de nomenclature au programme afin d&#x27;en assurer la maintenance et la documentation">B3.6</a>, <a href="outline.html#C2" title="Concevoir des algorithmes de traitement des données (validation des données entrées, manipulation des éléments d&#x27;un tableau)">C2.2</a>, <a href="outline.html#C2" title="Concevoir des imbrications de structures de contrôle (structures décisionnelles imbriquées, valeur sentinelle dans une structure itérative)">C2.3</a></p>
+<p><a href="outline.html#B3" title="Expliquer la différence entre les erreurs de logique, les erreurs de syntaxe et les erreurs d&#x27;exécution d&#x27;un programme">B3.1</a>, <a href="outline.html#B3" title="Corriger des erreurs de logique, des erreurs de syntaxe et des erreurs d&#x27;exécution d&#x27;un programme">B3.3</a>, <a href="outline.html#B3" title="Déterminer un ensemble de valeurs appropriées pour tester l&#x27;exactitude d&#x27;un programme">B3.4</a>, <a href="outline.html#C1" title="Appliquer un plan de test (scénarios possibles, entrée des données, prédiction des résultats, comparaison avec les données de sortie)">C1.5</a>, <a href="outline.html#C1" title="Présenter à l&#x27;oral comme à l&#x27;écrit les produits livrables en utilisant les termes justes en français">C1.6</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a></p>
 </section>
 </aside>
 </main>

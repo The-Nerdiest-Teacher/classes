@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 61: Work period: Assignment 6, Arcade game</title>
-<meta name="description" content="Day 61: Work period: Assignment 6, Arcade game">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
+<title>Day 61: Tables of data: CSV and pandas</title>
+<meta name="description" content="Day 61: Tables of data: CSV and pandas">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
-<body data-root="../" data-base="../../" data-day="61" data-world="arcade">
+<body data-root="../" data-base="../../" data-day="61" data-world="who">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Day 61</p>
-<h1>Work period: Assignment 6, Arcade game</h1>
-<p class="lore">Your own arcade cabinet starts today: one game, your rules.</p>
+<h1>Tables of data: CSV and pandas</h1>
+<p class="lore">Bigger on the inside. A CSV file looks like a few lines of text, and it holds a whole table.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,57 +20,115 @@
 <section class="goals">
 <h2>By the end of this period</h2>
 <ul>
-<li>Finish the core of your game</li>
-<li>Report your progress clearly</li>
+<li>Read a CSV file into dictionaries</li>
+<li>Answer questions about data with code</li>
+<li>Use pandas to do the same work in fewer lines</li>
 </ul>
 </section>
 
-<h2>Stand-up (5 minutes)</h2>
-<p>Many software teams start the day like this. In groups of four, standing up, each person answers in 30 seconds:</p>
+<h2>Collect class data</h2>
+<p>The Doctor is choosing a crew, and wants to know where everyone would go first. Fill in one line each in a shared spreadsheet: a nickname, the kind of place you would visit first (Earth, another planet or a space station), the year you would set the TARDIS to, and the number of days you would stay. Download it as a <strong>CSV</strong> file. Until yours is ready, use this made-up one:</p>
+<pre class="file" data-name="crew.csv">name,place,year,days
+Ali,Earth,1889,3
+Bea,another planet,3000,10
+Chen,Earth,1969,2.5
+Dana,space station,2500,30
+Eli,Earth,65,0.5
+Fay,another planet,5000,14
+</pre>
+<p><strong>CSV</strong> means comma-separated values. It is plain text, with one record on each line, and the first line names the columns. Every spreadsheet can save and open it.</p>
+<h2>With the csv module</h2>
+<pre class="py run" data-name="csv module">import csv
+
+# This part only makes the sample file. With a real file, leave it out.
+with open("crew.csv", "w") as file:
+    file.write("name,place,year,days\nAli,Earth,1889,3\nBea,another planet,3000,10\nChen,Earth,1969,2.5\n"
+               "Dana,space station,2500,30\nEli,Earth,65,0.5\nFay,another planet,5000,14\n")
+
+with open("crew.csv", newline="") as file:
+    rows = list(csv.DictReader(file))
+
+print(rows[0])
+total = 0
+for row in rows:
+    total += float(row["days"])
+print(f"Average stay: {total / len(rows):.1f} days")
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">{'name': 'Ali', 'place': 'Earth', 'year': '1889', 'days': '3'}
+Average stay: 10.0 days
+</pre>
+</details>
+<p><code>csv.DictReader</code> reads the file and gives one dictionary for each row. The keys come from the first line. You get a list of dictionaries, the shape you know from Day 31. <strong>Every value is a string</strong>, so convert before you calculate.</p>
+<h2>With pandas</h2>
+<p><strong>pandas</strong> is a <strong>package</strong>: a module that does not come with Python. Scientists, banks and journalists use it for tables of data. Install it once in PyCharm: open the <strong>Python Packages</strong> panel, search for <code>pandas</code>, and press <strong>Install</strong>.</p>
+<pre class="py ide" data-name="with_pandas.py">import pandas
+
+data = pandas.read_csv("crew.csv")
+print(data)                                   # the whole table (a DataFrame)
+print(data["days"].mean())                    # one column (a Series)
+print(data["year"].max())
+print(data[data["place"] == "Earth"])         # rows that match
+print(data[data["days"] == data["days"].max()])
+print(data["place"].value_counts())
+
+earth = data[data["place"] == "Earth"]
+earth.to_csv("earth.csv", index=False)        # save a new file
+</pre>
+<p><code>data["place"] == "Earth"</code> gives True or False for each row. When you put that inside <code>data[...]</code>, only the True rows stay.</p>
+<div class="note">
+<p><strong>Cannot install packages at school?</strong></p>
+<p>Do every question with the csv module. The thinking is the same, and you write the loops yourself.</p>
+</div>
+<h2>Practice</h2>
+<p>Use your class file.</p>
 <ol>
-<li>What did I finish last time?</li>
-<li>What will I finish today?</li>
-<li>What is in my way?</li>
+<li>Which year is the farthest in the future, and who chose it?</li>
+<li>What is the average stay of the people who chose a year after 2100? And of the others?</li>
+<li>How many people chose each kind of place? Use a dictionary to count.</li>
+<li>Write a new CSV file with only the people who would stay less than 7 days.</li>
+<li>Convert the stays to hours, and add them as a new column.</li>
+<li><strong>Open data.</strong> The Doctor reads the data of every century. Read some of ours: find a CSV about the environment or health on <a href="https://data.ontario.ca/">Ontario's Data Catalogue</a> or your city's open data site. Ask it one interesting question.</li>
 </ol>
-<p>If someone is stuck on something you have solved, help them after the stand-up.</p>
-<h2>Today</h2>
-<p>Work on <a href="assignment-6.html">Assignment 6: Arcade game</a>. Finish the <strong>core</strong> first: something moves, something can go wrong, something counts up. Extra features do not make up for a broken core.</p>
-<h2>If it does not work</h2>
-<div class="scroll"><table>
-<thead>
-<tr>
-<th>You see</th>
-<th>Check</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>The window opens and closes at once</td>
-<td><code>screen.exitonclick()</code> as the last line</td>
-</tr>
-<tr>
-<td>Nothing moves</td>
-<td><code>screen.update()</code> inside the loop, after <code>tracer(0)</code></td>
-</tr>
-<tr>
-<td>The keys do nothing</td>
-<td><code>screen.listen()</code>. Click on the window once. No brackets in <code>onkeypress</code></td>
-</tr>
-<tr>
-<td>A strange error about a missing attribute</td>
-<td><code>super().__init__()</code> as the first line</td>
-</tr>
-<tr>
-<td>Works once, then stays the same</td>
-<td>Is a value set inside the loop that should be set before it?</td>
-</tr>
-</tbody>
-</table></div>
-<h2>Status note</h2>
-<p>Before you leave, write in your project's <code>status.txt</code>: the day number, tasks done, tasks left, and one risk. Hand that file in on Teams.</p>
+<div class="note">
+<p><strong>People who do this for a living</strong></p>
+<p>A <strong>data analyst</strong> cleans tables and answers questions for an organization. A <strong>data scientist</strong> builds models that predict, such as the climate models that forecast floods. A <strong>data journalist</strong> finds stories in public data. Compare two of them: what does a day of work look like, and which one would you choose?</p>
+</div>
+<h2>Exit ticket</h2>
+<p>In the sample file, the people who chose a year far in the future also plan long stays. Does this prove that the future is a nicer place to visit than the past? What else could be going on?</p>
+<details>
+<summary>Why not just use a spreadsheet?</summary>
+<p>For six rows, you should. Code wins when there are a million rows, when you repeat the work every week, or when the answer feeds into another program.</p>
+</details>
 <section class="handin">
 <h2>Hand in today</h2>
-<p>Your <code>status.txt</code>.</p>
+<p>Your answers to practice questions 1 to 4, in one Python file.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-61"># Day 61: Tables of data: CSV and pandas
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
+<section class="quest">
+<h2>Side quest: Doctor Who</h2>
+<p>Make a CSV file of five planets, with a name, the year of a visit and a danger score out of 10. Use pandas to find the most dangerous one, and the average danger.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>CSV</dt><dd>Comma-separated values: a text file with one row on each line, and commas between the columns.</dd></div>
+<div><dt><code>import csv</code></dt><dd>Brings in Python's module for reading and writing CSV files.</dd></div>
+<div><dt><code>csv.DictReader()</code></dt><dd>Reads a CSV file and gives one dictionary for each row. The keys come from the first line.</dd></div>
+<div><dt><code>newline=""</code></dt><dd>An argument for <code>open()</code> that stops blank lines from appearing in CSV files.</dd></div>
+<div><dt>package</dt><dd>A module that does not come with Python. You install it once, in the Python Packages panel of PyCharm.</dd></div>
+<div><dt>pandas</dt><dd>A package for working with tables of data.</dd></div>
+<div><dt><code>pandas.read_csv()</code></dt><dd>Reads a CSV file into a table.</dd></div>
+<div><dt><code>data["days"]</code></dt><dd>One column of the table.</dd></div>
+<div><dt><code>.mean()</code>, <code>.max()</code></dt><dd>The average, and the largest value, of a column.</dd></div>
+<div><dt><code>.value_counts()</code></dt><dd>Counts how many times each value appears in a column.</dd></div>
+<div><dt><code>.to_csv()</code></dt><dd>Saves a table as a CSV file.</dd></div>
+</dl>
 </section>
 </article>
 
@@ -78,14 +136,15 @@
 <section>
 <h2>Today's 75 minutes</h2>
 <ol class="plan">
-<li><b>5 min</b> Daily stand-up</li>
-<li><b>65 min</b> Work period</li>
-<li><b>5 min</b> Status note</li>
+<li><b>10 min</b> Collect class data</li>
+<li><b>30 min</b> Lesson</li>
+<li><b>30 min</b> Practice</li>
+<li><b>5 min</b> Exit ticket</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B3" title="Explain the difference between logic errors, syntax errors and run-time errors">B3.1</a>, <a href="outline.html#B3" title="Correct logic errors, syntax errors and run-time errors">B3.3</a>, <a href="outline.html#B3" title="Apply rules for layout, comments and names so that a program can be maintained and documented">B3.6</a>, <a href="outline.html#C1" title="Use different approaches to solve problems">C1.2</a>, <a href="outline.html#C1" title="Present deliverables aloud and in writing, using the correct terms">C1.6</a>, <a href="outline.html#C3" title="Apply modularity: functions that avoid repeated code, classes, and code split into files">C3.3</a>, <a href="outline.html#C3" title="Design user-friendly interfaces: console, web page or graphical">C3.4</a></p>
+<p><a href="outline.html#A3" title="Use the help that is available: IDE help, tutorials and online documentation">A3.4</a>, <a href="outline.html#B2" title="Explain algorithms that read or change the elements of a one-dimensional array">B2.2</a>, <a href="outline.html#C2" title="Design data-processing algorithms, such as validating input and working with the elements of an array">C2.2</a>, <a href="outline.html#C2" title="Design nested control structures, including a sentinel value that ends a loop">C2.3</a>, <a href="outline.html#C3" title="Develop programs with ready-made modules and built-in functions">C3.5</a>, <a href="outline.html#D1" title="Analyse the impact of the computer industry on the environment and public health, both helpful and harmful">D1.1</a>, <a href="outline.html#D2" title="Compare possible careers in computing: the tasks, the pay and the chances of advancement">D2.1</a></p>
 </section>
 </aside>
 </main>

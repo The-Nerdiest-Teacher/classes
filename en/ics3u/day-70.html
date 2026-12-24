@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 70: Laying out a converter with grid</title>
-<meta name="description" content="Day 70: Laying out a converter with grid">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
+<title>Day 70: How software gets made</title>
+<meta name="description" content="Day 70: How software gets made">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Bangers&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
-<body data-root="../" data-base="../../" data-day="70" data-world="who">
+<body data-root="../" data-base="../../" data-day="70" data-world="marvel">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Day 70</p>
-<h1>Laying out a converter with grid</h1>
-<p class="lore">The TARDIS translates every language. Your converter translates units, on a tidy grid.</p>
+<h1>How software gets made</h1>
+<p class="lore">Before the Avengers assemble, somebody makes a plan. Software has one too. It is called the life cycle.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,153 +20,120 @@
 <section class="goals">
 <h2>By the end of this period</h2>
 <ul>
-<li>Place widgets in rows and columns</li>
-<li>Handle bad input in a window</li>
-<li>Turn a sketch into a working app</li>
+<li>Describe the phases of the software development life cycle</li>
+<li>Choose a client and a problem of the right size</li>
 </ul>
 </section>
 
 <h2>Warm-up</h2>
-<p>The TARDIS translates every language, but not the units. It has landed in England, where the road signs are in miles. Sketch a window that turns miles into kilometres. Draw a grid over it. In which row and column is each widget?</p>
-<h2>Three layout managers</h2>
-<p>A <strong>layout manager</strong> is the way Tkinter decides where the widgets go. There are three.</p>
+<p>Before the Avengers assemble, somebody makes a plan. Think of a film where the heroes rushed in without one. What went wrong?</p>
+<p>Now think of a time when you made something for another person, and it was not what they wanted. Where did it go wrong?</p>
+<h2>The software development life cycle</h2>
+<p>Tony Stark did not start with a perfect suit. He found out what he needed, drew it, built the Mark I from scraps, tested it, crashed it, and then improved it again and again. Software is made the same way, in phases. Together they are called the <strong>software development life cycle</strong>. A <strong>milestone</strong> is a point in the project where something has to be finished and shown.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Method</th>
-<th>How it places things</th>
+<th>Phase</th>
+<th>Question</th>
+<th>Product at the end</th>
+<th>Milestone in this project</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>pack()</code></td>
-<td>One after another, from the top</td>
+<td><strong>1. Analysis</strong></td>
+<td>What is the problem? Who has it?</td>
+<td>Written requirements</td>
+<td>Proposal approved, Day 71</td>
 </tr>
 <tr>
-<td><code>place(x, y)</code></td>
-<td>At an exact spot. Breaks easily when the window changes size</td>
+<td><strong>2. Design</strong></td>
+<td>How will it work and look?</td>
+<td>Diagrams, sketches, test plan</td>
+<td>Design approved, Day 72</td>
 </tr>
 <tr>
-<td><code>grid(row, column)</code></td>
-<td>In a table. The best choice for most apps</td>
+<td><strong>3. Implementation</strong></td>
+<td>Build it</td>
+<td>Source code</td>
+<td>Core working, Day 75</td>
+</tr>
+<tr>
+<td><strong>4. Testing</strong></td>
+<td>Does it do what we promised?</td>
+<td>Completed test plan, bug list</td>
+<td>Feature freeze, Day 76</td>
+</tr>
+<tr>
+<td><strong>5. Deployment</strong></td>
+<td>Can the client use it?</td>
+<td>User guide, delivery</td>
+<td>Client tries it, Day 78</td>
+</tr>
+<tr>
+<td><strong>6. Maintenance</strong></td>
+<td>What needs to be fixed or added?</td>
+<td>New versions</td>
+<td>Reflection, Day 79</td>
 </tr>
 </tbody>
 </table></div>
-<div class="note">
-<p><strong>Do not mix</strong></p>
-<p>Using <code>pack()</code> and <code>grid()</code> in the same window makes the program freeze or crash. Choose one.</p>
-</div>
-<pre class="py ide" data-name="grid_demo.py">from tkinter import Tk, Label, Button, Entry
-
-window = Tk()
-window.title("Set a course")
-window.config(padx=20, pady=20)
-
-Label(window, text="Place").grid(row=0, column=0)
-Entry(window, width=20).grid(row=0, column=1)
-Label(window, text="Year").grid(row=1, column=0)
-Entry(window, width=20).grid(row=1, column=1)
-Button(window, text="Go").grid(row=2, column=0, columnspan=2, pady=10)
-
-window.mainloop()
-</pre>
-<ul>
-<li><code>columnspan=2</code> lets a widget cover two columns.</li>
-<li><code>padx</code> and <code>pady</code> add space.</li>
-<li><code>sticky="w"</code> pulls a widget to the west side of its cell.</li>
-</ul>
-<div class="project">
-<h3>Today's project: the TARDIS distance converter</h3>
-<p>Type miles, press the button, and see kilometres. One mile is 1.60934 km.</p>
-</div>
-<figure>
-<img src="../../assets/img/converter.png" alt="A small window with an entry box for miles, the answer in kilometres, a unit menu and a Convert button" width="340">
-<figcaption>A finished converter, with the first level-up</figcaption>
-</figure>
-
-<ol>
-<li>Place the widgets from your sketch with <code>grid()</code>.</li>
-<li>Write <code>convert()</code>: read the entry, calculate, and show the answer to 2 decimals.</li>
-<li>If the entry is empty or has letters, show a friendly message in the window, not a crash in the Run panel.</li>
-<li>Pressing <strong>Enter</strong> should work as well as the button: <code>window.bind("&lt;Return&gt;", lambda event: convert())</code>.</li>
-</ol>
-<p><code>lambda</code> makes a small function with no name, in one line. <code>bind</code> sends information about the event to your function, and this lambda accepts it and ignores it.</p>
-<p><strong>Level up</strong></p>
-<ul>
-<li>Let the user choose the conversion, with radio buttons or an <code>OptionMenu</code>: miles to km, pounds to kg, Fahrenheit to Celsius.</li>
-<li>A second button swaps the direction.</li>
-<li>Put the conversions in a dictionary, so that a new one needs one line.</li>
-</ul>
-<h2>Test</h2>
+<p>In the <strong>waterfall</strong> approach, a team finishes each phase before it starts the next. That suits work where changes are very expensive, such as software for a spacecraft. In <strong>agile</strong> approaches, the team goes through all the phases in short cycles called sprints, and shows the client something that works every week or two. You will do something in between: plan first, then build in small steps and show them.</p>
+<p>A mistake found in analysis costs a conversation. The same mistake found after delivery may cost a rewrite.</p>
+<h2>Your final project</h2>
+<p>Read <a href="final-project.html">the final project</a> together, with the rubric. In short: build a program that solves a real problem for a real client, alone or with one partner, and document each phase.</p>
+<h2>Find your project</h2>
+<p>Write <strong>three</strong> ideas, each in this form: "<strong>Who</strong> needs a way to <strong>do what</strong> because <strong>why</strong>."</p>
+<blockquote>
+<p>Nick Fury needs a way to send every hero on the same number of missions, because he now keeps count on paper in the middle of a crisis.</p>
+</blockquote>
+<p>That idea comes from the Marvel world, and it is the example for this whole unit. <strong>Your</strong> client is a real person: a coach, a parent, a teacher, a club, a younger student or a shop owner.</p>
+<p>Then check each one:</p>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Input</th>
-<th>Expected</th>
-<th>Pass?</th>
+<th>Check</th>
+<th>Yes or no</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1</td>
-<td>1.61</td>
+<td>Can I talk to this person this week?</td>
 <td></td>
 </tr>
 <tr>
-<td>26.2</td>
-<td>42.16</td>
+<td>Could a tiny version work in two periods?</td>
 <td></td>
 </tr>
 <tr>
-<td>0</td>
-<td>0.00</td>
+<td>Does it use at least three things from this course?</td>
 <td></td>
 </tr>
 <tr>
-<td>(empty)</td>
-<td>Friendly message</td>
-<td></td>
-</tr>
-<tr>
-<td>ten</td>
-<td>Friendly message</td>
-<td></td>
-</tr>
-<tr>
-<td>-5</td>
-<td>You decide. Write down why</td>
+<td>Would they really use it?</td>
 <td></td>
 </tr>
 </tbody>
 </table></div>
 <h2>Exit ticket</h2>
-<p>Hand in your sketch with the row and column numbers on it, and one thing you changed while coding.</p>
+<p>Hand in your best idea in the form above, with the name or role of your client.</p>
 <details>
-<summary>Nothing appears in your window, and there is no error. What did you probably forget?</summary>
-<p>The layout call. A widget that was created but never packed or gridded does not show.</p>
+<summary>Which phase comes first, and why can't you skip it?</summary>
+<p>Analysis. If you do not know what the client needs, you may build an excellent program that nobody wants.</p>
 </details>
 <section class="handin">
 <h2>Hand in today</h2>
-<p>Your sketch with the row and column numbers, and your <code>converter.py</code>.</p>
-<pre class="py run" data-name="My hand-in" data-save="day-70"># Day 70: Laying out a converter with grid
-# Name: 
-
-</pre>
-<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
-</section>
-<section class="quest">
-<h2>Side quest: Doctor Who</h2>
-<p>Add a second converter below the first, using the next rows of the grid. It changes Earth years into years on a planet of your choice, at a rate that you invent.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p>Your best idea in the form "Who needs a way to do what because why", with the name or role of your client.</p>
 </section>
 <section class="new">
 <h2>New today</h2>
 <dl>
-<div><dt>layout manager</dt><dd>The way Tkinter decides where widgets go. There are three: pack, place and grid.</dd></div>
-<div><dt><code>.grid(row=0, column=1)</code></dt><dd>Puts a widget in a cell of an invisible table.</dd></div>
-<div><dt><code>.place(x=, y=)</code></dt><dd>Puts a widget at an exact position.</dd></div>
-<div><dt><code>lambda</code></dt><dd>Makes a small function with no name, in one line.</dd></div>
-<div><dt><code>.bind()</code></dt><dd>Connects an event, such as the Enter key, to a function.</dd></div>
+<div><dt>software development life cycle</dt><dd>The phases that a program goes through: analysis, design, implementation, testing, deployment and maintenance.</dd></div>
+<div><dt>client</dt><dd>The person who has the problem, and who will use your program.</dd></div>
+<div><dt>milestone</dt><dd>A point in a project where something has to be finished and shown.</dd></div>
+<div><dt>waterfall</dt><dd>A way of working where each phase is finished before the next one starts.</dd></div>
+<div><dt>agile</dt><dd>A way of working in short cycles. The client sees something that works every week or two.</dd></div>
+<div><dt>sprint</dt><dd>One short cycle of agile work.</dd></div>
 </dl>
 </section>
 </article>
@@ -175,15 +142,15 @@ window.mainloop()
 <section>
 <h2>Today's 75 minutes</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>15 min</b> Lesson</li>
-<li><b>45 min</b> Project</li>
-<li><b>5 min</b> Exit ticket</li>
+<li><b>10 min</b> Hand in and warm-up</li>
+<li><b>25 min</b> Lesson</li>
+<li><b>30 min</b> Find your project</li>
+<li><b>10 min</b> Exit ticket</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B1" title="Define the scope and lifetime of variables">B1.4</a>, <a href="outline.html#B1" title="Describe different kinds of functions: with or without parameters, with or without a return value, recursive">B1.5</a>, <a href="outline.html#B1" title="Write expressions that use Boolean, comparison and arithmetic operators">B1.7</a>, <a href="outline.html#C1" title="Describe problems in terms of input, processing and output">C1.1</a>, <a href="outline.html#C2" title="Design algorithms that handle exceptions, such as division by zero">C2.4</a>, <a href="outline.html#C3" title="Design functions that meet given needs">C3.1</a>, <a href="outline.html#C3" title="Design user-friendly interfaces: console, web page or graphical">C3.4</a></p>
+<p><a href="outline.html#C1" title="Use different approaches to solve problems">C1.2</a>, <a href="outline.html#C1" title="Describe the main activities of software development and what each one delivers">C1.3</a>, <a href="outline.html#C1" title="Interpret schedules such as task calendars, Gantt charts and PERT charts">C1.4</a></p>
 </section>
 </aside>
 </main>

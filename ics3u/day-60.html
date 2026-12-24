@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 60 : Le jeu de la traversée : un projet de synthèse</title>
-<meta name="description" content="Jour 60 : Le jeu de la traversée : un projet de synthèse">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
+<title>Jour 60 : Lire et écrire des fichiers : le journal de bord du TARDIS</title>
+<meta name="description" content="Jour 60 : Lire et écrire des fichiers : le journal de bord du TARDIS">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body data-root="../" data-base="../" data-day="60" data-world="arcade">
+<body data-root="../" data-base="../" data-day="60" data-world="who">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 60</p>
-<h1>Le jeu de la traversée : un projet de synthèse</h1>
-<p class="lore">Pourquoi la tortue a-t-elle traversé la route? Pour atteindre le niveau 2.</p>
+<h1>Lire et écrire des fichiers : le journal de bord du TARDIS</h1>
+<p class="lore">Un fichier est une petite machine à voyager dans le temps. Ce que ton programme écrit aujourd'hui, il pourra le lire la semaine prochaine.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,57 +20,153 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Travailler à partir d'un cahier des charges, sans se faire donner les étapes</li>
-<li>Créer et retirer beaucoup d'objets en mouvement</li>
-<li>Estimer le temps que prend ton propre travail</li>
+<li>Ouvrir un fichier texte, le lire, y écrire et y ajouter du texte</li>
+<li>Expliquer ce que sont un chemin relatif et un chemin absolu</li>
+<li>Conserver un nombre entre deux exécutions d'un programme</li>
 </ul>
 </section>
 
-<h2>Le cahier des charges</h2>
-<p>La dernière borne de ta salle d'arcade est un jeu de traversée : une tortue doit traverser une route achalandée.</p>
-<ol>
-<li>La personne qui joue déplace la tortue vers le <strong>haut</strong> seulement, avec la flèche du haut.</li>
-<li>Des voitures apparaissent à des hauteurs aléatoires du côté droit et roulent vers la gauche.</li>
-<li>Quand la tortue atteint le haut, elle retourne en bas, le <strong>niveau</strong> augmente, et les voitures vont plus vite.</li>
-<li>Quand une voiture frappe la tortue, le jeu s'arrête et affiche « PARTIE TERMINÉE ».</li>
-<li>Le niveau actuel est affiché dans le coin supérieur gauche.</li>
-</ol>
-<p>C'est le cœur du <a href="assignment-6.html">travail 6 : un jeu d'arcade</a>. Tu peux construire ce jeu, ou utiliser les mêmes habiletés pour en concevoir un autre. Lis le travail maintenant.</p>
-<h2>Le plan (20 minutes)</h2>
-<ol>
-<li>Dessine un diagramme UML pour chaque classe. La plupart des gens ont <code>Personnage</code>, <code>Circulation</code> et <code>TableauPointage</code>.</li>
-<li>Pour chaque classe, décide : est-ce une tortue, ou a-t-elle des tortues?</li>
-<li>Écris ta liste de petites tâches, dans l'ordre.</li>
-<li>Note une durée à côté de chaque tâche. Plus tard, écris la durée réelle à côté. Presque tout le monde estime trop court, même les gens du métier.</li>
-</ol>
-<p>Montre ton plan à ton enseignante ou à ton enseignant avant de coder.</p>
-<h2>Les parties délicates</h2>
-<p><strong>Pas trop de voitures.</strong> Si tu crées une voiture à chaque image, la route est pleine après deux secondes. Lance un dé, et ajoute une voiture seulement si tu obtiens 1 :</p>
-<pre class="py">def creer_voiture(self):
-    if random.randint(1, 6) == 1:
-        # construis une voiture et ajoute-la à self.voitures
-</pre>
-<p><strong>Frapper une voiture.</strong> La voiture est étirée à 40 de large et 20 de haut. Une <code>distance()</code> de moins de 20 est un test raisonnable.</p>
-<p><strong>Les voitures qui sont sorties.</strong> Elles restent dans la liste pour toujours et ralentissent le jeu. Retire-les, mais <strong>ne retire jamais d'éléments d'une liste pendant que tu la parcours</strong>. Parcours une copie, <code>for voiture in self.voitures[:]</code>, ou réutilise la voiture en la renvoyant du côté droit.</p>
-<figure>
-<img src="../assets/img/crossing-fr.png" alt="Une tortue noire au bas d'une fenêtre blanche, des voitures de couleur qui traversent et le niveau dans le coin" width="400">
-<figcaption>Le cœur du jeu. Le tien devrait être plus beau.</figcaption>
-</figure>
+<h2>Mise en train</h2>
+<p>Ferme Pixel Python, puis ouvre-le de nouveau. Qu'est-il arrivé à ton meilleur pointage? Quelle partie de l'ordinateur le gardait, et où faudrait-il le mettre pour qu'il survive?</p>
+<p>Le Docteur a le même problème : des siècles de voyages à bord du TARDIS, et rien d'écrit nulle part. Dans cette unité, tes programmes apprennent à se souvenir.</p>
+<h2>Ouvrir, utiliser, fermer</h2>
+<pre class="py run">with open("journal.txt", "w", encoding="utf-8") as fichier:    # w = écrire, efface ce qu'il y avait
+    fichier.write("Londres, 1963\n")
+    fichier.write("Pompéi, 79\n")
 
-<h2>À la fin de la période</h2>
-<p>Tu devrais avoir une tortue qui monte et des voitures qui roulent. Tu as deux périodes de travail pour le reste.</p>
+with open("journal.txt", "a", encoding="utf-8") as fichier:    # a = ajouter à la fin
+    fichier.write("Mars, 2059\n")
+
+with open("journal.txt", encoding="utf-8") as fichier:         # pas de lettre = lire
+    contenu = fichier.read()
+print(contenu)
+</pre>
+<details class="result"><summary>Afficher la sortie</summary>
+<pre class="out">Londres, 1963
+Pompéi, 79
+Mars, 2059
+</pre>
+</details>
+<p>Un <strong>fichier</strong> (<em>file</em>) est un ensemble de données qui porte un nom et qui reste dans le stockage. Il est encore là quand le programme est terminé et que l'ordinateur est éteint.</p>
+<p><code>open()</code> (« ouvrir ») est une fonction qui ouvre un fichier. Elle a besoin du nom du fichier et d'une lettre pour le <strong>mode</strong> : ce que tu comptes faire avec le fichier. <code>with</code> veut dire « avec », et <code>as fichier</code> donne au fichier ouvert un nom que tu utilises dans le bloc. <code>fichier.write()</code> (« écrire ») met une chaîne dans le fichier, et <code>fichier.read()</code> (« lire ») renvoie tout le contenu du fichier dans une seule chaîne.</p>
+<p><code>with</code> ferme le fichier pour toi à la fin du bloc, même s'il y a une erreur. Un fichier resté ouvert peut perdre des données ou être bloqué pour les autres programmes.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Ce qu'il fait</th>
+<th>Si le fichier n'existe pas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"r"</code> (<em>read</em>, par défaut)</td>
+<td>Lit</td>
+<td><code>FileNotFoundError</code></td>
+</tr>
+<tr>
+<td><code>"w"</code> (<em>write</em>)</td>
+<td>Écrit, et <strong>efface ce qu'il y avait</strong></td>
+<td>Le crée</td>
+</tr>
+<tr>
+<td><code>"a"</code> (<em>append</em>)</td>
+<td>Ajoute à la fin</td>
+<td>Le crée</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un fichier contient seulement du <strong>texte</strong>. Transforme les nombres en chaînes pour les écrire, et de nouveau en <code>int</code> quand tu les lis. <code>\n</code> termine une ligne, parce que <code>write()</code> ne le fait pas pour toi.</p>
+<div class="note">
+<p><strong>Les accents</strong></p>
+<p><code>encoding="utf-8"</code> dit à Python comment ranger les lettres accentuées dans le fichier. <em>Encoding</em> veut dire « encodage ». Sans lui, un « é » écrit sur un ordinateur peut devenir « Ã© » sur un autre. Mets-le dans chaque <code>open()</code>.</p>
+</div>
+<h2>Ligne par ligne</h2>
+<pre class="py run">with open("equipage.txt", "w", encoding="utf-8") as fichier:
+    fichier.write("Rose\nMartha\nDonna\n")
+
+with open("equipage.txt", encoding="utf-8") as fichier:
+    lignes = fichier.readlines()
+print(lignes)
+
+equipage = []
+for ligne in lignes:
+    equipage.append(ligne.strip())      # strip enlève le \n
+print(equipage)
+</pre>
+<details class="result"><summary>Afficher la sortie</summary>
+<pre class="out">['Rose\n', 'Martha\n', 'Donna\n']
+['Rose', 'Martha', 'Donna']
+</pre>
+</details>
+<p><code>readlines()</code> (« lire les lignes ») renvoie une liste qui contient une chaîne par ligne. <code>strip()</code> est une méthode des chaînes qui enlève les espaces et les <code>\n</code> aux deux bouts.</p>
+<h2>Où est mon fichier?</h2>
+<ul>
+<li>Un <strong>chemin relatif</strong> part du dossier où se trouve ton programme : <code>"journal.txt"</code>, <code>"donnees/equipage.txt"</code>. <code>..</code> veut dire « un dossier plus haut ».</li>
+<li>Un <strong>chemin absolu</strong> part du sommet du disque : <code>"C:/Users/sam/Documents/ICS3U/journal.txt"</code>.</li>
+</ul>
+<p>Utilise des chemins relatifs. Ton programme fonctionnera encore sur un autre ordinateur. Python accepte aussi <code>/</code> sous Windows.</p>
+<h2>Si le fichier n'est pas là</h2>
+<p>La première fois qu'un programme s'exécute, son fichier n'existe pas encore. Cette fonction compte les voyages du TARDIS, et elle ne plante pas le premier jour.</p>
+<pre class="py run">def charger_voyages():
+    """Renvoie le nombre de voyages enregistré, ou 0 s'il n'y en a pas."""
+    try:
+        with open("voyages.txt", encoding="utf-8") as fichier:
+            return int(fichier.read())
+    except FileNotFoundError:
+        return 0
+    except ValueError:
+        return 0
+
+print(charger_voyages())
+</pre>
+<details class="result"><summary>Afficher la sortie</summary>
+<pre class="out">0
+</pre>
+</details>
+<p><code>FileNotFoundError</code> veut dire « erreur : fichier introuvable ». Le deuxième <code>except</code> sert quand le fichier existe, mais ne contient pas un nombre.</p>
+<h2>Exercices</h2>
+<p>Fais ces exercices dans PyCharm, pour voir les fichiers. (Sur cette page, les fichiers disparaissent après chaque exécution.)</p>
+<p><strong>1. Le journal de bord.</strong> Demande où et quand le TARDIS s'est posé, et ajoute une ligne à <code>journal.txt</code>. Exécute le programme trois fois, puis regarde le fichier.</p>
+<p><strong>2. Le meilleur pointage.</strong> Donne à Pixel Python ou à ton jeu d'arcade un meilleur pointage qui survit. Suis le modèle de <code>charger_voyages()</code>. Écris dans le fichier seulement si le meilleur pointage a été battu.</p>
+<p><strong>3. Le compteur de lignes.</strong> Demande le nom d'un fichier, et affiche son nombre de lignes, de mots et de caractères. Essaie-le sur ton journal de bord. Prévois le cas où le fichier n'existe pas.</p>
+<p><strong>4. Deux voyageurs du temps.</strong> Crée deux fichiers d'années, une année par ligne : les années que le Docteur a visitées, et celles que River a visitées. Affiche les années qui sont dans les deux fichiers.</p>
+<h2>Billet de sortie</h2>
+<p>Tu ouvres un fichier avec <code>"w"</code> seulement pour le regarder. Que vient-il de se passer?</p>
 <details>
-<summary>Que se passe-t-il si on retire des éléments d'une liste pendant qu'on la parcourt?</summary>
-<p>Le reste de la liste se décale vers la gauche, alors la boucle saute l'élément qui suit chaque élément retiré.</p>
+<summary>Quel matériel participe quand un programme écrit un fichier?</summary>
+<p>Le processeur exécute l'instruction, le texte attend dans la mémoire vive, et le disque de stockage le conserve.</p>
 </details>
 <section class="handin">
 <h2>À remettre aujourd'hui</h2>
-<p>Ton plan : les diagrammes UML, la liste des tâches et tes estimations de temps.</p>
-<pre class="py run" data-name="Ma remise du jour" data-save="jour-60"># Jour 60 : Le jeu de la traversée : un projet de synthèse
+<p>Ton programme du journal de bord (exercice 1) et le fichier <code>journal.txt</code> qu'il a créé.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-60"># Jour 60 : Lire et écrire des fichiers : le journal de bord du TARDIS
 # Nom : 
 
 </pre>
 <p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
+<section class="quest">
+<h2>Quête secondaire : Doctor Who</h2>
+<p>Compte les régénérations. Chaque fois que le programme s'exécute, il lit un nombre dans <code>regeneration.txt</code>, lui ajoute 1, enregistre le nouveau nombre et affiche « Régénération numéro 3 ». La première exécution affiche 1.</p>
+<p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
+</section>
+<section class="new">
+<h2>Nouveau aujourd'hui</h2>
+<dl>
+<div><dt>fichier (<em>file</em>)</dt><dd>Des données qui portent un nom et qui restent dans le stockage. Elles sont encore là quand le programme est terminé et que l'ordinateur est éteint.</dd></div>
+<div><dt><code>open()</code></dt><dd>Une fonction qui ouvre un fichier. Elle a besoin du nom du fichier et d'un mode.</dd></div>
+<div><dt>mode</dt><dd>Ce que tu comptes faire avec le fichier : <code>"r"</code> lit, <code>"w"</code> écrit par-dessus, <code>"a"</code> ajoute à la fin.</dd></div>
+<div><dt><code>with ... as fichier:</code></dt><dd>Ouvre le fichier, lui donne le nom <code>fichier</code> dans le bloc, et le ferme à la fin du bloc.</dd></div>
+<div><dt><code>encoding="utf-8"</code></dt><dd>Dit à Python comment ranger les lettres accentuées. Mets-le dans chaque <code>open()</code>.</dd></div>
+<div><dt><code>.write()</code></dt><dd>Met une chaîne dans le fichier. Elle n'ajoute pas de saut de ligne, alors termine la chaîne par <code>\n</code>.</dd></div>
+<div><dt><code>.read()</code></dt><dd>Renvoie tout le fichier dans une seule chaîne.</dd></div>
+<div><dt><code>.readlines()</code></dt><dd>Renvoie le fichier sous la forme d'une liste, avec une chaîne par ligne.</dd></div>
+<div><dt><code>.strip()</code></dt><dd>Une méthode des chaînes qui enlève les espaces et les <code>\n</code> aux deux bouts.</dd></div>
+<div><dt>chemin relatif</dt><dd>L'endroit où se trouve un fichier, à partir du dossier de ton programme.</dd></div>
+<div><dt>chemin absolu</dt><dd>L'endroit où se trouve un fichier, à partir du sommet du disque.</dd></div>
+<div><dt>FileNotFoundError</dt><dd>L'exception levée quand on ouvre un fichier qui n'existe pas.</dd></div>
+</dl>
 </section>
 </article>
 
@@ -78,15 +174,15 @@
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Lecture du cahier des charges</li>
-<li><b>20 min</b> Le plan</li>
-<li><b>40 min</b> Construction</li>
-<li><b>5 min</b> Bilan</li>
+<li><b>10 min</b> Remise et mise en train</li>
+<li><b>25 min</b> Leçon</li>
+<li><b>35 min</b> Exercices</li>
+<li><b>5 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#B2" title="Expliquer des algorithmes qui permettent de lire ou de modifier les éléments d&#x27;un tableau à une dimension">B2.2</a>, <a href="outline.html#C1" title="Utiliser différentes approches pour résoudre des problèmes">C1.2</a>, <a href="outline.html#C1" title="Présenter à l&#x27;oral comme à l&#x27;écrit les produits livrables en utilisant les termes justes en français">C1.6</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Modéliser un problème de programmation en utilisant diverses techniques (organigramme, UML, diagramme de flux, pseudocode)">C3.2</a>, <a href="outline.html#C3" title="Développer des programmes en utilisant des modules préalablement conçus et des fonctions prédéfinies">C3.5</a></p>
+<p><a href="outline.html#A1" title="Expliquer la relation fonctionnelle entre un langage de programmation et les composants essentiels d&#x27;un ordinateur">A1.4</a>, <a href="outline.html#A2" title="Répertorier les fichiers d&#x27;un programme en utilisant les fonctions du système d&#x27;exploitation">A2.1</a>, <a href="outline.html#A2" title="Utiliser les services du réseau local pour faciliter la gestion et la sauvegarde des fichiers lors du développement d&#x27;un programme">A2.4</a>, <a href="outline.html#B2" title="Expliquer des algorithmes qui permettent de traiter l&#x27;information entrée par une utilisatrice ou un utilisateur et d&#x27;afficher le résultat à l&#x27;écran">B2.4</a>, <a href="outline.html#C2" title="Concevoir des algorithmes traitant des exceptions (division par zéro, racine carrée d&#x27;un nombre négatif)">C2.4</a>, <a href="outline.html#C3" title="Développer des programmes en utilisant des modules préalablement conçus et des fonctions prédéfinies">C3.5</a></p>
 </section>
 </aside>
 </main>

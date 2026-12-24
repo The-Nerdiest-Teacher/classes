@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 73: A password keeper</title>
-<meta name="description" content="Day 73: A password keeper">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
+<title>Day 73: Build day 1: a skeleton that runs</title>
+<meta name="description" content="Day 73: Build day 1: a skeleton that runs">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Bangers&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
-<body data-root="../" data-base="../../" data-day="73" data-world="who">
+<body data-root="../" data-base="../../" data-day="73" data-world="marvel">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Day 73</p>
-<h1>A password keeper</h1>
-<p class="lore">A sonic screwdriver opens almost any lock. Your passwords should be harder than that.</p>
+<h1>Build day 1: a skeleton that runs</h1>
+<p class="lore">The Mark I suit was built in a cave from scraps, and it flew. Version one only has to run.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,69 +20,54 @@
 <section class="goals">
 <h2>By the end of this period</h2>
 <ul>
-<li>Save the contents of a form to a file</li>
-<li>Ask for confirmation with a message box</li>
-<li>Explain why real passwords need encryption</li>
+<li>Create every file, class and method as a stub</li>
+<li>Keep safe copies of working versions</li>
 </ul>
 </section>
 
-<h2>Warm-up</h2>
-<p>A sonic screwdriver opens almost any lock in the universe. A weak password is a lock like that. On Day 8, you learned that every account needs a different password. How do people really store theirs? Rank these from safest to worst: a sticky note at home, a notes app, a password manager, the same password everywhere.</p>
-<h2>Pop-ups</h2>
-<pre class="py ide" data-name="popup.py">from tkinter import Tk, messagebox
+<h2>Stand-up</h2>
+<p>Every build day starts with a stand-up, as in Unit 5. In one minute, each person says what they finished, what they are doing today and what is in their way.</p>
+<h2>Mini-lesson: skeleton first</h2>
+<p>The Mark I suit was built in a cave, from scraps, and it flew. Version one only has to run.</p>
+<p>Write every class and method from your UML, with a docstring and <code>pass</code>. A method that exists but does nothing yet is called a <strong>stub</strong>. The program does nothing, but it <strong>runs</strong>. From now on, it should never stop running for more than a few minutes.</p>
+<pre class="py run" data-name="A skeleton">class Roster:
+    """Keeps track of heroes and how many missions each one has done."""
+    def __init__(self):
+        self.heroes = {}
 
-window = Tk()
-window.withdraw()     # hide the empty main window for this demo
-messagebox.showinfo(title="TARDIS", message="We have landed.")
-answer = messagebox.askokcancel(title="TARDIS", message="Open the doors?")
-print(answer)         # True for OK, False for Cancel
-window.destroy()
+    def add(self, name):
+        """Add a hero with 0 missions."""
+        self.heroes[name] = 0
+
+    def next_hero(self):
+        """Return the name of the hero with the fewest missions."""
+        pass
+
+roster = Roster()
+roster.add("Thor")
+print(roster.heroes)
+print(roster.next_hero())
 </pre>
-<p><code>withdraw()</code> hides a window without closing it. <code>messagebox</code> has to be imported by name, since it is a separate module inside <code>tkinter</code>. <code>showinfo()</code> shows a message with an OK button. <code>askokcancel()</code> asks a question, and returns <code>True</code> for OK and <code>False</code> for Cancel. <code>destroy()</code> closes the window.</p>
-<div class="project">
-<h3>Today's project: password keeper</h3>
-<p>A form with website, username and password. It can invent a strong password, copy it, and save everything to a file.</p>
-</div>
-<figure>
-<img src="../../assets/img/keeper.png" alt="A form with fields for website, username and password, and buttons Generate, Save and Find" width="460">
-<figcaption>With the Find button that you will add tomorrow</figcaption>
-</figure>
-
-<div class="note">
-<p><strong>Practice data only</strong></p>
-<p>This program writes passwords as plain text, and anyone who opens the file can read them. Real password managers <strong>encrypt</strong> the file: they scramble it so that only someone with the main password can read it. Never type a password that you really use. Invent accounts, such as the user <code>the_doctor</code> on <code>tardis.example</code>.</p>
-</div>
-<ol>
-<li>Lay out the form with <code>grid()</code>. Let the long boxes use <code>columnspan=2</code>.</li>
-<li><strong>Generate:</strong> use your code from Day 21 as a function that <strong>returns</strong> a password. Put it in the box with <code>password_entry.insert(0, password)</code>. Clear the box first with <code>delete(0, "end")</code>.</li>
-<li>Copy it to the clipboard: <code>window.clipboard_clear()</code> and then <code>window.clipboard_append(password)</code>.</li>
-<li><strong>Save:</strong> if a field is empty, show a warning. Otherwise, ask for confirmation, then append <code>website | username | password</code> to <code>data.txt</code>.</li>
-<li>After saving, clear the website and the password, and put the cursor in the first box with <code>focus()</code>.</li>
-</ol>
-<h2>Test it</h2>
-<p>What happens if you save an entry with <code>|</code> in the password? If you save the same website twice? Write down the answers. They are the reasons for tomorrow's change.</p>
-<h2>Exit ticket</h2>
-<p>Why does the program ask before saving? Name an app that asks too often. What do people do then?</p>
-<details>
-<summary>Why is a text file a poor place for real passwords?</summary>
-<p>Any person or program with access to the file can read it. An encrypted file is useless without the main password.</p>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">{'Thor': 0}
+None
+</pre>
 </details>
+<p>Then fill in one method at a time, from the core outward.</p>
+<h2>Version control, the simple way</h2>
+<p>At the end of each day, zip the project folder as <code>project_day73.zip</code> and put it in <code>archive</code>, and also in your cloud folder. Keeping every version like this is called <strong>version control</strong>. Professionals use a tool called <strong>Git</strong> for this. It stores each version with a note about what changed.</p>
+<h2>By the end of today</h2>
+<p>All of the files exist, <code>main.py</code> runs, and at least one method really works.</p>
 <section class="handin">
 <h2>Hand in today</h2>
-<p>Your password keeper as it is right now, and your two answers from "Test it".</p>
-<pre class="py run" data-name="My hand-in" data-save="day-73"># Day 73: A password keeper
-# Name: 
-
-</pre>
-<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+<p>Your project folder as <code>project_day73.zip</code>. The program must run.</p>
 </section>
 <section class="new">
 <h2>New today</h2>
 <dl>
-<div><dt><code>messagebox.showinfo()</code></dt><dd>Shows a pop-up message with an OK button.</dd></div>
-<div><dt><code>messagebox.askokcancel()</code></dt><dd>Shows a pop-up question. It returns <code>True</code> for OK and <code>False</code> for Cancel.</dd></div>
-<div><dt><code>.destroy()</code></dt><dd>Closes a window.</dd></div>
-<div><dt>encrypt</dt><dd>To scramble data so that only someone with the key can read it.</dd></div>
+<div><dt>skeleton</dt><dd>A program with every file, class and method in place, but almost nothing inside them yet.</dd></div>
+<div><dt>stub</dt><dd>A method that exists but does nothing yet. Its body is <code>pass</code>.</dd></div>
+<div><dt>version control</dt><dd>Keeping every version of a project, with a note about what changed.</dd></div>
 </dl>
 </section>
 </article>
@@ -91,15 +76,15 @@ window.destroy()
 <section>
 <h2>Today's 75 minutes</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>15 min</b> Lesson</li>
-<li><b>45 min</b> Project</li>
-<li><b>5 min</b> Exit ticket</li>
+<li><b>5 min</b> Stand-up</li>
+<li><b>10 min</b> Mini-lesson: skeleton first</li>
+<li><b>55 min</b> Build</li>
+<li><b>5 min</b> Commit to a copy</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#A2" title="Describe viruses and other malware, their life cycle and the known countermeasures">A2.3</a>, <a href="outline.html#B2" title="Explain algorithms that process what a user enters and display the result">B2.4</a>, <a href="outline.html#C2" title="Design algorithms that handle exceptions, such as division by zero">C2.4</a>, <a href="outline.html#C3" title="Design user-friendly interfaces: console, web page or graphical">C3.4</a>, <a href="outline.html#C3" title="Develop programs with ready-made modules and built-in functions">C3.5</a></p>
+<p><a href="outline.html#A2" title="Follow a systematic procedure to back up files">A2.2</a>, <a href="outline.html#B3" title="Apply rules for layout, comments and names so that a program can be maintained and documented">B3.6</a>, <a href="outline.html#C1" title="Use different approaches to solve problems">C1.2</a>, <a href="outline.html#C3" title="Apply modularity: functions that avoid repeated code, classes, and code split into files">C3.3</a>, <a href="outline.html#C3" title="Develop programs with ready-made modules and built-in functions">C3.5</a></p>
 </section>
 </aside>
 </main>

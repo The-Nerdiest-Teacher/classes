@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 51 : Écrire tes propres classes</title>
-<meta name="description" content="Jour 51 : Écrire tes propres classes">
+<title>Jour 51 : Les événements : dessiner avec le clavier, et une course de tortues</title>
+<meta name="description" content="Jour 51 : Les événements : dessiner avec le clavier, et une course de tortues">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="51" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 51</p>
-<h1>Écrire tes propres classes</h1>
-<p class="lore">Un nouvel adversaire entre en scène. Aujourd'hui, tu conçois ta propre sorte de personnage de jeu, avec ses statistiques et ses mouvements.</p>
+<h1>Les événements : dessiner avec le clavier, et une course de tortues</h1>
+<p class="lore">Une manette ne fait rien tant que personne ne la bouge. Les jeux attendent les événements, puis réagissent.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,113 +20,90 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Définir une classe avec des attributs et des méthodes</li>
-<li>Expliquer <strong>init</strong> et self</li>
-<li>Représenter une classe par un diagramme UML</li>
+<li>Faire réagir un programme aux touches du clavier</li>
+<li>Passer une fonction en argument</li>
+<li>Garder plusieurs objets d'une même classe, chacun avec son propre état</li>
 </ul>
 </section>
 
 <h2>Mise en train</h2>
-<p>Un jeu contient 50 ennemis. Chacun a un nom, des points de vie et une position. Comment les stockerais-tu avec ce que tu savais le mois dernier? Qu'est-ce qui deviendrait compliqué?</p>
-<h2>Ta première classe</h2>
-<pre class="py run">class Joueur:
-    def __init__(self, nom, vies=3):
-        self.nom = nom
-        self.vies = vies
-        self.pointage = 0
+<p>Jusqu'ici, tes programmes posent une question et attendent. Un jeu d'arcade ne peut pas attendre. Nomme trois choses qu'un jeu doit remarquer à tout moment.</p>
+<h2>Écouter les événements</h2>
+<p>Un <strong>événement</strong> (<em>event</em>) est quelque chose qui se produit : une touche enfoncée, un clic, une minuterie. Sur une borne d'arcade, pousser la manette et appuyer sur le bouton de tir sont des événements. Tu dis à l'écran quelle fonction appeler quand l'événement se produit.</p>
+<pre class="py ide" data-name="une_touche.py">from turtle import Turtle, Screen
 
-    def ramasser_piece(self):
-        self.pointage += 10
+blip = Turtle()
+ecran = Screen()
 
-    def encaisser_coup(self):
-        self.vies -= 1
-        if self.vies == 0:
-            print(f"{self.nom} est hors jeu avec {self.pointage} points")
+def avancer():
+    blip.forward(10)
 
-un = Joueur("Ada")
-deux = Joueur("Linus", 1)
-
-un.ramasser_piece()
-un.ramasser_piece()
-deux.ramasser_piece()
-deux.encaisser_coup()
-print(un.nom, un.pointage, un.vies)
+ecran.listen()                      # commence à surveiller le clavier
+ecran.onkey(avancer, "space")       # pas de parenthèses après le nom!
+ecran.exitonclick()
 </pre>
-<details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">Linus est hors jeu avec 10 points
-Ada 20 3
-</pre>
-</details>
-<ul>
-<li>Les noms de classes s'écrivent avec <strong>une majuscule à chaque mot</strong>, sans tiret bas : <code>Joueur</code>, <code>CarteJetons</code>.</li>
-<li><code>__init__</code> (deux tirets bas de chaque côté) est le <strong>constructeur</strong>. Il s'exécute tout seul chaque fois que tu construis un objet, et il prépare les attributs. <em>Init</em> est l'abréviation d'<em>initialize</em>, « initialiser ».</li>
-<li><code>self</code> veut dire « soi-même » : c'est l'objet dont on parle. Dans <code>un.ramasser_piece()</code>, <code>self</code> est <code>un</code>. Python le fournit pour toi, alors tu ne l'écris pas entre les parenthèses de l'appel.</li>
-<li><code>self.pointage</code> appartient à l'objet et dure aussi longtemps que lui. Un simple <code>pointage</code> dans une méthode disparaîtrait à la fin de la méthode.</li>
-</ul>
-<h2>UML</h2>
-<p>Un <strong>diagramme de classe UML</strong> est une boîte en trois parties : le nom, les attributs et les méthodes.</p>
-<pre class="out">+------------------------+
-| Joueur                 |
-+------------------------+
-| nom: str               |
-| vies: int              |
-| pointage: int          |
-+------------------------+
-| ramasser_piece()       |
-| encaisser_coup()       |
-+------------------------+
-</pre>
-<p>Il permet de planifier un programme ou de l'expliquer, sans montrer de code.</p>
-<h2>Afficher un objet</h2>
-<p>Une borne d'arcade affiche le tableau de ses meilleurs résultats. Pourtant, si tu affiches un objet, <code>print(un)</code> montre quelque chose comme <code>&lt;__main__.Joueur object at 0x7f...&gt;</code>. Ajoute une méthode nommée <code>__str__</code> pour choisir ce qui s'affiche :</p>
-<pre class="py run">class Course:
-    def __init__(self, pilote, secondes):
-        self.pilote = pilote
-        self.secondes = secondes
-
-    def __str__(self):
-        return f"{self.pilote} ({self.secondes // 60}:{self.secondes % 60:02})"
-
-meilleurs_temps = [Course("ACE", 215), Course("ZED", 187)]
-for course in meilleurs_temps:
-    print(course)
-</pre>
-<details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">ACE (3:35)
-ZED (3:07)
-</pre>
-</details>
-<p>Chaque <code>Course</code> est une ligne du tableau des meilleurs temps d'un jeu de course. <code>:02</code> affiche les secondes sur deux chiffres, pour que 7 secondes s'écrive <code>07</code>.</p>
-<h2>Exercices</h2>
-<p><strong>1. La carte de jetons.</strong> Les gens chargent des jetons sur une carte et les dépensent aux machines. Écris <code>CarteJetons</code>, avec un nom et un solde, et les méthodes <code>ajouter(jetons)</code> et <code>jouer(prix)</code>. Une partie qui coûte plus que le solde est refusée. Montre d'abord ton diagramme UML.</p>
-<p><strong>2. La boîte de collision.</strong> Dans un jeu, le rectangle invisible qui entoure un personnage et qui sert à détecter les collisions s'appelle une boîte de collision (<em>hitbox</em>). Écris <code>BoiteCollision(largeur, hauteur)</code> avec <code>aire()</code>, <code>perimetre()</code> et <code>est_carree()</code>, qui renvoient toutes une valeur.</p>
-<p><strong>3. Corrige-la.</strong> Cette classe contient trois erreurs.</p>
-<pre class="py run" data-name="Une classe brisée">class Robot:
-    def __init__(self, nom):
-        nom = nom
-        self.mouvements = []
-
-    def apprendre(mouvement):
-        self.mouvements.append(mouvement)
-
-    def montrer(self):
-        print(f"{self.nom} sait faire : {mouvements}")
-
-bolt = Robot("Bolt")
-bolt.apprendre("sauter")
-bolt.montrer()
-</pre>
-<p><strong>4. L'animal virtuel.</strong> Dans les années 1990, des millions de personnes transportaient un animal virtuel sur un porte-clés. Crée un animal virtuel qui a de la faim, de la joie et de l'énergie, et les méthodes <code>nourrir()</code>, <code>jouer()</code> et <code>dormir()</code>. Chaque méthode modifie au moins deux attributs. Fais-le vivre dans une boucle jusqu'à ce qu'il ait trop faim.</p>
-<h2>Billet de sortie</h2>
-<p>Que représente <code>self</code> dans <code>deux.encaisser_coup()</code>?</p>
+<p><em>Listen</em> veut dire « écouter », et <em>on key</em>, « à la touche ». <code>"space"</code> est le nom de la barre d'espacement.</p>
+<div class="note">
+<p><strong>Pourquoi pas de parenthèses?</strong></p>
+<p><code>avancer()</code> exécute la fonction tout de suite et donne son résultat. <code>avancer</code> donne la fonction elle-même, pour que l'écran puisse l'exécuter plus tard. Une fonction qui reçoit une autre fonction en argument s'appelle une <strong>fonction d'ordre supérieur</strong> (<em>higher-order function</em>).</p>
+</div>
+<p><code>onkey</code> réagit une fois par touche enfoncée. <code>onkeypress</code> continue de réagir tant que la touche reste enfoncée.</p>
+<h2>Exercice : l'ardoise à dessin</h2>
+<p>Fabrique une ardoise à dessin : <strong>W</strong> pour avancer, <strong>S</strong> pour reculer, <strong>A</strong> pour tourner à gauche, <strong>D</strong> pour tourner à droite, <strong>C</strong> pour effacer et revenir au centre. Utilise des lettres minuscules dans <code>onkeypress</code>.</p>
 <details>
-<summary>Tu crées deux objets à partir d'une même classe et tu modifies un attribut du premier. Le second change-t-il?</summary>
-<p>Non. Chaque objet a sa propre copie des attributs préparés dans <strong>init</strong>.</p>
+<summary>Indice</summary>
+<p>Pour tourner de 10 degrés vers la gauche, utilise <code>blip.left(10)</code>. Pour effacer, cherche ce que font <code>clear()</code>, <code>penup()</code>, <code>home()</code> et <code>pendown()</code>.</p>
+</details>
+<div class="project">
+<h3>Projet du jour : le derby des tortues</h3>
+<p>Les vieilles salles d'arcade avaient des machines de derby, où de petits chevaux mécaniques couraient sur une piste et où chaque personne choisissait un gagnant. Dans la tienne, six tortues de six couleurs traversent l'écran. La personne qui joue choisit d'abord une couleur.</p>
+</div>
+<figure>
+<img src="../assets/img/race.png" alt="Six tortues de couleur au milieu d'une course vers le côté droit de la fenêtre" width="460">
+<figcaption>Six objets, une seule classe</figcaption>
+</figure>
+
+<pre class="py ide" data-name="course.py">import random
+from turtle import Turtle, Screen
+
+ecran = Screen()
+ecran.setup(width=500, height=400)
+choix = ecran.textinput("Choisis la gagnante", "Quelle tortue va gagner? Entre une couleur en anglais : ")
+COULEURS = ["red", "orange", "gold", "green", "blue", "purple"]
+
+coureuses = []
+for i in range(6):
+    coureuse = Turtle(shape="turtle")
+    coureuse.penup()
+    coureuse.color(COULEURS[i])
+    # envoie-la à sa place de départ : x = -230, et un y différent pour chaque i
+    coureuses.append(coureuse)
+
+# tant que personne n'a gagné :
+#     pour chaque coureuse de la liste :
+#         avance d'une distance aléatoire de 0 à 10
+#         si son x dépasse 230, elle gagne
+
+ecran.exitonclick()
+</pre>
+<p><code>textinput</code> ouvre une petite fenêtre qui pose une question et renvoie la réponse sous forme de chaîne. Les noms de couleurs de la tortue sont en anglais : <em>red</em> (rouge), <em>orange</em>, <em>gold</em> (or), <em>green</em> (vert), <em>blue</em> (bleu), <em>purple</em> (violet).</p>
+<p>Chaque coureuse a les mêmes méthodes, mais sa propre couleur et sa propre position. C'est l'<strong>état</strong> (<em>state</em>) de l'objet.</p>
+<p><strong>Pour aller plus loin</strong></p>
+<ul>
+<li>Dessine une ligne d'arrivée.</li>
+<li>Donne aux tortues des vitesses maximales différentes, mais garde-les secrètes.</li>
+<li>Fais 100 courses sans fenêtre et compte les victoires. La course est-elle juste? La première tortue de la liste avance en premier. Est-ce que ça compte?</li>
+</ul>
+<h2>Billet de sortie</h2>
+<p>Qu'est-ce qui ne va pas dans <code>ecran.onkey(avancer(), "space")</code>?</p>
+<details>
+<summary>Dans la course, comment le programme sait-il quelle tortue a gagné?</summary>
+<p>La variable de boucle coureuse est l'objet qui a franchi la ligne, alors coureuse.pencolor() donne sa couleur.</p>
 </details>
 <section class="handin">
 <h2>À remettre aujourd'hui</h2>
-<p>Ta classe <code>CarteJetons</code> et son diagramme UML. Une photo du diagramme convient.</p>
-<pre class="py run" data-name="Ma remise du jour" data-save="jour-51"># Jour 51 : Écrire tes propres classes
+<p>Ton derby des tortues, <code>course.py</code>.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-51"># Jour 51 : Les événements : dessiner avec le clavier, et une course de tortues
 # Nom : 
 
 </pre>
@@ -134,18 +111,18 @@ bolt.montrer()
 </section>
 <section class="quest">
 <h2>Quête secondaire : Arcade rétro</h2>
-<p>Écris une classe <code>Combattant</code> avec un nom, 100 points de vie et une méthode <code>frapper(degats)</code> qui réduit les points de vie. Crée deux objets, et fais-les échanger des coups jusqu'à ce que l'un des deux arrive à 0.</p>
+<p>Ajoute une touche à ton ardoise à dessin. La barre d'espacement lève le crayon s'il est baissé, et le baisse s'il est levé. Il te faut une variable pour retenir l'état.</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt><code>class Joueur:</code></dt><dd>Commence la définition de ta propre classe.</dd></div>
-<div><dt><code>__init__</code></dt><dd>La méthode qui s'exécute toute seule quand un objet est construit. Elle prépare les attributs. On l'appelle le constructeur.</dd></div>
-<div><dt><code>self</code></dt><dd>Dans une classe, l'objet sur lequel la méthode travaille. <code>self.nom</code> est le nom de cet objet-là.</dd></div>
-<div><dt><code>self.pointage = 0</code></dt><dd>Crée un attribut et lui donne une première valeur.</dd></div>
-<div><dt><code>__str__</code></dt><dd>Une méthode qui renvoie la chaîne à montrer quand on affiche l'objet avec <code>print()</code>.</dd></div>
-<div><dt>diagramme de classe UML</dt><dd>Une boîte en trois parties : le nom de la classe, ses attributs et ses méthodes.</dd></div>
+<div><dt>événement (<em>event</em>)</dt><dd>Quelque chose qui se produit pendant qu'un programme s'exécute, comme une touche enfoncée ou un clic de souris.</dd></div>
+<div><dt><code>.listen()</code></dt><dd>Dit à l'écran de commencer à surveiller le clavier.</dd></div>
+<div><dt><code>.onkey(avancer, "Up")</code></dt><dd>Dit : « quand la touche flèche du haut est enfoncée, appelle la fonction <code>avancer</code> ». Le nom de la fonction n'a pas de parenthèses, parce que tu la donnes sans l'appeler.</dd></div>
+<div><dt>fonction d'ordre supérieur</dt><dd>Une fonction qui reçoit une autre fonction en argument.</dd></div>
+<div><dt><code>.textinput()</code></dt><dd>Ouvre une petite boîte qui demande à la personne de taper quelque chose.</dd></div>
+<div><dt>état (<em>state</em>)</dt><dd>Ce qu'un programme retient de la situation actuelle, par exemple si le crayon est levé.</dd></div>
 </dl>
 </section>
 </article>
@@ -155,14 +132,14 @@ bolt.montrer()
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
 <li><b>10 min</b> Mise en train</li>
-<li><b>25 min</b> Leçon</li>
-<li><b>30 min</b> Exercices</li>
+<li><b>20 min</b> Leçon</li>
+<li><b>35 min</b> Projet</li>
 <li><b>10 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#B3" title="Appliquer des règles de mise en page, de rédaction (commentaires) et de nomenclature au programme afin d&#x27;en assurer la maintenance et la documentation">B3.6</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Modéliser un problème de programmation en utilisant diverses techniques (organigramme, UML, diagramme de flux, pseudocode)">C3.2</a>, <a href="outline.html#C3" title="Appliquer le principe de modularisation au développement de programmes (fonctions, classes, plusieurs fichiers)">C3.3</a></p>
+<p><a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#B2" title="Expliquer des algorithmes qui permettent de lire ou de modifier les éléments d&#x27;un tableau à une dimension">B2.2</a>, <a href="outline.html#B2" title="Expliquer le fonctionnement des structures de contrôle (séquentielle, décisionnelle et itérative) d&#x27;un programme">B2.3</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a></p>
 </section>
 </aside>
 </main>

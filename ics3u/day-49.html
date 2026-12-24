@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 49 : De l&#x27;art d&#x27;arcade avec des nombres aléatoires</title>
-<meta name="description" content="Jour 49 : De l&#x27;art d&#x27;arcade avec des nombres aléatoires">
+<title>Jour 49 : Écrire tes propres classes</title>
+<meta name="description" content="Jour 49 : Écrire tes propres classes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="49" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 49</p>
-<h1>De l&#x27;art d&#x27;arcade avec des nombres aléatoires</h1>
-<p class="lore">Certains des premiers écrans d'arcade ne pouvaient tracer que des lignes, sans aucune forme pleine. Avec des lignes et des nombres aléatoires, on peut quand même faire de l'art.</p>
+<h1>Écrire tes propres classes</h1>
+<p class="lore">Un nouvel adversaire entre en scène. Aujourd'hui, tu conçois ta propre sorte de personnage de jeu, avec ses statistiques et ses mouvements.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,76 +20,113 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Utiliser des tuples pour des valeurs qui vont ensemble</li>
-<li>Créer des couleurs aléatoires en RVB</li>
-<li>Créer de l'art avec des boucles et des choix au hasard</li>
+<li>Définir une classe avec des attributs et des méthodes</li>
+<li>Expliquer <strong>init</strong> et self</li>
+<li>Représenter une classe par un diagramme UML</li>
 </ul>
 </section>
 
 <h2>Mise en train</h2>
-<p>Fais la trace de ce code dans ta tête. Quelle forme obtient-on?</p>
-<pre class="py">for i in range(36):
-    blip.forward(10)
-    blip.right(10)
+<p>Un jeu contient 50 ennemis. Chacun a un nom, des points de vie et une position. Comment les stockerais-tu avec ce que tu savais le mois dernier? Qu'est-ce qui deviendrait compliqué?</p>
+<h2>Ta première classe</h2>
+<pre class="py run">class Joueur:
+    def __init__(self, nom, vies=3):
+        self.nom = nom
+        self.vies = vies
+        self.pointage = 0
+
+    def ramasser_piece(self):
+        self.pointage += 10
+
+    def encaisser_coup(self):
+        self.vies -= 1
+        if self.vies == 0:
+            print(f"{self.nom} est hors jeu avec {self.pointage} points")
+
+un = Joueur("Ada")
+deux = Joueur("Linus", 1)
+
+un.ramasser_piece()
+un.ramasser_piece()
+deux.ramasser_piece()
+deux.encaisser_coup()
+print(un.nom, un.pointage, un.vies)
 </pre>
-<h2>Les tuples</h2>
-<p>Un <strong>tuple</strong> ressemble à une liste écrite entre parenthèses. On le lit de la même façon, mais on ne peut pas le modifier.</p>
-<pre class="py run">point = (3, 5)
-print(point[0])
-x, y = point          # décompose le tuple en deux variables
-print(x + y)
-point[0] = 9
+<details class="result"><summary>Afficher la sortie</summary>
+<pre class="out">Linus est hors jeu avec 10 points
+Ada 20 3
 </pre>
-<p>Utilise un tuple pour des valeurs qui doivent rester ensemble, comme les coordonnées d'un vaisseau ou une couleur. Utilise une liste si des éléments seront ajoutés ou modifiés, comme dans un tableau des meilleurs pointages.</p>
-<h2>Les couleurs sont des nombres</h2>
-<p>Au jour 6, tu as vu qu'une couleur tient dans trois octets : le rouge, le vert et le bleu, de 0 à 255. C'est le système <strong>RVB</strong> (<em>RGB</em> en anglais, pour <em>red, green, blue</em>). La tortue accepte un tuple de trois nombres une fois que tu as écrit <code>colormode(255)</code>.</p>
-<pre class="py ide" data-name="marche_aleatoire.py">import random
-import turtle
-
-turtle.colormode(255)
-blip = turtle.Turtle()
-blip.pensize(12)
-blip.speed("fastest")
-
-def couleur_aleatoire():
-    """Renvoie un tuple (rouge, vert, bleu) choisi au hasard."""
-    r = random.randint(0, 255)
-    v = random.randint(0, 255)
-    b = random.randint(0, 255)
-    return (r, v, b)
-
-for pas in range(200):
-    blip.color(couleur_aleatoire())
-    blip.forward(30)
-    blip.setheading(random.choice([0, 90, 180, 270]))
-
-turtle.Screen().exitonclick()
+</details>
+<ul>
+<li>Les noms de classes s'écrivent avec <strong>une majuscule à chaque mot</strong>, sans tiret bas : <code>Joueur</code>, <code>CarteJetons</code>.</li>
+<li><code>__init__</code> (deux tirets bas de chaque côté) est le <strong>constructeur</strong>. Il s'exécute tout seul chaque fois que tu construis un objet, et il prépare les attributs. <em>Init</em> est l'abréviation d'<em>initialize</em>, « initialiser ».</li>
+<li><code>self</code> veut dire « soi-même » : c'est l'objet dont on parle. Dans <code>un.ramasser_piece()</code>, <code>self</code> est <code>un</code>. Python le fournit pour toi, alors tu ne l'écris pas entre les parenthèses de l'appel.</li>
+<li><code>self.pointage</code> appartient à l'objet et dure aussi longtemps que lui. Un simple <code>pointage</code> dans une méthode disparaîtrait à la fin de la méthode.</li>
+</ul>
+<h2>UML</h2>
+<p>Un <strong>diagramme de classe UML</strong> est une boîte en trois parties : le nom, les attributs et les méthodes.</p>
+<pre class="out">+------------------------+
+| Joueur                 |
++------------------------+
+| nom: str               |
+| vies: int              |
+| pointage: int          |
++------------------------+
+| ramasser_piece()       |
+| encaisser_coup()       |
++------------------------+
 </pre>
-<p><code>pensize</code> règle l'épaisseur du trait, <code>speed</code>, la vitesse du dessin, et <code>setheading</code> oriente la tortue : 0 pointe vers la droite et 90, vers le haut.</p>
-<p>C'est une <strong>marche aléatoire</strong> (<em>random walk</em>). Dans un jeu de labyrinthe, un ennemi qui choisit une nouvelle direction au hasard à chaque coin fait une marche aléatoire. Les scientifiques s'en servent pour modéliser les molécules d'un gaz, les animaux qui cherchent de la nourriture et le cours des actions en bourse.</p>
-<div class="note">
-<p><strong>Deux façons d'importer</strong></p>
-<p>Avec <code>import turtle</code>, tu écris <code>turtle.Turtle()</code>. Avec <code>from turtle import Turtle</code>, tu écris <code>Turtle()</code>. N'utilise pas <code>from turtle import *</code>, parce qu'on ne peut alors plus savoir d'où vient un nom.</p>
-</div>
+<p>Il permet de planifier un programme ou de l'expliquer, sans montrer de code.</p>
+<h2>Afficher un objet</h2>
+<p>Une borne d'arcade affiche le tableau de ses meilleurs résultats. Pourtant, si tu affiches un objet, <code>print(un)</code> montre quelque chose comme <code>&lt;__main__.Joueur object at 0x7f...&gt;</code>. Ajoute une méthode nommée <code>__str__</code> pour choisir ce qui s'affiche :</p>
+<pre class="py run">class Course:
+    def __init__(self, pilote, secondes):
+        self.pilote = pilote
+        self.secondes = secondes
+
+    def __str__(self):
+        return f"{self.pilote} ({self.secondes // 60}:{self.secondes % 60:02})"
+
+meilleurs_temps = [Course("ACE", 215), Course("ZED", 187)]
+for course in meilleurs_temps:
+    print(course)
+</pre>
+<details class="result"><summary>Afficher la sortie</summary>
+<pre class="out">ACE (3:35)
+ZED (3:07)
+</pre>
+</details>
+<p>Chaque <code>Course</code> est une ligne du tableau des meilleurs temps d'un jeu de course. <code>:02</code> affiche les secondes sur deux chiffres, pour que 7 secondes s'écrive <code>07</code>.</p>
 <h2>Exercices</h2>
-<p><strong>1. La rosace.</strong> Dessine des cercles de rayon 100, en tournant un peu après chacun, jusqu'à ce que tu sois de retour au départ. Utilise des couleurs aléatoires. Si tu tournes de 5 degrés chaque fois, combien de cercles faut-il?</p>
-<figure>
-<img src="../assets/img/spirograph.png" alt="Un anneau fait de 72 cercles qui se chevauchent, de couleurs aléatoires" width="380">
-<figcaption>Exercice 1, avec une rotation de 5 degrés</figcaption>
-</figure>
+<p><strong>1. La carte de jetons.</strong> Les gens chargent des jetons sur une carte et les dépensent aux machines. Écris <code>CarteJetons</code>, avec un nom et un solde, et les méthodes <code>ajouter(jetons)</code> et <code>jouer(prix)</code>. Une partie qui coûte plus que le solde est refusée. Montre d'abord ton diagramme UML.</p>
+<p><strong>2. La boîte de collision.</strong> Dans un jeu, le rectangle invisible qui entoure un personnage et qui sert à détecter les collisions s'appelle une boîte de collision (<em>hitbox</em>). Écris <code>BoiteCollision(largeur, hauteur)</code> avec <code>aire()</code>, <code>perimetre()</code> et <code>est_carree()</code>, qui renvoient toutes une valeur.</p>
+<p><strong>3. Corrige-la.</strong> Cette classe contient trois erreurs.</p>
+<pre class="py run" data-name="Une classe brisée">class Robot:
+    def __init__(self, nom):
+        nom = nom
+        self.mouvements = []
 
-<p><strong>2. Le champ d'étoiles.</strong> Tout jeu de tir dans l'espace a besoin d'un décor. Sur un écran sombre, dessine 80 étoiles de taille aléatoire à des positions aléatoires. Cherche ce que font <code>dot()</code> et <code>bgcolor()</code>.</p>
-<p><strong>3. Ton œuvre.</strong> Conçois le dessin qui ornera le côté d'une borne d'arcade. Il doit utiliser une fonction, une boucle et au moins un choix au hasard. Donne un titre à ton jeu.</p>
+    def apprendre(mouvement):
+        self.mouvements.append(mouvement)
+
+    def montrer(self):
+        print(f"{self.nom} sait faire : {mouvements}")
+
+bolt = Robot("Bolt")
+bolt.apprendre("sauter")
+bolt.montrer()
+</pre>
+<p><strong>4. L'animal virtuel.</strong> Dans les années 1990, des millions de personnes transportaient un animal virtuel sur un porte-clés. Crée un animal virtuel qui a de la faim, de la joie et de l'énergie, et les méthodes <code>nourrir()</code>, <code>jouer()</code> et <code>dormir()</code>. Chaque méthode modifie au moins deux attributs. Fais-le vivre dans une boucle jusqu'à ce qu'il ait trop faim.</p>
 <h2>Billet de sortie</h2>
-<p>Nomme une chose que tu stockerais dans un tuple et une chose que tu stockerais dans une liste. Pourquoi?</p>
+<p>Que représente <code>self</code> dans <code>deux.encaisser_coup()</code>?</p>
 <details>
-<summary>Pourquoi une marche aléatoire est-elle différente chaque fois, alors que le code est le même?</summary>
-<p>Chaque exécution part d'une graine différente, alors les choix au hasard diffèrent. Si tu appelles d'abord random.seed(1), tu obtiens le même dessin chaque fois.</p>
+<summary>Tu crées deux objets à partir d'une même classe et tu modifies un attribut du premier. Le second change-t-il?</summary>
+<p>Non. Chaque objet a sa propre copie des attributs préparés dans <strong>init</strong>.</p>
 </details>
 <section class="handin">
 <h2>À remettre aujourd'hui</h2>
-<p>Ton dessin de borne d'arcade (exercice 3), avec le titre de ton jeu dans un commentaire au début.</p>
-<pre class="py run" data-name="Ma remise du jour" data-save="jour-49"># Jour 49 : De l&#x27;art d&#x27;arcade avec des nombres aléatoires
+<p>Ta classe <code>CarteJetons</code> et son diagramme UML. Une photo du diagramme convient.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-49"># Jour 49 : Écrire tes propres classes
 # Nom : 
 
 </pre>
@@ -97,19 +134,18 @@ turtle.Screen().exitonclick()
 </section>
 <section class="quest">
 <h2>Quête secondaire : Arcade rétro</h2>
-<p>Dessine un astéroïde pour un jeu de tir : une forme fermée de 8 à 12 côtés, dont chaque côté a une longueur aléatoire de 20 à 50.</p>
+<p>Écris une classe <code>Combattant</code> avec un nom, 100 points de vie et une méthode <code>frapper(degats)</code> qui réduit les points de vie. Crée deux objets, et fais-les échanger des coups jusqu'à ce que l'un des deux arrive à 0.</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>tuple</dt><dd>Des valeurs entre parenthèses, comme <code>(255, 0, 0)</code>. Il fonctionne comme une liste qu'on ne peut pas modifier.</dd></div>
-<div><dt>couleur RVB (<em>RGB</em>)</dt><dd>Une couleur faite de trois nombres de 0 à 255 : la quantité de rouge, de vert et de bleu.</dd></div>
-<div><dt><code>colormode(255)</code></dt><dd>Dit à l'écran de la tortue d'accepter les couleurs RVB.</dd></div>
-<div><dt><code>.pensize()</code></dt><dd>Règle l'épaisseur du trait.</dd></div>
-<div><dt><code>.speed()</code></dt><dd>Règle la vitesse du dessin. <code>"fastest"</code> est la plus rapide.</dd></div>
-<div><dt><code>.setheading()</code></dt><dd>Oriente la tortue : 0 pointe vers la droite, 90 vers le haut.</dd></div>
-<div><dt>marche aléatoire (<em>random walk</em>)</dt><dd>Un trajet fait de pas dans des directions choisies au hasard.</dd></div>
+<div><dt><code>class Joueur:</code></dt><dd>Commence la définition de ta propre classe.</dd></div>
+<div><dt><code>__init__</code></dt><dd>La méthode qui s'exécute toute seule quand un objet est construit. Elle prépare les attributs. On l'appelle le constructeur.</dd></div>
+<div><dt><code>self</code></dt><dd>Dans une classe, l'objet sur lequel la méthode travaille. <code>self.nom</code> est le nom de cet objet-là.</dd></div>
+<div><dt><code>self.pointage = 0</code></dt><dd>Crée un attribut et lui donne une première valeur.</dd></div>
+<div><dt><code>__str__</code></dt><dd>Une méthode qui renvoie la chaîne à montrer quand on affiche l'objet avec <code>print()</code>.</dd></div>
+<div><dt>diagramme de classe UML</dt><dd>Une boîte en trois parties : le nom de la classe, ses attributs et ses méthodes.</dd></div>
 </dl>
 </section>
 </article>
@@ -119,14 +155,14 @@ turtle.Screen().exitonclick()
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
 <li><b>10 min</b> Mise en train</li>
-<li><b>20 min</b> Leçon</li>
-<li><b>35 min</b> Exercices</li>
-<li><b>10 min</b> Présentation et billet de sortie</li>
+<li><b>25 min</b> Leçon</li>
+<li><b>30 min</b> Exercices</li>
+<li><b>10 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B1" title="Décrire les types de données primitifs définis par un langage de programmation donné">B1.1</a>, <a href="outline.html#B1" title="Décrire la représentation interne (code binaire, code ASCII, Unicode) de divers types de données">B1.2</a>, <a href="outline.html#B1" title="Définir les termes suivants : valeur littérale, constante et variable">B1.3</a>, <a href="outline.html#B2" title="Expliquer le fonctionnement des structures de contrôle (séquentielle, décisionnelle et itérative) d&#x27;un programme">B2.3</a>, <a href="outline.html#C3" title="Développer des programmes en utilisant des modules préalablement conçus et des fonctions prédéfinies">C3.5</a></p>
+<p><a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#B3" title="Appliquer des règles de mise en page, de rédaction (commentaires) et de nomenclature au programme afin d&#x27;en assurer la maintenance et la documentation">B3.6</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Modéliser un problème de programmation en utilisant diverses techniques (organigramme, UML, diagramme de flux, pseudocode)">C3.2</a>, <a href="outline.html#C3" title="Appliquer le principe de modularisation au développement de programmes (fonctions, classes, plusieurs fichiers)">C3.3</a></p>
 </section>
 </aside>
 </main>

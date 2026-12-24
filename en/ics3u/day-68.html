@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 68: Comprehensions: loops in one line</title>
-<meta name="description" content="Day 68: Comprehensions: loops in one line">
+<title>Day 68: Work period: finish your tool for the TARDIS</title>
+<meta name="description" content="Day 68: Work period: finish your tool for the TARDIS">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body data-root="../" data-base="../../" data-day="68" data-world="who">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Day 68</p>
-<h1>Comprehensions: loops in one line</h1>
-<p class="lore">The TARDIS gets there in one jump. A comprehension does a whole loop in one line.</p>
+<h1>Work period: finish your tool for the TARDIS</h1>
+<p class="lore">Allons-y! Last day to finish your app.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,157 +20,27 @@
 <section class="goals">
 <h2>By the end of this period</h2>
 <ul>
-<li>Turn a building loop into a list comprehension</li>
-<li>Filter with a condition</li>
-<li>Build dictionaries the same way</li>
+<li>Finish the required features of Assignment 7</li>
+<li>Test with a real user</li>
 </ul>
 </section>
 
-<h2>Warm-up</h2>
-<p>The TARDIS always lands one year late. Write a loop that makes a new list where every year in <code>[1963, 1989, 2005]</code> has gone up by 1. How many lines did you need?</p>
-<h2>List comprehensions</h2>
-<p>The pattern "make an empty list, loop, append" is so common that Python has a short form, called a <strong>list comprehension</strong>.</p>
-<pre class="py run">years = [1963, 1989, 2005]
-
-later = []
-for year in years:
-    later.append(year + 1)
-
-shorter = [year + 1 for year in years]
-print(later, shorter)
-</pre>
-<details class="result"><summary>Show the output</summary>
-<pre class="out">[1964, 1990, 2006] [1964, 1990, 2006]
-</pre>
-</details>
-<p>Read it as: <em>new item</em>, <strong>for</strong> each <em>item</em>, <strong>in</strong> <em>list</em>. Add an <code>if</code> to filter:</p>
-<pre class="py run">crew = ["Rose", "Martha", "Donna", "Amy", "Clara", "Bill"]
-short_names = [name for name in crew if len(name) &lt; 5]
-shouted = [name.upper() for name in crew if len(name) &gt; 4]
-print(short_names)
-print(shouted)
-print([n * n for n in range(1, 6)])
-print([letter for letter in "Gallifrey" if letter in "aeiouAEIOU"])
-</pre>
-<details class="result"><summary>Show the output</summary>
-<pre class="out">['Rose', 'Amy', 'Bill']
-['MARTHA', 'DONNA', 'CLARA']
-[1, 4, 9, 16, 25]
-['a', 'i', 'e']
-</pre>
-</details>
-<p><code>.upper()</code> is a string method that gives a copy in capital letters.</p>
-<p>You can replace some code you already wrote:</p>
-<div class="scroll"><table>
-<thead>
-<tr>
-<th>Before</th>
-<th>After</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Reading the crew from a file, four lines</td>
-<td><code>crew = [line.strip() for line in file]</code></td>
-</tr>
-<tr>
-<td>Counting the trips to the far future, four lines</td>
-<td><code>sum(1 for year in years if year &gt; 3000)</code></td>
-</tr>
-<tr>
-<td>Provinces still to learn</td>
-<td><code>[p for p in names if p not in found]</code></td>
-</tr>
-</tbody>
-</table></div>
-<h2>Dictionary comprehensions</h2>
-<pre class="py run">crew = ["Rose", "Amy", "Clara"]
-lengths = {name: len(name) for name in crew}
-print(lengths)
-
-trips = {"Rose": 27, "Amy": 33, "Clara": 4}
-veterans = {name: count for name, count in trips.items() if count &gt;= 10}
-print(veterans)
-</pre>
-<details class="result"><summary>Show the output</summary>
-<pre class="out">{'Rose': 4, 'Amy': 3, 'Clara': 5}
-{'Rose': 27, 'Amy': 33}
-</pre>
-</details>
-<div class="note">
-<p><strong>Short is not always better</strong></p>
-<p>If a comprehension does not fit on one line, or you have to read it twice, write the loop. People read code far more often than they write it.</p>
-</div>
-<h2>Practice</h2>
-<p><strong>1.</strong> The code of the TARDIS door is hidden in <code>[1, 1, 2, 3, 5, 8, 13, 21, 34, 55]</code>. Make a list of the squares, then a list of only the even numbers.</p>
-<p><strong>2.</strong> <code>temps_c = {"Earth": 15, "Mars": -60, "Skaro": 35, "Gallifrey": 20, "Moon": -20}</code>. Make the same dictionary in Fahrenheit: F = C × 9/5 + 32.</p>
-<p><strong>3.</strong> From the sentence "bow ties and fezzes are cool", make a dictionary with each word and its number of letters.</p>
-<p><strong>4.</strong> Rewrite the two travellers program of Day 64 using comprehensions.</p>
-<div class="project">
-<h3>Today's project: spell it on the radio</h3>
-<p>The soldiers who help the Doctor spell words on the radio with the NATO alphabet: Alfa, Bravo, Charlie. Pilots and call centres use it too. Ask for a word, and print a list of the code words for its letters.</p>
-</div>
-<pre class="file" data-name="nato.csv">letter,code
-A,Alfa
-B,Bravo
-C,Charlie
-D,Delta
-E,Echo
-F,Foxtrot
-G,Golf
-H,Hotel
-I,India
-J,Juliett
-K,Kilo
-L,Lima
-M,Mike
-N,November
-O,Oscar
-P,Papa
-Q,Quebec
-R,Romeo
-S,Sierra
-T,Tango
-U,Uniform
-V,Victor
-W,Whiskey
-X,X-ray
-Y,Yankee
-Z,Zulu
-</pre>
+<h2>Today</h2>
+<p>Allons-y! Finish <a href="assignment-7.html">Assignment 7: A tool for the TARDIS</a>. It is due at the start of Day 70.</p>
+<h2>Check that it lasts</h2>
 <ol>
-<li>Read the file, and use a dictionary comprehension to make <code>{"A": "Alfa", "B": "Bravo", ...}</code>.</li>
-<li>Use a list comprehension to turn the word into code words.</li>
-<li>If the user types a digit or a space, catch the <code>KeyError</code>, explain, and ask again.</li>
+<li>Start the app, add data and close it. Start again. Is the data still there?</li>
+<li>Delete the data file and start. Does it still open?</li>
+<li>Copy the whole folder somewhere else, and run it there. If it breaks, you used an absolute path.</li>
 </ol>
-<h2>Exit ticket</h2>
-<p>Write one line that makes a list of all multiples of 7 under 100.</p>
-<details>
-<summary>What is the difference between square brackets and curly brackets in a comprehension?</summary>
-<p>Square brackets build a list. Curly brackets with key: value build a dictionary.</p>
-</details>
+<h2>User test (last 20 minutes)</h2>
+<p>Give a partner one task, such as "Add your math homework for Friday." Do not help. Count the wrong clicks. Then ask: "What did you expect that button to do?"</p>
+<p>Fix the label or layout that caused the most trouble. It is often a two-word change.</p>
+<h2>Get ready for the test</h2>
+<p>Tomorrow's test covers Days 60 to 67. Use the <a href="review-unit-6.html">Unit 6 review</a>.</p>
 <section class="handin">
 <h2>Hand in today</h2>
-<p>Your radio alphabet program (today's project).</p>
-<pre class="py run" data-name="My hand-in" data-save="day-68"># Day 68: Comprehensions: loops in one line
-# Name: 
-
-</pre>
-<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
-</section>
-<section class="quest">
-<h2>Side quest: Doctor Who</h2>
-<p>The Daleks shout everything. Start with <code>orders = ["halt", "obey", "exterminate"]</code>. In one line each, make a list of the orders in capital letters with "!" on the end, and a list of the orders that have more than four letters.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
-</section>
-<section class="new">
-<h2>New today</h2>
-<dl>
-<div><dt>list comprehension</dt><dd>A list built in one line: <code>[year + 1 for year in years]</code>. Read it as "year plus 1, for each year in years".</dd></div>
-<div><dt>comprehension with <code>if</code></dt><dd>Keeps only some elements: <code>[name for name in crew if len(name) &lt; 5]</code>.</dd></div>
-<div><dt>dictionary comprehension</dt><dd>The same idea with keys and values: <code>{name: len(name) for name in crew}</code>.</dd></div>
-<div><dt><code>.upper()</code></dt><dd>A string method that gives a copy in capital letters.</dd></div>
-</dl>
+<p>Your user test notes: what the user did, and what you changed because of it.</p>
 </section>
 </article>
 
@@ -178,15 +48,15 @@ Z,Zulu
 <section>
 <h2>Today's 75 minutes</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>25 min</b> Lesson</li>
-<li><b>35 min</b> Practice</li>
-<li><b>5 min</b> Exit ticket</li>
+<li><b>5 min</b> Stand-up</li>
+<li><b>50 min</b> Work period</li>
+<li><b>15 min</b> User test</li>
+<li><b>5 min</b> Hand in or plan</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B2" title="Explain algorithms that read or change the elements of a one-dimensional array">B2.2</a>, <a href="outline.html#B3" title="Apply rules for layout, comments and names so that a program can be maintained and documented">B3.6</a>, <a href="outline.html#C2" title="Design data-processing algorithms, such as validating input and working with the elements of an array">C2.2</a>, <a href="outline.html#C2" title="Design nested control structures, including a sentinel value that ends a loop">C2.3</a></p>
+<p><a href="outline.html#B3" title="Explain the difference between logic errors, syntax errors and run-time errors">B3.1</a>, <a href="outline.html#B3" title="Correct logic errors, syntax errors and run-time errors">B3.3</a>, <a href="outline.html#B3" title="Choose a suitable set of values to test that a program is correct">B3.4</a>, <a href="outline.html#C1" title="Apply a test plan: scenarios, inputs, predicted results and comparison with the output">C1.5</a>, <a href="outline.html#C1" title="Present deliverables aloud and in writing, using the correct terms">C1.6</a>, <a href="outline.html#C3" title="Design user-friendly interfaces: console, web page or graphical">C3.4</a></p>
 </section>
 </aside>
 </main>

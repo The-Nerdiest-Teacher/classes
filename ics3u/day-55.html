@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 55 : Un jeu de serpent, partie 1 : un corps qui avance</title>
-<meta name="description" content="Jour 55 : Un jeu de serpent, partie 1 : un corps qui avance">
+<title>Jour 55 : Un jeu de raquettes, partie 2 : les collisions et le pointage</title>
+<meta name="description" content="Jour 55 : Un jeu de raquettes, partie 2 : les collisions et le pointage">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="55" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 55</p>
-<h1>Un jeu de serpent, partie 1 : un corps qui avance</h1>
-<p class="lore">Les premiers jeux de serpent sont apparus dans les salles d'arcade en 1976, bien avant de vivre dans tous les téléphones.</p>
+<h1>Un jeu de raquettes, partie 2 : les collisions et le pointage</h1>
+<p class="lore">Le premier côté à 11 gagne. Aujourd'hui, la balle apprend à rebondir sur une raquette, et l'écran apprend à compter les points.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,101 +20,52 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Décomposer un jeu en petits problèmes</li>
-<li>Animer avec tracer() et update()</li>
-<li>Placer une liste de tortues dans une classe</li>
+<li>Détecter un contact avec un objet allongé</li>
+<li>Trouver et corriger une erreur de logique en pensant aux cas limites</li>
+<li>Terminer un jeu pour deux personnes</li>
 </ul>
 </section>
 
-<h2>Le plan</h2>
-<p>Les jeux de serpent sont presque aussi vieux que les salles d'arcade : une ligne qui s'allonge chaque fois qu'elle mange, et qui ne doit jamais se toucher elle-même. Le tien s'appelle Pixel Python. Avant de coder, dresse la liste des problèmes à résoudre. La plupart des classes arrivent à ceux-ci :</p>
-<ol>
-<li>Créer le corps du serpent</li>
-<li>Le faire avancer</li>
-<li>Le diriger avec les touches</li>
-<li>Remarquer qu'il mange</li>
-<li>Compter les points</li>
-<li>Remarquer une collision avec un mur</li>
-<li>Remarquer une collision avec sa propre queue</li>
-</ol>
-<p>Aujourd'hui : de 1 à 3. Demain : de 4 à 7.</p>
-<h2>Une animation fluide</h2>
-<p>Par défaut, l'écran se redessine après chaque petit déplacement. Désactive ce comportement, et redessine une seule fois par image :</p>
-<pre class="py ide" data-name="main.py">from turtle import Screen
-import time
-from serpent import Serpent
-
-ecran = Screen()
-ecran.setup(width=600, height=600)
-ecran.bgcolor("midnight blue")
-ecran.title("Pixel Python")
-ecran.tracer(0)                 # arrête le dessin automatique
-
-serpent = Serpent()
-
-ecran.listen()
-ecran.onkey(serpent.haut, "Up")
-ecran.onkey(serpent.bas, "Down")
-ecran.onkey(serpent.gauche, "Left")
-ecran.onkey(serpent.droite, "Right")
-
-en_jeu = True
-while en_jeu:
-    ecran.update()              # dessine une image
-    time.sleep(0.1)             # 10 images par seconde
-    serpent.avancer()
-
-ecran.exitonclick()
+<h2>Mise en train</h2>
+<p>Fais un croquis de la raquette de droite à (350, 0). Elle mesure 100 de haut. La balle est à (330, 45). À quelle distance est-elle du centre de la raquette? La touche-t-elle? <code>distance()</code> mesure jusqu'au <strong>centre</strong>, alors elle ne suffit pas à elle seule.</p>
+<h2>Frapper une raquette</h2>
+<p>Combine deux conditions : la balle est près du centre de la raquette <strong>et</strong> assez loin sur le côté.</p>
+<pre class="py">if balle.distance(raquette_droite) &lt; 60 and balle.xcor() &gt; 325:
+    balle.rebond_x()
 </pre>
-<p>C'est une <strong>boucle de jeu</strong> (<em>game loop</em>) : dessiner, attendre, déplacer, recommencer. Tous les jeux en ont une. <code>"Up"</code>, <code>"Down"</code>, <code>"Left"</code> et <code>"Right"</code> sont les noms des touches fléchées : haut, bas, gauche et droite. <code>time.sleep(0.1)</code> met le programme en pause pendant un dixième de seconde.</p>
-<h2>Comment un serpent prend-il un virage?</h2>
-<p>Essaie avec quatre personnes debout en file. Si tout le monde tourne en même temps, la file se défait. Le truc est de commencer par la queue : <strong>le dernier segment va là où se trouve celui qui le précède</strong>, et ainsi de suite jusqu'à la tête. Ensuite, seule la tête avance.</p>
-<p>Avant, avec la tête à x = 0 : les positions 0, -20, -40. Après : 20, 0, -20.</p>
-<h2>Construis la classe Serpent</h2>
-<p>Une tortue de forme <code>"square"</code> (carré) mesure 20 unités sur 20, alors chaque pas est de 20.</p>
-<pre class="py ide" data-name="serpent.py">from turtle import Turtle
-
-DEPART = [(0, 0), (-20, 0), (-40, 0)]
-PAS = 20
-HAUT, BAS, GAUCHE, DROITE = 90, 270, 180, 0
-
-
-class Serpent:
-    def __init__(self):
-        self.segments = []
-        for position in DEPART:
-            self.ajouter_segment(position)
-        self.tete = self.segments[0]
-
-    def ajouter_segment(self, position):
-        """Crée un carré vert à cette position et l'ajoute au corps."""
-
-    def avancer(self):
-        """Déplace chaque segment, à partir de la queue, à la place de celui qui le précède.
-        Fait ensuite avancer la tête."""
-
-    def haut(self):
-        """Tourne vers le haut, sauf si le serpent va vers le bas."""
-</pre>
-<p>Écris <code>ajouter_segment</code> et teste-la : tu devrais voir trois carrés alignés. Écris ensuite <code>avancer</code>. Ajoute les quatre méthodes de direction en dernier.</p>
-<details>
-<summary>Indice</summary>
-<p>Compte à rebours avec <code>range(len(self.segments) - 1, 0, -1)</code>. Pour chaque <code>i</code>, le segment <code>i</code> va à la position du segment <code>i - 1</code>. Tu obtiens cette position avec <code>.position()</code>, qui renvoie un tuple.</p>
-</details>
+<p>Ajoute toi-même le côté gauche. Attention aux signes.</p>
 <div class="note">
-<p><strong>Pas de demi-tour</strong></p>
-<p>Un serpent ne peut pas passer directement de la droite à la gauche, puisqu'il foncerait dans son propre cou. Chaque méthode de direction doit d'abord vérifier <code>self.tete.heading()</code>.</p>
+<p><strong>La balle collante</strong></p>
+<p>Parfois, la balle reste collée à une raquette et tremble. Pourquoi? Après le rebond, l'image suivante la trouve encore tout près, alors elle rebondit de nouveau, dans un sens puis dans l'autre. La solution : faire rebondir la balle seulement quand elle se dirige <strong>vers</strong> cette raquette, avec <code>and balle.pas_x &gt; 0</code>.</p>
 </div>
-<h2>Avant de partir</h2>
-<p>Enregistre tout dans un dossier nommé <code>unite5_jeux/serpent</code>. Demain, il te faut un serpent qui tourne.</p>
+<h2>Rater la balle</h2>
+<p>Si <code>balle.xcor()</code> dépasse 390, le côté gauche marque un point. Sous -390, c'est le côté droit. Ensuite, la balle revient au centre et part vers le côté qui vient de marquer.</p>
+<p>Écris <code>recentrer()</code> dans <code>Balle</code> : elle va à (0, 0), reprend sa vitesse de départ, et appelle <code>rebond_x()</code>.</p>
+<h2>Le pointage</h2>
+<p>Écris une classe <code>TableauPointage</code>. Elle ressemble à celle de Pixel Python, mais avec deux pointages. Quelles lignes peux-tu réutiliser?</p>
+<h2>La vitesse</h2>
+<p>Rends le jeu plus difficile : à chaque coup de raquette, la balle va un peu plus vite. Garde un attribut <code>pause</code> qui commence à 0.03, et multiplie-le par 0.9 à chaque coup. Dans la boucle principale, utilise <code>time.sleep(balle.pause)</code>. Remets-le à sa valeur de départ quand la balle est ratée.</p>
+<figure>
+<img src="../assets/img/rally.png" alt="Neon Rally : une raquette cyan et une raquette magenta, une balle jaune et le pointage de 1 à 0" width="480">
+<figcaption>Deux classes que tu as écrites, et une que tu as réutilisée</figcaption>
+</figure>
+
+<h2>Pour aller plus loin</h2>
+<ul>
+<li>Le premier côté à 7 points gagne, avec un message.</li>
+<li>L'angle du rebond dépend de l'endroit où la balle frappe la raquette.</li>
+<li><strong>Contre l'ordinateur.</strong> La raquette de gauche suit la balle. Comment fais-tu pour qu'on puisse la battre?</li>
+</ul>
+<h2>Billet de sortie</h2>
+<p>Deux images avant un contact, la balle est à x = 318 et avance de 5. Écris x pour chacune des quatre images suivantes. À quelle image la balle rebondit-elle?</p>
 <details>
-<summary>Pourquoi déplacer les segments de la queue vers la tête, et non de la tête vers la queue?</summary>
-<p>Si on déplaçait la tête en premier, on perdrait l'ancienne position dont le deuxième segment a besoin. C'est la même raison que pour le décalage des éléments d'une liste, au jour 37.</p>
+<summary>Tu fais passer le pas de la balle de 5 à 40, et elle traverse la raquette. Pourquoi?</summary>
+<p>Le programme vérifie une seule fois par image. Avec de grands pas, la balle peut être devant la raquette à une image et derrière à la suivante, alors aucune vérification ne la trouve tout près.</p>
 </details>
 <section class="handin">
 <h2>À remettre aujourd'hui</h2>
-<p>Ton fichier <code>serpent.py</code> tel qu'il est en ce moment. Dis dans un commentaire lesquelles des trois parties fonctionnent.</p>
-<pre class="py run" data-name="Ma remise du jour" data-save="jour-55"># Jour 55 : Un jeu de serpent, partie 1 : un corps qui avance
+<p>Ton jeu de raquettes terminé : les quatre fichiers.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-55"># Jour 55 : Un jeu de raquettes, partie 2 : les collisions et le pointage
 # Nom : 
 
 </pre>
@@ -123,11 +74,7 @@ class Serpent:
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>boucle de jeu (<em>game loop</em>)</dt><dd>Une boucle <code>while</code> qui tourne pendant toute la partie : tout déplacer, vérifier les collisions, redessiner, recommencer.</dd></div>
-<div><dt><code>.tracer(0)</code></dt><dd>Désactive le dessin automatique de l'écran de la tortue.</dd></div>
-<div><dt><code>.update()</code></dt><dd>Redessine l'écran une fois. Avec <code>tracer(0)</code>, on obtient une animation fluide.</dd></div>
-<div><dt><code>time.sleep(0.1)</code></dt><dd>Met le programme en pause pendant un dixième de seconde.</dd></div>
-<div><dt>segment</dt><dd>Un carré du corps du serpent. Le corps est une liste de tortues.</dd></div>
+<div><dt>détection de collision</dt><dd>Vérifier si deux choses à l'écran se touchent.</dd></div>
 </dl>
 </section>
 </article>
@@ -136,15 +83,15 @@ class Serpent:
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Le plan</li>
+<li><b>10 min</b> Mise en train</li>
 <li><b>15 min</b> Leçon</li>
 <li><b>45 min</b> Construction</li>
-<li><b>5 min</b> Enregistrement</li>
+<li><b>5 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#B2" title="Expliquer des algorithmes qui permettent de lire ou de modifier les éléments d&#x27;un tableau à une dimension">B2.2</a>, <a href="outline.html#C1" title="Utiliser différentes approches pour résoudre des problèmes">C1.2</a>, <a href="outline.html#C2" title="Concevoir des algorithmes de traitement des données (validation des données entrées, manipulation des éléments d&#x27;un tableau)">C2.2</a>, <a href="outline.html#C2" title="Concevoir des imbrications de structures de contrôle (structures décisionnelles imbriquées, valeur sentinelle dans une structure itérative)">C2.3</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Appliquer le principe de modularisation au développement de programmes (fonctions, classes, plusieurs fichiers)">C3.3</a></p>
+<p><a href="outline.html#B2" title="Expliquer le fonctionnement des structures de contrôle (séquentielle, décisionnelle et itérative) d&#x27;un programme">B2.3</a>, <a href="outline.html#B3" title="Déterminer un ensemble de valeurs appropriées pour tester l&#x27;exactitude d&#x27;un programme">B3.4</a>, <a href="outline.html#B3" title="Déboguer des programmes à l&#x27;aide de différentes méthodes (traçage, exécution pas à pas, points d&#x27;interruption, observation des variables, insertion d&#x27;instructions)">B3.5</a>, <a href="outline.html#C2" title="Concevoir des algorithmes de traitement des données (validation des données entrées, manipulation des éléments d&#x27;un tableau)">C2.2</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a></p>
 </section>
 </aside>
 </main>

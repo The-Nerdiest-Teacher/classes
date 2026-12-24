@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 57 : Période de travail : termine ton jeu de serpent et personnalise-le</title>
-<meta name="description" content="Jour 57 : Période de travail : termine ton jeu de serpent et personnalise-le">
+<title>Jour 57 : Période de travail : travail 6, un jeu d&#x27;arcade</title>
+<meta name="description" content="Jour 57 : Période de travail : travail 6, un jeu d&#x27;arcade">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="57" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 57</p>
-<h1>Période de travail : termine ton jeu de serpent et personnalise-le</h1>
-<p class="lore">Le tableau des meilleurs pointages est vide. Fais en sorte que ton jeu mérite une deuxième pièce.</p>
+<h1>Période de travail : travail 6, un jeu d&#x27;arcade</h1>
+<p class="lore">Ta propre borne d'arcade commence aujourd'hui : un jeu, tes règles.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,89 +20,57 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Terminer les sept parties de ton jeu de serpent</li>
-<li>Concevoir et ajouter une fonctionnalité de ton invention</li>
+<li>Terminer le cœur de ton jeu</li>
+<li>Rendre compte clairement de tes progrès</li>
 </ul>
 </section>
 
+<h2>La mêlée (5 minutes)</h2>
+<p>Beaucoup d'équipes de développement commencent leur journée ainsi. On appelle cette courte réunion une mêlée quotidienne (<em>stand-up</em>). En groupes de quatre, debout, chaque personne répond en 30 secondes :</p>
+<ol>
+<li>Qu'est-ce que j'ai terminé la dernière fois?</li>
+<li>Qu'est-ce que je vais terminer aujourd'hui?</li>
+<li>Qu'est-ce qui me bloque?</li>
+</ol>
+<p>Si quelqu'un est dans une impasse que tu as déjà résolue, aide cette personne après la mêlée.</p>
 <h2>Aujourd'hui</h2>
-<p>Termine Pixel Python. Quand les sept parties fonctionnent, choisis au moins un changement dans cette liste, ou inventes-en un. Le jeu n'est pas noté, mais tu auras besoin de ses idées pour le jeu de raquettes et pour le <a href="assignment-6.html">travail 6</a>.</p>
+<p>Travaille sur le <a href="assignment-6.html">travail 6 : un jeu d'arcade</a>. Termine d'abord le <strong>cœur</strong> du jeu : quelque chose bouge, quelque chose peut mal tourner, quelque chose compte les points. Des fonctionnalités en plus ne compensent pas un cœur brisé.</p>
+<h2>Si ça ne fonctionne pas</h2>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Fonctionnalité</th>
-<th>Par où commencer</th>
+<th>Ce que tu vois</th>
+<th>À vérifier</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Le jeu accélère à chaque jeton</td>
-<td>Une variable pour la durée de la pause</td>
+<td>La fenêtre s'ouvre et se referme aussitôt</td>
+<td><code>ecran.exitonclick()</code> à la dernière ligne</td>
 </tr>
 <tr>
-<td>Le serpent traverse un mur et ressort de l'autre côté</td>
-<td>Changer x en -x, au lieu de terminer la partie</td>
+<td>Rien ne bouge</td>
+<td><code>ecran.update()</code> dans la boucle, après <code>tracer(0)</code></td>
 </tr>
 <tr>
-<td>Rejouer sans fermer la fenêtre</td>
-<td>Une méthode <code>recommencer()</code> pour le serpent et pour le pointage</td>
+<td>Les touches ne font rien</td>
+<td><code>ecran.listen()</code>. Clique une fois dans la fenêtre. Pas de parenthèses dans <code>onkeypress</code></td>
 </tr>
 <tr>
-<td>Un jeton maudit qui raccourcit le python</td>
-<td>Une deuxième classe qui hérite de <code>Jeton</code></td>
+<td>Une erreur étrange à propos d'un attribut manquant</td>
+<td><code>super().__init__()</code> à la première ligne</td>
 </tr>
 <tr>
-<td>Deux personnes en même temps</td>
-<td>Deux objets <code>Serpent</code>, avec des touches et des points de départ différents</td>
-</tr>
-<tr>
-<td>Une pause</td>
-<td>Un booléen que la barre d'espacement inverse</td>
+<td>Ça fonctionne une fois, puis plus rien ne change</td>
+<td>Une valeur est-elle fixée dans la boucle alors qu'elle devrait l'être avant?</td>
 </tr>
 </tbody>
 </table></div>
-<h2>Teste ton jeu</h2>
-<div class="scroll"><table>
-<thead>
-<tr>
-<th>Test</th>
-<th>Résultat attendu</th>
-<th>Réussi?</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Tenir chaque touche fléchée, l'une après l'autre</td>
-<td>Aucun demi-tour n'est possible</td>
-<td></td>
-</tr>
-<tr>
-<td>Manger un jeton au bord de la fenêtre</td>
-<td>On peut l'atteindre</td>
-<td></td>
-</tr>
-<tr>
-<td>Frapper chacun des quatre murs</td>
-<td>Partie terminée chaque fois</td>
-<td></td>
-</tr>
-<tr>
-<td>Foncer dans la queue</td>
-<td>Partie terminée</td>
-<td></td>
-</tr>
-<tr>
-<td>Manger cinq jetons</td>
-<td>Pointage de 5, et un corps de 8 segments</td>
-<td></td>
-</tr>
-</tbody>
-</table></div>
-<h2>Essais et commentaires</h2>
-<p>Joue aux jeux de deux autres personnes. Dis à chacune une chose qui était agréable, et un changement qui te ferait jouer plus longtemps.</p>
+<h2>Note d'étape</h2>
+<p>Avant de partir, écris dans le fichier <code>etat.txt</code> de ton projet : le numéro du jour, les tâches terminées, les tâches qui restent, et un risque. Remets ce fichier dans Teams.</p>
 <section class="handin">
 <h2>À remettre aujourd'hui</h2>
-<p>Ton jeu de serpent avec une fonctionnalité de ton invention. Dis dans un commentaire, au début de <code>main.py</code>, ce que tu as ajouté.</p>
+<p>Ton fichier <code>etat.txt</code>.</p>
 </section>
 </article>
 
@@ -110,14 +78,14 @@
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>5 min</b> Fixe-toi un but</li>
-<li><b>60 min</b> Période de travail</li>
-<li><b>10 min</b> Essais et commentaires</li>
+<li><b>5 min</b> Mêlée quotidienne</li>
+<li><b>65 min</b> Période de travail</li>
+<li><b>5 min</b> Note d&#x27;étape</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B3" title="Expliquer la différence entre les erreurs de logique, les erreurs de syntaxe et les erreurs d&#x27;exécution d&#x27;un programme">B3.1</a>, <a href="outline.html#B3" title="Corriger des erreurs de logique, des erreurs de syntaxe et des erreurs d&#x27;exécution d&#x27;un programme">B3.3</a>, <a href="outline.html#B3" title="Déterminer un ensemble de valeurs appropriées pour tester l&#x27;exactitude d&#x27;un programme">B3.4</a>, <a href="outline.html#C1" title="Utiliser différentes approches pour résoudre des problèmes">C1.2</a>, <a href="outline.html#C1" title="Appliquer un plan de test (scénarios possibles, entrée des données, prédiction des résultats, comparaison avec les données de sortie)">C1.5</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a></p>
+<p><a href="outline.html#B3" title="Expliquer la différence entre les erreurs de logique, les erreurs de syntaxe et les erreurs d&#x27;exécution d&#x27;un programme">B3.1</a>, <a href="outline.html#B3" title="Corriger des erreurs de logique, des erreurs de syntaxe et des erreurs d&#x27;exécution d&#x27;un programme">B3.3</a>, <a href="outline.html#B3" title="Appliquer des règles de mise en page, de rédaction (commentaires) et de nomenclature au programme afin d&#x27;en assurer la maintenance et la documentation">B3.6</a>, <a href="outline.html#C1" title="Utiliser différentes approches pour résoudre des problèmes">C1.2</a>, <a href="outline.html#C1" title="Présenter à l&#x27;oral comme à l&#x27;écrit les produits livrables en utilisant les termes justes en français">C1.6</a>, <a href="outline.html#C3" title="Appliquer le principe de modularisation au développement de programmes (fonctions, classes, plusieurs fichiers)">C3.3</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a></p>
 </section>
 </aside>
 </main>

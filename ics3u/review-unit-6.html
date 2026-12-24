@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Révision de l&#x27;unité 6</title>
-<meta name="description" content="Les fichiers, les données et les fenêtres, jours 64 à 75. Réponds d&#x27;abord sur papier, puis exécute le code.">
+<meta name="description" content="Les fichiers, les données et les fenêtres, jours 60 à 67. Réponds d&#x27;abord sur papier, puis exécute le code.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-world="who">
 <header class="page-head"><div class="wrap">
 <h1>Révision de l&#x27;unité 6</h1>
-<p>Les fichiers, les données et les fenêtres, jours 64 à 75. Réponds d'abord sur papier, puis exécute le code.</p>
+<p>Les fichiers, les données et les fenêtres, jours 60 à 67. Réponds d'abord sur papier, puis exécute le code.</p>
 </div></header>
 
 <main class="wrap plain">
@@ -21,9 +21,8 @@
 <li>lire un fichier texte, y écrire et y ajouter du texte, et expliquer les modes?</li>
 <li>expliquer ce que sont un chemin relatif et un chemin absolu?</li>
 <li>lire un fichier CSV dans une liste de dictionnaires, et répondre à des questions sur ses données?</li>
-<li>écrire des compréhensions de liste et de dictionnaire avec une condition?</li>
 <li>enregistrer et charger du JSON?</li>
-<li>expliquer ce que sont une API, un point de terminaison et un code d'état?</li>
+<li>expliquer pourquoi un programme Tkinter utilise <code>after()</code> et non <code>time.sleep()</code>?</li>
 <li>construire une petite fenêtre Tkinter avec <code>grid()</code>?</li>
 <li>prévoir les fichiers absents et les mauvaises entrées?</li>
 </ul>
@@ -41,15 +40,18 @@ with open("journal.txt", encoding="utf-8") as f:
 <pre class="out">['Skaro\n']
 </pre>
 </details>
-<pre class="py run" data-name="2">lieux = ["lac", "rivage", "île", "forêt"]
-print([lieu[0] for lieu in lieux])
-print([len(lieu) for lieu in lieux if "r" in lieu])
-print({lieu: lieu.upper() for lieu in lieux if len(lieu) == 3})
+<pre class="py run" data-name="2">journal = ["lac,3\n", "rivage,6\n", "mer,3\n"]
+courts = []
+for ligne in journal:
+    parties = ligne.strip().split(",")
+    if int(parties[1]) == 3:
+        courts.append(parties[0].title())
+print(parties)
+print(courts, len(journal))
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">['l', 'r', 'î', 'f']
-[6, 5]
-{'lac': 'LAC', 'île': 'ÎLE'}
+<pre class="out">['mer', '3']
+['Lac', 'Mer'] 3
 </pre>
 </details>
 <pre class="py run" data-name="3">import json
@@ -77,10 +79,6 @@ print(donnees["voyages"][-1], sum(donnees["voyages"]), donnees["bleu"])
 <details>
 <summary>Pourquoi un programme Tkinter utilise-t-il after() et non time.sleep()?</summary>
 <p>sleep() fait geler la fenêtre. after() laisse la fenêtre réagir pendant qu'elle attend.</p>
-</details>
-<details>
-<summary>Que veut dire le code d'état 404?</summary>
-<p>Ce qu'on a demandé n'existe pas à cette adresse.</p>
 </details>
 <details>
 <summary>Quelle est la différence entre <code>command=enregistrer</code> et <code>command=enregistrer()</code>?</summary>

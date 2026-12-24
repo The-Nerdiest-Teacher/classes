@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 59 : Un jeu de raquettes, partie 2 : les collisions et le pointage</title>
-<meta name="description" content="Jour 59 : Un jeu de raquettes, partie 2 : les collisions et le pointage">
+<title>Jour 59 : Test de l&#x27;unité 5 : les objets et les jeux</title>
+<meta name="description" content="Jour 59 : Test de l&#x27;unité 5 : les objets et les jeux">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="59" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 59</p>
-<h1>Un jeu de raquettes, partie 2 : les collisions et le pointage</h1>
-<p class="lore">Le premier côté à 11 gagne. Aujourd'hui, la balle apprend à rebondir sur une raquette, et l'écran apprend à compter les points.</p>
+<h1>Test de l&#x27;unité 5 : les objets et les jeux</h1>
+<p class="lore">Le boss final. Tu as réussi tous les niveaux jusqu'ici.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,62 +20,48 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Détecter un contact avec un objet allongé</li>
-<li>Trouver et corriger une erreur de logique en pensant aux cas limites</li>
-<li>Terminer un jeu pour deux personnes</li>
+<li>Montrer ce que tu sais des classes, des objets, de l'héritage et des événements</li>
 </ul>
 </section>
 
-<h2>Mise en train</h2>
-<p>Fais un croquis de la raquette de droite à (350, 0). Elle mesure 100 de haut. La balle est à (330, 45). À quelle distance est-elle du centre de la raquette? La touche-t-elle? <code>distance()</code> mesure jusqu'au <strong>centre</strong>, alors elle ne suffit pas à elle seule.</p>
-<h2>Frapper une raquette</h2>
-<p>Combine deux conditions : la balle est près du centre de la raquette <strong>et</strong> assez loin sur le côté.</p>
-<pre class="py">if balle.distance(raquette_droite) &lt; 60 and balle.xcor() &gt; 325:
-    balle.rebond_x()
-</pre>
-<p>Ajoute toi-même le côté gauche. Attention aux signes.</p>
-<div class="note">
-<p><strong>La balle collante</strong></p>
-<p>Parfois, la balle reste collée à une raquette et tremble. Pourquoi? Après le rebond, l'image suivante la trouve encore tout près, alors elle rebondit de nouveau, dans un sens puis dans l'autre. La solution : faire rebondir la balle seulement quand elle se dirige <strong>vers</strong> cette raquette, avec <code>and balle.pas_x &gt; 0</code>.</p>
-</div>
-<h2>Rater la balle</h2>
-<p>Si <code>balle.xcor()</code> dépasse 390, le côté gauche marque un point. Sous -390, c'est le côté droit. Ensuite, la balle revient au centre et part vers le côté qui vient de marquer.</p>
-<p>Écris <code>recentrer()</code> dans <code>Balle</code> : elle va à (0, 0), reprend sa vitesse de départ, et appelle <code>rebond_x()</code>.</p>
-<h2>Le pointage</h2>
-<p>Écris une classe <code>TableauPointage</code>. Elle ressemble à celle de Pixel Python, mais avec deux pointages. Quelles lignes peux-tu réutiliser?</p>
-<h2>La vitesse</h2>
-<p>Rends le jeu plus difficile : à chaque coup de raquette, la balle va un peu plus vite. Garde un attribut <code>pause</code> qui commence à 0.03, et multiplie-le par 0.9 à chaque coup. Dans la boucle principale, utilise <code>time.sleep(balle.pause)</code>. Remets-le à sa valeur de départ quand la balle est ratée.</p>
-<figure>
-<img src="../assets/img/rally.png" alt="Neon Rally : une raquette cyan et une raquette magenta, une balle jaune et le pointage de 1 à 0" width="480">
-<figcaption>Deux classes que tu as écrites, et une que tu as réutilisée</figcaption>
-</figure>
-
-<h2>Pour aller plus loin</h2>
-<ul>
-<li>Le premier côté à 7 points gagne, avec un message.</li>
-<li>L'angle du rebond dépend de l'endroit où la balle frappe la raquette.</li>
-<li><strong>Contre l'ordinateur.</strong> La raquette de gauche suit la balle. Comment fais-tu pour qu'on puisse la battre?</li>
-</ul>
-<h2>Billet de sortie</h2>
-<p>Deux images avant un contact, la balle est à x = 318 et avance de 5. Écris x pour chacune des quatre images suivantes. À quelle image la balle rebondit-elle?</p>
-<details>
-<summary>Tu fais passer le pas de la balle de 5 à 40, et elle traverse la raquette. Pourquoi?</summary>
-<p>Le programme vérifie une seule fois par image. Avec de grands pas, la balle peut être devant la raquette à une image et derrière à la suivante, alors aucune vérification ne la trouve tout près.</p>
-</details>
+<h2>À quoi ressemble le test</h2>
+<p>Dernier niveau de la salle d'arcade : il te reste une vie, et tu as tout ce qu'il faut pour le réussir.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Partie</th>
+<th>Forme</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Vocabulaire : classe, objet, attribut, méthode, héritage</td>
+<td>8</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Faire la trace d'un programme qui a deux objets</td>
+<td>10</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Lire un diagramme UML et écrire la classe</td>
+<td>12</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Prolonger une classe par une sous-classe</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p>Étudie à l'aide de la <a href="review-unit-5.html">révision de l'unité 5</a>.</p>
+<p>Le <a href="assignment-6.html">travail 6 : un jeu d'arcade</a> est à remettre au prochain cours.</p>
 <section class="handin">
 <h2>À remettre aujourd'hui</h2>
-<p>Ton jeu de raquettes terminé : les quatre fichiers.</p>
-<pre class="py run" data-name="Ma remise du jour" data-save="jour-59"># Jour 59 : Un jeu de raquettes, partie 2 : les collisions et le pointage
-# Nom : 
-
-</pre>
-<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
-</section>
-<section class="new">
-<h2>Nouveau aujourd'hui</h2>
-<dl>
-<div><dt>détection de collision</dt><dd>Vérifier si deux choses à l'écran se touchent.</dd></div>
-</dl>
+<p>Ta copie du test.</p>
 </section>
 </article>
 
@@ -83,15 +69,14 @@
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Mise en train</li>
-<li><b>15 min</b> Leçon</li>
-<li><b>45 min</b> Construction</li>
-<li><b>5 min</b> Billet de sortie</li>
+<li><b>5 min</b> Installation</li>
+<li><b>60 min</b> Test de l&#x27;unité</li>
+<li><b>10 min</b> Remise et regard vers la suite</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B2" title="Expliquer le fonctionnement des structures de contrôle (séquentielle, décisionnelle et itérative) d&#x27;un programme">B2.3</a>, <a href="outline.html#B3" title="Déterminer un ensemble de valeurs appropriées pour tester l&#x27;exactitude d&#x27;un programme">B3.4</a>, <a href="outline.html#B3" title="Déboguer des programmes à l&#x27;aide de différentes méthodes (traçage, exécution pas à pas, points d&#x27;interruption, observation des variables, insertion d&#x27;instructions)">B3.5</a>, <a href="outline.html#C2" title="Concevoir des algorithmes de traitement des données (validation des données entrées, manipulation des éléments d&#x27;un tableau)">C2.2</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a></p>
+<p><a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#B2" title="Expliquer des algorithmes qui permettent de lire ou de modifier les éléments d&#x27;un tableau à une dimension">B2.2</a>, <a href="outline.html#B3" title="Déboguer des programmes à l&#x27;aide de différentes méthodes (traçage, exécution pas à pas, points d&#x27;interruption, observation des variables, insertion d&#x27;instructions)">B3.5</a>, <a href="outline.html#C1" title="Présenter à l&#x27;oral comme à l&#x27;écrit les produits livrables en utilisant les termes justes en français">C1.6</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Modéliser un problème de programmation en utilisant diverses techniques (organigramme, UML, diagramme de flux, pseudocode)">C3.2</a>, <a href="outline.html#C3" title="Appliquer le principe de modularisation au développement de programmes (fonctions, classes, plusieurs fichiers)">C3.3</a>, <a href="outline.html#C3" title="Développer des programmes en utilisant des modules préalablement conçus et des fonctions prédéfinies">C3.5</a></p>
 </section>
 </aside>
 </main>

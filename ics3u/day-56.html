@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 56 : Un jeu de serpent, partie 2 : l&#x27;héritage, la nourriture et les collisions</title>
-<meta name="description" content="Jour 56 : Un jeu de serpent, partie 2 : l&#x27;héritage, la nourriture et les collisions">
+<title>Jour 56 : Le jeu de la traversée : un projet de synthèse</title>
+<meta name="description" content="Jour 56 : Le jeu de la traversée : un projet de synthèse">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="56" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 56</p>
-<h1>Un jeu de serpent, partie 2 : l&#x27;héritage, la nourriture et les collisions</h1>
-<p class="lore">Chaque bonus est une sous-classe : la chose de base, avec un petit quelque chose en plus.</p>
+<h1>Le jeu de la traversée : un projet de synthèse</h1>
+<p class="lore">Pourquoi la tortue a-t-elle traversé la route? Pour atteindre le niveau 2.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,142 +20,57 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Créer une classe qui hérite d'une autre</li>
-<li>Détecter les collisions avec la distance et les coordonnées</li>
-<li>Utiliser une tranche pour sauter une partie d'une liste</li>
+<li>Travailler à partir d'un cahier des charges, sans se faire donner les étapes</li>
+<li>Créer et retirer beaucoup d'objets en mouvement</li>
+<li>Estimer le temps que prend ton propre travail</li>
 </ul>
 </section>
 
-<h2>Mise en train</h2>
-<p>Dans un jeu, un ennemi ordinaire et un boss se déplacent et attaquent tous les deux. Quels détails sont différents? Si tu écrivais une classe pour chacun, qu'est-ce que tu copierais?</p>
-<h2>L'héritage</h2>
-<p>Une classe peut <strong>hériter</strong> d'une autre. Elle reçoit toutes ses méthodes et tous ses attributs, et elle peut en ajouter ou en modifier. C'est l'<strong>héritage</strong> (<em>inheritance</em>).</p>
-<pre class="py run">class Ennemi:
-    def __init__(self):
-        self.vie = 2
-
-    def attaquer(self):
-        print("L'ennemi fonce")
-
-class Boss(Ennemi):
-    def __init__(self):
-        super().__init__()        # fait d'abord la préparation du parent
-        self.boucliers = 7
-
-    def attaquer(self):
-        super().attaquer()
-        print("... et crache du feu")
-
-dragon = Boss()
-dragon.attaquer()
-print(dragon.vie, dragon.boucliers)
+<h2>Le cahier des charges</h2>
+<p>La dernière borne de ta salle d'arcade est un jeu de traversée : une tortue doit traverser une route achalandée.</p>
+<ol>
+<li>La personne qui joue déplace la tortue vers le <strong>haut</strong> seulement, avec la flèche du haut.</li>
+<li>Des voitures apparaissent à des hauteurs aléatoires du côté droit et roulent vers la gauche.</li>
+<li>Quand la tortue atteint le haut, elle retourne en bas, le <strong>niveau</strong> augmente, et les voitures vont plus vite.</li>
+<li>Quand une voiture frappe la tortue, le jeu s'arrête et affiche « PARTIE TERMINÉE ».</li>
+<li>Le niveau actuel est affiché dans le coin supérieur gauche.</li>
+</ol>
+<p>C'est le cœur du <a href="assignment-6.html">travail 6 : un jeu d'arcade</a>. Tu peux construire ce jeu, ou utiliser les mêmes habiletés pour en concevoir un autre. Lis le travail maintenant.</p>
+<h2>Le plan (20 minutes)</h2>
+<ol>
+<li>Dessine un diagramme UML pour chaque classe. La plupart des gens ont <code>Personnage</code>, <code>Circulation</code> et <code>TableauPointage</code>.</li>
+<li>Pour chaque classe, décide : est-ce une tortue, ou a-t-elle des tortues?</li>
+<li>Écris ta liste de petites tâches, dans l'ordre.</li>
+<li>Note une durée à côté de chaque tâche. Plus tard, écris la durée réelle à côté. Presque tout le monde estime trop court, même les gens du métier.</li>
+</ol>
+<p>Montre ton plan à ton enseignante ou à ton enseignant avant de coder.</p>
+<h2>Les parties délicates</h2>
+<p><strong>Pas trop de voitures.</strong> Si tu crées une voiture à chaque image, la route est pleine après deux secondes. Lance un dé, et ajoute une voiture seulement si tu obtiens 1 :</p>
+<pre class="py">def creer_voiture(self):
+    if random.randint(1, 6) == 1:
+        # construis une voiture et ajoute-la à self.voitures
 </pre>
-<details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">L'ennemi fonce
-... et crache du feu
-2 7
-</pre>
-</details>
-<p><code>Ennemi</code> est la <strong>superclasse</strong> (le parent) et <code>Boss</code> est la <strong>sous-classe</strong> (l'enfant). <code>super()</code> veut dire « ma classe parente ». En UML, on dessine une flèche à pointe vide de l'enfant vers le parent.</p>
-<p>Le python mange des jetons d'or. Un jeton <strong>est une</strong> tortue, avec une apparence particulière. Il peut donc hériter :</p>
-<pre class="py ide" data-name="jeton.py">import random
-from turtle import Turtle
-
-
-class Jeton(Turtle):
-    def __init__(self):
-        super().__init__()
-        self.shape("circle")
-        self.penup()
-        self.shapesize(0.5)
-        self.color("gold")
-        self.replacer()
-
-    def replacer(self):
-        """Va à un endroit choisi au hasard."""
-        self.goto(random.randint(-14, 14) * 20, random.randint(-14, 14) * 20)
-</pre>
-<h2>Problème 4 : manger</h2>
-<p><code>distance()</code> te dit à quelle distance une tortue se trouve d'une autre. Dans la boucle de jeu :</p>
-<pre class="py">if serpent.tete.distance(jeton) &lt; 15:
-    jeton.replacer()
-    serpent.allonger()
-    tableau.augmenter()
-</pre>
-<p>Écris <code>allonger()</code> dans <code>Serpent</code> : elle ajoute un segment à la position du dernier. Quelle méthode écrite hier permet de le faire en une seule ligne?</p>
-<h2>Problème 5 : le pointage</h2>
-<p><code>TableauPointage</code> hérite aussi de <code>Turtle</code>. Cette tortue est cachée, et elle écrit du texte.</p>
-<pre class="py ide" data-name="tableau_pointage.py">from turtle import Turtle
-
-
-class TableauPointage(Turtle):
-    def __init__(self):
-        super().__init__()
-        self.pointage = 0
-        self.color("white")
-        self.penup()
-        self.hideturtle()
-        self.goto(0, 265)
-        self.afficher()
-
-    def afficher(self):
-        self.clear()
-        self.write(f"Pointage : {self.pointage}", align="center", font=("Arial", 20, "normal"))
-
-    def augmenter(self):
-        self.pointage += 1
-        self.afficher()
-
-    def fin_de_partie(self):
-        self.goto(0, 0)
-        self.write("PARTIE TERMINÉE", align="center", font=("Arial", 28, "bold"))
-</pre>
-<p><code>write</code> veut dire « écrire ». <code>align="center"</code> centre le texte, et <code>font</code> choisit la police, la taille et le style.</p>
-<h2>Problème 6 : les murs</h2>
-<p>La fenêtre va de -300 à 300. La partie se termine si le x ou le y de la tête dépasse 290 ou descend sous -290. Écris un seul <code>if</code> avec <code>or</code>. Ou trouve une façon plus courte avec <code>abs()</code>, qui donne la valeur absolue.</p>
-<h2>Problème 7 : la queue</h2>
-<p>Si la tête est à moins de 10 d'un autre segment, la partie se termine.</p>
-<pre class="py">for segment in serpent.segments[1:]:
-    if serpent.tete.distance(segment) &lt; 10:
-        en_jeu = False
-        tableau.fin_de_partie()
-</pre>
-<p>Pourquoi <code>[1:]</code>? La tête est toujours à une distance de 0 d'elle-même.</p>
+<p><strong>Frapper une voiture.</strong> La voiture est étirée à 40 de large et 20 de haut. Une <code>distance()</code> de moins de 20 est un test raisonnable.</p>
+<p><strong>Les voitures qui sont sorties.</strong> Elles restent dans la liste pour toujours et ralentissent le jeu. Retire-les, mais <strong>ne retire jamais d'éléments d'une liste pendant que tu la parcours</strong>. Parcours une copie, <code>for voiture in self.voitures[:]</code>, ou réutilise la voiture en la renvoyant du côté droit.</p>
 <figure>
-<img src="../assets/img/snake-fr.png" alt="Un serpent vert dans une fenêtre bleu foncé, avec un jeton d'or et le pointage en haut" width="380">
-<figcaption>Le jeu terminé</figcaption>
+<img src="../assets/img/crossing-fr.png" alt="Une tortue noire au bas d'une fenêtre blanche, des voitures de couleur qui traversent et le niveau dans le coin" width="400">
+<figcaption>Le cœur du jeu. Le tien devrait être plus beau.</figcaption>
 </figure>
 
+<h2>À la fin de la période</h2>
+<p>Tu devrais avoir une tortue qui monte et des voitures qui roulent. Tu as deux périodes de travail pour le reste.</p>
 <details>
-<summary>Pourquoi Jeton hérite-t-il de Turtle, alors que Serpent n'en hérite pas?</summary>
-<p>Un jeton est une tortue qui a une apparence différente. Un serpent a plusieurs tortues, alors il les garde dans une liste. Pour décider, demande-toi « est un » ou « a un ».</p>
+<summary>Que se passe-t-il si on retire des éléments d'une liste pendant qu'on la parcourt?</summary>
+<p>Le reste de la liste se décale vers la gauche, alors la boucle saute l'élément qui suit chaque élément retiré.</p>
 </details>
 <section class="handin">
 <h2>À remettre aujourd'hui</h2>
-<p>Tes fichiers <code>main.py</code> et <code>serpent.py</code>. Dis dans un commentaire lesquelles des sept parties fonctionnent.</p>
-<pre class="py run" data-name="Ma remise du jour" data-save="jour-56"># Jour 56 : Un jeu de serpent, partie 2 : l&#x27;héritage, la nourriture et les collisions
+<p>Ton plan : les diagrammes UML, la liste des tâches et tes estimations de temps.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-56"># Jour 56 : Le jeu de la traversée : un projet de synthèse
 # Nom : 
 
 </pre>
 <p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
-</section>
-<section class="quest">
-<h2>Quête secondaire : Arcade rétro</h2>
-<p>Ajoute un jeton de rubis. Fais-en une sous-classe de <code>Jeton</code> qui a une couleur différente et qui vaut 5 points.</p>
-<p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
-</section>
-<section class="new">
-<h2>Nouveau aujourd'hui</h2>
-<dl>
-<div><dt>héritage (<em>inheritance</em>)</dt><dd>Créer une nouvelle classe à partir d'une classe qui existe. La nouvelle classe reçoit gratuitement tous ses attributs et toutes ses méthodes.</dd></div>
-<div><dt>superclasse</dt><dd>La classe dont on hérite. On dit aussi la classe parente.</dd></div>
-<div><dt>sous-classe</dt><dd>La nouvelle classe. <code>class Jeton(Turtle):</code> fait de <code>Jeton</code> une sous-classe de <code>Turtle</code>.</dd></div>
-<div><dt><code>super().__init__()</code></dt><dd>Exécute d'abord le constructeur de la superclasse, pour que le nouvel objet soit une tortue complète.</dd></div>
-<div><dt><code>.distance()</code></dt><dd>Donne la distance entre une tortue et une autre tortue, ou un endroit.</dd></div>
-<div><dt><code>.write()</code></dt><dd>Écrit du texte à l'écran, là où se trouve la tortue.</dd></div>
-<div><dt><code>.clear()</code></dt><dd>Efface ce que cette tortue a dessiné ou écrit.</dd></div>
-<div><dt><code>.shapesize()</code></dt><dd>Étire la forme de la tortue.</dd></div>
-</dl>
 </section>
 </article>
 
@@ -163,15 +78,15 @@ class TableauPointage(Turtle):
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Mise en train</li>
-<li><b>20 min</b> Leçon</li>
+<li><b>10 min</b> Lecture du cahier des charges</li>
+<li><b>20 min</b> Le plan</li>
 <li><b>40 min</b> Construction</li>
-<li><b>5 min</b> Enregistrement</li>
+<li><b>5 min</b> Bilan</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#C2" title="Concevoir des algorithmes qui répondent à des problèmes mathématiques donnés (hypoténuse, nombres premiers)">C2.1</a>, <a href="outline.html#C2" title="Concevoir des algorithmes de traitement des données (validation des données entrées, manipulation des éléments d&#x27;un tableau)">C2.2</a>, <a href="outline.html#C2" title="Concevoir des imbrications de structures de contrôle (structures décisionnelles imbriquées, valeur sentinelle dans une structure itérative)">C2.3</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Modéliser un problème de programmation en utilisant diverses techniques (organigramme, UML, diagramme de flux, pseudocode)">C3.2</a>, <a href="outline.html#C3" title="Appliquer le principe de modularisation au développement de programmes (fonctions, classes, plusieurs fichiers)">C3.3</a></p>
+<p><a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#B2" title="Expliquer des algorithmes qui permettent de lire ou de modifier les éléments d&#x27;un tableau à une dimension">B2.2</a>, <a href="outline.html#C1" title="Utiliser différentes approches pour résoudre des problèmes">C1.2</a>, <a href="outline.html#C1" title="Présenter à l&#x27;oral comme à l&#x27;écrit les produits livrables en utilisant les termes justes en français">C1.6</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Modéliser un problème de programmation en utilisant diverses techniques (organigramme, UML, diagramme de flux, pseudocode)">C3.2</a>, <a href="outline.html#C3" title="Développer des programmes en utilisant des modules préalablement conçus et des fonctions prédéfinies">C3.5</a></p>
 </section>
 </aside>
 </main>

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 75 : Des données en direct d&#x27;Internet : les API</title>
-<meta name="description" content="Jour 75 : Des données en direct d&#x27;Internet : les API">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
+<title>Jour 75 : Construction, jour 3 : le cœur terminé et un rapport d&#x27;étape</title>
+<meta name="description" content="Jour 75 : Construction, jour 3 : le cœur terminé et un rapport d&#x27;étape">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Bangers&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body data-root="../" data-base="../" data-day="75" data-world="who">
+<body data-root="../" data-base="../" data-day="75" data-world="marvel">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 75</p>
-<h1>Des données en direct d&#x27;Internet : les API</h1>
-<p class="lore">Le TARDIS peut recevoir un appel téléphonique de n'importe où dans le temps et l'espace. Une API, c'est la façon dont ton programme fait cet appel.</p>
+<h1>Construction, jour 3 : le cœur terminé et un rapport d&#x27;étape</h1>
+<p class="lore">Rapport de mission : dis à ton équipe ce qui fonctionne, ce qui ne fonctionne pas et ce qui vient ensuite.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,115 +20,40 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Demander des données à une API Web</li>
-<li>Aller chercher une valeur dans du JSON imbriqué</li>
-<li>Prévoir une connexion qui échoue</li>
+<li>Atteindre le jalon « cœur fonctionnel »</li>
+<li>Dire honnêtement à ta cliente ou à ton client où tu en es</li>
 </ul>
 </section>
 
-<h2>Mise en train</h2>
-<p>Le TARDIS n'a pas de fenêtres. Avant d'ouvrir les portes, le Docteur veut savoir quel temps il fait dehors. L'application météo de ton téléphone n'a pas sa propre station météo non plus. D'où viennent ses chiffres? Que doit-elle envoyer, et que reçoit-elle en retour?</p>
-<h2>Qu'est-ce qu'une API?</h2>
-<p>Une <strong>interface de programmation d'applications</strong> (<em>application programming interface</em>, ou API) est un ensemble de règles qui permet à un programme de demander quelque chose à un autre. C'est comme le menu d'un restaurant : tu commandes à partir de la liste, et tu n'as jamais besoin d'entrer dans la cuisine.</p>
-<p>Tu envoies une <strong>requête</strong> (<em>request</em>) à une adresse qu'on appelle un <strong>point de terminaison</strong> (<em>endpoint</em>), souvent avec des <strong>paramètres</strong>. Tu reçois une <strong>réponse</strong> (<em>response</em>) qui contient un code d'état et des données, d'habitude en JSON.</p>
-<div class="scroll"><table>
-<thead>
-<tr>
-<th>Code d'état</th>
-<th>Ce qu'il veut dire</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>200</td>
-<td>Voici ce que tu as demandé</td>
-</tr>
-<tr>
-<td>404</td>
-<td>Ça n'existe pas</td>
-</tr>
-<tr>
-<td>429</td>
-<td>Tu demandes trop souvent</td>
-</tr>
-<tr>
-<td>500 et plus</td>
-<td>Le serveur a un problème</td>
-</tr>
-</tbody>
-</table></div>
-<h2>Une requête météo</h2>
-<p><a href="https://open-meteo.com/">Open-Meteo</a> ne demande ni compte ni clé pour un usage non commercial. Ses prévisions viennent de modèles informatiques de l'atmosphère, une des façons dont l'informatique aide les gens et la planète. Installe d'abord le paquet <code>requests</code> : dans PyCharm, ouvre le panneau <strong>Python Packages</strong>, cherche <code>requests</code>, puis clique sur <strong>Install</strong>.</p>
-<pre class="py ide" data-name="meteo.py">import requests
+<h2>Jalon : le cœur fonctionne</h2>
+<p>Exécute tes tests « indispensables ». Remplis les colonnes <strong>Résultat obtenu</strong> et <strong>Réussi</strong> pour ces tests aujourd'hui.</p>
+<h2>Le rapport d'étape (20 minutes)</h2>
+<p>Un rapport de mission dit à l'équipe ce qui fonctionne, ce qui ne fonctionne pas et ce qui vient ensuite. Écris un courriel d'une demi-page à ta cliente ou à ton client. Montre-le à ton enseignante ou à ton enseignant avant de l'envoyer.</p>
+<pre class="out">Objet : Votre programme de missions, où nous en sommes
 
-parametres = {
-    "latitude": 43.65,
-    "longitude": -79.38,
-    "current": "temperature_2m",
-}
-
-try:
-    reponse = requests.get("https://api.open-meteo.com/v1/forecast", params=parametres, timeout=10)
-    reponse.raise_for_status()        # lève une exception pour 404, 500 et ainsi de suite
-except requests.RequestException as erreur:
-    print("Impossible d'obtenir la météo :", erreur)
-else:
-    donnees = reponse.json()
-    print(f"Le TARDIS s'est posé à Toronto. Dehors, il fait {donnees['current']['temperature_2m']} °C.")
+Où nous en sommes : On peut ajouter des membres et voir qui part
+                    à la prochaine mission.
+Jalons :            Conception terminée à temps. Cœur terminé
+                    aujourd'hui, un jour en retard.
+Reste à faire :     L'enregistrement entre les missions, un
+                    avertissement après 5 missions de suite.
+Risque :            Le fichier pourrait être perdu si le portable
+                    s'éteint pendant l'enregistrement.
+Question :          Une mission d'entraînement compte-t-elle
+                    comme une mission?
 </pre>
-<p><code>requests.get()</code> (« obtenir ») envoie la requête et renvoie la réponse. <code>.json()</code> transforme la réponse en dictionnaires et en listes Python. Les noms des paramètres, comme <code>current</code> (« actuel »), sont ceux que le service a choisis : on ne peut pas les traduire.</p>
-<p>Affiche d'abord <code>donnees</code> au complet. Ensuite, trouve le chemin jusqu'à la valeur que tu veux, un crochet à la fois, comme au jour 31.</p>
-<div class="note">
-<p><strong>Pas d'accès à Internet pour tes programmes à l'école?</strong></p>
-<p>Enregistre ceci dans <code>exemple.json</code> et exerce-toi avec <code>json.load()</code>. La forme est la même, seuls les chiffres sont inventés : <code>{"current": {"time": "1963-11-23T17:15", "temperature_2m": -6.4, "wind_speed_10m": 18.2}}</code></p>
-</div>
-<h2>Sois un bon invité</h2>
+<p>Un bon rapport ne contient ni surprises ni excuses. Il dit ce qui est <strong>fait</strong>, pas ce qui est « presque fait ».</p>
+<h2>En retard?</h2>
+<p>Tu as trois choix, et un seul est bon à ce stade :</p>
 <ul>
-<li>Lis les règles du service. Certains limitent le nombre de requêtes.</li>
-<li>Ne mets jamais une requête dans une boucle rapide. Chaque requête fait travailler un serveur, et les centres de données consomment énormément d'électricité. Demande seulement quand tu en as besoin, et garde la réponse dans une variable au lieu de redemander.</li>
-<li>Si une API te donne une <strong>clé</strong>, traite-la comme un mot de passe. Ne la mets pas dans du code que tu partages.</li>
+<li>Travailler plus longtemps. (Il te reste deux jours avant l'essai par ta cliente ou ton client.)</li>
+<li>Ajouter des gens. (Tout leur expliquer prend du temps aussi.)</li>
+<li><strong>Couper des fonctionnalités.</strong> Déplace un élément « important » vers « pas cette fois », et dis-le à ta cliente ou à ton client.</li>
 </ul>
-<div class="project">
-<h3>Projet du jour : choisis-en un</h3>
-<p><strong>A. Comment m'habiller pour sortir du TARDIS?</strong> Une fenêtre avec un bouton qui va chercher la météo de ta ville et qui donne un conseil. Utilise <code>current</code> avec plusieurs valeurs : <code>"temperature_2m,wind_speed_10m,precipitation"</code>. Trouve ta latitude et ta longitude sur une carte.</p>
-<p><strong>B. Le quiz sans fin.</strong> Branche ta machine à quiz du jour 52 sur l'<a href="https://opentdb.com/api_config.php">Open Trivia Database</a>, pour qu'elle pose de nouvelles questions chaque fois. Les questions de ce service sont en anglais.</p>
-</div>
-<p>Pour B, le point de terminaison est <code>https://opentdb.com/api.php</code>, avec les paramètres <code>amount</code> (le nombre de questions) et <code>type</code> (<code>"boolean"</code> pour vrai ou faux). Les questions sont dans <code>donnees["results"]</code>. Certaines contiennent des codes comme <code>&amp;quot;</code>. Nettoie-les avec <code>html.unescape(texte)</code>, après <code>import html</code>.</p>
-<p>Ta classe <code>MoteurQuiz</code> ne devrait avoir besoin d'aucun changement. Seul l'endroit d'où viennent les questions est différent.</p>
-<h2>Billet de sortie</h2>
-<p>Dessine le chemin entre le clic sur le bouton et l'affichage de la température. Montre ton programme, Internet, le serveur et le JSON.</p>
-<details>
-<summary>Pourquoi utiliser un délai d'attente (timeout)?</summary>
-<p>Sans lui, le programme pourrait attendre pour toujours si le serveur ne répond jamais.</p>
-</details>
+<p>Mets à jour ton diagramme de Gantt pour qu'il montre ce qui s'est vraiment passé.</p>
 <section class="handin">
 <h2>À remettre aujourd'hui</h2>
-<p>Le fichier de ton projet (A ou B), et ton dessin du billet de sortie.</p>
-<pre class="py run" data-name="Ma remise du jour" data-save="jour-75"># Jour 75 : Des données en direct d&#x27;Internet : les API
-# Nom : 
-
-</pre>
-<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
-</section>
-<section class="quest">
-<h2>Quête secondaire : Doctor Who</h2>
-<p>Modifie le programme météo pour qu'il montre le temps qu'il fait à Londres, en Angleterre, à la latitude 51.5 et à la longitude -0.13. Le TARDIS semble s'y poser plus souvent qu'ailleurs.</p>
-<p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
-</section>
-<section class="new">
-<h2>Nouveau aujourd'hui</h2>
-<dl>
-<div><dt>API</dt><dd>Interface de programmation d'applications : une façon pour un programme de demander des données ou un service à un autre.</dd></div>
-<div><dt>requête (<em>request</em>)</dt><dd>Le message que ton programme envoie à un serveur.</dd></div>
-<div><dt>réponse (<em>response</em>)</dt><dd>Ce que le serveur renvoie.</dd></div>
-<div><dt>point de terminaison (<em>endpoint</em>)</dt><dd>L'adresse Web à laquelle une API répond.</dd></div>
-<div><dt>paramètres</dt><dd>Des détails envoyés avec une requête, comme une latitude et une longitude.</dd></div>
-<div><dt><code>requests.get()</code></dt><dd>Envoie une requête et renvoie la réponse. <code>requests</code> est un paquet qu'on installe.</dd></div>
-<div><dt><code>.json()</code></dt><dd>Transforme la réponse en dictionnaires et en listes Python.</dd></div>
-<div><dt><code>.raise_for_status()</code></dt><dd>Lève une exception si le serveur a répondu par une erreur.</dd></div>
-<div><dt><code>requests.RequestException</code></dt><dd>L'exception de toute requête qui échoue, par exemple sans connexion Internet.</dd></div>
-<div><dt>clé d'API</dt><dd>Un mot de passe pour une API. N'en mets jamais dans du code que d'autres peuvent voir.</dd></div>
-</dl>
+<p>Ton rapport d'étape et ton diagramme de Gantt mis à jour.</p>
 </section>
 </article>
 
@@ -136,15 +61,14 @@ else:
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Mise en train</li>
-<li><b>25 min</b> Leçon</li>
-<li><b>35 min</b> Projet</li>
-<li><b>5 min</b> Billet de sortie</li>
+<li><b>5 min</b> Mêlée</li>
+<li><b>50 min</b> Construction</li>
+<li><b>20 min</b> Rapport d&#x27;étape</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#A3" title="Utiliser l&#x27;aide disponible (aide de l&#x27;EDI, tutoriel, aide en ligne) pour développer des programmes">A3.4</a>, <a href="outline.html#B2" title="Expliquer des algorithmes qui permettent de traiter l&#x27;information entrée par une utilisatrice ou un utilisateur et d&#x27;afficher le résultat à l&#x27;écran">B2.4</a>, <a href="outline.html#C2" title="Concevoir des algorithmes traitant des exceptions (division par zéro, racine carrée d&#x27;un nombre négatif)">C2.4</a>, <a href="outline.html#C3" title="Développer des programmes en utilisant des modules préalablement conçus et des fonctions prédéfinies">C3.5</a>, <a href="outline.html#D1" title="Analyser l&#x27;impact de l&#x27;industrie de l&#x27;informatique sur l&#x27;environnement et la santé publique en identifiant les facteurs bénéfiques et les facteurs nuisibles">D1.1</a>, <a href="outline.html#D1" title="Déterminer des stratégies pour réduire la consommation des systèmes informatiques, et pour réutiliser et recycler du matériel informatique">D1.3</a></p>
+<p><a href="outline.html#B3" title="Déterminer un ensemble de valeurs appropriées pour tester l&#x27;exactitude d&#x27;un programme">B3.4</a>, <a href="outline.html#C1" title="Utiliser différentes approches pour résoudre des problèmes">C1.2</a>, <a href="outline.html#C1" title="Appliquer un plan de test (scénarios possibles, entrée des données, prédiction des résultats, comparaison avec les données de sortie)">C1.5</a>, <a href="outline.html#C1" title="Présenter à l&#x27;oral comme à l&#x27;écrit les produits livrables en utilisant les termes justes en français">C1.6</a></p>
 </section>
 </aside>
 </main>

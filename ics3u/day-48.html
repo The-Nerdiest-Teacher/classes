@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 48 : Les objets, et ta première tortue</title>
-<meta name="description" content="Jour 48 : Les objets, et ta première tortue">
+<title>Jour 48 : De l&#x27;art d&#x27;arcade : les couleurs et les coordonnées</title>
+<meta name="description" content="Jour 48 : De l&#x27;art d&#x27;arcade : les couleurs et les coordonnées">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="48" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 48</p>
-<h1>Les objets, et ta première tortue</h1>
-<p class="lore">Joueur 1, appuyez sur Start. Chaque fantôme d'un jeu de labyrinthe est un objet : même classe, couleur différente, comportement différent.</p>
+<h1>De l&#x27;art d&#x27;arcade : les couleurs et les coordonnées</h1>
+<p class="lore">Chaque écran d'arcade est une grille de points. Chaque point a une adresse, x et y, et une couleur faite de trois nombres.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,99 +20,135 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Dire ce que sont un objet, une classe, un attribut et une méthode</li>
-<li>Créer un objet et utiliser ses méthodes</li>
-<li>Lire de la documentation pour trouver la méthode dont tu as besoin</li>
+<li>Utiliser des tuples pour des valeurs qui vont ensemble</li>
+<li>Créer des couleurs avec des nombres RVB</li>
+<li>Se déplacer à des positions exactes avec goto()</li>
+<li>Dessiner une grille avec des boucles imbriquées</li>
 </ul>
 </section>
 
 <h2>Mise en train</h2>
-<p>Décris un personnage de jeu d'arcade de deux façons : ce qu'il <strong>a</strong> (un nom, une couleur, trois vies) et ce qu'il <strong>fait</strong> (il court, il saute, il ramasse des pièces). Tu viens de concevoir une classe.</p>
-<h2>Pourquoi des objets?</h2>
-<p>Dans la machine du casse-croûte, l'argent, la crème glacée et le menu étaient des variables séparées, et n'importe quelle fonction pouvait modifier n'importe laquelle. Dans un programme de 5000 lignes, tout s'emmêle. La <strong>programmation orientée objet</strong> (POO) regroupe les données avec les fonctions qui leur appartiennent.</p>
+<p>Sur du papier quadrillé, marque le centre : c'est (0, 0). Place une grille de 4 × 4 points, espacés de 50 unités, avec le point du coin inférieur gauche à (-75, -75). Quelles sont les coordonnées du point du coin supérieur droit?</p>
+<h2>Les tuples</h2>
+<p>Un <strong>tuple</strong> ressemble à une liste écrite entre parenthèses. On le lit de la même façon, mais on ne peut pas le modifier.</p>
+<pre class="py run">point = (3, 5)
+print(point[0])
+x, y = point          # décompose le tuple en deux variables
+print(x + y)
+point[0] = 9
+</pre>
+<p>Utilise un tuple pour des valeurs qui doivent rester ensemble, comme les coordonnées d'un vaisseau ou une couleur. Utilise une liste si des éléments seront ajoutés ou modifiés, comme dans un tableau des meilleurs pointages.</p>
+<h2>Les couleurs sont des nombres</h2>
+<p>Au jour 6, tu as vu qu'une couleur tient dans trois octets : le rouge, le vert et le bleu, de 0 à 255. C'est le système <strong>RVB</strong> (<em>RGB</em> en anglais, pour <em>red, green, blue</em>). La tortue accepte un tuple de trois nombres une fois que tu as écrit <code>colormode(255)</code>.</p>
+<pre class="py ide" data-name="marche_aleatoire.py">import random
+import turtle
+
+turtle.colormode(255)
+blip = turtle.Turtle()
+blip.pensize(12)
+blip.speed("fastest")
+
+def couleur_aleatoire():
+    """Renvoie un tuple (rouge, vert, bleu) choisi au hasard."""
+    r = random.randint(0, 255)
+    v = random.randint(0, 255)
+    b = random.randint(0, 255)
+    return (r, v, b)
+
+for pas in range(200):
+    blip.color(couleur_aleatoire())
+    blip.forward(30)
+    blip.setheading(random.choice([0, 90, 180, 270]))
+
+turtle.Screen().exitonclick()
+</pre>
+<p><code>pensize</code> règle l'épaisseur du trait, <code>speed</code>, la vitesse du dessin, et <code>setheading</code> oriente la tortue : 0 pointe vers la droite et 90, vers le haut.</p>
+<p>C'est une <strong>marche aléatoire</strong> (<em>random walk</em>). Dans un jeu de labyrinthe, un ennemi qui choisit une nouvelle direction au hasard à chaque coin fait une marche aléatoire.</p>
+<div class="note">
+<p><strong>Deux façons d'importer</strong></p>
+<p>Avec <code>import turtle</code>, tu écris <code>turtle.Turtle()</code>. Avec <code>from turtle import Turtle</code>, tu écris <code>Turtle()</code>. N'utilise pas <code>from turtle import *</code>, parce qu'on ne peut alors plus savoir d'où vient un nom.</p>
+</div>
+<h2>La carte de la tortue</h2>
+<p>La marche aléatoire va là où le hasard la mène. Dans un jeu, il faut placer les choses à des endroits précis. Chaque endroit de la fenêtre a des <strong>coordonnées</strong> : une paire de nombres, x et y. Le centre de la fenêtre est (0, 0). Les x positifs vont vers la droite et les y positifs vont vers le haut, comme en mathématiques. <code>Screen().setup(width=600, height=600)</code> crée une fenêtre qui va d'environ -300 à 300 dans chaque direction. <em>Width</em> veut dire « largeur » et <em>height</em>, « hauteur ».</p>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Mot</th>
-<th>Sens</th>
-<th>Exemple</th>
+<th>Méthode</th>
+<th>Ce qu'elle fait</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Classe</strong></td>
-<td>Le plan</td>
-<td><code>Turtle</code></td>
+<td><code>blip.goto(x, y)</code></td>
+<td>Va à un endroit, et trace une ligne si le crayon est baissé</td>
 </tr>
 <tr>
-<td><strong>Objet</strong> (instance)</td>
-<td>Une chose construite à partir du plan</td>
-<td><code>blip</code></td>
+<td><code>blip.penup()</code>, <code>blip.pendown()</code></td>
+<td>Lèvent le crayon pour que la tortue se déplace sans dessiner, et le baissent de nouveau</td>
 </tr>
 <tr>
-<td><strong>Attribut</strong></td>
-<td>Une variable qui appartient à un objet : ce qu'il a</td>
-<td>la position de <code>blip</code></td>
+<td><code>blip.setheading(0)</code></td>
+<td>Pointe vers la droite. 90 est le haut, 180 la gauche, 270 le bas</td>
 </tr>
 <tr>
-<td><strong>Méthode</strong></td>
-<td>Une fonction qui appartient à un objet : ce qu'il fait</td>
-<td><code>blip.forward(100)</code></td>
+<td><code>blip.dot(20, "red")</code></td>
+<td>Un point de 20 de diamètre</td>
+</tr>
+<tr>
+<td><code>blip.hideturtle()</code></td>
+<td>Cache la tortue, pour qu'on ne voie que le dessin</td>
 </tr>
 </tbody>
 </table></div>
-<p>Tu utilises des objets depuis le début. <code>"bonjour".upper()</code> appelle une méthode d'une chaîne. <code>pointages.append(900)</code> appelle une méthode d'une liste.</p>
-<h2>La tortue</h2>
-<p>Python est livré avec un module de dessin inspiré du langage Logo, créé dans les années 1960 pour enseigner la programmation aux enfants. Une tortue (<em>turtle</em>) promène un crayon dans une fenêtre.</p>
-<p>Les noms des méthodes sont en anglais : <code>forward</code> veut dire « en avant », <code>right</code>, « à droite », <code>left</code>, « à gauche », <code>shape</code>, « forme », et <code>color</code>, « couleur ». Les noms des couleurs sont aussi en anglais, comme <code>"red"</code> pour rouge.</p>
-<pre class="py ide" data-name="premiere_tortue.py">from turtle import Turtle, Screen
+<div class="project">
+<h3>Projet du jour : un écran de pixels</h3>
+<p>L'écran d'une vieille borne d'arcade était une grille de points de couleur, appelés <strong>pixels</strong>. Le tien aura 10 rangées de 10 points, chacun de 20 de diamètre, espacés de 50 unités, dans les couleurs de ta propre palette.</p>
+</div>
+<ol>
+<li>Choisis une palette d'au moins huit couleurs, sous la forme d'une liste de tuples RVB. Les vieilles machines ne pouvaient montrer que quelques couleurs à la fois, alors choisis les tiennes avec soin, à l'aide d'un sélecteur de couleurs.</li>
+<li>Calcule où doit se trouver le point du coin inférieur gauche pour que la grille soit centrée.</li>
+<li>Utilise une boucle dans une boucle : une pour les rangées, une pour les points d'une rangée.</li>
+<li>Cache la tortue et lève le crayon, pour qu'on ne voie que les points.</li>
+</ol>
+<pre class="py ide" data-name="pixels.py">import random
+import turtle
 
-blip = Turtle()             # construit un objet Turtle
-blip.shape("turtle")
-blip.color("dark red")
+turtle.colormode(255)
+PALETTE = [(163, 22, 29), (237, 189, 76), (28, 26, 29)]    # ajoute les tiennes
+ESPACE = 50
+TAILLE = 20
 
-blip.forward(100)
-blip.right(90)              # tourne de 90 degrés vers la droite
-blip.forward(100)
+crayon = turtle.Turtle()
+crayon.hideturtle()
+crayon.penup()
+crayon.speed("fastest")
 
-ecran = Screen()
-ecran.exitonclick()         # garde la fenêtre ouverte jusqu'à ce que tu cliques
+# tes boucles imbriquées vont ici
+
+turtle.Screen().exitonclick()
 </pre>
-<p><code>Turtle</code> prend une majuscule parce que c'est une classe. <code>Turtle()</code>, avec des parenthèses, <strong>construit</strong> un objet. Tu peux en construire autant que tu veux, et chacun se souvient de sa propre position et de sa propre couleur. <code>Screen</code> (« écran ») est la fenêtre, et <code>exitonclick</code> veut dire « quitter au clic ».</p>
-<pre class="py ide" data-name="deux_tortues.py">from turtle import Turtle, Screen
-
-blip = Turtle()
-zap = Turtle()
-blip.color("purple")
-zap.color("orange")
-blip.left(45)
-blip.forward(150)
-zap.right(45)
-zap.forward(80)
-
-Screen().exitonclick()
-</pre>
-<h2>Exercices</h2>
-<p>Garde la <a href="https://docs.python.org/fr/3/library/turtle.html">documentation de turtle</a> ouverte. Trouver la bonne méthode fait partie de l'exercice.</p>
-<p><strong>1.</strong> Dessine un carré avec une boucle.</p>
-<p><strong>2.</strong> Dessine une ligne pointillée, longue de 15 tirets. Cherche une méthode qui lève le crayon.</p>
-<p><strong>3.</strong> Dessine un triangle, un carré, un pentagone, et ainsi de suite jusqu'au décagone (10 côtés), chacun d'une couleur différente, avec un côté en commun.</p>
 <figure>
-<img src="../assets/img/polygons.png" alt="Huit polygones, du triangle au décagone, dessinés les uns sur les autres dans des couleurs différentes" width="420">
-<figcaption>Exercice 3. Pour une forme à n côtés, tourne de 360 ÷ n degrés chaque fois.</figcaption>
+<img src="../assets/img/dots.png" alt="Une grille de 10 sur 10 points de couleur" width="380">
+<figcaption>Un écran possible</figcaption>
 </figure>
 
-<p><strong>4.</strong> Un jeu de course a besoin de drapeaux pour ses points de contrôle. Écris une fonction <code>drapeau(tortue, x, y)</code> qui dessine un drapeau simple à un endroit donné. Appelle-la trois fois.</p>
+<p><strong>Pour aller plus loin</strong></p>
+<ul>
+<li>Deux voisins d'une même rangée ne peuvent pas avoir la même couleur.</li>
+<li>Fais grossir les points vers le centre.</li>
+<li><strong>Le champ d'étoiles.</strong> Tout jeu de tir dans l'espace a besoin d'un décor. Dans un nouveau fichier, assombris l'écran avec <code>bgcolor()</code>, puis dessine 80 étoiles de taille aléatoire à des positions aléatoires.</li>
+<li>Dessine un <strong>lutin</strong> (<em>sprite</em>), une petite image pour un jeu. Planifie une créature de ton invention sur du papier quadrillé, sous la forme de rangées de 0 et de 1. Stocke chaque rangée dans une liste, et dessine un point seulement là où il y a un 1.</li>
+</ul>
 <h2>Billet de sortie</h2>
-<p>Dans <code>blip.speed("fastest")</code>, quelle partie est l'objet, laquelle est la méthode et laquelle est l'argument?</p>
+<p>Nomme une chose que tu stockerais dans un tuple et une chose que tu stockerais dans une liste. Pourquoi?</p>
 <details>
-<summary>Quelle est la différence entre une classe et un objet?</summary>
-<p>Une classe est le plan, et un objet est une chose construite à partir de ce plan. Un seul plan de borne d'arcade peut servir à construire beaucoup de bornes, et chacune garde son propre meilleur pointage.</p>
+<summary>Pourquoi 10 points espacés de 50 couvrent-ils 450 unités, et non 500?</summary>
+<p>Dix points ont neuf espaces entre eux. Compter les espaces au lieu des poteaux s'appelle une erreur de poteaux de clôture (fencepost error), et c'est une source fréquente de bogues.</p>
 </details>
 <section class="handin">
 <h2>À remettre aujourd'hui</h2>
-<p>Ton programme des polygones (exercice 3), ou le dernier programme des exercices que tu as terminé.</p>
-<pre class="py run" data-name="Ma remise du jour" data-save="jour-48"># Jour 48 : Les objets, et ta première tortue
+<p>Ton écran de pixels, <code>pixels.py</code>.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-48"># Jour 48 : De l&#x27;art d&#x27;arcade : les couleurs et les coordonnées
 # Nom : 
 
 </pre>
@@ -120,24 +156,27 @@ Screen().exitonclick()
 </section>
 <section class="quest">
 <h2>Quête secondaire : Arcade rétro</h2>
-<p>Crée quatre tortues fantômes pour un jeu de labyrinthe. Donne à chacune un nom et une couleur de ton choix, et envoie chacune dans une direction différente.</p>
+<p>Dessine un cœur fait de points, pour l'affichage des vies d'un jeu. Planifie-le sur du papier quadrillé sous la forme de rangées de 0 et de 1, stocke chaque rangée dans une liste, et parcours les rangées.</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>programmation orientée objet (POO)</dt><dd>Une façon de construire des programmes à partir d'objets, qui gardent ensemble leurs données et leurs fonctions.</dd></div>
-<div><dt>classe</dt><dd>Un plan pour fabriquer des objets, comme <code>Turtle</code>. Les noms de classes commencent par une majuscule.</dd></div>
-<div><dt>objet</dt><dd>Une chose fabriquée à partir d'une classe, comme <code>blip</code>. On dit aussi une instance.</dd></div>
-<div><dt>attribut</dt><dd>Une variable qui appartient à un objet : quelque chose qu'il a.</dd></div>
-<div><dt>méthode</dt><dd>Une fonction qui appartient à un objet : quelque chose qu'il fait.</dd></div>
-<div><dt><code>Turtle()</code></dt><dd>Construit un nouvel objet à partir de la classe.</dd></div>
-<div><dt><code>from turtle import Turtle, Screen</code></dt><dd>Importe deux classes du module turtle (« tortue »).</dd></div>
-<div><dt><code>.forward(100)</code></dt><dd>Fait avancer la tortue de 100 pas dans la direction où elle regarde.</dd></div>
-<div><dt><code>.right(90)</code>, <code>.left(90)</code></dt><dd>Font tourner la tortue de ce nombre de degrés, vers la droite ou vers la gauche.</dd></div>
-<div><dt><code>.shape("turtle")</code>, <code>.color("red")</code></dt><dd>Changent l'apparence de la tortue : sa forme et sa couleur.</dd></div>
-<div><dt><code>Screen()</code></dt><dd>La fenêtre dans laquelle les tortues dessinent.</dd></div>
-<div><dt><code>.exitonclick()</code></dt><dd>Garde la fenêtre ouverte jusqu'à ce que tu cliques dedans.</dd></div>
+<div><dt>tuple</dt><dd>Des valeurs entre parenthèses, comme <code>(255, 0, 0)</code>. Il fonctionne comme une liste qu'on ne peut pas modifier.</dd></div>
+<div><dt>couleur RVB (<em>RGB</em>)</dt><dd>Une couleur faite de trois nombres de 0 à 255 : la quantité de rouge, de vert et de bleu.</dd></div>
+<div><dt><code>colormode(255)</code></dt><dd>Dit à l'écran de la tortue d'accepter les couleurs RVB.</dd></div>
+<div><dt><code>.pensize()</code></dt><dd>Règle l'épaisseur du trait.</dd></div>
+<div><dt><code>.speed()</code></dt><dd>Règle la vitesse du dessin. <code>"fastest"</code> est la plus rapide.</dd></div>
+<div><dt><code>.setheading()</code></dt><dd>Oriente la tortue : 0 pointe vers la droite, 90 vers le haut.</dd></div>
+<div><dt>marche aléatoire (<em>random walk</em>)</dt><dd>Un trajet fait de pas dans des directions choisies au hasard.</dd></div>
+<div><dt>pixel</dt><dd>Un point d'un écran. Une image à l'écran est une grille de pixels.</dd></div>
+<div><dt>coordonnées</dt><dd>Une paire de nombres, x et y, qui désigne un endroit de la fenêtre. Le centre est (0, 0).</dd></div>
+<div><dt><code>.penup()</code>, <code>.pendown()</code></dt><dd>Lèvent le crayon pour que la tortue se déplace sans dessiner, et le baissent de nouveau.</dd></div>
+<div><dt><code>.goto(x, y)</code></dt><dd>Amène la tortue directement à un endroit.</dd></div>
+<div><dt><code>.dot(taille, couleur)</code></dt><dd>Dessine un cercle plein là où se trouve la tortue.</dd></div>
+<div><dt><code>.hideturtle()</code></dt><dd>Cache la tortue, pour qu'on ne voie que le dessin.</dd></div>
+<div><dt><code>.setup(width, height)</code></dt><dd>Une méthode de l'écran qui fixe la largeur et la hauteur de la fenêtre.</dd></div>
+<div><dt>lutin (<em>sprite</em>)</dt><dd>Une petite image utilisée dans un jeu, comme un personnage ou une pièce.</dd></div>
 </dl>
 </section>
 </article>
@@ -146,15 +185,15 @@ Screen().exitonclick()
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Mise en train</li>
+<li><b>5 min</b> Mise en train</li>
 <li><b>25 min</b> Leçon</li>
-<li><b>30 min</b> Exercices</li>
-<li><b>10 min</b> Billet de sortie</li>
+<li><b>40 min</b> Projet</li>
+<li><b>5 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#A3" title="Utiliser l&#x27;aide disponible (aide de l&#x27;EDI, tutoriel, aide en ligne) pour développer des programmes">A3.4</a>, <a href="outline.html#C1" title="Présenter à l&#x27;oral comme à l&#x27;écrit les produits livrables en utilisant les termes justes en français">C1.6</a>, <a href="outline.html#C3" title="Appliquer le principe de modularisation au développement de programmes (fonctions, classes, plusieurs fichiers)">C3.3</a>, <a href="outline.html#C3" title="Développer des programmes en utilisant des modules préalablement conçus et des fonctions prédéfinies">C3.5</a></p>
+<p><a href="outline.html#B1" title="Décrire les types de données primitifs définis par un langage de programmation donné">B1.1</a>, <a href="outline.html#B1" title="Décrire la représentation interne (code binaire, code ASCII, Unicode) de divers types de données">B1.2</a>, <a href="outline.html#B1" title="Définir les termes suivants : valeur littérale, constante et variable">B1.3</a>, <a href="outline.html#B2" title="Expliquer des algorithmes qui permettent de lire ou de modifier les éléments d&#x27;un tableau à une dimension">B2.2</a>, <a href="outline.html#B2" title="Expliquer le fonctionnement des structures de contrôle (séquentielle, décisionnelle et itérative) d&#x27;un programme">B2.3</a>, <a href="outline.html#C1" title="Présenter à l&#x27;oral comme à l&#x27;écrit les produits livrables en utilisant les termes justes en français">C1.6</a>, <a href="outline.html#C2" title="Concevoir des algorithmes de traitement des données (validation des données entrées, manipulation des éléments d&#x27;un tableau)">C2.2</a>, <a href="outline.html#C2" title="Concevoir des imbrications de structures de contrôle (structures décisionnelles imbriquées, valeur sentinelle dans une structure itérative)">C2.3</a>, <a href="outline.html#C3" title="Développer des programmes en utilisant des modules préalablement conçus et des fonctions prédéfinies">C3.5</a></p>
 </section>
 </aside>
 </main>

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 52: A quiz machine with classes</title>
-<meta name="description" content="Day 52: A quiz machine with classes">
+<title>Day 52: A snake game, part 1: a moving body</title>
+<meta name="description" content="Day 52: A snake game, part 1: a moving body">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body data-root="../" data-base="../../" data-day="52" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Day 52</p>
-<h1>A quiz machine with classes</h1>
-<p class="lore">Trivia night at the arcade. The quiz machine in the corner is three classes working together.</p>
+<h1>A snake game, part 1: a moving body</h1>
+<p class="lore">The first snake games appeared in arcades in 1976, long before they lived on every phone.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,133 +20,114 @@
 <section class="goals">
 <h2>By the end of this period</h2>
 <ul>
-<li>Split a program into classes with one job each</li>
-<li>Store a list of objects</li>
-<li>Use one class inside another</li>
+<li>Break a game into small problems</li>
+<li>Animate with tracer() and update()</li>
+<li>Put a list of turtles inside a class</li>
 </ul>
 </section>
 
-<h2>Warm-up</h2>
-<p>Look at the attributes and methods below. Sort them into two classes: a <strong>question</strong> and a <strong>quiz</strong> that asks the questions.</p>
-<p><code>text</code> · <code>answer</code> · <code>question_number</code> · <code>score</code> · <code>question_list</code> · <code>next_question()</code> · <code>check_answer()</code> · <code>still_has_questions()</code></p>
-<div class="project">
-<h3>Today's project: the trivia machine</h3>
-<p>Beside the games, many arcades had a trivia machine. Build one that asks true-or-false questions and keeps score. It uses two classes in separate files.</p>
-</div>
-<h2>The plan</h2>
-<div class="scroll"><table>
-<thead>
-<tr>
-<th>File</th>
-<th>Holds</th>
-<th>Job</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>data.py</code></td>
-<td>A list of dictionaries</td>
-<td>The facts</td>
-</tr>
-<tr>
-<td><code>question_model.py</code></td>
-<td><code>class Question</code></td>
-<td>One question and its answer</td>
-</tr>
-<tr>
-<td><code>quiz_brain.py</code></td>
-<td><code>class QuizBrain</code></td>
-<td>Ask, check, keep score</td>
-</tr>
-<tr>
-<td><code>main.py</code></td>
-<td>A few lines</td>
-<td>Build the objects and start</td>
-</tr>
-</tbody>
-</table></div>
-<pre class="py ide" data-name="data.py">question_data = [
-    {"text": "A byte is 8 bits.", "answer": "True"},
-    {"text": "RAM keeps its contents when the power goes off.", "answer": "False"},
-    {"text": "The first index of a Python list is 1.", "answer": "False"},
-    {"text": "input() always returns a string.", "answer": "True"},
-    {"text": "A for loop can go through a string.", "answer": "True"},
-]
+<h2>Plan</h2>
+<p>Snake games are almost as old as the arcade itself: a line that grows each time it eats, and that must never run into itself. Yours is called Pixel Python. Before you code, list the separate problems. Most classes come up with these:</p>
+<ol>
+<li>Create the snake's body</li>
+<li>Move it</li>
+<li>Control it with the keys</li>
+<li>Notice when it eats food</li>
+<li>Keep the score</li>
+<li>Notice a crash into a wall</li>
+<li>Notice a crash into its own tail</li>
+</ol>
+<p>Today: 1 to 3. Tomorrow: 4 to 7.</p>
+<h2>Smooth animation</h2>
+<p>By default, the screen redraws after every tiny step. Turn that off, and redraw once for each frame:</p>
+<pre class="py ide" data-name="main.py">from turtle import Screen
+import time
+from snake import Snake
+
+screen = Screen()
+screen.setup(width=600, height=600)
+screen.bgcolor("midnight blue")
+screen.title("Pixel Python")
+screen.tracer(0)                # stop automatic drawing
+
+snake = Snake()
+
+screen.listen()
+screen.onkey(snake.up, "Up")
+screen.onkey(snake.down, "Down")
+screen.onkey(snake.left, "Left")
+screen.onkey(snake.right, "Right")
+
+game_is_on = True
+while game_is_on:
+    screen.update()             # draw one frame
+    time.sleep(0.1)             # 10 frames a second
+    snake.move()
+
+screen.exitonclick()
 </pre>
-<pre class="py ide" data-name="question_model.py">class Question:
-    def __init__(self, text, answer):
-        self.text = text
-        self.answer = answer
+<p>This is a <strong>game loop</strong>: draw, wait, move, repeat. Every game has one.</p>
+<h2>How does a snake turn a corner?</h2>
+<p>Try it with four people standing in a line. If everyone turns at once, the line breaks up. The trick is to move from the tail: <strong>the last segment goes to where the one in front of it is</strong>, and so on up to the head. Only the head then moves forward.</p>
+<p>Before, with the head at x = 0: positions 0, -20, -40. After: 20, 0, -20.</p>
+<h2>Build the Snake class</h2>
+<p>A turtle with the shape <code>"square"</code> is 20 by 20 units, so every step is 20.</p>
+<pre class="py ide" data-name="snake.py">from turtle import Turtle
+
+START = [(0, 0), (-20, 0), (-40, 0)]
+STEP = 20
+UP, DOWN, LEFT, RIGHT = 90, 270, 180, 0
+
+
+class Snake:
+    def __init__(self):
+        self.segments = []
+        for position in START:
+            self.add_segment(position)
+        self.head = self.segments[0]
+
+    def add_segment(self, position):
+        """Create one green square at position and add it to the body."""
+
+    def move(self):
+        """Move each segment, from the tail, to the place of the one in front.
+        Then move the head forward."""
+
+    def up(self):
+        """Turn up, unless the snake is going down."""
 </pre>
-<pre class="py ide" data-name="main.py">from data import question_data
-from question_model import Question
-from quiz_brain import QuizBrain
-
-question_bank = []
-for item in question_data:
-    question_bank.append(Question(item["text"], item["answer"]))
-
-quiz = QuizBrain(question_bank)
-while quiz.still_has_questions():
-    quiz.next_question()
-print(f"Finished. Your final score is {quiz.score}/{quiz.question_number}.")
-</pre>
-<p>Your job is <code>quiz_brain.py</code>. From <code>main.py</code>, you can tell exactly what the class must offer.</p>
-<pre class="py ide" data-name="quiz_brain.py">class QuizBrain:
-    def __init__(self, question_list):
-        self.question_number = 0
-        self.score = 0
-        self.question_list = question_list
-
-    def still_has_questions(self):
-        """Return True if there are questions left."""
-
-    def next_question(self):
-        """Ask the current question, then check the answer."""
-
-    def check_answer(self, user_answer, correct_answer):
-        """Say whether it was right, and update the score."""
-</pre>
-<p>It should look like this:</p>
-<pre class="out">Q.1: A byte is 8 bits. (True/False): true
-You got it right!
-Your score is 1/1
-
-Q.2: RAM keeps its contents when the power goes off. (True/False): True
-That's wrong. The correct answer was False.
-Your score is 1/2
-</pre>
-<p><strong>Level up</strong></p>
-<ul>
-<li>Write 12 questions from Unit 1, and try a partner's <code>data.py</code> with your own classes. Because the data and the code are separate, it should work with no changes.</li>
-<li>Shuffle the questions.</li>
-<li>Accept <code>t</code> and <code>f</code>.</li>
-</ul>
-<h2>Exit ticket</h2>
-<p>If you wanted multiple-choice questions, which files would change, and which would not?</p>
+<p>Write <code>add_segment</code> and test it: you should see three squares in a row. Then write <code>move</code>. Add the four turning methods last.</p>
 <details>
-<summary>Why put each class in its own file?</summary>
-<p>You can find, test and reuse it more easily. Another program can import QuizBrain without copying anything.</p>
+<summary>Hint</summary>
+<p>Count down with <code>range(len(self.segments) - 1, 0, -1)</code>. For each <code>i</code>, segment <code>i</code> goes to the position of segment <code>i - 1</code>. Read that with <code>.position()</code>, which returns a tuple.</p>
+</details>
+<div class="note">
+<p><strong>No U-turns</strong></p>
+<p>A snake cannot go straight from right to left, since it would run into its own neck. Each turning method first has to check <code>self.head.heading()</code>.</p>
+</div>
+<h2>Before you leave</h2>
+<p>Save everything in a folder called <code>unit5_games/snake</code>. Tomorrow you need a snake that turns.</p>
+<details>
+<summary>Why move the segments from the tail to the head, and not from the head to the tail?</summary>
+<p>Moving the head first would destroy the old position that the second segment needs. It is the same reason as shifting items in a list on Day 37.</p>
 </details>
 <section class="handin">
 <h2>Hand in today</h2>
-<p>Your <code>quiz_brain.py</code>.</p>
-<pre class="py run" data-name="My hand-in" data-save="day-52"># Day 52: A quiz machine with classes
+<p>Your <code>snake.py</code> as it is right now. Say in a comment which of the three parts work.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-52"># Day 52: A snake game, part 1: a moving body
 # Name: 
 
 </pre>
 <p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
 </section>
-<section class="quest">
-<h2>Side quest: Retro arcade</h2>
-<p>Write five questions of your own about classic video games, and add them to the quiz data.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
-</section>
 <section class="new">
 <h2>New today</h2>
 <dl>
-<div><dt><code>from question_model import Question</code></dt><dd>Brings a class in from another file of your own. One class in each file keeps a big program tidy.</dd></div>
-<div><dt>list of objects</dt><dd>A list in which every element is an object, such as a list of <code>Question</code> objects.</dd></div>
+<div><dt>game loop</dt><dd>A <code>while</code> loop that runs for the whole game: move everything, check for crashes, redraw, repeat.</dd></div>
+<div><dt><code>.tracer(0)</code></dt><dd>Turns off the turtle screen's automatic drawing.</dd></div>
+<div><dt><code>.update()</code></dt><dd>Redraws the screen once. With <code>tracer(0)</code>, this gives smooth animation.</dd></div>
+<div><dt><code>time.sleep(0.1)</code></dt><dd>Pauses the program for a tenth of a second.</dd></div>
+<div><dt>segment</dt><dd>One square of the snake's body. The body is a list of turtles.</dd></div>
 </dl>
 </section>
 </article>
@@ -155,15 +136,15 @@ Your score is 1/2
 <section>
 <h2>Today's 75 minutes</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
 <li><b>10 min</b> Plan</li>
-<li><b>45 min</b> Project</li>
-<li><b>10 min</b> Exit ticket</li>
+<li><b>15 min</b> Lesson</li>
+<li><b>45 min</b> Build</li>
+<li><b>5 min</b> Save</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B1" title="Define the scope and lifetime of variables">B1.4</a>, <a href="outline.html#B1" title="Describe different kinds of functions: with or without parameters, with or without a return value, recursive">B1.5</a>, <a href="outline.html#B2" title="Explain algorithms that read or change the elements of a one-dimensional array">B2.2</a>, <a href="outline.html#C3" title="Design functions that meet given needs">C3.1</a>, <a href="outline.html#C3" title="Model a programming problem with a flowchart, UML, a data-flow diagram or pseudocode">C3.2</a>, <a href="outline.html#C3" title="Apply modularity: functions that avoid repeated code, classes, and code split into files">C3.3</a>, <a href="outline.html#C3" title="Develop programs with ready-made modules and built-in functions">C3.5</a></p>
+<p><a href="outline.html#B1" title="Define the scope and lifetime of variables">B1.4</a>, <a href="outline.html#B1" title="Describe different kinds of functions: with or without parameters, with or without a return value, recursive">B1.5</a>, <a href="outline.html#B2" title="Explain algorithms that read or change the elements of a one-dimensional array">B2.2</a>, <a href="outline.html#C1" title="Use different approaches to solve problems">C1.2</a>, <a href="outline.html#C2" title="Design data-processing algorithms, such as validating input and working with the elements of an array">C2.2</a>, <a href="outline.html#C2" title="Design nested control structures, including a sentinel value that ends a loop">C2.3</a>, <a href="outline.html#C3" title="Design functions that meet given needs">C3.1</a>, <a href="outline.html#C3" title="Apply modularity: functions that avoid repeated code, classes, and code split into files">C3.3</a></p>
 </section>
 </aside>
 </main>

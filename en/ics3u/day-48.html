@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 48: Objects, and your first turtle</title>
-<meta name="description" content="Day 48: Objects, and your first turtle">
+<title>Day 48: Arcade art: colours and coordinates</title>
+<meta name="description" content="Day 48: Arcade art: colours and coordinates">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body data-root="../" data-base="../../" data-day="48" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Day 48</p>
-<h1>Objects, and your first turtle</h1>
-<p class="lore">Player 1, press start. Every ghost in a maze game is an object: same class, different colour, different behaviour.</p>
+<h1>Arcade art: colours and coordinates</h1>
+<p class="lore">Every arcade screen is a grid of dots. Each dot has an address, x and y, and a colour made of three numbers.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,98 +20,135 @@
 <section class="goals">
 <h2>By the end of this period</h2>
 <ul>
-<li>Say what an object, a class, an attribute and a method are</li>
-<li>Create an object and use its methods</li>
-<li>Read documentation to find a method you need</li>
+<li>Use tuples for values that belong together</li>
+<li>Make colours with RGB numbers</li>
+<li>Move to exact positions with goto()</li>
+<li>Draw a grid with nested loops</li>
 </ul>
 </section>
 
 <h2>Warm-up</h2>
-<p>Describe a character from an arcade game two ways: what it <strong>has</strong> (a name, a colour, three lives) and what it <strong>does</strong> (runs, jumps, collects coins). You have just designed a class.</p>
-<h2>Why objects?</h2>
-<p>In the snack machine, the money, the ice cream and the menu were separate variables, and any function could change any of them. That becomes a tangle in a program of 5,000 lines. <strong>Object-oriented programming</strong> (OOP) bundles data with the functions that belong to it.</p>
+<p>On squared paper, mark the centre as (0, 0). Plot a 4 × 4 grid of dots, 50 units apart, with the bottom-left dot at (-75, -75). What are the coordinates of the top-right dot?</p>
+<h2>Tuples</h2>
+<p>A <strong>tuple</strong> looks like a list with round brackets. You can read it in the same way, but you cannot change it.</p>
+<pre class="py run">point = (3, 5)
+print(point[0])
+x, y = point          # unpack into two variables
+print(x + y)
+point[0] = 9
+</pre>
+<p>Use a tuple for values that should stay together, such as the coordinates of a spaceship or a colour. Use a list if items will be added or changed, such as a table of high scores.</p>
+<h2>Colours as numbers</h2>
+<p>On Day 6, you saw that a colour is three bytes: red, green and blue, from 0 to 255. This is the <strong>RGB</strong> system. Turtle accepts a tuple of three numbers after you set <code>colormode(255)</code>.</p>
+<pre class="py ide" data-name="random_walk.py">import random
+import turtle
+
+turtle.colormode(255)
+blip = turtle.Turtle()
+blip.pensize(12)
+blip.speed("fastest")
+
+def random_colour():
+    """Return a random (red, green, blue) tuple."""
+    r = random.randint(0, 255)
+    g = random.randint(0, 255)
+    b = random.randint(0, 255)
+    return (r, g, b)
+
+for step in range(200):
+    blip.color(random_colour())
+    blip.forward(30)
+    blip.setheading(random.choice([0, 90, 180, 270]))
+
+turtle.Screen().exitonclick()
+</pre>
+<p><code>pensize</code> sets how thick the line is, <code>speed</code> sets how fast the turtle draws, and <code>setheading</code> points the turtle: 0 is right and 90 is up.</p>
+<p>This is a <strong>random walk</strong>. In a maze game, an enemy that picks a new direction at random at every corner is doing a random walk.</p>
+<div class="note">
+<p><strong>Two ways to import</strong></p>
+<p><code>import turtle</code> means you write <code>turtle.Turtle()</code>. <code>from turtle import Turtle</code> means you write <code>Turtle()</code>. Do not use <code>from turtle import *</code>, because then nobody can tell where a name came from.</p>
+</div>
+<h2>The turtle's map</h2>
+<p>The random walk goes wherever chance takes it. A game needs to put things in exact places. Each place in the window has <strong>coordinates</strong>: a pair of numbers, x and y. The centre of the window is (0, 0). Positive x is to the right and positive y is up, as in math class. <code>Screen().setup(width=600, height=600)</code> makes a window that reaches from about -300 to 300 each way.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Word</th>
-<th>Meaning</th>
-<th>Example</th>
+<th>Method</th>
+<th>Does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Class</strong></td>
-<td>The blueprint</td>
-<td><code>Turtle</code></td>
+<td><code>blip.goto(x, y)</code></td>
+<td>Moves to a spot, and draws a line if the pen is down</td>
 </tr>
 <tr>
-<td><strong>Object</strong> (instance)</td>
-<td>One thing built from the blueprint</td>
-<td><code>blip</code></td>
+<td><code>blip.penup()</code>, <code>blip.pendown()</code></td>
+<td>Lift the pen so that moving draws nothing, and put it down again</td>
 </tr>
 <tr>
-<td><strong>Attribute</strong></td>
-<td>A variable that belongs to an object: what it has</td>
-<td><code>blip</code>'s position</td>
+<td><code>blip.setheading(0)</code></td>
+<td>Faces right. 90 is up, 180 is left, 270 is down</td>
 </tr>
 <tr>
-<td><strong>Method</strong></td>
-<td>A function that belongs to an object: what it does</td>
-<td><code>blip.forward(100)</code></td>
+<td><code>blip.dot(20, "red")</code></td>
+<td>A dot with a diameter of 20</td>
+</tr>
+<tr>
+<td><code>blip.hideturtle()</code></td>
+<td>Hides the turtle shape, so that only the drawing shows</td>
 </tr>
 </tbody>
 </table></div>
-<p>You have used objects all along. <code>"hello".upper()</code> calls a method of a string. <code>scores.append(900)</code> calls a method of a list.</p>
-<h2>Turtle</h2>
-<p>Python comes with a drawing module from the Logo language, created in the 1960s to teach children. A turtle carries a pen across a window.</p>
-<pre class="py ide" data-name="first_turtle.py">from turtle import Turtle, Screen
+<div class="project">
+<h3>Today's project: a screen of pixels</h3>
+<p>The screen of an old arcade machine was a grid of coloured dots, called <strong>pixels</strong>. Yours will have 10 rows of 10 dots, each with a diameter of 20 and 50 units apart, in colours from your own palette.</p>
+</div>
+<ol>
+<li>Choose a palette of at least eight colours as a list of RGB tuples. Old machines could show only a few colours at once, so pick yours with care, with a colour picker.</li>
+<li>Work out where the bottom-left dot must be to put the grid in the centre.</li>
+<li>Use a loop inside a loop: one for the rows, one for the dots in a row.</li>
+<li>Hide the turtle and lift the pen, so that only dots show.</li>
+</ol>
+<pre class="py ide" data-name="dots.py">import random
+import turtle
 
-blip = Turtle()             # build a Turtle object
-blip.shape("turtle")
-blip.color("dark red")
+turtle.colormode(255)
+PALETTE = [(163, 22, 29), (237, 189, 76), (28, 26, 29)]    # add more of your own
+SPACING = 50
+SIZE = 20
 
-blip.forward(100)
-blip.right(90)              # turn 90 degrees to the right
-blip.forward(100)
+pen = turtle.Turtle()
+pen.hideturtle()
+pen.penup()
+pen.speed("fastest")
 
-screen = Screen()
-screen.exitonclick()        # keep the window open until you click
+# your nested loops go here
+
+turtle.Screen().exitonclick()
 </pre>
-<p><code>Turtle</code> has a capital letter because it is a class. <code>Turtle()</code> with brackets <strong>constructs</strong> an object. You can build as many as you like, and each remembers its own position and colour:</p>
-<pre class="py ide" data-name="two_turtles.py">from turtle import Turtle, Screen
-
-blip = Turtle()
-zap = Turtle()
-blip.color("purple")
-zap.color("orange")
-blip.left(45)
-blip.forward(150)
-zap.right(45)
-zap.forward(80)
-
-Screen().exitonclick()
-</pre>
-<h2>Practice</h2>
-<p>Keep the <a href="https://docs.python.org/3/library/turtle.html">turtle documentation</a> open. Finding the right method is part of the exercise.</p>
-<p><strong>1.</strong> Draw a square with a loop.</p>
-<p><strong>2.</strong> Draw a dashed line, 15 dashes long. Look for a method that lifts the pen.</p>
-<p><strong>3.</strong> Draw a triangle, square, pentagon, and so on up to a decagon (10 sides), each in a different colour and sharing one side.</p>
 <figure>
-<img src="../../assets/img/polygons.png" alt="Eight polygons, from triangle to decagon, drawn on top of each other in different colours" width="420">
-<figcaption>Practice 3. For a shape with n sides, turn 360 ÷ n degrees each time.</figcaption>
+<img src="../../assets/img/dots.png" alt="A 10 by 10 grid of coloured dots" width="380">
+<figcaption>One possible screen</figcaption>
 </figure>
 
-<p><strong>4.</strong> A racing game needs checkpoint flags. Write a function <code>flag(turtle, x, y)</code> that draws a simple flag at a certain spot. Call it three times.</p>
+<p><strong>Level up</strong></p>
+<ul>
+<li>No two neighbours in a row may have the same colour.</li>
+<li>Make the dots grow toward the centre.</li>
+<li><strong>Starfield.</strong> Every space shooter needs a background. In a new file, make the screen dark with <code>bgcolor()</code>, and draw 80 stars of random size at random positions.</li>
+<li>Draw a <strong>sprite</strong>, a small picture for a game. Plan a creature of your own on squared paper as rows of 0s and 1s, store each row in a list, and draw a dot only where there is a 1.</li>
+</ul>
 <h2>Exit ticket</h2>
-<p>In <code>blip.speed("fastest")</code>, which part is the object, which is the method and which is the argument?</p>
+<p>Give one thing you would store in a tuple and one you would store in a list. Why?</p>
 <details>
-<summary>What is the difference between a class and an object?</summary>
-<p>A class is the plan, and an object is a thing made from it. One plan for an arcade cabinet can be used to build many cabinets, and each one keeps its own high score.</p>
+<summary>Why does 10 dots with 50 between them cover 450 units, and not 500?</summary>
+<p>Ten dots have nine gaps. Counting gaps in place of posts is called a fencepost error, and it is a common source of bugs.</p>
 </details>
 <section class="handin">
 <h2>Hand in today</h2>
-<p>Your polygons program (practice 3), or the last practice program you finished.</p>
-<pre class="py run" data-name="My hand-in" data-save="day-48"># Day 48: Objects, and your first turtle
+<p>Your screen of pixels, <code>dots.py</code>.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-48"># Day 48: Arcade art: colours and coordinates
 # Name: 
 
 </pre>
@@ -119,24 +156,27 @@ Screen().exitonclick()
 </section>
 <section class="quest">
 <h2>Side quest: Retro arcade</h2>
-<p>Make four ghost turtles for a maze game. Give each one a name and a colour of your own, and send each one off in a different direction.</p>
+<p>Draw a heart out of dots for the lives display of a game. Plan it on graph paper as rows of 0s and 1s, store each row in a list, and loop through the rows.</p>
 <p class="small">Optional. It uses only what you have learned so far.</p>
 </section>
 <section class="new">
 <h2>New today</h2>
 <dl>
-<div><dt>object-oriented programming</dt><dd>A way of building programs from objects, which keep their data and their functions together.</dd></div>
-<div><dt>class</dt><dd>A blueprint for making objects, such as <code>Turtle</code>. Class names start with a capital letter.</dd></div>
-<div><dt>object</dt><dd>One thing made from a class, such as <code>blip</code>. Also called an instance.</dd></div>
-<div><dt>attribute</dt><dd>A variable that belongs to an object: something it has.</dd></div>
-<div><dt>method</dt><dd>A function that belongs to an object: something it does.</dd></div>
-<div><dt><code>Turtle()</code></dt><dd>Builds a new object from the class. This is called constructing it.</dd></div>
-<div><dt><code>from turtle import Turtle, Screen</code></dt><dd>Brings two classes in from the turtle module.</dd></div>
-<div><dt><code>.forward(100)</code></dt><dd>Moves the turtle 100 steps the way it is facing.</dd></div>
-<div><dt><code>.right(90)</code>, <code>.left(90)</code></dt><dd>Turn the turtle by that many degrees.</dd></div>
-<div><dt><code>.shape("turtle")</code>, <code>.color("red")</code></dt><dd>Change how the turtle looks.</dd></div>
-<div><dt><code>Screen()</code></dt><dd>The window that turtles draw in.</dd></div>
-<div><dt><code>.exitonclick()</code></dt><dd>Keeps the window open until you click on it.</dd></div>
+<div><dt>tuple</dt><dd>Values in round brackets, such as <code>(255, 0, 0)</code>. It works like a list that cannot be changed.</dd></div>
+<div><dt>RGB colour</dt><dd>A colour made from three numbers from 0 to 255: how much red, green and blue.</dd></div>
+<div><dt><code>colormode(255)</code></dt><dd>Tells the turtle screen to accept RGB colours.</dd></div>
+<div><dt><code>.pensize()</code></dt><dd>Sets how thick the line is.</dd></div>
+<div><dt><code>.speed()</code></dt><dd>Sets how fast the turtle draws. <code>"fastest"</code> is the quickest.</dd></div>
+<div><dt><code>.setheading()</code></dt><dd>Points the turtle in a direction: 0 is right, 90 is up.</dd></div>
+<div><dt>random walk</dt><dd>A path made of steps in random directions.</dd></div>
+<div><dt>pixel</dt><dd>One dot of a screen. A picture on a screen is a grid of pixels.</dd></div>
+<div><dt>coordinates</dt><dd>A pair of numbers, x and y, that name a place in the window. The centre is (0, 0).</dd></div>
+<div><dt><code>.penup()</code>, <code>.pendown()</code></dt><dd>Lift the pen so that moving draws nothing, and put it down again.</dd></div>
+<div><dt><code>.goto(x, y)</code></dt><dd>Moves the turtle straight to a place.</dd></div>
+<div><dt><code>.dot(size, colour)</code></dt><dd>Draws a filled circle where the turtle is.</dd></div>
+<div><dt><code>.hideturtle()</code></dt><dd>Hides the turtle shape, so that only the drawing shows.</dd></div>
+<div><dt><code>.setup(width, height)</code></dt><dd>A method of the screen that sets the size of the window.</dd></div>
+<div><dt>sprite</dt><dd>A small picture used in a game, such as a character or a coin.</dd></div>
 </dl>
 </section>
 </article>
@@ -145,15 +185,15 @@ Screen().exitonclick()
 <section>
 <h2>Today's 75 minutes</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
+<li><b>5 min</b> Warm-up</li>
 <li><b>25 min</b> Lesson</li>
-<li><b>30 min</b> Practice</li>
-<li><b>10 min</b> Exit ticket</li>
+<li><b>40 min</b> Project</li>
+<li><b>5 min</b> Exit ticket</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#A3" title="Use the help that is available: IDE help, tutorials and online documentation">A3.4</a>, <a href="outline.html#C1" title="Present deliverables aloud and in writing, using the correct terms">C1.6</a>, <a href="outline.html#C3" title="Apply modularity: functions that avoid repeated code, classes, and code split into files">C3.3</a>, <a href="outline.html#C3" title="Develop programs with ready-made modules and built-in functions">C3.5</a></p>
+<p><a href="outline.html#B1" title="Describe the primitive data types of a programming language">B1.1</a>, <a href="outline.html#B1" title="Describe how different types of data are represented inside the computer: binary, ASCII and Unicode">B1.2</a>, <a href="outline.html#B1" title="Define literal value, constant and variable">B1.3</a>, <a href="outline.html#B2" title="Explain algorithms that read or change the elements of a one-dimensional array">B2.2</a>, <a href="outline.html#B2" title="Explain how the control structures of a program work: sequence, selection and repetition">B2.3</a>, <a href="outline.html#C1" title="Present deliverables aloud and in writing, using the correct terms">C1.6</a>, <a href="outline.html#C2" title="Design data-processing algorithms, such as validating input and working with the elements of an array">C2.2</a>, <a href="outline.html#C2" title="Design nested control structures, including a sentinel value that ends a loop">C2.3</a>, <a href="outline.html#C3" title="Develop programs with ready-made modules and built-in functions">C3.5</a></p>
 </section>
 </aside>
 </main>

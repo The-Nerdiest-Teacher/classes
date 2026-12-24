@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 55: A snake game, part 1: a moving body</title>
-<meta name="description" content="Day 55: A snake game, part 1: a moving body">
+<title>Day 55: A paddle game, part 2: collisions and score</title>
+<meta name="description" content="Day 55: A paddle game, part 2: collisions and score">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body data-root="../" data-base="../../" data-day="55" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Day 55</p>
-<h1>A snake game, part 1: a moving body</h1>
-<p class="lore">The first snake games appeared in arcades in 1976, long before they lived on every phone.</p>
+<h1>A paddle game, part 2: collisions and score</h1>
+<p class="lore">First to 11 wins. Today the ball learns to bounce off a paddle, and the screen learns to keep score.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,101 +20,52 @@
 <section class="goals">
 <h2>By the end of this period</h2>
 <ul>
-<li>Break a game into small problems</li>
-<li>Animate with tracer() and update()</li>
-<li>Put a list of turtles inside a class</li>
+<li>Detect a hit on a long object</li>
+<li>Find and fix a logic error by thinking about edge cases</li>
+<li>Finish a two-player game</li>
 </ul>
 </section>
 
-<h2>Plan</h2>
-<p>Snake games are almost as old as the arcade itself: a line that grows each time it eats, and that must never run into itself. Yours is called Pixel Python. Before you code, list the separate problems. Most classes come up with these:</p>
-<ol>
-<li>Create the snake's body</li>
-<li>Move it</li>
-<li>Control it with the keys</li>
-<li>Notice when it eats food</li>
-<li>Keep the score</li>
-<li>Notice a crash into a wall</li>
-<li>Notice a crash into its own tail</li>
-</ol>
-<p>Today: 1 to 3. Tomorrow: 4 to 7.</p>
-<h2>Smooth animation</h2>
-<p>By default, the screen redraws after every tiny step. Turn that off, and redraw once for each frame:</p>
-<pre class="py ide" data-name="main.py">from turtle import Screen
-import time
-from snake import Snake
-
-screen = Screen()
-screen.setup(width=600, height=600)
-screen.bgcolor("midnight blue")
-screen.title("Pixel Python")
-screen.tracer(0)                # stop automatic drawing
-
-snake = Snake()
-
-screen.listen()
-screen.onkey(snake.up, "Up")
-screen.onkey(snake.down, "Down")
-screen.onkey(snake.left, "Left")
-screen.onkey(snake.right, "Right")
-
-game_is_on = True
-while game_is_on:
-    screen.update()             # draw one frame
-    time.sleep(0.1)             # 10 frames a second
-    snake.move()
-
-screen.exitonclick()
+<h2>Warm-up</h2>
+<p>Sketch the right paddle at (350, 0), which is 100 high. The ball is at (330, 45). What is the distance to the paddle's centre? Is it touching? <code>distance()</code> measures to the <strong>centre</strong>, so it is not enough alone.</p>
+<h2>Hitting a paddle</h2>
+<p>Combine two conditions: close to the centre of the paddle <strong>and</strong> far enough to the side.</p>
+<pre class="py">if ball.distance(right_paddle) &lt; 60 and ball.xcor() &gt; 325:
+    ball.bounce_x()
 </pre>
-<p>This is a <strong>game loop</strong>: draw, wait, move, repeat. Every game has one.</p>
-<h2>How does a snake turn a corner?</h2>
-<p>Try it with four people standing in a line. If everyone turns at once, the line breaks up. The trick is to move from the tail: <strong>the last segment goes to where the one in front of it is</strong>, and so on up to the head. Only the head then moves forward.</p>
-<p>Before, with the head at x = 0: positions 0, -20, -40. After: 20, 0, -20.</p>
-<h2>Build the Snake class</h2>
-<p>A turtle with the shape <code>"square"</code> is 20 by 20 units, so every step is 20.</p>
-<pre class="py ide" data-name="snake.py">from turtle import Turtle
-
-START = [(0, 0), (-20, 0), (-40, 0)]
-STEP = 20
-UP, DOWN, LEFT, RIGHT = 90, 270, 180, 0
-
-
-class Snake:
-    def __init__(self):
-        self.segments = []
-        for position in START:
-            self.add_segment(position)
-        self.head = self.segments[0]
-
-    def add_segment(self, position):
-        """Create one green square at position and add it to the body."""
-
-    def move(self):
-        """Move each segment, from the tail, to the place of the one in front.
-        Then move the head forward."""
-
-    def up(self):
-        """Turn up, unless the snake is going down."""
-</pre>
-<p>Write <code>add_segment</code> and test it: you should see three squares in a row. Then write <code>move</code>. Add the four turning methods last.</p>
-<details>
-<summary>Hint</summary>
-<p>Count down with <code>range(len(self.segments) - 1, 0, -1)</code>. For each <code>i</code>, segment <code>i</code> goes to the position of segment <code>i - 1</code>. Read that with <code>.position()</code>, which returns a tuple.</p>
-</details>
+<p>Add the left side yourself. Mind the signs.</p>
 <div class="note">
-<p><strong>No U-turns</strong></p>
-<p>A snake cannot go straight from right to left, since it would run into its own neck. Each turning method first has to check <code>self.head.heading()</code>.</p>
+<p><strong>The sticky ball</strong></p>
+<p>Sometimes the ball gets stuck to a paddle and shivers. Why? After the bounce, the next frame still finds it close, so it bounces again, back and forth. Fix it by bouncing only when the ball is moving <strong>toward</strong> that paddle: <code>and ball.x_move &gt; 0</code>.</p>
 </div>
-<h2>Before you leave</h2>
-<p>Save everything in a folder called <code>unit5_games/snake</code>. Tomorrow you need a snake that turns.</p>
+<h2>Missing it</h2>
+<p>If <code>ball.xcor()</code> goes over 390, the left player scores. Under -390, the right player scores. Then the ball goes back to the centre and starts toward the player who just scored.</p>
+<p>Write <code>reset_position()</code> in <code>Ball</code>: go to (0, 0), set the starting speed again, and call <code>bounce_x()</code>.</p>
+<h2>The score</h2>
+<p>Write a <code>Scoreboard</code> class. It is close to the one from Pixel Python, but with two scores. Which lines can you reuse?</p>
+<h2>Speed</h2>
+<p>Make the game harder: every paddle hit makes the ball a little faster. Keep a <code>move_speed</code> attribute that starts at 0.03, and multiply it by 0.9 on each hit. In the main loop, use <code>time.sleep(ball.move_speed)</code>. Reset it after a miss.</p>
+<figure>
+<img src="../../assets/img/rally.png" alt="Neon Rally: a cyan paddle and a magenta paddle, a yellow ball and the score 1 to 0" width="480">
+<figcaption>Two classes you wrote, one you reused</figcaption>
+</figure>
+
+<h2>Level up</h2>
+<ul>
+<li>First to 7 wins, with a message.</li>
+<li>The bounce angle depends on where the ball hits the paddle.</li>
+<li><strong>Computer player.</strong> The left paddle follows the ball. How do you make it beatable?</li>
+</ul>
+<h2>Exit ticket</h2>
+<p>Two frames before a hit, the ball is at x = 318, moving at 5. Write x for each of the next four frames. On which frame does the ball bounce?</p>
 <details>
-<summary>Why move the segments from the tail to the head, and not from the head to the tail?</summary>
-<p>Moving the head first would destroy the old position that the second segment needs. It is the same reason as shifting items in a list on Day 37.</p>
+<summary>You raise the ball's step from 5 to 40 and it goes through the paddle. Why?</summary>
+<p>The program only checks once per frame. With big steps, the ball can be in front of the paddle in one frame and behind it in the next, so no check ever finds it close.</p>
 </details>
 <section class="handin">
 <h2>Hand in today</h2>
-<p>Your <code>snake.py</code> as it is right now. Say in a comment which of the three parts work.</p>
-<pre class="py run" data-name="My hand-in" data-save="day-55"># Day 55: A snake game, part 1: a moving body
+<p>Your finished paddle game: all four files.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-55"># Day 55: A paddle game, part 2: collisions and score
 # Name: 
 
 </pre>
@@ -123,11 +74,7 @@ class Snake:
 <section class="new">
 <h2>New today</h2>
 <dl>
-<div><dt>game loop</dt><dd>A <code>while</code> loop that runs for the whole game: move everything, check for crashes, redraw, repeat.</dd></div>
-<div><dt><code>.tracer(0)</code></dt><dd>Turns off the turtle screen's automatic drawing.</dd></div>
-<div><dt><code>.update()</code></dt><dd>Redraws the screen once. With <code>tracer(0)</code>, this gives smooth animation.</dd></div>
-<div><dt><code>time.sleep(0.1)</code></dt><dd>Pauses the program for a tenth of a second.</dd></div>
-<div><dt>segment</dt><dd>One square of the snake's body. The body is a list of turtles.</dd></div>
+<div><dt>collision detection</dt><dd>Checking whether two things on the screen are touching.</dd></div>
 </dl>
 </section>
 </article>
@@ -136,15 +83,15 @@ class Snake:
 <section>
 <h2>Today's 75 minutes</h2>
 <ol class="plan">
-<li><b>10 min</b> Plan</li>
+<li><b>10 min</b> Warm-up</li>
 <li><b>15 min</b> Lesson</li>
 <li><b>45 min</b> Build</li>
-<li><b>5 min</b> Save</li>
+<li><b>5 min</b> Exit ticket</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B1" title="Define the scope and lifetime of variables">B1.4</a>, <a href="outline.html#B1" title="Describe different kinds of functions: with or without parameters, with or without a return value, recursive">B1.5</a>, <a href="outline.html#B2" title="Explain algorithms that read or change the elements of a one-dimensional array">B2.2</a>, <a href="outline.html#C1" title="Use different approaches to solve problems">C1.2</a>, <a href="outline.html#C2" title="Design data-processing algorithms, such as validating input and working with the elements of an array">C2.2</a>, <a href="outline.html#C2" title="Design nested control structures, including a sentinel value that ends a loop">C2.3</a>, <a href="outline.html#C3" title="Design functions that meet given needs">C3.1</a>, <a href="outline.html#C3" title="Apply modularity: functions that avoid repeated code, classes, and code split into files">C3.3</a></p>
+<p><a href="outline.html#B2" title="Explain how the control structures of a program work: sequence, selection and repetition">B2.3</a>, <a href="outline.html#B3" title="Choose a suitable set of values to test that a program is correct">B3.4</a>, <a href="outline.html#B3" title="Debug programs with different methods: tracing, stepping, breakpoints, watching variables, adding print statements">B3.5</a>, <a href="outline.html#C2" title="Design data-processing algorithms, such as validating input and working with the elements of an array">C2.2</a>, <a href="outline.html#C3" title="Design user-friendly interfaces: console, web page or graphical">C3.4</a></p>
 </section>
 </aside>
 </main>

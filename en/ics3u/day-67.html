@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 67: Name the provinces: a game that runs on data</title>
-<meta name="description" content="Day 67: Name the provinces: a game that runs on data">
+<title>Day 67: JSON: saving real data</title>
+<meta name="description" content="Day 67: JSON: saving real data">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body data-root="../" data-base="../../" data-day="67" data-world="who">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Day 67</p>
-<h1>Name the provinces: a game that runs on data</h1>
-<p class="lore">The Doctor can name every planet in the sky. Start with ten provinces and three territories.</p>
+<h1>JSON: saving real data</h1>
+<p class="lore">The Doctor regenerates and keeps every memory. JSON lets your data come back the same way, with its structure intact.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,103 +20,118 @@
 <section class="goals">
 <h2>By the end of this period</h2>
 <ul>
-<li>Build a game that runs on a data file</li>
-<li>Track what the user has and has not found</li>
-<li>Save results to a new file</li>
+<li>Save and load dictionaries as JSON</li>
+<li>Update an entry and search for it</li>
+<li>Handle a missing or damaged file</li>
 </ul>
 </section>
 
 <h2>Warm-up</h2>
-<p>The TARDIS has landed somewhere in Canada, and the Doctor asks you which province this is. On paper, with no help: list Canada's ten provinces and three territories. You have two minutes.</p>
-<div class="project">
-<h3>Today's project: name the provinces and territories</h3>
-<p>The window shows a tile map of Canada with no names. The player types a name. If it is right, it appears on its tile.</p>
-</div>
-<figure>
-<img src="../../assets/img/provinces.png" alt="A tile map of Canada where Ontario, Quebec and Nunavut have been named and the other ten tiles are blank" width="560">
-<figcaption>Each square stands for one province or territory, roughly where it belongs</figcaption>
-</figure>
+<p>Yesterday's file had lines such as <code>tardis.example | the_doctor | x9!k</code>. How would you change the password for one site? Why is it hard?</p>
+<h2>JSON</h2>
+<p>When the Doctor regenerates, the face changes and every memory stays, in the right order. <strong>JSON</strong> does that for your data: it is a text format that keeps nested dictionaries and lists intact. It looks almost exactly like Python, and nearly every web service uses it.</p>
+<pre class="py run">import json
 
-<p>The data, with x and y for the centre of each tile:</p>
-<pre class="file" data-name="provinces.csv">name,x,y
-Yukon,-300,100
-Northwest Territories,-200,100
-Nunavut,-100,100
-British Columbia,-300,0
-Alberta,-200,0
-Saskatchewan,-100,0
-Manitoba,0,0
-Ontario,100,0
-Quebec,200,0
-Newfoundland and Labrador,300,0
-New Brunswick,200,-100
-Nova Scotia,300,-100
-Prince Edward Island,300,-200
+planets = {"Skaro": {"visits": 4, "safe": False}}
+
+with open("planets.json", "w") as file:
+    json.dump(planets, file, indent=4)        # write
+
+with open("planets.json") as file:
+    data = json.load(file)                    # read
+
+data["Earth"] = {"visits": 250, "safe": True}   # change it in memory
+with open("planets.json", "w") as file:
+    json.dump(data, file, indent=4)           # write it all back
+
+print(open("planets.json").read())
 </pre>
-<p>This starter draws the tiles. <code>stamp()</code> leaves a copy of the turtle's shape on the screen.</p>
-<pre class="py ide" data-name="main.py">import csv
-from turtle import Turtle, Screen
-
-screen = Screen()
-screen.setup(width=780, height=520)
-screen.title("Name the provinces and territories")
-screen.tracer(0)
-
-with open("provinces.csv", newline="") as file:
-    provinces = list(csv.DictReader(file))
-
-tile = Turtle("square")
-tile.shapesize(4.5)
-tile.color("black", "white")
-tile.penup()
-for province in provinces:
-    tile.goto(int(province["x"]), int(province["y"]))
-    tile.stamp()
-tile.hideturtle()
-screen.update()
-
-found = []
-
-# your game goes here
-
-screen.exitonclick()
+<details class="result"><summary>Show the output</summary>
+<pre class="out">{
+    "Skaro": {
+        "visits": 4,
+        "safe": false
+    },
+    "Earth": {
+        "visits": 250,
+        "safe": true
+    }
+}
 </pre>
-<p>Steps:</p>
-<ol>
-<li>Ask with <code>screen.textinput(title, prompt)</code>. Put the score in the title, such as "4/13 found".</li>
-<li>Compare in a way that ignores capitals. <code>"ontario".title()</code> gives <code>"Ontario"</code>, but what does it do to "Newfoundland <strong>and</strong> Labrador"?</li>
-<li>If the answer is right and not found before, write the name on its tile. Long names need a small font.</li>
-<li>Stop when all 13 are found, or when the user presses Cancel (<code>textinput</code> returns <code>None</code>).</li>
-<li>When the user quits, save the missing ones in <code>to_learn.csv</code>.</li>
-</ol>
-<details>
-<summary>Hint</summary>
-<p>Comparing <code>province["name"].lower()</code> with <code>answer.strip().lower()</code> avoids the problem in step 2.</p>
 </details>
+<p>The pattern is always: <strong>load</strong>, <strong>change</strong>, <strong>save</strong>. Notice that <code>True</code> becomes <code>true</code> in the file. <code>json</code> translates in both directions.</p>
+<h2>When there is no file yet</h2>
+<p>The first time the program runs, <code>planets.json</code> does not exist.</p>
+<pre class="py run">import json
+
+def load_data(name):
+    """Return the saved dictionary, or an empty one."""
+    try:
+        with open(name) as file:
+            return json.load(file)
+    except FileNotFoundError:
+        return {}
+    except json.JSONDecodeError:
+        print("The file is damaged. Starting fresh.")
+        return {}
+
+print(load_data("nothing.json"))
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">{}
+</pre>
+</details>
+<p><code>json.JSONDecodeError</code> is the exception for a file that is empty or is not correct JSON.</p>
+<div class="project">
+<h3>Today's project: a better password keeper</h3>
+<p>Change the app to use JSON, and add a <strong>Find</strong> button.</p>
+</div>
+<ol>
+<li>Use this shape: <code>{"website": {"username": "...", "password": "..."}}</code>.</li>
+<li>In <code>save()</code>: load, change, save. Saving the same website again now <strong>replaces</strong> the entry.</li>
+<li><strong>Find:</strong> look up the website that the user typed. Show the username and password in a message box, or say "No entry for that site".</li>
+<li>Make the search ignore capitals.</li>
+<li>Delete the file and test. Then open it, erase one bracket, and test again.</li>
+</ol>
 <p><strong>Level up</strong></p>
 <ul>
-<li>Add capitals as a second level.</li>
-<li>Make the same game for something else the Doctor should know: the planets of the solar system, the bones of the hand, or the countries of Africa. Only the data changes.</li>
+<li>Warn before replacing an entry that exists.</li>
+<li>Copy <code>data.json</code> to <code>backup.json</code> before each save.</li>
+<li>A list of all saved websites that you can click.</li>
 </ul>
+<div class="note">
+<p><strong>Use this in Assignment 7</strong></p>
+<p>Your own app can use the same <code>load_data</code> function. Only the shape of the dictionary changes.</p>
+</div>
 <h2>Exit ticket</h2>
-<p>The next stop of the TARDIS is Australia. What would you change to make this game work for its states and territories? What would you not have to touch?</p>
+<p>Write the JSON for one travelling companion, with a name, a number of trips, and a list of two planets visited.</p>
 <details>
-<summary>Why keep a list of names found?</summary>
-<p>So that a name typed twice does not count twice, and so that you can work out which are missing at the end.</p>
+<summary>Why load the whole file, change it and write it all back, instead of appending?</summary>
+<p>A JSON file has to be one complete structure. If you add text after the last bracket, it cannot be read any more.</p>
 </details>
 <section class="handin">
 <h2>Hand in today</h2>
-<p>Your <code>main.py</code> and your <code>to_learn.csv</code>.</p>
-<pre class="py run" data-name="My hand-in" data-save="day-67"># Day 67: Name the provinces: a game that runs on data
+<p>Your <code>keeper.py</code> and the <code>data.json</code> that it made, with practice data only.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-67"># Day 67: JSON: saving real data
 # Name: 
 
 </pre>
 <p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
 </section>
+<section class="quest">
+<h2>Side quest: Doctor Who</h2>
+<p>Save a dictionary about three Doctors to a JSON file, with each one's number, actor and first year. Look the facts up. Then load the file again and print one entry.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
 <section class="new">
 <h2>New today</h2>
 <dl>
-<div><dt><code>.stamp()</code></dt><dd>Leaves a copy of the turtle's shape on the screen.</dd></div>
+<div><dt>JSON</dt><dd>A text format for saving lists and dictionaries. It looks almost the same as Python.</dd></div>
+<div><dt><code>import json</code></dt><dd>Brings in Python's JSON module.</dd></div>
+<div><dt><code>json.dump(data, file)</code></dt><dd>Writes a list or dictionary into an open file.</dd></div>
+<div><dt><code>json.load(file)</code></dt><dd>Reads a JSON file and gives back the list or dictionary.</dd></div>
+<div><dt><code>json.JSONDecodeError</code></dt><dd>The exception for a file that is empty or is not correct JSON.</dd></div>
+<div><dt>load, change, save</dt><dd>The pattern for updating saved data: read it all, change it in memory, write it all back.</dd></div>
 </dl>
 </section>
 </article>
@@ -126,14 +141,14 @@ screen.exitonclick()
 <h2>Today's 75 minutes</h2>
 <ol class="plan">
 <li><b>10 min</b> Warm-up</li>
-<li><b>10 min</b> Plan</li>
-<li><b>50 min</b> Project</li>
+<li><b>20 min</b> Lesson</li>
+<li><b>40 min</b> Project</li>
 <li><b>5 min</b> Exit ticket</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B2" title="Explain algorithms that read or change the elements of a one-dimensional array">B2.2</a>, <a href="outline.html#C2" title="Design data-processing algorithms, such as validating input and working with the elements of an array">C2.2</a>, <a href="outline.html#C2" title="Design nested control structures, including a sentinel value that ends a loop">C2.3</a>, <a href="outline.html#C3" title="Design user-friendly interfaces: console, web page or graphical">C3.4</a>, <a href="outline.html#C3" title="Develop programs with ready-made modules and built-in functions">C3.5</a></p>
+<p><a href="outline.html#A2" title="Follow a systematic procedure to back up files">A2.2</a>, <a href="outline.html#B2" title="Explain algorithms that read or change the elements of a one-dimensional array">B2.2</a>, <a href="outline.html#C2" title="Design data-processing algorithms, such as validating input and working with the elements of an array">C2.2</a>, <a href="outline.html#C2" title="Design algorithms that handle exceptions, such as division by zero">C2.4</a>, <a href="outline.html#C3" title="Develop programs with ready-made modules and built-in functions">C3.5</a></p>
 </section>
 </aside>
 </main>

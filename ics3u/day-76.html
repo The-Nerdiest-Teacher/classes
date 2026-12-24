@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 76 : Période de travail : termine ton outil pour le TARDIS</title>
-<meta name="description" content="Jour 76 : Période de travail : termine ton outil pour le TARDIS">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
+<title>Jour 76 : Construction, jour 4 : les tests et le gel des fonctionnalités</title>
+<meta name="description" content="Jour 76 : Construction, jour 4 : les tests et le gel des fonctionnalités">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Bangers&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body data-root="../" data-base="../" data-day="76" data-world="who">
+<body data-root="../" data-base="../" data-day="76" data-world="marvel">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 76</p>
-<h1>Période de travail : termine ton outil pour le TARDIS</h1>
-<p class="lore">Allons-y! C'est le dernier jour pour terminer ton application.</p>
+<h1>Construction, jour 4 : les tests et le gel des fonctionnalités</h1>
+<p class="lore">Hulk, écrase! Aujourd'hui, tu essaies de briser ton propre programme avant que ta cliente ou ton client le fasse.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,27 +20,87 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Terminer les fonctionnalités exigées du travail 7</li>
-<li>Faire un essai avec une vraie personne</li>
+<li>Remplir le plan de tests avec de vrais résultats</li>
+<li>Rendre les entrées sûres</li>
+<li>Trouver et noter les bogues de façon organisée</li>
 </ul>
 </section>
 
-<h2>Aujourd'hui</h2>
-<p>Allons-y! Termine le <a href="assignment-7.html">travail 7 : un outil pour le TARDIS</a>. Il est à remettre au début du jour 78.</p>
-<h2>Vérifie que les données restent</h2>
-<ol>
-<li>Démarre l'application, ajoute des données et ferme-la. Démarre-la de nouveau. Les données sont-elles encore là?</li>
-<li>Supprime le fichier de données et démarre. L'application s'ouvre-t-elle quand même?</li>
-<li>Copie tout le dossier ailleurs, et exécute le programme à cet endroit. S'il plante, tu as utilisé un chemin absolu.</li>
-</ol>
-<h2>L'essai d'utilisation (les 20 dernières minutes)</h2>
-<p>Donne une seule tâche à une ou un camarade, par exemple : « Ajoute ton devoir de maths pour vendredi. » N'aide pas. Compte les mauvais clics. Ensuite, demande : « Que pensais-tu que ce bouton allait faire? »</p>
-<p>Corrige l'étiquette ou la disposition qui a causé le plus d'ennuis. C'est souvent un changement de deux mots.</p>
-<h2>Prépare-toi pour le test</h2>
-<p>Le test de demain porte sur les jours 64 à 75. Sers-toi de la <a href="review-unit-6.html">révision de l'unité 6</a>.</p>
+<h2>Le gel des fonctionnalités</h2>
+<p>À la fin de la période, plus de nouvelles fonctionnalités. C'est le <strong>gel des fonctionnalités</strong> (<em>feature freeze</em>). Les équipes le font avant chaque livraison, puisque chaque nouvelle fonctionnalité apporte de nouveaux bogues.</p>
+<h2>Remplis ton plan de tests</h2>
+<p>Exécute chaque test. Remplis <strong>Résultat obtenu</strong> et <strong>Réussi ou échoué</strong> honnêtement. Un plan de tests avec deux échecs et leurs corrections vaut plus qu'un plan qui dit « réussi » dix fois.</p>
+<p>Après chaque correction, exécute de nouveau <strong>tous</strong> les tests précédents. Si quelque chose qui fonctionnait est brisé, cela s'appelle une <strong>régression</strong>, et tu veux le savoir tout de suite.</p>
+<h2>Rends-le sûr</h2>
+<p>Regarde chaque endroit où la personne tape quelque chose, ou où un fichier est lu. Et si c'était :</p>
+<ul>
+<li>vide?</li>
+<li>un mot là où tu attends un nombre?</li>
+<li>négatif, zéro ou énorme?</li>
+<li>absent du disque?</li>
+</ul>
+<p>Utilise ta fonction <code>demander_entier</code> du jour 36, ou <code>try</code> et <code>except</code> autour de la ligne risquée.</p>
+<h2>De bons messages</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Peu utile</th>
+<th>Utile</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Erreur!</td>
+<td>Tape un nombre entier de 1 à 60.</td>
+</tr>
+<tr>
+<td>Invalide</td>
+<td>Il y a déjà un membre nommé Thor.</td>
+</tr>
+<tr>
+<td>Échec</td>
+<td>L'équipe n'a pas pu être enregistrée. La clé USB est-elle pleine?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un bon message dit ce qui s'est passé et quoi faire ensuite. Il ne blâme jamais la personne.</p>
+<h2>Échange et casse (20 minutes)</h2>
+<p>Hulk, écrase! Donne ton programme à une autre personne, avec cette seule consigne : « Essaie de le briser. » Note chaque problème :</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Bogue</th>
+<th>Étapes pour le reproduire</th>
+<th>Gravité</th>
+<th>Corrigé?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plante avec un nom vide</td>
+<td>Appuyer sur Ajouter sans rien taper</td>
+<td>Élevée</td>
+<td>Oui, jour 77</td>
+</tr>
+<tr>
+<td>Les longs noms dépassent de la boîte</td>
+<td>Taper 40 lettres</td>
+<td>Faible</td>
+<td>Ne sera pas corrigé</td>
+</tr>
+</tbody>
+</table></div>
+<p>Corrige dans cet ordre : les plantages et les données perdues, les mauvaises réponses, les écrans déroutants, l'apparence.</p>
 <section class="handin">
 <h2>À remettre aujourd'hui</h2>
-<p>Tes notes de l'essai d'utilisation : ce que la personne a fait, et ce que tu as changé à cause de cela.</p>
+<p>Ton plan de tests rempli et ta liste de bogues.</p>
+</section>
+<section class="new">
+<h2>Nouveau aujourd'hui</h2>
+<dl>
+<div><dt>gel des fonctionnalités (<em>feature freeze</em>)</dt><dd>Le moment où une équipe cesse d'ajouter des fonctionnalités et ne fait plus que corriger des bogues.</dd></div>
+<div><dt>régression</dt><dd>Un bogue dans quelque chose qui fonctionnait avant. Il apparaît après un changement fait ailleurs.</dd></div>
+</dl>
 </section>
 </article>
 
@@ -48,15 +108,14 @@
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>5 min</b> Mêlée quotidienne</li>
-<li><b>50 min</b> Période de travail</li>
-<li><b>15 min</b> Essai d&#x27;utilisation</li>
-<li><b>5 min</b> Remise ou plan</li>
+<li><b>5 min</b> Mêlée</li>
+<li><b>50 min</b> Tester et rendre le programme sûr</li>
+<li><b>20 min</b> Échange et casse</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B3" title="Expliquer la différence entre les erreurs de logique, les erreurs de syntaxe et les erreurs d&#x27;exécution d&#x27;un programme">B3.1</a>, <a href="outline.html#B3" title="Corriger des erreurs de logique, des erreurs de syntaxe et des erreurs d&#x27;exécution d&#x27;un programme">B3.3</a>, <a href="outline.html#B3" title="Déterminer un ensemble de valeurs appropriées pour tester l&#x27;exactitude d&#x27;un programme">B3.4</a>, <a href="outline.html#C1" title="Appliquer un plan de test (scénarios possibles, entrée des données, prédiction des résultats, comparaison avec les données de sortie)">C1.5</a>, <a href="outline.html#C1" title="Présenter à l&#x27;oral comme à l&#x27;écrit les produits livrables en utilisant les termes justes en français">C1.6</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a></p>
+<p><a href="outline.html#B3" title="Interpréter les messages d&#x27;erreur émis par les environnements de développement et d&#x27;exécution">B3.2</a>, <a href="outline.html#B3" title="Déterminer un ensemble de valeurs appropriées pour tester l&#x27;exactitude d&#x27;un programme">B3.4</a>, <a href="outline.html#B3" title="Déboguer des programmes à l&#x27;aide de différentes méthodes (traçage, exécution pas à pas, points d&#x27;interruption, observation des variables, insertion d&#x27;instructions)">B3.5</a>, <a href="outline.html#C1" title="Appliquer un plan de test (scénarios possibles, entrée des données, prédiction des résultats, comparaison avec les données de sortie)">C1.5</a>, <a href="outline.html#C2" title="Concevoir des algorithmes traitant des exceptions (division par zéro, racine carrée d&#x27;un nombre négatif)">C2.4</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a></p>
 </section>
 </aside>
 </main>

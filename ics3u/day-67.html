@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 67 : Nomme les provinces : un jeu qui roule sur des données</title>
-<meta name="description" content="Jour 67 : Nomme les provinces : un jeu qui roule sur des données">
+<title>Jour 67 : JSON : enregistrer de vraies données</title>
+<meta name="description" content="Jour 67 : JSON : enregistrer de vraies données">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="67" data-world="who">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 67</p>
-<h1>Nomme les provinces : un jeu qui roule sur des données</h1>
-<p class="lore">Le Docteur peut nommer toutes les planètes du ciel. Commence par dix provinces et trois territoires.</p>
+<h1>JSON : enregistrer de vraies données</h1>
+<p class="lore">Le Docteur se régénère et garde tous ses souvenirs. JSON permet à tes données de revenir de la même façon, avec leur structure intacte.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,104 +20,123 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Construire un jeu qui fonctionne à partir d'un fichier de données</li>
-<li>Garder la trace de ce que la personne a trouvé et n'a pas trouvé</li>
-<li>Enregistrer des résultats dans un nouveau fichier</li>
+<li>Enregistrer et charger des dictionnaires en JSON</li>
+<li>Mettre à jour une entrée et la retrouver</li>
+<li>Prévoir un fichier absent ou endommagé</li>
 </ul>
 </section>
 
 <h2>Mise en train</h2>
-<p>Le TARDIS s'est posé quelque part au Canada, et le Docteur te demande dans quelle province vous êtes. Sur papier, sans aide : dresse la liste des dix provinces et des trois territoires du Canada. Tu as deux minutes.</p>
-<div class="project">
-<h3>Projet du jour : nomme les provinces et les territoires</h3>
-<p>La fenêtre montre une carte du Canada faite de tuiles, sans aucun nom. La personne qui joue tape un nom. S'il est bon, il apparaît sur sa tuile.</p>
-</div>
-<figure>
-<img src="../assets/img/provinces-fr.png" alt="Une carte du Canada en tuiles où l'Ontario, le Québec et le Nunavut sont nommés et où les dix autres tuiles sont vides" width="560">
-<figcaption>Chaque carré représente une province ou un territoire, à peu près à sa place</figcaption>
-</figure>
+<p>Le fichier d'hier contenait des lignes comme <code>tardis.example | le_docteur | x9!k</code>. Comment changerais-tu le mot de passe d'un seul site? Pourquoi est-ce difficile?</p>
+<h2>JSON</h2>
+<p>Quand le Docteur se régénère, son visage change et tous ses souvenirs restent, dans le bon ordre. <strong>JSON</strong> fait la même chose pour tes données : c'est un format de texte qui garde intacts les dictionnaires et les listes imbriqués. Il ressemble presque exactement à Python, et presque tous les services Web l'utilisent.</p>
+<pre class="py run">import json
 
-<p>Les données, avec les coordonnées x et y du centre de chaque tuile :</p>
-<pre class="file" data-name="provinces.csv">nom,x,y
-Yukon,-300,100
-Territoires du Nord-Ouest,-200,100
-Nunavut,-100,100
-Colombie-Britannique,-300,0
-Alberta,-200,0
-Saskatchewan,-100,0
-Manitoba,0,0
-Ontario,100,0
-Québec,200,0
-Terre-Neuve-et-Labrador,300,0
-Nouveau-Brunswick,200,-100
-Nouvelle-Écosse,300,-100
-Île-du-Prince-Édouard,300,-200
+planetes = {"Skaro": {"visites": 4, "sans_danger": False}}
+
+with open("planetes.json", "w", encoding="utf-8") as fichier:
+    json.dump(planetes, fichier, indent=4)        # écrire
+
+with open("planetes.json", encoding="utf-8") as fichier:
+    donnees = json.load(fichier)                  # lire
+
+donnees["Terre"] = {"visites": 250, "sans_danger": True}   # modifier en mémoire
+with open("planetes.json", "w", encoding="utf-8") as fichier:
+    json.dump(donnees, fichier, indent=4)         # tout récrire
+
+print(open("planetes.json", encoding="utf-8").read())
 </pre>
-<p>Ce programme de départ dessine les tuiles. <code>stamp()</code> (« estampiller ») laisse une copie de la forme de la tortue à l'écran.</p>
-<pre class="py ide" data-name="main.py">import csv
-from turtle import Turtle, Screen
-
-ecran = Screen()
-ecran.setup(width=780, height=520)
-ecran.title("Nomme les provinces et les territoires")
-ecran.tracer(0)
-
-with open("provinces.csv", newline="", encoding="utf-8") as fichier:
-    provinces = list(csv.DictReader(fichier))
-
-tuile = Turtle("square")
-tuile.shapesize(4.5)
-tuile.color("black", "white")
-tuile.penup()
-for province in provinces:
-    tuile.goto(int(province["x"]), int(province["y"]))
-    tuile.stamp()
-tuile.hideturtle()
-ecran.update()
-
-trouvees = []
-
-# ton jeu va ici
-
-ecran.exitonclick()
+<details class="result"><summary>Afficher la sortie</summary>
+<pre class="out">{
+    "Skaro": {
+        "visites": 4,
+        "sans_danger": false
+    },
+    "Terre": {
+        "visites": 250,
+        "sans_danger": true
+    }
+}
 </pre>
-<p>Les étapes :</p>
-<ol>
-<li>Pose la question avec <code>ecran.textinput(titre, invite)</code>. Mets le pointage dans le titre, par exemple « 4/13 trouvés ».</li>
-<li>Compare d'une façon qui ne tient pas compte des majuscules. <code>"ontario".title()</code> donne <code>"Ontario"</code>, mais que fait cette méthode avec « Terre-Neuve-<strong>et</strong>-Labrador »?</li>
-<li>Si la réponse est bonne et n'a pas déjà été trouvée, écris le nom sur sa tuile. Les longs noms demandent une petite police.</li>
-<li>Arrête quand les 13 sont trouvés, ou quand la personne clique sur Cancel (<code>textinput</code> renvoie alors <code>None</code>).</li>
-<li>Quand la personne quitte, enregistre les noms qui manquent dans <code>a_apprendre.csv</code>.</li>
-</ol>
-<details>
-<summary>Indice</summary>
-<p>Comparer <code>province["nom"].lower()</code> avec <code>reponse.strip().lower()</code> évite le problème de l'étape 2.</p>
 </details>
+<p><code>json.dump()</code> (« déverser ») écrit une liste ou un dictionnaire dans un fichier ouvert. <code>json.load()</code> (« charger ») lit un fichier JSON et redonne la liste ou le dictionnaire.</p>
+<p>Le modèle est toujours le même : <strong>charger</strong>, <strong>modifier</strong>, <strong>enregistrer</strong>. Remarque que <code>True</code> devient <code>true</code> dans le fichier. <code>json</code> traduit dans les deux sens.</p>
+<div class="note">
+<p><strong>Les accents</strong></p>
+<p>Par défaut, <code>json.dump</code> écrit « é » sous la forme <code>\u00e9</code>. Le fichier se relit sans problème, mais il est moins agréable à lire. Ajoute <code>ensure_ascii=False</code> pour garder les accents tels quels.</p>
+</div>
+<h2>Quand il n'y a pas encore de fichier</h2>
+<p>La première fois que le programme s'exécute, <code>planetes.json</code> n'existe pas.</p>
+<pre class="py run">import json
+
+def charger_donnees(nom):
+    """Renvoie le dictionnaire enregistré, ou un dictionnaire vide."""
+    try:
+        with open(nom, encoding="utf-8") as fichier:
+            return json.load(fichier)
+    except FileNotFoundError:
+        return {}
+    except json.JSONDecodeError:
+        print("Le fichier est endommagé. On repart à neuf.")
+        return {}
+
+print(charger_donnees("rien.json"))
+</pre>
+<details class="result"><summary>Afficher la sortie</summary>
+<pre class="out">{}
+</pre>
+</details>
+<p><code>json.JSONDecodeError</code> est l'exception d'un fichier vide ou qui n'est pas du JSON correct.</p>
+<div class="project">
+<h3>Projet du jour : un meilleur coffre à mots de passe</h3>
+<p>Modifie l'application pour qu'elle utilise JSON, et ajoute un bouton <strong>Trouver</strong>.</p>
+</div>
+<ol>
+<li>Utilise cette forme : <code>{"site": {"utilisateur": "...", "mot_de_passe": "..."}}</code>.</li>
+<li>Dans <code>enregistrer()</code> : charger, modifier, enregistrer. Enregistrer de nouveau le même site <strong>remplace</strong> maintenant l'entrée.</li>
+<li><strong>Trouver :</strong> cherche le site que la personne a tapé. Affiche le nom d'utilisateur et le mot de passe dans une boîte de message, ou dis « Aucune entrée pour ce site ».</li>
+<li>Fais en sorte que la recherche ne tienne pas compte des majuscules.</li>
+<li>Supprime le fichier et teste. Ensuite, ouvre-le, efface une accolade, et teste de nouveau.</li>
+</ol>
 <p><strong>Pour aller plus loin</strong></p>
 <ul>
-<li>Accepte les réponses tapées sans accents, comme « quebec » et « ile-du-prince-edouard ». Tu peux remplacer « é » par « e » avec <code>replace()</code> avant de comparer.</li>
-<li>Ajoute les capitales comme deuxième niveau.</li>
-<li>Fais le même jeu pour autre chose que le Docteur devrait savoir : les planètes du système solaire, les os de la main ou les pays d'Afrique. Seules les données changent.</li>
+<li>Avertis avant de remplacer une entrée qui existe.</li>
+<li>Copie <code>donnees.json</code> dans <code>copie.json</code> avant chaque enregistrement.</li>
+<li>Une liste cliquable de tous les sites enregistrés.</li>
 </ul>
+<div class="note">
+<p><strong>À réutiliser dans le travail 7</strong></p>
+<p>Ta propre application peut utiliser la même fonction <code>charger_donnees</code>. Seule la forme du dictionnaire change.</p>
+</div>
 <h2>Billet de sortie</h2>
-<p>Le prochain arrêt du TARDIS est l'Australie. Que changerais-tu pour que ce jeu fonctionne avec ses États et ses territoires? À quoi n'aurais-tu pas besoin de toucher?</p>
+<p>Écris le JSON d'une personne qui voyage avec le Docteur : son nom, son nombre de voyages et une liste de deux planètes visitées.</p>
 <details>
-<summary>Pourquoi garder une liste des noms trouvés?</summary>
-<p>Pour qu'un nom tapé deux fois ne compte pas deux fois, et pour savoir à la fin lesquels manquent.</p>
+<summary>Pourquoi charger tout le fichier, le modifier et tout récrire, au lieu d'ajouter à la fin?</summary>
+<p>Un fichier JSON doit être une seule structure complète. Si on ajoute du texte après la dernière accolade, on ne peut plus le lire.</p>
 </details>
 <section class="handin">
 <h2>À remettre aujourd'hui</h2>
-<p>Ton fichier <code>main.py</code> et ton fichier <code>a_apprendre.csv</code>.</p>
-<pre class="py run" data-name="Ma remise du jour" data-save="jour-67"># Jour 67 : Nomme les provinces : un jeu qui roule sur des données
+<p>Ton fichier <code>coffre.py</code> et le fichier <code>donnees.json</code> qu'il a créé, avec des données d'exercice seulement.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-67"># Jour 67 : JSON : enregistrer de vraies données
 # Nom : 
 
 </pre>
 <p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
 </section>
+<section class="quest">
+<h2>Quête secondaire : Doctor Who</h2>
+<p>Enregistre dans un fichier JSON un dictionnaire sur trois Docteurs, avec pour chacun son numéro, l'interprète et sa première année. Cherche les faits. Ensuite, charge le fichier et affiche une entrée.</p>
+<p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
+</section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt><code>.stamp()</code></dt><dd>Laisse une copie de la forme de la tortue à l'écran.</dd></div>
+<div><dt>JSON</dt><dd>Un format de texte pour enregistrer des listes et des dictionnaires. Il ressemble presque à du Python.</dd></div>
+<div><dt><code>import json</code></dt><dd>Importe le module JSON de Python.</dd></div>
+<div><dt><code>json.dump(donnees, fichier)</code></dt><dd>Écrit une liste ou un dictionnaire dans un fichier ouvert.</dd></div>
+<div><dt><code>json.load(fichier)</code></dt><dd>Lit un fichier JSON et redonne la liste ou le dictionnaire.</dd></div>
+<div><dt><code>json.JSONDecodeError</code></dt><dd>L'exception d'un fichier vide ou qui n'est pas du JSON correct.</dd></div>
+<div><dt>charger, modifier, enregistrer</dt><dd>Le modèle pour mettre à jour des données enregistrées : tout lire, modifier en mémoire, tout récrire.</dd></div>
 </dl>
 </section>
 </article>
@@ -127,14 +146,14 @@ ecran.exitonclick()
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
 <li><b>10 min</b> Mise en train</li>
-<li><b>10 min</b> Plan</li>
-<li><b>50 min</b> Projet</li>
+<li><b>20 min</b> Leçon</li>
+<li><b>40 min</b> Projet</li>
 <li><b>5 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B2" title="Expliquer des algorithmes qui permettent de lire ou de modifier les éléments d&#x27;un tableau à une dimension">B2.2</a>, <a href="outline.html#C2" title="Concevoir des algorithmes de traitement des données (validation des données entrées, manipulation des éléments d&#x27;un tableau)">C2.2</a>, <a href="outline.html#C2" title="Concevoir des imbrications de structures de contrôle (structures décisionnelles imbriquées, valeur sentinelle dans une structure itérative)">C2.3</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a>, <a href="outline.html#C3" title="Développer des programmes en utilisant des modules préalablement conçus et des fonctions prédéfinies">C3.5</a></p>
+<p><a href="outline.html#A2" title="Appliquer une procédure systématique de sauvegarde des fichiers">A2.2</a>, <a href="outline.html#B2" title="Expliquer des algorithmes qui permettent de lire ou de modifier les éléments d&#x27;un tableau à une dimension">B2.2</a>, <a href="outline.html#C2" title="Concevoir des algorithmes de traitement des données (validation des données entrées, manipulation des éléments d&#x27;un tableau)">C2.2</a>, <a href="outline.html#C2" title="Concevoir des algorithmes traitant des exceptions (division par zéro, racine carrée d&#x27;un nombre négatif)">C2.4</a>, <a href="outline.html#C3" title="Développer des programmes en utilisant des modules préalablement conçus et des fonctions prédéfinies">C3.5</a></p>
 </section>
 </aside>
 </main>

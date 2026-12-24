@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 63 : Test de l&#x27;unité 5 : les objets et les jeux</title>
-<meta name="description" content="Jour 63 : Test de l&#x27;unité 5 : les objets et les jeux">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
+<title>Jour 63 : Disposer un convertisseur avec une grille</title>
+<meta name="description" content="Jour 63 : Disposer un convertisseur avec une grille">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body data-root="../" data-base="../" data-day="63" data-world="arcade">
+<body data-root="../" data-base="../" data-day="63" data-world="who">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 63</p>
-<h1>Test de l&#x27;unité 5 : les objets et les jeux</h1>
-<p class="lore">Le boss final. Tu as réussi tous les niveaux jusqu'ici.</p>
+<h1>Disposer un convertisseur avec une grille</h1>
+<p class="lore">Le TARDIS traduit toutes les langues. Ton convertisseur traduit les unités, sur une grille bien rangée.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,48 +20,161 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Montrer ce que tu sais des classes, des objets, de l'héritage et des événements</li>
+<li>Placer des composants en rangées et en colonnes</li>
+<li>Traiter une mauvaise entrée dans une fenêtre</li>
+<li>Transformer un croquis en application qui fonctionne</li>
 </ul>
 </section>
 
-<h2>À quoi ressemble le test</h2>
-<p>Dernier niveau de la salle d'arcade : il te reste une vie, et tu as tout ce qu'il faut pour le réussir.</p>
+<h2>Mise en train</h2>
+<p>Le TARDIS traduit toutes les langues, mais pas les unités. Il s'est posé en Angleterre, où les panneaux routiers sont en milles. Fais le croquis d'une fenêtre qui transforme des milles en kilomètres. Dessine une grille par-dessus. Dans quelle rangée et dans quelle colonne se trouve chaque composant?</p>
+<h2>Trois gestionnaires de disposition</h2>
+<p>Un <strong>gestionnaire de disposition</strong> (<em>layout manager</em>) est la façon dont Tkinter décide où vont les composants. Il y en a trois.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Partie</th>
-<th>Forme</th>
-<th>Points</th>
+<th>Méthode</th>
+<th>Comment elle place les composants</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>A</td>
-<td>Vocabulaire : classe, objet, attribut, méthode, héritage</td>
-<td>8</td>
+<td><code>pack()</code></td>
+<td>L'un après l'autre, à partir du haut</td>
 </tr>
 <tr>
-<td>B</td>
-<td>Faire la trace d'un programme qui a deux objets</td>
-<td>10</td>
+<td><code>place(x, y)</code></td>
+<td>À un endroit exact. Se brise facilement quand la fenêtre change de taille</td>
 </tr>
 <tr>
-<td>C</td>
-<td>Lire un diagramme UML et écrire la classe</td>
-<td>12</td>
-</tr>
-<tr>
-<td>D</td>
-<td>Prolonger une classe par une sous-classe</td>
-<td>10</td>
+<td><code>grid(row, column)</code></td>
+<td>Dans un tableau. Le meilleur choix pour la plupart des applications</td>
 </tr>
 </tbody>
 </table></div>
-<p>Étudie à l'aide de la <a href="review-unit-5.html">révision de l'unité 5</a>.</p>
-<p>Le <a href="assignment-6.html">travail 6 : un jeu d'arcade</a> est à remettre au prochain cours.</p>
+<p><em>Grid</em> veut dire « grille », <em>row</em> veut dire « rangée » et <em>column</em> veut dire « colonne ».</p>
+<div class="note">
+<p><strong>Ne les mélange pas</strong></p>
+<p>Utiliser <code>pack()</code> et <code>grid()</code> dans la même fenêtre fait geler ou planter le programme. Choisis-en un.</p>
+</div>
+<pre class="py ide" data-name="demo_grille.py">from tkinter import Tk, Label, Button, Entry
+
+fenetre = Tk()
+fenetre.title("Régler la destination")
+fenetre.config(padx=20, pady=20)
+
+Label(fenetre, text="Lieu").grid(row=0, column=0)
+Entry(fenetre, width=20).grid(row=0, column=1)
+Label(fenetre, text="Année").grid(row=1, column=0)
+Entry(fenetre, width=20).grid(row=1, column=1)
+Button(fenetre, text="Partir").grid(row=2, column=0, columnspan=2, pady=10)
+
+fenetre.mainloop()
+</pre>
+<ul>
+<li><code>columnspan=2</code> permet à un composant de couvrir deux colonnes.</li>
+<li><code>padx</code> et <code>pady</code> ajoutent de l'espace.</li>
+<li><code>sticky="w"</code> colle un composant du côté ouest (<em>west</em>) de sa case.</li>
+</ul>
+<div class="project">
+<h3>Projet du jour : le convertisseur de distances du TARDIS</h3>
+<p>On tape des milles, on clique sur le bouton, et on voit des kilomètres. Un mille vaut 1.60934 km.</p>
+</div>
+<figure>
+<img src="../assets/img/converter-fr.png" alt="Une petite fenêtre avec un champ pour les milles, la réponse en kilomètres, un menu d'unités et un bouton Convertir" width="340">
+<figcaption>Un convertisseur terminé, avec le premier défi de la section Pour aller plus loin</figcaption>
+</figure>
+
+<ol>
+<li>Place les composants de ton croquis avec <code>grid()</code>.</li>
+<li>Écris <code>convertir()</code> : lis le champ, calcule, et affiche la réponse avec 2 décimales.</li>
+<li>Si le champ est vide ou contient des lettres, affiche un message aimable dans la fenêtre, pas un plantage dans le panneau Run.</li>
+<li>La touche <strong>Entrée</strong> devrait fonctionner aussi bien que le bouton : <code>fenetre.bind("&lt;Return&gt;", lambda evenement: convertir())</code>.</li>
+</ol>
+<p><code>lambda</code> crée une petite fonction sans nom, en une ligne. <code>bind</code> (« lier ») envoie des renseignements sur l'événement à ta fonction, et cette lambda les accepte et n'en fait rien.</p>
+<p><strong>Pour aller plus loin</strong></p>
+<ul>
+<li>Laisse la personne choisir la conversion, avec des boutons radio ou un <code>OptionMenu</code> : des milles aux kilomètres, des livres aux kilogrammes, des degrés Fahrenheit aux degrés Celsius.</li>
+<li>Un deuxième bouton inverse le sens de la conversion.</li>
+<li>Mets les conversions dans un dictionnaire, pour qu'une nouvelle conversion demande une seule ligne.</li>
+<li>Accepte la virgule décimale. La méthode <code>texte.replace(",", ".")</code> renvoie une copie du texte où chaque virgule est remplacée par un point (<em>replace</em> veut dire « remplacer »). Appelle-la avant <code>float()</code>.</li>
+</ul>
+<h2>Les tests</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Entrée</th>
+<th>Résultat attendu</th>
+<th>Réussi?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1.61</td>
+<td></td>
+</tr>
+<tr>
+<td>26.2</td>
+<td>42.16</td>
+<td></td>
+</tr>
+<tr>
+<td>0</td>
+<td>0.00</td>
+<td></td>
+</tr>
+<tr>
+<td>(vide)</td>
+<td>Message aimable</td>
+<td></td>
+</tr>
+<tr>
+<td>dix</td>
+<td>Message aimable</td>
+<td></td>
+</tr>
+<tr>
+<td>26,2</td>
+<td>À toi de décider : un message, ou 42.16</td>
+<td></td>
+</tr>
+<tr>
+<td>-5</td>
+<td>À toi de décider. Écris pourquoi</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Billet de sortie</h2>
+<p>Remets ton croquis avec les numéros de rangée et de colonne, et une chose que tu as changée en codant.</p>
+<details>
+<summary>Rien n'apparaît dans ta fenêtre, et il n'y a pas d'erreur. Qu'as-tu probablement oublié?</summary>
+<p>L'appel de disposition. Un composant créé, mais jamais placé avec pack ou grid, ne s'affiche pas.</p>
+</details>
 <section class="handin">
 <h2>À remettre aujourd'hui</h2>
-<p>Ta copie du test.</p>
+<p>Ton croquis avec les numéros de rangée et de colonne, et ton fichier <code>convertisseur.py</code>.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-63"># Jour 63 : Disposer un convertisseur avec une grille
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
+<section class="quest">
+<h2>Quête secondaire : Doctor Who</h2>
+<p>Ajoute un deuxième convertisseur sous le premier, dans les rangées suivantes de la grille. Il transforme des années terrestres en années d'une planète de ton choix, à un taux que tu inventes.</p>
+<p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
+</section>
+<section class="new">
+<h2>Nouveau aujourd'hui</h2>
+<dl>
+<div><dt>gestionnaire de disposition (<em>layout manager</em>)</dt><dd>La façon dont Tkinter décide où vont les composants. Il y en a trois : pack, place et grid.</dd></div>
+<div><dt><code>.grid(row=0, column=1)</code></dt><dd>Place un composant dans une case d'un tableau invisible.</dd></div>
+<div><dt><code>.place(x=, y=)</code></dt><dd>Place un composant à un endroit exact.</dd></div>
+<div><dt><code>lambda</code></dt><dd>Crée une petite fonction sans nom, en une ligne.</dd></div>
+<div><dt><code>.bind()</code></dt><dd>Relie un événement, comme la touche Entrée, à une fonction.</dd></div>
+</dl>
 </section>
 </article>
 
@@ -69,14 +182,15 @@
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>5 min</b> Installation</li>
-<li><b>60 min</b> Test de l&#x27;unité</li>
-<li><b>10 min</b> Remise et regard vers la suite</li>
+<li><b>10 min</b> Mise en train</li>
+<li><b>15 min</b> Leçon</li>
+<li><b>45 min</b> Projet</li>
+<li><b>5 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#B2" title="Expliquer des algorithmes qui permettent de lire ou de modifier les éléments d&#x27;un tableau à une dimension">B2.2</a>, <a href="outline.html#B3" title="Déboguer des programmes à l&#x27;aide de différentes méthodes (traçage, exécution pas à pas, points d&#x27;interruption, observation des variables, insertion d&#x27;instructions)">B3.5</a>, <a href="outline.html#C1" title="Présenter à l&#x27;oral comme à l&#x27;écrit les produits livrables en utilisant les termes justes en français">C1.6</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Modéliser un problème de programmation en utilisant diverses techniques (organigramme, UML, diagramme de flux, pseudocode)">C3.2</a>, <a href="outline.html#C3" title="Appliquer le principe de modularisation au développement de programmes (fonctions, classes, plusieurs fichiers)">C3.3</a>, <a href="outline.html#C3" title="Développer des programmes en utilisant des modules préalablement conçus et des fonctions prédéfinies">C3.5</a></p>
+<p><a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#B1" title="Rédiger des expressions utilisant des opérateurs (booléens, de comparaison, arithmétiques)">B1.7</a>, <a href="outline.html#C1" title="Décrire les problèmes en termes de données d&#x27;entrée, de traitement de données et de données de sortie">C1.1</a>, <a href="outline.html#C2" title="Concevoir des algorithmes traitant des exceptions (division par zéro, racine carrée d&#x27;un nombre négatif)">C2.4</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a></p>
 </section>
 </aside>
 </main>

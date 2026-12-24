@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 52 : Une machine à quiz avec des classes</title>
-<meta name="description" content="Jour 52 : Une machine à quiz avec des classes">
+<title>Jour 52 : Un jeu de serpent, partie 1 : un corps qui avance</title>
+<meta name="description" content="Jour 52 : Un jeu de serpent, partie 1 : un corps qui avance">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="52" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 52</p>
-<h1>Une machine à quiz avec des classes</h1>
-<p class="lore">Soirée quiz à la salle d'arcade. La machine à quiz du coin, c'est trois classes qui travaillent ensemble.</p>
+<h1>Un jeu de serpent, partie 1 : un corps qui avance</h1>
+<p class="lore">Les premiers jeux de serpent sont apparus dans les salles d'arcade en 1976, bien avant de vivre dans tous les téléphones.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,134 +20,114 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Diviser un programme en classes qui ont chacune une seule tâche</li>
-<li>Stocker une liste d'objets</li>
-<li>Utiliser une classe à l'intérieur d'une autre</li>
+<li>Décomposer un jeu en petits problèmes</li>
+<li>Animer avec tracer() et update()</li>
+<li>Placer une liste de tortues dans une classe</li>
 </ul>
 </section>
 
-<h2>Mise en train</h2>
-<p>Regarde les attributs et les méthodes ci-dessous. Classe-les en deux classes : une <strong>question</strong>, et un <strong>quiz</strong> qui pose les questions.</p>
-<p><code>texte</code> · <code>reponse</code> · <code>numero_question</code> · <code>pointage</code> · <code>liste_questions</code> · <code>question_suivante()</code> · <code>verifier_reponse()</code> · <code>reste_des_questions()</code></p>
-<div class="project">
-<h3>Projet du jour : la machine à quiz</h3>
-<p>À côté des jeux, beaucoup de salles d'arcade avaient une machine à quiz. Construis-en une qui pose des questions de type vrai ou faux et qui compte les points. Elle utilise deux classes, dans des fichiers séparés.</p>
-</div>
 <h2>Le plan</h2>
-<div class="scroll"><table>
-<thead>
-<tr>
-<th>Fichier</th>
-<th>Contenu</th>
-<th>Tâche</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>donnees.py</code></td>
-<td>Une liste de dictionnaires</td>
-<td>Les faits</td>
-</tr>
-<tr>
-<td><code>modele_question.py</code></td>
-<td><code>class Question</code></td>
-<td>Une question et sa réponse</td>
-</tr>
-<tr>
-<td><code>moteur_quiz.py</code></td>
-<td><code>class MoteurQuiz</code></td>
-<td>Poser les questions, vérifier, compter les points</td>
-</tr>
-<tr>
-<td><code>main.py</code></td>
-<td>Quelques lignes</td>
-<td>Construire les objets et démarrer</td>
-</tr>
-</tbody>
-</table></div>
-<p><em>Main</em> veut dire « principal » : <code>main.py</code> est le fichier qu'on exécute.</p>
-<pre class="py ide" data-name="donnees.py">donnees_questions = [
-    {"texte": "Un octet contient 8 bits.", "reponse": "Vrai"},
-    {"texte": "La mémoire vive garde son contenu quand on coupe le courant.", "reponse": "Faux"},
-    {"texte": "Le premier indice d'une liste Python est 1.", "reponse": "Faux"},
-    {"texte": "input() renvoie toujours une chaîne.", "reponse": "Vrai"},
-    {"texte": "Une boucle for peut parcourir une chaîne.", "reponse": "Vrai"},
-]
+<p>Les jeux de serpent sont presque aussi vieux que les salles d'arcade : une ligne qui s'allonge chaque fois qu'elle mange, et qui ne doit jamais se toucher elle-même. Le tien s'appelle Pixel Python. Avant de coder, dresse la liste des problèmes à résoudre. La plupart des classes arrivent à ceux-ci :</p>
+<ol>
+<li>Créer le corps du serpent</li>
+<li>Le faire avancer</li>
+<li>Le diriger avec les touches</li>
+<li>Remarquer qu'il mange</li>
+<li>Compter les points</li>
+<li>Remarquer une collision avec un mur</li>
+<li>Remarquer une collision avec sa propre queue</li>
+</ol>
+<p>Aujourd'hui : de 1 à 3. Demain : de 4 à 7.</p>
+<h2>Une animation fluide</h2>
+<p>Par défaut, l'écran se redessine après chaque petit déplacement. Désactive ce comportement, et redessine une seule fois par image :</p>
+<pre class="py ide" data-name="main.py">from turtle import Screen
+import time
+from serpent import Serpent
+
+ecran = Screen()
+ecran.setup(width=600, height=600)
+ecran.bgcolor("midnight blue")
+ecran.title("Pixel Python")
+ecran.tracer(0)                 # arrête le dessin automatique
+
+serpent = Serpent()
+
+ecran.listen()
+ecran.onkey(serpent.haut, "Up")
+ecran.onkey(serpent.bas, "Down")
+ecran.onkey(serpent.gauche, "Left")
+ecran.onkey(serpent.droite, "Right")
+
+en_jeu = True
+while en_jeu:
+    ecran.update()              # dessine une image
+    time.sleep(0.1)             # 10 images par seconde
+    serpent.avancer()
+
+ecran.exitonclick()
 </pre>
-<pre class="py ide" data-name="modele_question.py">class Question:
-    def __init__(self, texte, reponse):
-        self.texte = texte
-        self.reponse = reponse
+<p>C'est une <strong>boucle de jeu</strong> (<em>game loop</em>) : dessiner, attendre, déplacer, recommencer. Tous les jeux en ont une. <code>"Up"</code>, <code>"Down"</code>, <code>"Left"</code> et <code>"Right"</code> sont les noms des touches fléchées : haut, bas, gauche et droite. <code>time.sleep(0.1)</code> met le programme en pause pendant un dixième de seconde.</p>
+<h2>Comment un serpent prend-il un virage?</h2>
+<p>Essaie avec quatre personnes debout en file. Si tout le monde tourne en même temps, la file se défait. Le truc est de commencer par la queue : <strong>le dernier segment va là où se trouve celui qui le précède</strong>, et ainsi de suite jusqu'à la tête. Ensuite, seule la tête avance.</p>
+<p>Avant, avec la tête à x = 0 : les positions 0, -20, -40. Après : 20, 0, -20.</p>
+<h2>Construis la classe Serpent</h2>
+<p>Une tortue de forme <code>"square"</code> (carré) mesure 20 unités sur 20, alors chaque pas est de 20.</p>
+<pre class="py ide" data-name="serpent.py">from turtle import Turtle
+
+DEPART = [(0, 0), (-20, 0), (-40, 0)]
+PAS = 20
+HAUT, BAS, GAUCHE, DROITE = 90, 270, 180, 0
+
+
+class Serpent:
+    def __init__(self):
+        self.segments = []
+        for position in DEPART:
+            self.ajouter_segment(position)
+        self.tete = self.segments[0]
+
+    def ajouter_segment(self, position):
+        """Crée un carré vert à cette position et l'ajoute au corps."""
+
+    def avancer(self):
+        """Déplace chaque segment, à partir de la queue, à la place de celui qui le précède.
+        Fait ensuite avancer la tête."""
+
+    def haut(self):
+        """Tourne vers le haut, sauf si le serpent va vers le bas."""
 </pre>
-<pre class="py ide" data-name="main.py">from donnees import donnees_questions
-from modele_question import Question
-from moteur_quiz import MoteurQuiz
-
-banque_questions = []
-for element in donnees_questions:
-    banque_questions.append(Question(element["texte"], element["reponse"]))
-
-quiz = MoteurQuiz(banque_questions)
-while quiz.reste_des_questions():
-    quiz.question_suivante()
-print(f"Terminé. Ton pointage final est de {quiz.pointage}/{quiz.numero_question}.")
-</pre>
-<p>Ta tâche est d'écrire <code>moteur_quiz.py</code>. En lisant <code>main.py</code>, tu peux savoir exactement ce que la classe doit offrir.</p>
-<pre class="py ide" data-name="moteur_quiz.py">class MoteurQuiz:
-    def __init__(self, liste_questions):
-        self.numero_question = 0
-        self.pointage = 0
-        self.liste_questions = liste_questions
-
-    def reste_des_questions(self):
-        """Renvoie True s'il reste des questions."""
-
-    def question_suivante(self):
-        """Pose la question actuelle, puis vérifie la réponse."""
-
-    def verifier_reponse(self, reponse_donnee, bonne_reponse):
-        """Dit si la réponse était bonne, et met le pointage à jour."""
-</pre>
-<p>Le résultat devrait ressembler à ceci :</p>
-<pre class="out">Q.1 : Un octet contient 8 bits. (Vrai/Faux) : vrai
-Bonne réponse!
-Ton pointage est de 1/1
-
-Q.2 : La mémoire vive garde son contenu quand on coupe le courant. (Vrai/Faux) : Vrai
-Mauvaise réponse. La bonne réponse était Faux.
-Ton pointage est de 1/2
-</pre>
-<p><strong>Pour aller plus loin</strong></p>
-<ul>
-<li>Écris 12 questions sur l'unité 1, puis essaie le fichier <code>donnees.py</code> d'une ou d'un camarade avec tes propres classes. Comme les données et le code sont séparés, tout devrait fonctionner sans aucun changement.</li>
-<li>Mélange les questions.</li>
-<li>Accepte <code>v</code> et <code>f</code>.</li>
-</ul>
-<h2>Billet de sortie</h2>
-<p>Si tu voulais des questions à choix multiples, quels fichiers changeraient, et lesquels ne changeraient pas?</p>
+<p>Écris <code>ajouter_segment</code> et teste-la : tu devrais voir trois carrés alignés. Écris ensuite <code>avancer</code>. Ajoute les quatre méthodes de direction en dernier.</p>
 <details>
-<summary>Pourquoi placer chaque classe dans son propre fichier?</summary>
-<p>On peut la trouver, la tester et la réutiliser plus facilement. Un autre programme peut importer MoteurQuiz sans rien copier.</p>
+<summary>Indice</summary>
+<p>Compte à rebours avec <code>range(len(self.segments) - 1, 0, -1)</code>. Pour chaque <code>i</code>, le segment <code>i</code> va à la position du segment <code>i - 1</code>. Tu obtiens cette position avec <code>.position()</code>, qui renvoie un tuple.</p>
+</details>
+<div class="note">
+<p><strong>Pas de demi-tour</strong></p>
+<p>Un serpent ne peut pas passer directement de la droite à la gauche, puisqu'il foncerait dans son propre cou. Chaque méthode de direction doit d'abord vérifier <code>self.tete.heading()</code>.</p>
+</div>
+<h2>Avant de partir</h2>
+<p>Enregistre tout dans un dossier nommé <code>unite5_jeux/serpent</code>. Demain, il te faut un serpent qui tourne.</p>
+<details>
+<summary>Pourquoi déplacer les segments de la queue vers la tête, et non de la tête vers la queue?</summary>
+<p>Si on déplaçait la tête en premier, on perdrait l'ancienne position dont le deuxième segment a besoin. C'est la même raison que pour le décalage des éléments d'une liste, au jour 37.</p>
 </details>
 <section class="handin">
 <h2>À remettre aujourd'hui</h2>
-<p>Ton fichier <code>moteur_quiz.py</code>.</p>
-<pre class="py run" data-name="Ma remise du jour" data-save="jour-52"># Jour 52 : Une machine à quiz avec des classes
+<p>Ton fichier <code>serpent.py</code> tel qu'il est en ce moment. Dis dans un commentaire lesquelles des trois parties fonctionnent.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-52"># Jour 52 : Un jeu de serpent, partie 1 : un corps qui avance
 # Nom : 
 
 </pre>
 <p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
 </section>
-<section class="quest">
-<h2>Quête secondaire : Arcade rétro</h2>
-<p>Écris cinq questions de ton cru sur les jeux vidéo classiques, et ajoute-les aux données du quiz.</p>
-<p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
-</section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt><code>from modele_question import Question</code></dt><dd>Importe une classe d'un autre de tes fichiers. Une classe par fichier garde un gros programme bien rangé.</dd></div>
-<div><dt>liste d'objets</dt><dd>Une liste dont chaque élément est un objet, comme une liste d'objets <code>Question</code>.</dd></div>
+<div><dt>boucle de jeu (<em>game loop</em>)</dt><dd>Une boucle <code>while</code> qui tourne pendant toute la partie : tout déplacer, vérifier les collisions, redessiner, recommencer.</dd></div>
+<div><dt><code>.tracer(0)</code></dt><dd>Désactive le dessin automatique de l'écran de la tortue.</dd></div>
+<div><dt><code>.update()</code></dt><dd>Redessine l'écran une fois. Avec <code>tracer(0)</code>, on obtient une animation fluide.</dd></div>
+<div><dt><code>time.sleep(0.1)</code></dt><dd>Met le programme en pause pendant un dixième de seconde.</dd></div>
+<div><dt>segment</dt><dd>Un carré du corps du serpent. Le corps est une liste de tortues.</dd></div>
 </dl>
 </section>
 </article>
@@ -156,15 +136,15 @@ Ton pointage est de 1/2
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Mise en train</li>
 <li><b>10 min</b> Le plan</li>
-<li><b>45 min</b> Projet</li>
-<li><b>10 min</b> Billet de sortie</li>
+<li><b>15 min</b> Leçon</li>
+<li><b>45 min</b> Construction</li>
+<li><b>5 min</b> Enregistrement</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#B2" title="Expliquer des algorithmes qui permettent de lire ou de modifier les éléments d&#x27;un tableau à une dimension">B2.2</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Modéliser un problème de programmation en utilisant diverses techniques (organigramme, UML, diagramme de flux, pseudocode)">C3.2</a>, <a href="outline.html#C3" title="Appliquer le principe de modularisation au développement de programmes (fonctions, classes, plusieurs fichiers)">C3.3</a>, <a href="outline.html#C3" title="Développer des programmes en utilisant des modules préalablement conçus et des fonctions prédéfinies">C3.5</a></p>
+<p><a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#B2" title="Expliquer des algorithmes qui permettent de lire ou de modifier les éléments d&#x27;un tableau à une dimension">B2.2</a>, <a href="outline.html#C1" title="Utiliser différentes approches pour résoudre des problèmes">C1.2</a>, <a href="outline.html#C2" title="Concevoir des algorithmes de traitement des données (validation des données entrées, manipulation des éléments d&#x27;un tableau)">C2.2</a>, <a href="outline.html#C2" title="Concevoir des imbrications de structures de contrôle (structures décisionnelles imbriquées, valeur sentinelle dans une structure itérative)">C2.3</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Appliquer le principe de modularisation au développement de programmes (fonctions, classes, plusieurs fichiers)">C3.3</a></p>
 </section>
 </aside>
 </main>

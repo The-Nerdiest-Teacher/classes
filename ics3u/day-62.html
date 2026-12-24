@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 62 : Période de travail : finition et séance d&#x27;essai</title>
-<meta name="description" content="Jour 62 : Période de travail : finition et séance d&#x27;essai">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
+<title>Jour 62 : Ta première fenêtre avec Tkinter : la console du TARDIS</title>
+<meta name="description" content="Jour 62 : Ta première fenêtre avec Tkinter : la console du TARDIS">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body data-root="../" data-base="../" data-day="62" data-world="arcade">
+<body data-root="../" data-base="../" data-day="62" data-world="who">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 62</p>
-<h1>Période de travail : finition et séance d&#x27;essai</h1>
-<p class="lore">Fais tes essais comme si la salle d'arcade était à toi. Si les gens repartent sans avoir compris, corrige ça en premier.</p>
+<h1>Ta première fenêtre avec Tkinter : la console du TARDIS</h1>
+<p class="lore">Chaque bouton de la console du TARDIS fait quelque chose. Aujourd'hui, tu construis ta première console.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,35 +20,173 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Apprendre en regardant quelqu'un d'autre jouer</li>
-<li>Corriger d'abord le problème le plus important</li>
+<li>Créer une fenêtre avec des étiquettes, des boutons et des champs de saisie</li>
+<li>Relier un bouton à une fonction</li>
+<li>Juger une interface du point de vue de la personne qui l'utilise</li>
 </ul>
 </section>
 
-<h2>La séance d'essai (elle commence après 40 minutes)</h2>
-<p>Donne ton jeu à une personne qui ne l'a jamais vu. <strong>N'explique rien.</strong> Observe et note :</p>
+<h2>Mise en train</h2>
+<p>La console du TARDIS est couverte de boutons, de leviers et de cadrans, et seul le Docteur sait à quoi ils servent. Ouvre n'importe quelle application. Nomme chaque sorte de chose sur laquelle tu peux cliquer, dans laquelle tu peux taper, ou que tu peux faire glisser. On les appelle des <strong>composants</strong> (<em>widgets</em>). Comment l'application te dit-elle à quoi sert chacun?</p>
+<h2>Une fenêtre</h2>
+<p>Jusqu'ici, tes programmes parlaient à la personne avec du texte dans le panneau Run. Une <strong>interface graphique</strong> (<em>graphical user interface</em>, ou <em>GUI</em>) est une fenêtre avec des boutons et des champs. <strong>Tkinter</strong> est le module qui vient avec Python pour en construire une. Dans le code, son nom s'écrit <code>tkinter</code>, en minuscules.</p>
+<pre class="py ide" data-name="fenetre_bonjour.py">from tkinter import Tk, Label, Button, Entry
+
+def accueillir():
+    nom = champ_nom.get()
+    message.config(text=f"Bienvenue à bord, {nom}!")
+
+fenetre = Tk()
+fenetre.title("Console du TARDIS")
+fenetre.config(padx=40, pady=30)
+
+message = Label(fenetre, text="Qui voyage aujourd'hui?", font=("Arial", 18))
+message.pack()
+
+champ_nom = Entry(fenetre, width=20)
+champ_nom.pack()
+
+bouton = Button(fenetre, text="Monter à bord", command=accueillir)
+bouton.pack()
+
+fenetre.mainloop()
+</pre>
 <ul>
-<li>Qu'a-t-elle essayé en premier?</li>
-<li>À quel moment était-elle perdue?</li>
-<li>Combien de temps a-t-elle joué avant de vouloir arrêter?</li>
+<li><code>Tk()</code> construit la fenêtre. <code>Label</code> (« étiquette »), <code>Button</code> (« bouton ») et <code>Entry</code> (« entrée ») sont les classes d'un bout de texte, d'un bouton et d'un champ de saisie.</li>
+<li>Chaque composant a besoin de sa fenêtre comme premier argument, et d'un appel de <strong>disposition</strong> comme <code>pack()</code>. Sans disposition, il reste invisible.</li>
+<li><code>command=accueillir</code> n'a pas de parenthèses, exactement comme les touches de la tortue au jour 51.</li>
+<li><code>champ_nom.get()</code> lit ce qui a été tapé. C'est toujours une chaîne.</li>
+<li><code>composant.config(text="...")</code> modifie un composant plus tard.</li>
+<li><code>mainloop()</code> (« boucle principale ») garde la fenêtre ouverte et attend les événements. Ce doit être la dernière ligne.</li>
 </ul>
-<p>Chaque question qu'elle pose montre une chose que ton écran aurait dû lui dire.</p>
-<p>Classe ensuite tes problèmes : <strong>à corriger absolument</strong>, <strong>à corriger si possible</strong>, <strong>ce serait bien</strong>. Commence par le haut de la liste.</p>
-<h2>Avant de remettre</h2>
-<ul>
-<li>Le jeu démarre à partir de <code>main.py</code>, sans erreur.</li>
-<li>Le premier écran dit quelles touches utiliser.</li>
-<li>Chaque classe et chaque méthode a une chaîne de documentation.</li>
-<li>Il ne reste aucune ligne <code>print()</code> de débogage.</li>
-<li>Un plan de tests d'au moins huit lignes est inclus.</li>
-<li>Tout le dossier est compressé sous le nom <code>nomdefamille_arcade.zip</code>, prêt à être remis dans Teams.</li>
-</ul>
-<p>Le <a href="assignment-6.html">travail 6</a> est à remettre au début du jour 64.</p>
-<h2>Prépare-toi pour le test</h2>
-<p>Le test de demain porte sur les jours 47 à 60. Sers-toi de la <a href="review-unit-5.html">révision de l'unité 5</a>.</p>
+<p>Il n'y a pas de boucle <code>while</code> ici. Le programme attend, et c'est la personne qui décide de ce qui se passe ensuite. On appelle cela la <strong>programmation événementielle</strong> (<em>event-driven programming</em>).</p>
+<h2>D'autres composants</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Composant</th>
+<th>Sert à</th>
+<th>On le lit avec</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Entry</code></td>
+<td>Une ligne de texte</td>
+<td><code>.get()</code></td>
+</tr>
+<tr>
+<td><code>Text</code></td>
+<td>Plusieurs lignes</td>
+<td><code>.get("1.0", "end")</code></td>
+</tr>
+<tr>
+<td><code>Spinbox</code></td>
+<td>Un nombre dans un intervalle</td>
+<td><code>.get()</code></td>
+</tr>
+<tr>
+<td><code>Scale</code></td>
+<td>Un curseur</td>
+<td><code>.get()</code></td>
+</tr>
+<tr>
+<td><code>Checkbutton</code></td>
+<td>Oui ou non</td>
+<td>sa variable, une <code>IntVar</code></td>
+</tr>
+<tr>
+<td><code>Radiobutton</code></td>
+<td>Un choix parmi plusieurs</td>
+<td>sa variable</td>
+</tr>
+<tr>
+<td><code>Listbox</code></td>
+<td>Choisir dans une liste</td>
+<td><code>.get(indice)</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Dans les coulisses : *args et **kwargs</h2>
+<p>Comment <code>Label</code> peut-elle accepter autant d'arguments facultatifs? Une étoile ramasse tous ceux qu'on lui donne :</p>
+<pre class="py run">def total_annees(*voyages):
+    print(type(voyages))
+    return sum(voyages)
+
+def decrire(**details):
+    for cle, valeur in details.items():
+        print(cle, "=", valeur)
+
+print(total_annees(3, 5, 8, 13))
+decrire(text="Allons-y", width=20)
+</pre>
+<details class="result"><summary>Afficher la sortie</summary>
+<pre class="out">&lt;class 'tuple'&gt;
+29
+text = Allons-y
+width = 20
+</pre>
+</details>
+<p><code>*</code> te donne un tuple, et <code>**</code> te donne un dictionnaire. C'est ainsi que <code>Label(fenetre, text=..., font=...)</code> accepte les options que tu choisis de lui donner.</p>
+<h2>Exercices</h2>
+<p><strong>1. Le compteur de régénérations.</strong> Une étiquette qui affiche 0, un bouton <strong>Régénérer</strong> qui ajoute 1, et un bouton qui remet à zéro. Quelle variable doit vivre à l'extérieur de la fonction?</p>
+<details>
+<summary>Indice</summary>
+<p>Une fonction ne peut pas modifier une variable extérieure ordinaire sans <code>global</code>. Voici deux façons propres : lire le nombre dans l'étiquette elle-même avec <code>int(etiquette.cget("text"))</code>, ou faire de toute la fenêtre une classe avec <code>self.compte</code>.</p>
+</details>
+<p><strong>2. Une destination au hasard.</strong> Un bouton qui choisit au hasard un lieu dans une liste et une année de 1 à 5000, et qui affiche les deux en gros caractères.</p>
+<p><strong>3. Le mélangeur de couleurs sonique.</strong> Trois composants <code>Scale</code> de 0 à 255 changent la couleur de fond de la fenêtre, pour choisir la lumière de ton tournevis sonique. Tu as besoin du jour 6 : <code>f"#{r:02x}{v:02x}{b:02x}"</code>.</p>
+<p><strong>4. Répare une mauvaise console.</strong> Celle-ci calcule le carburant d'un voyage : une distance multipliée par le carburant pour chaque année-lumière. Elle fonctionne, mais elle est désagréable à utiliser. Copie-la, exécute-la, et note cinq problèmes. Ensuite, corrige-les.</p>
+<pre class="py ide" data-name="mauvaise_interface.py">from tkinter import Tk, Label, Button, Entry
+
+def go():
+    resultat.config(text=float(a.get()) * float(b.get()))
+
+f = Tk()
+a = Entry(f, width=3)
+a.pack()
+Button(f, text="Go", command=go, fg="yellow", bg="white").pack()
+b = Entry(f, width=3)
+b.pack()
+resultat = Label(f, text="", font=("Arial", 6))
+resultat.pack()
+f.mainloop()
+</pre>
+<h2>Billet de sortie</h2>
+<p>Donne une règle d'une bonne interface, avec un exemple tiré d'une application que tu aimes.</p>
+<details>
+<summary>Tu as écrit command=accueillir() et le message apparaît tout de suite, avant tout clic. Pourquoi?</summary>
+<p>Les parenthèses appellent la fonction pendant que le bouton se construit, et le bouton reçoit son résultat, None. Donne le nom sans parenthèses.</p>
+</details>
 <section class="handin">
 <h2>À remettre aujourd'hui</h2>
-<p>Tes notes de la séance d'essai, classées en « à corriger absolument », « à corriger si possible » et « ce serait bien ».</p>
+<p>Une de tes fenêtres des exercices : le code et une capture d'écran.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-62"># Jour 62 : Ta première fenêtre avec Tkinter : la console du TARDIS
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
+<section class="quest">
+<h2>Quête secondaire : Doctor Who</h2>
+<p>Construis une console avec une étiquette et trois boutons : Passé, Futur et Maison. Chaque bouton change l'étiquette pour dire où tu t'en vas.</p>
+<p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
+</section>
+<section class="new">
+<h2>Nouveau aujourd'hui</h2>
+<dl>
+<div><dt>interface graphique (<em>GUI</em>)</dt><dd>Un programme qui a une fenêtre, des boutons et des champs, au lieu de texte dans le panneau Run.</dd></div>
+<div><dt>Tkinter</dt><dd>Le module qui vient avec Python pour construire des fenêtres.</dd></div>
+<div><dt>composant (<em>widget</em>)</dt><dd>Un élément d'une fenêtre, comme une étiquette, un bouton ou un champ de saisie.</dd></div>
+<div><dt><code>Tk()</code></dt><dd>Construit la fenêtre.</dd></div>
+<div><dt><code>Label</code>, <code>Button</code>, <code>Entry</code></dt><dd>Les classes d'un bout de texte (une étiquette), d'un bouton et d'un champ de saisie.</dd></div>
+<div><dt><code>.pack()</code></dt><dd>Place un composant dans la fenêtre. Un composant ne s'affiche pas tant qu'il n'a pas été placé.</dd></div>
+<div><dt><code>.config()</code></dt><dd>Modifie un composant après sa création, par exemple son texte.</dd></div>
+<div><dt><code>command=</code></dt><dd>La fonction qu'un bouton appelle quand on clique dessus. Donne son nom sans parenthèses.</dd></div>
+<div><dt><code>.mainloop()</code></dt><dd>Garde la fenêtre ouverte et attend les événements. C'est la dernière ligne du programme.</dd></div>
+<div><dt>programmation événementielle</dt><dd>Un programme qui attend, et qui exécute tes fonctions quand la personne fait quelque chose.</dd></div>
+<div><dt><code>*args</code>, <code>**kwargs</code></dt><dd>Des façons pour une fonction d'accepter un nombre quelconque d'arguments. Elles expliquent comment les composants peuvent recevoir autant d'options.</dd></div>
+</dl>
 </section>
 </article>
 
@@ -56,15 +194,15 @@
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>5 min</b> Mêlée</li>
-<li><b>35 min</b> Période de travail</li>
-<li><b>25 min</b> Séance d&#x27;essai</li>
-<li><b>10 min</b> Remise ou plan</li>
+<li><b>10 min</b> Mise en train</li>
+<li><b>25 min</b> Leçon</li>
+<li><b>35 min</b> Exercices</li>
+<li><b>5 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B3" title="Déterminer un ensemble de valeurs appropriées pour tester l&#x27;exactitude d&#x27;un programme">B3.4</a>, <a href="outline.html#C1" title="Utiliser différentes approches pour résoudre des problèmes">C1.2</a>, <a href="outline.html#C1" title="Appliquer un plan de test (scénarios possibles, entrée des données, prédiction des résultats, comparaison avec les données de sortie)">C1.5</a>, <a href="outline.html#C1" title="Présenter à l&#x27;oral comme à l&#x27;écrit les produits livrables en utilisant les termes justes en français">C1.6</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a></p>
+<p><a href="outline.html#A3" title="Utiliser l&#x27;aide disponible (aide de l&#x27;EDI, tutoriel, aide en ligne) pour développer des programmes">A3.4</a>, <a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#B2" title="Expliquer des algorithmes qui permettent de traiter l&#x27;information entrée par une utilisatrice ou un utilisateur et d&#x27;afficher le résultat à l&#x27;écran">B2.4</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a></p>
 </section>
 </aside>
 </main>

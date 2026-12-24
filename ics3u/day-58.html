@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 58 : Un jeu de raquettes, partie 1 : les raquettes et la balle</title>
-<meta name="description" content="Jour 58 : Un jeu de raquettes, partie 1 : les raquettes et la balle">
+<title>Jour 58 : Période de travail : finition et séance d&#x27;essai</title>
+<meta name="description" content="Jour 58 : Période de travail : finition et séance d&#x27;essai">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="58" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 58</p>
-<h1>Un jeu de raquettes, partie 1 : les raquettes et la balle</h1>
-<p class="lore">1972 : deux raquettes, une balle, et le début de l'industrie du jeu vidéo.</p>
+<h1>Période de travail : finition et séance d&#x27;essai</h1>
+<p class="lore">Fais tes essais comme si la salle d'arcade était à toi. Si les gens repartent sans avoir compris, corrige ça en premier.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,117 +20,35 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Planifier toi-même les classes d'un jeu</li>
-<li>Donner des valeurs de départ différentes aux objets d'une même classe</li>
-<li>Déplacer un objet en diagonale</li>
+<li>Apprendre en regardant quelqu'un d'autre jouer</li>
+<li>Corriger d'abord le problème le plus important</li>
 </ul>
 </section>
 
-<h2>Le plan</h2>
-<p>En 1972, un jeu de tennis de table électronique est devenu l'un des premiers jeux vidéo à succès, et les jeux de raquettes remplissent les salles d'arcade depuis ce temps. Le tien s'appelle Neon Rally : deux raquettes, une balle et un pointage, dans les couleurs que tu choisis.</p>
-<p>Avec une ou un camarade, dresse la liste des problèmes et des classes, comme pour ton jeu de serpent. Pour chaque classe, écris si elle « est une » tortue ou si elle « a des » tortues.</p>
-<h2>Les raquettes</h2>
-<p>Une classe, deux objets. La position de départ et la couleur sont des arguments, alors chaque raquette peut être différente.</p>
-<pre class="py ide" data-name="raquette.py">from turtle import Turtle
-
-
-class Raquette(Turtle):
-    def __init__(self, position, couleur):
-        super().__init__()
-        self.shape("square")
-        self.color(couleur)
-        self.shapesize(stretch_wid=5, stretch_len=1)    # 100 de haut, 20 de large
-        self.penup()
-        self.goto(position)
-
-    def monter(self):
-        self.goto(self.xcor(), self.ycor() + 20)
-
-    def descendre(self):
-        self.goto(self.xcor(), self.ycor() - 20)
-</pre>
-<p><code>shapesize</code> étire la forme : <code>stretch_wid=5</code> la rend cinq fois plus haute.</p>
-<pre class="py ide" data-name="main.py">from turtle import Screen
-import time
-from raquette import Raquette
-
-ecran = Screen()
-ecran.setup(width=800, height=600)
-ecran.bgcolor("midnight blue")
-ecran.title("Neon Rally")
-ecran.tracer(0)
-
-raquette_droite = Raquette((350, 0), "cyan")
-raquette_gauche = Raquette((-350, 0), "magenta")
-
-ecran.listen()
-ecran.onkeypress(raquette_droite.monter, "Up")
-ecran.onkeypress(raquette_droite.descendre, "Down")
-ecran.onkeypress(raquette_gauche.monter, "w")
-ecran.onkeypress(raquette_gauche.descendre, "s")
-
-en_jeu = True
-while en_jeu:
-    time.sleep(0.03)
-    ecran.update()
-
-ecran.exitonclick()
-</pre>
-<p>Exécute le programme, et déplace les deux raquettes avant de continuer.</p>
-<h2>La balle</h2>
-<p>À chaque image, la balle se déplace un peu en x et un peu en y. Garde ces deux nombres dans des attributs. Pour faire <strong>rebondir</strong> la balle, change le signe de l'un des deux.</p>
-<div class="scroll"><table>
-<thead>
-<tr>
-<th>La balle frappe</th>
-<th>Ce qui change</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Le mur du haut ou du bas</td>
-<td><code>pas_y *= -1</code></td>
-</tr>
-<tr>
-<td>Une raquette</td>
-<td><code>pas_x *= -1</code></td>
-</tr>
-</tbody>
-</table></div>
-<p>Écris la classe <code>Balle</code> dans <code>balle.py</code> :</p>
+<h2>La séance d'essai (elle commence après 40 minutes)</h2>
+<p>Donne ton jeu à une personne qui ne l'a jamais vu. <strong>N'explique rien.</strong> Observe et note :</p>
 <ul>
-<li>Elle hérite de <code>Turtle</code>. C'est un cercle jaune, le crayon levé.</li>
-<li>Elle a les attributs <code>pas_x</code> et <code>pas_y</code>, qui commencent tous les deux à 5.</li>
-<li><code>avancer()</code> l'amène à sa nouvelle position.</li>
-<li><code>rebond_y()</code> et <code>rebond_x()</code> changent le signe.</li>
+<li>Qu'a-t-elle essayé en premier?</li>
+<li>À quel moment était-elle perdue?</li>
+<li>Combien de temps a-t-elle joué avant de vouloir arrêter?</li>
 </ul>
-<p>Ensuite, dans la boucle de jeu, appelle <code>balle.avancer()</code>. Si <code>balle.ycor()</code> dépasse 280 ou descend sous -280, appelle <code>balle.rebond_y()</code>.</p>
-<p><strong>Arrête-toi quand</strong> la balle rebondit en haut et en bas, puis sort par le côté. Les coups de raquette et le pointage viendront demain.</p>
-<h2>S'il reste du temps</h2>
+<p>Chaque question qu'elle pose montre une chose que ton écran aurait dû lui dire.</p>
+<p>Classe ensuite tes problèmes : <strong>à corriger absolument</strong>, <strong>à corriger si possible</strong>, <strong>ce serait bien</strong>. Commence par le haut de la liste.</p>
+<h2>Avant de remettre</h2>
 <ul>
-<li>Empêche les raquettes de sortir de l'écran.</li>
-<li>Dessine un cercle au centre du terrain, comme sur une patinoire de hockey. Tu as dessiné des cercles au jour 49.</li>
+<li>Le jeu démarre à partir de <code>main.py</code>, sans erreur.</li>
+<li>Le premier écran dit quelles touches utiliser.</li>
+<li>Chaque classe et chaque méthode a une chaîne de documentation.</li>
+<li>Il ne reste aucune ligne <code>print()</code> de débogage.</li>
+<li>Un plan de tests d'au moins huit lignes est inclus.</li>
+<li>Tout le dossier est compressé sous le nom <code>nomdefamille_arcade.zip</code>, prêt à être remis dans Teams.</li>
 </ul>
-<details>
-<summary>Pourquoi garder pas_x et pas_y dans des attributs, au lieu d'écrire 5 dans avancer()?</summary>
-<p>La balle doit se souvenir de sa direction d'une image à l'autre, et un rebond doit pouvoir la changer.</p>
-</details>
+<p>Le <a href="assignment-6.html">travail 6</a> est à remettre au début du jour 60.</p>
+<h2>Prépare-toi pour le test</h2>
+<p>Le test de demain porte sur les jours 46 à 56. Sers-toi de la <a href="review-unit-5.html">révision de l'unité 5</a>.</p>
 <section class="handin">
 <h2>À remettre aujourd'hui</h2>
-<p>Tes fichiers <code>raquette.py</code>, <code>balle.py</code> et <code>main.py</code> tels qu'ils sont en ce moment.</p>
-<pre class="py run" data-name="Ma remise du jour" data-save="jour-58"># Jour 58 : Un jeu de raquettes, partie 1 : les raquettes et la balle
-# Nom : 
-
-</pre>
-<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
-</section>
-<section class="new">
-<h2>Nouveau aujourd'hui</h2>
-<dl>
-<div><dt><code>.onkeypress()</code></dt><dd>Comme <code>.onkey()</code>, mais elle continue de réagir tant que la touche reste enfoncée.</dd></div>
-<div><dt><code>.xcor()</code>, <code>.ycor()</code></dt><dd>Donnent la position de la tortue en x et en y.</dd></div>
-<div><dt>rebond</dt><dd>Inverser une des directions du mouvement. La balle garde sa vitesse en x et inverse sa vitesse en y, ou le contraire.</dd></div>
-</dl>
+<p>Tes notes de la séance d'essai, classées en « à corriger absolument », « à corriger si possible » et « ce serait bien ».</p>
 </section>
 </article>
 
@@ -138,15 +56,15 @@ ecran.exitonclick()
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Le plan</li>
-<li><b>15 min</b> Leçon</li>
-<li><b>45 min</b> Construction</li>
-<li><b>5 min</b> Enregistrement</li>
+<li><b>5 min</b> Mêlée</li>
+<li><b>35 min</b> Période de travail</li>
+<li><b>25 min</b> Séance d&#x27;essai</li>
+<li><b>10 min</b> Remise ou plan</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#C1" title="Utiliser différentes approches pour résoudre des problèmes">C1.2</a>, <a href="outline.html#C2" title="Concevoir des algorithmes qui répondent à des problèmes mathématiques donnés (hypoténuse, nombres premiers)">C2.1</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Modéliser un problème de programmation en utilisant diverses techniques (organigramme, UML, diagramme de flux, pseudocode)">C3.2</a>, <a href="outline.html#C3" title="Appliquer le principe de modularisation au développement de programmes (fonctions, classes, plusieurs fichiers)">C3.3</a></p>
+<p><a href="outline.html#B3" title="Déterminer un ensemble de valeurs appropriées pour tester l&#x27;exactitude d&#x27;un programme">B3.4</a>, <a href="outline.html#C1" title="Utiliser différentes approches pour résoudre des problèmes">C1.2</a>, <a href="outline.html#C1" title="Appliquer un plan de test (scénarios possibles, entrée des données, prédiction des résultats, comparaison avec les données de sortie)">C1.5</a>, <a href="outline.html#C1" title="Présenter à l&#x27;oral comme à l&#x27;écrit les produits livrables en utilisant les termes justes en français">C1.6</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a></p>
 </section>
 </aside>
 </main>

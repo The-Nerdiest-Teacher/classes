@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 54 : Les événements : dessiner avec le clavier, et une course de tortues</title>
-<meta name="description" content="Jour 54 : Les événements : dessiner avec le clavier, et une course de tortues">
+<title>Jour 54 : Un jeu de raquettes, partie 1 : les raquettes et la balle</title>
+<meta name="description" content="Jour 54 : Un jeu de raquettes, partie 1 : les raquettes et la balle">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="54" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 54</p>
-<h1>Les événements : dessiner avec le clavier, et une course de tortues</h1>
-<p class="lore">Une manette ne fait rien tant que personne ne la bouge. Les jeux attendent les événements, puis réagissent.</p>
+<h1>Un jeu de raquettes, partie 1 : les raquettes et la balle</h1>
+<p class="lore">1972 : deux raquettes, une balle, et le début de l'industrie du jeu vidéo.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,109 +20,116 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Faire réagir un programme aux touches du clavier</li>
-<li>Passer une fonction en argument</li>
-<li>Garder plusieurs objets d'une même classe, chacun avec son propre état</li>
+<li>Planifier toi-même les classes d'un jeu</li>
+<li>Donner des valeurs de départ différentes aux objets d'une même classe</li>
+<li>Déplacer un objet en diagonale</li>
 </ul>
 </section>
 
-<h2>Mise en train</h2>
-<p>Jusqu'ici, tes programmes posent une question et attendent. Un jeu d'arcade ne peut pas attendre. Nomme trois choses qu'un jeu doit remarquer à tout moment.</p>
-<h2>Écouter les événements</h2>
-<p>Un <strong>événement</strong> (<em>event</em>) est quelque chose qui se produit : une touche enfoncée, un clic, une minuterie. Sur une borne d'arcade, pousser la manette et appuyer sur le bouton de tir sont des événements. Tu dis à l'écran quelle fonction appeler quand l'événement se produit.</p>
-<pre class="py ide" data-name="une_touche.py">from turtle import Turtle, Screen
+<h2>Le plan</h2>
+<p>En 1972, un jeu de tennis de table électronique est devenu l'un des premiers jeux vidéo à succès, et les jeux de raquettes remplissent les salles d'arcade depuis ce temps. Le tien s'appelle Neon Rally : deux raquettes, une balle et un pointage, dans les couleurs que tu choisis.</p>
+<p>Avec une ou un camarade, dresse la liste des problèmes et des classes, comme pour ton jeu de serpent. Pour chaque classe, écris si elle « est une » tortue ou si elle « a des » tortues.</p>
+<h2>Les raquettes</h2>
+<p>Une classe, deux objets. La position de départ et la couleur sont des arguments, alors chaque raquette peut être différente.</p>
+<pre class="py ide" data-name="raquette.py">from turtle import Turtle
 
-blip = Turtle()
-ecran = Screen()
 
-def avancer():
-    blip.forward(10)
+class Raquette(Turtle):
+    def __init__(self, position, couleur):
+        super().__init__()
+        self.shape("square")
+        self.color(couleur)
+        self.shapesize(stretch_wid=5, stretch_len=1)    # 100 de haut, 20 de large
+        self.penup()
+        self.goto(position)
 
-ecran.listen()                      # commence à surveiller le clavier
-ecran.onkey(avancer, "space")       # pas de parenthèses après le nom!
-ecran.exitonclick()
+    def monter(self):
+        self.goto(self.xcor(), self.ycor() + 20)
+
+    def descendre(self):
+        self.goto(self.xcor(), self.ycor() - 20)
 </pre>
-<p><em>Listen</em> veut dire « écouter », et <em>on key</em>, « à la touche ». <code>"space"</code> est le nom de la barre d'espacement.</p>
-<div class="note">
-<p><strong>Pourquoi pas de parenthèses?</strong></p>
-<p><code>avancer()</code> exécute la fonction tout de suite et donne son résultat. <code>avancer</code> donne la fonction elle-même, pour que l'écran puisse l'exécuter plus tard. Une fonction qui reçoit une autre fonction en argument s'appelle une <strong>fonction d'ordre supérieur</strong> (<em>higher-order function</em>).</p>
-</div>
-<p><code>onkey</code> réagit une fois par touche enfoncée. <code>onkeypress</code> continue de réagir tant que la touche reste enfoncée.</p>
-<h2>Exercice : l'ardoise à dessin</h2>
-<p>Fabrique une ardoise à dessin : <strong>W</strong> pour avancer, <strong>S</strong> pour reculer, <strong>A</strong> pour tourner à gauche, <strong>D</strong> pour tourner à droite, <strong>C</strong> pour effacer et revenir au centre. Utilise des lettres minuscules dans <code>onkeypress</code>.</p>
-<details>
-<summary>Indice</summary>
-<p>Pour tourner de 10 degrés vers la gauche, utilise <code>blip.left(10)</code>. Pour effacer, cherche ce que font <code>clear()</code>, <code>penup()</code>, <code>home()</code> et <code>pendown()</code>.</p>
-</details>
-<div class="project">
-<h3>Projet du jour : le derby des tortues</h3>
-<p>Les vieilles salles d'arcade avaient des machines de derby, où de petits chevaux mécaniques couraient sur une piste et où chaque personne choisissait un gagnant. Dans la tienne, six tortues de six couleurs traversent l'écran. La personne qui joue choisit d'abord une couleur.</p>
-</div>
-<figure>
-<img src="../assets/img/race.png" alt="Six tortues de couleur au milieu d'une course vers le côté droit de la fenêtre" width="460">
-<figcaption>Six objets, une seule classe</figcaption>
-</figure>
-
-<pre class="py ide" data-name="course.py">import random
-from turtle import Turtle, Screen
+<p><code>shapesize</code> étire la forme : <code>stretch_wid=5</code> la rend cinq fois plus haute.</p>
+<pre class="py ide" data-name="main.py">from turtle import Screen
+import time
+from raquette import Raquette
 
 ecran = Screen()
-ecran.setup(width=500, height=400)
-choix = ecran.textinput("Choisis la gagnante", "Quelle tortue va gagner? Entre une couleur en anglais : ")
-COULEURS = ["red", "orange", "gold", "green", "blue", "purple"]
+ecran.setup(width=800, height=600)
+ecran.bgcolor("midnight blue")
+ecran.title("Neon Rally")
+ecran.tracer(0)
 
-coureuses = []
-for i in range(6):
-    coureuse = Turtle(shape="turtle")
-    coureuse.penup()
-    coureuse.color(COULEURS[i])
-    # envoie-la à sa place de départ : x = -230, et un y différent pour chaque i
-    coureuses.append(coureuse)
+raquette_droite = Raquette((350, 0), "cyan")
+raquette_gauche = Raquette((-350, 0), "magenta")
 
-# tant que personne n'a gagné :
-#     pour chaque coureuse de la liste :
-#         avance d'une distance aléatoire de 0 à 10
-#         si son x dépasse 230, elle gagne
+ecran.listen()
+ecran.onkeypress(raquette_droite.monter, "Up")
+ecran.onkeypress(raquette_droite.descendre, "Down")
+ecran.onkeypress(raquette_gauche.monter, "w")
+ecran.onkeypress(raquette_gauche.descendre, "s")
+
+en_jeu = True
+while en_jeu:
+    time.sleep(0.03)
+    ecran.update()
 
 ecran.exitonclick()
 </pre>
-<p><code>textinput</code> ouvre une petite fenêtre qui pose une question et renvoie la réponse sous forme de chaîne. Les noms de couleurs de la tortue sont en anglais : <em>red</em> (rouge), <em>orange</em>, <em>gold</em> (or), <em>green</em> (vert), <em>blue</em> (bleu), <em>purple</em> (violet).</p>
-<p>Chaque coureuse a les mêmes méthodes, mais sa propre couleur et sa propre position. C'est l'<strong>état</strong> (<em>state</em>) de l'objet.</p>
-<p><strong>Pour aller plus loin</strong></p>
+<p>Exécute le programme, et déplace les deux raquettes avant de continuer.</p>
+<h2>La balle</h2>
+<p>À chaque image, la balle se déplace un peu en x et un peu en y. Garde ces deux nombres dans des attributs. Pour faire <strong>rebondir</strong> la balle, change le signe de l'un des deux.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>La balle frappe</th>
+<th>Ce qui change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Le mur du haut ou du bas</td>
+<td><code>pas_y *= -1</code></td>
+</tr>
+<tr>
+<td>Une raquette</td>
+<td><code>pas_x *= -1</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Écris la classe <code>Balle</code> dans <code>balle.py</code> :</p>
 <ul>
-<li>Dessine une ligne d'arrivée.</li>
-<li>Donne aux tortues des vitesses maximales différentes, mais garde-les secrètes.</li>
-<li>Fais 100 courses sans fenêtre et compte les victoires. La course est-elle juste? La première tortue de la liste avance en premier. Est-ce que ça compte?</li>
+<li>Elle hérite de <code>Turtle</code>. C'est un cercle jaune, le crayon levé.</li>
+<li>Elle a les attributs <code>pas_x</code> et <code>pas_y</code>, qui commencent tous les deux à 5.</li>
+<li><code>avancer()</code> l'amène à sa nouvelle position.</li>
+<li><code>rebond_y()</code> et <code>rebond_x()</code> changent le signe.</li>
 </ul>
-<h2>Billet de sortie</h2>
-<p>Qu'est-ce qui ne va pas dans <code>ecran.onkey(avancer(), "space")</code>?</p>
+<p>Ensuite, dans la boucle de jeu, appelle <code>balle.avancer()</code>. Si <code>balle.ycor()</code> dépasse 280 ou descend sous -280, appelle <code>balle.rebond_y()</code>.</p>
+<p><strong>Arrête-toi quand</strong> la balle rebondit en haut et en bas, puis sort par le côté. Les coups de raquette et le pointage viendront demain.</p>
+<h2>S'il reste du temps</h2>
+<ul>
+<li>Empêche les raquettes de sortir de l'écran.</li>
+<li>Dessine un cercle au centre du terrain, comme sur une patinoire de hockey. Tu as dessiné des cercles au jour 48.</li>
+</ul>
 <details>
-<summary>Dans la course, comment le programme sait-il quelle tortue a gagné?</summary>
-<p>La variable de boucle coureuse est l'objet qui a franchi la ligne, alors coureuse.pencolor() donne sa couleur.</p>
+<summary>Pourquoi garder pas_x et pas_y dans des attributs, au lieu d'écrire 5 dans avancer()?</summary>
+<p>La balle doit se souvenir de sa direction d'une image à l'autre, et un rebond doit pouvoir la changer.</p>
 </details>
 <section class="handin">
 <h2>À remettre aujourd'hui</h2>
-<p>Ton derby des tortues, <code>course.py</code>.</p>
-<pre class="py run" data-name="Ma remise du jour" data-save="jour-54"># Jour 54 : Les événements : dessiner avec le clavier, et une course de tortues
+<p>Tes fichiers <code>raquette.py</code>, <code>balle.py</code> et <code>main.py</code> tels qu'ils sont en ce moment.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-54"># Jour 54 : Un jeu de raquettes, partie 1 : les raquettes et la balle
 # Nom : 
 
 </pre>
 <p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
 </section>
-<section class="quest">
-<h2>Quête secondaire : Arcade rétro</h2>
-<p>Ajoute une touche à ton ardoise à dessin. La barre d'espacement lève le crayon s'il est baissé, et le baisse s'il est levé. Il te faut une variable pour retenir l'état.</p>
-<p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
-</section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>événement (<em>event</em>)</dt><dd>Quelque chose qui se produit pendant qu'un programme s'exécute, comme une touche enfoncée ou un clic de souris.</dd></div>
-<div><dt><code>.listen()</code></dt><dd>Dit à l'écran de commencer à surveiller le clavier.</dd></div>
-<div><dt><code>.onkey(avancer, "Up")</code></dt><dd>Dit : « quand la touche flèche du haut est enfoncée, appelle la fonction <code>avancer</code> ». Le nom de la fonction n'a pas de parenthèses, parce que tu la donnes sans l'appeler.</dd></div>
-<div><dt>fonction d'ordre supérieur</dt><dd>Une fonction qui reçoit une autre fonction en argument.</dd></div>
-<div><dt><code>.textinput()</code></dt><dd>Ouvre une petite boîte qui demande à la personne de taper quelque chose.</dd></div>
-<div><dt>état (<em>state</em>)</dt><dd>Ce qu'un programme retient de la situation actuelle, par exemple si le crayon est levé.</dd></div>
+<div><dt><code>.onkeypress()</code></dt><dd>Comme <code>.onkey()</code>, mais elle continue de réagir tant que la touche reste enfoncée.</dd></div>
+<div><dt><code>.xcor()</code>, <code>.ycor()</code></dt><dd>Donnent la position de la tortue en x et en y.</dd></div>
+<div><dt>rebond</dt><dd>Inverser une des directions du mouvement. La balle garde sa vitesse en x et inverse sa vitesse en y, ou le contraire.</dd></div>
 </dl>
 </section>
 </article>
@@ -131,15 +138,15 @@ ecran.exitonclick()
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Mise en train</li>
-<li><b>20 min</b> Leçon</li>
-<li><b>35 min</b> Projet</li>
-<li><b>10 min</b> Billet de sortie</li>
+<li><b>10 min</b> Le plan</li>
+<li><b>15 min</b> Leçon</li>
+<li><b>45 min</b> Construction</li>
+<li><b>5 min</b> Enregistrement</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#B2" title="Expliquer des algorithmes qui permettent de lire ou de modifier les éléments d&#x27;un tableau à une dimension">B2.2</a>, <a href="outline.html#B2" title="Expliquer le fonctionnement des structures de contrôle (séquentielle, décisionnelle et itérative) d&#x27;un programme">B2.3</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a></p>
+<p><a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#C1" title="Utiliser différentes approches pour résoudre des problèmes">C1.2</a>, <a href="outline.html#C2" title="Concevoir des algorithmes qui répondent à des problèmes mathématiques donnés (hypoténuse, nombres premiers)">C2.1</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Modéliser un problème de programmation en utilisant diverses techniques (organigramme, UML, diagramme de flux, pseudocode)">C3.2</a>, <a href="outline.html#C3" title="Appliquer le principe de modularisation au développement de programmes (fonctions, classes, plusieurs fichiers)">C3.3</a></p>
 </section>
 </aside>
 </main>
