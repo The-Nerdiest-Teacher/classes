@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 62 : Ta première fenêtre avec Tkinter : la console du TARDIS</title>
-<meta name="description" content="Jour 62 : Ta première fenêtre avec Tkinter : la console du TARDIS">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
+<title>Jour 62 : Ta première fenêtre avec Tkinter : un panneau de la salle de contrôle</title>
+<meta name="description" content="Jour 62 : Ta première fenêtre avec Tkinter : un panneau de la salle de contrôle">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Saira+Stencil+One&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body data-root="../" data-base="../" data-day="62" data-world="who">
+<body data-root="../" data-base="../" data-day="62" data-world="jurassic">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 62</p>
-<h1>Ta première fenêtre avec Tkinter : la console du TARDIS</h1>
-<p class="lore">Chaque bouton de la console du TARDIS fait quelque chose. Aujourd'hui, tu construis ta première console.</p>
+<h1>Ta première fenêtre avec Tkinter : un panneau de la salle de contrôle</h1>
+<p class="lore">Chaque écran de la salle de contrôle est une fenêtre pleine de boutons. Aujourd'hui, tu construis ta première fenêtre.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -27,26 +27,26 @@
 </section>
 
 <h2>Mise en train</h2>
-<p>La console du TARDIS est couverte de boutons, de leviers et de cadrans, et seul le Docteur sait à quoi ils servent. Ouvre n'importe quelle application. Nomme chaque sorte de chose sur laquelle tu peux cliquer, dans laquelle tu peux taper, ou que tu peux faire glisser. On les appelle des <strong>composants</strong> (<em>widgets</em>). Comment l'application te dit-elle à quoi sert chacun?</p>
+<p>Les écrans de la salle de contrôle sont couverts de boutons, de champs et de curseurs, et seule la personne qui les a programmés sait à quoi ils servent tous. Ouvre n'importe quelle application. Nomme chaque sorte de chose sur laquelle tu peux cliquer, dans laquelle tu peux taper, ou que tu peux faire glisser. On les appelle des <strong>composants</strong> (<em>widgets</em>). Comment l'application te dit-elle à quoi sert chacun?</p>
 <h2>Une fenêtre</h2>
 <p>Jusqu'ici, tes programmes parlaient à la personne avec du texte dans le panneau Run. Une <strong>interface graphique</strong> (<em>graphical user interface</em>, ou <em>GUI</em>) est une fenêtre avec des boutons et des champs. <strong>Tkinter</strong> est le module qui vient avec Python pour en construire une. Dans le code, son nom s'écrit <code>tkinter</code>, en minuscules.</p>
 <pre class="py ide" data-name="fenetre_bonjour.py">from tkinter import Tk, Label, Button, Entry
 
 def accueillir():
     nom = champ_nom.get()
-    message.config(text=f"Bienvenue à bord, {nom}!")
+    message.config(text=f"Bienvenue au parc, {nom}!")
 
 fenetre = Tk()
-fenetre.title("Console du TARDIS")
+fenetre.title("Centre des visiteurs")
 fenetre.config(padx=40, pady=30)
 
-message = Label(fenetre, text="Qui voyage aujourd'hui?", font=("Arial", 18))
+message = Label(fenetre, text="Qui visite le parc aujourd'hui?", font=("Arial", 18))
 message.pack()
 
 champ_nom = Entry(fenetre, width=20)
 champ_nom.pack()
 
-bouton = Button(fenetre, text="Monter à bord", command=accueillir)
+bouton = Button(fenetre, text="Ouvrir la porte", command=accueillir)
 bouton.pack()
 
 fenetre.mainloop()
@@ -109,34 +109,34 @@ fenetre.mainloop()
 </table></div>
 <h2>Dans les coulisses : *args et **kwargs</h2>
 <p>Comment <code>Label</code> peut-elle accepter autant d'arguments facultatifs? Une étoile ramasse tous ceux qu'on lui donne :</p>
-<pre class="py run">def total_annees(*voyages):
-    print(type(voyages))
-    return sum(voyages)
+<pre class="py run">def total_visiteurs(*visites):
+    print(type(visites))
+    return sum(visites)
 
 def decrire(**details):
     for cle, valeur in details.items():
         print(cle, "=", valeur)
 
-print(total_annees(3, 5, 8, 13))
-decrire(text="Allons-y", width=20)
+print(total_visiteurs(3, 5, 8, 13))
+decrire(text="Porte ouverte", width=20)
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
 <pre class="out">&lt;class 'tuple'&gt;
 29
-text = Allons-y
+text = Porte ouverte
 width = 20
 </pre>
 </details>
 <p><code>*</code> te donne un tuple, et <code>**</code> te donne un dictionnaire. C'est ainsi que <code>Label(fenetre, text=..., font=...)</code> accepte les options que tu choisis de lui donner.</p>
 <h2>Exercices</h2>
-<p><strong>1. Le compteur de régénérations.</strong> Une étiquette qui affiche 0, un bouton <strong>Régénérer</strong> qui ajoute 1, et un bouton qui remet à zéro. Quelle variable doit vivre à l'extérieur de la fonction?</p>
+<p><strong>1. Le compteur de l'écloserie.</strong> L'écloserie est la salle où les œufs éclosent. Crée une étiquette qui affiche 0, un bouton <strong>Œuf éclos</strong> qui ajoute 1, et un bouton qui remet à zéro. Quelle variable doit vivre à l'extérieur de la fonction?</p>
 <details>
 <summary>Indice</summary>
 <p>Une fonction ne peut pas modifier une variable extérieure ordinaire sans <code>global</code>. Voici deux façons propres : lire le nombre dans l'étiquette elle-même avec <code>int(etiquette.cget("text"))</code>, ou faire de toute la fenêtre une classe avec <code>self.compte</code>.</p>
 </details>
-<p><strong>2. Une destination au hasard.</strong> Un bouton qui choisit au hasard un lieu dans une liste et une année de 1 à 5000, et qui affiche les deux en gros caractères.</p>
-<p><strong>3. Le mélangeur de couleurs sonique.</strong> Trois composants <code>Scale</code> de 0 à 255 changent la couleur de fond de la fenêtre, pour choisir la lumière de ton tournevis sonique. Tu as besoin du jour 6 : <code>f"#{r:02x}{v:02x}{b:02x}"</code>.</p>
-<p><strong>4. Répare une mauvaise console.</strong> Celle-ci calcule le carburant d'un voyage : une distance multipliée par le carburant pour chaque année-lumière. Elle fonctionne, mais elle est désagréable à utiliser. Copie-la, exécute-la, et note cinq problèmes. Ensuite, corrige-les.</p>
+<p><strong>2. La visite surprise.</strong> Un bouton qui choisit au hasard un enclos dans une liste et un véhicule de visite de 1 à 12, et qui affiche les deux en gros caractères. (Un enclos est le terrain clôturé où vit un animal.)</p>
+<p><strong>3. Le mélangeur de couleurs.</strong> Trois composants <code>Scale</code> de 0 à 255 changent la couleur de fond de la fenêtre, pour choisir la couleur des feux d'avertissement des clôtures. Tu as besoin du jour 6 : <code>f"#{r:02x}{v:02x}{b:02x}"</code>.</p>
+<p><strong>4. Répare un mauvais panneau.</strong> Celui-ci calcule la nourriture d'un enclos : un nombre d'animaux multiplié par les kilogrammes que chacun mange en une journée. Il fonctionne, mais il est désagréable à utiliser. Copie-le, exécute-le, et note cinq problèmes. Ensuite, corrige-les.</p>
 <pre class="py ide" data-name="mauvaise_interface.py">from tkinter import Tk, Label, Button, Entry
 
 def go():
@@ -161,15 +161,15 @@ f.mainloop()
 <section class="handin">
 <h2>À remettre aujourd'hui</h2>
 <p>Une de tes fenêtres des exercices : le code et une capture d'écran.</p>
-<pre class="py run" data-name="Ma remise du jour" data-save="jour-62"># Jour 62 : Ta première fenêtre avec Tkinter : la console du TARDIS
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-62"># Jour 62 : Ta première fenêtre avec Tkinter : un panneau de la salle de contrôle
 # Nom : 
 
 </pre>
 <p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
 </section>
 <section class="quest">
-<h2>Quête secondaire : Doctor Who</h2>
-<p>Construis une console avec une étiquette et trois boutons : Passé, Futur et Maison. Chaque bouton change l'étiquette pour dire où tu t'en vas.</p>
+<h2>Quête secondaire : Le Parc jurassique</h2>
+<p>Construis un panneau pour la grande porte, avec une étiquette et trois boutons : Ouvrir, Fermer et Verrouiller. Chaque bouton change l'étiquette pour dire ce que fait la porte.</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 60: Reading and writing files: the TARDIS logbook</title>
-<meta name="description" content="Day 60: Reading and writing files: the TARDIS logbook">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
+<title>Day 60: Reading and writing files: the park&#x27;s logbook</title>
+<meta name="description" content="Day 60: Reading and writing files: the park&#x27;s logbook">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Saira+Stencil+One&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
-<body data-root="../" data-base="../../" data-day="60" data-world="who">
+<body data-root="../" data-base="../../" data-day="60" data-world="jurassic">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Day 60</p>
-<h1>Reading and writing files: the TARDIS logbook</h1>
-<p class="lore">A file is a small time machine. What your program writes today, it can read next week.</p>
+<h1>Reading and writing files: the park&#x27;s logbook</h1>
+<p class="lore">A file is your program's piece of amber. What the program writes today, it can read next week, or in a hundred years.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -28,23 +28,23 @@
 
 <h2>Warm-up</h2>
 <p>Close Pixel Python and open it again. What happened to your high score? Which part of the computer was holding it, and where would it have to go to survive?</p>
-<p>The Doctor has the same problem: centuries of travel in the TARDIS, and nothing written down. In this unit, your programs learn to remember.</p>
+<p>The park has the same problem. Last night, the control room watched the velociraptors test their fence, and nobody wrote it down. This morning, the day shift knows nothing about it. In this unit, your programs learn to remember.</p>
 <h2>Open, use, close</h2>
 <pre class="py run">with open("logbook.txt", "w") as file:       # w = write, erases what was there
-    file.write("London, 1963\n")
-    file.write("Pompeii, 79\n")
+    file.write("08:00 Main gate opened\n")
+    file.write("09:30 Feeding at the raptor paddock\n")
 
 with open("logbook.txt", "a") as file:       # a = append, adds to the end
-    file.write("Mars, 2059\n")
+    file.write("11:15 Fence 12 checked\n")
 
 with open("logbook.txt") as file:            # no letter = read
     contents = file.read()
 print(contents)
 </pre>
 <details class="result"><summary>Show the output</summary>
-<pre class="out">London, 1963
-Pompeii, 79
-Mars, 2059
+<pre class="out">08:00 Main gate opened
+09:30 Feeding at the raptor paddock
+11:15 Fence 12 checked
 </pre>
 </details>
 <p><code>open()</code> is a function that opens a file. It needs the name of the file, and a letter for the <strong>mode</strong>: what you plan to do with the file. <code>as file</code> gives the open file a name that you use inside the block. <code>file.write()</code> puts a string into the file, and <code>file.read()</code> gives back everything in the file as one string.</p>
@@ -77,26 +77,26 @@ Mars, 2059
 </table></div>
 <p>Files hold only <strong>text</strong>. Turn numbers into strings to write them, and back into <code>int</code> when you read. <code>\n</code> ends a line, because <code>write()</code> does not do it for you.</p>
 <h2>Line by line</h2>
-<pre class="py run">with open("crew.txt", "w") as file:
-    file.write("Rose\nMartha\nDonna\n")
+<pre class="py run">with open("guests.txt", "w") as file:
+    file.write("Grant\nSattler\nMalcolm\n")
 
-with open("crew.txt") as file:
+with open("guests.txt") as file:
     lines = file.readlines()
 print(lines)
 
-crew = []
+guests = []
 for line in lines:
-    crew.append(line.strip())      # strip removes the \n
-print(crew)
+    guests.append(line.strip())    # strip removes the \n
+print(guests)
 </pre>
 <details class="result"><summary>Show the output</summary>
-<pre class="out">['Rose\n', 'Martha\n', 'Donna\n']
-['Rose', 'Martha', 'Donna']
+<pre class="out">['Grant\n', 'Sattler\n', 'Malcolm\n']
+['Grant', 'Sattler', 'Malcolm']
 </pre>
 </details>
 <h2>Where is my file?</h2>
 <ul>
-<li>A <strong>relative path</strong> starts from the folder your program is in: <code>"logbook.txt"</code>, <code>"data/crew.txt"</code>. <code>..</code> means one folder up.</li>
+<li>A <strong>relative path</strong> starts from the folder your program is in: <code>"logbook.txt"</code>, <code>"data/guests.txt"</code>. <code>..</code> means one folder up.</li>
 <li>An <strong>absolute path</strong> starts from the top of the drive: <code>"C:/Users/sam/Documents/ICS3U/logbook.txt"</code>.</li>
 </ul>
 <p>Use relative paths. Your program will then still work on another computer. Python accepts <code>/</code> on Windows too.</p>
@@ -105,18 +105,18 @@ print(crew)
 <p>Add <code>encoding="utf-8"</code> to every <code>open()</code>, as in <code>open("logbook.txt", "a", encoding="utf-8")</code>. It tells Python how to store letters such as é and ç, so that the file reads the same on every computer.</p>
 </div>
 <h2>If the file is not there</h2>
-<p>The first time a program runs, its file does not exist yet. This function counts the trips of the TARDIS, and it does not crash on the first day.</p>
-<pre class="py run">def load_trips():
-    """Return the saved number of trips, or 0 if there isn't one."""
+<p>The first time a program runs, its file does not exist yet. This function counts the tours that have left the visitor centre, and it does not crash on the first day.</p>
+<pre class="py run">def load_tours():
+    """Return the saved number of tours, or 0 if there isn't one."""
     try:
-        with open("trips.txt") as file:
+        with open("tours.txt") as file:
             return int(file.read())
     except FileNotFoundError:
         return 0
     except ValueError:
         return 0
 
-print(load_trips())
+print(load_tours())
 </pre>
 <details class="result"><summary>Show the output</summary>
 <pre class="out">0
@@ -125,10 +125,10 @@ print(load_trips())
 <p>The second <code>except</code> is for a file that is there but does not hold a number.</p>
 <h2>Practice</h2>
 <p>Do these in PyCharm, so that you can see the files. (On this page, files vanish after each run.)</p>
-<p><strong>1. Logbook.</strong> Ask where and when the TARDIS landed, and add one line to <code>logbook.txt</code>. Run it three times, then look at the file.</p>
-<p><strong>2. High score.</strong> Give Pixel Python or your arcade game a high score that survives. Use the pattern of <code>load_trips()</code>. Write to the file only if the high score was beaten.</p>
+<p><strong>1. Logbook.</strong> Ask for the time and for what happened in the park, and add one line to <code>logbook.txt</code>. Run it three times, then look at the file.</p>
+<p><strong>2. High score.</strong> Give Pixel Python or your arcade game a high score that survives. Use the pattern of <code>load_tours()</code>. Write to the file only if the high score was beaten.</p>
 <p><strong>3. Line counter.</strong> Ask for a file name, and print the number of lines, words and characters. Try it on your logbook. Handle a missing file.</p>
-<p><strong>4. Two travellers.</strong> Make two files of years, one year on each line: the years that the Doctor visited, and the years that River visited. Print the years that are in both.</p>
+<p><strong>4. Two shifts.</strong> Make two files of fence numbers, one number on each line: the fences that the day shift checked, and the fences that the night shift checked. Print the numbers that are in both.</p>
 <h2>Exit ticket</h2>
 <p>You open a file with <code>"w"</code> only to look at it. What just happened?</p>
 <details>
@@ -138,15 +138,15 @@ print(load_trips())
 <section class="handin">
 <h2>Hand in today</h2>
 <p>Your logbook program (practice 1) and the <code>logbook.txt</code> that it made.</p>
-<pre class="py run" data-name="My hand-in" data-save="day-60"># Day 60: Reading and writing files: the TARDIS logbook
+<pre class="py run" data-name="My hand-in" data-save="day-60"># Day 60: Reading and writing files: the park&#x27;s logbook
 # Name: 
 
 </pre>
 <p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
 </section>
 <section class="quest">
-<h2>Side quest: Doctor Who</h2>
-<p>Count the regenerations. Each time the program runs, it reads a number from <code>regeneration.txt</code>, adds 1, saves the new number and prints "Regeneration number 3". The first run prints 1.</p>
+<h2>Side quest: Jurassic Park</h2>
+<p>Count the eggs. Each time the program runs, one more egg hatches: it reads a number from <code>eggs.txt</code>, adds 1, saves the new number and prints "Egg number 3 has hatched". The first run prints 1.</p>
 <p class="small">Optional. It uses only what you have learned so far.</p>
 </section>
 <section class="new">

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 60 : Lire et écrire des fichiers : le journal de bord du TARDIS</title>
-<meta name="description" content="Jour 60 : Lire et écrire des fichiers : le journal de bord du TARDIS">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
+<title>Jour 60 : Lire et écrire des fichiers : le journal de bord du parc</title>
+<meta name="description" content="Jour 60 : Lire et écrire des fichiers : le journal de bord du parc">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Saira+Stencil+One&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body data-root="../" data-base="../" data-day="60" data-world="who">
+<body data-root="../" data-base="../" data-day="60" data-world="jurassic">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 60</p>
-<h1>Lire et écrire des fichiers : le journal de bord du TARDIS</h1>
-<p class="lore">Un fichier est une petite machine à voyager dans le temps. Ce que ton programme écrit aujourd'hui, il pourra le lire la semaine prochaine.</p>
+<h1>Lire et écrire des fichiers : le journal de bord du parc</h1>
+<p class="lore">Un fichier est le morceau d'ambre de ton programme. Ce que le programme écrit aujourd'hui, il pourra le lire la semaine prochaine, ou dans cent ans.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -28,23 +28,23 @@
 
 <h2>Mise en train</h2>
 <p>Ferme Pixel Python, puis ouvre-le de nouveau. Qu'est-il arrivé à ton meilleur pointage? Quelle partie de l'ordinateur le gardait, et où faudrait-il le mettre pour qu'il survive?</p>
-<p>Le Docteur a le même problème : des siècles de voyages à bord du TARDIS, et rien d'écrit nulle part. Dans cette unité, tes programmes apprennent à se souvenir.</p>
+<p>Le parc a le même problème. Hier soir, la salle de contrôle a vu les vélociraptors mettre leur clôture à l'épreuve, et personne ne l'a noté. Ce matin, l'équipe de jour n'en sait rien. Dans cette unité, tes programmes apprennent à se souvenir.</p>
 <h2>Ouvrir, utiliser, fermer</h2>
 <pre class="py run">with open("journal.txt", "w", encoding="utf-8") as fichier:    # w = écrire, efface ce qu'il y avait
-    fichier.write("Londres, 1963\n")
-    fichier.write("Pompéi, 79\n")
+    fichier.write("08:00 Ouverture de la grande porte\n")
+    fichier.write("09:30 Repas à l'enclos des vélociraptors\n")
 
 with open("journal.txt", "a", encoding="utf-8") as fichier:    # a = ajouter à la fin
-    fichier.write("Mars, 2059\n")
+    fichier.write("11:15 Clôture 12 vérifiée\n")
 
 with open("journal.txt", encoding="utf-8") as fichier:         # pas de lettre = lire
     contenu = fichier.read()
 print(contenu)
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">Londres, 1963
-Pompéi, 79
-Mars, 2059
+<pre class="out">08:00 Ouverture de la grande porte
+09:30 Repas à l'enclos des vélociraptors
+11:15 Clôture 12 vérifiée
 </pre>
 </details>
 <p>Un <strong>fichier</strong> (<em>file</em>) est un ensemble de données qui porte un nom et qui reste dans le stockage. Il est encore là quand le programme est terminé et que l'ordinateur est éteint.</p>
@@ -82,43 +82,43 @@ Mars, 2059
 <p><code>encoding="utf-8"</code> dit à Python comment ranger les lettres accentuées dans le fichier. <em>Encoding</em> veut dire « encodage ». Sans lui, un « é » écrit sur un ordinateur peut devenir « Ã© » sur un autre. Mets-le dans chaque <code>open()</code>.</p>
 </div>
 <h2>Ligne par ligne</h2>
-<pre class="py run">with open("equipage.txt", "w", encoding="utf-8") as fichier:
-    fichier.write("Rose\nMartha\nDonna\n")
+<pre class="py run">with open("invites.txt", "w", encoding="utf-8") as fichier:
+    fichier.write("Grant\nSattler\nMalcolm\n")
 
-with open("equipage.txt", encoding="utf-8") as fichier:
+with open("invites.txt", encoding="utf-8") as fichier:
     lignes = fichier.readlines()
 print(lignes)
 
-equipage = []
+invites = []
 for ligne in lignes:
-    equipage.append(ligne.strip())      # strip enlève le \n
-print(equipage)
+    invites.append(ligne.strip())      # strip enlève le \n
+print(invites)
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">['Rose\n', 'Martha\n', 'Donna\n']
-['Rose', 'Martha', 'Donna']
+<pre class="out">['Grant\n', 'Sattler\n', 'Malcolm\n']
+['Grant', 'Sattler', 'Malcolm']
 </pre>
 </details>
 <p><code>readlines()</code> (« lire les lignes ») renvoie une liste qui contient une chaîne par ligne. <code>strip()</code> est une méthode des chaînes qui enlève les espaces et les <code>\n</code> aux deux bouts.</p>
 <h2>Où est mon fichier?</h2>
 <ul>
-<li>Un <strong>chemin relatif</strong> part du dossier où se trouve ton programme : <code>"journal.txt"</code>, <code>"donnees/equipage.txt"</code>. <code>..</code> veut dire « un dossier plus haut ».</li>
+<li>Un <strong>chemin relatif</strong> part du dossier où se trouve ton programme : <code>"journal.txt"</code>, <code>"donnees/invites.txt"</code>. <code>..</code> veut dire « un dossier plus haut ».</li>
 <li>Un <strong>chemin absolu</strong> part du sommet du disque : <code>"C:/Users/sam/Documents/ICS3U/journal.txt"</code>.</li>
 </ul>
 <p>Utilise des chemins relatifs. Ton programme fonctionnera encore sur un autre ordinateur. Python accepte aussi <code>/</code> sous Windows.</p>
 <h2>Si le fichier n'est pas là</h2>
-<p>La première fois qu'un programme s'exécute, son fichier n'existe pas encore. Cette fonction compte les voyages du TARDIS, et elle ne plante pas le premier jour.</p>
-<pre class="py run">def charger_voyages():
-    """Renvoie le nombre de voyages enregistré, ou 0 s'il n'y en a pas."""
+<p>La première fois qu'un programme s'exécute, son fichier n'existe pas encore. Cette fonction compte les visites guidées qui sont parties du centre des visiteurs, et elle ne plante pas le premier jour.</p>
+<pre class="py run">def charger_visites():
+    """Renvoie le nombre de visites enregistré, ou 0 s'il n'y en a pas."""
     try:
-        with open("voyages.txt", encoding="utf-8") as fichier:
+        with open("visites.txt", encoding="utf-8") as fichier:
             return int(fichier.read())
     except FileNotFoundError:
         return 0
     except ValueError:
         return 0
 
-print(charger_voyages())
+print(charger_visites())
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
 <pre class="out">0
@@ -127,10 +127,10 @@ print(charger_voyages())
 <p><code>FileNotFoundError</code> veut dire « erreur : fichier introuvable ». Le deuxième <code>except</code> sert quand le fichier existe, mais ne contient pas un nombre.</p>
 <h2>Exercices</h2>
 <p>Fais ces exercices dans PyCharm, pour voir les fichiers. (Sur cette page, les fichiers disparaissent après chaque exécution.)</p>
-<p><strong>1. Le journal de bord.</strong> Demande où et quand le TARDIS s'est posé, et ajoute une ligne à <code>journal.txt</code>. Exécute le programme trois fois, puis regarde le fichier.</p>
-<p><strong>2. Le meilleur pointage.</strong> Donne à Pixel Python ou à ton jeu d'arcade un meilleur pointage qui survit. Suis le modèle de <code>charger_voyages()</code>. Écris dans le fichier seulement si le meilleur pointage a été battu.</p>
+<p><strong>1. Le journal de bord.</strong> Demande l'heure et ce qui s'est passé dans le parc, et ajoute une ligne à <code>journal.txt</code>. Exécute le programme trois fois, puis regarde le fichier.</p>
+<p><strong>2. Le meilleur pointage.</strong> Donne à Pixel Python ou à ton jeu d'arcade un meilleur pointage qui survit. Suis le modèle de <code>charger_visites()</code>. Écris dans le fichier seulement si le meilleur pointage a été battu.</p>
 <p><strong>3. Le compteur de lignes.</strong> Demande le nom d'un fichier, et affiche son nombre de lignes, de mots et de caractères. Essaie-le sur ton journal de bord. Prévois le cas où le fichier n'existe pas.</p>
-<p><strong>4. Deux voyageurs du temps.</strong> Crée deux fichiers d'années, une année par ligne : les années que le Docteur a visitées, et celles que River a visitées. Affiche les années qui sont dans les deux fichiers.</p>
+<p><strong>4. Deux équipes.</strong> Crée deux fichiers de numéros de clôtures, un numéro par ligne : les clôtures que l'équipe de jour a vérifiées, et celles que l'équipe de nuit a vérifiées. Affiche les numéros qui sont dans les deux fichiers.</p>
 <h2>Billet de sortie</h2>
 <p>Tu ouvres un fichier avec <code>"w"</code> seulement pour le regarder. Que vient-il de se passer?</p>
 <details>
@@ -140,15 +140,15 @@ print(charger_voyages())
 <section class="handin">
 <h2>À remettre aujourd'hui</h2>
 <p>Ton programme du journal de bord (exercice 1) et le fichier <code>journal.txt</code> qu'il a créé.</p>
-<pre class="py run" data-name="Ma remise du jour" data-save="jour-60"># Jour 60 : Lire et écrire des fichiers : le journal de bord du TARDIS
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-60"># Jour 60 : Lire et écrire des fichiers : le journal de bord du parc
 # Nom : 
 
 </pre>
 <p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
 </section>
 <section class="quest">
-<h2>Quête secondaire : Doctor Who</h2>
-<p>Compte les régénérations. Chaque fois que le programme s'exécute, il lit un nombre dans <code>regeneration.txt</code>, lui ajoute 1, enregistre le nouveau nombre et affiche « Régénération numéro 3 ». La première exécution affiche 1.</p>
+<h2>Quête secondaire : Le Parc jurassique</h2>
+<p>Compte les œufs. Chaque fois que le programme s'exécute, un œuf de plus éclot : il lit un nombre dans <code>oeufs.txt</code>, lui ajoute 1, enregistre le nouveau nombre et affiche « L'œuf numéro 3 a éclos ». La première exécution affiche 1.</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">

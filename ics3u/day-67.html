@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jour 67 : JSON : enregistrer de vraies données</title>
 <meta name="description" content="Jour 67 : JSON : enregistrer de vraies données">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Saira+Stencil+One&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body data-root="../" data-base="../" data-day="67" data-world="who">
+<body data-root="../" data-base="../" data-day="67" data-world="jurassic">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 67</p>
 <h1>JSON : enregistrer de vraies données</h1>
-<p class="lore">Le Docteur se régénère et garde tous ses souvenirs. JSON permet à tes données de revenir de la même façon, avec leur structure intacte.</p>
+<p class="lore">Un brin d'ADN contient un animal entier, et on peut encore le lire des millions d'années plus tard. JSON fait la même chose pour tes données : elles reviennent avec leur structure intacte.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -27,33 +27,33 @@
 </section>
 
 <h2>Mise en train</h2>
-<p>Le fichier d'hier contenait des lignes comme <code>tardis.example | le_docteur | x9!k</code>. Comment changerais-tu le mot de passe d'un seul site? Pourquoi est-ce difficile?</p>
+<p>Le fichier d'hier contenait des lignes comme <code>parc.example | dr_grant | x9!k</code>. Comment changerais-tu le mot de passe d'un seul site? Pourquoi est-ce difficile?</p>
 <h2>JSON</h2>
-<p>Quand le Docteur se régénère, son visage change et tous ses souvenirs restent, dans le bon ordre. <strong>JSON</strong> fait la même chose pour tes données : c'est un format de texte qui garde intacts les dictionnaires et les listes imbriqués. Il ressemble presque exactement à Python, et presque tous les services Web l'utilisent.</p>
+<p>Le parc tient une fiche pour chaque enclos : ses animaux, leurs repas, leurs examens de santé. Une seule ligne de texte ne peut pas contenir tout cela. <strong>JSON</strong> le peut : c'est un format de texte qui garde intacts les dictionnaires et les listes imbriqués. Il ressemble presque exactement à Python, et presque tous les services Web l'utilisent.</p>
 <pre class="py run">import json
 
-planetes = {"Skaro": {"visites": 4, "sans_danger": False}}
+enclos = {"Tyrannosaure": {"animaux": 1, "sans_danger": False}}
 
-with open("planetes.json", "w", encoding="utf-8") as fichier:
-    json.dump(planetes, fichier, indent=4)        # écrire
+with open("enclos.json", "w", encoding="utf-8") as fichier:
+    json.dump(enclos, fichier, indent=4)          # écrire
 
-with open("planetes.json", encoding="utf-8") as fichier:
+with open("enclos.json", encoding="utf-8") as fichier:
     donnees = json.load(fichier)                  # lire
 
-donnees["Terre"] = {"visites": 250, "sans_danger": True}   # modifier en mémoire
-with open("planetes.json", "w", encoding="utf-8") as fichier:
+donnees["Brachiosaure"] = {"animaux": 5, "sans_danger": True}   # modifier en mémoire
+with open("enclos.json", "w", encoding="utf-8") as fichier:
     json.dump(donnees, fichier, indent=4)         # tout récrire
 
-print(open("planetes.json", encoding="utf-8").read())
+print(open("enclos.json", encoding="utf-8").read())
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
 <pre class="out">{
-    "Skaro": {
-        "visites": 4,
+    "Tyrannosaure": {
+        "animaux": 1,
         "sans_danger": false
     },
-    "Terre": {
-        "visites": 250,
+    "Brachiosaure": {
+        "animaux": 5,
         "sans_danger": true
     }
 }
@@ -66,7 +66,7 @@ print(open("planetes.json", encoding="utf-8").read())
 <p>Par défaut, <code>json.dump</code> écrit « é » sous la forme <code>\u00e9</code>. Le fichier se relit sans problème, mais il est moins agréable à lire. Ajoute <code>ensure_ascii=False</code> pour garder les accents tels quels.</p>
 </div>
 <h2>Quand il n'y a pas encore de fichier</h2>
-<p>La première fois que le programme s'exécute, <code>planetes.json</code> n'existe pas.</p>
+<p>La première fois que le programme s'exécute, <code>enclos.json</code> n'existe pas.</p>
 <pre class="py run">import json
 
 def charger_donnees(nom):
@@ -109,7 +109,7 @@ print(charger_donnees("rien.json"))
 <p>Ta propre application peut utiliser la même fonction <code>charger_donnees</code>. Seule la forme du dictionnaire change.</p>
 </div>
 <h2>Billet de sortie</h2>
-<p>Écris le JSON d'une personne qui voyage avec le Docteur : son nom, son nombre de voyages et une liste de deux planètes visitées.</p>
+<p>Écris le JSON d'un dinosaure : son nom, sa longueur en mètres et une liste de deux choses qu'il mange.</p>
 <details>
 <summary>Pourquoi charger tout le fichier, le modifier et tout récrire, au lieu d'ajouter à la fin?</summary>
 <p>Un fichier JSON doit être une seule structure complète. Si on ajoute du texte après la dernière accolade, on ne peut plus le lire.</p>
@@ -124,8 +124,8 @@ print(charger_donnees("rien.json"))
 <p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
 </section>
 <section class="quest">
-<h2>Quête secondaire : Doctor Who</h2>
-<p>Enregistre dans un fichier JSON un dictionnaire sur trois Docteurs, avec pour chacun son numéro, l'interprète et sa première année. Cherche les faits. Ensuite, charge le fichier et affiche une entrée.</p>
+<h2>Quête secondaire : Le Parc jurassique</h2>
+<p>Enregistre dans un fichier JSON un dictionnaire sur trois dinosaures, avec pour chacun sa longueur, sa masse et sa période (Trias, Jurassique ou Crétacé). Cherche les faits. Ensuite, charge le fichier et affiche une entrée.</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">

@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jour 61 : Des tableaux de données : CSV et pandas</title>
 <meta name="description" content="Jour 61 : Des tableaux de données : CSV et pandas">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Saira+Stencil+One&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body data-root="../" data-base="../" data-day="61" data-world="who">
+<body data-root="../" data-base="../" data-day="61" data-world="jurassic">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 61</p>
 <h1>Des tableaux de données : CSV et pandas</h1>
-<p class="lore">C'est plus grand à l'intérieur. Un fichier CSV ressemble à quelques lignes de texte, et il contient tout un tableau.</p>
+<p class="lore">Le parc tient un tableau pour tout : les animaux, les repas, les visiteurs. Un fichier CSV ressemble à quelques lignes de texte, et il contient tout un tableau.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -27,25 +27,25 @@
 </section>
 
 <h2>Collecte des données de la classe</h2>
-<p>Le Docteur choisit son équipage, et veut savoir où chaque personne irait en premier. Dans un tableur partagé, remplis une ligne : un surnom, le genre de lieu que tu visiterais d'abord (la Terre, une autre planète ou une station spatiale), l'année que tu réglerais sur le TARDIS, et le nombre de jours que tu resterais. Télécharge le tableau en format <strong>CSV</strong>. En attendant le tien, utilise ce fichier inventé :</p>
-<pre class="file" data-name="equipage.csv">nom,lieu,annee,jours
-Ali,Terre,1889,3
-Béa,autre planète,3000,10
-Chen,Terre,1969,2.5
-Dana,station spatiale,2500,30
-Éli,Terre,65,0.5
-Fay,autre planète,5000,14
+<p>Le parc ouvre bientôt, et la salle de contrôle veut connaître ses premiers visiteurs : ta classe. Dans un tableur partagé, remplis une ligne : un surnom, le genre d'animal que tu irais voir en premier (un herbivore, un carnivore ou un reptile volant), la distance la plus courte à laquelle tu oserais t'approcher du tyrannosaure, en mètres, et le nombre de jours que tu resterais au parc. Télécharge le tableau en format <strong>CSV</strong>. En attendant le tien, utilise ce fichier inventé :</p>
+<pre class="file" data-name="visiteurs.csv">nom,animal,distance,jours
+Ali,herbivore,20,3
+Béa,carnivore,300,10
+Chen,herbivore,50,2.5
+Dana,reptile volant,250,30
+Éli,herbivore,5,0.5
+Fay,carnivore,1000,14
 </pre>
 <p><strong>CSV</strong> vient de l'anglais <em>comma-separated values</em>, « valeurs séparées par des virgules ». C'est du texte ordinaire : un enregistrement par ligne, et la première ligne nomme les colonnes. Tous les tableurs peuvent l'enregistrer et l'ouvrir. Comme en Python, les nombres décimaux s'y écrivent avec un point : 2.5.</p>
 <h2>Avec le module csv</h2>
 <pre class="py run" data-name="module csv">import csv
 
 # Cette partie ne fait que créer le fichier d'exemple. Avec un vrai fichier, enlève-la.
-with open("equipage.csv", "w", encoding="utf-8") as fichier:
-    fichier.write("nom,lieu,annee,jours\nAli,Terre,1889,3\nBéa,autre planète,3000,10\nChen,Terre,1969,2.5\n"
-                  "Dana,station spatiale,2500,30\nÉli,Terre,65,0.5\nFay,autre planète,5000,14\n")
+with open("visiteurs.csv", "w", encoding="utf-8") as fichier:
+    fichier.write("nom,animal,distance,jours\nAli,herbivore,20,3\nBéa,carnivore,300,10\nChen,herbivore,50,2.5\n"
+                  "Dana,reptile volant,250,30\nÉli,herbivore,5,0.5\nFay,carnivore,1000,14\n")
 
-with open("equipage.csv", newline="", encoding="utf-8") as fichier:
+with open("visiteurs.csv", newline="", encoding="utf-8") as fichier:
     lignes = list(csv.DictReader(fichier))
 
 print(lignes[0])
@@ -55,7 +55,7 @@ for ligne in lignes:
 print(f"Séjour moyen : {total / len(lignes):.1f} jours")
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">{'nom': 'Ali', 'lieu': 'Terre', 'annee': '1889', 'jours': '3'}
+<pre class="out">{'nom': 'Ali', 'animal': 'herbivore', 'distance': '20', 'jours': '3'}
 Séjour moyen : 10.0 jours
 </pre>
 </details>
@@ -64,18 +64,18 @@ Séjour moyen : 10.0 jours
 <p><strong>pandas</strong> est un <strong>paquet</strong> (<em>package</em>) : un module qui ne vient pas avec Python. Des scientifiques, des banques et des journalistes s'en servent pour travailler avec des tableaux de données. Installe-le une seule fois dans PyCharm : ouvre le panneau <strong>Python Packages</strong>, cherche <code>pandas</code>, puis clique sur <strong>Install</strong>.</p>
 <pre class="py ide" data-name="avec_pandas.py">import pandas
 
-donnees = pandas.read_csv("equipage.csv")
+donnees = pandas.read_csv("visiteurs.csv")
 print(donnees)                                      # tout le tableau (un DataFrame)
 print(donnees["jours"].mean())                      # une colonne (une Series) : la moyenne
-print(donnees["annee"].max())                       # le maximum
-print(donnees[donnees["lieu"] == "Terre"])          # les lignes qui correspondent
+print(donnees["distance"].max())                    # le maximum
+print(donnees[donnees["animal"] == "herbivore"])    # les lignes qui correspondent
 print(donnees[donnees["jours"] == donnees["jours"].max()])
-print(donnees["lieu"].value_counts())               # compte chaque valeur
+print(donnees["animal"].value_counts())             # compte chaque valeur
 
-terre = donnees[donnees["lieu"] == "Terre"]
-terre.to_csv("terre.csv", index=False)              # enregistre un nouveau fichier
+herbivores = donnees[donnees["animal"] == "herbivore"]
+herbivores.to_csv("herbivores.csv", index=False)    # enregistre un nouveau fichier
 </pre>
-<p><code>read_csv</code> veut dire « lire un CSV », <code>mean</code> veut dire « moyenne », et <code>value_counts</code> compte combien de fois chaque valeur apparaît. <code>donnees["lieu"] == "Terre"</code> donne True ou False pour chaque ligne. Quand tu mets cela dans <code>donnees[...]</code>, seules les lignes True restent.</p>
+<p><code>read_csv</code> veut dire « lire un CSV », <code>mean</code> veut dire « moyenne », et <code>value_counts</code> compte combien de fois chaque valeur apparaît. <code>donnees["animal"] == "herbivore"</code> donne True ou False pour chaque ligne. Quand tu mets cela dans <code>donnees[...]</code>, seules les lignes True restent.</p>
 <div class="note">
 <p><strong>Impossible d'installer des paquets à l'école?</strong></p>
 <p>Réponds à toutes les questions avec le module csv. Le raisonnement est le même, et tu écris les boucles toi-même.</p>
@@ -83,19 +83,19 @@ terre.to_csv("terre.csv", index=False)              # enregistre un nouveau fich
 <h2>Exercices</h2>
 <p>Utilise le fichier de ta classe.</p>
 <ol>
-<li>Quelle année est la plus loin dans le futur, et qui l'a choisie?</li>
-<li>Quel est le séjour moyen des personnes qui ont choisi une année après 2100? Et celui des autres?</li>
-<li>Combien de personnes ont choisi chaque genre de lieu? Compte avec un dictionnaire.</li>
+<li>Qui resterait le plus loin du tyrannosaure, et à quelle distance?</li>
+<li>Quel est le séjour moyen des personnes qui resteraient à plus de 100 mètres? Et celui des autres?</li>
+<li>Combien de personnes ont choisi chaque genre d'animal? Compte avec un dictionnaire.</li>
 <li>Écris un nouveau fichier CSV qui contient seulement les personnes qui resteraient moins de 7 jours.</li>
 <li>Convertis les séjours en heures, et ajoute-les dans une nouvelle colonne.</li>
-<li><strong>Les données ouvertes.</strong> Le Docteur lit les données de tous les siècles. Lis un peu des nôtres : trouve un fichier CSV sur l'environnement ou la santé dans le <a href="https://data.ontario.ca/fr/">Catalogue de données de l'Ontario</a> ou sur le site de données ouvertes de ta ville. Pose-lui une question intéressante.</li>
+<li><strong>Les données ouvertes.</strong> Les scientifiques du parc travaillent avec des données toute la journée. Lis de vraies données : trouve un fichier CSV sur l'environnement ou la santé dans le <a href="https://data.ontario.ca/fr/">Catalogue de données de l'Ontario</a> ou sur le site de données ouvertes de ta ville. Pose-lui une question intéressante.</li>
 </ol>
 <div class="note">
 <p><strong>Des gens dont c'est le métier</strong></p>
 <p>Une ou un <strong>analyste de données</strong> nettoie des tableaux et répond aux questions d'une organisation. Une ou un <strong>scientifique des données</strong> construit des modèles qui prédisent, comme les modèles du climat qui annoncent les inondations. Une ou un <strong>journaliste de données</strong> trouve des histoires dans les données publiques. Compare deux de ces métiers : à quoi ressemble une journée de travail, et lequel choisirais-tu?</p>
 </div>
 <h2>Billet de sortie</h2>
-<p>Dans le fichier d'exemple, les personnes qui ont choisi une année très loin dans le futur prévoient aussi de longs séjours. Est-ce la preuve que le futur est plus agréable à visiter que le passé? Qu'est-ce qui pourrait expliquer cela autrement?</p>
+<p>Dans le fichier d'exemple, les personnes qui resteraient loin du tyrannosaure prévoient aussi de longs séjours. Est-ce la preuve que les personnes prudentes aiment plus le parc? Qu'est-ce qui pourrait expliquer cela autrement?</p>
 <details>
 <summary>Pourquoi ne pas simplement utiliser un tableur?</summary>
 <p>Pour six lignes, c'est ce qu'il faut faire. Le code gagne quand il y a un million de lignes, quand on refait le travail chaque semaine, ou quand la réponse sert à un autre programme.</p>
@@ -110,8 +110,8 @@ terre.to_csv("terre.csv", index=False)              # enregistre un nouveau fich
 <p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
 </section>
 <section class="quest">
-<h2>Quête secondaire : Doctor Who</h2>
-<p>Crée un fichier CSV de cinq planètes, avec un nom, l'année d'une visite et un indice de danger sur 10. Utilise pandas pour trouver la plus dangereuse, et le danger moyen.</p>
+<h2>Quête secondaire : Le Parc jurassique</h2>
+<p>Crée un fichier CSV de cinq dinosaures, avec un nom, une longueur en mètres et un indice de danger sur 10. Utilise pandas pour trouver le plus dangereux, et le danger moyen.</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">

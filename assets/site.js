@@ -18,6 +18,7 @@ const T = EN ? {
   other: "Français", otherTitle: "Lire cette page en français",
   day: "Day", unit: "Unit", sep: ": ", pyDay: (a, b) => `Python day ${a} of ${b}`,
   finished: "I finished this day", back: "Back: ", next: "Next: ", work: "Work period", test: "Test", carry: "Carry on: Day ",
+  days: (a, b) => `Days ${a} to ${b}`, doneOf: (a, b) => `Days finished: ${a} of ${b}`,
   copy: "Copy", copied: "Copied", select: "Select and press Ctrl+C", run: "Run", reset: "Reset", stop: "Stop", stopped: "Stopped.",
   code: "Python code", answer: "Type your answer and press Enter", enter: "Enter", ide: "Run this one in PyCharm",
   flood: "Stopped: the program printed too much. Is there a loop that never ends?",
@@ -32,6 +33,7 @@ const T = EN ? {
   other: "English", otherTitle: "Read this page in English",
   day: "Jour", unit: "Unité", sep: " : ", pyDay: (a, b) => `Jour Python ${a} de ${b}`,
   finished: "J'ai terminé ce jour", back: "Précédent : ", next: "Suivant : ", work: "Période de travail", test: "Test", carry: "Continuer : jour ",
+  days: (a, b) => `Jours ${a} à ${b}`, doneOf: (a, b) => `Jours terminés : ${a} sur ${b}`,
   copy: "Copier", copied: "Copié", select: "Sélectionne, puis Ctrl+C", run: "Exécuter", reset: "Réinitialiser", stop: "Arrêter", stopped: "Arrêté.",
   code: "Code Python", answer: "Tape ta réponse et appuie sur Entrée", enter: "Entrée", ide: "À exécuter dans PyCharm",
   flood: "Arrêté : le programme a affiché trop de texte. Y a-t-il une boucle qui ne finit jamais?",
@@ -69,9 +71,9 @@ const links = inCourse
      ["playground.html", T.playground], ["outline.html", T.outline]]
   : teacher ? [] : [["ics3u/index.html", "ICS3U"]];
 const here = location.pathname.split("/").pop() || "index.html";
-bar.innerHTML = `<div class="wrap"><a class="home" href="${root}index.html"></a>` +
+bar.innerHTML = `<div class="wrap"><a class="home" href="${root}index.html"></a><span class="links">` +
   links.map(([h, t]) => `<a href="${h}"${h === here && inCourse ? ' aria-current="page"' : ""}>${t}</a>`).join("") +
-  `<a class="lang" lang="${EN ? "fr" : "en"}"></a></div>`;
+  `</span><a class="lang" lang="${EN ? "fr" : "en"}"></a></div>`;
 $(".home", bar).textContent = teacher ? T.teacher : SITE_NAME;
 document.body.prepend(bar);
 
@@ -119,24 +121,34 @@ if (course && n) {
   $("article").append(pager);
 }
 
-/* ---------- course home page ---------- */
-if (course && $("#chips")) {
+/* ---------- course home page ----------
+   One round picture for each unit at the top, then one card for each unit.
+   A unit's picture is the file assets/img/art-<theme>.svg, where <theme>
+   is the unit's "theme" word in course.en.js and course.fr.js.          */
+if (course && $("#units")) {
   const last = Number(store.get("ics3u-last")) || 0;      // the lesson this student opened most recently
-  const pin = k => `<a href="day-${pad(k)}.html" title="${T.day} ${k}${T.sep}${course.days[k - 1].title}" class="${
-    (store.get("ics3u-done-" + k) ? "finished " : "") + (k === last ? "here" : "")}">${k}</a>`;
   const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
-  $("#chips").innerHTML = course.units.map(u => {
-    const all = range(u.from, u.to), cols = Math.ceil(all.length / 2);
-    return `<div class="chip" data-world="${u.theme}" style="--cols:${cols}"><div class="pins up">${all.slice(0, cols).map(pin).join("")}</div>
-      <div class="body"><b>${u.title}</b><span>${T.unit} ${u.n} · ${u.world}</span></div>
-      <div class="pins down">${all.slice(cols).map(pin).join("")}</div></div>`;
+  const art = (u, size) => `<img src="${base}assets/img/art-${u.theme}.svg" alt="" width="${size}" height="${size}">`;
+  $("#worlds").innerHTML = course.units.map(u =>
+    `<a href="#unit-${u.n}" data-world="${u.theme}" title="${T.unit} ${u.n}${T.sep}${u.title}">${art(u, 108)}<b>${T.unit} ${u.n}</b><span>${u.world}</span></a>`).join("");
+  $("#units").innerHTML = course.units.map(u => {
+    const all = range(u.from, u.to), done = all.filter(k => store.get("ics3u-done-" + k)).length;
+    return `<section class="unit" id="unit-${u.n}" data-world="${u.theme}">
+      <header class="unit-head"><div>
+        <p class="kicker">${T.unit} ${u.n} · ${u.world}</p>
+        <h2>${u.title}</h2>
+        <p class="tag">${u.tag}</p>
+        <p class="range">${T.days(u.from, u.to)}</p>
+      </div>${art(u, 200)}</header>
+      <div class="unit-body"><p class="about">${u.about}</p>${
+        done ? `<p class="progress" style="--done:${done / all.length}">${T.doneOf(done, all.length)}</p>` : ""}<ol class="days">${
+        all.map(k => {
+          const d = course.days[k - 1];
+          const note = { work: T.work, test: T.test }[d.type] || "";
+          const state = (store.get("ics3u-done-" + k) ? " finished" : "") + (k === last ? " here" : "");
+          return `<li class="${d.type}${state}"><a href="day-${pad(k)}.html"><span class="d">${k}</span><span class="t">${d.title}</span><span class="m">${note}</span></a></li>`;
+        }).join("")}</ol></div></section>`;
   }).join("");
-  $("#units").innerHTML = course.units.map(u => `<section class="unit" id="unit-${u.n}" data-world="${u.theme}"><h2>${T.unit} ${u.n}${T.sep}${u.title}</h2><p class="world">${u.world}${T.sep}${u.tag}</p><p>${u.about}</p><ol class="days">${
-    range(u.from, u.to).map(k => {
-      const d = course.days[k - 1];
-      const note = { work: T.work, test: T.test }[d.type] || "";
-      return `<li class="${d.type}"><a href="day-${pad(k)}.html"><span class="d">${k}</span><span class="t">${d.title}</span><span class="m">${note}</span></a></li>`;
-    }).join("")}</ol></section>`).join("");
   if (last) {
     const a = make("a", "btn", `${T.carry}${last}, ${course.days[last - 1].title}`);
     a.href = `day-${pad(last)}.html`;

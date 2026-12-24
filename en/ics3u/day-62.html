@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 62: Your first window with Tkinter: the TARDIS console</title>
-<meta name="description" content="Day 62: Your first window with Tkinter: the TARDIS console">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
+<title>Day 62: Your first window with Tkinter: a control room panel</title>
+<meta name="description" content="Day 62: Your first window with Tkinter: a control room panel">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Saira+Stencil+One&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
-<body data-root="../" data-base="../../" data-day="62" data-world="who">
+<body data-root="../" data-base="../../" data-day="62" data-world="jurassic">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Day 62</p>
-<h1>Your first window with Tkinter: the TARDIS console</h1>
-<p class="lore">Every button on the TARDIS console does something. Today you build your first console.</p>
+<h1>Your first window with Tkinter: a control room panel</h1>
+<p class="lore">Every screen in the control room is a window full of buttons. Today you build your first one.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -27,26 +27,26 @@
 </section>
 
 <h2>Warm-up</h2>
-<p>The console of the TARDIS is covered with buttons, levers and dials, and nobody but the Doctor knows what they do. Open any app. Name every kind of thing you can click, type in or slide. These are called <strong>widgets</strong>. How does the app tell you what each one does?</p>
+<p>The screens of the control room are covered with buttons, boxes and sliders, and only the person who programmed them knows what they all do. Open any app. Name every kind of thing you can click, type in or slide. These are called <strong>widgets</strong>. How does the app tell you what each one does?</p>
 <h2>A window</h2>
 <p>Until now, your programs talked to the user with text in the Run panel. A <strong>graphical user interface</strong> (GUI) is a window with buttons and boxes. <strong>Tkinter</strong> is the module that comes with Python for building one. In code, its name is written <code>tkinter</code>, in small letters.</p>
 <pre class="py ide" data-name="hello_window.py">from tkinter import Tk, Label, Button, Entry
 
 def greet():
     name = name_entry.get()
-    message.config(text=f"Welcome aboard, {name}!")
+    message.config(text=f"Welcome to the park, {name}!")
 
 window = Tk()
-window.title("TARDIS console")
+window.title("Visitor centre")
 window.config(padx=40, pady=30)
 
-message = Label(window, text="Who is travelling today?", font=("Arial", 18))
+message = Label(window, text="Who is visiting today?", font=("Arial", 18))
 message.pack()
 
 name_entry = Entry(window, width=20)
 name_entry.pack()
 
-button = Button(window, text="Come aboard", command=greet)
+button = Button(window, text="Open the gate", command=greet)
 button.pack()
 
 window.mainloop()
@@ -109,34 +109,34 @@ window.mainloop()
 </table></div>
 <h2>Behind the scenes: *args and **kwargs</h2>
 <p>How can <code>Label</code> accept so many optional arguments? A star collects any number of them:</p>
-<pre class="py run">def total_years(*trips):
-    print(type(trips))
-    return sum(trips)
+<pre class="py run">def total_visitors(*tours):
+    print(type(tours))
+    return sum(tours)
 
 def describe(**details):
     for key, value in details.items():
         print(key, "=", value)
 
-print(total_years(3, 5, 8, 13))
-describe(text="Allons-y", width=20)
+print(total_visitors(3, 5, 8, 13))
+describe(text="Gate open", width=20)
 </pre>
 <details class="result"><summary>Show the output</summary>
 <pre class="out">&lt;class 'tuple'&gt;
 29
-text = Allons-y
+text = Gate open
 width = 20
 </pre>
 </details>
 <p><code>*</code> gives you a tuple, and <code>**</code> gives you a dictionary. This is how <code>Label(window, text=..., font=...)</code> accepts whichever options you choose to give.</p>
 <h2>Practice</h2>
-<p><strong>1. Regeneration counter.</strong> A label that shows 0, a button <strong>Regenerate</strong> that adds 1, and one that resets. Which variable has to live outside of the function?</p>
+<p><strong>1. Hatchery counter.</strong> The hatchery is the room where the eggs hatch. Make a label that shows 0, a button <strong>Egg hatched</strong> that adds 1, and one that resets. Which variable has to live outside of the function?</p>
 <details>
 <summary>Hint</summary>
 <p>A function cannot change a normal outside variable without <code>global</code>. Here are two clean ways: read the number from the label itself with <code>int(label.cget("text"))</code>, or make the whole window a class with <code>self.count</code>.</p>
 </details>
-<p><strong>2. Random destination.</strong> A button that picks a place from a list and a year from 1 to 5000 at random, and shows both in large type.</p>
-<p><strong>3. Sonic colour mixer.</strong> Three <code>Scale</code> widgets from 0 to 255 change the background colour of the window, to choose the light of your sonic screwdriver. You need Day 6: <code>f"#{r:02x}{g:02x}{b:02x}"</code>.</p>
-<p><strong>4. Fix a bad console.</strong> This one works out the fuel for a trip: a distance times the fuel for each light-year. It works, but it is unpleasant to use. Copy it, run it, and list five problems. Then fix them.</p>
+<p><strong>2. Surprise tour.</strong> A button that picks a paddock from a list and a tour vehicle from 1 to 12 at random, and shows both in large type. (A paddock is the fenced area where an animal lives.)</p>
+<p><strong>3. Warning light mixer.</strong> Three <code>Scale</code> widgets from 0 to 255 change the background colour of the window, to choose the colour of the warning lights on the fences. You need Day 6: <code>f"#{r:02x}{g:02x}{b:02x}"</code>.</p>
+<p><strong>4. Fix a bad panel.</strong> This one works out the food for a paddock: a number of animals times the kilograms that each one eats in a day. It works, but it is unpleasant to use. Copy it, run it, and list five problems. Then fix them.</p>
 <pre class="py ide" data-name="bad_interface.py">from tkinter import Tk, Label, Button, Entry
 
 def go():
@@ -161,15 +161,15 @@ w.mainloop()
 <section class="handin">
 <h2>Hand in today</h2>
 <p>One of your practice windows: the code and a screenshot.</p>
-<pre class="py run" data-name="My hand-in" data-save="day-62"># Day 62: Your first window with Tkinter: the TARDIS console
+<pre class="py run" data-name="My hand-in" data-save="day-62"># Day 62: Your first window with Tkinter: a control room panel
 # Name: 
 
 </pre>
 <p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
 </section>
 <section class="quest">
-<h2>Side quest: Doctor Who</h2>
-<p>Build a console with one label and three buttons: Past, Future and Home. Each button changes the label to say where you are going.</p>
+<h2>Side quest: Jurassic Park</h2>
+<p>Build a panel for the main gate, with one label and three buttons: Open, Close and Lock. Each button changes the label to say what the gate is doing.</p>
 <p class="small">Optional. It uses only what you have learned so far.</p>
 </section>
 <section class="new">
