@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 34: Scope, constants and a guessing game</title>
+<meta name="description" content="Day 34: Scope, constants and a guessing game">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Archivo+Narrow:wght@700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-day="34" data-world="wars">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 34</p>
+<h1>Scope, constants and a guessing game</h1>
+<p class="lore">What happens on Dagobah stays on Dagobah. A variable made inside a function stays inside it too.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Tell local variables from global ones</li>
+<li>Return a new value, not change a global one</li>
+<li>Use constants for values that never change</li>
+</ul>
+</section>
+<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+
+<h2>Warm-up</h2>
+<p>Decide what this prints, and argue about it with a partner before you run it.</p>
+<pre class="py run">lives = 3
+
+def lose_life():
+    lives = 2
+    print("inside:", lives)
+
+lose_life()
+print("outside:", lives)
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">inside: 2
+outside: 3
+</pre>
+</details>
+<h2>Scope</h2>
+<p><strong>Scope</strong> is the part of a program where a name exists.</p>
+<ul>
+<li>A variable created inside a function is <strong>local</strong>. It exists only while the function runs, and nobody outside can see it.</li>
+<li>A variable created outside all functions is <strong>global</strong>. Every function can read it.</li>
+</ul>
+<p>In the warm-up, <code>lives = 2</code> made a brand-new local variable that happens to have the same name.</p>
+<pre class="py run">def make_potion():
+    strength = 10
+    print(strength)
+
+make_potion()
+print(strength)
+</pre>
+<p>Loops and <code>if</code> blocks do not create a scope in Python. Only functions (and classes and modules) do.</p>
+<h2>Changing a global: the wrong way and the right way</h2>
+<p>There is a keyword, <code>global</code>, that lets a function change a global variable. It works, but in a long program you can no longer tell who changed what. Pass the value in and return the new one instead:</p>
+<pre class="py run">def lose_life(lives):
+    return lives - 1
+
+lives = 3
+lives = lose_life(lives)
+print(lives)
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">2
+</pre>
+</details>
+<h2>Constants</h2>
+<p>Global <strong>constants</strong> are fine, because they never change. Write them in capitals at the top of the program: <code>EASY_TURNS = 10</code>. If you want to change the difficulty, you change one line.</p>
+<div class="project">
+<h3>Today's project: guess the number</h3>
+<p>The computer thinks of a number from 1 to 100. The player chooses easy (10 guesses) or hard (5 guesses). After each guess, the game says "too high" or "too low".</p>
+</div>
+<p>Requirements:</p>
+<ul>
+<li>constants for the number of guesses</li>
+<li>a function <code>set_difficulty()</code> that returns the number of turns</li>
+<li>a function <code>check(guess, answer, turns)</code> that prints a hint and returns the turns that are left</li>
+<li>no use of <code>global</code></li>
+</ul>
+<p><strong>Test it</strong> by printing the answer at first. Remove that line when you finish.</p>
+<p><strong>Level up: turn it around.</strong> You think of a number, and the computer guesses it. If it always guesses the middle of what is left, how many guesses does it need, at most, for 1 to 100? This method is called <strong>binary search</strong>.</p>
+<h2>Exit ticket</h2>
+<p>Why is a function that uses only its parameters and <code>return</code> easier to test than one that uses <code>global</code>?</p>
+<details>
+<summary>Can a function read a global variable without the global keyword?</summary>
+<p>Yes. You only need the keyword to assign a new value to it.</p>
+</details>
+<section class="quest">
+<h2>Side quest: Star Wars</h2>
+<p>Change the guessing game. The player is a pilot looking for the right docking bay, numbered 1 to 94. Keep the largest number of tries allowed in a constant.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>scope</dt><dd>The part of a program where a variable can be used.</dd></div>
+<div><dt>local variable</dt><dd>A variable made inside a function. It exists only while that function runs.</dd></div>
+<div><dt>global variable</dt><dd>A variable made outside every function. Every function can read it.</dd></div>
+<div><dt><code>global</code></dt><dd>A keyword that lets a function change a global variable. It is better to pass values in and return them.</dd></div>
+<div><dt>constant</dt><dd>A global value that never changes, with its name in capitals, such as <code>MAX_TRIES = 7</code>.</dd></div>
+<div><dt>binary search</dt><dd>Finding a number by halving the range with every guess.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>20 min</b> Lesson</li>
+<li><b>35 min</b> Project</li>
+<li><b>10 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#A1">A1.1</a>, <a href="outline.html#A3">A3.2</a>, <a href="outline.html#A4">A4.2</a>, <a href="outline.html#B3">B3.1</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../assets/course.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

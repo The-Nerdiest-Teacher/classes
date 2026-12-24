@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 65: One template, a hundred letters</title>
+<meta name="description" content="Day 65: One template, a hundred letters">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-day="65" data-world="who">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 65</p>
+<h1>One template, a hundred letters</h1>
+<p class="lore">The Doctor's psychic paper shows each reader what they need to see. A template does the same for a hundred readers.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Use several files in one program</li>
+<li>Replace part of a string</li>
+<li>Organize a project in folders</li>
+</ul>
+</section>
+
+<h2>Warm-up</h2>
+<p>The office has to send 120 letters, the same except for a name and a date. How long would it take by hand? What are the input, process and output of a program that does it?</p>
+<h2>Tools</h2>
+<pre class="py run">template = "Dear [name],\nYou are invited to our play."
+letter = template.replace("[name]", "Ms. Okafor")
+print(letter)
+print("---")
+print(template)
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">Dear Ms. Okafor,
+You are invited to our play.
+---
+Dear [name],
+You are invited to our play.
+</pre>
+</details>
+<p><code>replace()</code> returns a <strong>new</strong> string. The old one is not changed, because strings, like tuples, cannot be changed.</p>
+<div class="project">
+<h3>Today's project: letter maker</h3>
+<p>Read a template and a list of names. Write one finished letter for each person.</p>
+</div>
+<p>Set up these folders:</p>
+<pre class="out">letter_maker/
+    main.py
+    input/
+        template.txt
+        names.txt
+    output/
+</pre>
+<pre class="file" data-name="input/template.txt">Dear [name],
+
+You are invited to the Grade 11 coding showcase on [date].
+Come and play the games our class has made.
+
+Sincerely,
+[sender]
+</pre>
+<pre class="file" data-name="input/names.txt">Ms. Okafor
+Mr. Tremblay
+Coach Li
+</pre>
+<p>Your program makes <code>output/letter_for_Ms. Okafor.txt</code>, and so on.</p>
+<p>Steps:</p>
+<ol>
+<li>Read the template into a string.</li>
+<li>Read the names into a list, with no <code>\n</code> at the ends.</li>
+<li>Loop over the names. Replace the placeholders, and write a new file.</li>
+</ol>
+<p><strong>Must handle:</strong> empty lines in <code>names.txt</code>, a missing template, and the date and sender asked for only once.</p>
+<p><strong>Level up</strong></p>
+<ul>
+<li>Put the details for each person in a second column, such as <code>Ms. Okafor;Room 204</code>, and use a placeholder for it.</li>
+<li>Create the <code>output</code> folder if it is missing. Look up <code>os.makedirs</code>.</li>
+<li>Print a summary: "3 letters written, 1 empty line skipped".</li>
+</ul>
+<div class="note">
+<p><strong>Use this power kindly</strong></p>
+<p>The same few lines could send thousands of unwanted messages. Bulk emails without consent are illegal in Canada under the anti-spam law (CASL). This program writes files on your own computer, and sends nothing.</p>
+</div>
+<h2>Exit ticket</h2>
+<p>What goes wrong if you forget <code>strip()</code> on the names?</p>
+<details>
+<summary>Why does template.replace("[name]", name) on a line by itself seem to do nothing?</summary>
+<p>It makes a new string and throws it away. You have to store the result.</p>
+</details>
+<section class="quest">
+<h2>Side quest: Doctor Who</h2>
+<p>Write a template invitation that contains [name] and [planet]. Make a list of five travelling companions and their home planets. Produce one invitation file for each of them.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>template</dt><dd>A text with marked gaps, such as <code>[name]</code>, to be filled in later.</dd></div>
+<div><dt><code>.replace(old, new)</code></dt><dd>A string method that gives a copy with every <code>old</code> changed to <code>new</code>.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>15 min</b> Lesson</li>
+<li><b>45 min</b> Project</li>
+<li><b>5 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#A2">A2.3</a>, <a href="outline.html#A3">A3.1</a>, <a href="outline.html#B2">B2.1</a>, <a href="outline.html#C2">C2.1</a>, <a href="outline.html#C3">C3.2</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../assets/course.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

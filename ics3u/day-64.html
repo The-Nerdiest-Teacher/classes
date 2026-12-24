@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 64: Reading and writing files</title>
+<meta name="description" content="Day 64: Reading and writing files">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-day="64" data-world="who">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 64</p>
+<h1>Reading and writing files</h1>
+<p class="lore">A file is a small time machine. What your program writes today, it can read next week.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Open, read, write and append to a text file</li>
+<li>Explain relative and absolute paths</li>
+<li>Keep a high score between runs</li>
+</ul>
+</section>
+
+<h2>Warm-up</h2>
+<p>Close Snake and open it again. What happened to your high score? Which part of the computer was holding it, and where would it have to go to survive?</p>
+<h2>Open, use, close</h2>
+<pre class="py run">with open("notes.txt", "w") as file:       # w = write, erases what was there
+    file.write("Buy milk\n")
+    file.write("Finish ICS3U\n")
+
+with open("notes.txt", "a") as file:       # a = append, adds to the end
+    file.write("Sleep\n")
+
+with open("notes.txt") as file:            # no letter = read
+    contents = file.read()
+print(contents)
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">Buy milk
+Finish ICS3U
+Sleep
+</pre>
+</details>
+<p><code>open()</code> is a function that opens a file. It needs the name of the file, and a letter for the <strong>mode</strong>: what you plan to do with the file. <code>as file</code> gives the open file a name that you use inside the block. <code>file.write()</code> puts a string into the file, and <code>file.read()</code> gives back everything in the file as one string.</p>
+<p><code>with</code> closes the file for you when the block ends, even if there is an error. An open file can lose data or be locked for other programs.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Does</th>
+<th>If the file is missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"r"</code> (default)</td>
+<td>Reads</td>
+<td>FileNotFoundError</td>
+</tr>
+<tr>
+<td><code>"w"</code></td>
+<td>Writes, and <strong>erases what was there</strong></td>
+<td>Creates it</td>
+</tr>
+<tr>
+<td><code>"a"</code></td>
+<td>Adds to the end</td>
+<td>Creates it</td>
+</tr>
+</tbody>
+</table></div>
+<p>Files hold only <strong>text</strong>. Turn numbers into strings to write them, and back into <code>int</code> when you read. <code>\n</code> ends a line, because <code>write()</code> does not do it for you.</p>
+<h2>Line by line</h2>
+<pre class="py run">with open("names.txt", "w") as file:
+    file.write("Ali\nBea\nChen\n")
+
+with open("names.txt") as file:
+    lines = file.readlines()
+print(lines)
+
+names = []
+for line in lines:
+    names.append(line.strip())      # strip removes the \n
+print(names)
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">['Ali\n', 'Bea\n', 'Chen\n']
+['Ali', 'Bea', 'Chen']
+</pre>
+</details>
+<h2>Where is my file?</h2>
+<ul>
+<li>A <strong>relative path</strong> starts from the folder your program is in: <code>"notes.txt"</code>, <code>"data/names.txt"</code>. <code>..</code> means one folder up.</li>
+<li>An <strong>absolute path</strong> starts from the top of the drive: <code>"C:/Users/sam/Documents/ICS3U/notes.txt"</code>.</li>
+</ul>
+<p>Use relative paths. Your program will then still work on another computer. Python accepts <code>/</code> on Windows too.</p>
+<h2>If the file is not there</h2>
+<pre class="py run">def load_high_score():
+    """Return the saved high score, or 0 if there isn't one."""
+    try:
+        with open("high_score.txt") as file:
+            return int(file.read())
+    except FileNotFoundError:
+        return 0
+    except ValueError:
+        return 0
+
+print(load_high_score())
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">0
+</pre>
+</details>
+<h2>Practice</h2>
+<p>Do these in Thonny, so that you can see the files. (On this page, files vanish after each run.)</p>
+<p><strong>1. Diary.</strong> Ask for one sentence, and add it to <code>diary.txt</code>. Run it three times, then look at the file.</p>
+<p><strong>2. High score.</strong> Give your Snake or arcade game a high score that survives. Write it to the file only if it was beaten.</p>
+<p><strong>3. Line counter.</strong> Ask for a file name, and print the number of lines, words and characters. Handle a missing file.</p>
+<p><strong>4. Overlap.</strong> Make two files of numbers, one number on each line. Print the numbers that are in both.</p>
+<h2>Exit ticket</h2>
+<p>You open a file with <code>"w"</code> only to look at it. What just happened?</p>
+<details>
+<summary>Which hardware is involved when a program writes a file?</summary>
+<p>The CPU runs the instruction, the text waits in RAM, and the storage drive keeps it.</p>
+</details>
+<section class="quest">
+<h2>Side quest: Doctor Who</h2>
+<p>Keep a time traveller's log. Each time the program runs, ask where and when the TARDIS landed, and add one line to <code>log.txt</code>. Then print the whole log.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>file</dt><dd>Data with a name, kept in storage. It is still there after the program ends and the computer is turned off.</dd></div>
+<div><dt><code>open()</code></dt><dd>A function that opens a file. It needs the file's name, and a mode.</dd></div>
+<div><dt>mode</dt><dd>What you plan to do with the file: <code>"r"</code> reads, <code>"w"</code> writes over it, <code>"a"</code> adds to the end.</dd></div>
+<div><dt><code>with ... as file:</code></dt><dd>Opens the file, gives it the name <code>file</code> inside the block, and closes it when the block ends.</dd></div>
+<div><dt><code>.write()</code></dt><dd>Puts a string into the file. It does not add a new line, so end the string with <code>\n</code>.</dd></div>
+<div><dt><code>.read()</code></dt><dd>Gives the whole file as one string.</dd></div>
+<div><dt><code>.readlines()</code></dt><dd>Gives the file as a list, with one string for each line.</dd></div>
+<div><dt><code>.strip()</code></dt><dd>A string method that removes spaces and <code>\n</code> from both ends.</dd></div>
+<div><dt>relative path</dt><dd>Where a file is, starting from the folder that your program is in.</dd></div>
+<div><dt>absolute path</dt><dd>Where a file is, starting from the top of the drive.</dd></div>
+<div><dt>FileNotFoundError</dt><dd>The exception for opening a file that does not exist.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Hand in and warm-up</li>
+<li><b>25 min</b> Lesson</li>
+<li><b>35 min</b> Practice</li>
+<li><b>5 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#A2">A2.1</a>, <a href="outline.html#A3">A3.1</a>, <a href="outline.html#B3">B3.3</a>, <a href="outline.html#C1">C1.4</a>, <a href="outline.html#C2">C2.1</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../assets/course.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

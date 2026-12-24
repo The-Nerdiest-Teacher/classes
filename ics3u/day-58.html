@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 58: Pong, part 1: paddles and a ball</title>
+<meta name="description" content="Day 58: Pong, part 1: paddles and a ball">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-day="58" data-world="arcade">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 58</p>
+<h1>Pong, part 1: paddles and a ball</h1>
+<p class="lore">Pong, 1972: two paddles, one ball, and the start of the video game industry.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Plan the classes for a game yourself</li>
+<li>Give one class different starting values</li>
+<li>Move an object diagonally</li>
+</ul>
+</section>
+
+<h2>Plan</h2>
+<p>Pong came out in 1972 and was one of the first video games to become a hit. Two paddles, a ball and a score.</p>
+<p>With a partner, list the problems and the classes, as you did for Snake. For each class, write "is a" or "has a" turtle.</p>
+<h2>Paddles</h2>
+<p>One class, two objects. The starting position is an argument.</p>
+<pre class="py ide" data-name="paddle.py">from turtle import Turtle
+
+
+class Paddle(Turtle):
+    def __init__(self, position):
+        super().__init__()
+        self.shape("square")
+        self.color("white")
+        self.shapesize(stretch_wid=5, stretch_len=1)    # 100 high, 20 wide
+        self.penup()
+        self.goto(position)
+
+    def go_up(self):
+        self.goto(self.xcor(), self.ycor() + 20)
+
+    def go_down(self):
+        self.goto(self.xcor(), self.ycor() - 20)
+</pre>
+<pre class="py ide" data-name="main.py">from turtle import Screen
+import time
+from paddle import Paddle
+
+screen = Screen()
+screen.setup(width=800, height=600)
+screen.bgcolor("black")
+screen.title("Pong")
+screen.tracer(0)
+
+right_paddle = Paddle((350, 0))
+left_paddle = Paddle((-350, 0))
+
+screen.listen()
+screen.onkeypress(right_paddle.go_up, "Up")
+screen.onkeypress(right_paddle.go_down, "Down")
+screen.onkeypress(left_paddle.go_up, "w")
+screen.onkeypress(left_paddle.go_down, "s")
+
+game_is_on = True
+while game_is_on:
+    time.sleep(0.03)
+    screen.update()
+
+screen.exitonclick()
+</pre>
+<p>Run it, and move both paddles before you go on.</p>
+<h2>The ball</h2>
+<p>The ball moves a little in x and a little in y on every frame. Keep those two numbers as attributes. To <strong>bounce</strong>, change the sign of one.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Hits</th>
+<th>Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top or bottom wall</td>
+<td><code>y_move *= -1</code></td>
+</tr>
+<tr>
+<td>A paddle</td>
+<td><code>x_move *= -1</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Write the class <code>Ball</code> in <code>ball.py</code>:</p>
+<ul>
+<li>It inherits from <code>Turtle</code>. It is a white circle with the pen up.</li>
+<li>It has the attributes <code>x_move</code> and <code>y_move</code>, which both start at 5.</li>
+<li><code>move()</code> goes to a new position.</li>
+<li><code>bounce_y()</code> and <code>bounce_x()</code> change the sign.</li>
+</ul>
+<p>Then, in the game loop, call <code>ball.move()</code>. If <code>ball.ycor()</code> is over 280 or under -280, call <code>ball.bounce_y()</code>.</p>
+<p><strong>Stop when</strong> the ball bounces off the top and bottom, and then flies off the side. Paddle hits and scoring come tomorrow.</p>
+<h2>Extra time</h2>
+<ul>
+<li>Stop the paddles from leaving the screen.</li>
+<li>Draw a dashed line down the middle. You did this on Day 48.</li>
+</ul>
+<details>
+<summary>Why keep x_move and y_move as attributes, and not type 5 inside move()?</summary>
+<p>The ball needs to remember which way it is going between frames, and a bounce has to be able to change it.</p>
+</details>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt><code>.onkeypress()</code></dt><dd>Like <code>.onkey()</code>, but it keeps firing while the key is held down.</dd></div>
+<div><dt><code>.xcor()</code>, <code>.ycor()</code></dt><dd>Give the turtle's x and y position.</dd></div>
+<div><dt>bounce</dt><dd>Reversing one direction of movement. The ball keeps its x speed and flips its y speed, or the other way round.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Plan</li>
+<li><b>15 min</b> Lesson</li>
+<li><b>45 min</b> Build</li>
+<li><b>5 min</b> Save</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#A3">A3.2</a>, <a href="outline.html#B1">B1.1</a>, <a href="outline.html#B2">B2.3</a>, <a href="outline.html#B2">B2.4</a>, <a href="outline.html#B3">B3.2</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../assets/course.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 60: The crossing game: a capstone</title>
+<meta name="description" content="Day 60: The crossing game: a capstone">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-day="60" data-world="arcade">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 60</p>
+<h1>The crossing game: a capstone</h1>
+<p class="lore">Why did the turtle cross the road? In 1981 it was a frog, and the game was Frogger.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Work from a specification with no step-by-step help</li>
+<li>Create and remove many moving objects</li>
+<li>Estimate how long your own work takes</li>
+</ul>
+</section>
+
+<h2>The specification</h2>
+<p>A turtle has to cross a busy road.</p>
+<ol>
+<li>The player moves the turtle <strong>up</strong> only, with the Up arrow.</li>
+<li>Cars appear at random heights on the right side and drive left.</li>
+<li>When the turtle reaches the top, it goes back to the bottom, the <strong>level</strong> goes up, and the cars get faster.</li>
+<li>When a car hits the turtle, the game stops and shows "GAME OVER".</li>
+<li>The current level is shown in the top-left corner.</li>
+</ol>
+<p>This is the core of <a href="assignment-6.html">Assignment 6: Arcade game</a>. You may build this game, or use the same skills to design another. Read the assignment now.</p>
+<h2>Plan (20 minutes)</h2>
+<ol>
+<li>Draw a UML diagram for each class. Most people have <code>Player</code>, <code>CarManager</code>, <code>Scoreboard</code>.</li>
+<li>For each class, decide: is it a turtle, or does it have turtles?</li>
+<li>Write your list of small tasks in order.</li>
+<li>Put a time beside each task. Later, write the real time beside it. Nearly everyone guesses too low, and so do professionals.</li>
+</ol>
+<p>Show your plan to your teacher before you code.</p>
+<h2>Tricky parts</h2>
+<p><strong>Not too many cars.</strong> If you create one car in each frame, the road is full after two seconds. Roll a die, and only add a car on a 1:</p>
+<pre class="py">def create_car(self):
+    if random.randint(1, 6) == 1:
+        # build a car and append it to self.cars
+</pre>
+<p><strong>Hitting a car.</strong> The car is stretched to 40 wide and 20 high. <code>distance()</code> under 20 is a fair test.</p>
+<p><strong>Cars that have left.</strong> They stay in the list forever and slow the game down. Remove them, but <strong>never remove items from a list while you loop over it</strong>. Loop over a copy, <code>for car in self.cars[:]</code>, or reuse the car by sending it back to the right side.</p>
+<figure>
+<img src="../assets/img/crossing.png" alt="A black turtle at the bottom of a white window, with coloured cars driving across and the level in the corner" width="400">
+<figcaption>The core of the game. Yours should look better.</figcaption>
+</figure>
+
+<h2>By the end of today</h2>
+<p>You should have a turtle that moves up and cars that drive. You have two work periods for the rest.</p>
+<details>
+<summary>What happens if you remove items from a list while looping over it?</summary>
+<p>The rest of the list shifts left, so the loop skips the item after each one you removed.</p>
+</details>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Read the specification</li>
+<li><b>20 min</b> Plan</li>
+<li><b>40 min</b> Build</li>
+<li><b>5 min</b> Check in</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#B1">B1.1</a>, <a href="outline.html#B2">B2.1</a>, <a href="outline.html#B2">B2.2</a>, <a href="outline.html#B2">B2.4</a>, <a href="outline.html#A3">A3.2</a>, <a href="outline.html#A1">A1.6</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../assets/course.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

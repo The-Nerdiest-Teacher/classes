@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 28: Functions with inputs</title>
+<meta name="description" content="Day 28: Functions with inputs">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Archivo+Narrow:wght@700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-day="28" data-world="wars">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 28</p>
+<h1>Functions with inputs</h1>
+<p class="lore">A lightsaber works for any Jedi who picks it up. A function with parameters works for any value you hand it.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Pass information into a function</li>
+<li>Tell a parameter from an argument</li>
+<li>Use positional and keyword arguments</li>
+</ul>
+</section>
+<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+
+<h2>Warm-up</h2>
+<p>Here are three functions. What is the problem, and what would you like to be able to write?</p>
+<pre class="py">def greet_ali():
+    print("Hello, Ali!")
+
+def greet_bea():
+    print("Hello, Bea!")
+
+def greet_chen():
+    print("Hello, Chen!")
+</pre>
+<h2>Parameters</h2>
+<pre class="py run">def greet(name):
+    print(f"Hello, {name}!")
+    print("How are you today?")
+
+greet("Ali")
+greet("Bea")
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">Hello, Ali!
+How are you today?
+Hello, Bea!
+How are you today?
+</pre>
+</details>
+<ul>
+<li><code>name</code> is the <strong>parameter</strong>: a variable that waits for a value.</li>
+<li><code>"Ali"</code> is the <strong>argument</strong>: the value you send in this time.</li>
+</ul>
+<p>A function can have several parameters:</p>
+<pre class="py run">def greet_from(name, city):
+    print(f"Hello, {name}! How is the weather in {city}?")
+
+greet_from("Bea", "Sudbury")                 # by position
+greet_from("Sudbury", "Bea")                 # wrong order, and Python cannot tell
+greet_from(city="Sudbury", name="Bea")       # by keyword, so order does not matter
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">Hello, Bea! How is the weather in Sudbury?
+Hello, Sudbury! How is the weather in Bea?
+Hello, Bea! How is the weather in Sudbury?
+</pre>
+</details>
+<p>You can give a parameter a <strong>default</strong> value, which is used if nothing is sent:</p>
+<pre class="py run">def order(drink, size="medium"):
+    print(f"One {size} {drink}")
+
+order("tea")
+order("coffee", "large")
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">One medium tea
+One large coffee
+</pre>
+</details>
+<h2>Practice</h2>
+<p><strong>1. Paint calculator.</strong> One can covers 5 square metres. Write <code>paint_cans(height, width)</code> that prints how many cans to buy for a wall. You cannot buy part of a can, so round up with <code>math.ceil()</code>. A wall 3 m by 9 m needs 6 cans.</p>
+<pre class="py run" data-name="Paint calculator">import math
+
+def paint_cans(height, width, coverage=5):
+    pass     # replace this line
+
+paint_cans(3, 9)
+</pre>
+<p><code>pass</code> means "do nothing yet". It lets an empty function run.</p>
+<p><strong>2. Box.</strong> Write <code>box(width, height, symbol)</code> that prints a rectangle of that symbol.</p>
+<p><strong>3. Prime checker.</strong> Put your Day 21 prime code in a function, <code>prime_checker(number)</code>. Test it with 1, 2, 9, 73 and 75.</p>
+<p><strong>4. Circle.</strong> Write <code>circle(radius)</code> that prints the area and the circumference to 1 decimal place. Use <code>math.pi</code>.</p>
+<p><strong>5. Travel time.</strong> Write <code>travel(distance, speed=100)</code> that prints the hours and minutes for a trip. Toronto to Ottawa is about 450 km.</p>
+<h2>Exit ticket</h2>
+<p>In <code>def area(w, h):</code> and <code>area(4, 5)</code>, name the parameters and the arguments.</p>
+<details>
+<summary>What happens if you call greet() with no argument?</summary>
+<p>A TypeError. The message says that the function is missing 1 required positional argument: 'name'.</p>
+</details>
+<section class="quest">
+<h2>Side quest: Star Wars</h2>
+<p>Write a function <code>report(name, job)</code> that prints a line such as "R2-D2 reporting for repair duty." Call it for three different droids.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>parameter</dt><dd>A variable named in the brackets of a <code>def</code> line. It receives a value each time the function is called.</dd></div>
+<div><dt>argument</dt><dd>The value you put in the brackets when you call a function.</dd></div>
+<div><dt><code>def greet(name):</code></dt><dd>A function with one parameter. <code>greet("Mia")</code> calls it with the argument <code>"Mia"</code>.</dd></div>
+<div><dt>default value</dt><dd>A value that a parameter uses when the call gives no argument: <code>def greet(name="friend"):</code>.</dd></div>
+<div><dt><code>pass</code></dt><dd>A line that does nothing. It holds the place of code you have not written yet.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Hand in and warm-up</li>
+<li><b>25 min</b> Lesson</li>
+<li><b>30 min</b> Practice</li>
+<li><b>10 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#A3">A3.2</a>, <a href="outline.html#A1">A1.3</a>, <a href="outline.html#B2">B2.3</a>, <a href="outline.html#B3">B3.2</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../assets/course.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

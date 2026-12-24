@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 14: f-strings and a bill splitter</title>
+<meta name="description" content="Day 14: f-strings and a bill splitter">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Cinzel:wght@700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-day="14" data-world="rings">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 14</p>
+<h1>f-strings and a bill splitter</h1>
+<p class="lore">Thirteen dwarves, one hobbit and one bill at the inn. Somebody has to split it fairly.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Build neat sentences with f-strings</li>
+<li>Round and format money</li>
+<li>Test a program by working out the answer by hand first</li>
+</ul>
+</section>
+<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+
+<h2>Warm-up</h2>
+<p>You owe $47.50 at a restaurant. Tax is already included, you want to tip 15%, and three people are sharing. Work out each share on paper. Keep your answer. An input together with the answer you expect is called a <strong>test case</strong>, and this will be your first one.</p>
+<h2>f-strings</h2>
+<p>Joining strings with <code>+</code> gets messy, and numbers have to be converted first. Put an <code>f</code> before the quotation mark, and anything in curly brackets is worked out for you. This is called an <strong>f-string</strong>, which is short for formatted string. The curly brackets <code>{ }</code> are on the two keys to the right of P, with Shift.</p>
+<pre class="py run">name = "Mia"
+score = 18
+total = 22
+print(name + " got " + str(score) + " out of " + str(total))
+print(f"{name} got {score} out of {total}")
+print(f"That is {score / total}")
+print(f"That is {score / total * 100:.1f}%")
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">Mia got 18 out of 22
+Mia got 18 out of 22
+That is 0.8181818181818182
+That is 81.8%
+</pre>
+</details>
+<p>After a colon you can say how to format the value:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Meaning</th>
+<th><code>{1234.5:...}</code> shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>:.2f</code></td>
+<td>2 decimal places</td>
+<td><code>1234.50</code></td>
+</tr>
+<tr>
+<td><code>:,.2f</code></td>
+<td>Commas and 2 decimals</td>
+<td><code>1,234.50</code></td>
+</tr>
+<tr>
+<td><code>:.0f</code></td>
+<td>No decimals</td>
+<td><code>1234</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>round()</code> is a function that rounds a number: <code>round(3.14159, 2)</code> gives 3.14. It changes the number itself. <code>:.2f</code> only changes how it looks. For money, use <code>:.2f</code>, because <code>round(4.5, 2)</code> still prints <code>4.5</code>.</p>
+<h2>Shortcuts for updating</h2>
+<p><code>score = score + 1</code> is so common that it has a short form: <code>score += 1</code>. The same works with <code>-=</code>, <code>*=</code> and <code>/=</code>.</p>
+<div class="project">
+<h3>Today's project: pizza night</h3>
+<p>A group orders pizza. Your program asks for the bill, the tip percent and the number of people, then prints what each person pays.</p>
+</div>
+<p>Plan it with IPO first:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Process</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bill, tip percent, people</td>
+<td>tip = bill × percent ÷ 100, total = bill + tip, share = total ÷ people</td>
+<td>Each share, with a dollar sign and 2 decimals</td>
+</tr>
+</tbody>
+</table></div>
+<p>Expected result:</p>
+<pre class="out">Pizza night!
+What was the bill? $47.50
+What tip, in percent? 15
+How many people? 3
+Tip:   $7.12
+Total: $54.62
+Each person pays $18.21
+</pre>
+<p>Start here:</p>
+<pre class="py run" data-name="Pizza night">print("Pizza night!")
+bill = float(input("What was the bill? $"))
+</pre>
+<p><strong>Test it</strong> with a table like this before you say it is finished:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Bill</th>
+<th>Tip %</th>
+<th>People</th>
+<th>Expected</th>
+<th>Got</th>
+<th>Pass?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>47.50</td>
+<td>15</td>
+<td>3</td>
+<td>18.21</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>100</td>
+<td>20</td>
+<td>4</td>
+<td>30.00</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>60</td>
+<td>0</td>
+<td>1</td>
+<td>60.00</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Level up</strong></p>
+<ul>
+<li>Ask for the price before tax and add 13% HST. Store the rate in a constant called <code>HST_RATE</code>.</li>
+<li>Ask how many slices each person ate, for three people, and split the bill by slices.</li>
+</ul>
+<h2>Exit ticket</h2>
+<p>Write one f-string that prints a price of 1299.9 as <code>$1,299.90</code>.</p>
+<details>
+<summary>The three shares of $18.21 add up to $54.63, but the bill was $54.62. Is the program wrong?</summary>
+<p>No. Each share was rounded, so a cent can appear or go missing. Real payment systems have to decide who pays the extra cent.</p>
+</details>
+<section class="quest">
+<h2>Side quest: The Lord of the Rings</h2>
+<p>Thorin's company of 14 finds a treasure, and each member gets an equal share. Ask for the number of gold coins, and print one share with two decimals, using an f-string.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>f-string</dt><dd>A string with an <code>f</code> before the first quotation mark. Anything inside <code>{ }</code> is worked out and put into the text.</dd></div>
+<div><dt><code>{value:.2f}</code></dt><dd>Inside an f-string, shows the value with 2 decimal places.</dd></div>
+<div><dt><code>{value:,}</code></dt><dd>Inside an f-string, shows a large number with commas.</dd></div>
+<div><dt><code>round()</code></dt><dd>A function that rounds a number. <code>round(3.14159, 2)</code> gives <code>3.14</code>.</dd></div>
+<div><dt><code>+=</code></dt><dd>Adds to a variable. <code>score += 1</code> is short for <code>score = score + 1</code>.</dd></div>
+<div><dt><code>-=</code>, <code>*=</code>, <code>/=</code></dt><dd>The same shortcut for subtracting, multiplying and dividing.</dd></div>
+<div><dt>test case</dt><dd>One set of inputs, together with the answer you expect.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>20 min</b> Lesson</li>
+<li><b>35 min</b> Project</li>
+<li><b>10 min</b> Test and exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#A1">A1.3</a>, <a href="outline.html#A1">A1.4</a>, <a href="outline.html#A2">A2.1</a>, <a href="outline.html#B1">B1.3</a>, <a href="outline.html#B2">B2.5</a>, <a href="outline.html#A4">A4.5</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../assets/course.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

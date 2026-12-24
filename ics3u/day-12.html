@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 12: Input and variables</title>
+<meta name="description" content="Day 12: Input and variables">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Cinzel:wght@700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-day="12" data-world="rings">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 12</p>
+<h1>Input and variables</h1>
+<p class="lore">A wizard remembers every name. Today your program learns to ask for a name, and to remember it.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Store values in variables and change them</li>
+<li>Ask the user a question with input()</li>
+<li>Choose names other people can understand</li>
+</ul>
+</section>
+<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+
+<h2>Warm-up</h2>
+<p>What will this print? Decide before you run it.</p>
+<pre class="py run">print("Day" + " " + "12")
+print("Day" * 2 + "12")
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">Day 12
+DayDay12
+</pre>
+</details>
+<h2>Variables</h2>
+<p>A <strong>variable</strong> is a name for a value. The <code>=</code> sign means "store the value on the right under the name on the left". It is called <strong>assignment</strong>, and it is not the same as equals in math.</p>
+<p>Picture a jar with a label on it. The label is the name, and whatever is in the jar is the <strong>value</strong>. Read <code>city = "Thunder Bay"</code> as "city gets Thunder Bay".</p>
+<pre class="py run">city = "Thunder Bay"
+print(city)
+city = "Kingston"
+print(city)
+print("I live in " + city)
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">Thunder Bay
+Kingston
+I live in Kingston
+</pre>
+</details>
+<p><code>print(city)</code> has no quotation marks, so Python looks up the value. <code>print("city")</code> would print the word <em>city</em>.</p>
+<p>A variable keeps only its newest value. When <code>city</code> became Kingston, Thunder Bay was forgotten.</p>
+<p>You can give <code>print()</code> several things at once, with commas between them. It shows them on one line and puts a space between them: <code>print("I live in", city)</code>. That is often easier than joining strings with <code>+</code>.</p>
+<h2>Input</h2>
+<p><code>input()</code> is a function too. The string inside its brackets is the question to show, called a <strong>prompt</strong>. The program then waits until the person presses Enter, and <code>input()</code> gives back whatever they typed. The <code>=</code> stores that answer in a variable, so that the next line can use it.</p>
+<p>The person who uses your program is called the <strong>user</strong>.</p>
+<pre class="py run">name = input("What is your name? ")
+print("Nice to meet you, " + name + "!")
+</pre>
+<p>Notice the space before the closing quotation mark in the question. Without it, the answer would touch the question mark. Small details like that make a program friendly.</p>
+<p>This tiny program is the whole input, process, output (IPO) model from Day 1: input a name, process it by joining strings, output a greeting.</p>
+<h2>Naming rules</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Good</th>
+<th>Bad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Letters, digits and underscores only</td>
+<td><code>home_team</code></td>
+<td><code>home-team</code></td>
+</tr>
+<tr>
+<td>Cannot start with a digit</td>
+<td><code>player1</code></td>
+<td><code>1player</code></td>
+</tr>
+<tr>
+<td>No Python keywords</td>
+<td><code>class_name</code></td>
+<td><code>class</code></td>
+</tr>
+<tr>
+<td>Python style: lower case with underscores</td>
+<td><code>total_cost</code></td>
+<td><code>TotalCost</code></td>
+</tr>
+<tr>
+<td>Say what it holds</td>
+<td><code>student_age</code></td>
+<td><code>x</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Keywords</strong> are words that Python keeps for its own use, such as <code>if</code>, <code>for</code> and <code>class</code>. You will meet them one at a time, and the editor shows them in their own colour.</p>
+<p>Python cares about capitals. <code>Name</code> and <code>name</code> are two different variables.</p>
+<p>A <strong>constant</strong> is a value that should not change while the program runs. Python programmers write its name in capitals: <code>HST_RATE = 0.13</code>.</p>
+<h2>Practice</h2>
+<p><strong>1.</strong> Fix the error, then say what the error message means.</p>
+<pre class="py run" data-name="What went wrong?">favourite_colour = "blue"
+print("My favourite colour is " + favorite_colour)
+</pre>
+<p><strong>2.</strong> Ask for a person's first name and last name. Print them as <code>Last, First</code>.</p>
+<p><strong>3.</strong> <code>len()</code> is a function that counts the characters in a string: <code>len("hello")</code> gives 5. Using a function is known as <strong>calling</strong> it. Ask for a name and print how many letters it has. You can put one call inside another, and Python works from the inside out: <code>print(len(input("...")))</code>.</p>
+<p><strong>4. The swap.</strong> <code>a</code> holds one drink and <code>b</code> holds another. Swap them so that <code>a</code> has what <code>b</code> had. You may not type "coffee" or "tea" again.</p>
+<pre class="py run" data-name="Swap them">a = "coffee"
+b = "tea"
+
+# write your lines here
+
+print("a:", a)
+print("b:", b)
+</pre>
+<details>
+<summary>Hint</summary>
+<p>If you write <code>a = b</code> first, the coffee is gone. In a kitchen, you would need a third cup.</p>
+</details>
+<div class="project">
+<h3>Today's project: team name maker</h3>
+<p>Every rec league needs a team name. Ask the user three questions, such as their street, their pet's name and a favourite food. Combine the answers into a team name, and print it with a border.</p>
+<p><strong>Level up:</strong> also make a team motto, using the same answers in a different order.</p>
+</div>
+<h2>Exit ticket</h2>
+<p>What is wrong with this program? <code>input("How old are you? ")</code> followed by <code>print("You are " + age)</code></p>
+<details>
+<summary>What does <code>x = x + "!"</code> do if x holds "hey"?</summary>
+<p>Python works out the right side first, "hey" + "!", and then stores "hey!" back in x.</p>
+</details>
+<section class="quest">
+<h2>Side quest: The Lord of the Rings</h2>
+<p>Ask a traveller for a name and a home. Then greet them the way a hobbit would, for example "Welcome, Frodo of the Shire!"</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>variable</dt><dd>A name that holds a value, like a label on a jar. <code>city = "Kingston"</code> makes one.</dd></div>
+<div><dt><code>=</code></dt><dd>Assignment. It stores the value on its right under the name on its left.</dd></div>
+<div><dt>value</dt><dd>The thing that a variable holds, such as a string or a number.</dd></div>
+<div><dt><code>input()</code></dt><dd>A function that shows a question, waits for the user to type and press Enter, and gives back what they typed.</dd></div>
+<div><dt>prompt</dt><dd>The question that <code>input()</code> shows.</dd></div>
+<div><dt>user</dt><dd>The person who uses your program.</dd></div>
+<div><dt><code>print(a, b)</code></dt><dd>With commas, <code>print()</code> shows several things on one line, with a space between them.</dd></div>
+<div><dt><code>len()</code></dt><dd>A function that counts the characters in a string.</dd></div>
+<div><dt>call</dt><dd>To use a function. <code>len("hello")</code> is a call.</dd></div>
+<div><dt>keyword</dt><dd>A word that Python keeps for itself, such as <code>if</code>. It cannot be a variable name.</dd></div>
+<div><dt>constant</dt><dd>A value that should not change while the program runs. Its name is written in capitals.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up: predict the output</li>
+<li><b>25 min</b> Lesson</li>
+<li><b>30 min</b> Practice and project</li>
+<li><b>10 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#A1">A1.1</a>, <a href="outline.html#A1">A1.3</a>, <a href="outline.html#A2">A2.1</a>, <a href="outline.html#B1">B1.3</a>, <a href="outline.html#B2">B2.5</a>, <a href="outline.html#A4">A4.2</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../assets/course.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

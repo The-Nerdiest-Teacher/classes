@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 49: Turtle art with random numbers</title>
+<meta name="description" content="Day 49: Turtle art with random numbers">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-day="49" data-world="arcade">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 49</p>
+<h1>Turtle art with random numbers</h1>
+<p class="lore">Early arcade games such as Asteroids could draw only lines. With lines and random numbers, you can still make art.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Use tuples for values that belong together</li>
+<li>Make random colours with RGB</li>
+<li>Create art with loops and random choices</li>
+</ul>
+</section>
+
+<h2>Warm-up</h2>
+<p>Trace this in your head. What shape is it?</p>
+<pre class="py">for i in range(36):
+    tim.forward(10)
+    tim.right(10)
+</pre>
+<h2>Tuples</h2>
+<p>A <strong>tuple</strong> looks like a list with round brackets. You can read it in the same way, but you cannot change it.</p>
+<pre class="py run">point = (3, 5)
+print(point[0])
+x, y = point          # unpack into two variables
+print(x + y)
+point[0] = 9
+</pre>
+<p>Use a tuple for values that should stay together, such as coordinates or a colour. Use a list if items will be added or changed.</p>
+<h2>Colours as numbers</h2>
+<p>On Day 6, you saw that a colour is three bytes: red, green and blue, from 0 to 255. Turtle accepts a tuple of three numbers after you set <code>colormode(255)</code>.</p>
+<pre class="py ide" data-name="random_walk.py">import random
+import turtle
+
+turtle.colormode(255)
+tim = turtle.Turtle()
+tim.pensize(12)
+tim.speed("fastest")
+
+def random_colour():
+    """Return a random (red, green, blue) tuple."""
+    r = random.randint(0, 255)
+    g = random.randint(0, 255)
+    b = random.randint(0, 255)
+    return (r, g, b)
+
+for step in range(200):
+    tim.color(random_colour())
+    tim.forward(30)
+    tim.setheading(random.choice([0, 90, 180, 270]))
+
+turtle.Screen().exitonclick()
+</pre>
+<p>This is a <strong>random walk</strong>. Scientists use random walks to model gas molecules, animals looking for food, and stock prices.</p>
+<div class="note">
+<p><strong>Two ways to import</strong></p>
+<p><code>import turtle</code> means you write <code>turtle.Turtle()</code>. <code>from turtle import Turtle</code> means you write <code>Turtle()</code>. Do not use <code>from turtle import *</code>, because then nobody can tell where a name came from.</p>
+</div>
+<h2>Practice</h2>
+<p><strong>1. Spirograph.</strong> Draw circles of radius 100, turning a little after each, until you are back at the start. Use random colours. If you turn 5 degrees each time, how many circles are needed?</p>
+<figure>
+<img src="../assets/img/spirograph.png" alt="A ring made of 72 overlapping circles in random colours" width="380">
+<figcaption>Practice 1, with a turn of 5 degrees</figcaption>
+</figure>
+
+<p><strong>2. Night sky.</strong> On a dark background, draw 80 stars of random size at random positions. Look up <code>dot()</code> and <code>bgcolor()</code>.</p>
+<p><strong>3. Your own work.</strong> Make a piece of art that uses a function, a loop and at least one random choice. Give it a title.</p>
+<h2>Exit ticket</h2>
+<p>Give one thing you would store in a tuple and one you would store in a list. Why?</p>
+<details>
+<summary>Why does a random walk look different each time, though the code is the same?</summary>
+<p>Every run starts from a different seed, so the random choices differ. If you call random.seed(1) first, you get the same picture each time.</p>
+</details>
+<section class="quest">
+<h2>Side quest: Retro arcade</h2>
+<p>Draw a rock in the style of Asteroids: a closed shape with 8 to 12 sides, in which every side has a random length from 20 to 50.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>tuple</dt><dd>Values in round brackets, such as <code>(255, 0, 0)</code>. It works like a list that cannot be changed.</dd></div>
+<div><dt>RGB colour</dt><dd>A colour made from three numbers from 0 to 255: how much red, green and blue.</dd></div>
+<div><dt><code>colormode(255)</code></dt><dd>Tells the turtle screen to accept RGB colours.</dd></div>
+<div><dt><code>.pensize()</code></dt><dd>Sets how thick the line is.</dd></div>
+<div><dt><code>.speed()</code></dt><dd>Sets how fast the turtle draws. <code>"fastest"</code> is the quickest.</dd></div>
+<div><dt><code>.setheading()</code></dt><dd>Points the turtle in a direction: 0 is right, 90 is up.</dd></div>
+<div><dt>random walk</dt><dd>A path made of steps in random directions.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>20 min</b> Lesson</li>
+<li><b>35 min</b> Practice</li>
+<li><b>10 min</b> Show and exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#A3">A3.1</a>, <a href="outline.html#A2">A2.2</a>, <a href="outline.html#A1">A1.1</a>, <a href="outline.html#A1">A1.2</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../assets/course.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

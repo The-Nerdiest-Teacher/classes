@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 15: Making decisions with if and else</title>
+<meta name="description" content="Day 15: Making decisions with if and else">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Cinzel:wght@700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-day="15" data-world="rings">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 15</p>
+<h1>Making decisions with if and else</h1>
+<p class="lore">"Speak, friend, and enter." The doors of Moria are an if statement: say the right word, or stay outside.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Compare values with the six comparison operators</li>
+<li>Choose between two paths with if and else</li>
+<li>Test both sides of a decision, and the edge</li>
+</ul>
+</section>
+<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+
+<h2>Warm-up</h2>
+<p>Write the rule for getting on a roller coaster as one sentence that starts with "If" and contains "otherwise". You have just written an algorithm with <strong>selection</strong>.</p>
+<h2>if and else</h2>
+<pre class="py run">height = int(input("Your height in cm: "))
+if height &gt;= 122:
+    print("You can ride!")
+else:
+    print("Sorry, not today.")
+print("Enjoy the park.")
+</pre>
+<p>The question after <code>if</code> is called a <strong>condition</strong>. It is either true or false. Here the condition is <code>height &gt;= 122</code>, which asks "is the height at least 122?" When it is true, Python runs the lines under <code>if</code>. When it is false, Python runs the lines under <code>else</code>. It never runs both.</p>
+<p>Three things to notice:</p>
+<ul>
+<li>There is a <strong>colon</strong> at the end of the <code>if</code> line and the <code>else</code> line.</li>
+<li>The lines that belong to each path are <strong>indented</strong> by four spaces. Python uses the spaces to know what belongs together.</li>
+<li>The last line is not indented, so it always runs.</li>
+</ul>
+<p>A group of lines with the same indent is called a <strong>block</strong>. In Scratch, the blocks inside an "if" were held by its jaws. In Python, the indent does that job. Press Tab to indent, and Shift+Tab to go back.</p>
+<h2>Comparing</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>==</code></td>
+<td>Equal to</td>
+</tr>
+<tr>
+<td><code>!=</code></td>
+<td>Not equal to</td>
+</tr>
+<tr>
+<td><code>&lt;</code> <code>&gt;</code></td>
+<td>Less than, greater than</td>
+</tr>
+<tr>
+<td><code>&lt;=</code> <code>&gt;=</code></td>
+<td>At most, at least</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each comparison gives a Boolean, <code>True</code> or <code>False</code>.</p>
+<div class="note">
+<p><strong>One equals sign or two?</strong></p>
+<p><code>x = 5</code> stores 5 in x. <code>x == 5</code> asks whether x is 5. If you use one in an <code>if</code>, Python gives a SyntaxError.</p>
+</div>
+<p>Strings can be compared too, and capitals count: <code>"Yes" == "yes"</code> is <code>False</code>. Use <code>.lower()</code> to be kind to your user.</p>
+<p><code>.lower()</code> is a <strong>method</strong>: a function that belongs to a value. You call a method by putting a dot after the value, then the name and brackets. <code>"YES".lower()</code> gives <code>"yes"</code>. Here it is put straight after <code>input()</code>, so the answer is changed to small letters before it is stored.</p>
+<pre class="py run">answer = input("Do you like poutine? ").lower()
+if answer == "yes":
+    print("Correct.")
+else:
+    print("We can still be friends.")
+</pre>
+<h2>Decisions inside decisions</h2>
+<p>An <code>if</code> can go inside another <code>if</code>. The inner one is only reached if the outer one was true.</p>
+<pre class="py run">height = int(input("Your height in cm: "))
+if height &gt;= 122:
+    age = int(input("Your age: "))
+    if age &lt; 18:
+        print("Youth ticket: $9")
+    else:
+        print("Adult ticket: $14")
+else:
+    print("Sorry, not today.")
+</pre>
+<h2>Test the edges</h2>
+<p>Most mistakes in decisions hide at the boundary. For the ride, test 121, 122 and 123. If someone wrote <code>&gt;</code> where they meant <code>&gt;=</code>, only 122 would show it.</p>
+<h2>Practice</h2>
+<p><strong>1. Odd or even.</strong> Ask for a whole number and say which it is.</p>
+<p><strong>2. Water.</strong> Ask for a temperature in Celsius. Below or at 0, print "ice". Otherwise print "not ice". Which three numbers should you test?</p>
+<p><strong>3. Find three bugs.</strong></p>
+<pre class="py run" data-name="Three bugs">speed = input("Speed in km/h: ")
+if speed &gt; 100
+    print("Slow down!")
+else:
+print("Good driving.")
+</pre>
+<p><strong>4. Bigger number.</strong> Ask for two numbers and print the bigger one. What does your program do if they are equal? Decide, and make it do that on purpose.</p>
+<p><strong>5. Leap years.</strong> A year is a leap year if it divides evenly by 4, except that years which divide by 100 are not, unless they also divide by 400. So 2024 and 2000 are leap years, but 1900 and 2100 are not. Draw the decisions first, then code it with nested <code>if</code>s.</p>
+<h2>Exit ticket</h2>
+<p>Write the <code>if</code> line for each: the password is exactly "maple", the cart is under $50, the number is a multiple of 5.</p>
+<details>
+<summary>What is the difference between an error that stops your program and a logic error?</summary>
+<p>A syntax or run-time error gives you a message. A logic error runs quietly and gives a wrong answer, so only testing finds it.</p>
+</details>
+<section class="quest">
+<h2>Side quest: The Lord of the Rings</h2>
+<p>Program the doors of Moria. Ask for the password. If it is "mellon", the Elvish word for friend, the doors open. Otherwise they stay shut. Capital letters should not matter.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>selection</dt><dd>Choosing which lines to run. In Python, <code>if</code> does this.</dd></div>
+<div><dt><code>if</code></dt><dd>Runs the indented lines below it only when its condition is true.</dd></div>
+<div><dt>condition</dt><dd>A question with a true or false answer, such as <code>height &gt;= 122</code>.</dd></div>
+<div><dt><code>else</code></dt><dd>Runs its indented lines when the condition was false.</dd></div>
+<div><dt>block</dt><dd>A group of lines with the same indent. They belong to the line above them that ends in a colon.</dd></div>
+<div><dt>indent</dt><dd>Four spaces at the start of a line. In Python the indent is part of the grammar.</dd></div>
+<div><dt><code>==</code></dt><dd>Asks "are these equal?" One <code>=</code> stores, two compare.</dd></div>
+<div><dt><code>!=</code></dt><dd>Asks "are these different?"</dd></div>
+<div><dt><code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code></dt><dd>Less than, greater than, at most, at least.</dd></div>
+<div><dt>method</dt><dd>A function that belongs to a value. You call it with a dot: <code>answer.lower()</code>.</dd></div>
+<div><dt><code>.lower()</code></dt><dd>A string method that gives a copy in small letters.</dd></div>
+<div><dt>nested</dt><dd>One thing inside another of the same kind, such as an <code>if</code> inside an <code>if</code>.</dd></div>
+<div><dt>logic error</dt><dd>The program runs, but the answer is wrong. Only testing finds it.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>25 min</b> Lesson</li>
+<li><b>30 min</b> Practice</li>
+<li><b>10 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#A1">A1.4</a>, <a href="outline.html#A2">A2.2</a>, <a href="outline.html#A4">A4.1</a>, <a href="outline.html#A4">A4.5</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../assets/course.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

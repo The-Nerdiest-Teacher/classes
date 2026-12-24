@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 74: JSON: saving real data</title>
+<meta name="description" content="Day 74: JSON: saving real data">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-day="74" data-world="who">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 74</p>
+<h1>JSON: saving real data</h1>
+<p class="lore">The Doctor regenerates and keeps every memory. JSON lets your data come back the same way, with its structure intact.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Save and load dictionaries as JSON</li>
+<li>Update an entry and search for it</li>
+<li>Handle a missing or damaged file</li>
+</ul>
+</section>
+
+<h2>Warm-up</h2>
+<p>Yesterday's file had lines such as <code>amazon | sam | x9!k</code>. How would you change the password for one site? Why is it hard?</p>
+<h2>JSON</h2>
+<p><strong>JSON</strong> is a text format for nested data. It looks almost exactly like Python's dictionaries and lists, and nearly every web service uses it.</p>
+<pre class="py run">import json
+
+library = {"Dune": {"author": "Frank Herbert", "read": True}}
+
+with open("library.json", "w") as file:
+    json.dump(library, file, indent=4)        # write
+
+with open("library.json") as file:
+    data = json.load(file)                    # read
+
+data["Holes"] = {"author": "Louis Sachar", "read": False}   # change it in memory
+with open("library.json", "w") as file:
+    json.dump(data, file, indent=4)           # write it all back
+
+print(open("library.json").read())
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">{
+    "Dune": {
+        "author": "Frank Herbert",
+        "read": true
+    },
+    "Holes": {
+        "author": "Louis Sachar",
+        "read": false
+    }
+}
+</pre>
+</details>
+<p>The pattern is always: <strong>load</strong>, <strong>change</strong>, <strong>save</strong>. Notice that <code>True</code> becomes <code>true</code> in the file. <code>json</code> translates in both directions.</p>
+<h2>When there is no file yet</h2>
+<p>The first time the program runs, <code>library.json</code> does not exist.</p>
+<pre class="py run">import json
+
+def load_data(name):
+    """Return the saved dictionary, or an empty one."""
+    try:
+        with open(name) as file:
+            return json.load(file)
+    except FileNotFoundError:
+        return {}
+    except json.JSONDecodeError:
+        print("The file is damaged. Starting fresh.")
+        return {}
+
+print(load_data("nothing.json"))
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">{}
+</pre>
+</details>
+<div class="project">
+<h3>Today's project: a better password keeper</h3>
+<p>Change the app to use JSON, and add a <strong>Find</strong> button.</p>
+</div>
+<ol>
+<li>Use this shape: <code>{"website": {"username": "...", "password": "..."}}</code>.</li>
+<li>In <code>save()</code>: load, change, save. Saving the same website again now <strong>replaces</strong> the entry.</li>
+<li><strong>Find:</strong> look up the website that the user typed. Show the username and password in a message box, or say "No entry for that site".</li>
+<li>Make the search ignore capitals.</li>
+<li>Delete the file and test. Then open it, erase one bracket, and test again.</li>
+</ol>
+<p><strong>Level up</strong></p>
+<ul>
+<li>Warn before replacing an entry that exists.</li>
+<li>Copy <code>data.json</code> to <code>backup.json</code> before each save.</li>
+<li>A list of all saved websites that you can click.</li>
+</ul>
+<div class="note">
+<p><strong>Use this in Assignment 7</strong></p>
+<p>Your own app can use the same <code>load_data</code> function. Only the shape of the dictionary changes.</p>
+</div>
+<h2>Exit ticket</h2>
+<p>Write the JSON for one song with a title, a length in seconds, and a list of two artists.</p>
+<details>
+<summary>Why load the whole file, change it and write it all back, instead of appending?</summary>
+<p>A JSON file has to be one complete structure. If you add text after the last bracket, it cannot be read any more.</p>
+</details>
+<section class="quest">
+<h2>Side quest: Doctor Who</h2>
+<p>Save a dictionary about three Doctors to a JSON file, with each one's number, actor and first year. Look the facts up. Then load the file again and print one entry.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>JSON</dt><dd>A text format for saving lists and dictionaries. It looks almost the same as Python.</dd></div>
+<div><dt><code>import json</code></dt><dd>Brings in Python's JSON module.</dd></div>
+<div><dt><code>json.dump(data, file)</code></dt><dd>Writes a list or dictionary into an open file.</dd></div>
+<div><dt><code>json.load(file)</code></dt><dd>Reads a JSON file and gives back the list or dictionary.</dd></div>
+<div><dt><code>json.JSONDecodeError</code></dt><dd>The exception for a file that is empty or is not correct JSON.</dd></div>
+<div><dt>load, change, save</dt><dd>The pattern for updating saved data: read it all, change it in memory, write it all back.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>20 min</b> Lesson</li>
+<li><b>40 min</b> Project</li>
+<li><b>5 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#A1">A1.6</a>, <a href="outline.html#A3">A3.1</a>, <a href="outline.html#B3">B3.3</a>, <a href="outline.html#B3">B3.1</a>, <a href="outline.html#C2">C2.3</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../assets/course.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

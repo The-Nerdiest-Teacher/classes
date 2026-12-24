@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 6 review</title>
+<meta name="description" content="Files, data and windows, Days 64 to 75. Answer on paper first, then run the code.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-world="who">
+<header class="page-head"><div class="wrap">
+<h1>Unit 6 review</h1>
+<p>Files, data and windows, Days 64 to 75. Answer on paper first, then run the code.</p>
+</div></header>
+
+<main class="wrap plain">
+<article>
+<h2>Can you...</h2>
+<ul>
+<li>read, write and append to a text file, and explain the modes?</li>
+<li>explain relative and absolute paths?</li>
+<li>read a CSV file into a list of dictionaries, and answer questions about it?</li>
+<li>write list and dictionary comprehensions with a condition?</li>
+<li>save and load JSON?</li>
+<li>explain what an API, an endpoint and a status code are?</li>
+<li>build a small Tkinter window with <code>grid()</code>?</li>
+<li>handle missing files and bad input?</li>
+</ul>
+<h2>Trace these</h2>
+<pre class="py run" data-name="1">with open("a.txt", "w") as f:
+    f.write("one\n")
+with open("a.txt", "a") as f:
+    f.write("two\n")
+with open("a.txt", "w") as f:
+    f.write("three\n")
+with open("a.txt") as f:
+    print(f.readlines())
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">['three\n']
+</pre>
+</details>
+<pre class="py run" data-name="2">words = ["sky", "river", "ice", "maple"]
+print([w[0] for w in words])
+print([len(w) for w in words if "i" in w])
+print({w: w.upper() for w in words if len(w) == 3})
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">['s', 'r', 'i', 'm']
+[5, 3]
+{'sky': 'SKY', 'ice': 'ICE'}
+</pre>
+</details>
+<pre class="py run" data-name="3">import json
+text = '{"team": "Moose", "scores": [3, 1, 4], "home": true}'
+data = json.loads(text)
+print(data["scores"][-1], sum(data["scores"]), data["home"])
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">4 8 True
+</pre>
+</details>
+<h2>Short answers</h2>
+<details>
+<summary>What is the difference between modes "w" and "a"?</summary>
+<p>"w" erases the file first. "a" adds to the end. Both create the file if it is missing.</p>
+</details>
+<details>
+<summary>Every value from csv.DictReader has the same type. Which one, and why does it matter?</summary>
+<p>String. You have to convert before doing math or comparing numbers.</p>
+</details>
+<details>
+<summary>Why use a relative path?</summary>
+<p>The program still works when the folder is moved or used on another computer.</p>
+</details>
+<details>
+<summary>Why does a Tkinter program use after() and not time.sleep()?</summary>
+<p>sleep() freezes the window. after() lets the window react while it waits.</p>
+</details>
+<details>
+<summary>What does status code 404 mean?</summary>
+<p>The thing you asked for does not exist at that address.</p>
+</details>
+<details>
+<summary>What is the difference between <code>command=save</code> and <code>command=save()</code>?</summary>
+<p>The first gives the button the function to call later. The second calls it immediately and gives the button its result.</p>
+</details>
+<h2>Write these</h2>
+<p>Use this file, <code>runs.csv</code>:</p>
+<pre class="file" data-name="runs.csv">runner,km,minutes
+Ali,5,27
+Bea,10,52
+Ali,8,45
+Chen,5,24
+</pre>
+<p><strong>1.</strong> Print the total distance.</p>
+<p><strong>2.</strong> Print the runner with the best pace: the fewest minutes per km.</p>
+<p><strong>3.</strong> Make a dictionary with each runner and their total distance, and save it as JSON.</p>
+<p><strong>4.</strong> Write a Tkinter window with an entry for kilometres, an entry for minutes, a button, and a label that shows the pace. Show a message if a box does not hold a number, or if km is 0.</p>
+</article>
+</main>
+
+<script src="../assets/course.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

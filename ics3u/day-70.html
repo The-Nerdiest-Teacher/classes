@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 70: Laying out a converter with grid</title>
+<meta name="description" content="Day 70: Laying out a converter with grid">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-day="70" data-world="who">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 70</p>
+<h1>Laying out a converter with grid</h1>
+<p class="lore">The TARDIS translates every language. Your converter translates units, on a tidy grid.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Place widgets in rows and columns</li>
+<li>Handle bad input in a window</li>
+<li>Turn a sketch into a working app</li>
+</ul>
+</section>
+
+<h2>Warm-up</h2>
+<p>Sketch a window that turns miles into kilometres. Draw a grid over it. In which row and column is each widget?</p>
+<h2>Three layout managers</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>How it places things</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pack()</code></td>
+<td>One after another, from the top</td>
+</tr>
+<tr>
+<td><code>place(x, y)</code></td>
+<td>At an exact spot. Breaks easily when the window changes size</td>
+</tr>
+<tr>
+<td><code>grid(row, column)</code></td>
+<td>In a table. The best choice for most apps</td>
+</tr>
+</tbody>
+</table></div>
+<div class="note">
+<p><strong>Do not mix</strong></p>
+<p>Using <code>pack()</code> and <code>grid()</code> in the same window makes the program freeze or crash. Choose one.</p>
+</div>
+<pre class="py ide" data-name="grid_demo.py">from tkinter import Tk, Label, Button, Entry
+
+window = Tk()
+window.title("Grid demo")
+window.config(padx=20, pady=20)
+
+Label(window, text="First name").grid(row=0, column=0)
+Entry(window, width=20).grid(row=0, column=1)
+Label(window, text="Last name").grid(row=1, column=0)
+Entry(window, width=20).grid(row=1, column=1)
+Button(window, text="Save").grid(row=2, column=0, columnspan=2, pady=10)
+
+window.mainloop()
+</pre>
+<ul>
+<li><code>columnspan=2</code> lets a widget cover two columns.</li>
+<li><code>padx</code> and <code>pady</code> add space.</li>
+<li><code>sticky="w"</code> pulls a widget to the west side of its cell.</li>
+</ul>
+<div class="project">
+<h3>Today's project: distance converter</h3>
+<p>Type miles, press the button, and see kilometres. One mile is 1.60934 km.</p>
+</div>
+<figure>
+<img src="../assets/img/converter.png" alt="A small window with an entry box for miles, the answer in kilometres, a unit menu and a Convert button" width="340">
+<figcaption>A finished converter, with the first level-up</figcaption>
+</figure>
+
+<ol>
+<li>Place the widgets from your sketch with <code>grid()</code>.</li>
+<li>Write <code>convert()</code>: read the entry, calculate, and show the answer to 2 decimals.</li>
+<li>If the entry is empty or has letters, show a friendly message in the window, not a crash in the shell.</li>
+<li>Pressing <strong>Enter</strong> should work as well as the button: <code>window.bind("&lt;Return&gt;", lambda event: convert())</code>.</li>
+</ol>
+<p><code>lambda</code> makes a small function with no name, in one line. <code>bind</code> sends information about the event to your function, and this lambda accepts it and ignores it.</p>
+<p><strong>Level up</strong></p>
+<ul>
+<li>Let the user choose the conversion, with radio buttons or an <code>OptionMenu</code>: miles to km, pounds to kg, Fahrenheit to Celsius.</li>
+<li>A second button swaps the direction.</li>
+<li>Put the conversions in a dictionary, so that a new one needs one line.</li>
+</ul>
+<h2>Test</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Expected</th>
+<th>Pass?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1.61</td>
+<td></td>
+</tr>
+<tr>
+<td>26.2</td>
+<td>42.16</td>
+<td></td>
+</tr>
+<tr>
+<td>0</td>
+<td>0.00</td>
+<td></td>
+</tr>
+<tr>
+<td>(empty)</td>
+<td>Friendly message</td>
+<td></td>
+</tr>
+<tr>
+<td>ten</td>
+<td>Friendly message</td>
+<td></td>
+</tr>
+<tr>
+<td>-5</td>
+<td>You decide. Write down why</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Exit ticket</h2>
+<p>Hand in your sketch with the row and column numbers on it, and one thing you changed while coding.</p>
+<details>
+<summary>Nothing appears in your window, and there is no error. What did you probably forget?</summary>
+<p>The layout call. A widget that was created but never packed or gridded does not show.</p>
+</details>
+<section class="quest">
+<h2>Side quest: Doctor Who</h2>
+<p>Add a second converter below the first, using the next rows of the grid. It changes Earth years into years on a planet of your choice, at a rate that you invent.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>layout manager</dt><dd>The way Tkinter decides where widgets go. There are three: pack, place and grid.</dd></div>
+<div><dt><code>.grid(row=0, column=1)</code></dt><dd>Puts a widget in a cell of an invisible table.</dd></div>
+<div><dt><code>.place(x=, y=)</code></dt><dd>Puts a widget at an exact position.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>15 min</b> Lesson</li>
+<li><b>45 min</b> Project</li>
+<li><b>5 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#A3">A3.2</a>, <a href="outline.html#A1">A1.4</a>, <a href="outline.html#B2">B2.5</a>, <a href="outline.html#B3">B3.3</a>, <a href="outline.html#B1">B1.3</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../assets/course.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

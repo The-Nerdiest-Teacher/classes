@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 59: Pong, part 2: collisions and score</title>
+<meta name="description" content="Day 59: Pong, part 2: collisions and score">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-day="59" data-world="arcade">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 59</p>
+<h1>Pong, part 2: collisions and score</h1>
+<p class="lore">First to 11 wins. Today the ball learns to bounce off a paddle, and the screen learns to keep score.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Detect a hit on a long object</li>
+<li>Find and fix a logic error by thinking about edge cases</li>
+<li>Finish a two-player game</li>
+</ul>
+</section>
+
+<h2>Warm-up</h2>
+<p>Sketch the right paddle at (350, 0), which is 100 high. The ball is at (330, 45). What is the distance to the paddle's centre? Is it touching? <code>distance()</code> measures to the <strong>centre</strong>, so it is not enough alone.</p>
+<h2>Hitting a paddle</h2>
+<p>Combine two conditions: close to the centre of the paddle <strong>and</strong> far enough to the side.</p>
+<pre class="py">if ball.distance(right_paddle) &lt; 60 and ball.xcor() &gt; 325:
+    ball.bounce_x()
+</pre>
+<p>Add the left side yourself. Mind the signs.</p>
+<div class="note">
+<p><strong>The sticky ball</strong></p>
+<p>Sometimes the ball gets stuck to a paddle and shivers. Why? After the bounce, the next frame still finds it close, so it bounces again, back and forth. Fix it by bouncing only when the ball is moving <strong>toward</strong> that paddle: <code>and ball.x_move &gt; 0</code>.</p>
+</div>
+<h2>Missing it</h2>
+<p>If <code>ball.xcor()</code> goes over 390, the left player scores. Under -390, the right player scores. Then the ball goes back to the centre and starts toward the player who just scored.</p>
+<p>Write <code>reset_position()</code> in <code>Ball</code>: go to (0, 0), set the starting speed again, and call <code>bounce_x()</code>.</p>
+<h2>The score</h2>
+<p>Write a <code>Scoreboard</code> class. It is close to the one from Snake, but with two scores. Which lines can you reuse?</p>
+<h2>Speed</h2>
+<p>Make the game harder: every paddle hit makes the ball a little faster. Keep a <code>move_speed</code> attribute that starts at 0.03, and multiply it by 0.9 on each hit. In the main loop, use <code>time.sleep(ball.move_speed)</code>. Reset it after a miss.</p>
+<figure>
+<img src="../assets/img/pong.png" alt="Pong with two white paddles, a ball and the score 1 to 0" width="480">
+<figcaption>Two classes you wrote, one you reused</figcaption>
+</figure>
+
+<h2>Level up</h2>
+<ul>
+<li>First to 7 wins, with a message.</li>
+<li>The bounce angle depends on where the ball hits the paddle.</li>
+<li><strong>Computer player.</strong> The left paddle follows the ball. How do you make it beatable?</li>
+</ul>
+<h2>Exit ticket</h2>
+<p>Two frames before a hit, the ball is at x = 318, moving at 5. Write x for each of the next four frames. On which frame does the ball bounce?</p>
+<details>
+<summary>You raise the ball's step from 5 to 40 and it goes through the paddle. Why?</summary>
+<p>The program only checks once per frame. With big steps, the ball can be in front of the paddle in one frame and behind it in the next, so no check ever finds it close.</p>
+</details>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>collision detection</dt><dd>Checking whether two things on the screen are touching.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>15 min</b> Lesson</li>
+<li><b>45 min</b> Build</li>
+<li><b>5 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#A2">A2.2</a>, <a href="outline.html#A4">A4.4</a>, <a href="outline.html#A4">A4.5</a>, <a href="outline.html#B3">B3.1</a>, <a href="outline.html#B2">B2.5</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../assets/course.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

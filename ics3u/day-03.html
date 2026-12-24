@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3: Memory and storage</title>
+<meta name="description" content="Day 3: Memory and storage">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Antonio:wght@600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-day="3" data-world="trek">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 3</p>
+<h1>Memory and storage</h1>
+<p class="lore">Lieutenant Commander Data never forgets. Your computer has two kinds of memory, and one of them forgets everything when the power goes off.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Tell RAM, ROM, cache and storage apart</li>
+<li>Compare hard drives, SATA SSDs and NVMe SSDs</li>
+<li>Calculate how many files fit and how long a transfer takes</li>
+</ul>
+</section>
+
+<h2>Warm-up</h2>
+<p>A computer has 16 GB of RAM and a 1 TB SSD. A student says, "It has 1 TB of memory." What did they mix up, and why does it matter?</p>
+<h2>The memory ladder</h2>
+<p>Fast memory is expensive, so computers have a little of the fast kind and a lot of the slow kind.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Typical size today</th>
+<th>Rough time to reach data</th>
+<th>Keeps data without power?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registers</td>
+<td>Under 1 KB per core</td>
+<td>Under 1 nanosecond</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Cache (L1, L2, L3)</td>
+<td>Up to tens of MB</td>
+<td>1 to 20 nanoseconds</td>
+<td>No</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>8 to 64 GB</td>
+<td>About 100 nanoseconds</td>
+<td>No</td>
+</tr>
+<tr>
+<td>SSD</td>
+<td>256 GB to 4 TB</td>
+<td>About 100 microseconds</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Hard drive</td>
+<td>1 to 20 TB or more</td>
+<td>About 10 milliseconds</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>To feel the difference, pretend that reaching the cache takes one second. RAM would take about a minute and a half. The SSD would take about a day. The hard drive would take about four months.</p>
+<p><strong>ROM</strong> (read-only memory) holds the firmware that starts the computer. It keeps its contents with the power off and is rarely changed.</p>
+<h2>What each one is for</h2>
+<ul>
+<li><strong>RAM</strong> decides how much you can have open at once. When it fills up, the computer borrows storage as pretend RAM, and everything slows down. That is why old computers often feel new after a RAM upgrade.</li>
+<li><strong>Cache</strong> makes repeated work fast. You cannot add more, because it is part of the CPU.</li>
+<li><strong>Storage</strong> decides how much you can keep, and how long you wait for programs to open.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Storage</th>
+<th>How it works</th>
+<th>Good for</th>
+<th>Weak point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hard drive (HDD)</td>
+<td>Spinning magnetic disks and a moving arm</td>
+<td>Cheap bulk storage, backups</td>
+<td>Slow, and a drop can kill it</td>
+</tr>
+<tr>
+<td>SATA SSD</td>
+<td>Flash memory, no moving parts, older connection</td>
+<td>Reviving an older computer</td>
+<td>Limited to about 550 MB per second</td>
+</tr>
+<tr>
+<td>NVMe SSD (M.2)</td>
+<td>Flash memory connected straight to PCIe</td>
+<td>The main drive of any new computer</td>
+<td>Can get hot</td>
+</tr>
+<tr>
+<td>USB flash drive</td>
+<td>Small, cheap flash memory</td>
+<td>Moving files</td>
+<td>Easy to lose, often slow</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Units</h2>
+<p>A <strong>bit</strong> is a single 0 or 1. A <strong>byte</strong> is 8 bits. Capital <strong>B</strong> means bytes and small <strong>b</strong> means bits.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Bytes</th>
+<th>Holds about</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 KB</td>
+<td>1,000</td>
+<td>Half a page of plain text</td>
+</tr>
+<tr>
+<td>1 MB</td>
+<td>1,000,000</td>
+<td>One minute of MP3 music</td>
+</tr>
+<tr>
+<td>1 GB</td>
+<td>1,000,000,000</td>
+<td>250 phone photos</td>
+</tr>
+<tr>
+<td>1 TB</td>
+<td>1,000,000,000,000</td>
+<td>250,000 phone photos</td>
+</tr>
+</tbody>
+</table></div>
+<p>Internet speed is sold in mega<strong>bits</strong> per second. Divide by 8 to get mega<strong>bytes</strong>.</p>
+<p><strong>Worked example.</strong> How long does a 60 GB game take on a 100 Mbps connection?</p>
+<ul>
+<li>100 Mbps ÷ 8 = 12.5 MB per second</li>
+<li>60 GB = 60,000 MB</li>
+<li>60,000 ÷ 12.5 = 4,800 seconds, which is 80 minutes</li>
+</ul>
+<div class="note">
+<p><strong>Why your 1 TB drive shows 931 GB</strong></p>
+<p>Drive makers count 1 TB as 1,000,000,000,000 bytes. Windows divides by 1,024 at each step, not 1,000, and still writes "GB". No storage is missing.</p>
+</div>
+<h2>Activity: how long will it take?</h2>
+<p>Show your steps.</p>
+<ol>
+<li>How many 4 MB photos fit on a 128 GB phone if the system already uses 28 GB?</li>
+<li>How long does a 90 GB game take to download at 50 Mbps? At 500 Mbps?</li>
+<li>A 24 GB folder of videos is copied to a USB stick that writes 40 MB per second. How long is that in minutes?</li>
+<li>The same folder is copied to an NVMe drive at 3,000 MB per second. How many seconds?</li>
+<li>A security camera records 2 MB every second. How many days fit on a 2 TB drive?</li>
+</ol>
+<h2>Exit ticket</h2>
+<p>Your grandparent's laptop takes three minutes to start, then freezes whenever the email and a browser are both open. It has 4 GB of RAM and a hard drive. You can afford one upgrade now and one later. Which comes first, and why?</p>
+<details>
+<summary>Where is a variable stored while a program is running?</summary>
+<p>In RAM, with copies in the CPU's cache and registers at the moment it is being used.</p>
+</details>
+<section class="quest">
+<h2>Side quest: Star Trek</h2>
+<p>The ship loses main power for one second. Which survives: the captain's log that was saved yesterday, or the star chart that was open on the screen? Explain your answer with the words RAM and storage.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>30 min</b> Lesson</li>
+<li><b>25 min</b> Activity: how long will it take?</li>
+<li><b>10 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#C1">C1.1</a>, <a href="outline.html#C1">C1.2</a>, <a href="outline.html#C1">C1.4</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../assets/course.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

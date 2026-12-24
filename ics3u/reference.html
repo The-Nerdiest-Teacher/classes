@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python reference</title>
+<meta name="description" content="Everything from the course on one page. Use your browser&#x27;s Find (Ctrl+F) to search.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<header class="page-head"><div class="wrap">
+<h1>Python reference</h1>
+<p>Everything from the course on one page. Use your browser's Find (Ctrl+F) to search.</p>
+</div></header>
+
+<main class="wrap plain">
+<article>
+<h2>Jump to</h2>
+<p><a href="#basics">Basics</a> · <a href="#numbers">Numbers</a> · <a href="#strings">Strings</a> · <a href="#decisions">Decisions</a> · <a href="#loops">Loops</a> · <a href="#lists">Lists</a> · <a href="#dictionaries">Dictionaries</a> · <a href="#functions">Functions</a> · <a href="#classes">Classes</a> · <a href="#errors">Errors</a> · <a href="#files">Files</a> · <a href="#modules">Modules</a> · <a href="#turtle">Turtle</a> · <a href="#tkinter">Tkinter</a> · <a href="#glossary">Glossary</a></p>
+<h2 id="basics">Basics</h2>
+<pre class="py">name = input("What is your name? ")     # always a string
+age = int(input("Your age: "))          # convert to a whole number
+print(f"Hi {name}, next year you will be {age + 1}")
+print("a", "b", sep="-", end="!\n")     # a-b!
+HST_RATE = 0.13                         # a constant, by agreement
+</pre>
+<h2 id="numbers">Numbers</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Write</th>
+<th>Result</th>
+<th></th>
+<th>Write</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>7 / 2</code></td>
+<td><code>3.5</code></td>
+<td></td>
+<td><code>abs(-4)</code></td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td><code>7 // 2</code></td>
+<td><code>3</code></td>
+<td></td>
+<td><code>round(3.146, 2)</code></td>
+<td><code>3.15</code></td>
+</tr>
+<tr>
+<td><code>7 % 2</code></td>
+<td><code>1</code></td>
+<td></td>
+<td><code>int("12")</code></td>
+<td><code>12</code></td>
+</tr>
+<tr>
+<td><code>7 ** 2</code></td>
+<td><code>49</code></td>
+<td></td>
+<td><code>float("2.5")</code></td>
+<td><code>2.5</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>x += 1</code> means <code>x = x + 1</code>. Order: brackets, <code>**</code>, then <code>* / // %</code>, then <code>+ -</code>.</p>
+<h2 id="strings">Strings</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Write</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>len("moose")</code></td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td><code>"moose"[0]</code> and <code>"moose"[-1]</code></td>
+<td><code>'m'</code> and <code>'e'</code></td>
+</tr>
+<tr>
+<td><code>"moose"[1:3]</code></td>
+<td><code>'oo'</code></td>
+</tr>
+<tr>
+<td><code>"Moose".lower()</code>, <code>.upper()</code>, <code>.title()</code></td>
+<td><code>'moose'</code>, <code>'MOOSE'</code>, <code>'Moose'</code></td>
+</tr>
+<tr>
+<td><code>"  hi ".strip()</code></td>
+<td><code>'hi'</code></td>
+</tr>
+<tr>
+<td><code>"a,b,c".split(",")</code></td>
+<td><code>['a', 'b', 'c']</code></td>
+</tr>
+<tr>
+<td><code>"-".join(["a", "b"])</code></td>
+<td><code>'a-b'</code></td>
+</tr>
+<tr>
+<td><code>"canoe".replace("c", "k")</code></td>
+<td><code>'kanoe'</code></td>
+</tr>
+<tr>
+<td><code>"oo" in "moose"</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>"42".isdigit()</code></td>
+<td><code>True</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Format in an f-string</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>f"{3.14159:.2f}"</code></td>
+<td><code>3.14</code></td>
+</tr>
+<tr>
+<td><code>f"{1234567:,}"</code></td>
+<td><code>1,234,567</code></td>
+</tr>
+<tr>
+<td><code>f"{0.256:.1%}"</code></td>
+<td><code>25.6%</code></td>
+</tr>
+<tr>
+<td><code>f"{7:02}"</code></td>
+<td><code>07</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="decisions">Decisions</h2>
+<pre class="py">if mark &gt;= 80:
+    print("Level 4")
+elif mark &gt;= 70 and mark &lt; 80:
+    print("Level 3")
+else:
+    print("Keep going")
+</pre>
+<p>Compare with <code>==  !=  &lt;  &gt;  &lt;=  &gt;=</code>. Combine with <code>and</code>, <code>or</code>, <code>not</code>.</p>
+<h2 id="loops">Loops</h2>
+<pre class="py">for fruit in ["apple", "pear"]:      # each item
+    print(fruit)
+
+for i in range(2, 10, 2):            # 2, 4, 6, 8
+    print(i)
+
+while lives &gt; 0:                     # until something changes
+    lives -= 1
+
+while True:                          # leave from the middle
+    if input("Quit? ") == "y":
+        break
+</pre>
+<h2 id="lists">Lists</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Write</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>items = [3, 1, 2]</code></td>
+<td>Creates a list</td>
+</tr>
+<tr>
+<td><code>items[0]</code>, <code>items[-1]</code></td>
+<td>First item, last item</td>
+</tr>
+<tr>
+<td><code>items[1:3]</code></td>
+<td>Items 1 and 2</td>
+</tr>
+<tr>
+<td><code>items.append(9)</code></td>
+<td>Adds to the end</td>
+</tr>
+<tr>
+<td><code>items.insert(0, 9)</code></td>
+<td>Adds at an index</td>
+</tr>
+<tr>
+<td><code>items.remove(9)</code></td>
+<td>Removes the first 9</td>
+</tr>
+<tr>
+<td><code>items.pop()</code>, <code>items.pop(0)</code></td>
+<td>Removes and returns the last, or the one at index 0</td>
+</tr>
+<tr>
+<td><code>items.index(2)</code></td>
+<td>Finds the index of 2</td>
+</tr>
+<tr>
+<td><code>sorted(items)</code>, <code>items.sort()</code></td>
+<td>Returns a sorted copy, sorts the list itself</td>
+</tr>
+<tr>
+<td><code>len(items)</code>, <code>sum(items)</code>, <code>max(items)</code>, <code>min(items)</code></td>
+<td>Length, total, largest, smallest</td>
+</tr>
+<tr>
+<td><code>[x * 2 for x in items if x &gt; 1]</code></td>
+<td>List comprehension</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="dictionaries">Dictionaries</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Write</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>d = {"Ali": 81, "Bea": 94}</code></td>
+<td>Creates a dictionary</td>
+</tr>
+<tr>
+<td><code>d["Ali"]</code></td>
+<td>Looks up a value. KeyError if it is missing</td>
+</tr>
+<tr>
+<td><code>d.get("Zoe", 0)</code></td>
+<td>Looks up, with a default</td>
+</tr>
+<tr>
+<td><code>d["Zoe"] = 70</code></td>
+<td>Adds or changes</td>
+</tr>
+<tr>
+<td><code>del d["Zoe"]</code></td>
+<td>Removes</td>
+</tr>
+<tr>
+<td><code>for key, value in d.items():</code></td>
+<td>Loops over pairs</td>
+</tr>
+<tr>
+<td><code>"Ali" in d</code></td>
+<td>Checks for a key</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="functions">Functions</h2>
+<pre class="py">def area(width, height=1):
+    """Return the area of a rectangle."""
+    return width * height
+
+print(area(3, 4), area(5), area(height=2, width=6))
+</pre>
+<h2 id="classes">Classes</h2>
+<pre class="py">class Pet:
+    def __init__(self, name):
+        self.name = name
+
+    def __str__(self):
+        return self.name
+
+class Dog(Pet):                      # a Dog is a Pet
+    def __init__(self, name, tricks):
+        super().__init__(name)
+        self.tricks = tricks
+</pre>
+<h2 id="errors">Errors</h2>
+<p>Read the <strong>last</strong> line first.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Usual cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SyntaxError: '(' was never closed</code></td>
+<td>A missing bracket, often on the line above</td>
+</tr>
+<tr>
+<td><code>SyntaxError: unterminated string literal</code></td>
+<td>A missing quotation mark</td>
+</tr>
+<tr>
+<td><code>SyntaxError: expected ':'</code></td>
+<td>No colon after <code>if</code>, <code>for</code>, <code>while</code>, <code>def</code>, <code>class</code></td>
+</tr>
+<tr>
+<td><code>IndentationError</code></td>
+<td>Spaces do not line up</td>
+</tr>
+<tr>
+<td><code>NameError: name 'x' is not defined</code></td>
+<td>A spelling mistake, or used before it was created</td>
+</tr>
+<tr>
+<td><code>TypeError: can only concatenate str</code></td>
+<td>Joining text and a number. Use an f-string or <code>str()</code></td>
+</tr>
+<tr>
+<td><code>TypeError: missing 1 required positional argument</code></td>
+<td>An argument or <code>self</code> was left out</td>
+</tr>
+<tr>
+<td><code>ValueError: invalid literal for int()</code></td>
+<td><code>int()</code> was given text that is not a whole number</td>
+</tr>
+<tr>
+<td><code>IndexError: list index out of range</code></td>
+<td>The index is too big. The last one is <code>len(list) - 1</code></td>
+</tr>
+<tr>
+<td><code>KeyError</code></td>
+<td>That key is not in the dictionary</td>
+</tr>
+<tr>
+<td><code>AttributeError</code></td>
+<td>No such method or attribute. Check the spelling, or <code>super().__init__()</code></td>
+</tr>
+<tr>
+<td><code>ZeroDivisionError</code></td>
+<td>Division by zero</td>
+</tr>
+<tr>
+<td><code>FileNotFoundError</code></td>
+<td>Wrong name or wrong folder</td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError</code></td>
+<td>A package is not installed</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="py">try:
+    number = int(input("Number: "))
+except ValueError:
+    print("That is not a whole number")
+</pre>
+<h2 id="files">Files</h2>
+<pre class="py">with open("notes.txt", "a") as file:         # r read, w erase and write, a add
+    file.write("One more line\n")
+
+with open("notes.txt") as file:
+    lines = [line.strip() for line in file]
+
+import csv
+with open("class.csv", newline="") as file:
+    rows = list(csv.DictReader(file))        # a list of dictionaries of strings
+
+import json
+with open("data.json", "w") as file:
+    json.dump({"score": 5}, file, indent=4)
+with open("data.json") as file:
+    data = json.load(file)
+</pre>
+<h2 id="modules">Modules</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Write</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>random.randint(1, 6)</code></td>
+<td>A whole number from 1 to 6</td>
+</tr>
+<tr>
+<td><code>random.choice(items)</code></td>
+<td>One item</td>
+</tr>
+<tr>
+<td><code>random.shuffle(items)</code></td>
+<td>Mixes the list itself</td>
+</tr>
+<tr>
+<td><code>math.sqrt(16)</code>, <code>math.pi</code>, <code>math.ceil(4.1)</code></td>
+<td><code>4.0</code>, <code>3.14159...</code>, <code>5</code></td>
+</tr>
+<tr>
+<td><code>time.sleep(0.5)</code></td>
+<td>Waits half a second</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="turtle">Turtle</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Write</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tim.forward(50)</code>, <code>tim.left(90)</code>, <code>tim.goto(x, y)</code></td>
+<td>Moves</td>
+</tr>
+<tr>
+<td><code>tim.penup()</code>, <code>tim.pendown()</code>, <code>tim.hideturtle()</code></td>
+<td>Lifts or lowers the pen, hides the turtle</td>
+</tr>
+<tr>
+<td><code>tim.color("red")</code>, <code>tim.dot(20)</code>, <code>tim.write("Hi")</code></td>
+<td>Draws</td>
+</tr>
+<tr>
+<td><code>tim.distance(other)</code>, <code>tim.xcor()</code>, <code>tim.heading()</code></td>
+<td>Measures</td>
+</tr>
+<tr>
+<td><code>screen.tracer(0)</code>, <code>screen.update()</code></td>
+<td>Smooth animation</td>
+</tr>
+<tr>
+<td><code>screen.listen()</code>, <code>screen.onkeypress(go_up, "Up")</code></td>
+<td>Keys</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tkinter">Tkinter</h2>
+<pre class="py">from tkinter import Tk, Label, Entry, Button
+
+window = Tk()
+window.title("My app")
+entry = Entry(window)
+entry.grid(row=0, column=0)
+label = Label(window, text="")
+label.grid(row=1, column=0)
+Button(window, text="Go", command=lambda: label.config(text=entry.get())).grid(row=0, column=1)
+window.mainloop()
+</pre>
+<h2 id="glossary">Glossary</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Algorithm</td>
+<td>A series of clear steps that solves a problem</td>
+</tr>
+<tr>
+<td>API</td>
+<td>Rules that let one program ask another for something</td>
+</tr>
+<tr>
+<td>Argument</td>
+<td>The value you send into a function</td>
+</tr>
+<tr>
+<td>Array</td>
+<td>An ordered group of values under one name. In Python, a list</td>
+</tr>
+<tr>
+<td>Boolean</td>
+<td>A value that is True or False</td>
+</tr>
+<tr>
+<td>Bug</td>
+<td>A mistake in a program</td>
+</tr>
+<tr>
+<td>Class, object</td>
+<td>A blueprint, and a thing built from it</td>
+</tr>
+<tr>
+<td>Compiler</td>
+<td>Translates a whole program into machine code before it runs</td>
+</tr>
+<tr>
+<td>Constant</td>
+<td>A value that does not change</td>
+</tr>
+<tr>
+<td>Event</td>
+<td>Something that happens, such as a click or a key press</td>
+</tr>
+<tr>
+<td>Exception</td>
+<td>An error while a program runs, which can be caught</td>
+</tr>
+<tr>
+<td>Function</td>
+<td>A named block of code that you can call</td>
+</tr>
+<tr>
+<td>Index</td>
+<td>The position of an item, starting at 0</td>
+</tr>
+<tr>
+<td>Inheritance</td>
+<td>When a class takes over the methods and attributes of another</td>
+</tr>
+<tr>
+<td>Interpreter</td>
+<td>Runs a program directly, step by step</td>
+</tr>
+<tr>
+<td>Iteration</td>
+<td>One trip through a loop</td>
+</tr>
+<tr>
+<td>Method</td>
+<td>A function that belongs to an object</td>
+</tr>
+<tr>
+<td>Module</td>
+<td>A file of code that can be imported</td>
+</tr>
+<tr>
+<td>Parameter</td>
+<td>The name that receives an argument</td>
+</tr>
+<tr>
+<td>Return value</td>
+<td>What a function hands back</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>The part of a program where a name exists</td>
+</tr>
+<tr>
+<td>Variable</td>
+<td>A name for a stored value</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+</main>
+
+<script src="../assets/course.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

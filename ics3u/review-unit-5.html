@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 5 review</title>
+<meta name="description" content="Objects and games, Days 47 to 60. Answer on paper first, then run the code.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-world="arcade">
+<header class="page-head"><div class="wrap">
+<h1>Unit 5 review</h1>
+<p>Objects and games, Days 47 to 60. Answer on paper first, then run the code.</p>
+</div></header>
+
+<main class="wrap plain">
+<article>
+<h2>Can you...</h2>
+<ul>
+<li>explain class, object, attribute, method, constructor and <code>self</code>?</li>
+<li>write a class with <code>__init__</code>, methods and <code>__str__</code>?</li>
+<li>draw and read a UML class diagram?</li>
+<li>write a subclass that uses <code>super()</code>?</li>
+<li>explain "is a" and "has a"?</li>
+<li>say why event listeners take a function name with no brackets?</li>
+<li>describe a game loop and a collision check?</li>
+</ul>
+<h2>Trace these</h2>
+<pre class="py run" data-name="1">class Counter:
+    def __init__(self, start=0):
+        self.value = start
+
+    def up(self, by=1):
+        self.value += by
+
+a = Counter()
+b = Counter(10)
+a.up()
+a.up(5)
+b.up()
+c = a
+c.up()
+print(a.value, b.value, c.value)
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">7 11 7
+</pre>
+</details>
+<p><code>c = a</code> does not make a copy. Both names point to the same object.</p>
+<pre class="py run" data-name="2">class Vehicle:
+    def __init__(self, wheels):
+        self.wheels = wheels
+
+    def describe(self):
+        return f"{self.wheels} wheels"
+
+class Truck(Vehicle):
+    def __init__(self, load):
+        super().__init__(6)
+        self.load = load
+
+    def describe(self):
+        return super().describe() + f" and {self.load} kg"
+
+print(Vehicle(2).describe())
+print(Truck(900).describe())
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">2 wheels
+6 wheels and 900 kg
+</pre>
+</details>
+<h2>Short answers</h2>
+<details>
+<summary>What does <code>__init__</code> do, and when does it run?</summary>
+<p>It sets up the attributes of a new object. Python runs it by itself when the object is created.</p>
+</details>
+<details>
+<summary>Is a Scoreboard a Turtle, or does it have a Turtle?</summary>
+<p>In our games it is one: it inherits from Turtle so that it can write on the screen.</p>
+</details>
+<details>
+<summary>What is wrong with <code>screen.onkey(player.go_up(), "Up")</code>?</summary>
+<p>The brackets call the method at once. The screen needs the method itself, player.go_up.</p>
+</details>
+<details>
+<summary>Why does Snake move its segments starting from the tail?</summary>
+<p>Each one needs the old position of the one in front, which would be lost if the front moved first.</p>
+</details>
+<details>
+<summary>The ball is at (0, 275), moving at x 5 and y 5. The walls are at 280. Give the next three positions.</summary>
+<p>(5, 280), then (10, 285), where y is over 280 and the direction changes, then (15, 280).</p>
+</details>
+<h2>Write these</h2>
+<p><strong>1.</strong> From this diagram, write the class.</p>
+<pre class="out">+---------------------------+
+| Song                      |
++---------------------------+
+| title: str                |
+| seconds: int              |
+| plays: int (starts at 0)  |
++---------------------------+
+| play()                    |
+| is_long(): bool           |
+| __str__(): str            |
++---------------------------+
+</pre>
+<p><code>play()</code> adds 1 to the plays. <code>is_long()</code> is True above 300 seconds.</p>
+<p><strong>2.</strong> Write <code>Playlist</code>, which has a list of songs, with <code>add(song)</code>, <code>total_time()</code> and <code>most_played()</code>.</p>
+<p><strong>3.</strong> Write <code>LiveSong</code>, a subclass of <code>Song</code> with a <code>city</code>. Its <code>__str__</code> adds the city to the end.</p>
+</article>
+</main>
+
+<script src="../assets/course.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

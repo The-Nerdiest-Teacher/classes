@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 56: Snake, part 2: inheritance, food and crashes</title>
+<meta name="description" content="Day 56: Snake, part 2: inheritance, food and crashes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-day="56" data-world="arcade">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 56</p>
+<h1>Snake, part 2: inheritance, food and crashes</h1>
+<p class="lore">Every power-up is a subclass: the basic thing, plus something extra.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Create a class that inherits from another</li>
+<li>Detect collisions with distance and coordinates</li>
+<li>Use slices to skip part of a list</li>
+</ul>
+</section>
+
+<h2>Warm-up</h2>
+<p>Fish and dogs are both animals: they breathe and move. Which details differ? If you wrote a class for each, what would you be copying?</p>
+<h2>Inheritance</h2>
+<p>A class can <strong>inherit</strong> from another. It gets all of the methods and attributes, and can add or change some.</p>
+<pre class="py run">class Animal:
+    def __init__(self):
+        self.eyes = 2
+
+    def breathe(self):
+        print("Inhale, exhale")
+
+class Fish(Animal):
+    def __init__(self):
+        super().__init__()        # do the parent's set-up first
+        self.fins = 7
+
+    def breathe(self):
+        super().breathe()
+        print("...under water")
+
+nemo = Fish()
+nemo.breathe()
+print(nemo.eyes, nemo.fins)
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">Inhale, exhale
+...under water
+2 7
+</pre>
+</details>
+<p><code>Animal</code> is the <strong>superclass</strong> (parent) and <code>Fish</code> is the <strong>subclass</strong> (child). In UML, draw an arrow with a hollow head from the child to the parent.</p>
+<p>The food in Snake <strong>is a</strong> turtle, with a certain look. So let it inherit:</p>
+<pre class="py ide" data-name="food.py">import random
+from turtle import Turtle
+
+
+class Food(Turtle):
+    def __init__(self):
+        super().__init__()
+        self.shape("circle")
+        self.penup()
+        self.shapesize(0.5)
+        self.color("gold")
+        self.refresh()
+
+    def refresh(self):
+        """Move to a random spot."""
+        self.goto(random.randint(-14, 14) * 20, random.randint(-14, 14) * 20)
+</pre>
+<h2>Problem 4: eating</h2>
+<p><code>distance()</code> tells you how far one turtle is from another. In the game loop:</p>
+<pre class="py">if snake.head.distance(food) &lt; 15:
+    food.refresh()
+    snake.extend()
+    scoreboard.increase()
+</pre>
+<p>Write <code>extend()</code> in <code>Snake</code>: add a segment at the position of the last one. Which method did you write yesterday that makes this one line long?</p>
+<h2>Problem 5: the score</h2>
+<p><code>Scoreboard</code> also inherits from <code>Turtle</code>. It is hidden, and it writes text.</p>
+<pre class="py ide" data-name="scoreboard.py">from turtle import Turtle
+
+
+class Scoreboard(Turtle):
+    def __init__(self):
+        super().__init__()
+        self.score = 0
+        self.color("white")
+        self.penup()
+        self.hideturtle()
+        self.goto(0, 265)
+        self.show()
+
+    def show(self):
+        self.clear()
+        self.write(f"Score: {self.score}", align="center", font=("Arial", 20, "normal"))
+
+    def increase(self):
+        self.score += 1
+        self.show()
+
+    def game_over(self):
+        self.goto(0, 0)
+        self.write("GAME OVER", align="center", font=("Arial", 28, "bold"))
+</pre>
+<h2>Problem 6: walls</h2>
+<p>The window reaches from -300 to 300. The game ends if the head's x or y is over 290 or under -290. Write one <code>if</code> with <code>or</code>. Or find a shorter way with <code>abs()</code>.</p>
+<h2>Problem 7: the tail</h2>
+<p>If the head is closer than 10 to any other segment, the game ends.</p>
+<pre class="py">for segment in snake.segments[1:]:
+    if snake.head.distance(segment) &lt; 10:
+        game_is_on = False
+        scoreboard.game_over()
+</pre>
+<p>Why <code>[1:]</code>? The head is always at a distance of 0 from itself.</p>
+<figure>
+<img src="../assets/img/snake.png" alt="A white snake on a black window with a gold piece of food and the score at the top" width="380">
+<figcaption>The finished game</figcaption>
+</figure>
+
+<details>
+<summary>Why does Food inherit from Turtle, but Snake does not?</summary>
+<p>Food is a turtle with a different look. A snake has many turtles, so it keeps them in a list. Ask "is a" or "has a" to decide.</p>
+</details>
+<section class="quest">
+<h2>Side quest: Retro arcade</h2>
+<p>Add a golden apple. Make it a subclass of <code>Food</code> that has a different colour and is worth 5 points.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>inheritance</dt><dd>Making a new class from an existing one. The new class gets all its attributes and methods for free.</dd></div>
+<div><dt>superclass</dt><dd>The class that is inherited from.</dd></div>
+<div><dt>subclass</dt><dd>The new class. <code>class Food(Turtle):</code> makes <code>Food</code> a subclass of <code>Turtle</code>.</dd></div>
+<div><dt><code>super().__init__()</code></dt><dd>Runs the superclass's constructor first, so that the new object is set up as a full turtle.</dd></div>
+<div><dt><code>.distance()</code></dt><dd>Gives how far a turtle is from another turtle or from a place.</dd></div>
+<div><dt><code>.write()</code></dt><dd>Writes text on the screen where the turtle is.</dd></div>
+<div><dt><code>.clear()</code></dt><dd>Erases what this turtle has drawn or written.</dd></div>
+<div><dt><code>.shapesize()</code></dt><dd>Stretches the turtle's shape.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>20 min</b> Lesson</li>
+<li><b>40 min</b> Build</li>
+<li><b>5 min</b> Save</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#A2">A2.3</a>, <a href="outline.html#A3">A3.2</a>, <a href="outline.html#B2">B2.3</a>, <a href="outline.html#B2">B2.4</a>, <a href="outline.html#B3">B3.2</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../assets/course.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

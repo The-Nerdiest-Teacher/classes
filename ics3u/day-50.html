@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 50: Dot painting and coordinates</title>
+<meta name="description" content="Day 50: Dot painting and coordinates">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-day="50" data-world="arcade">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 50</p>
+<h1>Dot painting and coordinates</h1>
+<p class="lore">Every arcade screen is a grid of dots, and every dot has an address: x and y.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Move to exact positions with goto()</li>
+<li>Draw a grid with nested loops</li>
+<li>Plan positions with arithmetic</li>
+</ul>
+</section>
+
+<h2>Warm-up</h2>
+<p>On squared paper, mark the centre as (0, 0). Plot a 4 × 4 grid of dots, 50 units apart, with the bottom-left dot at (-75, -75). What are the coordinates of the top-right dot?</p>
+<h2>The turtle's map</h2>
+<p>The centre of the window is (0, 0). Positive x is to the right and positive y is up, as in math class. <code>Screen().setup(width=600, height=600)</code> makes a window that reaches from about -300 to 300 each way.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tim.goto(x, y)</code></td>
+<td>Moves to a spot, and draws a line if the pen is down</td>
+</tr>
+<tr>
+<td><code>tim.teleport(x, y)</code></td>
+<td>Moves with no line (Python 3.12 and later)</td>
+</tr>
+<tr>
+<td><code>tim.xcor()</code>, <code>tim.ycor()</code></td>
+<td>Return the current position</td>
+</tr>
+<tr>
+<td><code>tim.setheading(0)</code></td>
+<td>Faces right. 90 is up, 180 is left, 270 is down</td>
+</tr>
+<tr>
+<td><code>tim.dot(20, "red")</code></td>
+<td>A dot with a diameter of 20</td>
+</tr>
+</tbody>
+</table></div>
+<div class="project">
+<h3>Today's project: dot painting</h3>
+<p>Some modern artists have sold grids of coloured dots for a great deal of money. Yours will have 10 rows of 10 dots, each with a diameter of 20 and 50 units apart, in colours from your own palette.</p>
+</div>
+<ol>
+<li>Choose a palette of at least eight colours as a list of RGB tuples. Take them from a photo you like with a colour picker.</li>
+<li>Work out where the bottom-left dot must be to put the grid in the centre.</li>
+<li>Use a loop inside a loop: one for the rows, one for the dots in a row.</li>
+<li>Hide the turtle and lift the pen, so that only dots show.</li>
+</ol>
+<pre class="py ide" data-name="dots.py">import random
+import turtle
+
+turtle.colormode(255)
+PALETTE = [(163, 22, 29), (237, 189, 76), (28, 26, 29)]    # add more of your own
+SPACING = 50
+SIZE = 20
+
+pen = turtle.Turtle()
+pen.hideturtle()
+pen.penup()
+pen.speed("fastest")
+
+# your nested loops go here
+
+turtle.Screen().exitonclick()
+</pre>
+<figure>
+<img src="../assets/img/dots.png" alt="A 10 by 10 grid of coloured dots" width="380">
+<figcaption>One possible painting</figcaption>
+</figure>
+
+<p><strong>Level up</strong></p>
+<ul>
+<li>No two neighbours in a row may have the same colour.</li>
+<li>Make the dots grow toward the centre.</li>
+<li>Read about <code>colorgram.py</code>, a package that pulls the colours out of an image. In Thonny, open Tools, Manage packages, to install packages.</li>
+</ul>
+<h2>Gallery</h2>
+<p>Leave your painting on the screen. Walk around and find one that used the coordinates in a way you did not think of.</p>
+<details>
+<summary>Why does 10 dots with 50 between them cover 450 units, and not 500?</summary>
+<p>Ten dots have nine gaps. Counting gaps in place of posts is called a fencepost error, and it is a common source of bugs.</p>
+</details>
+<section class="quest">
+<h2>Side quest: Retro arcade</h2>
+<p>Draw a Space Invader out of dots. Plan it on graph paper as rows of 0s and 1s, store each row in a list, and loop through the rows.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>coordinates</dt><dd>A pair of numbers, x and y, that name a place in the window. The centre is (0, 0).</dd></div>
+<div><dt><code>.penup()</code>, <code>.pendown()</code></dt><dd>Lift the pen so that moving draws nothing, and put it down again.</dd></div>
+<div><dt><code>.goto(x, y)</code></dt><dd>Moves the turtle straight to a place.</dd></div>
+<div><dt><code>.dot(size, colour)</code></dt><dd>Draws a filled circle where the turtle is.</dd></div>
+<div><dt><code>.hideturtle()</code></dt><dd>Hides the turtle shape, so that only the drawing shows.</dd></div>
+<div><dt><code>.setup(width, height)</code></dt><dd>A method of the screen that sets the size of the window.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>15 min</b> Lesson</li>
+<li><b>40 min</b> Project</li>
+<li><b>10 min</b> Gallery</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#A2">A2.3</a>, <a href="outline.html#A1">A1.6</a>, <a href="outline.html#B3">B3.1</a>, <a href="outline.html#B2">B2.2</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../assets/course.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

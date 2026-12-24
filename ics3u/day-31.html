@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 31: Nesting, and a silent auction</title>
+<meta name="description" content="Day 31: Nesting, and a silent auction">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Archivo+Narrow:wght@700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-day="31" data-world="wars">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 31</p>
+<h1>Nesting, and a silent auction</h1>
+<p class="lore">Watto's junk shop on Tatooine: many parts, many buyers, and a list of dictionaries to keep track of them all.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Put lists inside dictionaries and dictionaries inside lists</li>
+<li>Read a nested value step by step</li>
+<li>Find the highest bidder with a function</li>
+</ul>
+</section>
+<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+
+<h2>Warm-up</h2>
+<p>A travel app stores, for each country, a list of the cities you visited and the total number of days. Sketch how you could store that using dictionaries and lists.</p>
+<h2>Nesting</h2>
+<pre class="py run">trips = {
+    "France": {"cities": ["Paris", "Lyon"], "days": 9},
+    "Japan": {"cities": ["Tokyo", "Kyoto", "Osaka"], "days": 14},
+}
+print(trips["Japan"])
+print(trips["Japan"]["cities"])
+print(trips["Japan"]["cities"][1])
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">{'cities': ['Tokyo', 'Kyoto', 'Osaka'], 'days': 14}
+['Tokyo', 'Kyoto', 'Osaka']
+Kyoto
+</pre>
+</details>
+<p>Read a long chain from left to right, one bracket at a time. <code>trips["Japan"]</code> is a dictionary. Its <code>"cities"</code> is a list. Item 1 of that list is "Kyoto". If you are lost, print each step.</p>
+<p>A <strong>list of dictionaries</strong> is the most common shape for real data. Each dictionary is one record.</p>
+<pre class="py run">students = [
+    {"name": "Ali", "grade": 11, "marks": [72, 80]},
+    {"name": "Bea", "grade": 12, "marks": [91, 88, 95]},
+]
+for student in students:
+    average = sum(student["marks"]) / len(student["marks"])
+    print(f"{student['name']}: {average:.1f}")
+
+students.append({"name": "Chen", "grade": 11, "marks": []})
+print(len(students))
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">Ali: 76.0
+Bea: 91.3
+3
+</pre>
+</details>
+<div class="note">
+<p><strong>What would happen to Chen?</strong></p>
+<p>Chen has no marks yet, so <code>len()</code> is 0 and the average would divide by zero. If you move the <code>append</code> above the loop, you will see a ZeroDivisionError. How would you prevent it?</p>
+</div>
+<h2>Practice</h2>
+<p>Use <code>trips</code>. Predict first, then run.</p>
+<ol>
+<li>Print "Lyon".</li>
+<li>Add "Nara" to the cities in Japan.</li>
+<li>Add a trip to Mexico with one city and 7 days.</li>
+<li>Print the total number of days abroad.</li>
+</ol>
+<pre class="py run" data-name="Trips">trips = {
+    "France": {"cities": ["Paris", "Lyon"], "days": 9},
+    "Japan": {"cities": ["Tokyo", "Kyoto", "Osaka"], "days": 14},
+}
+</pre>
+<div class="project">
+<h3>Today's project: silent auction</h3>
+<p>People pass one computer around and bid in secret. When everybody has finished, the program announces the winner.</p>
+</div>
+<ol>
+<li>Ask for a name and a bid, and save them in a dictionary.</li>
+<li>Ask, "Is there another bidder?" If yes, "clear the screen" by printing 40 empty lines, so that the next person cannot see. Then repeat.</li>
+<li>When there are no more bidders, call <code>find_winner(bids)</code>.</li>
+<li><code>find_winner</code> loops through the dictionary and prints the highest bidder and the amount.</li>
+</ol>
+<p><strong>Before coding,</strong> draw the flowchart with a partner. Compare it with another pair's.</p>
+<p><strong>Level up</strong></p>
+<ul>
+<li>What if there is a tie? Decide on a fair rule, and code it.</li>
+<li>Refuse a bid of 0 or less.</li>
+<li>In a <strong>second-price auction</strong>, the highest bidder wins but pays the second-highest bid. Many online ad auctions have worked this way. Add it as an option.</li>
+</ul>
+<h2>Exit ticket</h2>
+<p><code>data = {"a": [10, 20, {"b": [30, 40]}]}</code>. Write the expression that gives 40.</p>
+<details>
+<summary>What is the difference between students[0]["name"] and students["name"][0]?</summary>
+<p>The first takes the first record, then its name. The second fails, because a list cannot be indexed with a string.</p>
+</details>
+<section class="quest">
+<h2>Side quest: Star Wars</h2>
+<p>Make a list of three starships. Each one is a dictionary with a name, a crew size and a top speed that you make up. Loop through the list and print the name of the fastest ship.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>nesting</dt><dd>Putting one collection inside another, such as a list inside a dictionary.</dd></div>
+<div><dt>list of dictionaries</dt><dd>A list in which every element is a dictionary. It works like a table: one dictionary for each row.</dd></div>
+<div><dt><code>students[0]["name"]</code></dt><dd>Two steps: first element 0 of the list, then the value under <code>"name"</code>.</dd></div>
+<div><dt><code>sum()</code></dt><dd>A function that adds up the numbers in a list.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>20 min</b> Lesson</li>
+<li><b>35 min</b> Project</li>
+<li><b>10 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#A1">A1.6</a>, <a href="outline.html#A2">A2.3</a>, <a href="outline.html#B1">B1.1</a>, <a href="outline.html#B1">B1.2</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../assets/course.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

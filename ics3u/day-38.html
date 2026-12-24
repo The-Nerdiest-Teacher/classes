@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 38: Blackjack: plan and first functions</title>
+<meta name="description" content="Day 38: Blackjack: plan and first functions">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Archivo+Narrow:wght@700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-day="38" data-world="wars">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 38</p>
+<h1>Blackjack: plan and first functions</h1>
+<p class="lore">Han Solo won the Millennium Falcon in a card game. Your card game starts today, and it starts with a plan.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Learn the rules by playing before writing code</li>
+<li>Split a large program into functions</li>
+<li>Test each function alone</li>
+</ul>
+</section>
+<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+
+<h2>Play first</h2>
+<p>In pairs, play three hands with real cards. One person is the dealer. Use our house rules:</p>
+<ul>
+<li>Number cards are worth their number. Jack, Queen and King are 10. An Ace is 11, or 1 if 11 would put you over 21.</li>
+<li>You and the dealer each get two cards. You see only the dealer's first card.</li>
+<li>You may keep taking cards ("hit") or stop ("stand"). Over 21 means you lose at once ("bust").</li>
+<li>When you stand, the dealer must take cards until they reach 17 or more.</li>
+<li>Closest to 21 wins. Equal totals are a draw. An Ace with a 10 in the first two cards is a <strong>blackjack</strong>, and beats everything except another blackjack.</li>
+<li>The deck is endless, so any card is always equally likely.</li>
+</ul>
+<p>There is no betting in this game. It is a study of decisions and probability.</p>
+<h2>Plan</h2>
+<p>With your partner, make a list of the <strong>data</strong> you need and the <strong>functions</strong> that work on it. Compare it with this structure chart:</p>
+<figure>
+<svg viewBox="0 0 720 210" role="img" aria-label="Structure chart: play_game calls deal_card, calculate_score and compare">
+<path d="M360 54V100M360 78H120V120M360 78H600V120M360 100V120" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<rect x="260" y="10" width="200" height="46" rx="5" fill="#a3161d"/><g fill="#1c1a1d"><rect x="15" y="120" width="210" height="70" rx="5"/><rect x="255" y="120" width="210" height="70" rx="5"/><rect x="495" y="120" width="210" height="70" rx="5"/></g>
+<g fill="#fff" text-anchor="middle" font-family="JetBrains Mono,Consolas,monospace" font-size="15"><text x="360" y="39">play_game()</text><text x="120" y="148">deal_card()</text><text x="360" y="148">calculate_score()</text><text x="600" y="148">compare()</text></g>
+<g fill="#ddd" text-anchor="middle" font-family="Atkinson Hyperlegible,Arial,sans-serif" font-size="14"><text x="120" y="174">returns one card</text><text x="360" y="174">list in, number out</text><text x="600" y="174">two scores in, text out</text></g>
+</svg>
+<figcaption>A structure chart shows which function calls which.</figcaption>
+</figure>
+
+<h2>Build three functions today</h2>
+<pre class="py run" data-name="Blackjack">import random
+CARDS = [11, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10]    # the Ace starts as 11
+
+def deal_card():
+    """Return a random card."""
+
+def calculate_score(cards):
+    """Return the total of a list of cards. A blackjack returns 0.
+    If the total is over 21 and there is an 11, count it as 1 instead."""
+
+def compare(player, dealer):
+    """Return a sentence that says who won."""
+</pre>
+<p>We use a score of 0 as a code for blackjack, since no real hand can add up to 0.</p>
+<p>Test each function alone, before you connect them:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>calculate_score([10, 7])</code></td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>calculate_score([11, 10])</code></td>
+<td>0 (blackjack)</td>
+</tr>
+<tr>
+<td><code>calculate_score([11, 5, 10])</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>calculate_score([11, 11])</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>calculate_score([11, 11, 10])</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>calculate_score([10, 9, 5])</code></td>
+<td>24</td>
+</tr>
+</tbody>
+</table></div>
+<p>The fifth test catches many people. If one Ace changes to 1 and the total is still over 21, the next Ace has to change too. Which word in your code should be <code>while</code>?</p>
+<h2>Next</h2>
+<p>The next two days are work periods for <a href="assignment-4.html">Assignment 4: Blackjack</a>.</p>
+<details>
+<summary>Why test functions one at a time?</summary>
+<p>If something goes wrong later, you already know these parts work, so you have fewer places to look.</p>
+</details>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Play a few hands</li>
+<li><b>20 min</b> Plan</li>
+<li><b>40 min</b> Build the first functions</li>
+<li><b>5 min</b> Check in</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#B1">B1.1</a>, <a href="outline.html#B1">B1.3</a>, <a href="outline.html#B2">B2.4</a>, <a href="outline.html#A3">A3.2</a>, <a href="outline.html#A4">A4.5</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../assets/course.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

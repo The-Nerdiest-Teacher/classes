@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 71: A study timer</title>
+<meta name="description" content="Day 71: A study timer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-day="71" data-world="who">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 71</p>
+<h1>A study timer</h1>
+<p class="lore">The Doctor says that time is not a straight line. Your timer makes it one: 25 minutes of work, then 5 of rest.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Schedule a function to run later with after()</li>
+<li>Format seconds as minutes and seconds</li>
+<li>Draw on a Canvas</li>
+</ul>
+</section>
+
+<h2>Warm-up</h2>
+<p>The Pomodoro technique: work for 25 minutes, then take a 5-minute break. After four rounds, take a longer break of 20 minutes. Write the order of the first eight periods. Which ones are odd, which are even?</p>
+<h2>Time in an event-driven program</h2>
+<p>In Snake, you used <code>time.sleep()</code> in a loop. In a window, that would freeze everything, because <code>mainloop()</code> could not notice clicks. Tkinter has its own tool: "call this function after so many milliseconds".</p>
+<pre class="py ide" data-name="countdown.py">from tkinter import Tk, Label
+
+def count_down(seconds):
+    label.config(text=seconds)
+    if seconds &gt; 0:
+        window.after(1000, count_down, seconds - 1)
+
+window = Tk()
+window.config(padx=60, pady=40)
+label = Label(window, text="", font=("Arial", 50))
+label.pack()
+count_down(10)
+window.mainloop()
+</pre>
+<p>The function arranges its own next call, a second later. In between, the window is free to react.</p>
+<p>To stop it, keep the ID that <code>after()</code> returns: <code>timer = window.after(...)</code>, and later <code>window.after_cancel(timer)</code>.</p>
+<h2>Minutes and seconds</h2>
+<pre class="py run">seconds = 1485
+print(f"{seconds // 60:02}:{seconds % 60:02}")
+seconds = 245
+print(f"{seconds // 60:02}:{seconds % 60:02}")
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">24:45
+04:05
+</pre>
+</details>
+<p><code>:02</code> means at least two digits, filled with zeros.</p>
+<div class="project">
+<h3>Today's project: study timer</h3>
+<p>Build a timer with Start and Reset that goes through the work and break periods by itself.</p>
+</div>
+<figure>
+<img src="../assets/img/timer.png" alt="A red study timer window showing Work, 24:59, Start and Reset buttons and check marks" width="320">
+<figcaption>One possible design</figcaption>
+</figure>
+
+<ol>
+<li>Make constants: <code>WORK_MIN = 25</code>, <code>SHORT_BREAK_MIN = 5</code>, <code>LONG_BREAK_MIN = 20</code>. <strong>While you test, set them to tiny values</strong>, or you will wait all day.</li>
+<li>Lay out a title label, the time, two buttons and a label for check marks.</li>
+<li><code>start()</code> adds 1 to the round. An odd round is work. The eighth is a long break. Every other even one is a short break.</li>
+<li><code>count_down()</code> shows the time. At 0, it calls <code>start()</code> for the next period.</li>
+<li><code>reset()</code> cancels the timer and puts everything back.</li>
+<li>After each work period, show one more check mark.</li>
+</ol>
+<p>A class makes this much easier, because <code>self.round</code> and <code>self.timer</code> can be shared by all of the methods.</p>
+<div class="note">
+<p><strong>Pressing Start twice</strong></p>
+<p>Two timers now run at once, and the time goes down two seconds at a time. How will you prevent it? You can turn a button off with <code>button.config(state="disabled")</code>.</p>
+</div>
+<p><strong>Level up:</strong> use a <code>Canvas</code> with a circle that shrinks as time passes, let the user set the lengths, or make a sound with <code>window.bell()</code>.</p>
+<h2>Exit ticket</h2>
+<p>Why must a window program never use <code>time.sleep(1500)</code>?</p>
+<details>
+<summary>What does after_cancel need, and where do you get it?</summary>
+<p>It needs the ID of the scheduled call. after() returns that ID, so save it when you schedule.</p>
+</details>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt><code>.after(1000, tick)</code></dt><dd>Tells the window to call the function <code>tick</code> in 1000 milliseconds, which is one second.</dd></div>
+<div><dt>why not <code>time.sleep()</code></dt><dd>In a window, <code>sleep</code> freezes everything, including the buttons. <code>.after()</code> lets the window keep working while it waits.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>20 min</b> Lesson</li>
+<li><b>40 min</b> Project</li>
+<li><b>5 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#A2">A2.2</a>, <a href="outline.html#A3">A3.2</a>, <a href="outline.html#B2">B2.5</a>, <a href="outline.html#B1">B1.1</a>, <a href="outline.html#D1">D1.2</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../assets/course.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
