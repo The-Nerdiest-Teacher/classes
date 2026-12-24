@@ -40,7 +40,7 @@ const COURSE = {
     { type: "lesson", title: "Binary: how computers store everything" },
     { type: "lesson", title: "Operating systems, files and backups" },
     { type: "lesson", title: "Malware and your protection plan" },
-    { type: "work",   title: "Assignment 1: Build a computer for a client" },
+    { type: "work",   title: "Assignment 1: Build a computer for a crew member" },
     { type: "test",   title: "Unit 1 test: hardware and systems" },
     { type: "lesson", title: "Your first Python programs", code: 1 },
     { type: "lesson", title: "Input and variables", code: 2 },

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 2 : The CPU and the motherboard</title>
-<meta name="description" content="Jour 2 : The CPU and the motherboard">
+<title>Jour 2 : Le processeur et la carte mère</title>
+<meta name="description" content="Jour 2 : Le processeur et la carte mère">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Antonio:wght@600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="2" data-world="trek">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 2</p>
-<h1>The CPU and the motherboard</h1>
-<p class="lore">The CPU is the warp core of your computer. Everything else depends on it, and it runs hot.</p>
+<h1>Le processeur et la carte mère</h1>
+<p class="lore">Le processeur est le cœur du vaisseau. Tout le reste en dépend, et il chauffe.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,133 +20,138 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Explain clock speed, cores and cache in plain words</li>
-<li>Describe the fetch, decode, execute cycle</li>
-<li>Use a motherboard's specifications to decide which parts fit together</li>
+<li>Expliquer en mots simples la fréquence d'horloge, les cœurs et la mémoire cache</li>
+<li>Décrire le cycle chercher, décoder, exécuter</li>
+<li>Utiliser les caractéristiques d'une carte mère pour décider quels composants vont ensemble</li>
 </ul>
 </section>
 
-<h2>Warm-up</h2>
-<p>Rank these three made-up processors for a student who mostly has 40 browser tabs open and plays one game. Be ready to defend your order.</p>
+<h2>Mise en train</h2>
+<p>Classe ces trois processeurs inventés pour une ou un enseigne qui garde surtout 40 cartes stellaires ouvertes dans les onglets d'un navigateur, et qui joue à un seul jeu après son quart. Prépare-toi à défendre ton classement.</p>
 <ul>
-<li><strong>A:</strong> 4 cores, up to 5.2 GHz, 8 MB cache</li>
-<li><strong>B:</strong> 8 cores, up to 4.8 GHz, 32 MB cache</li>
-<li><strong>C:</strong> 16 cores, up to 3.4 GHz, 24 MB cache</li>
+<li><strong>A :</strong> 4 cœurs, jusqu'à 5,2 GHz, 8 Mo de cache</li>
+<li><strong>B :</strong> 8 cœurs, jusqu'à 4,8 GHz, 32 Mo de cache</li>
+<li><strong>C :</strong> 16 cœurs, jusqu'à 3,4 GHz, 24 Mo de cache</li>
 </ul>
-<h2>What the CPU does all day</h2>
-<p>The CPU repeats three steps, billions of times each second:</p>
+<h2>Ce que le processeur fait toute la journée</h2>
+<p>Le processeur (<em>CPU</em>, pour <em>central processing unit</em>) répète trois étapes, des milliards de fois par seconde :</p>
 <ol>
-<li><strong>Fetch</strong> the next instruction from memory.</li>
-<li><strong>Decode</strong> it to find out what to do.</li>
-<li><strong>Execute</strong> it: add two numbers, compare them, or move data.</li>
+<li><strong>Chercher</strong> (<em>fetch</em>) la prochaine instruction dans la mémoire.</li>
+<li>La <strong>décoder</strong> (<em>decode</em>) pour savoir quoi faire.</li>
+<li>L'<strong>exécuter</strong> (<em>execute</em>) : additionner deux nombres, les comparer ou déplacer des données.</li>
 </ol>
-<p>Inside the CPU, the <strong>arithmetic logic unit</strong> (ALU) does the calculating and comparing. The <strong>control unit</strong> directs the traffic. <strong>Registers</strong> are tiny storage spots that hold the values being used this instant.</p>
-<h2>The numbers on the box</h2>
+<p>C'est comme un ordre sur la passerelle. L'ordre arrive (chercher), la personne à la barre trouve à quelles commandes il correspond (décoder), et le vaisseau bouge (exécuter).</p>
+<p>Dans le processeur, l'<strong>unité arithmétique et logique</strong> (UAL) fait les calculs et les comparaisons. L'<strong>unité de commande</strong> dirige la circulation. Les <strong>registres</strong> sont de minuscules cases de mémoire qui gardent les valeurs utilisées à l'instant même.</p>
+<h2>Les chiffres sur la boîte</h2>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Spec</th>
-<th>Meaning</th>
-<th>Who should care</th>
+<th>Caractéristique</th>
+<th>Ce qu'elle veut dire</th>
+<th>Qui devrait s'en soucier</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Clock speed</strong> (GHz)</td>
-<td>Billions of cycles per second. 4 GHz is four billion</td>
-<td>Games and older programs that do one thing at a time</td>
+<td><strong>Fréquence d'horloge</strong> (GHz)</td>
+<td>Des milliards de cycles par seconde. 4 GHz, c'est quatre milliards</td>
+<td>Les jeux et les vieux programmes qui font une seule chose à la fois</td>
 </tr>
 <tr>
-<td><strong>Cores</strong></td>
-<td>Complete processors on one chip, each able to work on its own task</td>
-<td>Video editing, 3D rendering, many programs at once</td>
+<td><strong>Cœurs</strong> (<em>cores</em>)</td>
+<td>Des processeurs complets sur une même puce, chacun capable de faire sa propre tâche</td>
+<td>Le montage vidéo, le rendu 3D, plusieurs programmes en même temps</td>
 </tr>
 <tr>
-<td><strong>Threads</strong></td>
-<td>How many tasks the cores can juggle. Some cores handle two</td>
-<td>The same people as cores</td>
+<td><strong>Fils d'exécution</strong> (<em>threads</em>)</td>
+<td>Le nombre de tâches que les cœurs peuvent mener de front. Certains cœurs en mènent deux</td>
+<td>Les mêmes personnes que pour les cœurs</td>
 </tr>
 <tr>
-<td><strong>Cache</strong> (MB)</td>
-<td>Very fast memory inside the CPU for data it will need again</td>
-<td>Everyone, games most of all</td>
+<td><strong>Mémoire cache</strong> (Mo)</td>
+<td>De la mémoire très rapide dans le processeur, pour les données dont il aura encore besoin</td>
+<td>Tout le monde, et surtout les jeux</td>
 </tr>
 <tr>
-<td><strong>TDP</strong> (watts)</td>
-<td>Roughly how much heat the cooler must remove</td>
-<td>Laptops and small, quiet computers</td>
+<td><strong>Enveloppe thermique</strong> (<em>TDP</em>, en watts)</td>
+<td>À peu près la chaleur que le refroidisseur doit évacuer</td>
+<td>Les portables et les petits ordinateurs silencieux</td>
 </tr>
 </tbody>
 </table></div>
 <div class="note">
-<p><strong>Watch out for this</strong></p>
-<p>Clock speed only compares well between chips of the same design. A newer chip at 4 GHz can beat an older one at 5 GHz because it gets more done in each cycle. To compare different designs, look for test results (benchmarks) of the programs you will really use.</p>
+<p><strong>Attention à ceci</strong></p>
+<p>La fréquence d'horloge se compare bien seulement entre des puces de même conception. Une puce récente à 4 GHz peut battre une vieille puce à 5 GHz, parce qu'elle en fait plus à chaque cycle. Pour comparer des conceptions différentes, cherche des résultats de tests (<em>benchmarks</em>) faits avec les programmes que tu utiliseras vraiment.</p>
 </div>
-<h2>The motherboard</h2>
-<p>The motherboard decides what can be connected to what. These are the specs that matter when you choose one:</p>
+<h2>La carte mère</h2>
+<p>La carte mère décide de ce qui peut être branché à quoi. Voici les caractéristiques qui comptent quand on en choisit une :</p>
 <ul>
-<li><strong>Socket.</strong> The CPU must match it exactly. An Intel CPU will not fit an AMD board, and a new CPU often will not fit last generation's socket.</li>
-<li><strong>Chipset.</strong> Decides which features and how many ports the board supports.</li>
-<li><strong>RAM slots and type.</strong> A board that takes DDR5 cannot use DDR4.</li>
-<li><strong>PCI Express (PCIe) slots.</strong> For graphics cards and other add-ons. Each new PCIe version doubles the speed of the one before.</li>
-<li><strong>M.2 slots.</strong> For fast SSDs that lie flat on the board.</li>
-<li><strong>Form factor.</strong> The size: ATX is full size, micro-ATX is smaller, Mini-ITX is tiny. The case has to fit it.</li>
+<li><strong>Le socle</strong> (<em>socket</em>). Le processeur doit lui correspondre exactement. Un processeur Intel n'entre pas dans une carte AMD, et souvent un nouveau processeur n'entre pas dans le socle de la génération précédente.</li>
+<li><strong>Le jeu de puces</strong> (<em>chipset</em>). Il détermine les fonctions de la carte et son nombre de ports.</li>
+<li><strong>Les fentes de mémoire et leur type.</strong> Une carte qui prend de la DDR5 ne peut pas utiliser de la DDR4.</li>
+<li><strong>Les fentes PCI Express (PCIe).</strong> Pour les cartes graphiques et d'autres cartes d'extension. Chaque nouvelle version de PCIe double la vitesse de la précédente.</li>
+<li><strong>Les fentes M.2.</strong> Pour les disques SSD rapides, posés à plat sur la carte.</li>
+<li><strong>Le format</strong> (<em>form factor</em>). C'est la taille : ATX est le format complet, micro-ATX est plus petit, Mini-ITX est minuscule. Le boîtier doit pouvoir la recevoir.</li>
 </ul>
-<p>Parts talk over a <strong>bus</strong>, a shared set of electrical paths. <strong>Bus speed</strong> and <strong>bus width</strong> tell you how much data can move each second. A fast CPU with a slow connection to memory spends its time waiting.</p>
-<p>The board also holds a small chip with the <strong>firmware</strong> (BIOS or UEFI). That is the first program to run when you press the power button, and it starts the operating system.</p>
-<h2>Activity: will it work?</h2>
-<p>For each build, decide whether the parts work together. If not, name the problem and the cheapest fix.</p>
+<p>Les composants se parlent par un <strong>bus</strong>, un ensemble de chemins électriques partagés. La <strong>vitesse</strong> et la <strong>largeur du bus</strong> disent combien de données peuvent circuler chaque seconde. Un processeur rapide relié à la mémoire par une connexion lente passe son temps à attendre.</p>
+<p>La carte porte aussi une petite puce qui contient le <strong>micrologiciel</strong> (<em>firmware</em> : le BIOS ou l'UEFI). C'est le premier programme qui s'exécute quand on appuie sur le bouton de mise en marche, et c'est lui qui lance le système d'exploitation.</p>
+<h2>Activité : est-ce que ça va fonctionner?</h2>
+<p>La salle des machines a quatre montages sur l'établi. Pour chacun, décide si les composants fonctionnent ensemble. Sinon, nomme le problème et la réparation la moins chère.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Build</th>
-<th>CPU</th>
-<th>Board</th>
-<th>RAM</th>
-<th>Case</th>
+<th>Montage</th>
+<th>Processeur</th>
+<th>Carte mère</th>
+<th>Mémoire vive</th>
+<th>Boîtier</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td>AM5 socket</td>
+<td>Socle AM5</td>
 <td>AM5, DDR5, ATX</td>
-<td>2 × 16 GB DDR5</td>
-<td>ATX tower</td>
+<td>2 × 16 Go DDR5</td>
+<td>Tour ATX</td>
 </tr>
 <tr>
 <td>2</td>
-<td>LGA 1851 socket</td>
+<td>Socle LGA 1851</td>
 <td>AM5, DDR5, micro-ATX</td>
-<td>2 × 16 GB DDR5</td>
-<td>ATX tower</td>
+<td>2 × 16 Go DDR5</td>
+<td>Tour ATX</td>
 </tr>
 <tr>
 <td>3</td>
-<td>AM5 socket</td>
+<td>Socle AM5</td>
 <td>AM5, DDR5, ATX</td>
-<td>2 × 8 GB DDR4</td>
-<td>ATX tower</td>
+<td>2 × 8 Go DDR4</td>
+<td>Tour ATX</td>
 </tr>
 <tr>
 <td>4</td>
-<td>AM5 socket</td>
+<td>Socle AM5</td>
 <td>AM5, DDR5, ATX</td>
-<td>1 × 32 GB DDR5</td>
-<td>Mini-ITX cube</td>
+<td>1 × 32 Go DDR5</td>
+<td>Cube Mini-ITX</td>
 </tr>
 </tbody>
 </table></div>
-<p>Then find the real specifications of the computer in front of you. On Windows, open Task Manager, choose <strong>Performance</strong>, then <strong>CPU</strong>. Record the model, base speed, cores and cache. Leave the window open and start a video: which graph moves?</p>
-<h2>Exit ticket</h2>
-<p>In two sentences, explain to someone buying their first laptop why "more GHz" is not the whole story.</p>
+<p>Ensuite, trouve les vraies caractéristiques de l'ordinateur devant toi. Sous Windows, ouvre le Gestionnaire des tâches, choisis <strong>Performance</strong>, puis <strong>Processeur</strong>. Note le modèle, la vitesse de base, le nombre de cœurs et la mémoire cache. Laisse la fenêtre ouverte et démarre une vidéo : quel graphique bouge?</p>
+<h2>Billet de sortie</h2>
+<p>En deux phrases, explique à une cadette ou à un cadet qui achète son premier portable pourquoi « plus de GHz » ne dit pas tout.</p>
 <details>
-<summary>A friend's CPU has 16 cores, but their favourite old game runs no faster than on 4 cores. Why?</summary>
-<p>The game was probably written to do its main work on one core, so the other cores sit idle. The speed of a single core matters more there.</p>
+<summary>Le processeur d'une amie a 16 cœurs, mais son vieux jeu préféré ne roule pas plus vite qu'avec 4 cœurs. Pourquoi?</summary>
+<p>Le jeu a probablement été écrit pour faire son travail principal sur un seul cœur, alors les autres cœurs ne font rien. La vitesse d'un seul cœur compte davantage dans ce cas.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Tes réponses pour les quatre montages, et les caractéristiques de ton propre ordinateur.</p>
+</section>
 <section class="quest">
 <h2>Quête secondaire : Star Trek</h2>
-<p>The chief engineer always says the engines cannot take any more. Look up the CPU in the computer you are using: its name, its number of cores and its clock speed. What would "giving it more power" really mean?</p>
+<p>Dans Star Trek, l'ingénieur en chef dit toujours que les moteurs ne tiendront pas plus longtemps. Cherche le processeur de l'ordinateur que tu utilises : son nom, son nombre de cœurs et sa fréquence d'horloge. Que voudrait vraiment dire « lui donner plus de puissance »?</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 </article>
@@ -155,10 +160,10 @@
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up: rank these processors</li>
-<li><b>30 min</b> Lesson</li>
-<li><b>25 min</b> Activity: read a spec sheet</li>
-<li><b>10 min</b> Exit ticket</li>
+<li><b>10 min</b> Mise en train : classe ces processeurs</li>
+<li><b>30 min</b> Leçon</li>
+<li><b>25 min</b> Activité : lire une fiche technique</li>
+<li><b>10 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>
