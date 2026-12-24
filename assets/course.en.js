@@ -119,7 +119,7 @@ const COURSE = {
     { type: "work",   title: "Build day 5: testing and feature freeze" },
     { type: "work",   title: "Build day 6: user guide and clean code" },
     { type: "work",   title: "Client trial and project interviews" },
-    { type: "work",   title: "Showcase and hand in" },
+    { type: "work",   title: "Showcase, portfolio and hand in" },
     { type: "lesson", title: "Exam review 1: ideas and tracing" },
     { type: "lesson", title: "Exam review 2: writing code, and goodbye" }
   ]
