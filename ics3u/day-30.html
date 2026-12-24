@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 30 : Dictionaries</title>
-<meta name="description" content="Jour 30 : Dictionaries">
+<title>Jour 30 : Les dictionnaires</title>
+<meta name="description" content="Jour 30 : Les dictionnaires">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Archivo+Narrow:wght@700&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="30" data-world="wars">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 30</p>
-<h1>Dictionaries</h1>
-<p class="lore">A protocol droid knows over six million forms of communication. It finds each one by name. That is a dictionary.</p>
+<h1>Les dictionnaires</h1>
+<p class="lore">Un droïde de protocole connaît plus de six millions de formes de communication. Il trouve chacune par son nom. C'est un dictionnaire.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,122 +20,132 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Store pairs of keys and values</li>
-<li>Add, change, look up and loop through entries</li>
-<li>Choose between a list and a dictionary</li>
+<li>Stocker des paires de clés et de valeurs</li>
+<li>Ajouter, modifier, chercher et parcourir des entrées</li>
+<li>Choisir entre une liste et un dictionnaire</li>
 </ul>
 </section>
 <p class="no-ai"><strong>Pas d'IA dans cette unité.</strong> Écris chaque ligne toi-même : pas de ChatGPT, de Copilot, de Gemini ni d'aucun autre outil d'IA, en classe comme à la maison. Tu es ici pour développer une habileté, et personne ne peut la développer à ta place. <a href="outline.html#ai">Pourquoi?</a></p>
 
-<h2>Warm-up</h2>
-<p>You keep phone numbers in two lists, <code>names</code> and <code>numbers</code>, in matching order. How would you find Bea's number? What could go wrong if you sort one of the lists?</p>
-<h2>Look things up by name</h2>
-<p>In a real dictionary, you look up a word and find its meaning. In Python, you look up a <strong>key</strong> and find its <strong>value</strong>.</p>
-<pre class="py run">phone = {
-    "Ali": "555-0142",
-    "Bea": "555-0187",
-    "Chen": "555-0110",
+<h2>Mise en train</h2>
+<p>Un droïde de protocole suit les héros de la Rébellion avec deux listes, <code>noms</code> et <code>planetes</code>, placées dans le même ordre. Comment trouve-t-il la planète où se trouve Leia? Qu'est-ce qui pourrait mal tourner s'il trie une seule des deux listes?</p>
+<h2>Chercher par nom</h2>
+<p>Dans un vrai dictionnaire, tu cherches un mot et tu trouves sa définition. En Python, tu cherches une <strong>clé</strong> (<em>key</em>) et tu trouves sa <strong>valeur</strong> (<em>value</em>). Un <strong>dictionnaire</strong> (<em>dictionary</em>) s'écrit entre accolades, <code>{ }</code>. Chaque entrée est une clé, un deux-points et une valeur.</p>
+<pre class="py run">lieu = {
+    "Luke": "Tatooine",
+    "Leia": "Alderaan",
+    "Yoda": "Dagobah",
 }
-print(phone["Bea"])
-phone["Dana"] = "555-0165"      # add a new entry
-phone["Ali"] = "555-0199"       # change an entry
-del phone["Chen"]               # remove an entry
-print(phone)
-print(len(phone))
+print(lieu["Leia"])
+lieu["Han"] = "Mos Eisley"      # ajoute une entrée
+lieu["Luke"] = "Hoth"           # modifie une entrée
+del lieu["Yoda"]                # supprime une entrée
+print(lieu)
+print(len(lieu))
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">555-0187
-{'Ali': '555-0199', 'Bea': '555-0187', 'Dana': '555-0165'}
+<pre class="out">Alderaan
+{'Luke': 'Hoth', 'Leia': 'Alderaan', 'Han': 'Mos Eisley'}
 3
 </pre>
 </details>
-<p>Adding and changing look the same. If the key is new, it is added. If it exists, the value is replaced. A dictionary can never have two copies of one key.</p>
-<p>A key that is not there causes a <strong>KeyError</strong>. Check first, or use <code>.get()</code>, which gives <code>None</code> or a default you choose:</p>
-<pre class="py run">stock = {"apples": 12, "pears": 0}
-if "plums" in stock:
-    print(stock["plums"])
+<p>L'ajout et la modification s'écrivent de la même façon. Si la clé est nouvelle, elle est ajoutée. Si elle existe déjà, sa valeur est remplacée. Un dictionnaire ne peut jamais contenir deux fois la même clé. Le mot <code>del</code> vient de l'anglais <em>delete</em>, « supprimer ».</p>
+<p>Une clé qui n'existe pas cause une <strong>KeyError</strong> (« erreur de clé »). Vérifie d'abord avec <code>in</code>, ou utilise <code>.get()</code>, qui donne <code>None</code> ou une valeur par défaut que tu choisis. <em>Get</em> veut dire « obtenir ». Voici l'inventaire d'un magasin de ferraille sur Tatooine :</p>
+<pre class="py run">stock = {"convertisseurs": 12, "hyperpropulseurs": 0}
+if "sabres laser" in stock:
+    print(stock["sabres laser"])
 else:
-    print("We do not sell plums")
-print(stock.get("plums", 0))
+    print("Nous ne vendons pas de sabres laser")
+print(stock.get("sabres laser", 0))
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">We do not sell plums
+<pre class="out">Nous ne vendons pas de sabres laser
 0
 </pre>
 </details>
-<h2>Looping</h2>
-<pre class="py run">marks = {"Ali": 81, "Bea": 94, "Chen": 67}
-for name in marks:
-    print(name, marks[name])
+<h2>Parcourir un dictionnaire</h2>
+<p>Trois pilotes ont essayé le simulateur de vol des Rebelles. Voici leurs pointages sur 100.</p>
+<pre class="py run">pointages = {"Luke": 81, "Wedge": 94, "Biggs": 67}
+for nom in pointages:
+    print(nom, pointages[nom])
 
-for name, mark in marks.items():
-    if mark &gt;= 80:
-        print(f"{name} is on the honour roll")
+for nom, pointage in pointages.items():
+    if pointage &gt;= 80:
+        print(f"{nom} entre dans l'escadron Rouge")
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">Ali 81
-Bea 94
-Chen 67
-Ali is on the honour roll
-Bea is on the honour roll
+<pre class="out">Luke 81
+Wedge 94
+Biggs 67
+Luke entre dans l'escadron Rouge
+Wedge entre dans l'escadron Rouge
 </pre>
 </details>
-<p>A simple loop gives you the <strong>keys</strong>. <code>.items()</code> gives both.</p>
-<h2>List or dictionary?</h2>
+<p>Une boucle simple te donne les <strong>clés</strong>. <code>.items()</code> donne à la fois la clé et la valeur, alors la boucle a besoin de deux variables. <em>Items</em> veut dire « éléments ».</p>
+<h2>Liste ou dictionnaire?</h2>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Use a list when</th>
-<th>Use a dictionary when</th>
+<th>Utilise une liste quand</th>
+<th>Utilise un dictionnaire quand</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Order matters</td>
-<td>You look things up by a label</td>
+<td>L'ordre compte</td>
+<td>Tu cherches les choses par une étiquette</td>
 </tr>
 <tr>
-<td>You need position 0, 1, 2</td>
-<td>Each item has a name</td>
+<td>Tu as besoin de la position 0, 1, 2</td>
+<td>Chaque élément porte un nom</td>
 </tr>
 <tr>
-<td>Example: a queue of songs</td>
-<td>Example: a price list</td>
+<td>Exemple : les vaisseaux qui attendent pour atterrir, dans l'ordre</td>
+<td>Exemple : la liste de prix du magasin de ferraille</td>
 </tr>
 </tbody>
 </table></div>
-<h2>Practice</h2>
-<p><strong>1. Levels.</strong> Start with <code>scores = {"Hana": 81, "Raj": 78, "Theo": 99, "Zoe": 64}</code>. Make a <strong>new</strong> dictionary with the same names and the words "Level 4" (80 and up), "Level 3" (70 to 79) or "Level 2" (60 to 69).</p>
-<p><strong>2. Translator.</strong> Make a dictionary with ten English words and their translations in a language you know or are learning. Ask for words until the user types "quit". If the word is missing, offer to add it.</p>
-<p><strong>3. Letter counter.</strong> Ask for a sentence. Count how many times each letter appears.</p>
+<h2>Exercices</h2>
+<p><strong>1. Les grades.</strong> Commence avec <code>pointages = {"Luke": 81, "Wedge": 78, "Leia": 99, "Biggs": 64}</code>. Crée un <strong>nouveau</strong> dictionnaire avec les mêmes noms et le grade « Commandant » (80 et plus), « Capitaine » (70 à 79) ou « Lieutenant » (60 à 69).</p>
+<p><strong>2. Le droïde traducteur.</strong> C-3PO gagne sa vie en traduisant. Construis un petit traducteur : un dictionnaire de dix mots français et de leur traduction dans une langue que tu connais ou que tu apprends. Demande des mots jusqu'à ce que la personne tape « fin ». Si le mot est absent, offre de l'ajouter.</p>
+<p><strong>3. Le compteur de lettres.</strong> Demande un message intercepté. Compte combien de fois chaque lettre apparaît. Dans un long message en français, la lettre la plus fréquente est presque toujours le <code>e</code>. Comment cela pourrait-il t'aider à casser le chiffre d'hier?</p>
 <details>
 <summary>Indice</summary>
-<p>For each letter, if it is already a key, add 1 to its value. If not, set it to 1. Or in one line: <code>counts[letter] = counts.get(letter, 0) + 1</code>.</p>
+<p>Pour chaque lettre : si elle est déjà une clé, ajoute 1 à sa valeur. Sinon, donne-lui la valeur 1. Ou en une seule ligne : <code>compte[lettre] = compte.get(lettre, 0) + 1</code>.</p>
 </details>
-<p><strong>4. Highest value.</strong> Print the name of the student with the highest mark, without <code>max()</code>. It is the Day 20 pattern again.</p>
-<h2>Exit ticket</h2>
-<p>Give one thing from your own life that fits a list, and one that fits a dictionary. What are the keys?</p>
+<p><strong>4. Le meilleur pilote.</strong> Affiche le nom de la personne qui a le pointage le plus élevé, sans <code>max()</code>. C'est encore le modèle du jour 20.</p>
+<h2>Billet de sortie</h2>
+<p>Pense à un vaisseau spatial. Nomme une chose à bord qui convient à une liste, et une chose qui convient à un dictionnaire. Quelles sont les clés?</p>
 <details>
-<summary>Can a list be a value in a dictionary?</summary>
-<p>Yes. A value can be anything, even another dictionary. You will use that tomorrow.</p>
+<summary>Une liste peut-elle être une valeur dans un dictionnaire?</summary>
+<p>Oui. Une valeur peut être n'importe quoi, même un autre dictionnaire. Tu t'en serviras demain.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Ton droïde traducteur (exercice 2), ou le dernier programme des exercices que tu as terminé.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-30"># Jour 30 : Les dictionnaires
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="quest">
 <h2>Quête secondaire : Star Wars</h2>
-<p>Make a dictionary of droids and their jobs, such as R2-D2 for astromech and C-3PO for protocol. Ask for a droid's name and print its job. If the name is missing, print "These are not the droids you are looking for."</p>
+<p>Crée un dictionnaire de droïdes et de leurs tâches, comme R2-D2 pour astromécano et C-3PO pour protocole. Demande le nom d'un droïde et affiche sa tâche. Si le nom est absent, affiche « Ce ne sont pas les droïdes que vous recherchez. »</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>dictionary</dt><dd>Pairs of keys and values inside <code>{ }</code>. You look a value up by its key, not by a number.</dd></div>
-<div><dt>key</dt><dd>The name you look up, such as <code>"Chen"</code>.</dd></div>
-<div><dt>value</dt><dd>What is stored under a key, such as a phone number.</dd></div>
-<div><dt><code>phone["Chen"]</code></dt><dd>The value stored under the key <code>"Chen"</code>. With <code>=</code> after it, it adds or changes that value.</dd></div>
-<div><dt><code>.get(key)</code></dt><dd>Looks a key up without crashing. It gives <code>None</code>, or a default that you choose, when the key is missing.</dd></div>
-<div><dt><code>del</code></dt><dd>Removes an entry: <code>del phone["Chen"]</code>.</dd></div>
-<div><dt><code>in</code> with a dictionary</dt><dd>Asks whether a key is there.</dd></div>
-<div><dt><code>.items()</code></dt><dd>Gives each key with its value, for a loop: <code>for name, number in phone.items():</code>.</dd></div>
-<div><dt>KeyError</dt><dd>The error for a key that is not in the dictionary.</dd></div>
+<div><dt>dictionnaire (<em>dictionary</em>)</dt><dd>Des paires de clés et de valeurs entre <code>{ }</code>. On cherche une valeur par sa clé, et non par un numéro.</dd></div>
+<div><dt>clé (<em>key</em>)</dt><dd>Le nom qu'on cherche, comme <code>"Leia"</code>.</dd></div>
+<div><dt>valeur (<em>value</em>)</dt><dd>Ce qui est stocké sous une clé, comme la planète où se trouve Leia.</dd></div>
+<div><dt><code>lieu["Leia"]</code></dt><dd>La valeur stockée sous la clé <code>"Leia"</code>. Suivi de <code>=</code>, il ajoute ou modifie cette valeur.</dd></div>
+<div><dt><code>.get(cle)</code></dt><dd>Cherche une clé sans faire planter le programme. Il donne <code>None</code>, ou une valeur par défaut que tu choisis, quand la clé est absente.</dd></div>
+<div><dt><code>del</code></dt><dd>Supprime une entrée : <code>del lieu["Yoda"]</code>.</dd></div>
+<div><dt><code>in</code> avec un dictionnaire</dt><dd>Demande si une clé s'y trouve.</dd></div>
+<div><dt><code>.items()</code></dt><dd>Donne chaque clé avec sa valeur, pour une boucle : <code>for nom, pointage in pointages.items():</code>.</dd></div>
+<div><dt>KeyError</dt><dd>L'erreur pour une clé qui n'est pas dans le dictionnaire.</dd></div>
 </dl>
 </section>
 </article>
@@ -144,10 +154,10 @@ Bea is on the honour roll
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>25 min</b> Lesson</li>
-<li><b>30 min</b> Practice</li>
-<li><b>10 min</b> Exit ticket</li>
+<li><b>10 min</b> Mise en train</li>
+<li><b>25 min</b> Leçon</li>
+<li><b>30 min</b> Exercices</li>
+<li><b>10 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>

@@ -28,51 +28,72 @@
 <p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
 
 <h2>Warm-up</h2>
-<p>Which has more people, Hamilton or Winnipeg? Halifax or London, Ontario? Write your guesses. The game you build today will tell you.</p>
+<p>Which is longer, the Millennium Falcon or a Jawa sandcrawler? A Star Destroyer or a Mon Calamari cruiser? Write your guesses. The game you build today will tell you.</p>
 <h2>Keep data apart from code</h2>
-<p>Put the data in its own file, <code>game_data.py</code>. If you want a new version of the game, you change the data and leave the code alone.</p>
-<pre class="file" data-name="game_data.py"># Population of the city itself, Statistics Canada, 2021 Census
+<p>Put the data in its own file, <code>game_data.py</code>. A file that holds only data is called a <strong>data module</strong>. If you want a new version of the game, you change the data and leave the code alone.</p>
+<pre class="file" data-name="game_data.py"># Lengths in metres, rounded, as given in Star Wars reference books.
+# The ships are made up, so the numbers are too, and the books do not always agree.
 data = [
-    {"name": "Toronto", "province": "Ontario", "population": 2794356},
-    {"name": "Montreal", "province": "Quebec", "population": 1762949},
-    {"name": "Calgary", "province": "Alberta", "population": 1306784},
-    {"name": "Ottawa", "province": "Ontario", "population": 1017449},
-    {"name": "Edmonton", "province": "Alberta", "population": 1010899},
-    {"name": "Winnipeg", "province": "Manitoba", "population": 749607},
-    {"name": "Mississauga", "province": "Ontario", "population": 717961},
-    {"name": "Vancouver", "province": "British Columbia", "population": 662248},
-    {"name": "Brampton", "province": "Ontario", "population": 656480},
-    {"name": "Hamilton", "province": "Ontario", "population": 569353},
-    {"name": "Quebec City", "province": "Quebec", "population": 549459},
-    {"name": "Halifax", "province": "Nova Scotia", "population": 439819},
-    {"name": "London", "province": "Ontario", "population": 422324},
-    {"name": "Saskatoon", "province": "Saskatchewan", "population": 266141},
-    {"name": "Sudbury", "province": "Ontario", "population": 166004},
-    {"name": "Thunder Bay", "province": "Ontario", "population": 108843},
+    {"name": "snowspeeder", "side": "Rebel Alliance", "length": 5},
+    {"name": "TIE fighter", "side": "Empire", "length": 7},
+    {"name": "Jedi starfighter", "side": "Jedi Order", "length": 8},
+    {"name": "Naboo starfighter", "side": "Naboo", "length": 11},
+    {"name": "X-wing", "side": "Rebel Alliance", "length": 13},
+    {"name": "Y-wing", "side": "Rebel Alliance", "length": 16},
+    {"name": "Imperial shuttle", "side": "Empire", "length": 20},
+    {"name": "Millennium Falcon", "side": "Rebel Alliance", "length": 35},
+    {"name": "sandcrawler", "side": "Jawas", "length": 37},
+    {"name": "Rebel blockade runner", "side": "Rebel Alliance", "length": 126},
+    {"name": "medical frigate", "side": "Rebel Alliance", "length": 300},
+    {"name": "Mon Calamari cruiser", "side": "Rebel Alliance", "length": 1300},
+    {"name": "Star Destroyer", "side": "Empire", "length": 1600},
+    {"name": "Super Star Destroyer", "side": "Empire", "length": 19000},
+    {"name": "Death Star", "side": "Empire", "length": 160000},
+    {"name": "second Death Star", "side": "Empire", "length": 200000},
 ]
 </pre>
+<p>Another program can now import the data. <code>from game_data import data</code> brings in the list itself, so that you can write <code>data</code> with no module name in front.</p>
+<pre class="py run">from game_data import data
+
+print(len(data))
+print(data[0]["name"], data[0]["length"])
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">16
+snowspeeder 5
+</pre>
+</details>
 <div class="project">
 <h3>Today's project: higher or lower</h3>
-<p>Show two cities. The player says which has more people. A right answer earns a point, and the winning city stays on for the next round. A wrong answer ends the game.</p>
+<p>Show two ships. The player says which is longer. A right answer earns a point, and the longer ship stays on for the next round. A wrong answer ends the game.</p>
 </div>
-<pre class="out">A: Hamilton, Ontario
+<pre class="out">A: Millennium Falcon (Rebel Alliance)
         versus
-B: Winnipeg, Manitoba
-Which has more people? Type A or B: b
+B: sandcrawler (Jawas)
+Which is longer? Type A or B: b
 Right! Score: 1
 </pre>
 <p>This time there are no steps. Break the problem down yourself. Write your list of small tasks as comments, from easiest to hardest, then do them one at a time.</p>
 <details>
 <summary>Hint</summary>
-<p>Good functions to have: <code>describe(city)</code>, which returns a string, and <code>check(answer, a, b)</code>, which returns True or False. To move on, use <code>a = b</code> and then pick a new <code>b</code>. What if the new b is the same city as a?</p>
+<p>Good functions to have: <code>describe(ship)</code>, which returns a string, and <code>check(answer, a, b)</code>, which returns True or False. To move on, use <code>a = b</code> and then pick a new <code>b</code>. What if the new b is the same ship as a?</p>
 </details>
-<p>You may swap in your own data: songs and streams, animals and speeds, players and goals. Say where the numbers came from.</p>
+<p>You may swap in your own data: characters and their heights, songs and streams, animals and speeds, or Canadian cities and their populations. Say where the numbers came from.</p>
 <h2>Review for the test</h2>
 <p>Tomorrow's test covers Days 28 to 41. Use the <a href="review-unit-3.html">Unit 3 review</a>.</p>
 <details>
 <summary>What did you gain by putting the data in its own file?</summary>
 <p>You can swap or fix the data without touching the game, and use the same data in another program.</p>
 </details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>Your higher or lower game, with your list of small tasks in comments.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-41"># Day 41: Higher or lower: a game made of data
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
 <section class="quest">
 <h2>Side quest: Star Wars</h2>
 <p>Write the data for your own game about ships or characters. Each entry needs a name, a number to compare and a short description. Five entries are enough to play.</p>

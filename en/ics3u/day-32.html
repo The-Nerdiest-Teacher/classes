@@ -28,26 +28,27 @@
 <p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
 
 <h2>Warm-up</h2>
-<p>You ask a friend to work out a tip. One friend shouts the answer across the room. The other hands you a note. Which one can you use in your next calculation, without copying it down?</p>
+<p>You ask two droids to work out how much fuel the next trip needs. One droid says the answer out loud. The other hands you a data card with the answer on it. Which answer can the ship's computer use in its next calculation?</p>
 <h2>return</h2>
-<p><code>print()</code> shouts. <code>return</code> hands the value back to the line that called the function.</p>
-<pre class="py run">def with_tax(price):
+<p><code>print()</code> says the answer out loud. <code>return</code> hands the value back to the line that called the function, like a probe droid that reports back to its ship.</p>
+<p>In Mos Eisley, Jabba takes a fee of 13% on everything that is sold. This function gives back a price with the fee added.</p>
+<pre class="py run">def with_fee(price):
     return price * 1.13
 
-shoes = with_tax(80)
-hat = with_tax(20)
-print(f"{shoes + hat:.2f}")
+droid = with_fee(80)
+parts = with_fee(20)
+print(f"{droid + parts:.2f}")
 </pre>
 <details class="result"><summary>Show the output</summary>
 <pre class="out">113.00
 </pre>
 </details>
-<p>You have used returned values for weeks: <code>len()</code>, <code>input()</code> and <code>random.randint()</code> all return something.</p>
+<p>The call <code>with_fee(80)</code> is replaced by the value that comes back, so that value can be stored in a variable and used again. You have used returned values for weeks: <code>len()</code>, <code>input()</code> and <code>random.randint()</code> all return something.</p>
 <p>What happens if you forget <code>return</code>?</p>
-<pre class="py run">def add(a, b):
-    print(a + b)
+<pre class="py run">def crew_total(pilots, droids):
+    print(pilots + droids)
 
-result = add(2, 3)
+result = crew_total(2, 3)
 print(result)
 </pre>
 <details class="result"><summary>Show the output</summary>
@@ -57,54 +58,63 @@ None
 </details>
 <p>A function without <code>return</code> gives back <code>None</code>, Python's word for "nothing".</p>
 <h2>return ends the function</h2>
-<pre class="py run">def letter_grade(mark):
-    if mark &gt; 100 or mark &lt; 0:
-        return "Not a valid mark"
-    if mark &gt;= 80:
-        return "A"
-    if mark &gt;= 70:
-        return "B"
-    return "C or below"
+<pre class="py run">def ship_class(crew):
+    if crew &lt; 1:
+        return "Not a valid crew"
+    if crew &gt;= 1000:
+        return "cruiser"
+    if crew &gt;= 2:
+        return "freighter"
+    return "starfighter"
 
-print(letter_grade(85))
-print(letter_grade(140))
-print(letter_grade(12))
+print(ship_class(37000))
+print(ship_class(0))
+print(ship_class(1))
 </pre>
 <details class="result"><summary>Show the output</summary>
-<pre class="out">A
-Not a valid mark
-C or below
+<pre class="out">cruiser
+Not a valid crew
+starfighter
 </pre>
 </details>
-<p>As soon as Python reaches a <code>return</code>, it leaves the function. That is why plain <code>if</code>s are enough here.</p>
+<p>As soon as Python reaches a <code>return</code>, it leaves the function. That is why plain <code>if</code>s are enough here, with no <code>elif</code>.</p>
 <h2>Docstrings</h2>
-<p>A string on the first line of a function explains it. PyCharm shows it when you hover over the name, and so does <code>help()</code>.</p>
-<pre class="py run">def hypotenuse(a, b):
-    """Return the longest side of a right triangle with short sides a and b."""
-    return (a ** 2 + b ** 2) ** 0.5
+<p>A string on the first line of a function explains it. It is called a <strong>docstring</strong>, and it is written between triple quotation marks. PyCharm shows it when you hover over the function's name, and so does <code>help()</code>.</p>
+<pre class="py run">def distance(x, y):
+    """Return the straight-line distance, in parsecs, to the point (x, y) on the star map."""
+    return (x ** 2 + y ** 2) ** 0.5
 
-help(hypotenuse)
-print(hypotenuse(5, 12))
+help(distance)
+print(distance(5, 12))
 </pre>
 <p>Write what the function gives back, not how it works inside.</p>
 <h2>Practice</h2>
 <p>Write each function with a docstring, and test it at least three times.</p>
-<p><strong>1.</strong> <code>format_name(first, last)</code> returns the name with capitals: <code>format_name("aNNa", "LEE")</code> gives <code>"Anna Lee"</code>. Look up <code>.title()</code>. If either name is empty, return <code>"Please enter both names"</code>.</p>
-<p><strong>2.</strong> <code>is_leap(year)</code> returns <code>True</code> or <code>False</code>.</p>
-<p><strong>3.</strong> <code>days_in_month(year, month)</code> returns the number of days. Use your <code>is_leap()</code> and a list of month lengths. <code>days_in_month(2024, 2)</code> gives 29.</p>
-<p><strong>4.</strong> <code>biggest(numbers)</code> returns the largest number in a list, without <code>max()</code>.</p>
-<p><strong>5.</strong> <code>is_palindrome(text)</code> returns <code>True</code> if the text reads the same backward. "Never odd or even" counts, so ignore spaces and capitals.</p>
-<pre class="py run" data-name="Your functions">def is_leap(year):
-    """Return True if year is a leap year."""
+<p><strong>1.</strong> A protocol droid must announce guests properly. <code>format_name(first, last)</code> returns the name with capitals: <code>format_name("lEIA", "ORGANA")</code> gives <code>"Leia Organa"</code>. Look up <code>.title()</code>. If either name is empty, return <code>"Please enter both names"</code>.</p>
+<p><strong>2.</strong> A jump through hyperspace uses 3 units of fuel for each parsec. <code>can_jump(fuel, distance)</code> returns <code>True</code> or <code>False</code>. <code>can_jump(60, 20)</code> gives <code>True</code>, and <code>can_jump(60, 21)</code> gives <code>False</code>.</p>
+<p><strong>3.</strong> <code>in_range(fuel, distances)</code> returns a list of the planets the ship can reach. <code>distances</code> is a dictionary such as <code>{"Hoth": 12, "Endor": 25, "Dagobah": 18}</code>. Use your <code>can_jump()</code>. With 60 units of fuel, it gives <code>['Hoth', 'Dagobah']</code>.</p>
+<p><strong>4.</strong> <code>highest(readings)</code> returns the largest number in a list, without <code>max()</code>. Test it with the temperatures on Hoth, <code>[-62, -40, -55]</code>.</p>
+<p><strong>5.</strong> A probe droid picks up a strange signal. <code>is_palindrome(text)</code> returns <code>True</code> if the text reads the same backward. "Never odd or even" counts, so ignore spaces and capitals.</p>
+<pre class="py run" data-name="Your functions">def can_jump(fuel, distance):
+    """Return True if there is enough fuel for a jump of this distance."""
 
-print(is_leap(2024), is_leap(1900), is_leap(2000))
+print(can_jump(60, 20), can_jump(60, 21))
 </pre>
 <h2>Exit ticket</h2>
-<p>Which of these should print, and which should return? <code>show_menu</code>, <code>calculate_average</code>, <code>is_valid_password</code>, <code>draw_board</code></p>
+<p>Which of these should print, and which should return? <code>show_star_map</code>, <code>fuel_needed</code>, <code>is_valid_code</code>, <code>draw_cockpit</code></p>
 <details>
 <summary>Can a function have more than one return?</summary>
 <p>Yes, but only one of them runs in a single call, because the first one reached ends the function.</p>
 </details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>Your five functions, each with a docstring and three tests.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-32"># Day 32: Functions that give back an answer
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
 <section class="quest">
 <h2>Side quest: Star Wars</h2>
 <p>Write a function <code>force_level(count)</code> that returns "Jedi" when the count is 7000 or more, and "not yet" otherwise. Print the result for 20000, and for a number that you choose.</p>
@@ -118,6 +128,7 @@ print(is_leap(2024), is_leap(1900), is_leap(2000))
 <div><dt><code>None</code></dt><dd>Python's word for "nothing". A function with no <code>return</code> gives <code>None</code>.</dd></div>
 <div><dt>docstring</dt><dd>A string in triple quotation marks on the first line of a function. It says what the function does.</dd></div>
 <div><dt><code>help()</code></dt><dd>A function that shows the docstring of another function.</dd></div>
+<div><dt><code>.title()</code></dt><dd>A string method that gives a capital to the first letter of each word and makes the rest small.</dd></div>
 </dl>
 </section>
 </article>

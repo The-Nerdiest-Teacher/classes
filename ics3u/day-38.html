@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 38 : Blackjack: plan and first functions</title>
-<meta name="description" content="Jour 38 : Blackjack: plan and first functions">
+<title>Jour 38 : Le blackjack de la cantina : le plan et les premières fonctions</title>
+<meta name="description" content="Jour 38 : Le blackjack de la cantina : le plan et les premières fonctions">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Archivo+Narrow:wght@700&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="38" data-world="wars">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 38</p>
-<h1>Blackjack: plan and first functions</h1>
-<p class="lore">Han Solo won the Millennium Falcon in a card game. Your card game starts today, and it starts with a plan.</p>
+<h1>Le blackjack de la cantina : le plan et les premières fonctions</h1>
+<p class="lore">Han Solo a gagné le Faucon Millenium à un jeu de cartes. Ton jeu de cartes commence aujourd'hui, et il commence par un plan.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,103 +20,120 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Learn the rules by playing before writing code</li>
-<li>Split a large program into functions</li>
-<li>Test each function alone</li>
+<li>Apprendre les règles en jouant avant d'écrire du code</li>
+<li>Diviser un grand programme en fonctions</li>
+<li>Tester chaque fonction séparément</li>
 </ul>
 </section>
 <p class="no-ai"><strong>Pas d'IA dans cette unité.</strong> Écris chaque ligne toi-même : pas de ChatGPT, de Copilot, de Gemini ni d'aucun autre outil d'IA, en classe comme à la maison. Tu es ici pour développer une habileté, et personne ne peut la développer à ta place. <a href="outline.html#ai">Pourquoi?</a></p>
 
-<h2>Play first</h2>
-<p>In pairs, play three hands with real cards. One person is the dealer. Use our house rules:</p>
+<h2>Joue d'abord</h2>
+<p>Han Solo a gagné le Faucon Millenium contre Lando à un jeu de cartes. Dans les cantinas de cette galaxie, ce jeu s'appelle le sabacc. Le nôtre a des règles plus simples : sur Terre, on l'appelle le blackjack, ou le vingt-et-un. Dans ton programme, c'est Lando qui distribuera les cartes.</p>
+<p>En équipes de deux, jouez trois parties avec de vraies cartes. L'une des deux personnes distribue les cartes. Utilisez les règles de la maison :</p>
 <ul>
-<li>Number cards are worth their number. Jack, Queen and King are 10. An Ace is 11, or 1 if 11 would put you over 21.</li>
-<li>You and the dealer each get two cards. You see only the dealer's first card.</li>
-<li>You may keep taking cards ("hit") or stop ("stand"). Over 21 means you lose at once ("bust").</li>
-<li>When you stand, the dealer must take cards until they reach 17 or more.</li>
-<li>Closest to 21 wins. Equal totals are a draw. An Ace with a 10 in the first two cards is a <strong>blackjack</strong>, and beats everything except another blackjack.</li>
-<li>The deck is endless, so any card is always equally likely.</li>
+<li>Les cartes numérotées valent leur nombre. Le valet, la dame et le roi valent 10. Un as vaut 11, ou 1 si 11 te faisait dépasser 21.</li>
+<li>La personne qui joue et celle qui distribue reçoivent chacune deux cartes. On voit seulement la première carte de la personne qui distribue.</li>
+<li>Tu peux continuer de prendre des cartes ou t'arrêter. Si tu dépasses 21, tu perds immédiatement.</li>
+<li>Quand tu t'arrêtes, la personne qui distribue doit prendre des cartes jusqu'à ce qu'elle atteigne 17 ou plus.</li>
+<li>Le total le plus près de 21 gagne. Des totaux égaux donnent une partie nulle. Un as avec un 10 dans les deux premières cartes est un <strong>blackjack</strong>, et il bat tout, sauf un autre blackjack.</li>
+<li>Le paquet est sans fin, alors toutes les cartes sont toujours également probables.</li>
 </ul>
-<p>There is no betting in this game. It is a study of decisions and probability.</p>
-<h2>Plan</h2>
-<p>With your partner, make a list of the <strong>data</strong> you need and the <strong>functions</strong> that work on it. Compare it with this structure chart:</p>
+<p>On ne mise rien dans ce jeu, alors personne ne perdra de vaisseau aujourd'hui. C'est une étude des décisions et des probabilités.</p>
+<h2>Le plan</h2>
+<p>Avec ta ou ton camarade, dresse la liste des <strong>données</strong> dont vous avez besoin et des <strong>fonctions</strong> qui les utilisent. Compare-la avec ce diagramme de structure :</p>
 <figure>
-<svg viewBox="0 0 720 210" role="img" aria-label="Structure chart: play_game calls deal_card, calculate_score and compare">
+<svg viewBox="0 0 720 210" role="img" aria-label="Diagramme de structure : jouer appelle tirer_carte, calculer_pointage et comparer">
 <path d="M360 54V100M360 78H120V120M360 78H600V120M360 100V120" fill="none" stroke="currentColor" stroke-width="2.5"/>
 <rect x="260" y="10" width="200" height="46" rx="5" fill="#a3161d"/><g fill="#1c1a1d"><rect x="15" y="120" width="210" height="70" rx="5"/><rect x="255" y="120" width="210" height="70" rx="5"/><rect x="495" y="120" width="210" height="70" rx="5"/></g>
-<g fill="#fff" text-anchor="middle" font-family="JetBrains Mono,Consolas,monospace" font-size="15"><text x="360" y="39">play_game()</text><text x="120" y="148">deal_card()</text><text x="360" y="148">calculate_score()</text><text x="600" y="148">compare()</text></g>
-<g fill="#ddd" text-anchor="middle" font-family="Atkinson Hyperlegible,Arial,sans-serif" font-size="14"><text x="120" y="174">returns one card</text><text x="360" y="174">list in, number out</text><text x="600" y="174">two scores in, text out</text></g>
+<g fill="#fff" text-anchor="middle" font-family="JetBrains Mono,Consolas,monospace" font-size="15"><text x="360" y="39">jouer()</text><text x="120" y="148">tirer_carte()</text><text x="360" y="148">calculer_pointage()</text><text x="600" y="148">comparer()</text></g>
+<g fill="#ddd" text-anchor="middle" font-family="Atkinson Hyperlegible,Arial,sans-serif" font-size="14"><text x="120" y="174">renvoie une carte</text><text x="360" y="174">une liste donne un nombre</text><text x="600" y="174">2 pointages donnent un texte</text></g>
 </svg>
-<figcaption>A structure chart shows which function calls which.</figcaption>
+<figcaption>Un diagramme de structure montre quelle fonction appelle quelle autre.</figcaption>
 </figure>
 
-<h2>Build three functions today</h2>
-<pre class="py run" data-name="Blackjack">import random
-CARDS = [11, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10]    # the Ace starts as 11
+<h2>Construis trois fonctions aujourd'hui</h2>
+<p>Dans le code, <code>pilote</code> désigne tes cartes ou ton pointage, et <code>lando</code>, ceux de Lando.</p>
+<pre class="py run" data-name="Le blackjack">import random
+CARTES = [11, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10]    # l'as vaut d'abord 11
 
-def deal_card():
-    """Return a random card."""
+def tirer_carte():
+    """Renvoie une carte au hasard."""
 
-def calculate_score(cards):
-    """Return the total of a list of cards. A blackjack returns 0.
-    If the total is over 21 and there is an 11, count it as 1 instead."""
+def calculer_pointage(cartes):
+    """Renvoie le total d'une liste de cartes. Un blackjack renvoie 0.
+    Si le total dépasse 21 et qu'il y a un 11, il compte plutôt pour 1."""
 
-def compare(player, dealer):
-    """Return a sentence that says who won."""
+def comparer(pilote, lando):
+    """Renvoie une phrase qui dit qui a gagné."""
 </pre>
-<p>We use a score of 0 as a code for blackjack, since no real hand can add up to 0.</p>
-<p>Test each function alone, before you connect them:</p>
+<p>On utilise un pointage de 0 comme code pour le blackjack, puisqu'aucune vraie main ne peut donner 0.</p>
+<p>Teste chaque fonction séparément, avant de les relier :</p>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Call</th>
-<th>Expected</th>
+<th>Appel</th>
+<th>Résultat attendu</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>calculate_score([10, 7])</code></td>
+<td><code>calculer_pointage([10, 7])</code></td>
 <td>17</td>
 </tr>
 <tr>
-<td><code>calculate_score([11, 10])</code></td>
+<td><code>calculer_pointage([11, 10])</code></td>
 <td>0 (blackjack)</td>
 </tr>
 <tr>
-<td><code>calculate_score([11, 5, 10])</code></td>
+<td><code>calculer_pointage([11, 5, 10])</code></td>
 <td>16</td>
 </tr>
 <tr>
-<td><code>calculate_score([11, 11])</code></td>
+<td><code>calculer_pointage([11, 11])</code></td>
 <td>12</td>
 </tr>
 <tr>
-<td><code>calculate_score([11, 11, 10])</code></td>
+<td><code>calculer_pointage([11, 11, 10])</code></td>
 <td>12</td>
 </tr>
 <tr>
-<td><code>calculate_score([10, 9, 5])</code></td>
+<td><code>calculer_pointage([10, 9, 5])</code></td>
 <td>24</td>
 </tr>
 </tbody>
 </table></div>
-<p>The fifth test catches many people. If one Ace changes to 1 and the total is still over 21, the next Ace has to change too. Which word in your code should be <code>while</code>?</p>
-<h2>Next</h2>
-<p>The next two days are work periods for <a href="assignment-4.html">Assignment 4: Blackjack</a>.</p>
+<p>Le cinquième test piège beaucoup de gens. Si un as passe à 1 et que le total dépasse encore 21, l'as suivant doit changer aussi. Quel mot de ton code devrait être <code>while</code>?</p>
+<h2>La suite</h2>
+<p>Les deux prochains jours sont des périodes de travail pour le <a href="assignment-4.html">travail 4 : le blackjack de la cantina</a>.</p>
 <details>
-<summary>Why test functions one at a time?</summary>
-<p>If something goes wrong later, you already know these parts work, so you have fewer places to look.</p>
+<summary>Pourquoi tester les fonctions une à la fois?</summary>
+<p>Si quelque chose se passe mal plus tard, tu sais déjà que ces parties fonctionnent, alors il y a moins d'endroits où chercher.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Tes trois fonctions, avec les six tests de <code>calculer_pointage()</code> et leurs résultats en commentaires.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-38"># Jour 38 : Le blackjack de la cantina : le plan et les premières fonctions
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
+<section class="new">
+<h2>Nouveau aujourd'hui</h2>
+<dl>
+<div><dt>diagramme de structure</dt><dd>Un diagramme qui montre quelle fonction appelle quelle autre.</dd></div>
+</dl>
+</section>
 </article>
 
 <aside>
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Play a few hands</li>
-<li><b>20 min</b> Plan</li>
-<li><b>40 min</b> Build the first functions</li>
-<li><b>5 min</b> Check in</li>
+<li><b>10 min</b> Quelques parties</li>
+<li><b>20 min</b> Le plan</li>
+<li><b>40 min</b> Les premières fonctions</li>
+<li><b>5 min</b> Bilan</li>
 </ol>
 </section>
 <section>

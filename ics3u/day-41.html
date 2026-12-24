@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 41 : Higher or lower: a game made of data</title>
-<meta name="description" content="Jour 41 : Higher or lower: a game made of data">
+<title>Jour 41 : Plus ou moins : un jeu fait de données</title>
+<meta name="description" content="Jour 41 : Plus ou moins : un jeu fait de données">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Archivo+Narrow:wght@700&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="41" data-world="wars">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 41</p>
-<h1>Higher or lower: a game made of data</h1>
-<p class="lore">Which is bigger, a Star Destroyer or the Death Star? A game made of data knows.</p>
+<h1>Plus ou moins : un jeu fait de données</h1>
+<p class="lore">Lequel est le plus gros : un destroyer stellaire ou l'Étoile de la Mort? Un jeu fait de données le sait.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,69 +20,90 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Work with a list of dictionaries</li>
-<li>Keep data and code separate</li>
-<li>Break a problem down without step-by-step help</li>
+<li>Travailler avec une liste de dictionnaires</li>
+<li>Séparer les données du code</li>
+<li>Décomposer un problème sans se faire donner les étapes</li>
 </ul>
 </section>
 <p class="no-ai"><strong>Pas d'IA dans cette unité.</strong> Écris chaque ligne toi-même : pas de ChatGPT, de Copilot, de Gemini ni d'aucun autre outil d'IA, en classe comme à la maison. Tu es ici pour développer une habileté, et personne ne peut la développer à ta place. <a href="outline.html#ai">Pourquoi?</a></p>
 
-<h2>Warm-up</h2>
-<p>Which has more people, Hamilton or Winnipeg? Halifax or London, Ontario? Write your guesses. The game you build today will tell you.</p>
-<h2>Keep data apart from code</h2>
-<p>Put the data in its own file, <code>game_data.py</code>. If you want a new version of the game, you change the data and leave the code alone.</p>
-<pre class="file" data-name="game_data.py"># Population of the city itself, Statistics Canada, 2021 Census
-data = [
-    {"name": "Toronto", "province": "Ontario", "population": 2794356},
-    {"name": "Montreal", "province": "Quebec", "population": 1762949},
-    {"name": "Calgary", "province": "Alberta", "population": 1306784},
-    {"name": "Ottawa", "province": "Ontario", "population": 1017449},
-    {"name": "Edmonton", "province": "Alberta", "population": 1010899},
-    {"name": "Winnipeg", "province": "Manitoba", "population": 749607},
-    {"name": "Mississauga", "province": "Ontario", "population": 717961},
-    {"name": "Vancouver", "province": "British Columbia", "population": 662248},
-    {"name": "Brampton", "province": "Ontario", "population": 656480},
-    {"name": "Hamilton", "province": "Ontario", "population": 569353},
-    {"name": "Quebec City", "province": "Quebec", "population": 549459},
-    {"name": "Halifax", "province": "Nova Scotia", "population": 439819},
-    {"name": "London", "province": "Ontario", "population": 422324},
-    {"name": "Saskatoon", "province": "Saskatchewan", "population": 266141},
-    {"name": "Sudbury", "province": "Ontario", "population": 166004},
-    {"name": "Thunder Bay", "province": "Ontario", "population": 108843},
+<h2>Mise en train</h2>
+<p>Lequel est le plus long : le Faucon Millenium ou un char des sables des Jawas? Un destroyer stellaire ou un croiseur Mon Calamari? Note tes réponses. Le jeu que tu construis aujourd'hui te le dira.</p>
+<h2>Sépare les données du code</h2>
+<p>Place les données dans leur propre fichier, <code>donnees_jeu.py</code>. Un fichier qui contient seulement des données s'appelle un <strong>module de données</strong>. Pour faire une nouvelle version du jeu, tu changes les données sans toucher au code.</p>
+<pre class="file" data-name="donnees_jeu.py"># Longueurs en mètres, arrondies, tirées des livres de référence de Star Wars.
+# Les vaisseaux sont inventés, alors les nombres le sont aussi, et les livres ne s'entendent pas toujours.
+donnees = [
+    {"nom": "snowspeeder", "camp": "Alliance rebelle", "longueur": 5},
+    {"nom": "chasseur TIE", "camp": "Empire", "longueur": 7},
+    {"nom": "chasseur Jedi", "camp": "Ordre Jedi", "longueur": 8},
+    {"nom": "chasseur de Naboo", "camp": "Naboo", "longueur": 11},
+    {"nom": "X-wing", "camp": "Alliance rebelle", "longueur": 13},
+    {"nom": "Y-wing", "camp": "Alliance rebelle", "longueur": 16},
+    {"nom": "navette impériale", "camp": "Empire", "longueur": 20},
+    {"nom": "Faucon Millenium", "camp": "Alliance rebelle", "longueur": 35},
+    {"nom": "char des sables", "camp": "Jawas", "longueur": 37},
+    {"nom": "corvette rebelle", "camp": "Alliance rebelle", "longueur": 126},
+    {"nom": "frégate médicale", "camp": "Alliance rebelle", "longueur": 300},
+    {"nom": "croiseur Mon Calamari", "camp": "Alliance rebelle", "longueur": 1300},
+    {"nom": "destroyer stellaire", "camp": "Empire", "longueur": 1600},
+    {"nom": "super destroyer stellaire", "camp": "Empire", "longueur": 19000},
+    {"nom": "Étoile de la Mort", "camp": "Empire", "longueur": 160000},
+    {"nom": "seconde Étoile de la Mort", "camp": "Empire", "longueur": 200000},
 ]
 </pre>
-<div class="project">
-<h3>Today's project: higher or lower</h3>
-<p>Show two cities. The player says which has more people. A right answer earns a point, and the winning city stays on for the next round. A wrong answer ends the game.</p>
-</div>
-<pre class="out">A: Hamilton, Ontario
-        versus
-B: Winnipeg, Manitoba
-Which has more people? Type A or B: b
-Right! Score: 1
+<p>Un autre programme peut maintenant importer les données. <code>from donnees_jeu import donnees</code> (« du module donnees_jeu, importe donnees ») va chercher la liste elle-même, alors tu peux écrire <code>donnees</code> sans le nom du module devant.</p>
+<pre class="py run">from donnees_jeu import donnees
+
+print(len(donnees))
+print(donnees[0]["nom"], donnees[0]["longueur"])
 </pre>
-<p>This time there are no steps. Break the problem down yourself. Write your list of small tasks as comments, from easiest to hardest, then do them one at a time.</p>
+<details class="result"><summary>Afficher la sortie</summary>
+<pre class="out">16
+snowspeeder 5
+</pre>
+</details>
+<div class="project">
+<h3>Projet du jour : plus ou moins</h3>
+<p>Montre deux vaisseaux. La personne qui joue dit lequel est le plus long. Une bonne réponse vaut un point, et le vaisseau le plus long reste pour la manche suivante. Une mauvaise réponse termine la partie.</p>
+</div>
+<pre class="out">A : Faucon Millenium (Alliance rebelle)
+        contre
+B : char des sables (Jawas)
+Lequel est le plus long? Tape A ou B : b
+Bravo! Pointage : 1
+</pre>
+<p>Cette fois, il n'y a pas d'étapes. Décompose le problème par toi-même. Écris ta liste de petites tâches en commentaires, de la plus facile à la plus difficile, puis fais-les une à la fois.</p>
 <details>
 <summary>Indice</summary>
-<p>Good functions to have: <code>describe(city)</code>, which returns a string, and <code>check(answer, a, b)</code>, which returns True or False. To move on, use <code>a = b</code> and then pick a new <code>b</code>. What if the new b is the same city as a?</p>
+<p>Deux fonctions utiles : <code>decrire(vaisseau)</code>, qui renvoie une chaîne, et <code>verifier(reponse, a, b)</code>, qui renvoie True ou False. Pour passer à la manche suivante, écris <code>a = b</code>, puis choisis un nouveau <code>b</code>. Et si le nouveau b est le même vaisseau que a?</p>
 </details>
-<p>You may swap in your own data: songs and streams, animals and speeds, players and goals. Say where the numbers came from.</p>
-<h2>Review for the test</h2>
-<p>Tomorrow's test covers Days 28 to 41. Use the <a href="review-unit-3.html">Unit 3 review</a>.</p>
+<p>Tu peux utiliser tes propres données : des personnages et leur taille, des chansons et leur nombre d'écoutes, des animaux et leur vitesse, ou des villes canadiennes et leur population. Dis d'où viennent les nombres.</p>
+<h2>Révision pour le test</h2>
+<p>Le test de demain porte sur les jours 28 à 41. Sers-toi de la <a href="review-unit-3.html">révision de l'unité 3</a>.</p>
 <details>
-<summary>What did you gain by putting the data in its own file?</summary>
-<p>You can swap or fix the data without touching the game, and use the same data in another program.</p>
+<summary>Qu'as-tu gagné en plaçant les données dans leur propre fichier?</summary>
+<p>On peut remplacer ou corriger les données sans toucher au jeu, et utiliser les mêmes données dans un autre programme.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Ton jeu « Plus ou moins », avec ta liste de petites tâches en commentaires.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-41"># Jour 41 : Plus ou moins : un jeu fait de données
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="quest">
 <h2>Quête secondaire : Star Wars</h2>
-<p>Write the data for your own game about ships or characters. Each entry needs a name, a number to compare and a short description. Five entries are enough to play.</p>
+<p>Écris les données de ton propre jeu, sur des vaisseaux ou des personnages. Chaque entrée a besoin d'un nom, d'un nombre à comparer et d'une courte description. Cinq entrées suffisent pour jouer.</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>data module</dt><dd>A file that holds only data, such as a list of dictionaries. Your program imports it.</dd></div>
-<div><dt>separation of data and code</dt><dd>Keeping the data in one place and the instructions in another, so that either can change without breaking the other.</dd></div>
+<div><dt>module de données</dt><dd>Un fichier qui contient seulement des données, comme une liste de dictionnaires. Ton programme l'importe.</dd></div>
+<div><dt>séparation des données et du code</dt><dd>Garder les données à un endroit et les instructions à un autre, pour que l'on puisse changer l'un sans briser l'autre.</dd></div>
 </dl>
 </section>
 </article>
@@ -91,10 +112,10 @@ Right! Score: 1
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>10 min</b> Lesson</li>
-<li><b>45 min</b> Project</li>
-<li><b>10 min</b> Review for the test</li>
+<li><b>10 min</b> Mise en train</li>
+<li><b>10 min</b> Leçon</li>
+<li><b>45 min</b> Projet</li>
+<li><b>10 min</b> Révision pour le test</li>
 </ol>
 </section>
 <section>

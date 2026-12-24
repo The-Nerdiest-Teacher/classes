@@ -24,62 +24,63 @@
 <li>explain local and global variables?</li>
 <li>read, change and loop through a dictionary, and through nested data?</li>
 <li>write a linear search, insert into a sorted list and delete from the middle?</li>
+<li>compare two algorithms that solve the same problem, with numbers and with words?</li>
 <li>catch an exception by name?</li>
 <li>write a test plan with normal, edge and wrong input?</li>
 </ul>
 <h2>Trace these</h2>
-<pre class="py run" data-name="1">def f(a, b=2):
-    return a * b + 1
+<pre class="py run" data-name="1">def thrust(engines, boost=2):
+    return engines * boost + 1
 
-print(f(3), f(3, 4), f(b=1, a=5))
-print(f(f(1)))
+print(thrust(3), thrust(3, 4), thrust(boost=1, engines=5))
+print(thrust(thrust(1)))
 </pre>
 <details class="result"><summary>Show the output</summary>
 <pre class="out">7 13 6
 7
 </pre>
 </details>
-<pre class="py run" data-name="2">x = 5
+<pre class="py run" data-name="2">shields = 5
 
-def change(x):
-    x = x + 1
-    return x
+def recharge(shields):
+    shields = shields + 1
+    return shields
 
-change(x)
-print(x)
-x = change(x)
-print(x)
+recharge(shields)
+print(shields)
+shields = recharge(shields)
+print(shields)
 </pre>
 <details class="result"><summary>Show the output</summary>
 <pre class="out">5
 6
 </pre>
 </details>
-<pre class="py run" data-name="3">stock = {"pen": 4, "ruler": 0, "eraser": 7}
-stock["pen"] -= 1
-stock["glue"] = 2
+<pre class="py run" data-name="3">cargo = {"blasters": 4, "medpacs": 0, "rations": 7}
+cargo["blasters"] -= 1
+cargo["comlinks"] = 2
 total = 0
-for item in stock:
-    if stock[item] &gt; 0:
-        total += stock[item]
-print(total, len(stock))
+for item in cargo:
+    if cargo[item] &gt; 0:
+        total += cargo[item]
+print(total, len(cargo))
 </pre>
 <details class="result"><summary>Show the output</summary>
 <pre class="out">12 4
 </pre>
 </details>
-<pre class="py run" data-name="4">def test(value):
+<pre class="py run" data-name="4">def crates_each(crew):
     try:
-        return 10 // int(value)
+        return 10 // int(crew)
     except ValueError:
         return "not a number"
     except ZeroDivisionError:
-        return "no"
+        return "nobody"
 
-print(test("3"), test("0"), test("x"))
+print(crates_each("3"), crates_each("0"), crates_each("x"))
 </pre>
 <details class="result"><summary>Show the output</summary>
-<pre class="out">3 no not a number
+<pre class="out">3 nobody not a number
 </pre>
 </details>
 <h2>Short answers</h2>
@@ -96,18 +97,22 @@ print(test("3"), test("0"), test("x"))
 <p>Syntax errors before the program runs, run-time errors when the line runs, and logic errors only by testing.</p>
 </details>
 <details>
-<summary>A sorted list has 500 items. At most how many checks does binary search need?</summary>
+<summary>The Jedi Archives hold a sorted list of 500 planets. At most how many checks does binary search need?</summary>
 <p>9, because 2 to the power of 9 is 512.</p>
 </details>
 <details>
-<summary>What does <code>data["Ali"]["marks"][-1]</code> give?</summary>
-<p>The last item of the marks list in Ali's dictionary.</p>
+<summary>Give one advantage of linear search over binary search.</summary>
+<p>It works on a list that is not sorted, and it is shorter and easier to write correctly.</p>
+</details>
+<details>
+<summary>What does <code>pilots["Luke"]["scores"][-1]</code> give?</summary>
+<p>The last item of the scores list in Luke's dictionary.</p>
 </details>
 <h2>Write these</h2>
-<p><strong>1.</strong> <code>count_words(text)</code> returns a dictionary with each word and how often it appears.</p>
-<p><strong>2.</strong> <code>is_valid_password(password)</code> returns True if it has at least 8 characters and contains a digit.</p>
-<p><strong>3.</strong> <code>remove_all(items, target)</code> returns a new list without the target.</p>
-<p><strong>4.</strong> <code>area_of_triangle(a, b, c)</code> uses Heron's formula: s is half the perimeter, and the area is √(s(s − a)(s − b)(s − c)). Raise a ValueError if the sides do not make a triangle.</p>
+<p><strong>1.</strong> <code>count_words(message)</code> returns a dictionary with each word of an intercepted message and how often it appears.</p>
+<p><strong>2.</strong> A clearance code is valid if it has at least 8 characters and contains a digit. <code>is_valid_code(code)</code> returns True or False.</p>
+<p><strong>3.</strong> <code>remove_all(items, target)</code> returns a new list without the target. Test it by removing every "TIE fighter" from a list of ships.</p>
+<p><strong>4.</strong> Three ships form a triangle. <code>area_of_triangle(a, b, c)</code> takes the three distances between them and uses Heron's formula: s is half the perimeter, and the area is √(s(s − a)(s − b)(s − c)). Raise a ValueError if the sides do not make a triangle.</p>
 <p><strong>5.</strong> Write a test plan with six rows for number 2.</p>
 </article>
 </main>

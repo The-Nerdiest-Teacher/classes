@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 28 : Functions with inputs</title>
-<meta name="description" content="Jour 28 : Functions with inputs">
+<title>Jour 28 : Les fonctions à paramètres</title>
+<meta name="description" content="Jour 28 : Les fonctions à paramètres">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Archivo+Narrow:wght@700&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="28" data-world="wars">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 28</p>
-<h1>Functions with inputs</h1>
-<p class="lore">A lightsaber works for any Jedi who picks it up. A function with parameters works for any value you hand it.</p>
+<h1>Les fonctions à paramètres</h1>
+<p class="lore">Un sabre laser fonctionne pour n'importe quel Jedi qui le prend en main. Une fonction à paramètres fonctionne pour n'importe quelle valeur que tu lui donnes.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,102 +20,117 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Pass information into a function</li>
-<li>Tell a parameter from an argument</li>
-<li>Use positional and keyword arguments</li>
+<li>Envoyer de l'information à une fonction</li>
+<li>Distinguer un paramètre d'un argument</li>
+<li>Utiliser des arguments par position et par mot-clé</li>
 </ul>
 </section>
 <p class="no-ai"><strong>Pas d'IA dans cette unité.</strong> Écris chaque ligne toi-même : pas de ChatGPT, de Copilot, de Gemini ni d'aucun autre outil d'IA, en classe comme à la maison. Tu es ici pour développer une habileté, et personne ne peut la développer à ta place. <a href="outline.html#ai">Pourquoi?</a></p>
 
-<h2>Warm-up</h2>
-<p>Here are three functions. What is the problem, and what would you like to be able to write?</p>
-<pre class="py">def greet_ali():
-    print("Hello, Ali!")
+<h2>Mise en train</h2>
+<p>Voici trois fonctions tirées de la mémoire d'un droïde de protocole. Quel est le problème, et qu'aimerais-tu pouvoir écrire à la place?</p>
+<pre class="py">def saluer_luke():
+    print("Salutations, Luke!")
 
-def greet_bea():
-    print("Hello, Bea!")
+def saluer_leia():
+    print("Salutations, Leia!")
 
-def greet_chen():
-    print("Hello, Chen!")
+def saluer_han():
+    print("Salutations, Han!")
 </pre>
-<h2>Parameters</h2>
-<pre class="py run">def greet(name):
-    print(f"Hello, {name}!")
-    print("How are you today?")
+<h2>Les paramètres</h2>
+<p>Au jour 23, tes fonctions faisaient la même chose chaque fois. Place un nom entre les parenthèses de la ligne <code>def</code>, et la fonction peut travailler avec une valeur différente à chaque appel.</p>
+<pre class="py run">def saluer(nom):
+    print(f"Salutations, {nom}!")
+    print("Que la Force soit avec toi.")
 
-greet("Ali")
-greet("Bea")
+saluer("Luke")
+saluer("Leia")
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">Hello, Ali!
-How are you today?
-Hello, Bea!
-How are you today?
+<pre class="out">Salutations, Luke!
+Que la Force soit avec toi.
+Salutations, Leia!
+Que la Force soit avec toi.
 </pre>
 </details>
 <ul>
-<li><code>name</code> is the <strong>parameter</strong>: a variable that waits for a value.</li>
-<li><code>"Ali"</code> is the <strong>argument</strong>: the value you send in this time.</li>
+<li><code>nom</code> est le <strong>paramètre</strong> : une variable qui attend une valeur.</li>
+<li><code>"Luke"</code> est l'<strong>argument</strong> : la valeur que tu envoies cette fois-ci.</li>
 </ul>
-<p>A function can have several parameters:</p>
-<pre class="py run">def greet_from(name, city):
-    print(f"Hello, {name}! How is the weather in {city}?")
+<p>Imagine que la fonction est un droïde. Le paramètre est la fente du droïde, et l'argument est la pièce que tu y branches aujourd'hui.</p>
+<p>Une fonction peut avoir plusieurs paramètres :</p>
+<pre class="py run">def saluer_de(nom, planete):
+    print(f"Salutations, {nom}! Quel temps fait-il sur {planete}?")
 
-greet_from("Bea", "Sudbury")                 # by position
-greet_from("Sudbury", "Bea")                 # wrong order, and Python cannot tell
-greet_from(city="Sudbury", name="Bea")       # by keyword, so order does not matter
+saluer_de("Leia", "Hoth")                    # par position
+saluer_de("Hoth", "Leia")                    # mauvais ordre, et Python ne peut pas le savoir
+saluer_de(planete="Hoth", nom="Leia")        # par mot-clé, alors l'ordre ne compte pas
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">Hello, Bea! How is the weather in Sudbury?
-Hello, Sudbury! How is the weather in Bea?
-Hello, Bea! How is the weather in Sudbury?
+<pre class="out">Salutations, Leia! Quel temps fait-il sur Hoth?
+Salutations, Hoth! Quel temps fait-il sur Leia?
+Salutations, Leia! Quel temps fait-il sur Hoth?
 </pre>
 </details>
-<p>You can give a parameter a <strong>default</strong> value, which is used if nothing is sent:</p>
-<pre class="py run">def order(drink, size="medium"):
-    print(f"One {size} {drink}")
+<p>Normalement, les arguments sont associés aux paramètres <strong>par position</strong> : le premier argument va au premier paramètre, le deuxième au deuxième. Si tu écris le nom du paramètre dans l'appel, c'est un <strong>argument par mot-clé</strong> (<em>keyword argument</em>), et l'ordre ne compte plus.</p>
+<p>Tu peux donner à un paramètre une valeur <strong>par défaut</strong> (<em>default</em>), qui sert quand rien n'est envoyé. Voici comment un droïde prend les commandes à la cantina :</p>
+<pre class="py run">def commander(boisson, taille="moyen"):
+    print(f"Un {boisson} {taille}, tout de suite")
 
-order("tea")
-order("coffee", "large")
+commander("lait bleu")
+commander("jus de Jawa", "grand")
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">One medium tea
-One large coffee
+<pre class="out">Un lait bleu moyen, tout de suite
+Un jus de Jawa grand, tout de suite
 </pre>
 </details>
-<h2>Practice</h2>
-<p><strong>1. Paint calculator.</strong> One can covers 5 square metres. Write <code>paint_cans(height, width)</code> that prints how many cans to buy for a wall. You cannot buy part of a can, so round up with <code>math.ceil()</code>. A wall 3 m by 9 m needs 6 cans.</p>
-<pre class="py run" data-name="Paint calculator">import math
+<h2>Exercices</h2>
+<p><strong>1. De la peinture pour un X-wing.</strong> Un pot de peinture couvre 5 mètres carrés de coque. Écris <code>pots_de_peinture(hauteur, largeur)</code>, qui affiche combien de pots acheter pour un panneau plat. On ne peut pas acheter une partie d'un pot, alors arrondis vers le haut avec <code>math.ceil()</code>. Un panneau de 3 m sur 9 m demande 6 pots.</p>
+<pre class="py run" data-name="De la peinture pour un X-wing">import math
 
-def paint_cans(height, width, coverage=5):
-    pass     # replace this line
+def pots_de_peinture(hauteur, largeur, couverture=5):
+    pass     # remplace cette ligne
 
-paint_cans(3, 9)
+pots_de_peinture(3, 9)
 </pre>
-<p><code>pass</code> means "do nothing yet". It lets an empty function run.</p>
-<p><strong>2. Box.</strong> Write <code>box(width, height, symbol)</code> that prints a rectangle of that symbol.</p>
-<p><strong>3. Prime checker.</strong> Put your Day 21 prime code in a function, <code>prime_checker(number)</code>. Test it with 1, 2, 9, 73 and 75.</p>
-<p><strong>4. Circle.</strong> Write <code>circle(radius)</code> that prints the area and the circumference to 1 decimal place. Use <code>math.pi</code>.</p>
-<p><strong>5. Travel time.</strong> Write <code>travel(distance, speed=100)</code> that prints the hours and minutes for a trip. Toronto to Ottawa is about 450 km.</p>
-<h2>Exit ticket</h2>
-<p>In <code>def area(w, h):</code> and <code>area(4, 5)</code>, name the parameters and the arguments.</p>
+<p><code>pass</code> veut dire « ne fais rien pour l'instant ». Il permet d'exécuter une fonction encore vide.</p>
+<p><strong>2. La caisse de marchandises.</strong> Écris <code>caisse(largeur, hauteur, symbole)</code>, qui affiche un rectangle fait de ce symbole, comme une caisse vue de côté.</p>
+<p><strong>3. Les nombres premiers.</strong> Place ton code des nombres premiers du jour 21 dans une fonction, <code>verifier_premier(nombre)</code>. Teste-la avec 1, 2, 9, 73 et 75.</p>
+<p><strong>4. L'aire d'atterrissage.</strong> Une aire d'atterrissage est un cercle. Écris <code>aire_atterrissage(rayon)</code>, qui affiche son aire et sa circonférence avec 1 décimale. Utilise <code>math.pi</code>.</p>
+<p><strong>5. Le trajet en speeder.</strong> Écris <code>trajet(distance, vitesse=100)</code>, qui affiche les heures et les minutes d'un trajet en landspeeder. À partir de Mos Eisley, la ville suivante est à environ 450 km, de l'autre côté du désert.</p>
+<h2>Billet de sortie</h2>
+<p>Dans <code>def aire(l, h):</code> et <code>aire(4, 5)</code>, nomme les paramètres et les arguments.</p>
 <details>
-<summary>What happens if you call greet() with no argument?</summary>
-<p>A TypeError. The message says that the function is missing 1 required positional argument: 'name'.</p>
+<summary>Que se passe-t-il si tu appelles saluer() sans argument?</summary>
+<p>Une TypeError. Le message dit qu'il manque un argument obligatoire à la fonction : « missing 1 required positional argument: 'nom' ».</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Ta fonction de la peinture pour un X-wing (exercice 1), avec les autres fonctions des exercices que tu as terminées.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-28"># Jour 28 : Les fonctions à paramètres
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="quest">
 <h2>Quête secondaire : Star Wars</h2>
-<p>Write a function <code>report(name, job)</code> that prints a line such as "R2-D2 reporting for repair duty." Call it for three different droids.</p>
+<p>Écris une fonction <code>rapport(nom, tache)</code> qui affiche une ligne comme « R2-D2 au rapport pour les réparations. » Appelle-la pour trois droïdes différents.</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>parameter</dt><dd>A variable named in the brackets of a <code>def</code> line. It receives a value each time the function is called.</dd></div>
-<div><dt>argument</dt><dd>The value you put in the brackets when you call a function.</dd></div>
-<div><dt><code>def greet(name):</code></dt><dd>A function with one parameter. <code>greet("Mia")</code> calls it with the argument <code>"Mia"</code>.</dd></div>
-<div><dt>default value</dt><dd>A value that a parameter uses when the call gives no argument: <code>def greet(name="friend"):</code>.</dd></div>
-<div><dt><code>pass</code></dt><dd>A line that does nothing. It holds the place of code you have not written yet.</dd></div>
+<div><dt>paramètre</dt><dd>Une variable nommée entre les parenthèses d'une ligne <code>def</code>. Elle reçoit une valeur chaque fois que la fonction est appelée.</dd></div>
+<div><dt>argument</dt><dd>La valeur que tu places entre les parenthèses quand tu appelles une fonction.</dd></div>
+<div><dt><code>def saluer(nom):</code></dt><dd>Une fonction qui a un paramètre. <code>saluer("Luke")</code> l'appelle avec l'argument <code>"Luke"</code>.</dd></div>
+<div><dt>argument par position</dt><dd>Un argument associé à un paramètre d'après sa place : le premier argument va au premier paramètre.</dd></div>
+<div><dt>argument par mot-clé (<em>keyword argument</em>)</dt><dd>Un argument qui nomme son paramètre dans l'appel, comme <code>saluer_de(planete="Hoth", nom="Leia")</code>. L'ordre ne compte plus.</dd></div>
+<div><dt>valeur par défaut (<em>default</em>)</dt><dd>La valeur qu'un paramètre utilise quand l'appel ne donne pas d'argument : <code>def commander(boisson, taille="moyen"):</code>.</dd></div>
+<div><dt><code>pass</code></dt><dd>Une ligne qui ne fait rien. Elle garde la place du code que tu n'as pas encore écrit. <em>Pass</em> veut dire « passer ».</dd></div>
+<div><dt><code>math.ceil()</code></dt><dd>Arrondit un nombre vers le haut, au nombre entier suivant. <em>Ceiling</em> veut dire « plafond ».</dd></div>
 </dl>
 </section>
 </article>
@@ -124,10 +139,10 @@ paint_cans(3, 9)
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Hand in and warm-up</li>
-<li><b>25 min</b> Lesson</li>
-<li><b>30 min</b> Practice</li>
-<li><b>10 min</b> Exit ticket</li>
+<li><b>10 min</b> Remise et mise en train</li>
+<li><b>25 min</b> Leçon</li>
+<li><b>30 min</b> Exercices</li>
+<li><b>10 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>

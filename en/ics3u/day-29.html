@@ -28,11 +28,11 @@
 <p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
 
 <h2>Warm-up: crack it</h2>
-<p>Every letter below has moved the same number of places along the alphabet. What does it say?</p>
-<pre class="out">frgh lv ixq
+<p>A Rebel spy sent this message. Every letter has moved the same number of places along the alphabet. What does it say?</p>
+<pre class="out">xvh wkh irufh
 </pre>
 <h2>How it works</h2>
-<p>Julius Caesar protected his messages by shifting the alphabet. With a shift of 3, <code>a</code> becomes <code>d</code> and <code>b</code> becomes <code>e</code>. The number 3 is the <strong>key</strong>. To read the message, shift back by 3.</p>
+<p>The Rebel Alliance needs messages that the Empire cannot read. A rule for scrambling a message is called a <strong>cipher</strong>, and one of the oldest is 2,000 years old. Julius Caesar protected his orders by shifting the alphabet. With a shift of 3, <code>a</code> becomes <code>d</code> and <code>b</code> becomes <code>e</code>. The number 3 is the <strong>key</strong>. To read the message, shift back by 3.</p>
 <p>What about <code>z</code>? It wraps around to <code>c</code>. You have already seen the operator that wraps around: <code>%</code>.</p>
 <p><code>.index()</code> is a method that tells you where something is. <code>alphabet.index("z")</code> gives 25, because <code>z</code> is at index 25. Counting starts at 0, so <code>a</code> is at index 0.</p>
 <pre class="py run">alphabet = "abcdefghijklmnopqrstuvwxyz"
@@ -48,7 +48,7 @@ c
 </pre>
 </details>
 <div class="project">
-<h3>Today's project: Caesar cipher</h3>
+<h3>Today's project: a cipher for the Rebellion</h3>
 <p>Write a program that asks whether to encode or decode, then asks for a message and a shift number, and prints the result.</p>
 </div>
 <p>Build it in steps:</p>
@@ -61,7 +61,7 @@ def encode(text, shift):
         pass      # replace this line
     print(f"Here is your message: {result}")
 
-encode("hello", 5)     # should give mjqqt
+encode("rebel", 5)     # should give wjgjq
 </pre>
 <p><strong>Step 2.</strong> Spaces, numbers and punctuation are not in the alphabet. Leave them unchanged.</p>
 <p><strong>Step 3.</strong> Write <code>decode()</code>. Then look closely: how different is it from <code>encode()</code>? Combine the two into one function, <code>caesar(text, shift, direction)</code>.</p>
@@ -70,16 +70,25 @@ encode("hello", 5)     # should give mjqqt
 <p><strong>Level up</strong></p>
 <ul>
 <li>Keep capital letters as capitals.</li>
-<li><strong>Break the code.</strong> Write a function that takes a secret message and prints all 25 possible answers. How long does it take you to spot the right one?</li>
+<li><strong>Break the code.</strong> You work for the Empire now. Write a function that takes a secret message and prints all 25 possible answers. How long does it take you to spot the right one?</li>
 </ul>
 <h2>Is it safe?</h2>
-<p>There are only 25 useful keys, so a computer tries them all instantly. That is called a <strong>brute-force attack</strong>. Modern encryption, such as the kind behind the lock in your browser's address bar, works with keys so large that trying them all would take longer than the age of the universe. <strong>Cryptography</strong> is an active research area. One current problem is designing codes that even quantum computers could not break.</p>
+<p>There are only 25 useful keys, so an Imperial computer tries them all in an instant. That is called a <strong>brute-force attack</strong>. Modern encryption, such as the kind behind the lock in your browser's address bar, works with keys so large that trying them all would take longer than the age of the universe. <strong>Cryptography</strong>, the study of secret codes, is an active research area. One current problem is designing codes that even quantum computers could not break.</p>
 <h2>Exit ticket</h2>
 <p>Encode the first four letters of your name with a shift of 10, by hand. Show the arithmetic for one letter.</p>
 <details>
 <summary>Why does decoding with a negative shift work, even for the letter a?</summary>
 <p>In Python, a negative number % 26 gives a result from 0 to 25. For example, (0 - 3) % 26 is 23, which is x.</p>
 </details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>Your cipher for the Rebellion, as far as you got. Say in a comment which step you reached.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-29"># Day 29: Secret messages with the Caesar cipher
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
 <section class="quest">
 <h2>Side quest: Star Wars</h2>
 <p>Encode the message "the plans are in the droid" with a shift of 5. Give the result and the key to a partner, and see whether they can decode it.</p>
@@ -90,6 +99,7 @@ encode("hello", 5)     # should give mjqqt
 <dl>
 <div><dt>cipher</dt><dd>A rule for scrambling a message so that only some people can read it.</dd></div>
 <div><dt>key</dt><dd>The secret that locks and unlocks a cipher. For a Caesar cipher it is the size of the shift.</dd></div>
+<div><dt>encode and decode</dt><dd>To encode is to scramble a message. To decode is to turn it back into words that can be read.</dd></div>
 <div><dt><code>.index(x)</code></dt><dd>A method of strings and lists. It gives the position of the first x that it finds.</dd></div>
 <div><dt><code>% 26</code></dt><dd>Wraps a position back to the start of the alphabet. Position 27 becomes position 1.</dd></div>
 <div><dt>brute-force attack</dt><dd>Trying every possible key until one works.</dd></div>

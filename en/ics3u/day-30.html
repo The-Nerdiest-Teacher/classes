@@ -28,59 +28,60 @@
 <p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
 
 <h2>Warm-up</h2>
-<p>You keep phone numbers in two lists, <code>names</code> and <code>numbers</code>, in matching order. How would you find Bea's number? What could go wrong if you sort one of the lists?</p>
+<p>A protocol droid keeps track of the Rebel heroes with two lists, <code>names</code> and <code>planets</code>, in matching order. How would it find the planet where Leia is? What could go wrong if it sorts one of the lists?</p>
 <h2>Look things up by name</h2>
-<p>In a real dictionary, you look up a word and find its meaning. In Python, you look up a <strong>key</strong> and find its <strong>value</strong>.</p>
-<pre class="py run">phone = {
-    "Ali": "555-0142",
-    "Bea": "555-0187",
-    "Chen": "555-0110",
+<p>In a real dictionary, you look up a word and find its meaning. In Python, you look up a <strong>key</strong> and find its <strong>value</strong>. A <strong>dictionary</strong> is written with curly brackets, <code>{ }</code>. Each entry is a key, a colon and a value.</p>
+<pre class="py run">location = {
+    "Luke": "Tatooine",
+    "Leia": "Alderaan",
+    "Yoda": "Dagobah",
 }
-print(phone["Bea"])
-phone["Dana"] = "555-0165"      # add a new entry
-phone["Ali"] = "555-0199"       # change an entry
-del phone["Chen"]               # remove an entry
-print(phone)
-print(len(phone))
+print(location["Leia"])
+location["Han"] = "Mos Eisley"      # add a new entry
+location["Luke"] = "Hoth"           # change an entry
+del location["Yoda"]                # remove an entry
+print(location)
+print(len(location))
 </pre>
 <details class="result"><summary>Show the output</summary>
-<pre class="out">555-0187
-{'Ali': '555-0199', 'Bea': '555-0187', 'Dana': '555-0165'}
+<pre class="out">Alderaan
+{'Luke': 'Hoth', 'Leia': 'Alderaan', 'Han': 'Mos Eisley'}
 3
 </pre>
 </details>
 <p>Adding and changing look the same. If the key is new, it is added. If it exists, the value is replaced. A dictionary can never have two copies of one key.</p>
-<p>A key that is not there causes a <strong>KeyError</strong>. Check first, or use <code>.get()</code>, which gives <code>None</code> or a default you choose:</p>
-<pre class="py run">stock = {"apples": 12, "pears": 0}
-if "plums" in stock:
-    print(stock["plums"])
+<p>A key that is not there causes a <strong>KeyError</strong>. Check first, or use <code>.get()</code>, which gives <code>None</code> or a default you choose. Here is the stock list of a junk shop on Tatooine:</p>
+<pre class="py run">stock = {"power converters": 12, "hyperdrives": 0}
+if "lightsabers" in stock:
+    print(stock["lightsabers"])
 else:
-    print("We do not sell plums")
-print(stock.get("plums", 0))
+    print("We do not sell lightsabers")
+print(stock.get("lightsabers", 0))
 </pre>
 <details class="result"><summary>Show the output</summary>
-<pre class="out">We do not sell plums
+<pre class="out">We do not sell lightsabers
 0
 </pre>
 </details>
 <h2>Looping</h2>
-<pre class="py run">marks = {"Ali": 81, "Bea": 94, "Chen": 67}
-for name in marks:
-    print(name, marks[name])
+<p>Three pilots have tried the Rebel flight simulator. These are their scores out of 100.</p>
+<pre class="py run">scores = {"Luke": 81, "Wedge": 94, "Biggs": 67}
+for name in scores:
+    print(name, scores[name])
 
-for name, mark in marks.items():
-    if mark &gt;= 80:
-        print(f"{name} is on the honour roll")
+for name, score in scores.items():
+    if score &gt;= 80:
+        print(f"{name} joins Red Squadron")
 </pre>
 <details class="result"><summary>Show the output</summary>
-<pre class="out">Ali 81
-Bea 94
-Chen 67
-Ali is on the honour roll
-Bea is on the honour roll
+<pre class="out">Luke 81
+Wedge 94
+Biggs 67
+Luke joins Red Squadron
+Wedge joins Red Squadron
 </pre>
 </details>
-<p>A simple loop gives you the <strong>keys</strong>. <code>.items()</code> gives both.</p>
+<p>A simple loop gives you the <strong>keys</strong>. <code>.items()</code> gives both the key and the value, so the loop needs two variables.</p>
 <h2>List or dictionary?</h2>
 <div class="scroll"><table>
 <thead>
@@ -99,26 +100,35 @@ Bea is on the honour roll
 <td>Each item has a name</td>
 </tr>
 <tr>
-<td>Example: a queue of songs</td>
-<td>Example: a price list</td>
+<td>Example: the ships waiting to land, in order</td>
+<td>Example: the price list of the junk shop</td>
 </tr>
 </tbody>
 </table></div>
 <h2>Practice</h2>
-<p><strong>1. Levels.</strong> Start with <code>scores = {"Hana": 81, "Raj": 78, "Theo": 99, "Zoe": 64}</code>. Make a <strong>new</strong> dictionary with the same names and the words "Level 4" (80 and up), "Level 3" (70 to 79) or "Level 2" (60 to 69).</p>
-<p><strong>2. Translator.</strong> Make a dictionary with ten English words and their translations in a language you know or are learning. Ask for words until the user types "quit". If the word is missing, offer to add it.</p>
-<p><strong>3. Letter counter.</strong> Ask for a sentence. Count how many times each letter appears.</p>
+<p><strong>1. Ranks.</strong> Start with <code>scores = {"Luke": 81, "Wedge": 78, "Leia": 99, "Biggs": 64}</code>. Make a <strong>new</strong> dictionary with the same names and the rank "Commander" (80 and up), "Captain" (70 to 79) or "Lieutenant" (60 to 69).</p>
+<p><strong>2. Translator droid.</strong> C-3PO translates for a living. Build a small translator: a dictionary with ten English words and their translations in a language you know or are learning. Ask for words until the user types "quit". If the word is missing, offer to add it.</p>
+<p><strong>3. Letter counter.</strong> Ask for an intercepted message. Count how many times each letter appears. In a long English message the most common letter is usually <code>e</code>. How could that help you break yesterday's cipher?</p>
 <details>
 <summary>Hint</summary>
 <p>For each letter, if it is already a key, add 1 to its value. If not, set it to 1. Or in one line: <code>counts[letter] = counts.get(letter, 0) + 1</code>.</p>
 </details>
-<p><strong>4. Highest value.</strong> Print the name of the student with the highest mark, without <code>max()</code>. It is the Day 20 pattern again.</p>
+<p><strong>4. Best pilot.</strong> Print the name of the pilot with the highest score, without <code>max()</code>. It is the Day 20 pattern again.</p>
 <h2>Exit ticket</h2>
-<p>Give one thing from your own life that fits a list, and one that fits a dictionary. What are the keys?</p>
+<p>Think of a starship. Name one thing on board that fits a list, and one that fits a dictionary. What are the keys?</p>
 <details>
 <summary>Can a list be a value in a dictionary?</summary>
 <p>Yes. A value can be anything, even another dictionary. You will use that tomorrow.</p>
 </details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>Your translator droid (practice 2), or the last practice program you finished.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-30"># Day 30: Dictionaries
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
 <section class="quest">
 <h2>Side quest: Star Wars</h2>
 <p>Make a dictionary of droids and their jobs, such as R2-D2 for astromech and C-3PO for protocol. Ask for a droid's name and print its job. If the name is missing, print "These are not the droids you are looking for."</p>
@@ -128,13 +138,13 @@ Bea is on the honour roll
 <h2>New today</h2>
 <dl>
 <div><dt>dictionary</dt><dd>Pairs of keys and values inside <code>{ }</code>. You look a value up by its key, not by a number.</dd></div>
-<div><dt>key</dt><dd>The name you look up, such as <code>"Chen"</code>.</dd></div>
-<div><dt>value</dt><dd>What is stored under a key, such as a phone number.</dd></div>
-<div><dt><code>phone["Chen"]</code></dt><dd>The value stored under the key <code>"Chen"</code>. With <code>=</code> after it, it adds or changes that value.</dd></div>
+<div><dt>key</dt><dd>The name you look up, such as <code>"Leia"</code>.</dd></div>
+<div><dt>value</dt><dd>What is stored under a key, such as the planet where Leia is.</dd></div>
+<div><dt><code>location["Leia"]</code></dt><dd>The value stored under the key <code>"Leia"</code>. With <code>=</code> after it, it adds or changes that value.</dd></div>
 <div><dt><code>.get(key)</code></dt><dd>Looks a key up without crashing. It gives <code>None</code>, or a default that you choose, when the key is missing.</dd></div>
-<div><dt><code>del</code></dt><dd>Removes an entry: <code>del phone["Chen"]</code>.</dd></div>
+<div><dt><code>del</code></dt><dd>Removes an entry: <code>del location["Yoda"]</code>.</dd></div>
 <div><dt><code>in</code> with a dictionary</dt><dd>Asks whether a key is there.</dd></div>
-<div><dt><code>.items()</code></dt><dd>Gives each key with its value, for a loop: <code>for name, number in phone.items():</code>.</dd></div>
+<div><dt><code>.items()</code></dt><dd>Gives each key with its value, for a loop: <code>for name, score in scores.items():</code>.</dd></div>
 <div><dt>KeyError</dt><dd>The error for a key that is not in the dictionary.</dd></div>
 </dl>
 </section>

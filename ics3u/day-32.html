@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 32 : Functions that give back an answer</title>
-<meta name="description" content="Jour 32 : Functions that give back an answer">
+<title>Jour 32 : Les fonctions qui renvoient une réponse</title>
+<meta name="description" content="Jour 32 : Les fonctions qui renvoient une réponse">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Archivo+Narrow:wght@700&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="32" data-world="wars">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 32</p>
-<h1>Functions that give back an answer</h1>
-<p class="lore">Send out a probe droid, and it reports back. A function that returns a value does the same.</p>
+<h1>Les fonctions qui renvoient une réponse</h1>
+<p class="lore">Envoie un droïde sonde, et il te fait son rapport. Une fonction qui renvoie une valeur fait la même chose.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,104 +20,115 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Return a value from a function and use it</li>
-<li>Explain the difference between print and return</li>
-<li>Document a function with a docstring</li>
+<li>Renvoyer une valeur à partir d'une fonction, et s'en servir</li>
+<li>Expliquer la différence entre print et return</li>
+<li>Documenter une fonction avec une chaîne de documentation</li>
 </ul>
 </section>
 <p class="no-ai"><strong>Pas d'IA dans cette unité.</strong> Écris chaque ligne toi-même : pas de ChatGPT, de Copilot, de Gemini ni d'aucun autre outil d'IA, en classe comme à la maison. Tu es ici pour développer une habileté, et personne ne peut la développer à ta place. <a href="outline.html#ai">Pourquoi?</a></p>
 
-<h2>Warm-up</h2>
-<p>You ask a friend to work out a tip. One friend shouts the answer across the room. The other hands you a note. Which one can you use in your next calculation, without copying it down?</p>
+<h2>Mise en train</h2>
+<p>Tu demandes à deux droïdes de calculer le carburant nécessaire pour le prochain voyage. Le premier dit la réponse à voix haute. Le second te remet une carte de données où la réponse est inscrite. Quelle réponse l'ordinateur du vaisseau peut-il utiliser dans son prochain calcul?</p>
 <h2>return</h2>
-<p><code>print()</code> shouts. <code>return</code> hands the value back to the line that called the function.</p>
-<pre class="py run">def with_tax(price):
-    return price * 1.13
+<p><code>print()</code> dit la réponse à voix haute. <code>return</code> (« renvoyer ») remet la valeur à la ligne qui a appelé la fonction, comme un droïde sonde qui fait son rapport à son vaisseau.</p>
+<p>À Mos Eisley, Jabba prélève des frais de 13 % sur tout ce qui se vend. Cette fonction renvoie un prix avec les frais ajoutés.</p>
+<pre class="py run">def avec_frais(prix):
+    return prix * 1.13
 
-shoes = with_tax(80)
-hat = with_tax(20)
-print(f"{shoes + hat:.2f}")
+droide = avec_frais(80)
+pieces = avec_frais(20)
+print(f"{droide + pieces:.2f}")
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
 <pre class="out">113.00
 </pre>
 </details>
-<p>You have used returned values for weeks: <code>len()</code>, <code>input()</code> and <code>random.randint()</code> all return something.</p>
-<p>What happens if you forget <code>return</code>?</p>
-<pre class="py run">def add(a, b):
-    print(a + b)
+<p>L'appel <code>avec_frais(80)</code> est remplacé par la valeur qui revient. On peut donc stocker cette valeur dans une variable et s'en resservir. On l'appelle la <strong>valeur de retour</strong> (<em>return value</em>). Tu utilises des valeurs de retour depuis des semaines : <code>len()</code>, <code>input()</code> et <code>random.randint()</code> renvoient toutes quelque chose.</p>
+<p>Que se passe-t-il si tu oublies <code>return</code>?</p>
+<pre class="py run">def total_equipage(pilotes, droides):
+    print(pilotes + droides)
 
-result = add(2, 3)
-print(result)
+resultat = total_equipage(2, 3)
+print(resultat)
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
 <pre class="out">5
 None
 </pre>
 </details>
-<p>A function without <code>return</code> gives back <code>None</code>, Python's word for "nothing".</p>
-<h2>return ends the function</h2>
-<pre class="py run">def letter_grade(mark):
-    if mark &gt; 100 or mark &lt; 0:
-        return "Not a valid mark"
-    if mark &gt;= 80:
-        return "A"
-    if mark &gt;= 70:
-        return "B"
-    return "C or below"
+<p>Une fonction sans <code>return</code> renvoie <code>None</code>, le mot de Python pour « rien ».</p>
+<h2>return termine la fonction</h2>
+<pre class="py run">def type_de_vaisseau(equipage):
+    if equipage &lt; 1:
+        return "Équipage non valide"
+    if equipage &gt;= 1000:
+        return "croiseur"
+    if equipage &gt;= 2:
+        return "cargo"
+    return "chasseur"
 
-print(letter_grade(85))
-print(letter_grade(140))
-print(letter_grade(12))
+print(type_de_vaisseau(37000))
+print(type_de_vaisseau(0))
+print(type_de_vaisseau(1))
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">A
-Not a valid mark
-C or below
+<pre class="out">croiseur
+Équipage non valide
+chasseur
 </pre>
 </details>
-<p>As soon as Python reaches a <code>return</code>, it leaves the function. That is why plain <code>if</code>s are enough here.</p>
-<h2>Docstrings</h2>
-<p>A string on the first line of a function explains it. PyCharm shows it when you hover over the name, and so does <code>help()</code>.</p>
-<pre class="py run">def hypotenuse(a, b):
-    """Return the longest side of a right triangle with short sides a and b."""
-    return (a ** 2 + b ** 2) ** 0.5
+<p>Dès que Python atteint un <code>return</code>, il quitte la fonction. C'est pourquoi de simples <code>if</code> suffisent ici, sans <code>elif</code>.</p>
+<h2>Les chaînes de documentation</h2>
+<p>Une chaîne placée à la première ligne d'une fonction explique cette fonction. On l'appelle une <strong>chaîne de documentation</strong> (<em>docstring</em>), et elle s'écrit entre des guillemets triples. PyCharm l'affiche quand tu passes la souris sur le nom de la fonction, et <code>help()</code> (« aide ») le fait aussi.</p>
+<pre class="py run">def distance(x, y):
+    """Renvoie la distance en ligne droite, en parsecs, jusqu'au point (x, y) de la carte des étoiles."""
+    return (x ** 2 + y ** 2) ** 0.5
 
-help(hypotenuse)
-print(hypotenuse(5, 12))
+help(distance)
+print(distance(5, 12))
 </pre>
-<p>Write what the function gives back, not how it works inside.</p>
-<h2>Practice</h2>
-<p>Write each function with a docstring, and test it at least three times.</p>
-<p><strong>1.</strong> <code>format_name(first, last)</code> returns the name with capitals: <code>format_name("aNNa", "LEE")</code> gives <code>"Anna Lee"</code>. Look up <code>.title()</code>. If either name is empty, return <code>"Please enter both names"</code>.</p>
-<p><strong>2.</strong> <code>is_leap(year)</code> returns <code>True</code> or <code>False</code>.</p>
-<p><strong>3.</strong> <code>days_in_month(year, month)</code> returns the number of days. Use your <code>is_leap()</code> and a list of month lengths. <code>days_in_month(2024, 2)</code> gives 29.</p>
-<p><strong>4.</strong> <code>biggest(numbers)</code> returns the largest number in a list, without <code>max()</code>.</p>
-<p><strong>5.</strong> <code>is_palindrome(text)</code> returns <code>True</code> if the text reads the same backward. "Never odd or even" counts, so ignore spaces and capitals.</p>
-<pre class="py run" data-name="Your functions">def is_leap(year):
-    """Return True if year is a leap year."""
+<p>Écris ce que la fonction renvoie, et non comment elle fonctionne à l'intérieur.</p>
+<h2>Exercices</h2>
+<p>Écris chaque fonction avec une chaîne de documentation, et teste-la au moins trois fois.</p>
+<p><strong>1.</strong> Un droïde de protocole doit annoncer les invités correctement. <code>formater_nom(prenom, nom)</code> renvoie le nom avec les majuscules : <code>formater_nom("lEIA", "ORGANA")</code> donne <code>"Leia Organa"</code>. Cherche ce que fait <code>.title()</code>. Si l'un des deux noms est vide, renvoie <code>"Entre les deux noms"</code>.</p>
+<p><strong>2.</strong> Un saut dans l'hyperespace consomme 3 unités de carburant par parsec. <code>peut_sauter(carburant, distance)</code> renvoie <code>True</code> ou <code>False</code>. <code>peut_sauter(60, 20)</code> donne <code>True</code>, et <code>peut_sauter(60, 21)</code> donne <code>False</code>.</p>
+<p><strong>3.</strong> <code>a_portee(carburant, distances)</code> renvoie la liste des planètes que le vaisseau peut atteindre. <code>distances</code> est un dictionnaire comme <code>{"Hoth": 12, "Endor": 25, "Dagobah": 18}</code>. Sers-toi de ta fonction <code>peut_sauter()</code>. Avec 60 unités de carburant, elle donne <code>['Hoth', 'Dagobah']</code>.</p>
+<p><strong>4.</strong> <code>plus_eleve(mesures)</code> renvoie le plus grand nombre d'une liste, sans <code>max()</code>. Teste-la avec les températures de Hoth, <code>[-62, -40, -55]</code>.</p>
+<p><strong>5.</strong> Un droïde sonde capte un signal étrange. <code>est_palindrome(texte)</code> renvoie <code>True</code> si le texte se lit de la même façon à l'envers. « Engage le jeu que je le gagne » compte, alors ignore les espaces et les majuscules.</p>
+<pre class="py run" data-name="Tes fonctions">def peut_sauter(carburant, distance):
+    """Renvoie True s'il y a assez de carburant pour un saut de cette distance."""
 
-print(is_leap(2024), is_leap(1900), is_leap(2000))
+print(peut_sauter(60, 20), peut_sauter(60, 21))
 </pre>
-<h2>Exit ticket</h2>
-<p>Which of these should print, and which should return? <code>show_menu</code>, <code>calculate_average</code>, <code>is_valid_password</code>, <code>draw_board</code></p>
+<h2>Billet de sortie</h2>
+<p>Lesquelles de ces fonctions devraient afficher, et lesquelles devraient renvoyer une valeur? <code>afficher_carte</code>, <code>carburant_necessaire</code>, <code>est_code_valide</code>, <code>dessiner_cockpit</code></p>
 <details>
-<summary>Can a function have more than one return?</summary>
-<p>Yes, but only one of them runs in a single call, because the first one reached ends the function.</p>
+<summary>Une fonction peut-elle avoir plus d'un return?</summary>
+<p>Oui, mais un seul s'exécute à chaque appel, parce que le premier qui est atteint termine la fonction.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Tes cinq fonctions, chacune avec une chaîne de documentation et trois tests.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-32"># Jour 32 : Les fonctions qui renvoient une réponse
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="quest">
 <h2>Quête secondaire : Star Wars</h2>
-<p>Write a function <code>force_level(count)</code> that returns "Jedi" when the count is 7000 or more, and "not yet" otherwise. Print the result for 20000, and for a number that you choose.</p>
+<p>Écris une fonction <code>niveau_de_force(compte)</code> qui renvoie « Jedi » quand le compte est de 7000 ou plus, et « pas encore » autrement. Affiche le résultat pour 20000, et pour un nombre de ton choix.</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt><code>return</code></dt><dd>Sends a value back to the line that called the function, and ends the function.</dd></div>
-<div><dt>return value</dt><dd>The value that a function sends back. You can store it, print it or use it in a calculation.</dd></div>
-<div><dt><code>None</code></dt><dd>Python's word for "nothing". A function with no <code>return</code> gives <code>None</code>.</dd></div>
-<div><dt>docstring</dt><dd>A string in triple quotation marks on the first line of a function. It says what the function does.</dd></div>
-<div><dt><code>help()</code></dt><dd>A function that shows the docstring of another function.</dd></div>
+<div><dt><code>return</code></dt><dd>Renvoie une valeur à la ligne qui a appelé la fonction, et termine la fonction. <em>Return</em> veut dire « renvoyer ».</dd></div>
+<div><dt>valeur de retour (<em>return value</em>)</dt><dd>La valeur qu'une fonction renvoie. Tu peux la stocker, l'afficher ou l'utiliser dans un calcul.</dd></div>
+<div><dt><code>None</code></dt><dd>Le mot de Python pour « rien ». Une fonction sans <code>return</code> renvoie <code>None</code>.</dd></div>
+<div><dt>chaîne de documentation (<em>docstring</em>)</dt><dd>Une chaîne entre guillemets triples, à la première ligne d'une fonction. Elle dit ce que fait la fonction.</dd></div>
+<div><dt><code>help()</code></dt><dd>Une fonction qui montre la chaîne de documentation d'une autre fonction. <em>Help</em> veut dire « aide ».</dd></div>
+<div><dt><code>.title()</code></dt><dd>Une méthode des chaînes qui met une majuscule à la première lettre de chaque mot et le reste en minuscules.</dd></div>
 </dl>
 </section>
 </article>
@@ -126,10 +137,10 @@ print(is_leap(2024), is_leap(1900), is_leap(2000))
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>25 min</b> Lesson</li>
-<li><b>30 min</b> Practice</li>
-<li><b>10 min</b> Exit ticket</li>
+<li><b>10 min</b> Mise en train</li>
+<li><b>25 min</b> Leçon</li>
+<li><b>30 min</b> Exercices</li>
+<li><b>10 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>

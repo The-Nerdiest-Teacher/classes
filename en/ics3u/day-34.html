@@ -28,15 +28,15 @@
 <p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
 
 <h2>Warm-up</h2>
-<p>Decide what this prints, and argue about it with a partner before you run it.</p>
-<pre class="py run">lives = 3
+<p>An X-wing has 3 shields left, and it takes a hit. Decide what this prints, and argue about it with a partner before you run it.</p>
+<pre class="py run">shields = 3
 
-def lose_life():
-    lives = 2
-    print("inside:", lives)
+def take_hit():
+    shields = 2
+    print("inside:", shields)
 
-lose_life()
-print("outside:", lives)
+take_hit()
+print("outside:", shields)
 </pre>
 <details class="result"><summary>Show the output</summary>
 <pre class="out">inside: 2
@@ -49,23 +49,25 @@ outside: 3
 <li>A variable created inside a function is <strong>local</strong>. It exists only while the function runs, and nobody outside can see it.</li>
 <li>A variable created outside all functions is <strong>global</strong>. Every function can read it.</li>
 </ul>
-<p>In the warm-up, <code>lives = 2</code> made a brand-new local variable that happens to have the same name.</p>
-<pre class="py run">def make_potion():
-    strength = 10
-    print(strength)
+<p>In the warm-up, <code>shields = 2</code> made a brand-new local variable that happens to have the same name. The global <code>shields</code> never changed.</p>
+<p>What Luke learns on Dagobah stays on Dagobah:</p>
+<pre class="py run">def train_on_dagobah():
+    force = 10
+    print(force)
 
-make_potion()
-print(strength)
+train_on_dagobah()
+print(force)
 </pre>
+<p>The last line causes a NameError. Outside the function, <code>force</code> does not exist.</p>
 <p>Loops and <code>if</code> blocks do not create a scope in Python. Only functions (and classes and modules) do.</p>
 <h2>Changing a global: the wrong way and the right way</h2>
 <p>There is a keyword, <code>global</code>, that lets a function change a global variable. It works, but in a long program you can no longer tell who changed what. Pass the value in and return the new one instead:</p>
-<pre class="py run">def lose_life(lives):
-    return lives - 1
+<pre class="py run">def take_hit(shields):
+    return shields - 1
 
-lives = 3
-lives = lose_life(lives)
-print(lives)
+shields = 3
+shields = take_hit(shields)
+print(shields)
 </pre>
 <details class="result"><summary>Show the output</summary>
 <pre class="out">2
@@ -74,8 +76,8 @@ print(lives)
 <h2>Constants</h2>
 <p>Global <strong>constants</strong> are fine, because they never change. Write them in capitals at the top of the program: <code>EASY_TURNS = 10</code>. If you want to change the difficulty, you change one line.</p>
 <div class="project">
-<h3>Today's project: guess the number</h3>
-<p>The computer thinks of a number from 1 to 100. The player chooses easy (10 guesses) or hard (5 guesses). After each guess, the game says "too high" or "too low".</p>
+<h3>Today's project: find the Rebel base</h3>
+<p>The Rebel base is hidden in one of 100 sectors, numbered from 1 to 100. The player commands the Imperial probe droids, and chooses easy (10 probes) or hard (5 probes). After each guess, the game says "too high" or "too low".</p>
 </div>
 <p>Requirements:</p>
 <ul>
@@ -85,16 +87,25 @@ print(lives)
 <li>no use of <code>global</code></li>
 </ul>
 <p><strong>Test it</strong> by printing the answer at first. Remove that line when you finish.</p>
-<p><strong>Level up: turn it around.</strong> You think of a number, and the computer guesses it. If it always guesses the middle of what is left, how many guesses does it need, at most, for 1 to 100? This method is called <strong>binary search</strong>.</p>
+<p><strong>Level up: turn it around.</strong> You hide the base, and the computer looks for it. If it always guesses the middle of what is left, how many guesses does it need, at most, for 1 to 100? This method is called <strong>binary search</strong>.</p>
 <h2>Exit ticket</h2>
 <p>Why is a function that uses only its parameters and <code>return</code> easier to test than one that uses <code>global</code>?</p>
 <details>
 <summary>Can a function read a global variable without the global keyword?</summary>
 <p>Yes. You only need the keyword to assign a new value to it.</p>
 </details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>Your find the Rebel base game.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-34"># Day 34: Scope, constants and a guessing game
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
 <section class="quest">
 <h2>Side quest: Star Wars</h2>
-<p>Change the guessing game. The player is a pilot looking for the right docking bay, numbered 1 to 94. Keep the largest number of tries allowed in a constant.</p>
+<p>Change the game for Mos Eisley. The player is a pilot looking for the right docking bay, numbered 1 to 94. Keep the number of bays in a constant.</p>
 <p class="small">Optional. It uses only what you have learned so far.</p>
 </section>
 <section class="new">
@@ -104,7 +115,7 @@ print(lives)
 <div><dt>local variable</dt><dd>A variable made inside a function. It exists only while that function runs.</dd></div>
 <div><dt>global variable</dt><dd>A variable made outside every function. Every function can read it.</dd></div>
 <div><dt><code>global</code></dt><dd>A keyword that lets a function change a global variable. It is better to pass values in and return them.</dd></div>
-<div><dt>constant</dt><dd>A global value that never changes, with its name in capitals, such as <code>MAX_TRIES = 7</code>.</dd></div>
+<div><dt>constant</dt><dd>A global value that never changes, with its name in capitals, such as <code>EASY_TURNS = 10</code>.</dd></div>
 <div><dt>binary search</dt><dd>Finding a number by halving the range with every guess.</dd></div>
 </dl>
 </section>

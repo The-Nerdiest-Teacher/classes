@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 29 : Secret messages with the Caesar cipher</title>
-<meta name="description" content="Jour 29 : Secret messages with the Caesar cipher">
+<title>Jour 29 : Des messages secrets avec le chiffre de César</title>
+<meta name="description" content="Jour 29 : Des messages secrets avec le chiffre de César">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Archivo+Narrow:wght@700&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="29" data-world="wars">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 29</p>
-<h1>Secret messages with the Caesar cipher</h1>
-<p class="lore">The Rebels hid their plans inside a droid. You will hide your messages inside a cipher.</p>
+<h1>Des messages secrets avec le chiffre de César</h1>
+<p class="lore">Les Rebelles ont caché leurs plans dans un droïde. Toi, tu vas cacher tes messages dans un chiffre.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,21 +20,21 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Shift letters using list positions and modulo</li>
-<li>Write one function that both encodes and decodes</li>
-<li>Explain why this cipher is easy to break</li>
+<li>Décaler des lettres à l'aide de leur position et du modulo</li>
+<li>Écrire une seule fonction qui chiffre et qui déchiffre</li>
+<li>Expliquer pourquoi ce chiffre est facile à casser</li>
 </ul>
 </section>
 <p class="no-ai"><strong>Pas d'IA dans cette unité.</strong> Écris chaque ligne toi-même : pas de ChatGPT, de Copilot, de Gemini ni d'aucun autre outil d'IA, en classe comme à la maison. Tu es ici pour développer une habileté, et personne ne peut la développer à ta place. <a href="outline.html#ai">Pourquoi?</a></p>
 
-<h2>Warm-up: crack it</h2>
-<p>Every letter below has moved the same number of places along the alphabet. What does it say?</p>
-<pre class="out">frgh lv ixq
+<h2>Mise en train : déchiffre-le</h2>
+<p>Une espionne rebelle a envoyé ce message. Chaque lettre a été déplacée du même nombre de places dans l'alphabet. Que dit-il?</p>
+<pre class="out">od irufh hvw dyhf wrl
 </pre>
-<h2>How it works</h2>
-<p>Julius Caesar protected his messages by shifting the alphabet. With a shift of 3, <code>a</code> becomes <code>d</code> and <code>b</code> becomes <code>e</code>. The number 3 is the <strong>key</strong>. To read the message, shift back by 3.</p>
-<p>What about <code>z</code>? It wraps around to <code>c</code>. You have already seen the operator that wraps around: <code>%</code>.</p>
-<p><code>.index()</code> is a method that tells you where something is. <code>alphabet.index("z")</code> gives 25, because <code>z</code> is at index 25. Counting starts at 0, so <code>a</code> is at index 0.</p>
+<h2>Comment ça fonctionne</h2>
+<p>L'Alliance rebelle a besoin de messages que l'Empire ne peut pas lire. Une règle pour brouiller un message s'appelle un <strong>chiffre</strong> (<em>cipher</em>), et l'un des plus anciens a 2000 ans. Jules César protégeait ses ordres en décalant l'alphabet. Avec un décalage de 3, <code>a</code> devient <code>d</code> et <code>b</code> devient <code>e</code>. Le nombre 3 est la <strong>clé</strong> (<em>key</em>). Pour lire le message, on décale de 3 dans l'autre sens. Brouiller le message, c'est le <strong>chiffrer</strong>. Le remettre en clair, c'est le <strong>déchiffrer</strong>.</p>
+<p>Et le <code>z</code>? Il fait le tour et devient <code>c</code>. Tu connais déjà l'opérateur qui fait le tour : <code>%</code>.</p>
+<p><code>.index()</code> est une méthode qui te dit où se trouve quelque chose. <code>alphabet.index("z")</code> donne 25, parce que <code>z</code> est à l'indice 25. On commence à compter à 0, alors <code>a</code> est à l'indice 0.</p>
 <pre class="py run">alphabet = "abcdefghijklmnopqrstuvwxyz"
 position = alphabet.index("z")
 print(position)
@@ -48,52 +48,62 @@ c
 </pre>
 </details>
 <div class="project">
-<h3>Today's project: Caesar cipher</h3>
-<p>Write a program that asks whether to encode or decode, then asks for a message and a shift number, and prints the result.</p>
+<h3>Projet du jour : un chiffre pour la Rébellion</h3>
+<p>Écris un programme qui demande s'il faut chiffrer ou déchiffrer, puis qui demande un message et un décalage, et qui affiche le résultat.</p>
 </div>
-<p>Build it in steps:</p>
-<p><strong>Step 1.</strong> Write <code>encode(text, shift)</code>. Loop over the text, find each letter's position, shift it, and add the new letter to a result string.</p>
-<pre class="py run" data-name="Caesar cipher">alphabet = "abcdefghijklmnopqrstuvwxyz"
+<p>Construis-le par étapes :</p>
+<p><strong>Étape 1.</strong> Écris <code>chiffrer(texte, decalage)</code>. Parcours le texte, trouve la position de chaque lettre, décale-la, et ajoute la nouvelle lettre à une chaîne appelée <code>resultat</code>.</p>
+<pre class="py run" data-name="Le chiffre de César">alphabet = "abcdefghijklmnopqrstuvwxyz"
 
-def encode(text, shift):
-    result = ""
-    for letter in text:
-        pass      # replace this line
-    print(f"Here is your message: {result}")
+def chiffrer(texte, decalage):
+    resultat = ""
+    for lettre in texte:
+        pass      # remplace cette ligne
+    print(f"Voici ton message : {resultat}")
 
-encode("hello", 5)     # should give mjqqt
+chiffrer("rebelle", 5)     # devrait donner wjgjqqj
 </pre>
-<p><strong>Step 2.</strong> Spaces, numbers and punctuation are not in the alphabet. Leave them unchanged.</p>
-<p><strong>Step 3.</strong> Write <code>decode()</code>. Then look closely: how different is it from <code>encode()</code>? Combine the two into one function, <code>caesar(text, shift, direction)</code>.</p>
-<p><strong>Step 4.</strong> What if somebody types a shift of 29? Or 1,000? Check that it works.</p>
-<p><strong>Step 5.</strong> Wrap everything in a <code>while</code> loop that asks "Go again?"</p>
-<p><strong>Level up</strong></p>
+<p><strong>Étape 2.</strong> Les espaces, les chiffres, la ponctuation et les lettres accentuées ne sont pas dans l'alphabet. Laisse-les tels quels.</p>
+<p><strong>Étape 3.</strong> Écris <code>dechiffrer()</code>. Ensuite, regarde bien : en quoi est-elle différente de <code>chiffrer()</code>? Combine les deux en une seule fonction, <code>cesar(texte, decalage, sens)</code>.</p>
+<p><strong>Étape 4.</strong> Et si quelqu'un tape un décalage de 29? Ou de 1000? Vérifie que ça fonctionne.</p>
+<p><strong>Étape 5.</strong> Place le tout dans une boucle <code>while</code> qui demande « On recommence? »</p>
+<p><strong>Pour aller plus loin</strong></p>
 <ul>
-<li>Keep capital letters as capitals.</li>
-<li><strong>Break the code.</strong> Write a function that takes a secret message and prints all 25 possible answers. How long does it take you to spot the right one?</li>
+<li>Garde les majuscules en majuscules.</li>
+<li><strong>Casse le code.</strong> Tu travailles maintenant pour l'Empire. Écris une fonction qui reçoit un message secret et qui affiche les 25 réponses possibles. Combien de temps te faut-il pour repérer la bonne?</li>
 </ul>
-<h2>Is it safe?</h2>
-<p>There are only 25 useful keys, so a computer tries them all instantly. That is called a <strong>brute-force attack</strong>. Modern encryption, such as the kind behind the lock in your browser's address bar, works with keys so large that trying them all would take longer than the age of the universe. <strong>Cryptography</strong> is an active research area. One current problem is designing codes that even quantum computers could not break.</p>
-<h2>Exit ticket</h2>
-<p>Encode the first four letters of your name with a shift of 10, by hand. Show the arithmetic for one letter.</p>
+<h2>Est-ce sûr?</h2>
+<p>Il n'y a que 25 clés utiles, alors un ordinateur impérial les essaie toutes en un instant. C'est ce qu'on appelle une <strong>attaque par force brute</strong> (<em>brute-force attack</em>). Le chiffrement moderne, comme celui qui se cache derrière le cadenas de la barre d'adresse de ton navigateur, utilise des clés si grandes que les essayer toutes prendrait plus de temps que l'âge de l'Univers. La <strong>cryptographie</strong>, l'étude des codes secrets, est un domaine de recherche très actif. Un des problèmes actuels : concevoir des codes que même un ordinateur quantique ne pourrait pas casser.</p>
+<h2>Billet de sortie</h2>
+<p>Chiffre à la main les quatre premières lettres de ton prénom, avec un décalage de 10. Montre le calcul pour une lettre.</p>
 <details>
-<summary>Why does decoding with a negative shift work, even for the letter a?</summary>
-<p>In Python, a negative number % 26 gives a result from 0 to 25. For example, (0 - 3) % 26 is 23, which is x.</p>
+<summary>Pourquoi le déchiffrement avec un décalage négatif fonctionne-t-il, même pour la lettre a?</summary>
+<p>En Python, un nombre négatif % 26 donne un résultat de 0 à 25. Par exemple, (0 - 3) % 26 donne 23, ce qui correspond à x.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Ton chiffre pour la Rébellion, là où tu es rendu. Dis dans un commentaire quelle étape tu as atteinte.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-29"># Jour 29 : Des messages secrets avec le chiffre de César
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="quest">
 <h2>Quête secondaire : Star Wars</h2>
-<p>Encode the message "the plans are in the droid" with a shift of 5. Give the result and the key to a partner, and see whether they can decode it.</p>
+<p>Chiffre le message « les plans sont dans le droide » avec un décalage de 5. Donne le résultat et la clé à une ou un camarade, et vois si le message peut être déchiffré.</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>cipher</dt><dd>A rule for scrambling a message so that only some people can read it.</dd></div>
-<div><dt>key</dt><dd>The secret that locks and unlocks a cipher. For a Caesar cipher it is the size of the shift.</dd></div>
-<div><dt><code>.index(x)</code></dt><dd>A method of strings and lists. It gives the position of the first x that it finds.</dd></div>
-<div><dt><code>% 26</code></dt><dd>Wraps a position back to the start of the alphabet. Position 27 becomes position 1.</dd></div>
-<div><dt>brute-force attack</dt><dd>Trying every possible key until one works.</dd></div>
-<div><dt>cryptography</dt><dd>The study of secret codes.</dd></div>
+<div><dt>chiffre (<em>cipher</em>)</dt><dd>Une règle pour brouiller un message, afin que seules certaines personnes puissent le lire.</dd></div>
+<div><dt>clé (<em>key</em>)</dt><dd>Le secret qui verrouille et déverrouille un chiffre. Pour le chiffre de César, c'est la taille du décalage.</dd></div>
+<div><dt>chiffrer et déchiffrer</dt><dd>Chiffrer, c'est brouiller un message. Déchiffrer, c'est le remettre en mots lisibles.</dd></div>
+<div><dt><code>.index(x)</code></dt><dd>Une méthode des chaînes et des listes. Elle donne la position du premier x qu'elle trouve.</dd></div>
+<div><dt><code>% 26</code></dt><dd>Ramène une position au début de l'alphabet. La position 27 devient la position 1.</dd></div>
+<div><dt>attaque par force brute (<em>brute-force attack</em>)</dt><dd>Essayer toutes les clés possibles jusqu'à ce qu'une fonctionne.</dd></div>
+<div><dt>cryptographie</dt><dd>L'étude des codes secrets.</dd></div>
 </dl>
 </section>
 </article>
@@ -102,10 +112,10 @@ encode("hello", 5)     # should give mjqqt
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up: crack it</li>
-<li><b>20 min</b> Lesson</li>
-<li><b>35 min</b> Project</li>
-<li><b>10 min</b> Exit ticket</li>
+<li><b>10 min</b> Mise en train : déchiffre-le</li>
+<li><b>20 min</b> Leçon</li>
+<li><b>35 min</b> Projet</li>
+<li><b>10 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>

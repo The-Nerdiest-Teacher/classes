@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 31 : Nesting, and a silent auction</title>
-<meta name="description" content="Jour 31 : Nesting, and a silent auction">
+<title>Jour 31 : Les structures imbriquées et un encan silencieux</title>
+<meta name="description" content="Jour 31 : Les structures imbriquées et un encan silencieux">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Archivo+Narrow:wght@700&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="31" data-world="wars">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 31</p>
-<h1>Nesting, and a silent auction</h1>
-<p class="lore">Watto's junk shop on Tatooine: many parts, many buyers, and a list of dictionaries to keep track of them all.</p>
+<h1>Les structures imbriquées et un encan silencieux</h1>
+<p class="lore">Un magasin de ferraille sur Tatooine : beaucoup de pièces, beaucoup de monde, et une liste de dictionnaires pour s'y retrouver.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,101 +20,112 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Put lists inside dictionaries and dictionaries inside lists</li>
-<li>Read a nested value step by step</li>
-<li>Find the highest bidder with a function</li>
+<li>Placer des listes dans des dictionnaires et des dictionnaires dans des listes</li>
+<li>Lire une valeur imbriquée, une étape à la fois</li>
+<li>Trouver la meilleure mise à l'aide d'une fonction</li>
 </ul>
 </section>
 <p class="no-ai"><strong>Pas d'IA dans cette unité.</strong> Écris chaque ligne toi-même : pas de ChatGPT, de Copilot, de Gemini ni d'aucun autre outil d'IA, en classe comme à la maison. Tu es ici pour développer une habileté, et personne ne peut la développer à ta place. <a href="outline.html#ai">Pourquoi?</a></p>
 
-<h2>Warm-up</h2>
-<p>A travel app stores, for each country, a list of the cities you visited and the total number of days. Sketch how you could store that using dictionaries and lists.</p>
-<h2>Nesting</h2>
-<pre class="py run">trips = {
-    "France": {"cities": ["Paris", "Lyon"], "days": 9},
-    "Japan": {"cities": ["Tokyo", "Kyoto", "Osaka"], "days": 14},
+<h2>Mise en train</h2>
+<p>L'Alliance rebelle note chaque mission. Pour chaque planète, elle garde la liste de l'équipage qui s'y est rendu et le nombre de jours qu'a duré la mission. Fais un croquis : comment pourrais-tu stocker tout cela avec des dictionnaires et des listes?</p>
+<h2>L'imbrication</h2>
+<p><strong>Imbriquer</strong> (<em>nesting</em>), c'est placer une collection à l'intérieur d'une autre. Ici, chaque valeur du dictionnaire est un autre dictionnaire, et l'une de ses valeurs est une liste.</p>
+<pre class="py run">missions = {
+    "Tatooine": {"equipage": ["Luke", "Obi-Wan"], "jours": 9},
+    "Hoth": {"equipage": ["Han", "Leia", "Chewbacca"], "jours": 14},
 }
-print(trips["Japan"])
-print(trips["Japan"]["cities"])
-print(trips["Japan"]["cities"][1])
+print(missions["Hoth"])
+print(missions["Hoth"]["equipage"])
+print(missions["Hoth"]["equipage"][1])
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">{'cities': ['Tokyo', 'Kyoto', 'Osaka'], 'days': 14}
-['Tokyo', 'Kyoto', 'Osaka']
-Kyoto
+<pre class="out">{'equipage': ['Han', 'Leia', 'Chewbacca'], 'jours': 14}
+['Han', 'Leia', 'Chewbacca']
+Leia
 </pre>
 </details>
-<p>Read a long chain from left to right, one bracket at a time. <code>trips["Japan"]</code> is a dictionary. Its <code>"cities"</code> is a list. Item 1 of that list is "Kyoto". If you are lost, print each step.</p>
-<p>A <strong>list of dictionaries</strong> is the most common shape for real data. Each dictionary is one record.</p>
-<pre class="py run">students = [
-    {"name": "Ali", "grade": 11, "marks": [72, 80]},
-    {"name": "Bea", "grade": 12, "marks": [91, 88, 95]},
+<p>Lis une longue chaîne de crochets de gauche à droite, une paire à la fois. <code>missions["Hoth"]</code> est un dictionnaire. Son <code>"equipage"</code> est une liste. L'élément 1 de cette liste est « Leia ». Si tu te perds, affiche chaque étape.</p>
+<p>Une <strong>liste de dictionnaires</strong> est la forme la plus courante des vraies données. Chaque dictionnaire est une fiche. Voici la liste des pilotes, avec leurs pointages au simulateur de vol.</p>
+<pre class="py run">pilotes = [
+    {"nom": "Luke", "escadron": "Rouge", "pointages": [72, 80]},
+    {"nom": "Wedge", "escadron": "Or", "pointages": [91, 88, 95]},
 ]
-for student in students:
-    average = sum(student["marks"]) / len(student["marks"])
-    print(f"{student['name']}: {average:.1f}")
+for pilote in pilotes:
+    moyenne = sum(pilote["pointages"]) / len(pilote["pointages"])
+    print(f"{pilote['nom']} : {moyenne:.1f}")
 
-students.append({"name": "Chen", "grade": 11, "marks": []})
-print(len(students))
+pilotes.append({"nom": "Biggs", "escadron": "Rouge", "pointages": []})
+print(len(pilotes))
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">Ali: 76.0
-Bea: 91.3
+<pre class="out">Luke : 76.0
+Wedge : 91.3
 3
 </pre>
 </details>
+<p><code>sum()</code> additionne les nombres d'une liste. <em>Sum</em> veut dire « somme ». Dans la chaîne f, la clé s'écrit <code>'nom'</code>, avec des guillemets simples, parce que la chaîne f utilise déjà des guillemets doubles.</p>
 <div class="note">
-<p><strong>What would happen to Chen?</strong></p>
-<p>Chen has no marks yet, so <code>len()</code> is 0 and the average would divide by zero. If you move the <code>append</code> above the loop, you will see a ZeroDivisionError. How would you prevent it?</p>
+<p><strong>Qu'arriverait-il à Biggs?</strong></p>
+<p>Biggs n'a pas encore de pointage, alors <code>len()</code> donne 0 et le calcul de la moyenne diviserait par zéro. Si tu places le <code>append</code> avant la boucle, tu verras une ZeroDivisionError. Comment l'éviter?</p>
 </div>
-<h2>Practice</h2>
-<p>Use <code>trips</code>. Predict first, then run.</p>
+<h2>Exercices</h2>
+<p>Utilise <code>missions</code>. Prédis d'abord, puis exécute.</p>
 <ol>
-<li>Print "Lyon".</li>
-<li>Add "Nara" to the cities in Japan.</li>
-<li>Add a trip to Mexico with one city and 7 days.</li>
-<li>Print the total number of days abroad.</li>
+<li>Affiche « Obi-Wan ».</li>
+<li>Ajoute « C-3PO » à l'équipage de Hoth.</li>
+<li>Ajoute une mission sur Endor, avec une personne dans l'équipage et 7 jours.</li>
+<li>Affiche le nombre total de jours de toutes les missions.</li>
 </ol>
-<pre class="py run" data-name="Trips">trips = {
-    "France": {"cities": ["Paris", "Lyon"], "days": 9},
-    "Japan": {"cities": ["Tokyo", "Kyoto", "Osaka"], "days": 14},
+<pre class="py run" data-name="Les missions">missions = {
+    "Tatooine": {"equipage": ["Luke", "Obi-Wan"], "jours": 9},
+    "Hoth": {"equipage": ["Han", "Leia", "Chewbacca"], "jours": 14},
 }
 </pre>
 <div class="project">
-<h3>Today's project: silent auction</h3>
-<p>People pass one computer around and bid in secret. When everybody has finished, the program announces the winner.</p>
+<h3>Projet du jour : un encan silencieux au magasin de ferraille</h3>
+<p>Un magasin de ferraille de Tatooine vend un hyperpropulseur usagé. Les personnes intéressées se passent un seul ordinateur et misent en secret, en crédits. Quand tout le monde a terminé, le programme annonce qui l'emporte.</p>
 </div>
 <ol>
-<li>Ask for a name and a bid, and save them in a dictionary.</li>
-<li>Ask, "Is there another bidder?" If yes, "clear the screen" by printing 40 empty lines, so that the next person cannot see. Then repeat.</li>
-<li>When there are no more bidders, call <code>find_winner(bids)</code>.</li>
-<li><code>find_winner</code> loops through the dictionary and prints the highest bidder and the amount.</li>
+<li>Demande un nom et une mise, et enregistre-les dans un dictionnaire.</li>
+<li>Demande : « Quelqu'un d'autre veut miser? » Si oui, « efface l'écran » en affichant 40 lignes vides, pour que la personne suivante ne voie rien. Puis recommence.</li>
+<li>Quand plus personne ne veut miser, appelle <code>trouver_meilleure_mise(mises)</code>.</li>
+<li><code>trouver_meilleure_mise</code> parcourt le dictionnaire, puis affiche le nom de la personne qui a fait la mise la plus élevée et le montant.</li>
 </ol>
-<p><strong>Before coding,</strong> draw the flowchart with a partner. Compare it with another pair's.</p>
-<p><strong>Level up</strong></p>
+<p><strong>Avant de coder,</strong> dessine l'organigramme avec une ou un camarade. Compare-le avec celui d'une autre équipe.</p>
+<p><strong>Pour aller plus loin</strong></p>
 <ul>
-<li>What if there is a tie? Decide on a fair rule, and code it.</li>
-<li>Refuse a bid of 0 or less.</li>
-<li>In a <strong>second-price auction</strong>, the highest bidder wins but pays the second-highest bid. Many online ad auctions have worked this way. Add it as an option.</li>
+<li>Et s'il y a égalité? Choisis une règle juste, et programme-la.</li>
+<li>Refuse une mise de 0 ou moins.</li>
+<li>Dans une <strong>enchère au second prix</strong> (<em>second-price auction</em>), la mise la plus élevée l'emporte, mais la personne paie le montant de la deuxième mise. Beaucoup d'enchères de publicité en ligne ont fonctionné ainsi. Ajoute cette option.</li>
 </ul>
-<h2>Exit ticket</h2>
-<p><code>data = {"a": [10, 20, {"b": [30, 40]}]}</code>. Write the expression that gives 40.</p>
+<h2>Billet de sortie</h2>
+<p><code>donnees = {"a": [10, 20, {"b": [30, 40]}]}</code>. Écris l'expression qui donne 40.</p>
 <details>
-<summary>What is the difference between students[0]["name"] and students["name"][0]?</summary>
-<p>The first takes the first record, then its name. The second fails, because a list cannot be indexed with a string.</p>
+<summary>Quelle est la différence entre pilotes[0]["nom"] et pilotes["nom"][0]?</summary>
+<p>La première prend la première fiche, puis son nom. La seconde échoue, parce qu'on ne peut pas utiliser une chaîne comme indice d'une liste.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Ton encan silencieux, avec ton organigramme.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-31"># Jour 31 : Les structures imbriquées et un encan silencieux
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="quest">
 <h2>Quête secondaire : Star Wars</h2>
-<p>Make a list of three starships. Each one is a dictionary with a name, a crew size and a top speed that you make up. Loop through the list and print the name of the fastest ship.</p>
+<p>Crée une liste de trois vaisseaux. Chacun est un dictionnaire avec un nom, un nombre de membres d'équipage et une vitesse maximale que tu inventes. Parcours la liste et affiche le nom du vaisseau le plus rapide.</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>nesting</dt><dd>Putting one collection inside another, such as a list inside a dictionary.</dd></div>
-<div><dt>list of dictionaries</dt><dd>A list in which every element is a dictionary. It works like a table: one dictionary for each row.</dd></div>
-<div><dt><code>students[0]["name"]</code></dt><dd>Two steps: first element 0 of the list, then the value under <code>"name"</code>.</dd></div>
-<div><dt><code>sum()</code></dt><dd>A function that adds up the numbers in a list.</dd></div>
+<div><dt>imbrication (<em>nesting</em>)</dt><dd>Placer une collection à l'intérieur d'une autre, comme une liste dans un dictionnaire.</dd></div>
+<div><dt>liste de dictionnaires</dt><dd>Une liste dont chaque élément est un dictionnaire. Elle fonctionne comme un tableau : un dictionnaire par rangée.</dd></div>
+<div><dt><code>pilotes[0]["nom"]</code></dt><dd>Deux étapes : d'abord l'élément 0 de la liste, puis la valeur sous <code>"nom"</code>.</dd></div>
+<div><dt><code>sum()</code></dt><dd>Une fonction qui additionne les nombres d'une liste.</dd></div>
 </dl>
 </section>
 </article>
@@ -123,10 +134,10 @@ Bea: 91.3
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>20 min</b> Lesson</li>
-<li><b>35 min</b> Project</li>
-<li><b>10 min</b> Exit ticket</li>
+<li><b>10 min</b> Mise en train</li>
+<li><b>20 min</b> Leçon</li>
+<li><b>35 min</b> Projet</li>
+<li><b>10 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>

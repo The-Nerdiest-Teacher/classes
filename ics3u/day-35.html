@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 35 : Debugging and test plans</title>
-<meta name="description" content="Jour 35 : Debugging and test plans">
+<title>Jour 35 : Le débogage et les plans de tests</title>
+<meta name="description" content="Jour 35 : Le débogage et les plans de tests">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Archivo+Narrow:wght@700&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="35" data-world="wars">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 35</p>
-<h1>Debugging and test plans</h1>
-<p class="lore">"I have a bad feeling about this." Good. That feeling means it is time to test.</p>
+<h1>Le débogage et les plans de tests</h1>
+<p class="lore">« J'ai un mauvais pressentiment. » Tant mieux. Ce pressentiment veut dire qu'il est temps de tester.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,192 +20,203 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Follow a repeatable method for finding bugs</li>
-<li>Use print, a trace table and the PyCharm debugger</li>
-<li>Write a test plan that covers normal, edge and wrong input</li>
+<li>Suivre une méthode fiable pour trouver les bogues</li>
+<li>Utiliser print, une table de trace et le débogueur de PyCharm</li>
+<li>Rédiger un plan de tests qui couvre les entrées normales, limites et incorrectes</li>
 </ul>
 </section>
 <p class="no-ai"><strong>Pas d'IA dans cette unité.</strong> Écris chaque ligne toi-même : pas de ChatGPT, de Copilot, de Gemini ni d'aucun autre outil d'IA, en classe comme à la maison. Tu es ici pour développer une habileté, et personne ne peut la développer à ta place. <a href="outline.html#ai">Pourquoi?</a></p>
 
-<h2>Warm-up</h2>
-<p>In 1947, engineers found a real moth stuck in a relay of the Harvard Mark II computer and taped it into their logbook. What is the longest you have spent on one bug so far? What was it?</p>
-<h2>Three kinds of error</h2>
+<h2>Mise en train</h2>
+<p>Même le meilleur droïde a besoin de réparations, et c'est pareil pour un programme. En 1947, des ingénieurs ont trouvé un vrai papillon de nuit coincé dans un relais de l'ordinateur Harvard Mark II, et l'ont collé dans leur journal de bord. En anglais, <em>bug</em> veut dire « insecte », et c'est de là que vient le mot <strong>bogue</strong>. Quel est le plus long moment que tu as passé sur un seul bogue jusqu'ici? Qu'est-ce que c'était?</p>
+<h2>Trois sortes d'erreurs</h2>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Kind</th>
-<th>When you find out</th>
-<th>Example</th>
+<th>Sorte</th>
+<th>Quand on la découvre</th>
+<th>Exemple</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Syntax error</strong></td>
-<td>Before anything runs</td>
-<td>A missing bracket</td>
+<td><strong>Erreur de syntaxe</strong></td>
+<td>Avant que quoi que ce soit s'exécute</td>
+<td>Une parenthèse oubliée</td>
 </tr>
 <tr>
-<td><strong>Run-time error</strong></td>
-<td>When that line runs</td>
-<td><code>int("cat")</code>, an index out of range</td>
+<td><strong>Erreur d'exécution</strong> (<em>run-time error</em>)</td>
+<td>Quand la ligne s'exécute</td>
+<td><code>int("wookiee")</code>, un indice hors de la liste</td>
 </tr>
 <tr>
-<td><strong>Logic error</strong></td>
-<td>Only if you check the answer</td>
-<td>Using <code>&gt;</code> where you needed <code>&gt;=</code></td>
+<td><strong>Erreur de logique</strong></td>
+<td>Seulement si on vérifie la réponse</td>
+<td>Un <code>&gt;</code> là où il fallait un <code>&gt;=</code></td>
 </tr>
 </tbody>
 </table></div>
-<h2>A method that works</h2>
+<h2>Une méthode qui fonctionne</h2>
+<p>Trouver et corriger les bogues, c'est <strong>déboguer</strong>.</p>
 <ol>
-<li><strong>Describe the problem.</strong> What did you expect, and what happened?</li>
-<li><strong>Reproduce it.</strong> Find input that makes it fail every time.</li>
-<li><strong>Play computer.</strong> Go through the code one line at a time, writing the variables in a trace table.</li>
-<li><strong>Print.</strong> Add temporary <code>print()</code> lines that show the state: <code>print("DEBUG", i, total)</code>.</li>
-<li><strong>Use a debugger.</strong> In PyCharm, click beside a line number to put a red dot (a breakpoint) there. Right-click in the code and choose <strong>Debug</strong>. The program pauses at the dot and shows every variable. Step with F8 (over) and F7 (into).</li>
-<li><strong>Change one thing at a time</strong>, and run after every change.</li>
-<li><strong>Take a break,</strong> or explain it to somebody.</li>
+<li><strong>Décris le problème.</strong> À quoi t'attendais-tu, et que s'est-il passé?</li>
+<li><strong>Reproduis-le.</strong> Trouve une entrée qui fait échouer le programme chaque fois.</li>
+<li><strong>Joue à l'ordinateur.</strong> Parcours le code une ligne à la fois, en notant les variables dans une table de trace.</li>
+<li><strong>Affiche.</strong> Ajoute des lignes <code>print()</code> temporaires qui montrent où en sont les variables : <code>print("DEBUG", i, total)</code>.</li>
+<li><strong>Utilise un débogueur.</strong> Dans PyCharm, clique à côté d'un numéro de ligne pour y placer un point rouge (un point d'arrêt, <em>breakpoint</em>). Fais un clic droit dans le code et choisis <strong>Debug</strong>. Le programme s'arrête au point rouge et montre toutes les variables. Avance avec F8 (<strong>Step Over</strong>, par-dessus) et F7 (<strong>Step Into</strong>, à l'intérieur).</li>
+<li><strong>Change une seule chose à la fois</strong>, et exécute après chaque changement.</li>
+<li><strong>Prends une pause,</strong> ou explique le problème à quelqu'un.</li>
 </ol>
-<h2>A test plan</h2>
-<p>For a function that turns a mark into pass or fail, where 50 passes:</p>
+<h2>Un plan de tests</h2>
+<p>À l'école de pilotage des Rebelles, un pointage de 50 ou plus au simulateur est une réussite. Voici un plan pour tester une fonction qui transforme un pointage en « Réussite » ou en « Échec » :</p>
 <div class="scroll"><table>
 <thead>
 <tr>
 <th>Test</th>
-<th>Input</th>
-<th>Expected</th>
-<th>Actual</th>
-<th>Pass?</th>
+<th>Entrée</th>
+<th>Résultat attendu</th>
+<th>Résultat obtenu</th>
+<th>Réussi?</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Normal pass</td>
+<td>Réussite normale</td>
 <td>75</td>
-<td>Pass</td>
+<td>Réussite</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td>Normal fail</td>
+<td>Échec normal</td>
 <td>30</td>
-<td>Fail</td>
+<td>Échec</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td>Edge, just below</td>
+<td>Limite, juste en dessous</td>
 <td>49</td>
-<td>Fail</td>
+<td>Échec</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td>Edge, exactly</td>
+<td>Limite, exactement</td>
 <td>50</td>
-<td>Pass</td>
+<td>Réussite</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td>Smallest</td>
+<td>Le plus petit</td>
 <td>0</td>
-<td>Fail</td>
+<td>Échec</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td>Largest</td>
+<td>Le plus grand</td>
 <td>100</td>
-<td>Pass</td>
+<td>Réussite</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td>Not possible</td>
+<td>Impossible</td>
 <td>140</td>
-<td>Error message</td>
+<td>Message d'erreur</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td>Wrong type</td>
-<td>cat</td>
-<td>Error message</td>
+<td>Mauvais type</td>
+<td>wookiee</td>
+<td>Message d'erreur</td>
 <td></td>
 <td></td>
 </tr>
 </tbody>
 </table></div>
-<p>Fill in <strong>Expected</strong> before you run anything. If you do it after, you will tend to believe whatever the screen says.</p>
-<h2>Bug hunt</h2>
-<p>Each program has at least one bug. For each, write the kind of error, how you found it, and the fix.</p>
-<p><strong>Bug 1.</strong> Should print a number from the dice list. It sometimes crashes.</p>
-<pre class="py run" data-name="Bug 1">import random
-dice = ["one", "two", "three", "four", "five", "six"]
-roll = random.randint(1, 6)
-print(dice[roll])
+<p>Remplis la colonne <strong>Résultat attendu</strong> avant d'exécuter quoi que ce soit. Si tu la remplis après, tu auras tendance à croire ce que l'écran affiche.</p>
+<h2>Chasse aux bogues</h2>
+<p>Ces six programmes sortent d'un droïde dont le motivateur est défectueux. Chacun contient au moins un bogue. Pour chacun, écris la sorte d'erreur, comment tu l'as trouvée, et la correction.</p>
+<p><strong>Bogue 1.</strong> Devrait afficher le nom d'un droïde choisi au hasard. Il plante parfois.</p>
+<pre class="py run" data-name="Bogue 1">import random
+droides = ["R2-D2", "C-3PO", "BB-8", "K-2SO", "IG-88", "R5-D4"]
+choix = random.randint(1, 6)
+print(droides[choix])
 </pre>
-<p><strong>Bug 2.</strong> Should give an answer for every year. Try 1994.</p>
-<pre class="py run" data-name="Bug 2">year = int(input("What year were you born? "))
-if year &gt; 1980 and year &lt; 1994:
-    print("You are a millennial.")
-elif year &gt; 1994:
-    print("You are Gen Z.")
+<p><strong>Bogue 2.</strong> Devrait donner une réponse pour un vaisseau de n'importe quelle longueur. Essaie 100.</p>
+<pre class="py run" data-name="Bogue 2">longueur = int(input("Quelle est la longueur du vaisseau, en mètres? "))
+if longueur &gt; 10 and longueur &lt; 100:
+    print("C'est un petit vaisseau.")
+elif longueur &gt; 100:
+    print("C'est un grand vaisseau.")
 </pre>
-<p><strong>Bug 3.</strong> Should say whether you may drive.</p>
-<pre class="py run" data-name="Bug 3">age = input("How old are you? ")
+<p><strong>Bogue 3.</strong> Devrait dire si tu as le droit de piloter un speeder.</p>
+<pre class="py run" data-name="Bogue 3">age = input("Quel âge as-tu? ")
 if age &gt;= 16:
-    print(f"You can drive at {age}.")
+    print(f"Tu peux piloter un speeder à {age} ans.")
 </pre>
-<p><strong>Bug 4.</strong> Should double every number and print <code>[2, 4, 6, 10]</code>.</p>
-<pre class="py run" data-name="Bug 4">def double_all(numbers):
-    result = []
-    for number in numbers:
-        new = number * 2
-    result.append(new)
-    return result
+<p><strong>Bogue 4.</strong> Devrait doubler chaque niveau de bouclier et afficher <code>[2, 4, 6, 10]</code>.</p>
+<pre class="py run" data-name="Bogue 4">def tout_doubler(boucliers):
+    resultat = []
+    for bouclier in boucliers:
+        nouveau = bouclier * 2
+    resultat.append(nouveau)
+    return resultat
 
-print(double_all([1, 2, 3, 5]))
+print(tout_doubler([1, 2, 3, 5]))
 </pre>
-<p><strong>Bug 5.</strong> Should print the average of the marks. The right answer is 80.</p>
-<pre class="py run" data-name="Bug 5">marks = [70, 80, 90]
+<p><strong>Bogue 5.</strong> Devrait afficher la moyenne des pointages au simulateur. La bonne réponse est 80.</p>
+<pre class="py run" data-name="Bogue 5">pointages = [70, 80, 90]
 total = 0
-for i in range(1, len(marks)):
-    total += marks[i]
-print(total / len(marks))
+for i in range(1, len(pointages)):
+    total += pointages[i]
+print(total / len(pointages))
 </pre>
-<p><strong>Bug 6.</strong> Should count the words longer than 3 letters. It never finishes.</p>
-<pre class="py run" data-name="Bug 6">words = ["moose", "elk", "beaver", "fox"]
-count = 0
+<p><strong>Bogue 6.</strong> Devrait compter les noms de plus de 3 lettres. Il ne se termine jamais.</p>
+<pre class="py run" data-name="Bogue 6">noms = ["Chewbacca", "Han", "Leia", "Rey"]
+compte = 0
 i = 0
-while i &lt; len(words):
-    if len(words[i]) &gt; 3:
-        count += 1
+while i &lt; len(noms):
+    if len(noms[i]) &gt; 3:
+        compte += 1
         i += 1
-print(count)
+print(compte)
 </pre>
-<p><strong>Now plant your own.</strong> Take a program you wrote, put in three bugs (one of each kind), and trade with a partner.</p>
-<h2>Exit ticket</h2>
-<p>Write a test plan with six rows for <code>is_leap(year)</code>.</p>
+<p><strong>À ton tour d'en cacher.</strong> Prends un programme que tu as écrit, glisses-y trois bogues (un de chaque sorte), et échange-le avec une ou un camarade.</p>
+<h2>Billet de sortie</h2>
+<p>Rédige un plan de tests de six lignes pour <code>peut_sauter(carburant, distance)</code>, la fonction du jour 32.</p>
 <details>
-<summary>A program passes all of your tests. Is it free of bugs?</summary>
-<p>Not for certain. Tests can show that bugs exist, but they cannot prove that none are left. A wide range of tests lowers the risk.</p>
+<summary>Un programme réussit tous tes tests. Est-il sans bogue?</summary>
+<p>Pas avec certitude. Les tests peuvent montrer qu'il y a des bogues, mais ils ne peuvent pas prouver qu'il n'en reste aucun. Des tests variés réduisent le risque.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Tes notes de la chasse aux bogues : pour chacun des six bogues, la sorte d'erreur, comment tu l'as trouvée, et la correction.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-35"># Jour 35 : Le débogage et les plans de tests
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="quest">
 <h2>Quête secondaire : Star Wars</h2>
-<p>C-3PO says the odds of surviving an asteroid field are 3,720 to 1 against. A program prints <code>3720 / 1 * 100</code> and calls it the percent chance of survival. Find the logic error, and write the calculation that is correct.</p>
+<p>C-3PO dit qu'il y a 3720 chances contre une de ne pas survivre à un champ d'astéroïdes. Un programme affiche <code>3720 / 1 * 100</code> et appelle ce résultat le pourcentage de chances de survie. Trouve l'erreur de logique, et écris le bon calcul.</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>bug</dt><dd>A mistake in a program. Finding and fixing bugs is called debugging.</dd></div>
-<div><dt>syntax error</dt><dd>Python cannot understand the code, so nothing runs.</dd></div>
-<div><dt>run-time error</dt><dd>The program starts, then stops with a message when it reaches a line that cannot be done.</dd></div>
-<div><dt>logic error</dt><dd>The program runs to the end, but the answer is wrong.</dd></div>
-<div><dt>test plan</dt><dd>A table of inputs and the results you expect, written before you test.</dd></div>
-<div><dt>expected and actual</dt><dd>What should happen, and what did happen. If they differ, you have found a bug.</dd></div>
+<div><dt>bogue (<em>bug</em>)</dt><dd>Une erreur dans un programme. Trouver et corriger les bogues, c'est déboguer.</dd></div>
+<div><dt>erreur de syntaxe</dt><dd>Python ne comprend pas le code, alors rien ne s'exécute.</dd></div>
+<div><dt>erreur d'exécution (<em>run-time error</em>)</dt><dd>Le programme démarre, puis s'arrête avec un message quand il arrive à une ligne impossible à exécuter.</dd></div>
+<div><dt>erreur de logique</dt><dd>Le programme s'exécute jusqu'à la fin, mais la réponse est fausse.</dd></div>
+<div><dt>point d'arrêt (<em>breakpoint</em>)</dt><dd>Une marque sur une ligne, un point rouge dans PyCharm. Le débogueur y met le programme en pause pour que tu puisses regarder les variables.</dd></div>
+<div><dt>plan de tests</dt><dd>Un tableau des entrées et des résultats attendus, rédigé avant de tester.</dd></div>
+<div><dt>résultat attendu et résultat obtenu</dt><dd>Ce qui devrait se passer, et ce qui s'est passé. S'ils sont différents, tu as trouvé un bogue.</dd></div>
 </dl>
 </section>
 </article>
@@ -214,10 +225,10 @@ print(count)
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>5 min</b> Warm-up</li>
-<li><b>20 min</b> Lesson</li>
-<li><b>40 min</b> Bug hunt</li>
-<li><b>10 min</b> Exit ticket</li>
+<li><b>5 min</b> Mise en train</li>
+<li><b>20 min</b> Leçon</li>
+<li><b>40 min</b> Chasse aux bogues</li>
+<li><b>10 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>

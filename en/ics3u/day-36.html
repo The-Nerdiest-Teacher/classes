@@ -30,37 +30,38 @@
 <h2>Warm-up</h2>
 <p>List every error name you have met so far. For each, write one line of code that causes it. How many did your table find?</p>
 <h2>try and except</h2>
-<p>Until now, <code>int(input())</code> has crashed if somebody typed a word. An <code>if</code> cannot easily prevent that. Python calls run-time errors <strong>exceptions</strong>, and you can <strong>catch</strong> them.</p>
+<p>Until now, <code>int(input())</code> has crashed if somebody typed a word. An <code>if</code> cannot easily prevent that. Python calls run-time errors <strong>exceptions</strong>, and you can <strong>catch</strong> them. A ship that loses one engine should keep flying, and a program that gets one bad answer should keep running.</p>
 <pre class="py run">try:
-    age = int(input("Your age: "))
-    print(f"Next year you will be {age + 1}")
+    droids = int(input("How many droids are you selling? "))
+    print(f"With one more, that makes {droids + 1}")
 except ValueError:
-    print("Please type a whole number, such as 16.")
+    print("Please type a whole number, such as 2.")
 print("The program is still running.")
 </pre>
 <p>Python tries the first block. If a <code>ValueError</code> happens, it jumps straight to <code>except</code>. If nothing goes wrong, it skips <code>except</code>.</p>
 <h2>The full pattern</h2>
-<pre class="py run">def safe_divide(a, b):
+<p>Han shares a reward equally among the crew.</p>
+<pre class="py run">def share(reward, crew):
     try:
-        answer = a / b
+        each = reward / crew
     except ZeroDivisionError:
-        print("You cannot divide by zero.")
+        print("There is nobody to share with.")
         return None
     else:
         print("That worked.")
-        return answer
+        return each
     finally:
-        print("Finished with", b)
+        print("Finished with a crew of", crew)
 
-print(safe_divide(10, 4))
-print(safe_divide(10, 0))
+print(share(10, 4))
+print(share(10, 0))
 </pre>
 <details class="result"><summary>Show the output</summary>
 <pre class="out">That worked.
-Finished with 4
+Finished with a crew of 4
 2.5
-You cannot divide by zero.
-Finished with 0
+There is nobody to share with.
+Finished with a crew of 0
 None
 </pre>
 </details>
@@ -73,9 +74,9 @@ None
 <p><strong>Never write a bare except</strong></p>
 <p><code>except:</code> with no name catches everything, including your own typing mistakes. The program then hides its bugs from you. Always name the exceptions you expect.</p>
 </div>
-<p>You can catch several, and read the message with <code>as</code>:</p>
-<pre class="py run">prices = {"tea": 2.25}
-for order in ["tea", "soup"]:
+<p>You can catch several, and read the message with <code>as</code>. Here are two orders at the cantina:</p>
+<pre class="py run">prices = {"blue milk": 2.25}
+for order in ["blue milk", "bantha stew"]:
     try:
         print(prices[order] * int("2"))
     except KeyError as error:
@@ -85,7 +86,7 @@ for order in ["tea", "soup"]:
 </pre>
 <details class="result"><summary>Show the output</summary>
 <pre class="out">4.5
-We have no 'soup'
+We have no 'bantha stew'
 </pre>
 </details>
 <h2>A function you will use all semester</h2>
@@ -101,31 +102,41 @@ We have no 'soup'
                 return number
             print(f"Please choose from {low} to {high}.")
 
-month = ask_int("Month (1 to 12): ", 1, 12)
-print(f"You chose {month}")
+bay = ask_int("Docking bay (1 to 94): ", 1, 94)
+print(f"You chose bay {bay}")
 </pre>
-<p>Save it in a file called <code>helpers.py</code> in your ICS3U folder. In any program in the same folder you can now write <code>from helpers import ask_int</code>.</p>
+<p>In PyCharm, save it in a file called <code>helpers.py</code> in your project. In any program in the same project you can now write <code>from helpers import ask_int</code>, and call <code>ask_int()</code> without the module's name in front. On this site, the file <code>my_tools.py</code> in the Playground works the same way.</p>
 <h2>raise</h2>
-<p>Sometimes Python is happy with a value, but you know it is impossible. Raise your own exception, so that the mistake is found early.</p>
-<pre class="py run">def bmi(mass_kg, height_m):
-    if height_m &gt; 3:
-        raise ValueError("Height must be in metres, not centimetres.")
-    return mass_kg / height_m ** 2
+<p>Sometimes Python is happy with a value, but you know it is impossible. <strong>Raise</strong> your own exception, so that the mistake is found early.</p>
+<pre class="py run">def load_fuel(tank, amount):
+    if amount &lt; 0:
+        raise ValueError("The amount of fuel cannot be negative.")
+    return tank + amount
 
-print(bmi(60, 170))
+print(load_fuel(40, -15))
 </pre>
+<p>Without the <code>raise</code>, the function would quietly answer 25, and the ship would leave with less fuel than its pilot believes.</p>
 <h2>Practice</h2>
-<p><strong>1.</strong> Add <code>try</code> and <code>except</code> to yesterday's Bug 3 and to your guessing game, so that no input can crash them.</p>
-<p><strong>2.</strong> Write <code>ask_float(prompt)</code>, and use it in the pizza program.</p>
+<p><strong>1.</strong> Add <code>try</code> and <code>except</code> to yesterday's Bug 3 and to your game from Day 34, so that no input can crash them.</p>
+<p><strong>2.</strong> Write <code>ask_float(prompt)</code>, and use it in your calculator from Day 33.</p>
 <p><strong>3.</strong> Write <code>safe_root(n)</code>. It returns the square root, or prints a message and returns <code>None</code> for a negative number. Look up what <code>math.sqrt(-1)</code> raises.</p>
-<p><strong>4.</strong> <code>items = ["pen", "ruler", "eraser"]</code>. Ask for an index and print the item. Handle a word <strong>and</strong> a number that is out of range, with different messages.</p>
-<p><strong>5. Quadratics.</strong> Ask for a, b and c. Print the real solutions of ax² + bx + c = 0. Which inputs need special care?</p>
+<p><strong>4.</strong> <code>cargo = ["blaster", "comlink", "medpac"]</code>. Ask for an index and print the item. Handle a word <strong>and</strong> a number that is out of range, with different messages.</p>
+<p><strong>5. Targeting computer.</strong> The path of a proton torpedo is described by ax² + bx + c = 0. Ask for a, b and c. Print the real solutions. Which inputs need special care?</p>
 <h2>Exit ticket</h2>
 <p>When would you use <code>if</code>, and when would you use <code>try</code>? Give an example of each.</p>
 <details>
 <summary>What is wrong with putting your whole program inside one try block?</summary>
 <p>You would not know which line failed, and nothing after it would run. Put only the risky line inside.</p>
 </details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>Your <code>helpers.py</code> file with <code>ask_int()</code> and <code>ask_float()</code>, and one practice program that uses it.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-36"># Day 36: Handling errors with try and except
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
 <section class="quest">
 <h2>Side quest: Star Wars</h2>
 <p>Ask how many starships are in the fleet. Use <code>try</code> and <code>except</code> so that an answer such as "many" does not crash the program. Keep asking until the answer is a whole number.</p>

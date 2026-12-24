@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 33 : Build a calculator</title>
-<meta name="description" content="Jour 33 : Build a calculator">
+<title>Jour 33 : Construis une calculatrice</title>
+<meta name="description" content="Jour 33 : Construis une calculatrice">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Archivo+Narrow:wght@700&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="33" data-world="wars">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 33</p>
-<h1>Build a calculator</h1>
-<p class="lore">Never tell a pilot the odds. But if somebody asks, your calculator had better get them right.</p>
+<h1>Construis une calculatrice</h1>
+<p class="lore">On ne parle jamais de probabilités à une ou un pilote. Mais si quelqu'un les demande, ta calculatrice a intérêt à donner les bonnes.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,35 +20,36 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Store functions in a dictionary</li>
-<li>Reuse a result in the next step</li>
-<li>Prevent division by zero</li>
+<li>Stocker des fonctions dans un dictionnaire</li>
+<li>Réutiliser un résultat à l'étape suivante</li>
+<li>Empêcher la division par zéro</li>
 </ul>
 </section>
 <p class="no-ai"><strong>Pas d'IA dans cette unité.</strong> Écris chaque ligne toi-même : pas de ChatGPT, de Copilot, de Gemini ni d'aucun autre outil d'IA, en classe comme à la maison. Tu es ici pour développer une habileté, et personne ne peut la développer à ta place. <a href="outline.html#ai">Pourquoi?</a></p>
 
-<h2>Warm-up</h2>
-<p>Predict what this prints:</p>
-<pre class="py run">def double(n):
-    return n * 2
+<h2>Mise en train</h2>
+<p>Les machines à cloner de Kamino doublent une armée chaque fois qu'elles fonctionnent. Prédis ce que ce programme affiche :</p>
+<pre class="py run">def cloner(troupes):
+    return troupes * 2
 
-print(double(double(3)) + double(1))
+print(cloner(cloner(3)) + cloner(1))
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
 <pre class="out">14
 </pre>
 </details>
-<h2>Functions are values too</h2>
-<p>The name of a function, without brackets, is the function itself. You can store it, just like a number.</p>
-<pre class="py run">def add(a, b):
+<h2>Les fonctions sont aussi des valeurs</h2>
+<p>Un droïde astromécano transporte beaucoup d'outils et choisit le bon pour chaque tâche. Un programme peut faire la même chose avec ses fonctions.</p>
+<p>Le nom d'une fonction, sans parenthèses, c'est la fonction elle-même. Tu peux la stocker, comme un nombre.</p>
+<pre class="py run">def additionner(a, b):
     return a + b
 
-def subtract(a, b):
+def soustraire(a, b):
     return a - b
 
-operations = {"+": add, "-": subtract}
-chosen = operations["-"]
-print(chosen(10, 4))
+operations = {"+": additionner, "-": soustraire}
+choisie = operations["-"]
+print(choisie(10, 4))
 print(operations["+"](10, 4))
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
@@ -56,62 +57,72 @@ print(operations["+"](10, 4))
 14
 </pre>
 </details>
-<p>Now the program does not need a chain of <code>if</code> and <code>elif</code>. To support a new symbol, you add one entry to the dictionary.</p>
+<p>Le programme n'a plus besoin d'une longue suite de <code>if</code> et de <code>elif</code>. Pour accepter un nouveau symbole, tu ajoutes une entrée au dictionnaire.</p>
 <div class="project">
-<h3>Today's project: calculator</h3>
-<p>Your calculator keeps going with its last answer, like a real one.</p>
+<h3>Projet du jour : la calculatrice de l'ordinateur de navigation</h3>
+<p>Une ou un pilote prépare un voyage une étape à la fois. Ta calculatrice continue avec sa dernière réponse, comme l'ordinateur de navigation d'un vaisseau.</p>
 </div>
-<pre class="out">What is the first number? 8
+<pre class="out">Quel est le premier nombre? 8
 +  -  *  /
-Pick an operation: *
-What is the next number? 3
+Choisis une opération : *
+Quel est le nombre suivant? 3
 8.0 * 3.0 = 24.0
-Type y to continue with 24.0, or n to start again: y
-Pick an operation: /
-What is the next number? 5
+Tape o pour continuer avec 24.0, ou n pour recommencer : o
+Choisis une opération : /
+Quel est le nombre suivant? 5
 24.0 / 5.0 = 4.8
 </pre>
-<p>Steps:</p>
+<p>Ici, on a calculé le carburant pour un voyage de 8 parsecs à 3 unités par parsec, puis on l'a partagé entre 5 vaisseaux.</p>
+<p>Étapes :</p>
 <ol>
-<li>Write the four functions. Each <strong>returns</strong> its answer.</li>
-<li>Put them in the <code>operations</code> dictionary.</li>
-<li>Ask for the first number. Print the symbols with a <code>for</code> loop over the dictionary.</li>
-<li>Ask for the operation and the next number, then calculate and print.</li>
-<li>Use a loop, so that "y" makes the answer the new first number.</li>
-<li>On "n", start again from the beginning.</li>
+<li>Écris les quatre fonctions. Chacune <strong>renvoie</strong> sa réponse.</li>
+<li>Place-les dans le dictionnaire <code>operations</code>.</li>
+<li>Demande le premier nombre. Affiche les symboles avec une boucle <code>for</code> sur le dictionnaire.</li>
+<li>Demande l'opération et le nombre suivant, puis calcule et affiche.</li>
+<li>Utilise une boucle, pour qu'avec « o » la réponse devienne le nouveau premier nombre.</li>
+<li>Avec « n », recommence depuis le début.</li>
 </ol>
-<p><strong>Must handle:</strong></p>
+<p><strong>À prévoir :</strong></p>
 <ul>
-<li>a symbol that is not in the dictionary: ask again</li>
-<li>division by zero: show a message, and keep the old number</li>
+<li>un symbole qui n'est pas dans le dictionnaire : redemande</li>
+<li>une division par zéro : affiche un message, et garde l'ancien nombre</li>
 </ul>
-<p><strong>Level up:</strong> add <code>**</code> and <code>%</code>, a square root that needs only one number, or a history list that prints when the user types "h".</p>
-<pre class="py run" data-name="Calculator">def add(a, b):
-    """Return the sum of a and b."""
+<p><strong>Pour aller plus loin :</strong> ajoute <code>**</code> et <code>%</code>, une racine carrée qui n'a besoin que d'un seul nombre, ou un historique (une liste) qui s'affiche quand on tape « h ».</p>
+<pre class="py run" data-name="La calculatrice">def additionner(a, b):
+    """Renvoie la somme de a et de b."""
     return a + b
 
 operations = {
-    "+": add,
+    "+": additionner,
 }
 
-first = float(input("What is the first number? "))
+premier = float(input("Quel est le premier nombre? "))
 </pre>
-<h2>Exit ticket</h2>
-<p>Your partner's calculator prints <code>None</code> after each answer. What did they do?</p>
+<h2>Billet de sortie</h2>
+<p>La calculatrice de ta ou ton camarade affiche <code>None</code> après chaque réponse. Quelle erreur a été faite?</p>
 <details>
-<summary>Why return the answer from add(), not print it there?</summary>
-<p>The calculator needs the answer for the next step. A printed value is on the screen, but the program cannot use it again.</p>
+<summary>Pourquoi renvoyer la réponse de additionner() au lieu de l'afficher dans la fonction?</summary>
+<p>La calculatrice a besoin de la réponse pour l'étape suivante. Une valeur affichée est à l'écran, mais le programme ne peut plus s'en servir.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Ta calculatrice de l'ordinateur de navigation.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-33"># Jour 33 : Construis une calculatrice
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="quest">
 <h2>Quête secondaire : Star Wars</h2>
-<p>Add a "hyperdrive" operation to your calculator. Given a distance in light years and a speed in light years per hour, it returns the travel time in hours.</p>
+<p>Ajoute une opération « hyperpropulsion » à ta calculatrice. À partir d'une distance en années-lumière et d'une vitesse en années-lumière par heure, elle renvoie la durée du voyage en heures.</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>function as a value</dt><dd>Without brackets, a function's name means the function itself. It can be stored in a variable or a dictionary, and called later.</dd></div>
-<div><dt><code>operations["+"]</code></dt><dd>Looks up a function in a dictionary. Adding brackets after it calls that function.</dd></div>
+<div><dt>fonction en tant que valeur</dt><dd>Sans parenthèses, le nom d'une fonction désigne la fonction elle-même. On peut la stocker dans une variable ou dans un dictionnaire, et l'appeler plus tard.</dd></div>
+<div><dt><code>operations["+"]</code></dt><dd>Va chercher une fonction dans un dictionnaire. Des parenthèses ajoutées après appellent cette fonction.</dd></div>
 </dl>
 </section>
 </article>
@@ -120,10 +131,10 @@ first = float(input("What is the first number? "))
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>15 min</b> Lesson</li>
-<li><b>40 min</b> Project</li>
-<li><b>10 min</b> Exit ticket</li>
+<li><b>10 min</b> Mise en train</li>
+<li><b>15 min</b> Leçon</li>
+<li><b>40 min</b> Projet</li>
+<li><b>10 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>
