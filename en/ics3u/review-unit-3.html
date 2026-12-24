@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 3 review</title>
+<meta name="description" content="Functions and data, Days 28 to 41. Answer on paper first, then run the code.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Archivo+Narrow:wght@700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-root="../" data-base="../../" data-world="wars">
+<header class="page-head"><div class="wrap">
+<h1>Unit 3 review</h1>
+<p>Functions and data, Days 28 to 41. Answer on paper first, then run the code.</p>
+</div></header>
+
+<main class="wrap plain">
+<article>
+<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+<h2>Can you...</h2>
+<ul>
+<li>write functions with parameters, defaults and return values?</li>
+<li>explain print and return, and parameter and argument?</li>
+<li>explain local and global variables?</li>
+<li>read, change and loop through a dictionary, and through nested data?</li>
+<li>write a linear search, insert into a sorted list and delete from the middle?</li>
+<li>catch an exception by name?</li>
+<li>write a test plan with normal, edge and wrong input?</li>
+</ul>
+<h2>Trace these</h2>
+<pre class="py run" data-name="1">def f(a, b=2):
+    return a * b + 1
+
+print(f(3), f(3, 4), f(b=1, a=5))
+print(f(f(1)))
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">7 13 6
+7
+</pre>
+</details>
+<pre class="py run" data-name="2">x = 5
+
+def change(x):
+    x = x + 1
+    return x
+
+change(x)
+print(x)
+x = change(x)
+print(x)
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">5
+6
+</pre>
+</details>
+<pre class="py run" data-name="3">stock = {"pen": 4, "ruler": 0, "eraser": 7}
+stock["pen"] -= 1
+stock["glue"] = 2
+total = 0
+for item in stock:
+    if stock[item] &gt; 0:
+        total += stock[item]
+print(total, len(stock))
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">12 4
+</pre>
+</details>
+<pre class="py run" data-name="4">def test(value):
+    try:
+        return 10 // int(value)
+    except ValueError:
+        return "not a number"
+    except ZeroDivisionError:
+        return "no"
+
+print(test("3"), test("0"), test("x"))
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">3 no not a number
+</pre>
+</details>
+<h2>Short answers</h2>
+<details>
+<summary>A function prints its answer but does not return it. What does <code>result = add(2, 3)</code> store?</summary>
+<p>None.</p>
+</details>
+<details>
+<summary>Why should you avoid <code>global</code>?</summary>
+<p>Any function could change the value, so it is hard to find out which one did. Passing values in and returning them keeps each function independent and easy to test.</p>
+</details>
+<details>
+<summary>What are the three kinds of errors, and when do you find each one?</summary>
+<p>Syntax errors before the program runs, run-time errors when the line runs, and logic errors only by testing.</p>
+</details>
+<details>
+<summary>A sorted list has 500 items. At most how many checks does binary search need?</summary>
+<p>9, because 2 to the power of 9 is 512.</p>
+</details>
+<details>
+<summary>What does <code>data["Ali"]["marks"][-1]</code> give?</summary>
+<p>The last item of the marks list in Ali's dictionary.</p>
+</details>
+<h2>Write these</h2>
+<p><strong>1.</strong> <code>count_words(text)</code> returns a dictionary with each word and how often it appears.</p>
+<p><strong>2.</strong> <code>is_valid_password(password)</code> returns True if it has at least 8 characters and contains a digit.</p>
+<p><strong>3.</strong> <code>remove_all(items, target)</code> returns a new list without the target.</p>
+<p><strong>4.</strong> <code>area_of_triangle(a, b, c)</code> uses Heron's formula: s is half the perimeter, and the area is √(s(s − a)(s − b)(s − c)). Raise a ValueError if the sides do not make a triangle.</p>
+<p><strong>5.</strong> Write a test plan with six rows for number 2.</p>
+</article>
+</main>
+
+<script src="../../assets/course.en.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

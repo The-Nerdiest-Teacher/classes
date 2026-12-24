@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 35: Debugging and test plans</title>
+<meta name="description" content="Day 35: Debugging and test plans">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Archivo+Narrow:wght@700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-root="../" data-base="../../" data-day="35" data-world="wars">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 35</p>
+<h1>Debugging and test plans</h1>
+<p class="lore">"I have a bad feeling about this." Good. That feeling means it is time to test.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Follow a repeatable method for finding bugs</li>
+<li>Use print, a trace table and the PyCharm debugger</li>
+<li>Write a test plan that covers normal, edge and wrong input</li>
+</ul>
+</section>
+<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+
+<h2>Warm-up</h2>
+<p>In 1947, engineers found a real moth stuck in a relay of the Harvard Mark II computer and taped it into their logbook. What is the longest you have spent on one bug so far? What was it?</p>
+<h2>Three kinds of error</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>When you find out</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Syntax error</strong></td>
+<td>Before anything runs</td>
+<td>A missing bracket</td>
+</tr>
+<tr>
+<td><strong>Run-time error</strong></td>
+<td>When that line runs</td>
+<td><code>int("cat")</code>, an index out of range</td>
+</tr>
+<tr>
+<td><strong>Logic error</strong></td>
+<td>Only if you check the answer</td>
+<td>Using <code>&gt;</code> where you needed <code>&gt;=</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>A method that works</h2>
+<ol>
+<li><strong>Describe the problem.</strong> What did you expect, and what happened?</li>
+<li><strong>Reproduce it.</strong> Find input that makes it fail every time.</li>
+<li><strong>Play computer.</strong> Go through the code one line at a time, writing the variables in a trace table.</li>
+<li><strong>Print.</strong> Add temporary <code>print()</code> lines that show the state: <code>print("DEBUG", i, total)</code>.</li>
+<li><strong>Use a debugger.</strong> In PyCharm, click beside a line number to put a red dot (a breakpoint) there. Right-click in the code and choose <strong>Debug</strong>. The program pauses at the dot and shows every variable. Step with F8 (over) and F7 (into).</li>
+<li><strong>Change one thing at a time</strong>, and run after every change.</li>
+<li><strong>Take a break,</strong> or explain it to somebody.</li>
+</ol>
+<h2>A test plan</h2>
+<p>For a function that turns a mark into pass or fail, where 50 passes:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Input</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Pass?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normal pass</td>
+<td>75</td>
+<td>Pass</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Normal fail</td>
+<td>30</td>
+<td>Fail</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Edge, just below</td>
+<td>49</td>
+<td>Fail</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Edge, exactly</td>
+<td>50</td>
+<td>Pass</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Smallest</td>
+<td>0</td>
+<td>Fail</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Largest</td>
+<td>100</td>
+<td>Pass</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Not possible</td>
+<td>140</td>
+<td>Error message</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Wrong type</td>
+<td>cat</td>
+<td>Error message</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Fill in <strong>Expected</strong> before you run anything. If you do it after, you will tend to believe whatever the screen says.</p>
+<h2>Bug hunt</h2>
+<p>Each program has at least one bug. For each, write the kind of error, how you found it, and the fix.</p>
+<p><strong>Bug 1.</strong> Should print a number from the dice list. It sometimes crashes.</p>
+<pre class="py run" data-name="Bug 1">import random
+dice = ["one", "two", "three", "four", "five", "six"]
+roll = random.randint(1, 6)
+print(dice[roll])
+</pre>
+<p><strong>Bug 2.</strong> Should give an answer for every year. Try 1994.</p>
+<pre class="py run" data-name="Bug 2">year = int(input("What year were you born? "))
+if year &gt; 1980 and year &lt; 1994:
+    print("You are a millennial.")
+elif year &gt; 1994:
+    print("You are Gen Z.")
+</pre>
+<p><strong>Bug 3.</strong> Should say whether you may drive.</p>
+<pre class="py run" data-name="Bug 3">age = input("How old are you? ")
+if age &gt;= 16:
+    print(f"You can drive at {age}.")
+</pre>
+<p><strong>Bug 4.</strong> Should double every number and print <code>[2, 4, 6, 10]</code>.</p>
+<pre class="py run" data-name="Bug 4">def double_all(numbers):
+    result = []
+    for number in numbers:
+        new = number * 2
+    result.append(new)
+    return result
+
+print(double_all([1, 2, 3, 5]))
+</pre>
+<p><strong>Bug 5.</strong> Should print the average of the marks. The right answer is 80.</p>
+<pre class="py run" data-name="Bug 5">marks = [70, 80, 90]
+total = 0
+for i in range(1, len(marks)):
+    total += marks[i]
+print(total / len(marks))
+</pre>
+<p><strong>Bug 6.</strong> Should count the words longer than 3 letters. It never finishes.</p>
+<pre class="py run" data-name="Bug 6">words = ["moose", "elk", "beaver", "fox"]
+count = 0
+i = 0
+while i &lt; len(words):
+    if len(words[i]) &gt; 3:
+        count += 1
+        i += 1
+print(count)
+</pre>
+<p><strong>Now plant your own.</strong> Take a program you wrote, put in three bugs (one of each kind), and trade with a partner.</p>
+<h2>Exit ticket</h2>
+<p>Write a test plan with six rows for <code>is_leap(year)</code>.</p>
+<details>
+<summary>A program passes all of your tests. Is it free of bugs?</summary>
+<p>Not for certain. Tests can show that bugs exist, but they cannot prove that none are left. A wide range of tests lowers the risk.</p>
+</details>
+<section class="quest">
+<h2>Side quest: Star Wars</h2>
+<p>C-3PO says the odds of surviving an asteroid field are 3,720 to 1 against. A program prints <code>3720 / 1 * 100</code> and calls it the percent chance of survival. Find the logic error, and write the calculation that is correct.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>bug</dt><dd>A mistake in a program. Finding and fixing bugs is called debugging.</dd></div>
+<div><dt>syntax error</dt><dd>Python cannot understand the code, so nothing runs.</dd></div>
+<div><dt>run-time error</dt><dd>The program starts, then stops with a message when it reaches a line that cannot be done.</dd></div>
+<div><dt>logic error</dt><dd>The program runs to the end, but the answer is wrong.</dd></div>
+<div><dt>test plan</dt><dd>A table of inputs and the results you expect, written before you test.</dd></div>
+<div><dt>expected and actual</dt><dd>What should happen, and what did happen. If they differ, you have found a bug.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>5 min</b> Warm-up</li>
+<li><b>20 min</b> Lesson</li>
+<li><b>40 min</b> Bug hunt</li>
+<li><b>10 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#B3" title="Explain the difference between logic errors, syntax errors and run-time errors">B3.1</a>, <a href="outline.html#B3" title="Interpret the error messages given by development and run-time tools">B3.2</a>, <a href="outline.html#B3" title="Correct logic errors, syntax errors and run-time errors">B3.3</a>, <a href="outline.html#B3" title="Choose a suitable set of values to test that a program is correct">B3.4</a>, <a href="outline.html#B3" title="Debug programs with different methods: tracing, stepping, breakpoints, watching variables, adding print statements">B3.5</a>, <a href="outline.html#C1" title="Apply a test plan: scenarios, inputs, predicted results and comparison with the output">C1.5</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../../assets/course.en.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,125 +1,127 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 14: f-strings and a bill splitter</title>
-<meta name="description" content="Day 14: f-strings and a bill splitter">
+<title>Jour 14 : Les f-strings et le partage de l&#x27;addition</title>
+<meta name="description" content="Jour 14 : Les f-strings et le partage de l&#x27;addition">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Cinzel:wght@700&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body data-root="../" data-day="14" data-world="rings">
+<body data-root="../" data-base="../" data-day="14" data-world="rings">
 <header class="page-head"><div class="wrap">
-<p id="crumb">Day 14</p>
-<h1>f-strings and a bill splitter</h1>
-<p class="lore">Thirteen dwarves, one hobbit and one bill at the inn. Somebody has to split it fairly.</p>
+<p id="crumb">Jour 14</p>
+<h1>Les f-strings et le partage de l&#x27;addition</h1>
+<p class="lore">Treize nains, un hobbit et une seule addition à l'auberge. Il faut bien que quelqu'un la partage équitablement.</p>
 </div></header>
 
 <main class="wrap lesson">
 <article>
 <section class="goals">
-<h2>By the end of this period</h2>
+<h2>À la fin de cette période</h2>
 <ul>
-<li>Build neat sentences with f-strings</li>
-<li>Round and format money</li>
-<li>Test a program by working out the answer by hand first</li>
+<li>Composer des phrases soignées avec des f-strings</li>
+<li>Arrondir et mettre en forme des montants d'argent</li>
+<li>Tester un programme en calculant d'abord la réponse à la main</li>
 </ul>
 </section>
-<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+<p class="no-ai"><strong>Pas d'IA dans cette unité.</strong> Écris chaque ligne toi-même : pas de ChatGPT, de Copilot, de Gemini ni d'aucun autre outil d'IA, en classe comme à la maison. Tu es ici pour développer une habileté, et personne ne peut la développer à ta place. <a href="outline.html#ai">Pourquoi?</a></p>
 
-<h2>Warm-up</h2>
-<p>You owe $47.50 at a restaurant. Tax is already included, you want to tip 15%, and three people are sharing. Work out each share on paper. Keep your answer. An input together with the answer you expect is called a <strong>test case</strong>, and this will be your first one.</p>
-<h2>f-strings</h2>
-<p>Joining strings with <code>+</code> gets messy, and numbers have to be converted first. Put an <code>f</code> before the quotation mark, and anything in curly brackets is worked out for you. This is called an <strong>f-string</strong>, which is short for formatted string. The curly brackets <code>{ }</code> are on the two keys to the right of P, with Shift.</p>
-<pre class="py run">name = "Mia"
-score = 18
-total = 22
-print(name + " got " + str(score) + " out of " + str(total))
-print(f"{name} got {score} out of {total}")
-print(f"That is {score / total}")
-print(f"That is {score / total * 100:.1f}%")
+<h2>Mise en train</h2>
+<p>À l'auberge du Poney Fringant, un souper pour trois coûte 47,50 pièces d'argent. Vous voulez laisser à l'aubergiste un pourboire de 15 %, et vous partagez le tout à trois. Calcule chaque part sur papier. Garde ta réponse. Une entrée accompagnée de la réponse attendue s'appelle un <strong>cas de test</strong> (<em>test case</em>), et celui-ci sera ton premier.</p>
+<h2>Les f-strings</h2>
+<p>Coller des chaînes avec <code>+</code> devient vite compliqué, et il faut d'abord convertir les nombres. Place un <code>f</code> devant le guillemet, et tout ce qui se trouve entre des accolades est calculé pour toi. C'est ce qu'on appelle une <strong>f-string</strong>, ou chaîne formatée (<em>formatted string</em>).</p>
+<p>Les accolades <code>{ }</code> ne sont pas au même endroit sur tous les claviers. Sur un clavier canadien-français, elles demandent souvent la touche Alt Car, à droite de la barre d'espace. Si tu ne les trouves pas, demande autour de toi.</p>
+<pre class="py run">nom = "Legolas"
+touches = 18
+fleches = 22
+print(nom + " a touché " + str(touches) + " cibles avec " + str(fleches) + " flèches")
+print(f"{nom} a touché {touches} cibles avec {fleches} flèches")
+print(f"Cela fait {touches / fleches}")
+print(f"Cela fait {touches / fleches * 100:.1f} %")
 </pre>
-<details class="result"><summary>Show the output</summary>
-<pre class="out">Mia got 18 out of 22
-Mia got 18 out of 22
-That is 0.8181818181818182
-That is 81.8%
+<details class="result"><summary>Afficher la sortie</summary>
+<pre class="out">Legolas a touché 18 cibles avec 22 flèches
+Legolas a touché 18 cibles avec 22 flèches
+Cela fait 0.8181818181818182
+Cela fait 81.8 %
 </pre>
 </details>
-<p>After a colon you can say how to format the value:</p>
+<p>Après un deux-points, tu peux dire comment mettre la valeur en forme :</p>
 <div class="scroll"><table>
 <thead>
 <tr>
 <th>Format</th>
-<th>Meaning</th>
-<th><code>{1234.5:...}</code> shows</th>
+<th>Ce qu'il fait</th>
+<th><code>{1234.5:...}</code> affiche</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>:.2f</code></td>
-<td>2 decimal places</td>
+<td>2 décimales</td>
 <td><code>1234.50</code></td>
 </tr>
 <tr>
 <td><code>:,.2f</code></td>
-<td>Commas and 2 decimals</td>
+<td>Sépare les milliers, et 2 décimales</td>
 <td><code>1,234.50</code></td>
 </tr>
 <tr>
 <td><code>:.0f</code></td>
-<td>No decimals</td>
+<td>Aucune décimale</td>
 <td><code>1234</code></td>
 </tr>
 </tbody>
 </table></div>
-<p><code>round()</code> is a function that rounds a number: <code>round(3.14159, 2)</code> gives 3.14. It changes the number itself. <code>:.2f</code> only changes how it looks. For money, use <code>:.2f</code>, because <code>round(4.5, 2)</code> still prints <code>4.5</code>.</p>
-<h2>Shortcuts for updating</h2>
-<p><code>score = score + 1</code> is so common that it has a short form: <code>score += 1</code>. The same works with <code>-=</code>, <code>*=</code> and <code>/=</code>.</p>
+<p>Python écrit les nombres à l'anglaise : un point pour les décimales, et des virgules pour séparer les milliers.</p>
+<p><code>round()</code> est une fonction qui arrondit un nombre : <code>round(3.14159, 2)</code> donne 3.14. Elle change le nombre lui-même. <code>:.2f</code> change seulement son apparence. Pour de l'argent, utilise <code>:.2f</code>, parce que <code>round(4.5, 2)</code> affiche encore <code>4.5</code>.</p>
+<h2>Des raccourcis pour mettre à jour</h2>
+<p><code>lieues = lieues + 1</code> est si courant qu'il existe une forme courte : <code>lieues += 1</code>. On peut faire la même chose avec <code>-=</code>, <code>*=</code> et <code>/=</code>.</p>
 <div class="project">
-<h3>Today's project: pizza night</h3>
-<p>A group orders pizza. Your program asks for the bill, the tip percent and the number of people, then prints what each person pays.</p>
+<h3>Projet du jour : souper au Poney Fringant</h3>
+<p>Une compagnie de voyageurs partage un souper à l'auberge. Ton programme demande l'addition en pièces d'argent, le pourcentage du pourboire et le nombre de voyageurs, puis affiche ce que chaque personne paie.</p>
 </div>
-<p>Plan it with IPO first:</p>
+<p>Planifie-le d'abord avec le modèle ETS :</p>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Input</th>
-<th>Process</th>
-<th>Output</th>
+<th>Entrée</th>
+<th>Traitement</th>
+<th>Sortie</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Bill, tip percent, people</td>
-<td>tip = bill × percent ÷ 100, total = bill + tip, share = total ÷ people</td>
-<td>Each share, with a dollar sign and 2 decimals</td>
+<td>Addition, pourcentage du pourboire, nombre de voyageurs</td>
+<td>pourboire = addition × pourcentage ÷ 100, total = addition + pourboire, part = total ÷ voyageurs</td>
+<td>Chaque part, avec 2 décimales</td>
 </tr>
 </tbody>
 </table></div>
-<p>Expected result:</p>
-<pre class="out">Pizza night!
-What was the bill? $47.50
-What tip, in percent? 15
-How many people? 3
-Tip:   $7.12
-Total: $54.62
-Each person pays $18.21
+<p>Résultat attendu (tape les montants avec un point, pas une virgule) :</p>
+<pre class="out">Souper au Poney Fringant
+Quel est le montant de l'addition, en pièces d'argent? 47.50
+Quel pourboire, en pourcentage? 15
+Combien de voyageurs? 3
+Pourboire : 7.12 pièces d'argent
+Total :     54.62 pièces d'argent
+Chaque voyageur paie 18.21 pièces d'argent
 </pre>
-<p>Start here:</p>
-<pre class="py run" data-name="Pizza night">print("Pizza night!")
-bill = float(input("What was the bill? $"))
+<p>Commence ici :</p>
+<pre class="py run" data-name="Souper à l&#x27;auberge">print("Souper au Poney Fringant")
+addition = float(input("Quel est le montant de l'addition, en pièces d'argent? "))
 </pre>
-<p><strong>Test it</strong> with a table like this before you say it is finished:</p>
+<p><strong>Teste-le</strong> avec un tableau comme celui-ci avant de dire que tu as terminé :</p>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Bill</th>
-<th>Tip %</th>
-<th>People</th>
-<th>Expected</th>
-<th>Got</th>
-<th>Pass?</th>
+<th>Addition</th>
+<th>Pourboire (%)</th>
+<th>Voyageurs</th>
+<th>Attendu</th>
+<th>Obtenu</th>
+<th>Réussi?</th>
 </tr>
 </thead>
 <tbody>
@@ -149,54 +151,63 @@ bill = float(input("What was the bill? $"))
 </tr>
 </tbody>
 </table></div>
-<p><strong>Level up</strong></p>
+<p><strong>Pour aller plus loin</strong></p>
 <ul>
-<li>Ask for the price before tax and add 13% HST. Store the rate in a constant called <code>HST_RATE</code>.</li>
-<li>Ask how many slices each person ate, for three people, and split the bill by slices.</li>
+<li>L'aubergiste ajoute 13 % pour loger les poneys à l'écurie. Demande l'addition avant les frais d'écurie, puis ajoute-les. Range le taux dans une constante appelée <code>FRAIS_ECURIE</code>.</li>
+<li>Demande combien de tourtes aux champignons chacun des trois hobbits a mangées, et partage l'addition selon le nombre de tourtes.</li>
 </ul>
-<h2>Exit ticket</h2>
-<p>Write one f-string that prints a price of 1299.9 as <code>$1,299.90</code>.</p>
+<h2>Billet de sortie</h2>
+<p>Écris une f-string qui affiche le trésor d'un dragon, 1299.9 pièces d'or, sous la forme <code>1,299.90 pièces d'or</code>.</p>
 <details>
-<summary>The three shares of $18.21 add up to $54.63, but the bill was $54.62. Is the program wrong?</summary>
-<p>No. Each share was rounded, so a cent can appear or go missing. Real payment systems have to decide who pays the extra cent.</p>
+<summary>Les trois parts de 18.21 donnent 54.63 en tout, mais le total était de 54.62. Le programme a-t-il tort?</summary>
+<p>Non. Chaque part a été arrondie, alors une pièce peut apparaître ou disparaître. Les vrais systèmes de paiement doivent décider qui paie le cent de plus.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Ton programme du souper au Poney Fringant. Écris tes trois cas de test dans des commentaires, au bas du programme.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-14"># Jour 14 : Les f-strings et le partage de l&#x27;addition
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="quest">
-<h2>Side quest: The Lord of the Rings</h2>
-<p>Thorin's company of 14 finds a treasure, and each member gets an equal share. Ask for the number of gold coins, and print one share with two decimals, using an f-string.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<h2>Quête secondaire : Le Seigneur des anneaux</h2>
+<p>La compagnie de Thorin compte 14 membres. Elle trouve un trésor, et chaque membre en reçoit une part égale. Demande le nombre de pièces d'or, et affiche une part avec deux décimales, à l'aide d'une f-string.</p>
+<p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
-<h2>New today</h2>
+<h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>f-string</dt><dd>A string with an <code>f</code> before the first quotation mark. Anything inside <code>{ }</code> is worked out and put into the text.</dd></div>
-<div><dt><code>{value:.2f}</code></dt><dd>Inside an f-string, shows the value with 2 decimal places.</dd></div>
-<div><dt><code>{value:,}</code></dt><dd>Inside an f-string, shows a large number with commas.</dd></div>
-<div><dt><code>round()</code></dt><dd>A function that rounds a number. <code>round(3.14159, 2)</code> gives <code>3.14</code>.</dd></div>
-<div><dt><code>+=</code></dt><dd>Adds to a variable. <code>score += 1</code> is short for <code>score = score + 1</code>.</dd></div>
-<div><dt><code>-=</code>, <code>*=</code>, <code>/=</code></dt><dd>The same shortcut for subtracting, multiplying and dividing.</dd></div>
-<div><dt>test case</dt><dd>One set of inputs, together with the answer you expect.</dd></div>
+<div><dt>f-string</dt><dd>Une chaîne précédée d'un <code>f</code>, juste avant le premier guillemet. Tout ce qui se trouve entre <code>{ }</code> est calculé et placé dans le texte.</dd></div>
+<div><dt><code>{valeur:.2f}</code></dt><dd>Dans une f-string, affiche la valeur avec 2 décimales.</dd></div>
+<div><dt><code>{valeur:,}</code></dt><dd>Dans une f-string, affiche un grand nombre avec des virgules entre les milliers, à l'anglaise.</dd></div>
+<div><dt><code>round()</code></dt><dd>Une fonction qui arrondit un nombre. <code>round(3.14159, 2)</code> donne <code>3.14</code>.</dd></div>
+<div><dt><code>+=</code></dt><dd>Ajoute à une variable. <code>points += 1</code> est la forme courte de <code>points = points + 1</code>.</dd></div>
+<div><dt><code>-=</code>, <code>*=</code>, <code>/=</code></dt><dd>Le même raccourci pour soustraire, multiplier et diviser.</dd></div>
+<div><dt>cas de test (<em>test case</em>)</dt><dd>Un ensemble d'entrées, accompagné de la réponse attendue.</dd></div>
 </dl>
 </section>
 </article>
 
 <aside>
 <section>
-<h2>Today's 75 minutes</h2>
+<h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>20 min</b> Lesson</li>
-<li><b>35 min</b> Project</li>
-<li><b>10 min</b> Test and exit ticket</li>
+<li><b>10 min</b> Mise en train</li>
+<li><b>20 min</b> Leçon</li>
+<li><b>35 min</b> Projet</li>
+<li><b>10 min</b> Tests et billet de sortie</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#A1">A1.3</a>, <a href="outline.html#A1">A1.4</a>, <a href="outline.html#A2">A2.1</a>, <a href="outline.html#B1">B1.3</a>, <a href="outline.html#B2">B2.5</a>, <a href="outline.html#A4">A4.5</a></p>
+<p><a href="outline.html#B1" title="Appliquer les règles de syntaxe fondamentales (déclaration de variables, usage des opérateurs, appel de fonction) d&#x27;un langage de programmation">B1.6</a>, <a href="outline.html#B1" title="Rédiger des expressions utilisant des opérateurs (booléens, de comparaison, arithmétiques)">B1.7</a>, <a href="outline.html#B2" title="Expliquer des algorithmes qui permettent de traiter l&#x27;information entrée par une utilisatrice ou un utilisateur et d&#x27;afficher le résultat à l&#x27;écran">B2.4</a>, <a href="outline.html#B3" title="Déterminer un ensemble de valeurs appropriées pour tester l&#x27;exactitude d&#x27;un programme">B3.4</a>, <a href="outline.html#C1" title="Décrire les problèmes en termes de données d&#x27;entrée, de traitement de données et de données de sortie">C1.1</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a></p>
 </section>
 </aside>
 </main>
 
-<script src="../assets/course.js"></script>
+<script src="../assets/course.fr.js"></script>
 <script src="../assets/site.js"></script>
 </body>
 </html>

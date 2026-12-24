@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 16: elif, and, or, not</title>
+<meta name="description" content="Day 16: elif, and, or, not">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Cinzel:wght@700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-root="../" data-base="../../" data-day="16" data-world="rings">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 16</p>
+<h1>elif, and, or, not</h1>
+<p class="lore">Elf, dwarf, hobbit or wizard? With elif, your program can tell more than two things apart.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Choose between many paths with elif</li>
+<li>Combine conditions with and, or and not</li>
+<li>Trace a program by hand</li>
+</ul>
+</section>
+<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+
+<h2>Warm-up: trace it</h2>
+<p>Bilbo is 111. What does this print? Follow it line by line, on paper.</p>
+<pre class="py run" data-name="Something is wrong">age = 111
+if age &gt;= 33:
+    print("Come of age")
+if age &gt;= 50:
+    print("Old enough for an adventure")
+if age &gt;= 100:
+    print("Very old, even for a hobbit")
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">Come of age
+Old enough for an adventure
+Very old, even for a hobbit
+</pre>
+</details>
+<p>Three separate <code>if</code>s means three separate questions. If you want only one answer, you need <code>elif</code>.</p>
+<h2>elif</h2>
+<pre class="py run">age = int(input("How old is the hobbit? "))
+if age &gt;= 100:
+    stage = "Very old, even for a hobbit"
+elif age &gt;= 50:
+    stage = "Old enough for an adventure"
+elif age &gt;= 33:
+    stage = "Come of age"
+elif age &gt;= 20:
+    stage = "A tween"
+else:
+    stage = "A child"
+print(stage)
+</pre>
+<p>Python checks from the top and takes the <strong>first</strong> true path, then skips the rest. So order matters. If <code>age &gt;= 20</code> were first, even Bilbo at 111 would be called a tween, which is the hobbit word for someone in their twenties.</p>
+<h2>and, or, not</h2>
+<p>Sometimes one question is not enough. These three keywords join conditions together.</p>
+<ul>
+<li><code>and</code> is true only when <strong>both</strong> sides are true. "The door opens if you know the password <strong>and</strong> the moon is out."</li>
+<li><code>or</code> is true when <strong>at least one</strong> side is true. "You may enter Rivendell if you are an elf <strong>or</strong> a friend of the elves."</li>
+<li><code>not</code> flips the answer. <code>not True</code> is <code>False</code>.</li>
+</ul>
+<p>The table shows every possible case. It is called a truth table.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>A and B</th>
+<th>A or B</th>
+<th>not A</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+<td>False</td>
+</tr>
+<tr>
+<td>True</td>
+<td>False</td>
+<td>False</td>
+<td>True</td>
+<td>False</td>
+</tr>
+<tr>
+<td>False</td>
+<td>True</td>
+<td>False</td>
+<td>True</td>
+<td>True</td>
+</tr>
+<tr>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>True</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="py run">age = 50
+has_map = True
+if age &gt;= 33 and age &lt;= 60 and has_map:
+    print("You may join the quest")
+
+race = "hobbit"
+if race == "elf" or race == "hobbit":
+    print("You can walk without a sound")
+
+if not has_map:
+    print("Ask Elrond for a map")
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">You may join the quest
+You can walk without a sound
+</pre>
+</details>
+<div class="note">
+<p><strong>The most common mistake of the week</strong></p>
+<p><code>if race == "elf" or "hobbit":</code> is always true. Python reads it as (race == "elf") or ("hobbit"), and a string that is not empty counts as true. Write the whole comparison twice.</p>
+</div>
+<p><code>not</code> is done first, then <code>and</code>, then <code>or</code>. Use brackets to make your meaning clear.</p>
+<h2>Practice</h2>
+<p><strong>1. Troll, wizard, hobbit, once.</strong> This is the Shire's version of rock, paper, scissors. A troll catches a hobbit, a hobbit tricks a wizard, and a wizard turns a troll to stone. Ask two players for their moves. Print who wins, or "tie". Use <code>and</code> and <code>or</code>.</p>
+<p><strong>2. Tea time.</strong> Hobbits like their tea just right. Under 60 degrees is "too cold", 60 to 79.9 is "just right", 80 and up is "too hot". Print one answer.</p>
+<p><strong>3. A pie at the Green Dragon.</strong> A small pie is 15 pennies, a medium is 20 and a large is 25. Mushrooms add 2 on a small and 3 on the others. Extra gravy adds 1. Ask three questions and print the bill.</p>
+<p><strong>4. The map-maker's triangle.</strong> Three straight roads are meant to join three towns. Ask for the three lengths. Three lengths only make a triangle if every two sides add up to more than the third. If it is one, say whether it is equilateral, isosceles or scalene.</p>
+<p><strong>5.</strong> Rewrite Day 15's leap year program using a single <code>if</code> with <code>and</code> and <code>or</code>.</p>
+<h2>Plan for tomorrow</h2>
+<p>Tomorrow is a work period for <a href="assignment-2.html">Assignment 2: Choose your path</a>, a text adventure set in Middle-earth. Spend the last ten minutes drawing a map of your story as a <strong>decision tree</strong>: a box for each scene and an arrow for each choice. You need the map to start coding.</p>
+<figure>
+<svg viewBox="0 0 700 270" role="img" aria-label="A decision tree for a short adventure on the road to Bree, with one winning ending">
+<g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M350 50V75H180V100M350 75H520V100M180 146V170H95V200M180 170H290V200"/></g>
+<g fill="#1c1a1d"><rect x="230" y="8" width="240" height="42" rx="5"/><rect x="60" y="102" width="240" height="44" rx="5"/></g><g fill="#a3161d"><rect x="410" y="102" width="240" height="44" rx="5"/><rect x="5" y="202" width="180" height="44" rx="5"/></g><rect x="205" y="202" width="190" height="44" rx="5" fill="#edbd4c"/>
+<g font-family="Atkinson Hyperlegible,Arial,sans-serif" font-size="16" text-anchor="middle" fill="#fff"><text x="350" y="35">Fork in the road. Left or right?</text><text x="180" y="129">Cross the bridge or hide?</text><text x="530" y="129">Black Riders. The end.</text><text x="95" y="229">Bridge: troll wakes</text><text x="300" y="229" fill="#241a05">Hide: safe in Bree</text></g>
+<g font-family="Atkinson Hyperlegible,Arial,sans-serif" font-size="15" fill="currentColor"><text x="188" y="92">left</text><text x="528" y="92">right</text></g>
+</svg>
+<figcaption>A small map with two decisions and three endings. Yours needs more.</figcaption>
+</figure>
+
+<details>
+<summary>Is <code>not (a &gt; 5)</code> the same as <code>a &lt; 5</code>?</summary>
+<p>No. The opposite of "greater than 5" is "5 or less", so it is the same as <code>a &lt;= 5</code>.</p>
+</details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>Your pie order for the Green Dragon (practice 3).</p>
+<pre class="py run" data-name="My hand-in" data-save="day-16"># Day 16: elif, and, or, not
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
+<section class="quest">
+<h2>Side quest: The Lord of the Rings</h2>
+<p>Ask for a traveller's height in centimetres, and whether they have a beard. Decide: a hobbit is under 120. A dwarf is under 150 and has a beard. A wizard is 150 or more and has a beard. Anyone else is an elf.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt><code>elif</code></dt><dd>Short for "else if". It asks another question, only when the ones above it were false.</dd></div>
+<div><dt><code>and</code></dt><dd>True only when both sides are true.</dd></div>
+<div><dt><code>or</code></dt><dd>True when at least one side is true.</dd></div>
+<div><dt><code>not</code></dt><dd>Flips true to false, and false to true.</dd></div>
+<div><dt><code>True</code>, <code>False</code></dt><dd>The two Boolean values. They start with a capital letter.</dd></div>
+<div><dt>trace</dt><dd>To follow a program by hand, line by line, writing down each value.</dd></div>
+<div><dt>decision tree</dt><dd>A drawing of choices: a box for each question, an arrow for each answer.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up: trace it</li>
+<li><b>25 min</b> Lesson</li>
+<li><b>30 min</b> Practice</li>
+<li><b>10 min</b> Plan your adventure</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#B1" title="Write expressions that use Boolean, comparison and arithmetic operators">B1.7</a>, <a href="outline.html#B2" title="Explain how the control structures of a program work: sequence, selection and repetition">B2.3</a>, <a href="outline.html#B3" title="Choose a suitable set of values to test that a program is correct">B3.4</a>, <a href="outline.html#B3" title="Debug programs with different methods: tracing, stepping, breakpoints, watching variables, adding print statements">B3.5</a>, <a href="outline.html#C3" title="Model a programming problem with a flowchart, UML, a data-flow diagram or pseudocode">C3.2</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../../assets/course.en.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 14: f-strings and a bill splitter</title>
+<meta name="description" content="Day 14: f-strings and a bill splitter">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Cinzel:wght@700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-root="../" data-base="../../" data-day="14" data-world="rings">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 14</p>
+<h1>f-strings and a bill splitter</h1>
+<p class="lore">Thirteen dwarves, one hobbit and one bill at the inn. Somebody has to split it fairly.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Build neat sentences with f-strings</li>
+<li>Round and format money</li>
+<li>Test a program by working out the answer by hand first</li>
+</ul>
+</section>
+<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+
+<h2>Warm-up</h2>
+<p>Supper for three at the Prancing Pony inn comes to 47.50 silver pennies. You want to leave the innkeeper a tip of 15%, and the three of you are sharing. Work out each share on paper. Keep your answer. An input together with the answer you expect is called a <strong>test case</strong>, and this will be your first one.</p>
+<h2>f-strings</h2>
+<p>Joining strings with <code>+</code> gets messy, and numbers have to be converted first. Put an <code>f</code> before the quotation mark, and anything in curly brackets is worked out for you. This is called an <strong>f-string</strong>, which is short for formatted string. The curly brackets <code>{ }</code> are on the two keys to the right of P, with Shift.</p>
+<pre class="py run">name = "Legolas"
+hits = 18
+arrows = 22
+print(name + " hit " + str(hits) + " targets with " + str(arrows) + " arrows")
+print(f"{name} hit {hits} targets with {arrows} arrows")
+print(f"That is {hits / arrows}")
+print(f"That is {hits / arrows * 100:.1f}%")
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">Legolas hit 18 targets with 22 arrows
+Legolas hit 18 targets with 22 arrows
+That is 0.8181818181818182
+That is 81.8%
+</pre>
+</details>
+<p>After a colon you can say how to format the value:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Meaning</th>
+<th><code>{1234.5:...}</code> shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>:.2f</code></td>
+<td>2 decimal places</td>
+<td><code>1234.50</code></td>
+</tr>
+<tr>
+<td><code>:,.2f</code></td>
+<td>Commas and 2 decimals</td>
+<td><code>1,234.50</code></td>
+</tr>
+<tr>
+<td><code>:.0f</code></td>
+<td>No decimals</td>
+<td><code>1234</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>round()</code> is a function that rounds a number: <code>round(3.14159, 2)</code> gives 3.14. It changes the number itself. <code>:.2f</code> only changes how it looks. For money, use <code>:.2f</code>, because <code>round(4.5, 2)</code> still prints <code>4.5</code>.</p>
+<h2>Shortcuts for updating</h2>
+<p><code>miles = miles + 1</code> is so common that it has a short form: <code>miles += 1</code>. The same works with <code>-=</code>, <code>*=</code> and <code>/=</code>.</p>
+<div class="project">
+<h3>Today's project: supper at the Prancing Pony</h3>
+<p>A company of travellers shares supper at the inn. Your program asks for the bill in silver pennies, the tip percent and the number of travellers, then prints what each one pays.</p>
+</div>
+<p>Plan it with IPO first:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Process</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bill, tip percent, travellers</td>
+<td>tip = bill × percent ÷ 100, total = bill + tip, share = total ÷ travellers</td>
+<td>Each share, with 2 decimals</td>
+</tr>
+</tbody>
+</table></div>
+<p>Expected result:</p>
+<pre class="out">Supper at the Prancing Pony
+What was the bill, in silver? 47.50
+What tip, in percent? 15
+How many travellers? 3
+Tip:   7.12 silver
+Total: 54.62 silver
+Each traveller pays 18.21 silver
+</pre>
+<p>Start here:</p>
+<pre class="py run" data-name="Supper at the inn">print("Supper at the Prancing Pony")
+bill = float(input("What was the bill, in silver? "))
+</pre>
+<p><strong>Test it</strong> with a table like this before you say it is finished:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Bill</th>
+<th>Tip %</th>
+<th>Travellers</th>
+<th>Expected</th>
+<th>Got</th>
+<th>Pass?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>47.50</td>
+<td>15</td>
+<td>3</td>
+<td>18.21</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>100</td>
+<td>20</td>
+<td>4</td>
+<td>30.00</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>60</td>
+<td>0</td>
+<td>1</td>
+<td>60.00</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Level up</strong></p>
+<ul>
+<li>The innkeeper adds 13% to stable the ponies. Ask for the bill before the stable fee and add it on. Store the rate in a constant called <code>STABLE_FEE</code>.</li>
+<li>Ask how many mushroom pies each of three hobbits ate, and split the bill by pies.</li>
+</ul>
+<h2>Exit ticket</h2>
+<p>Write one f-string that prints a dragon's hoard of 1299.9 gold coins as <code>1,299.90 gold</code>.</p>
+<details>
+<summary>The three shares of 18.21 add up to 54.63, but the total was 54.62. Is the program wrong?</summary>
+<p>No. Each share was rounded, so a penny can appear or go missing. Real payment systems have to decide who pays the extra cent.</p>
+</details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>Your supper at the Prancing Pony program. Put your three test cases in comments at the bottom.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-14"># Day 14: f-strings and a bill splitter
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
+<section class="quest">
+<h2>Side quest: The Lord of the Rings</h2>
+<p>Thorin's company of 14 finds a treasure, and each member gets an equal share. Ask for the number of gold coins, and print one share with two decimals, using an f-string.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>f-string</dt><dd>A string with an <code>f</code> before the first quotation mark. Anything inside <code>{ }</code> is worked out and put into the text.</dd></div>
+<div><dt><code>{value:.2f}</code></dt><dd>Inside an f-string, shows the value with 2 decimal places.</dd></div>
+<div><dt><code>{value:,}</code></dt><dd>Inside an f-string, shows a large number with commas.</dd></div>
+<div><dt><code>round()</code></dt><dd>A function that rounds a number. <code>round(3.14159, 2)</code> gives <code>3.14</code>.</dd></div>
+<div><dt><code>+=</code></dt><dd>Adds to a variable. <code>score += 1</code> is short for <code>score = score + 1</code>.</dd></div>
+<div><dt><code>-=</code>, <code>*=</code>, <code>/=</code></dt><dd>The same shortcut for subtracting, multiplying and dividing.</dd></div>
+<div><dt>test case</dt><dd>One set of inputs, together with the answer you expect.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>20 min</b> Lesson</li>
+<li><b>35 min</b> Project</li>
+<li><b>10 min</b> Test and exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#B1" title="Apply the basic syntax rules: declaring variables, using operators, calling functions">B1.6</a>, <a href="outline.html#B1" title="Write expressions that use Boolean, comparison and arithmetic operators">B1.7</a>, <a href="outline.html#B2" title="Explain algorithms that process what a user enters and display the result">B2.4</a>, <a href="outline.html#B3" title="Choose a suitable set of values to test that a program is correct">B3.4</a>, <a href="outline.html#C1" title="Describe problems in terms of input, processing and output">C1.1</a>, <a href="outline.html#C3" title="Design user-friendly interfaces: console, web page or graphical">C3.4</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../../assets/course.en.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

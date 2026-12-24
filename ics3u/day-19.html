@@ -1,55 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 19: Lists</title>
-<meta name="description" content="Day 19: Lists">
+<title>Jour 19 : Les listes</title>
+<meta name="description" content="Jour 19 : Les listes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Cinzel:wght@700&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body data-root="../" data-day="19" data-world="rings">
+<body data-root="../" data-base="../" data-day="19" data-world="rings">
 <header class="page-head"><div class="wrap">
-<p id="crumb">Day 19</p>
-<h1>Lists</h1>
-<p class="lore">The Fellowship is a list: nine walkers, in order. Some leave along the way, and one comes back.</p>
+<p id="crumb">Jour 19</p>
+<h1>Les listes</h1>
+<p class="lore">La Communauté est une liste : neuf marcheurs, en ordre. Certains partent en chemin, et l'un d'eux revient.</p>
 </div></header>
 
 <main class="wrap lesson">
 <article>
 <section class="goals">
-<h2>By the end of this period</h2>
+<h2>À la fin de cette période</h2>
 <ul>
-<li>Create a list and read items by index</li>
-<li>Add, change and remove items</li>
-<li>Explain what "list index out of range" means</li>
+<li>Créer une liste et lire ses éléments par leur indice</li>
+<li>Ajouter, modifier et retirer des éléments</li>
+<li>Expliquer ce que veut dire « list index out of range »</li>
 </ul>
 </section>
-<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+<p class="no-ai"><strong>Pas d'IA dans cette unité.</strong> Écris chaque ligne toi-même : pas de ChatGPT, de Copilot, de Gemini ni d'aucun autre outil d'IA, en classe comme à la maison. Tu es ici pour développer une habileté, et personne ne peut la développer à ta place. <a href="outline.html#ai">Pourquoi?</a></p>
 
-<h2>Warm-up</h2>
-<p>How would you store the names of 30 classmates with what you know so far? Thirty variables? What if a new student joined?</p>
-<h2>One name, many values</h2>
-<p>A <strong>list</strong> keeps many values in order under one name. In other languages, and in the Ontario curriculum, it is called a <strong>one-dimensional array</strong>. Each value is an <strong>element</strong>, and its position is its <strong>index</strong>.</p>
-<pre class="py run">provinces = ["Ontario", "Quebec", "Manitoba", "Alberta"]
-print(provinces[0])       # the first item
-print(provinces[1])
-print(provinces[-1])      # the last item
-print(len(provinces))     # how many items
-print(provinces[1:3])     # from index 1 up to, not including, 3
+<h2>Mise en train</h2>
+<p>Treize nains se présentent à la porte de Bilbon. Comment enregistrerais-tu tous leurs noms avec ce que tu connais jusqu'ici? Treize variables? Et s'il en arrivait un de plus?</p>
+<h2>Un seul nom, plusieurs valeurs</h2>
+<p>Une <strong>liste</strong> garde plusieurs valeurs en ordre sous un seul nom. Dans d'autres langages, et dans le programme-cadre de l'Ontario, on l'appelle un <strong>tableau à une dimension</strong> (<em>array</em>). Chaque valeur est un <strong>élément</strong>, et sa position est son <strong>indice</strong> (<em>index</em>).</p>
+<pre class="py run">marcheurs = ["Frodon", "Sam", "Merry", "Pippin"]
+print(marcheurs[0])       # le premier élément
+print(marcheurs[1])
+print(marcheurs[-1])      # le dernier élément
+print(len(marcheurs))     # le nombre d'éléments
+print(marcheurs[1:3])     # de l'indice 1 jusqu'à l'indice 3, non compris
 </pre>
-<details class="result"><summary>Show the output</summary>
-<pre class="out">Ontario
-Quebec
-Alberta
+<details class="result"><summary>Afficher la sortie</summary>
+<pre class="out">Frodon
+Sam
+Pippin
 4
-['Quebec', 'Manitoba']
+['Sam', 'Merry']
 </pre>
 </details>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Index</th>
+<th>Indice</th>
 <th>0</th>
 <th>1</th>
 <th>2</th>
@@ -58,145 +58,155 @@ Alberta
 </thead>
 <tbody>
 <tr>
-<td>Element</td>
-<td>Ontario</td>
-<td>Quebec</td>
-<td>Manitoba</td>
-<td>Alberta</td>
+<td>Élément</td>
+<td>Frodon</td>
+<td>Sam</td>
+<td>Merry</td>
+<td>Pippin</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Counting starts at 0.</strong> Think of the index as how many steps you are from the start. The last index is always <code>len(list) - 1</code>. Indexes 0 to 3 are the <strong>bounds</strong> of this list. Go outside them and you get the most famous error in programming:</p>
-<pre class="py run">provinces = ["Ontario", "Quebec", "Manitoba", "Alberta"]
-print(provinces[4])
+<p><strong>On commence à compter à 0.</strong> Pense à l'indice comme au nombre de pas qui te séparent du début. Le dernier indice est toujours <code>len(liste) - 1</code>. Les indices 0 à 3 sont les <strong>bornes</strong> de cette liste. Si tu en sors, tu obtiens l'erreur la plus célèbre de la programmation :</p>
+<pre class="py run">marcheurs = ["Frodon", "Sam", "Merry", "Pippin"]
+print(marcheurs[4])
 </pre>
-<h2>Changing a list</h2>
-<pre class="py run">cart = ["milk", "bread"]
-cart.append("eggs")            # add to the end
-cart.insert(0, "apples")       # add at a position
-cart[1] = "oat milk"           # replace an item
-print(cart)
-cart.remove("bread")           # remove by value
-last = cart.pop()              # remove the last one, and keep it
-print(cart, last)
-print("apples" in cart)        # is it there?
+<p><code>IndexError: list index out of range</code> veut dire « indice de liste hors des bornes » : tu as demandé une position qui n'existe pas.</p>
+<h2>Modifier une liste</h2>
+<pre class="py run">sac = ["corde", "pain"]
+sac.append("sel")              # ajouter à la fin
+sac.insert(0, "carte")         # ajouter à une position
+sac[1] = "corde elfique"       # remplacer un élément
+print(sac)
+sac.remove("pain")             # retirer selon la valeur
+dernier = sac.pop()            # retirer le dernier, et le garder
+print(sac, dernier)
+print("carte" in sac)          # est-ce qu'il y est?
 </pre>
-<details class="result"><summary>Show the output</summary>
-<pre class="out">['apples', 'oat milk', 'bread', 'eggs']
-['apples', 'oat milk'] eggs
+<details class="result"><summary>Afficher la sortie</summary>
+<pre class="out">['carte', 'corde elfique', 'pain', 'sel']
+['carte', 'corde elfique'] sel
 True
 </pre>
 </details>
-<p>What each line did:</p>
+<p>Voici ce que chaque ligne a fait :</p>
 <div class="scroll"><table>
 <thead>
 <tr>
 <th>Code</th>
-<th>What it does</th>
+<th>Ce qu'il fait</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>cart.append("eggs")</code></td>
-<td>Adds an item to the end</td>
+<td><code>sac.append("sel")</code></td>
+<td>Ajoute un élément à la fin (<em>append</em> : « ajouter à la suite »)</td>
 </tr>
 <tr>
-<td><code>cart.insert(0, "apples")</code></td>
-<td>Adds an item at an index, and moves the rest along</td>
+<td><code>sac.insert(0, "carte")</code></td>
+<td>Insère un élément à un indice, et décale les autres</td>
 </tr>
 <tr>
-<td><code>cart[1] = "oat milk"</code></td>
-<td>Replaces the item at index 1</td>
+<td><code>sac[1] = "corde elfique"</code></td>
+<td>Remplace l'élément à l'indice 1</td>
 </tr>
 <tr>
-<td><code>cart.remove("bread")</code></td>
-<td>Removes the first item with that value</td>
+<td><code>sac.remove("pain")</code></td>
+<td>Retire le premier élément qui a cette valeur</td>
 </tr>
 <tr>
-<td><code>cart.pop()</code></td>
-<td>Removes the last item, and gives it back so that you can store it</td>
+<td><code>sac.pop()</code></td>
+<td>Retire le dernier élément, et te le redonne pour que tu puisses le ranger</td>
 </tr>
 <tr>
-<td><code>"apples" in cart</code></td>
-<td>Asks whether the item is in the list. The answer is <code>True</code> or <code>False</code></td>
+<td><code>"carte" in sac</code></td>
+<td>Demande si l'élément est dans la liste (<em>in</em> : « dans »). La réponse est <code>True</code> ou <code>False</code></td>
 </tr>
 </tbody>
 </table></div>
-<p><code>append</code>, <code>insert</code>, <code>remove</code> and <code>pop</code> are methods of a list. You call them with a dot, like <code>.lower()</code> on a string.</p>
-<p>In the first program, <code>provinces[1:3]</code> is called a <strong>slice</strong>. It gives a new list, from index 1 up to, but not including, index 3.</p>
-<h2>Lists and strings</h2>
-<p><code>split()</code> cuts a string into a list, and <code>random.choice()</code> picks one item.</p>
+<p><code>append</code>, <code>insert</code>, <code>remove</code> et <code>pop</code> sont des méthodes des listes. On les appelle avec un point, comme <code>.lower()</code> pour une chaîne.</p>
+<p>Dans le premier programme, <code>marcheurs[1:3]</code> s'appelle une <strong>tranche</strong> (<em>slice</em>). Elle donne une nouvelle liste, de l'indice 1 jusqu'à l'indice 3, non compris.</p>
+<h2>Les listes et les chaînes</h2>
+<p><code>split()</code> (« séparer ») découpe une chaîne en liste, et <code>random.choice()</code> (« choix ») prend un élément au hasard.</p>
 <pre class="py run">import random
-names = input("Names, separated by commas: ").split(",")
-print(names)
-print(random.choice(names), "is paying for lunch")
+noms = input("Des noms, séparés par des virgules : ").split(",")
+print(noms)
+print(random.choice(noms), "monte la première garde")
 </pre>
 <div class="project">
-<h3>Today's project: rock, paper, scissors</h3>
-<p>Play against the computer. The player types 0 for rock, 1 for paper or 2 for scissors.</p>
+<h3>Projet du jour : troll, magicien, hobbit</h3>
+<p>Joue contre l'ordinateur à la version de roche, papier, ciseaux de la Comté. Le magicien change le troll en pierre, le hobbit joue un tour au magicien, et le troll attrape le hobbit. La joueuse ou le joueur tape 0 pour troll, 1 pour magicien ou 2 pour hobbit.</p>
 </div>
-<p>Steps:</p>
+<p>Les étapes :</p>
 <ol>
-<li>Make a list: <code>moves = ["rock", "paper", "scissors"]</code>.</li>
-<li>Ask for the player's number, and print the word from the list.</li>
-<li>Let the computer choose a random number from 0 to 2, and print the word.</li>
-<li>Decide the winner. Handle a tie first.</li>
-<li>If the number is not 0, 1 or 2, print a message instead of crashing.</li>
+<li>Crée une liste : <code>coups = ["troll", "magicien", "hobbit"]</code>.</li>
+<li>Demande le nombre de la joueuse ou du joueur, et affiche le mot qui se trouve à cet indice de la liste.</li>
+<li>Fais choisir à l'ordinateur un nombre au hasard de 0 à 2, et affiche le mot.</li>
+<li>Décide qui gagne. Règle d'abord le cas de l'égalité.</li>
+<li>Si le nombre n'est pas 0, 1 ou 2, affiche un message au lieu de laisser le programme planter.</li>
 </ol>
-<pre class="py run" data-name="Rock, paper, scissors">import random
-moves = ["rock", "paper", "scissors"]
+<pre class="py run" data-name="Troll, magicien, hobbit">import random
+coups = ["troll", "magicien", "hobbit"]
 </pre>
-<p><strong>Level up:</strong> ASCII art for each move, stored in a second list with the same order. Or find the pattern that decides the winner with a single <code>%</code>, not a long chain of <code>or</code>.</p>
-<h2>Exit ticket</h2>
-<p><code>seats = ["A", "B", "C", "D", "E"]</code>. What are <code>seats[2]</code>, <code>seats[-2]</code>, <code>len(seats)</code> and <code>seats[5]</code>?</p>
+<p><strong>Pour aller plus loin :</strong> fais un dessin en caractères (art ASCII) pour chaque coup, rangé dans une deuxième liste, dans le même ordre. Ou encore, trouve la régularité qui permet de décider qui gagne avec un seul <code>%</code>, plutôt qu'avec une longue suite de <code>or</code>.</p>
+<h2>Billet de sortie</h2>
+<p><code>repas = ["déjeuner", "deuxième déjeuner", "collation de onze heures", "dîner", "thé"]</code>. Que valent <code>repas[2]</code>, <code>repas[-2]</code>, <code>len(repas)</code> et <code>repas[5]</code>?</p>
 <details>
-<summary>Why is the last index one less than the length?</summary>
-<p>Because the first index is 0. Five items use the indexes 0, 1, 2, 3 and 4.</p>
+<summary>Pourquoi le dernier indice vaut-il un de moins que la longueur?</summary>
+<p>Parce que le premier indice est 0. Cinq éléments utilisent les indices 0, 1, 2, 3 et 4.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Ton jeu de troll, magicien, hobbit.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-19"># Jour 19 : Les listes
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="quest">
-<h2>Side quest: The Lord of the Rings</h2>
-<p>Make a list of the nine members of the Fellowship: Frodo, Sam, Merry, Pippin, Gandalf, Aragorn, Legolas, Gimli and Boromir. Print the first and the last. Remove Gandalf, then append "Gandalf the White". Pick a random member to carry the bags.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<h2>Quête secondaire : Le Seigneur des anneaux</h2>
+<p>Crée une liste des neuf membres de la Communauté : Frodon, Sam, Merry, Pippin, Gandalf, Aragorn, Legolas, Gimli et Boromir. Affiche le premier et le dernier. Retire Gandalf, puis ajoute « Gandalf le Blanc » à la fin. Choisis un membre au hasard pour porter les sacs.</p>
+<p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
-<h2>New today</h2>
+<h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>list</dt><dd>Many values in order, under one name: <code>["a", "b", "c"]</code>. Also called an array.</dd></div>
-<div><dt>element</dt><dd>One value in a list.</dd></div>
-<div><dt>index</dt><dd>The position of an element. Counting starts at 0.</dd></div>
-<div><dt><code>names[0]</code></dt><dd>The first element. <code>names[-1]</code> is the last.</dd></div>
-<div><dt><code>names[1:3]</code></dt><dd>A slice: the elements from index 1 up to, but not including, index 3.</dd></div>
-<div><dt><code>len()</code> with a list</dt><dd>The number of elements.</dd></div>
-<div><dt><code>.append(x)</code></dt><dd>Adds x to the end of the list.</dd></div>
-<div><dt><code>.insert(i, x)</code></dt><dd>Adds x at index i.</dd></div>
-<div><dt><code>.remove(x)</code></dt><dd>Removes the first x it finds.</dd></div>
-<div><dt><code>.pop()</code></dt><dd>Removes the last element, and gives it back to you.</dd></div>
-<div><dt><code>in</code></dt><dd>Asks "is it in there?" <code>"milk" in cart</code> is <code>True</code> or <code>False</code>.</dd></div>
-<div><dt><code>.split(",")</code></dt><dd>A string method that cuts a string into a list at each comma.</dd></div>
-<div><dt><code>random.choice()</code></dt><dd>Picks one element of a list at random.</dd></div>
-<div><dt>IndexError</dt><dd>The error for an index that is outside the list.</dd></div>
+<div><dt>liste</dt><dd>Plusieurs valeurs en ordre, sous un seul nom : <code>["Frodon", "Sam", "Merry"]</code>. On dit aussi un tableau (<em>array</em>).</dd></div>
+<div><dt>élément</dt><dd>Une valeur dans une liste.</dd></div>
+<div><dt>indice (<em>index</em>)</dt><dd>La position d'un élément. On commence à compter à 0.</dd></div>
+<div><dt><code>noms[0]</code></dt><dd>Le premier élément. <code>noms[-1]</code> est le dernier.</dd></div>
+<div><dt><code>noms[1:3]</code></dt><dd>Une tranche (<em>slice</em>) : les éléments de l'indice 1 jusqu'à l'indice 3, non compris.</dd></div>
+<div><dt><code>len()</code> avec une liste</dt><dd>Le nombre d'éléments.</dd></div>
+<div><dt><code>.append(x)</code></dt><dd>Ajoute x à la fin de la liste.</dd></div>
+<div><dt><code>.insert(i, x)</code></dt><dd>Ajoute x à l'indice i.</dd></div>
+<div><dt><code>.remove(x)</code></dt><dd>Retire le premier x trouvé.</dd></div>
+<div><dt><code>.pop()</code></dt><dd>Retire le dernier élément, et te le redonne.</dd></div>
+<div><dt><code>in</code></dt><dd>« Dans ». Demande « est-ce que ça s'y trouve? » <code>"carte" in sac</code> donne <code>True</code> ou <code>False</code>.</dd></div>
+<div><dt><code>.split(",")</code></dt><dd>Une méthode des chaînes qui découpe une chaîne en liste, à chaque virgule.</dd></div>
+<div><dt><code>random.choice()</code></dt><dd>Choisit au hasard un élément d'une liste.</dd></div>
+<div><dt>IndexError</dt><dd>L'erreur pour un indice qui est en dehors de la liste.</dd></div>
 </dl>
 </section>
 </article>
 
 <aside>
 <section>
-<h2>Today's 75 minutes</h2>
+<h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Hand in and warm-up</li>
-<li><b>25 min</b> Lesson</li>
-<li><b>30 min</b> Project</li>
-<li><b>10 min</b> Exit ticket</li>
+<li><b>10 min</b> Remise et mise en train</li>
+<li><b>25 min</b> Leçon</li>
+<li><b>30 min</b> Projet</li>
+<li><b>10 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#A1">A1.5</a>, <a href="outline.html#A1">A1.6</a>, <a href="outline.html#A3">A3.1</a>, <a href="outline.html#A4">A4.3</a></p>
+<p><a href="outline.html#B2" title="Définir les caractéristiques d&#x27;un tableau à une dimension telles que les éléments, l&#x27;indice et la taille">B2.1</a>, <a href="outline.html#B2" title="Expliquer des algorithmes qui permettent de lire ou de modifier les éléments d&#x27;un tableau à une dimension">B2.2</a>, <a href="outline.html#B3" title="Interpréter les messages d&#x27;erreur émis par les environnements de développement et d&#x27;exécution">B3.2</a>, <a href="outline.html#C3" title="Développer des programmes en utilisant des modules préalablement conçus et des fonctions prédéfinies">C3.5</a></p>
 </section>
 </aside>
 </main>
 
-<script src="../assets/course.js"></script>
+<script src="../assets/course.fr.js"></script>
 <script src="../assets/site.js"></script>
 </body>
 </html>

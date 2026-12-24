@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 89: Exam review 1: ideas and tracing</title>
+<meta name="description" content="Day 89: Exam review 1: ideas and tracing">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Bangers&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-root="../" data-base="../../" data-day="89" data-world="marvel">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 89</p>
+<h1>Exam review 1: ideas and tracing</h1>
+<p class="lore">Doctor Strange looked at 14,000,605 futures before the endgame. You only have seven units to review.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Find out what you still need to study</li>
+<li>Review hardware, systems and the life cycle</li>
+<li>Practise tracing programs by hand</li>
+</ul>
+</section>
+
+<h2>Self-check</h2>
+<p>Mark each one: green (I could teach it), yellow (I need practice), red (help!).</p>
+<ul>
+<li>Match a computer to a person's needs</li>
+<li>Convert between decimal, binary and hex</li>
+<li>Explain compilers and interpreters, source code and machine code</li>
+<li>Explain RAM, cache, storage and what the CPU does in a program</li>
+<li>Protect and back up data</li>
+<li>Trace nested loops and functions with a trace table</li>
+<li>Tell the three kinds of errors apart</li>
+<li>Write a test plan</li>
+<li>Lists and dictionaries: read, change, loop</li>
+<li>Functions with parameters, return and scope</li>
+<li>Classes, objects, inheritance and UML</li>
+<li>Files and exceptions</li>
+<li>Life cycle, Gantt chart</li>
+<li>Environment, health, research and careers</li>
+</ul>
+<p>Go to the station for your first red.</p>
+<h2>Stations</h2>
+<p>Each station has one person who marked it green, and the matching review page: <a href="review-unit-1.html">Unit 1</a>, <a href="review-unit-2.html">Unit 2</a>, <a href="review-unit-3.html">Unit 3</a>, <a href="review-unit-5.html">Unit 5</a>, <a href="review-unit-6.html">Unit 6</a>. Change stations every ten minutes.</p>
+<h2>Tracing practice</h2>
+<p>On paper first. Then run them to check.</p>
+<pre class="py run" data-name="Trace A">total = 0
+for i in range(1, 4):
+    for j in range(i):
+        total += j
+    print(i, total)
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">1 0
+2 1
+3 4
+</pre>
+</details>
+<pre class="py run" data-name="Trace B">def mystery(items):
+    result = items[0]
+    for item in items[1:]:
+        if item &lt; result:
+            result = item
+    return result
+
+values = [7, 3, 9, 3, 5]
+print(mystery(values))
+values[1] = 10
+print(mystery(values), len(values))
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">3
+3 5
+</pre>
+</details>
+<pre class="py run" data-name="Trace C">class Box:
+    def __init__(self, size):
+        self.size = size
+
+    def grow(self, amount=1):
+        self.size += amount
+        return self.size
+
+a = Box(2)
+b = Box(5)
+a.grow()
+b.grow(a.grow(3))
+print(a.size, b.size)
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">6 11
+</pre>
+</details>
+<pre class="py run" data-name="Trace D">text = "banana"
+counts = {}
+for letter in text:
+    counts[letter] = counts.get(letter, 0) + 1
+print(counts)
+print([k for k in counts if counts[k] &gt; 1])
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">{'b': 1, 'a': 3, 'n': 2}
+['a', 'n']
+</pre>
+</details>
+<h2>Homework</h2>
+<p>Finish the <a href="review-exam.html">exam review</a>, and bring your questions tomorrow.</p>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Self-check</li>
+<li><b>40 min</b> Stations</li>
+<li><b>25 min</b> Tracing practice</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#A1" title="Explain what the internal hardware components of a personal computer do">A1.1</a>, <a href="outline.html#A1" title="Compare the performance of different personal computers using objective measures">A1.3</a>, <a href="outline.html#A1" title="Explain how a programming language relates to the essential components of a computer">A1.4</a>, <a href="outline.html#A3" title="Compare the main functions of operating systems and applications, including development tools such as compilers and interpreters">A3.1</a>, <a href="outline.html#A3" title="Use the functions of a compiler or an interpreter">A3.3</a>, <a href="outline.html#B1" title="Describe how different types of data are represented inside the computer: binary, ASCII and Unicode">B1.2</a>, <a href="outline.html#B1" title="Write expressions that use Boolean, comparison and arithmetic operators">B1.7</a>, <a href="outline.html#B3" title="Debug programs with different methods: tracing, stepping, breakpoints, watching variables, adding print statements">B3.5</a>, <a href="outline.html#C1" title="Describe the main activities of software development and what each one delivers">C1.3</a>, <a href="outline.html#D1" title="Analyse the impact of the computer industry on the environment and public health, both helpful and harmful">D1.1</a>, <a href="outline.html#D2" title="Compare possible careers in computing: the tasks, the pay and the chances of advancement">D2.1</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../../assets/course.en.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

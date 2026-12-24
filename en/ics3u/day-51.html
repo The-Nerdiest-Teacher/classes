@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 51: Writing your own classes</title>
+<meta name="description" content="Day 51: Writing your own classes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-root="../" data-base="../../" data-day="51" data-world="arcade">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 51</p>
+<h1>Writing your own classes</h1>
+<p class="lore">A new challenger appears. Today you design your own kind of game character, with its own stats and moves.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Define a class with attributes and methods</li>
+<li>Explain <strong>init</strong> and self</li>
+<li>Draw a class as a UML diagram</li>
+</ul>
+</section>
+
+<h2>Warm-up</h2>
+<p>A game has 50 enemies. Each has a name, health and a position. How would you store them with what you knew last month? What gets messy?</p>
+<h2>Your first class</h2>
+<pre class="py run">class Player:
+    def __init__(self, name, lives=3):
+        self.name = name
+        self.lives = lives
+        self.score = 0
+
+    def collect_coin(self):
+        self.score += 10
+
+    def get_hit(self):
+        self.lives -= 1
+        if self.lives == 0:
+            print(f"{self.name} is out with {self.score} points")
+
+one = Player("Ada")
+two = Player("Linus", 1)
+
+one.collect_coin()
+one.collect_coin()
+two.collect_coin()
+two.get_hit()
+print(one.name, one.score, one.lives)
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">Linus is out with 10 points
+Ada 20 3
+</pre>
+</details>
+<ul>
+<li>Class names use <strong>CapitalizedWords</strong>.</li>
+<li><code>__init__</code> (two underscores on each side) is the <strong>constructor</strong>. It runs by itself each time you build an object, and sets up the attributes.</li>
+<li><code>self</code> means "the object we are talking about". In <code>one.collect_coin()</code>, <code>self</code> is <code>one</code>. Python fills it in for you, so you do not type it in the brackets.</li>
+<li><code>self.score</code> belongs to the object and lasts as long as the object does. A plain <code>score</code> inside a method would vanish at the end of the method.</li>
+</ul>
+<h2>UML</h2>
+<p>A <strong>UML class diagram</strong> is a box with three parts: the name, the attributes and the methods.</p>
+<pre class="out">+------------------------+
+| Player                 |
++------------------------+
+| name: str              |
+| lives: int             |
+| score: int             |
++------------------------+
+| collect_coin()         |
+| get_hit()              |
++------------------------+
+</pre>
+<p>It lets you plan a program or explain it, without showing any code.</p>
+<h2>Printing an object</h2>
+<p><code>print(one)</code> shows something like <code>&lt;__main__.Player object at 0x7f...&gt;</code>. Add a method called <code>__str__</code> to choose what it says:</p>
+<pre class="py run">class Song:
+    def __init__(self, title, seconds):
+        self.title = title
+        self.seconds = seconds
+
+    def __str__(self):
+        return f"{self.title} ({self.seconds // 60}:{self.seconds % 60:02})"
+
+playlist = [Song("Northern Lights", 215), Song("Snow Day", 187)]
+for song in playlist:
+    print(song)
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">Northern Lights (3:35)
+Snow Day (3:07)
+</pre>
+</details>
+<h2>Practice</h2>
+<p><strong>1. Bank account.</strong> Write <code>Account</code> with an owner and a balance, and the methods <code>deposit(amount)</code> and <code>withdraw(amount)</code>. A withdrawal that is too big is refused. Show your UML diagram first.</p>
+<p><strong>2. Rectangle.</strong> Write <code>Rectangle(width, height)</code> with <code>area()</code>, <code>perimeter()</code> and <code>is_square()</code>, which all return values.</p>
+<p><strong>3. Fix it.</strong> This class has three mistakes.</p>
+<pre class="py run" data-name="Broken class">class Dog:
+    def __init__(self, name):
+        name = name
+        self.tricks = []
+
+    def learn(trick):
+        self.tricks.append(trick)
+
+    def show(self):
+        print(f"{self.name} can: {tricks}")
+
+rex = Dog("Rex")
+rex.learn("sit")
+rex.show()
+</pre>
+<p><strong>4. Pet.</strong> Make a virtual pet with hunger, happiness and energy, and the methods <code>feed()</code>, <code>play()</code> and <code>sleep()</code>. Each method changes at least two attributes. Run it in a loop until the pet gets too hungry.</p>
+<h2>Exit ticket</h2>
+<p>What does <code>self</code> stand for in <code>two.get_hit()</code>?</p>
+<details>
+<summary>You make two objects from one class and change an attribute of the first. Does the second change?</summary>
+<p>No. Each object has its own copy of the attributes that were set in <strong>init</strong>.</p>
+</details>
+<section class="quest">
+<h2>Side quest: Retro arcade</h2>
+<p>Write a class <code>Fighter</code> with a name, a health of 100 and a method <code>hit(damage)</code> that lowers the health. Make two fighters, and let them trade hits until one reaches 0.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt><code>class Player:</code></dt><dd>Starts the definition of your own class.</dd></div>
+<div><dt><code>__init__</code></dt><dd>The method that runs by itself when an object is built. It sets up the attributes. It is called the constructor.</dd></div>
+<div><dt><code>self</code></dt><dd>Inside a class, the object that the method is working on. <code>self.name</code> is this object's own name.</dd></div>
+<div><dt><code>self.score = 0</code></dt><dd>Makes an attribute and gives it a first value.</dd></div>
+<div><dt><code>__str__</code></dt><dd>A method that returns the string to show when you <code>print()</code> the object.</dd></div>
+<div><dt>UML class diagram</dt><dd>A box with three parts: the class name, its attributes and its methods.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>25 min</b> Lesson</li>
+<li><b>30 min</b> Practice</li>
+<li><b>10 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#B1" title="Define the scope and lifetime of variables">B1.4</a>, <a href="outline.html#B1" title="Describe different kinds of functions: with or without parameters, with or without a return value, recursive">B1.5</a>, <a href="outline.html#B3" title="Apply rules for layout, comments and names so that a program can be maintained and documented">B3.6</a>, <a href="outline.html#C3" title="Design functions that meet given needs">C3.1</a>, <a href="outline.html#C3" title="Model a programming problem with a flowchart, UML, a data-flow diagram or pseudocode">C3.2</a>, <a href="outline.html#C3" title="Apply modularity: functions that avoid repeated code, classes, and code split into files">C3.3</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../../assets/course.en.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

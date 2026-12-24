@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 6: Binary: how computers store everything</title>
+<meta name="description" content="Day 6: Binary: how computers store everything">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Antonio:wght@600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-root="../" data-base="../../" data-day="6" data-world="trek">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 6</p>
+<h1>Binary: how computers store everything</h1>
+<p class="lore">The Bynars of Star Trek think and speak in binary. After today, you can read it too.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Convert between decimal, binary and hexadecimal</li>
+<li>Explain how ASCII and Unicode store text as numbers</li>
+<li>Explain how colours, pictures and sound become numbers</li>
+</ul>
+</section>
+
+<h2>Warm-up: count to 31 on one hand</h2>
+<p>Each finger is worth double the one before: thumb 1, then 2, 4, 8 and 16. A finger is up (1) or down (0). Show 5. Show 12. What is the biggest number you can show? How high could you go with both hands?</p>
+<h2>Why binary?</h2>
+<p>A transistor is a switch that is either on or off. Billions of them make up a chip, so everything a computer stores has to be written with two symbols: 1 and 0.</p>
+<p>Our own numbers use powers of 10. Binary uses powers of 2.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>128</th>
+<th>64</th>
+<th>32</th>
+<th>16</th>
+<th>8</th>
+<th>4</th>
+<th>2</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>64 + 8 + 4 + 1 = <strong>77</strong>, so <code>01001101</code> in binary is 77.</p>
+<p><strong>Decimal to binary.</strong> Go from left to right and ask, "Does this place value fit in what is left?" For 77: 128 no (0), 64 yes (1, 13 left), 32 no (0), 16 no (0), 8 yes (1, 5 left), 4 yes (1, 1 left), 2 no (0), 1 yes (1).</p>
+<p>One byte (8 bits) can hold 2⁸ = 256 different values, from 0 to 255.</p>
+<h2>Hexadecimal: shorthand for binary</h2>
+<p>Long strings of bits are hard for people to read. <strong>Hexadecimal</strong> (base 16) uses one symbol for every four bits.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Decimal</th>
+<th>0 to 9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+<th>13</th>
+<th>14</th>
+<th>15</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hex</td>
+<td>0 to 9</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td>F</td>
+</tr>
+</tbody>
+</table></div>
+<p>Split <code>01001101</code> into <code>0100</code> and <code>1101</code>. Those are 4 and 13, so the hex is <strong>4D</strong>. Going back: 4 × 16 + 13 = 77.</p>
+<p>You have already met hex. In web pages, a colour such as <code>#A3161D</code> is three bytes: red A3 (163), green 16 (22), blue 1D (29).</p>
+<h2>Text is numbers too</h2>
+<p><strong>ASCII</strong> is a table from the 1960s that gives 128 characters a number: <code>A</code> is 65, <code>B</code> is 66, <code>a</code> is 97, and a space is 32. That covers English and little else. <strong>Unicode</strong> continues the table to well over 100,000 characters, including é, 你, ᐃᓄᒃᑎᑐᑦ and 😀. The most common way to store Unicode is <strong>UTF-8</strong>, which uses one byte for ASCII characters and up to four for the rest.</p>
+<p>Python can show you. Change the letters and numbers, and run it again.</p>
+<pre class="py run" data-name="Letters and numbers">print(ord("A"))        # the number for a character
+print(chr(66))         # the character for a number
+print(bin(77))         # decimal to binary
+print(hex(77))         # decimal to hex
+print(int("1001101", 2))   # binary to decimal
+print(int("4D", 16))       # hex to decimal
+print(ord("é"), ord("😀"))
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">65
+B
+0b1001101
+0x4d
+77
+77
+233 128512
+</pre>
+</details>
+<p>Python writes <code>0b</code> in front of binary and <code>0x</code> in front of hex, so that you can tell them apart.</p>
+<h2>Pictures and sound</h2>
+<ul>
+<li><strong>Pictures</strong> are grids of pixels. Each pixel is usually three bytes: red, green and blue. A 1920 × 1080 image needs 1920 × 1080 × 3 = 6,220,800 bytes, about 6 MB. JPEG makes it smaller by throwing away detail you are unlikely to notice.</li>
+<li><strong>Sound</strong> is measured thousands of times each second. CD audio takes 44,100 samples each second, with 2 bytes for each sample in each of 2 channels.</li>
+</ul>
+<h2>Practice</h2>
+<ol>
+<li>Convert to decimal: <code>00001010</code>, <code>00110011</code>, <code>11111111</code></li>
+<li>Convert to 8-bit binary: 25, 100, 200</li>
+<li>Convert to hex: 31, 160, 255</li>
+<li>Convert the hex numbers 1F, 7B and C0 to decimal</li>
+<li>Decode this message: <code>01001000 01001001</code></li>
+<li>How many different values can 4 bits hold? 10 bits? What is the pattern?</li>
+<li>How many megabytes does one minute of CD audio need?</li>
+<li><strong>Challenge.</strong> What colour is <code>#FF8000</code>? What about <code>#808080</code>? Predict first, then search to check.</li>
+</ol>
+<h2>Exit ticket</h2>
+<p>Write the first letter of your name as its ASCII number, in binary and in hex. Check it with the Python box above.</p>
+<details>
+<summary>Why does "7" plus "7" sometimes make "77" in a program?</summary>
+<p>The character "7" is stored as text (ASCII 55), not as the number 7. Joining two pieces of text gives "77". You will meet this again on Day 12.</p>
+</details>
+<section class="quest">
+<h2>Side quest: Star Trek</h2>
+<p>The Enterprise's registry number is 1701. Write 1701 in binary and in hexadecimal on paper. Then check your answers with <code>bin()</code> and <code>hex()</code> in the code box on this page.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up: count on one hand</li>
+<li><b>30 min</b> Lesson</li>
+<li><b>25 min</b> Practice</li>
+<li><b>10 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#B1" title="Describe how different types of data are represented inside the computer: binary, ASCII and Unicode">B1.2</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../../assets/course.en.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

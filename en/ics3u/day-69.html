@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 69: Your first window with Tkinter</title>
+<meta name="description" content="Day 69: Your first window with Tkinter">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-root="../" data-base="../../" data-day="69" data-world="who">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 69</p>
+<h1>Your first window with Tkinter</h1>
+<p class="lore">Every button on the TARDIS console does something. Today you build your first console.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Create a window with labels, buttons and entry boxes</li>
+<li>Connect a button to a function</li>
+<li>Judge an interface as a user</li>
+</ul>
+</section>
+
+<h2>Warm-up</h2>
+<p>Open any app. Name every kind of thing you can click, type in or slide. These are called <strong>widgets</strong>.</p>
+<h2>A window</h2>
+<p><strong>Tkinter</strong> comes with Python, and makes a <strong>graphical user interface</strong> (GUI).</p>
+<pre class="py ide" data-name="hello_window.py">from tkinter import Tk, Label, Button, Entry
+
+def greet():
+    name = name_entry.get()
+    message.config(text=f"Hello, {name}!")
+
+window = Tk()
+window.title("My first window")
+window.config(padx=40, pady=30)
+
+message = Label(window, text="What is your name?", font=("Arial", 18))
+message.pack()
+
+name_entry = Entry(window, width=20)
+name_entry.pack()
+
+button = Button(window, text="Say hello", command=greet)
+button.pack()
+
+window.mainloop()
+</pre>
+<ul>
+<li>Every widget needs its window as the first argument, and a <strong>layout</strong> call such as <code>pack()</code>. With no layout, it is invisible.</li>
+<li><code>command=greet</code> has no brackets, just like the turtle keys on Day 54.</li>
+<li><code>entry.get()</code> reads what was typed. It is always a string.</li>
+<li><code>widget.config(text="...")</code> changes a widget later.</li>
+<li><code>mainloop()</code> keeps the window open and waits for events. It must be the last line.</li>
+</ul>
+<p>There is no <code>while</code> loop here. The program waits, and the user decides what happens next. This is called <strong>event-driven programming</strong>.</p>
+<h2>More widgets</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Widget</th>
+<th>For</th>
+<th>Read it with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Entry</code></td>
+<td>One line of text</td>
+<td><code>.get()</code></td>
+</tr>
+<tr>
+<td><code>Text</code></td>
+<td>Several lines</td>
+<td><code>.get("1.0", "end")</code></td>
+</tr>
+<tr>
+<td><code>Spinbox</code></td>
+<td>A number from a range</td>
+<td><code>.get()</code></td>
+</tr>
+<tr>
+<td><code>Scale</code></td>
+<td>A slider</td>
+<td><code>.get()</code></td>
+</tr>
+<tr>
+<td><code>Checkbutton</code></td>
+<td>Yes or no</td>
+<td>its variable, an <code>IntVar</code></td>
+</tr>
+<tr>
+<td><code>Radiobutton</code></td>
+<td>One of several</td>
+<td>its variable</td>
+</tr>
+<tr>
+<td><code>Listbox</code></td>
+<td>Pick from a list</td>
+<td><code>.get(index)</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Behind the scenes: *args and **kwargs</h2>
+<p>How can <code>Label</code> accept so many optional arguments? A star collects any number of them:</p>
+<pre class="py run">def add(*numbers):
+    print(type(numbers))
+    return sum(numbers)
+
+def describe(**details):
+    for key, value in details.items():
+        print(key, "=", value)
+
+print(add(3, 5, 8, 13))
+describe(text="Hi", width=20)
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">&lt;class 'tuple'&gt;
+29
+text = Hi
+width = 20
+</pre>
+</details>
+<p><code>*</code> gives you a tuple, and <code>**</code> gives you a dictionary. You saw <code>**ingredients</code> in the coffee machine menu.</p>
+<h2>Practice</h2>
+<p><strong>1. Counter.</strong> A label that shows 0, a button that adds 1, and one that resets. Which variable has to live outside of the function?</p>
+<details>
+<summary>Hint</summary>
+<p>A function cannot change a normal outside variable without <code>global</code>. Here are two clean ways: read the number from the label itself with <code>int(label.cget("text"))</code>, or make the whole window a class with <code>self.count</code>.</p>
+</details>
+<p><strong>2. Dice.</strong> A button that rolls two dice and shows the total in large type.</p>
+<p><strong>3. Colour mixer.</strong> Three <code>Scale</code> widgets from 0 to 255 change the background colour of the window. You need Day 6: <code>f"#{r:02x}{g:02x}{b:02x}"</code>.</p>
+<p><strong>4. Fix a bad interface.</strong> This one works, but it is unpleasant to use. Copy it, run it, and list five problems. Then fix them.</p>
+<pre class="py ide" data-name="bad_interface.py">from tkinter import Tk, Label, Button, Entry
+
+def go():
+    result.config(text=float(a.get()) * float(b.get()))
+
+w = Tk()
+a = Entry(w, width=3)
+a.pack()
+Button(w, text="Go", command=go, fg="yellow", bg="white").pack()
+b = Entry(w, width=3)
+b.pack()
+result = Label(w, text="", font=("Arial", 6))
+result.pack()
+w.mainloop()
+</pre>
+<h2>Exit ticket</h2>
+<p>Give one rule for a good interface, with an example from an app you like.</p>
+<details>
+<summary>You wrote command=greet() and the message appears at once, before any click. Why?</summary>
+<p>The brackets call the function while the button is being built, and the button gets its result, None. Give the name without brackets.</p>
+</details>
+<section class="quest">
+<h2>Side quest: Doctor Who</h2>
+<p>Build a console with one label and three buttons: Past, Future and Home. Each button changes the label to say where you are going.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>graphical user interface</dt><dd>A program with a window, buttons and boxes, in place of text in the shell. GUI for short.</dd></div>
+<div><dt>Tkinter</dt><dd>The module that comes with Python for building windows.</dd></div>
+<div><dt>widget</dt><dd>One part of a window, such as a label, a button or a text box.</dd></div>
+<div><dt><code>Tk()</code></dt><dd>Builds the window.</dd></div>
+<div><dt><code>Label</code>, <code>Button</code>, <code>Entry</code></dt><dd>Classes for a piece of text, a button and a box to type in.</dd></div>
+<div><dt><code>.pack()</code></dt><dd>Puts a widget into the window. A widget does not show until it has been placed.</dd></div>
+<div><dt><code>.config()</code></dt><dd>Changes a widget after it was made, for example its text.</dd></div>
+<div><dt><code>command=</code></dt><dd>The function that a button calls when it is clicked. Give the name with no brackets.</dd></div>
+<div><dt><code>.mainloop()</code></dt><dd>Keeps the window open and waits for events. It is the last line of the program.</dd></div>
+<div><dt>event-driven programming</dt><dd>A program that waits, and runs your functions when the user does something.</dd></div>
+<div><dt><code>*args</code>, <code>**kwargs</code></dt><dd>Ways for a function to accept any number of arguments. They explain how widgets can take so many options.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>25 min</b> Lesson</li>
+<li><b>35 min</b> Practice</li>
+<li><b>5 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#A3" title="Use the help that is available: IDE help, tutorials and online documentation">A3.4</a>, <a href="outline.html#B1" title="Define the scope and lifetime of variables">B1.4</a>, <a href="outline.html#B1" title="Describe different kinds of functions: with or without parameters, with or without a return value, recursive">B1.5</a>, <a href="outline.html#B2" title="Explain algorithms that process what a user enters and display the result">B2.4</a>, <a href="outline.html#C3" title="Design functions that meet given needs">C3.1</a>, <a href="outline.html#C3" title="Design user-friendly interfaces: console, web page or graphical">C3.4</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../../assets/course.en.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

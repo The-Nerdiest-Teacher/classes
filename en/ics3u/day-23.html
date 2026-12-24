@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 23: Writing your own functions</title>
+<meta name="description" content="Day 23: Writing your own functions">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Cinzel:wght@700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-root="../" data-base="../../" data-day="23" data-world="rings">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 23</p>
+<h1>Writing your own functions</h1>
+<p class="lore">A spell is a function. A wizard learns the words once, then casts it whenever it is needed.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Define a function and call it</li>
+<li>Break a big job into small named pieces</li>
+<li>Explain why repeated code is a problem</li>
+</ul>
+</section>
+<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+
+<h2>Warm-up</h2>
+<p>Write instructions to draw a square for a troll who only understands "forward one step" and "turn right". How many lines is it? Now teach the troll the word <em>square</em>. How many lines does it take to draw five squares?</p>
+<h2>Define once, use many times</h2>
+<p>You have been calling functions all along: <code>print()</code>, <code>len()</code>, <code>input()</code>. Now make your own.</p>
+<pre class="py run">def toast():
+    print("To Bilbo!")
+    print("Clink clink clink")
+
+toast()
+print("More cake is served")
+toast()
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">To Bilbo!
+Clink clink clink
+More cake is served
+To Bilbo!
+Clink clink clink
+</pre>
+</details>
+<ul>
+<li><code>def</code> <strong>defines</strong> the function. Python remembers the steps but does not run them. The brackets and the colon are needed, and the steps are indented, as they are for <code>if</code> and <code>for</code>.</li>
+<li><code>toast()</code> with brackets <strong>calls</strong> it. Now the steps run.</li>
+<li>Define a function before you call it. Leave a blank line or two after it.</li>
+</ul>
+<h2>Why bother?</h2>
+<ol>
+<li><strong>No repeats.</strong> If the toast changes, you fix one place. Programmers say DRY: don't repeat yourself.</li>
+<li><strong>Clear names.</strong> <code>check_winner()</code> explains itself.</li>
+<li><strong>Divide and conquer.</strong> Solve small problems one at a time, then put them together.</li>
+</ol>
+<pre class="py run">def line():
+    print("-" * 24)
+
+def title():
+    line()
+    print("   THE PRANCING PONY")
+    line()
+
+def menu():
+    print("1. Rabbit stew    9.50")
+    print("2. Seed cake      3.25")
+    line()
+
+title()
+menu()
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">------------------------
+   THE PRANCING PONY
+------------------------
+1. Rabbit stew    9.50
+2. Seed cake      3.25
+------------------------
+</pre>
+</details>
+<p>Notice that functions can call other functions.</p>
+<h2>Practice</h2>
+<p><strong>1.</strong> Write a function <code>border()</code> that prints a line of 20 stars. Use it to frame the name of your own hobbit hole.</p>
+<p><strong>2.</strong> Hobbits sing as they walk. Write a walking song with a chorus. The chorus must be a function, called at least twice.</p>
+<p><strong>3. Lost in Moria.</strong> A hobbit is lost in the mines. He understands <code>move()</code>, <code>turn_left()</code> and nothing else. Teach him <code>turn_right()</code> using only <code>turn_left()</code>. Then get him to the gate, marked G, with as few lines as you can.</p>
+<p>The code above the dashed line is the mine and the hobbit. It uses ideas from later lessons, such as <code>global</code> and <code>return</code>, and you do not need to understand it yet. That is the point of a function: you can use one without knowing how it works inside. Write your own code below the line.</p>
+<pre class="py run" data-name="Lost in Moria">mine = ["#########", "#......G#", "#.#######", "#.#######", "#S#######", "#########"]
+row, column, facing = 4, 1, 0
+STEPS = [(-1, 0), (0, -1), (1, 0), (0, 1)]    # up, left, down, right
+
+def turn_left():
+    global facing
+    facing = (facing + 1) % 4
+
+def move():
+    global row, column
+    down, across = STEPS[facing]
+    if mine[row + down][column + across] == "#":
+        print("Bump! Solid rock.")
+    else:
+        row += down
+        column += across
+        print("Moved to row", row, "column", column)
+
+def at_gate():
+    return mine[row][column] == "G"
+
+# ----- your code goes below this line -----
+
+move()
+</pre>
+<details>
+<summary>Hint</summary>
+<p>Three left turns make a right turn. The hobbit starts at the bottom, facing up. He goes up three times, turns right, then goes along the top. Use a loop: <code>while not at_gate():</code>.</p>
+</details>
+<p><strong>4. Refactor.</strong> Take your Day 14 supper program and split it into functions called <code>show_title()</code> and <code>show_goodbye()</code>. Tomorrow and next week you will learn to pass information in and out.</p>
+<h2>Exit ticket</h2>
+<p>What does this print, and in what order?</p>
+<pre class="py run">def a():
+    print("A")
+
+def b():
+    print("B")
+    a()
+
+print("start")
+b()
+print("end")
+</pre>
+<details>
+<summary>You wrote a function, ran the program and nothing happened. What did you forget?</summary>
+<p>To call it. Defining a function only teaches Python the steps.</p>
+</details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>Your walking song, with the chorus as a function (practice 2).</p>
+<pre class="py run" data-name="My hand-in" data-save="day-23"># Day 23: Writing your own functions
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
+<section class="quest">
+<h2>Side quest: The Lord of the Rings</h2>
+<p>Write a function called <code>light_staff()</code> that prints two lines about a wizard lighting a staff. Call it three times, with a different line of story between the calls.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt><code>def</code></dt><dd>Starts the definition of your own function.</dd></div>
+<div><dt>define</dt><dd>To teach Python the steps of a function. Nothing runs yet.</dd></div>
+<div><dt>call</dt><dd>To run a function, by writing its name and brackets: <code>cheer()</code>.</dd></div>
+<div><dt>function body</dt><dd>The indented lines that belong to a function.</dd></div>
+<div><dt>DRY</dt><dd>"Don't repeat yourself." If the same lines appear twice, put them in a function.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>25 min</b> Lesson</li>
+<li><b>30 min</b> Practice</li>
+<li><b>10 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#B1" title="Define the scope and lifetime of variables">B1.4</a>, <a href="outline.html#B1" title="Describe different kinds of functions: with or without parameters, with or without a return value, recursive">B1.5</a>, <a href="outline.html#B3" title="Apply rules for layout, comments and names so that a program can be maintained and documented">B3.6</a>, <a href="outline.html#C1" title="Use different approaches to solve problems">C1.2</a>, <a href="outline.html#C3" title="Design functions that meet given needs">C3.1</a>, <a href="outline.html#C3" title="Apply modularity: functions that avoid repeated code, classes, and code split into files">C3.3</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../../assets/course.en.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 13: Numbers, strings and data types</title>
+<meta name="description" content="Day 13: Numbers, strings and data types">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Cinzel:wght@700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-root="../" data-base="../../" data-day="13" data-world="rings">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 13</p>
+<h1>Numbers, strings and data types</h1>
+<p class="lore">Hobbits eat seven meals a day, and somebody has to do the arithmetic.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Tell integers, floats, strings and Booleans apart</li>
+<li>Convert between types</li>
+<li>Use + - * / // % ** in the right order</li>
+</ul>
+</section>
+<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+
+<h2>Warm-up</h2>
+<p>Sam has two sacks of potatoes. This program is supposed to add them up. Run it with 5 and 3. What went wrong?</p>
+<pre class="py run" data-name="Broken adder">a = input("Potatoes in the first sack: ")
+b = input("Potatoes in the second sack: ")
+print(a + b)
+</pre>
+<h2>Four data types</h2>
+<p>Every value has a <strong>data type</strong>, which says what kind of thing it is. The type matters because it decides what you can do with the value. You can divide two numbers, but you cannot divide two words.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Python name</th>
+<th>Examples</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Integer</td>
+<td><code>int</code></td>
+<td><code>17</code>, <code>-3</code>, <code>0</code></td>
+<td>Counting</td>
+</tr>
+<tr>
+<td>Float</td>
+<td><code>float</code></td>
+<td><code>3.14</code>, <code>-0.5</code>, <code>2.0</code></td>
+<td>Measuring</td>
+</tr>
+<tr>
+<td>String</td>
+<td><code>str</code></td>
+<td><code>"Frodo"</code>, <code>"17"</code></td>
+<td>Text</td>
+</tr>
+<tr>
+<td>Boolean</td>
+<td><code>bool</code></td>
+<td><code>True</code>, <code>False</code></td>
+<td>Yes or no</td>
+</tr>
+</tbody>
+</table></div>
+<p>An <strong>integer</strong> is a whole number. A <strong>float</strong> is a number with a decimal point. A <strong>Boolean</strong> can only be <code>True</code> or <code>False</code>, written with a capital letter and no quotation marks. Booleans become useful on Day 15, when your programs start to make decisions.</p>
+<p><code>type()</code> is a function that tells you which type a value has.</p>
+<pre class="py run">print(type(17))
+print(type("17"))
+print(type(17.0))
+print(type(True))
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">&lt;class 'int'&gt;
+&lt;class 'str'&gt;
+&lt;class 'float'&gt;
+&lt;class 'bool'&gt;
+</pre>
+</details>
+<h2>Converting</h2>
+<p><strong><code>input()</code> always gives you a string</strong>, even if the user types a number. Convert it before you do math.</p>
+<pre class="py run" data-name="Fixed adder">a = int(input("Potatoes in the first sack: "))
+b = int(input("Potatoes in the second sack: "))
+print(a + b)
+</pre>
+<p>Read <code>int(input("Potatoes in the first sack: "))</code> from the inside out. First <code>input()</code> asks the question and gives back a string such as <code>"5"</code>. Then <code>int()</code> turns that string into the number 5. Last, <code>=</code> stores the number in <code>a</code>.</p>
+<p><code>int()</code>, <code>float()</code> and <code>str()</code> are functions that <strong>convert</strong> a value from one type to another. Use <code>float()</code> if decimals are possible, and <code>str()</code> to turn a number into text. <code>int("orc")</code> causes a <strong>ValueError</strong>, because the type is right but the value makes no sense.</p>
+<h2>Operators</h2>
+<p>An <strong>operator</strong> is a symbol that does a calculation. You know <code>+</code>, <code>-</code>, <code>*</code> and <code>/</code> from a calculator. Python has three more.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code> <code>-</code> <code>*</code></td>
+<td>Add, subtract, multiply</td>
+<td><code>7 * 2</code></td>
+<td><code>14</code></td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>Divide, always gives a float</td>
+<td><code>7 / 2</code></td>
+<td><code>3.5</code></td>
+</tr>
+<tr>
+<td><code>//</code></td>
+<td>Divide and drop the remainder</td>
+<td><code>7 // 2</code></td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>Remainder only (modulo)</td>
+<td><code>7 % 2</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>**</code></td>
+<td>Power</td>
+<td><code>7 ** 2</code></td>
+<td><code>49</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Think of sharing 7 mushrooms between 2 hobbits. Each hobbit gets 3, which is <code>7 // 2</code>. One mushroom is left over, which is <code>7 % 2</code>.</p>
+<p>Order: brackets, powers, then <code>*</code> <code>/</code> <code>//</code> <code>%</code> from left to right, then <code>+</code> <code>-</code>. When in doubt, add brackets.</p>
+<pre class="py run">print(3 * 3 + 3 / 3 - 3)
+print(3 * (3 + 3) / 3 - 3)
+hours = 200        # hours on the road from the Shire to Rivendell
+print(hours // 24, "days and", hours % 24, "hours")
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">7.0
+3.0
+8 days and 8 hours
+</pre>
+</details>
+<p><code>//</code> and <code>%</code> make a powerful pair. They split a quantity into whole groups and leftovers.</p>
+<h2>Practice</h2>
+<p><strong>1.</strong> Predict each answer, then check: <code>10 % 3</code>, <code>10 // 3</code>, <code>2 + 3 * 4 ** 2</code>, <code>(2 + 3) * 4</code>, <code>6 / 2</code>, <code>5 % 10</code></p>
+<p><strong>2. Gandalf's trick.</strong> "Tell me a two-digit number and I will tell you the sum of its digits." Ask for a two-digit number and print the sum of its digits. For 47, print 11.</p>
+<details>
+<summary>Hint</summary>
+<p><code>47 // 10</code> is 4 and <code>47 % 10</code> is 7.</p>
+</details>
+<p><strong>3. The Old Took.</strong> The Old Took lived to 130, the oldest hobbit on record until Bilbo passed him. Ask for a hobbit's age. How many weeks until they reach 130? Assume 52 weeks in a year.</p>
+<p><strong>4. The short cut.</strong> A hobbit can walk east along the road and then north up the lane, or cut straight across the field. Ask for the two distances and print the length of the short cut: the square root of a² + b². A square root is the same as <code>** 0.5</code>. Test with 3 and 4.</p>
+<p><strong>5. The night watch.</strong> Ask how many seconds Sam kept watch. Print it as hours, minutes and seconds. 3,725 seconds is 1 hour, 2 minutes and 5 seconds.</p>
+<p><strong>6. Strange but true.</strong> Run <code>print(0.1 + 0.2)</code>. Computers store floats in binary, and 0.1 has no exact form in binary, just as 1/3 has no exact decimal. That is why banks count in cents, not dollars, and why a dwarf counts coins, not fractions of gold.</p>
+<h2>Exit ticket</h2>
+<p>A user types 12 at <code>input()</code>. What are the results of <code>answer * 2</code>, <code>int(answer) * 2</code> and <code>float(answer) * 2</code>?</p>
+<details>
+<summary>What is <code>17 % 2</code>? What does <code>n % 2</code> tell you about any whole number?</summary>
+<p>17 % 2 is 1. If n % 2 is 0, the number is even. If it is 1, the number is odd.</p>
+</details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>Your program for the night watch (practice 5).</p>
+<pre class="py run" data-name="My hand-in" data-save="day-13"># Day 13: Numbers, strings and data types
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
+<section class="quest">
+<h2>Side quest: The Lord of the Rings</h2>
+<p>Hobbits eat 7 meals a day. Ask how many hobbits are travelling and for how many days. Print the number of meals to pack.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>data type</dt><dd>The kind of value: a whole number, a decimal number, text, or true and false.</dd></div>
+<div><dt>integer, <code>int</code></dt><dd>A whole number, such as <code>17</code> or <code>-3</code>.</dd></div>
+<div><dt>float</dt><dd>A number with a decimal point, such as <code>3.5</code>.</dd></div>
+<div><dt>Boolean, <code>bool</code></dt><dd>A value that is either <code>True</code> or <code>False</code>.</dd></div>
+<div><dt><code>type()</code></dt><dd>A function that tells you the data type of a value.</dd></div>
+<div><dt><code>int()</code></dt><dd>Converts a value to a whole number. <code>int("5")</code> gives <code>5</code>.</dd></div>
+<div><dt><code>float()</code></dt><dd>Converts a value to a decimal number.</dd></div>
+<div><dt><code>str()</code></dt><dd>Converts a value to a string.</dd></div>
+<div><dt>operator</dt><dd>A symbol that does a calculation, such as <code>+</code> or <code>*</code>.</dd></div>
+<div><dt><code>/</code></dt><dd>Divides. The answer is always a float.</dd></div>
+<div><dt><code>//</code></dt><dd>Divides and keeps only the whole part. <code>7 // 2</code> is <code>3</code>.</dd></div>
+<div><dt><code>%</code></dt><dd>Gives the remainder of a division. <code>7 % 2</code> is <code>1</code>.</dd></div>
+<div><dt><code>**</code></dt><dd>Power. <code>7 ** 2</code> is <code>49</code>.</dd></div>
+<div><dt>ValueError</dt><dd>The error you get when a value makes no sense, such as <code>int("orc")</code>.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>25 min</b> Lesson</li>
+<li><b>30 min</b> Practice</li>
+<li><b>10 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#B1" title="Describe the primitive data types of a programming language">B1.1</a>, <a href="outline.html#B1" title="Define literal value, constant and variable">B1.3</a>, <a href="outline.html#B1" title="Apply the basic syntax rules: declaring variables, using operators, calling functions">B1.6</a>, <a href="outline.html#B1" title="Write expressions that use Boolean, comparison and arithmetic operators">B1.7</a>, <a href="outline.html#B3" title="Interpret the error messages given by development and run-time tools">B3.2</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../../assets/course.en.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

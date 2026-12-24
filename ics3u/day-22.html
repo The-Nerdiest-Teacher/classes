@@ -1,134 +1,143 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 22: while loops and checking input</title>
-<meta name="description" content="Day 22: while loops and checking input">
+<title>Jour 22 : Les boucles while et la validation des entrées</title>
+<meta name="description" content="Jour 22 : Les boucles while et la validation des entrées">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Cinzel:wght@700&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body data-root="../" data-day="22" data-world="rings">
+<body data-root="../" data-base="../" data-day="22" data-world="rings">
 <header class="page-head"><div class="wrap">
-<p id="crumb">Day 22</p>
-<h1>while loops and checking input</h1>
-<p class="lore">"You shall not pass!" A while loop is the wizard on the bridge: nobody gets by until the condition changes.</p>
+<p id="crumb">Jour 22</p>
+<h1>Les boucles while et la validation des entrées</h1>
+<p class="lore">« Vous ne passerez pas! » Une boucle while, c'est le magicien sur le pont : personne ne passe tant que la condition n'a pas changé.</p>
 </div></header>
 
 <main class="wrap lesson">
 <article>
 <section class="goals">
-<h2>By the end of this period</h2>
+<h2>À la fin de cette période</h2>
 <ul>
-<li>Repeat until something changes, with while</li>
-<li>Avoid and stop infinite loops</li>
-<li>Keep asking until the user gives a valid answer</li>
+<li>Répéter jusqu'à ce que quelque chose change, avec while</li>
+<li>Éviter et arrêter les boucles infinies</li>
+<li>Redemander une entrée jusqu'à ce qu'elle soit valide</li>
 </ul>
 </section>
-<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+<p class="no-ai"><strong>Pas d'IA dans cette unité.</strong> Écris chaque ligne toi-même : pas de ChatGPT, de Copilot, de Gemini ni d'aucun autre outil d'IA, en classe comme à la maison. Tu es ici pour développer une habileté, et personne ne peut la développer à ta place. <a href="outline.html#ai">Pourquoi?</a></p>
 
-<h2>Warm-up</h2>
-<p>For which of these do you know the number of repeats before you start? Dealing five cards. Stirring until the sugar dissolves. Trying passwords until one works. Climbing 20 stairs.</p>
+<h2>Mise en train</h2>
+<p>Pour lesquelles de ces tâches connais-tu le nombre de répétitions avant de commencer? Remettre une cape à chacun des neuf marcheurs. Marcher jusqu'à ce qu'on atteigne la montagne. Essayer des mots de passe devant une porte magique jusqu'à ce que l'un d'eux fonctionne. Monter un escalier de 20 marches.</p>
 <h2>while</h2>
-<p>Use <code>for</code> when you know how many times. Use <code>while</code> when you are waiting for something to change.</p>
-<p>Read <code>while balance &lt; 200:</code> as "as long as the balance is under 200, keep doing this". Python checks the condition. If it is true, it runs the indented lines, then goes back up and checks again. When the condition is false, the loop is over and the program carries on below it.</p>
-<pre class="py run">balance = 100
-years = 0
-while balance &lt; 200:
-    balance *= 1.05
-    years += 1
-print(f"At 5% interest, your money doubles in {years} years")
+<p>Utilise <code>for</code> quand tu sais combien de fois répéter. Utilise <code>while</code> quand tu attends que quelque chose change. En anglais, <em>while</em> veut dire « tant que ».</p>
+<p>Lis <code>while pieces_or &lt; 200:</code> comme ceci : « tant que l'or est sous 200, continue ». Python vérifie la condition. Si elle est vraie, il exécute les lignes indentées, puis il remonte et vérifie de nouveau. Quand la condition devient fausse, la boucle est terminée, et le programme continue en dessous.</p>
+<pre class="py run">pieces_or = 100
+annees = 0
+while pieces_or &lt; 200:
+    pieces_or *= 1.05
+    annees += 1
+print(f"À 5 % par année, l'or du dragon double en {annees} ans")
 </pre>
-<details class="result"><summary>Show the output</summary>
-<pre class="out">At 5% interest, your money doubles in 15 years
+<details class="result"><summary>Afficher la sortie</summary>
+<pre class="out">À 5 % par année, l'or du dragon double en 15 ans
 </pre>
 </details>
-<p>Every <code>while</code> loop needs three things:</p>
+<p>Chaque boucle <code>while</code> a besoin de trois choses :</p>
 <ol>
-<li>a variable set up <strong>before</strong> the loop</li>
-<li>a condition that uses it</li>
-<li>a change to it <strong>inside</strong> the loop</li>
+<li>une variable préparée <strong>avant</strong> la boucle</li>
+<li>une condition qui se sert de cette variable</li>
+<li>un changement à cette variable <strong>à l'intérieur</strong> de la boucle</li>
 </ol>
-<p>If you forget the third, the loop never ends. That is called an <strong>infinite loop</strong>. Run this, then press <strong>Stop</strong>. In Thonny, use the red Stop button or Ctrl+C.</p>
-<pre class="py run" data-name="An infinite loop">count = 1
-while count &lt; 5:
-    print("Help, I am stuck!")
+<p>Si tu oublies la troisième, la boucle ne se termine jamais. C'est ce qu'on appelle une <strong>boucle infinie</strong>. Exécute ce programme, puis appuie sur <strong>Arrêter</strong>. Dans PyCharm, sers-toi du bouton Stop, le carré rouge.</p>
+<pre class="py run" data-name="Une boucle infinie">compteur = 1
+while compteur &lt; 5:
+    print("Toujours en route vers le Mordor...")
 </pre>
-<h2>Checking input</h2>
-<p>Never trust input. A <code>while</code> loop can refuse to go on until it makes sense. Checking input like this is called <strong>validation</strong>.</p>
-<pre class="py run">number = int(input("Pick a number from 1 to 10: "))
-while number &lt; 1 or number &gt; 10:
-    print("That is out of range.")
-    number = int(input("Pick a number from 1 to 10: "))
-print(f"Thank you. You picked {number}.")
+<h2>Valider les entrées</h2>
+<p>Ne fais jamais confiance aux entrées. Une boucle <code>while</code> peut refuser d'avancer tant que l'entrée n'a pas de sens. Vérifier les entrées de cette façon s'appelle la <strong>validation</strong>.</p>
+<pre class="py run">tourtes = int(input("Combien de tourtes, de 1 à 10? "))
+while tourtes &lt; 1 or tourtes &gt; 10:
+    print("La cuisine ne peut pas faire ça.")
+    tourtes = int(input("Combien de tourtes, de 1 à 10? "))
+print(f"Merci. {tourtes} tourtes s'en viennent.")
 </pre>
-<h2>Loops with a flag</h2>
-<p>A Boolean variable can control the loop. It is called a <strong>flag</strong>, because it signals whether to keep going. It reads almost like English.</p>
-<pre class="py run">playing = True
-rounds = 0
-while playing:
-    rounds += 1
-    print(f"Round {rounds}")
-    if input("Play again? ").lower() != "yes":
-        playing = False
-print("Thanks for playing")
+<h2>Les boucles avec un drapeau</h2>
+<p>Une variable booléenne peut contrôler la boucle. On l'appelle un <strong>drapeau</strong> (<em>flag</em>), parce qu'elle signale s'il faut continuer. Le code se lit alors presque comme une phrase.</p>
+<pre class="py run">en_marche = True
+jours = 0
+while en_marche:
+    jours += 1
+    print(f"Jour {jours} sur la route")
+    if input("On continue? ").lower() != "oui":
+        en_marche = False
+print("Tu montes le camp pour la nuit")
 </pre>
-<p>You can also write <code>while True:</code> and leave with <code>break</code>. <code>True</code> is always true, so this loop would run forever by itself. <code>break</code> jumps out of the loop at once. Use it when the exit is in the middle of the loop.</p>
+<p>Tu peux aussi écrire <code>while True:</code> et sortir avec <code>break</code>. <code>True</code> est toujours vrai, alors cette boucle tournerait sans fin par elle-même. <code>break</code> (« briser ») fait sortir de la boucle immédiatement. Sers-t'en quand la sortie se trouve au milieu de la boucle. Dans ce programme, les portes s'ouvrent seulement pour <em>mellon</em>, le mot elfique qui veut dire « ami ».</p>
 <pre class="py run">while True:
-    word = input("Say something, or type quit: ")
-    if word == "quit":
+    mot = input("Prononce le mot de passe : ")
+    if mot == "mellon":
         break
-    print(f"You said {word}")
-print("Goodbye")
+    print(f"Tu dis {mot}. Les portes ne bougent pas.")
+print("Les portes s'ouvrent toutes grandes")
 </pre>
-<h2>Practice</h2>
-<p><strong>1. Countdown</strong> from 10 to 1 with <code>while</code>, then print "Happy New Year!"</p>
-<p><strong>2. Cash register.</strong> Keep asking for prices until the user types 0. Print how many items there were, and the total.</p>
-<p><strong>3. PIN pad.</strong> The PIN is 2468. Give the user three tries. Print "Unlocked" or "Card kept".</p>
-<p><strong>4. Dice until double six.</strong> Roll two dice until both are 6. Print how many rolls it took. Then repeat the whole experiment 1,000 times and print the average. What number do you expect?</p>
-<p><strong>5. Collatz.</strong> Start with any whole number. If it is even, halve it. If it is odd, multiply by 3 and add 1. Repeat until you reach 1. Print each number and count the steps. Try 27. Nobody has ever proved that this always reaches 1.</p>
-<h2>Exit ticket</h2>
-<p>Rewrite <code>for i in range(3): print(i)</code> as a <code>while</code> loop. Which version is better here, and why?</p>
+<h2>Exercices</h2>
+<p><strong>1. Compte à rebours</strong> de 10 à 1 avec <code>while</code>, puis affiche « Bonne fête, Bilbon! »</p>
+<p><strong>2. Le compte de l'aubergiste.</strong> Continue à demander des prix jusqu'à ce que l'aubergiste tape 0. Affiche le nombre d'articles vendus, et le total en pièces d'argent.</p>
+<p><strong>3. Les portes de la Moria.</strong> Le mot de passe est « mellon ». Donne trois essais à la personne qui voyage. Affiche « Les portes s'ouvrent » ou « Quelque chose remue dans le lac ».</p>
+<p><strong>4. Double six.</strong> Au Poney Fringant, lance deux dés jusqu'à ce que les deux tombent sur 6. Affiche le nombre de lancers qu'il a fallu. Ensuite, répète toute l'expérience 1000 fois et affiche la moyenne. À quel nombre t'attends-tu?</p>
+<p><strong>5. Collatz.</strong> Commence avec n'importe quel entier positif. S'il est pair, divise-le par deux. S'il est impair, multiplie-le par 3 et ajoute 1. Répète jusqu'à ce que tu arrives à 1. Affiche chaque nombre et compte les étapes. Essaie 27. Personne n'a jamais prouvé qu'on arrive toujours à 1, pas même un magicien.</p>
+<h2>Billet de sortie</h2>
+<p>Réécris <code>for i in range(3): print(i)</code> sous la forme d'une boucle <code>while</code>. Quelle version est la meilleure ici, et pourquoi?</p>
 <details>
-<summary>Why does the checking loop ask for input in two places?</summary>
-<p>The first gives the condition a value to test. The second gives the user a new chance. Without it, the loop would test the same bad number forever.</p>
+<summary>Pourquoi la boucle de validation demande-t-elle l'entrée à deux endroits?</summary>
+<p>Le premier donne à la condition une valeur à vérifier. Le deuxième donne une nouvelle chance à la personne. Sans lui, la boucle vérifierait le même mauvais nombre sans fin.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Ton programme des portes de la Moria (exercice 3).</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-22"># Jour 22 : Les boucles while et la validation des entrées
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="quest">
-<h2>Side quest: The Lord of the Rings</h2>
-<p>Guard the bridge. Keep asking for the password until the traveller types "friend". Count the tries, and print the number at the end.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<h2>Quête secondaire : Le Seigneur des anneaux</h2>
+<p>Garde le pont. Redemande le mot de passe jusqu'à ce que la personne tape « ami ». Compte les essais, et affiche leur nombre à la fin.</p>
+<p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
-<h2>New today</h2>
+<h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt><code>while</code></dt><dd>Repeats its indented lines for as long as its condition is true.</dd></div>
-<div><dt>infinite loop</dt><dd>A loop that never ends, because nothing inside it changes the condition.</dd></div>
-<div><dt>validation</dt><dd>Checking that input makes sense before you use it.</dd></div>
-<div><dt>flag</dt><dd>A Boolean variable that says whether to keep going, such as <code>playing = True</code>.</dd></div>
-<div><dt><code>while True:</code></dt><dd>A loop with no end of its own. You must leave it with <code>break</code>.</dd></div>
-<div><dt><code>break</code></dt><dd>Leaves the loop at once.</dd></div>
+<div><dt><code>while</code></dt><dd>« Tant que ». Répète ses lignes indentées aussi longtemps que sa condition est vraie.</dd></div>
+<div><dt>boucle infinie</dt><dd>Une boucle qui ne se termine jamais, parce que rien à l'intérieur ne change la condition.</dd></div>
+<div><dt>validation</dt><dd>Vérifier qu'une entrée a du sens avant de s'en servir.</dd></div>
+<div><dt>drapeau (<em>flag</em>)</dt><dd>Une variable booléenne qui dit s'il faut continuer, comme <code>en_jeu = True</code>.</dd></div>
+<div><dt><code>while True:</code></dt><dd>Une boucle qui n'a pas de fin par elle-même. Il faut en sortir avec <code>break</code>.</dd></div>
+<div><dt><code>break</code></dt><dd>Fait sortir de la boucle immédiatement.</dd></div>
 </dl>
 </section>
 </article>
 
 <aside>
 <section>
-<h2>Today's 75 minutes</h2>
+<h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>25 min</b> Lesson</li>
-<li><b>30 min</b> Practice</li>
-<li><b>10 min</b> Exit ticket</li>
+<li><b>10 min</b> Mise en train</li>
+<li><b>25 min</b> Leçon</li>
+<li><b>30 min</b> Exercices</li>
+<li><b>10 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#A2">A2.2</a>, <a href="outline.html#A2">A2.3</a>, <a href="outline.html#A4">A4.1</a>, <a href="outline.html#B2">B2.5</a>, <a href="outline.html#B3">B3.3</a></p>
+<p><a href="outline.html#B2" title="Expliquer le fonctionnement des structures de contrôle (séquentielle, décisionnelle et itérative) d&#x27;un programme">B2.3</a>, <a href="outline.html#B3" title="Expliquer la différence entre les erreurs de logique, les erreurs de syntaxe et les erreurs d&#x27;exécution d&#x27;un programme">B3.1</a>, <a href="outline.html#B3" title="Corriger des erreurs de logique, des erreurs de syntaxe et des erreurs d&#x27;exécution d&#x27;un programme">B3.3</a>, <a href="outline.html#C2" title="Concevoir des algorithmes de traitement des données (validation des données entrées, manipulation des éléments d&#x27;un tableau)">C2.2</a>, <a href="outline.html#C2" title="Concevoir des imbrications de structures de contrôle (structures décisionnelles imbriquées, valeur sentinelle dans une structure itérative)">C2.3</a>, <a href="outline.html#C2" title="Concevoir des algorithmes traitant des exceptions (division par zéro, racine carrée d&#x27;un nombre négatif)">C2.4</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a></p>
 </section>
 </aside>
 </main>
 
-<script src="../assets/course.js"></script>
+<script src="../assets/course.fr.js"></script>
 <script src="../assets/site.js"></script>
 </body>
 </html>

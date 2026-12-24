@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 54: Events: drawing with keys, and a turtle race</title>
+<meta name="description" content="Day 54: Events: drawing with keys, and a turtle race">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-root="../" data-base="../../" data-day="54" data-world="arcade">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 54</p>
+<h1>Events: drawing with keys, and a turtle race</h1>
+<p class="lore">A joystick does nothing until somebody moves it. Games wait for events, and then react.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Make a program respond to key presses</li>
+<li>Pass a function as an argument</li>
+<li>Keep several objects of one class, each with its own state</li>
+</ul>
+</section>
+
+<h2>Warm-up</h2>
+<p>Your programs so far ask a question and wait. A game cannot wait. Name three things a game has to notice at any moment.</p>
+<h2>Listening for events</h2>
+<p>An <strong>event</strong> is something that happens: a key press, a click, a timer. You tell the screen which function to call when it happens.</p>
+<pre class="py ide" data-name="one_key.py">from turtle import Turtle, Screen
+
+tim = Turtle()
+screen = Screen()
+
+def move_forward():
+    tim.forward(10)
+
+screen.listen()                          # start noticing the keyboard
+screen.onkey(move_forward, "space")      # no brackets after the name!
+screen.exitonclick()
+</pre>
+<div class="note">
+<p><strong>Why no brackets?</strong></p>
+<p><code>move_forward()</code> runs the function right now and hands over its result. <code>move_forward</code> hands over the function itself, so that the screen can run it later. A function that takes another function as input is called a <strong>higher-order function</strong>.</p>
+</div>
+<p><code>onkey</code> reacts once per press. <code>onkeypress</code> keeps on reacting while the key is held.</p>
+<h2>Practice: drawing toy</h2>
+<p>Make a drawing toy: <strong>W</strong> forward, <strong>S</strong> backward, <strong>A</strong> turn left, <strong>D</strong> turn right, <strong>C</strong> clear and go home. Use lower-case letters in <code>onkeypress</code>.</p>
+<details>
+<summary>Hint</summary>
+<p>To turn left by 10 degrees, use <code>tim.left(10)</code>. To clear, look up <code>clear()</code>, <code>penup()</code>, <code>home()</code> and <code>pendown()</code>.</p>
+</details>
+<div class="project">
+<h3>Today's project: the great turtle race</h3>
+<p>Six turtles in six colours race across the screen. The user bets on a colour first.</p>
+</div>
+<figure>
+<img src="../../assets/img/race.png" alt="Six coloured turtles partway through a race toward the right side of the window" width="460">
+<figcaption>Six objects, one class</figcaption>
+</figure>
+
+<pre class="py ide" data-name="race.py">import random
+from turtle import Turtle, Screen
+
+screen = Screen()
+screen.setup(width=500, height=400)
+bet = screen.textinput("Make your bet", "Which turtle will win? Enter a colour: ")
+COLOURS = ["red", "orange", "gold", "green", "blue", "purple"]
+
+racers = []
+for i in range(6):
+    racer = Turtle(shape="turtle")
+    racer.penup()
+    racer.color(COLOURS[i])
+    # send it to its starting place: x = -230, and a different y for each i
+    racers.append(racer)
+
+# while nobody has won:
+#     for each racer in racers:
+#         move forward by a random amount from 0 to 10
+#         if its x is past 230, it wins
+
+screen.exitonclick()
+</pre>
+<p>Each racer has the same methods but its own colour and position. That is the <strong>state</strong> of the object.</p>
+<p><strong>Level up</strong></p>
+<ul>
+<li>Draw a finish line.</li>
+<li>Let turtles have different top speeds, but keep it secret.</li>
+<li>Run 100 races with no window and count the wins. Is the race fair? The first turtle in the list moves first. Does it matter?</li>
+</ul>
+<h2>Exit ticket</h2>
+<p>What goes wrong with <code>screen.onkey(move_forward(), "space")</code>?</p>
+<details>
+<summary>In the race, how does the program know which turtle won?</summary>
+<p>The loop variable racer is the object that crossed the line, so racer.pencolor() gives its colour.</p>
+</details>
+<section class="quest">
+<h2>Side quest: Retro arcade</h2>
+<p>Add one more key to your drawing toy. The space bar lifts the pen if it is down, and puts it down if it is up. You need a variable to remember the state.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>event</dt><dd>Something that happens while a program runs, such as a key press or a mouse click.</dd></div>
+<div><dt><code>.listen()</code></dt><dd>Tells the screen to start paying attention to the keyboard.</dd></div>
+<div><dt><code>.onkey(move, "Up")</code></dt><dd>Says "when the Up key is pressed, call the function <code>move</code>". The function's name has no brackets, because you are handing it over, not calling it.</dd></div>
+<div><dt>higher-order function</dt><dd>A function that takes another function as an argument.</dd></div>
+<div><dt><code>.textinput()</code></dt><dd>Opens a small box that asks the user to type something.</dd></div>
+<div><dt>state</dt><dd>What a program remembers about the situation right now, such as whether the pen is up.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>20 min</b> Lesson</li>
+<li><b>35 min</b> Project</li>
+<li><b>10 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#B1" title="Define the scope and lifetime of variables">B1.4</a>, <a href="outline.html#B1" title="Describe different kinds of functions: with or without parameters, with or without a return value, recursive">B1.5</a>, <a href="outline.html#B2" title="Explain algorithms that read or change the elements of a one-dimensional array">B2.2</a>, <a href="outline.html#B2" title="Explain how the control structures of a program work: sequence, selection and repetition">B2.3</a>, <a href="outline.html#C3" title="Design functions that meet given needs">C3.1</a>, <a href="outline.html#C3" title="Design user-friendly interfaces: console, web page or graphical">C3.4</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../../assets/course.en.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

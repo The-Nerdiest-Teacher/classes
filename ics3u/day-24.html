@@ -1,150 +1,159 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 24: Flowcharts, pseudocode and planning Hangman</title>
-<meta name="description" content="Day 24: Flowcharts, pseudocode and planning Hangman">
+<title>Jour 24 : Les organigrammes, le pseudocode et le plan du jeu du pendu</title>
+<meta name="description" content="Jour 24 : Les organigrammes, le pseudocode et le plan du jeu du pendu">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Cinzel:wght@700&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body data-root="../" data-day="24" data-world="rings">
+<body data-root="../" data-base="../" data-day="24" data-world="rings">
 <header class="page-head"><div class="wrap">
-<p id="crumb">Day 24</p>
-<h1>Flowcharts, pseudocode and planning Hangman</h1>
-<p class="lore">Before the Fellowship left Rivendell, they held a council and made a plan. Programmers plan too.</p>
+<p id="crumb">Jour 24</p>
+<h1>Les organigrammes, le pseudocode et le plan du jeu du pendu</h1>
+<p class="lore">Avant de quitter Fondcombe, la Communauté a tenu un conseil et dressé un plan. En programmation aussi, on planifie.</p>
 </div></header>
 
 <main class="wrap lesson">
 <article>
 <section class="goals">
-<h2>By the end of this period</h2>
+<h2>À la fin de cette période</h2>
 <ul>
-<li>Read and draw a flowchart</li>
-<li>Write an algorithm in pseudocode</li>
-<li>Plan Hangman before coding it</li>
+<li>Lire et dessiner un organigramme</li>
+<li>Écrire un algorithme en pseudocode</li>
+<li>Planifier le jeu du pendu avant de le coder</li>
 </ul>
 </section>
-<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+<p class="no-ai"><strong>Pas d'IA dans cette unité.</strong> Écris chaque ligne toi-même : pas de ChatGPT, de Copilot, de Gemini ni d'aucun autre outil d'IA, en classe comme à la maison. Tu es ici pour développer une habileté, et personne ne peut la développer à ta place. <a href="outline.html#ai">Pourquoi?</a></p>
 
-<h2>Warm-up</h2>
-<p>Play one round of Hangman with a partner. While you play, write down every decision the person with the secret word has to make.</p>
-<h2>Flowcharts</h2>
-<p>A flowchart draws an algorithm with standard shapes:</p>
+<h2>Mise en train</h2>
+<p>Joue une partie de pendu avec une ou un camarade, avec un mot de la Terre du Milieu. Pendant la partie, note chaque décision que doit prendre la personne qui connaît le mot secret.</p>
+<h2>Les organigrammes</h2>
+<p>Un <strong>organigramme</strong> (<em>flowchart</em>) dessine un algorithme à l'aide de formes standard :</p>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Shape</th>
-<th>Meaning</th>
+<th>Forme</th>
+<th>Signification</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Rounded box</td>
-<td>Start or end</td>
+<td>Boîte aux coins arrondis</td>
+<td>Le début ou la fin</td>
 </tr>
 <tr>
-<td>Slanted box</td>
-<td>Input or output</td>
+<td>Parallélogramme</td>
+<td>Une entrée ou une sortie</td>
 </tr>
 <tr>
 <td>Rectangle</td>
-<td>A step</td>
+<td>Une étape</td>
 </tr>
 <tr>
-<td>Diamond</td>
-<td>A yes-or-no question, with two arrows leaving it</td>
+<td>Losange</td>
+<td>Une question à laquelle on répond par oui ou par non, avec deux flèches qui en sortent</td>
 </tr>
 </tbody>
 </table></div>
 <figure>
-<svg viewBox="0 0 720 580" role="img" aria-label="Flowchart for Hangman: choose a word, ask for a letter, check if it is in the word, lose a life or reveal the letter, and repeat until the word is complete or no lives are left">
+<svg viewBox="0 0 720 580" role="img" aria-label="Organigramme du jeu du pendu : choisir un mot, demander une lettre, vérifier si elle est dans le mot, perdre une vie ou révéler la lettre, et recommencer jusqu'à ce que le mot soit complet ou qu'il ne reste plus de vies">
 <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="currentColor"/></marker></defs>
 <path d="M165 344V368H525V344" fill="none" stroke="currentColor" stroke-width="2.5"/>
 <g fill="none" stroke="currentColor" stroke-width="2.5" marker-end="url(#ar)"><path d="M330 46V66"/><path d="M330 112V136"/><path d="M330 182V210"/><path d="M245 250H165V298"/><path d="M415 250H525V298"/><path d="M330 368V388"/><path d="M330 480V514"/><path d="M236 436H28V160H230"/></g>
-<rect x="265" y="6" width="130" height="40" rx="20" fill="#1c1a1d"/><rect x="225" y="68" width="210" height="44" fill="#1c1a1d"/><path d="M250 138H440L420 182H230z" fill="#1c1a1d"/><path d="M330 212L418 250L330 288L242 250z" fill="#a3161d"/><rect x="70" y="300" width="190" height="44" fill="#1c1a1d"/><rect x="430" y="300" width="190" height="44" fill="#1c1a1d"/><path d="M330 390L424 436L330 482L236 436z" fill="#a3161d"/><rect x="255" y="516" width="150" height="44" rx="22" fill="#1c1a1d"/>
-<g fill="#fff" font-family="Atkinson Hyperlegible,Arial,sans-serif" font-size="16" text-anchor="middle"><text x="330" y="32">Start</text><text x="330" y="96">Choose a secret word</text><text x="335" y="166">Ask for a letter</text><text x="330" y="256">In the word?</text><text x="165" y="328">Reveal the letter</text><text x="525" y="328">Lose a life</text><text x="330" y="432">Won, or out</text><text x="330" y="450">of lives?</text><text x="330" y="544">Show result</text></g>
-<g fill="currentColor" font-family="Atkinson Hyperlegible,Arial,sans-serif" font-size="16"><text x="195" y="240">yes</text><text x="440" y="240">no</text><text x="342" y="504">yes</text><text x="200" y="426">no</text></g>
+<rect x="265" y="6" width="130" height="40" rx="20" fill="#1c1a1d"/><rect x="225" y="68" width="210" height="44" fill="#1c1a1d"/><path d="M250 138H440L420 182H230z" fill="#1c1a1d"/><path d="M330 212L418 250L330 288L242 250z" fill="#a3161d"/><rect x="70" y="300" width="190" height="44" fill="#1c1a1d"/><rect x="430" y="300" width="190" height="44" fill="#1c1a1d"/><path d="M330 390L424 436L330 482L236 436z" fill="#a3161d"/><rect x="235" y="516" width="190" height="44" rx="22" fill="#1c1a1d"/>
+<g fill="#fff" font-family="Atkinson Hyperlegible,Arial,sans-serif" font-size="16" text-anchor="middle"><text x="330" y="32">Début</text><text x="330" y="96">Choisir un mot secret</text><text x="335" y="166">Demander une lettre</text><text x="330" y="256">Dans le mot?</text><text x="165" y="328">Révéler la lettre</text><text x="525" y="328">Perdre une vie</text><text x="330" y="432">Gagné, ou</text><text x="330" y="450">plus de vies?</text><text x="330" y="544">Afficher le résultat</text></g>
+<g fill="currentColor" font-family="Atkinson Hyperlegible,Arial,sans-serif" font-size="16"><text x="195" y="240">oui</text><text x="440" y="240">non</text><text x="342" y="504">oui</text><text x="200" y="426">non</text></g>
 </svg>
-<figcaption>Hangman as a flowchart. The arrow that goes back up is a loop.</figcaption>
+<figcaption>Le jeu du pendu sous forme d'organigramme. La flèche qui remonte est une boucle.</figcaption>
 </figure>
 
-<h2>Pseudocode</h2>
-<p><strong>Pseudocode</strong> is an algorithm in plain language, laid out like code. There are no strict rules, but keep to one step on each line and indent the parts that belong together.</p>
-<pre class="out">choose a secret word
-set lives to 6
-make a display of blanks, one for each letter
-while there are blanks and lives &gt; 0
-    ask for a letter
-    if the letter is in the word
-        reveal it everywhere it appears
-    otherwise
-        take away a life
-    show the display
-if there are no blanks
-    say "you win"
-otherwise
-    say "you lose" and show the word
+<h2>Le pseudocode</h2>
+<p>Le <strong>pseudocode</strong> est un algorithme écrit en langage courant, mais disposé comme du code. Il n'y a pas de règles strictes. Garde quand même une seule étape par ligne, et indente les parties qui vont ensemble.</p>
+<pre class="out">choisir un mot secret
+mettre les vies à 6
+créer un affichage de tirets, un pour chaque lettre
+tant qu'il reste des tirets et que vies &gt; 0
+    demander une lettre
+    si la lettre est dans le mot
+        la révéler partout où elle apparaît
+    sinon
+        enlever une vie
+    montrer l'affichage
+s'il ne reste aucun tiret
+    dire « gagné »
+sinon
+    dire « perdu » et montrer le mot
 </pre>
-<p>A flowchart is good for seeing loops and decisions. Pseudocode is quicker to write and closer to the final program. Use whichever helps you think.</p>
-<h2>Start Hangman in steps</h2>
-<p><strong>Step 1.</strong> Choose a random word from a list and make a display of blanks.</p>
-<pre class="py run" data-name="Step 1">import random
-words = ["beaver", "canoe", "toboggan"]
-secret = random.choice(words)
-print(secret)          # a cheat line for testing. Remove it later
+<p>Un organigramme est pratique pour voir les boucles et les décisions. Le pseudocode s'écrit plus vite et ressemble davantage au programme final. Utilise celui qui t'aide à réfléchir.</p>
+<h2>Commence le pendu, une étape à la fois</h2>
+<p><strong>Étape 1.</strong> Choisis un mot au hasard dans une liste, et crée un affichage de tirets.</p>
+<pre class="py run" data-name="Étape 1">import random
+mots = ["hobbit", "magicien", "dragon"]
+secret = random.choice(mots)
+print(secret)          # une ligne pour tricher pendant les tests. Enlève-la plus tard
 
-# make a list called display with one "_" for each letter of secret
+# crée une liste appelée affichage, avec un "_" pour chaque lettre de secret
 </pre>
-<p><strong>Step 2.</strong> Ask for a letter. Loop over the word, and print "right" or "wrong" for each letter.</p>
-<p><strong>Step 3.</strong> Change step 2 so that a right letter replaces the blank in the same position.</p>
+<p><strong>Étape 2.</strong> Demande une lettre. Parcours le mot, et affiche « bon » ou « mauvais » pour chaque lettre.</p>
+<p><strong>Étape 3.</strong> Modifie l'étape 2 pour qu'une bonne lettre remplace le tiret à la même position.</p>
 <details>
-<summary>Hint</summary>
-<p>You need the position, so use <code>for i in range(len(secret)):</code> and then compare <code>secret[i]</code> with the guess. If they match, set <code>display[i]</code>.</p>
+<summary>Indice</summary>
+<p>Tu as besoin de la position, alors utilise <code>for i in range(len(secret)):</code>, puis compare <code>secret[i]</code> avec la lettre proposée. Si elles sont pareilles, change <code>affichage[i]</code>.</p>
 </details>
-<p>Stop there. Tomorrow you will add the loop, the lives and the drawing.</p>
-<h2>Practice</h2>
-<p>Draw a flowchart for one of these: getting ready for school when the bus might be late, a vending machine, or the number checker from Day 22.</p>
-<h2>Exit ticket</h2>
-<p>Trace step 3 on paper with the word <code>canoe</code> and the guess <code>o</code>. Write down <code>i</code>, <code>secret[i]</code> and <code>display</code> for each trip.</p>
+<p>Arrête-toi là. Demain, tu ajouteras la boucle, les vies et le dessin.</p>
+<h2>Exercices</h2>
+<p>Dessine un organigramme pour une de ces situations : Bilbon qui décide s'il ouvre sa porte à un nain de plus, les portes de la Moria avec trois essais pour le mot de passe, ou la validation de la commande de tourtes du jour 22.</p>
+<h2>Billet de sortie</h2>
+<p>Fais la trace de l'étape 3 sur papier, avec le mot <code>troll</code> et la lettre <code>l</code>. Note <code>i</code>, <code>secret[i]</code> et <code>affichage</code> à chaque tour.</p>
 <details>
-<summary>Why plan before coding, when you could just start?</summary>
-<p>Fixing a mistake on paper takes seconds. Fixing it after you have written 60 lines around it takes much longer.</p>
+<summary>Pourquoi planifier avant de coder, quand on pourrait simplement commencer?</summary>
+<p>Corriger une erreur sur papier prend quelques secondes. La corriger après avoir écrit 60 lignes autour prend beaucoup plus de temps.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Les étapes 1 à 3 de ton jeu du pendu, et ton organigramme des exercices.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-24"># Jour 24 : Les organigrammes, le pseudocode et le plan du jeu du pendu
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="quest">
-<h2>Side quest: The Lord of the Rings</h2>
-<p>Draw a flowchart for the council's big decision: who will carry the Ring? Include at least one diamond, and one arrow that loops back for "argue some more".</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<h2>Quête secondaire : Le Seigneur des anneaux</h2>
+<p>Dessine un organigramme pour la grande décision du conseil : qui portera l'Anneau? Inclus au moins un losange, et une flèche qui remonte pour « discuter encore un peu ».</p>
+<p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
-<h2>New today</h2>
+<h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>algorithm</dt><dd>A list of steps that solves a problem.</dd></div>
-<div><dt>flowchart</dt><dd>A drawing of an algorithm, with boxes for steps and diamonds for questions.</dd></div>
-<div><dt>pseudocode</dt><dd>An algorithm in plain words, laid out like code. There are no strict rules.</dd></div>
-<div><dt><code>range(len(word))</code></dt><dd>The indexes of a string or list: 0, 1, 2, up to the last one.</dd></div>
+<div><dt>algorithme</dt><dd>Une liste d'étapes qui règle un problème.</dd></div>
+<div><dt>organigramme (<em>flowchart</em>)</dt><dd>Le dessin d'un algorithme, avec des boîtes pour les étapes et des losanges pour les questions.</dd></div>
+<div><dt>pseudocode</dt><dd>Un algorithme en mots de tous les jours, disposé comme du code. Il n'y a pas de règles strictes.</dd></div>
+<div><dt><code>range(len(mot))</code></dt><dd>Les indices d'une chaîne ou d'une liste : 0, 1, 2, jusqu'au dernier.</dd></div>
 </dl>
 </section>
 </article>
 
 <aside>
 <section>
-<h2>Today's 75 minutes</h2>
+<h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up: play Hangman</li>
-<li><b>25 min</b> Lesson</li>
-<li><b>30 min</b> Plan and start Hangman</li>
-<li><b>10 min</b> Exit ticket</li>
+<li><b>10 min</b> Mise en train : joue au pendu</li>
+<li><b>25 min</b> Leçon</li>
+<li><b>30 min</b> Planifie et commence le pendu</li>
+<li><b>10 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B1">B1.1</a>, <a href="outline.html#B2">B2.1</a>, <a href="outline.html#B2">B2.2</a>, <a href="outline.html#B2">B2.4</a>, <a href="outline.html#B3">B3.1</a>, <a href="outline.html#A4">A4.4</a></p>
+<p><a href="outline.html#B3" title="Déboguer des programmes à l&#x27;aide de différentes méthodes (traçage, exécution pas à pas, points d&#x27;interruption, observation des variables, insertion d&#x27;instructions)">B3.5</a>, <a href="outline.html#C1" title="Utiliser différentes approches pour résoudre des problèmes">C1.2</a>, <a href="outline.html#C1" title="Présenter à l&#x27;oral comme à l&#x27;écrit les produits livrables en utilisant les termes justes en français">C1.6</a>, <a href="outline.html#C2" title="Concevoir des algorithmes de traitement des données (validation des données entrées, manipulation des éléments d&#x27;un tableau)">C2.2</a>, <a href="outline.html#C3" title="Modéliser un problème de programmation en utilisant diverses techniques (organigramme, UML, diagramme de flux, pseudocode)">C3.2</a>, <a href="outline.html#C3" title="Développer des programmes en utilisant des modules préalablement conçus et des fonctions prédéfinies">C3.5</a></p>
 </section>
 </aside>
 </main>
 
-<script src="../assets/course.js"></script>
+<script src="../assets/course.fr.js"></script>
 <script src="../assets/site.js"></script>
 </body>
 </html>

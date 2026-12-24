@@ -1,137 +1,157 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 18: Random numbers and modules</title>
-<meta name="description" content="Day 18: Random numbers and modules">
+<title>Jour 18 : Les nombres aléatoires et les modules</title>
+<meta name="description" content="Jour 18 : Les nombres aléatoires et les modules">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Cinzel:wght@700&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body data-root="../" data-day="18" data-world="rings">
+<body data-root="../" data-base="../" data-day="18" data-world="rings">
 <header class="page-head"><div class="wrap">
-<p id="crumb">Day 18</p>
-<h1>Random numbers and modules</h1>
-<p class="lore">Gollum never guessed what was in the hobbit's pocket. Today your programs learn to surprise you.</p>
+<p id="crumb">Jour 18</p>
+<h1>Les nombres aléatoires et les modules</h1>
+<p class="lore">Gollum n'a jamais deviné ce que le hobbit avait dans sa poche. Aujourd'hui, tes programmes apprennent à te surprendre.</p>
 </div></header>
 
 <main class="wrap lesson">
 <article>
 <section class="goals">
-<h2>By the end of this period</h2>
+<h2>À la fin de cette période</h2>
 <ul>
-<li>Import a module and use its functions</li>
-<li>Generate random integers, decimals and choices</li>
-<li>Look something up in the official documentation</li>
+<li>Importer un module et utiliser ses fonctions</li>
+<li>Générer des entiers, des nombres décimaux et des choix au hasard</li>
+<li>Chercher un renseignement dans la documentation officielle</li>
 </ul>
 </section>
-<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+<p class="no-ai"><strong>Pas d'IA dans cette unité.</strong> Écris chaque ligne toi-même : pas de ChatGPT, de Copilot, de Gemini ni d'aucun autre outil d'IA, en classe comme à la maison. Tu es ici pour développer une habileté, et personne ne peut la développer à ta place. <a href="outline.html#ai">Pourquoi?</a></p>
 
-<h2>Warm-up</h2>
-<p>Without using a coin, dice or a computer, "randomly" choose ten numbers from 1 to 10. Compare with the class. Which numbers are chosen too often? People are bad at being random. Computers need help too.</p>
-<h2>Modules</h2>
-<p>A <strong>module</strong> is a file of code somebody already wrote and tested. <code>import</code> brings it in.</p>
+<h2>Mise en train</h2>
+<p>Sans pièce de monnaie, sans dé et sans ordinateur, choisis « au hasard » dix nombres de 1 à 10. Compare avec la classe. Quels nombres reviennent trop souvent? Les humains ne sont pas doués pour le hasard, et les hobbits non plus. Les ordinateurs ont besoin d'aide, eux aussi.</p>
+<h2>Les modules</h2>
+<p>Un <strong>module</strong> est un fichier de code que quelqu'un a déjà écrit et testé. <code>import</code> (« importer ») l'apporte dans ton programme.</p>
 <pre class="py run">import random
 
-print(random.randint(1, 6))     # whole number from 1 to 6, both included
-print(random.random())          # decimal from 0 up to, but not including, 1
-print(random.uniform(1, 10))    # decimal between 1 and 10
+print(random.randint(1, 6))     # entier de 1 à 6, les deux compris : un coup de dé
+print(random.random())          # nombre décimal de 0 jusqu'à 1, sans jamais atteindre 1
+print(random.uniform(1, 10))    # nombre décimal entre 1 et 10
 </pre>
-<p>Run it a few times. The dot means "belongs to": <code>randint</code> belongs to <code>random</code>. You must write <code>import random</code> once, at the top of the program, before you use anything from it.</p>
+<p>Exécute-le quelques fois. En anglais, <em>random</em> veut dire « aléatoire », c'est-à-dire « au hasard ». Le point veut dire « appartient à » : <code>randint</code> appartient à <code>random</code>. Tu dois écrire <code>import random</code> une seule fois, en haut du programme, avant d'utiliser ce qui en vient.</p>
 <ul>
-<li><code>random.randint(1, 6)</code> gives a whole number from 1 to 6.</li>
-<li><code>random.random()</code> gives a decimal from 0 up to 1.</li>
-<li><code>random.uniform(1, 10)</code> gives a decimal between the two numbers.</li>
+<li><code>random.randint(1, 6)</code> donne un entier de 1 à 6.</li>
+<li><code>random.random()</code> donne un nombre décimal de 0 jusqu'à 1.</li>
+<li><code>random.uniform(1, 10)</code> donne un nombre décimal entre les deux nombres.</li>
 </ul>
-<p>Computers make <strong>pseudorandom</strong> numbers. They start with a number called a <strong>seed</strong> and do complicated arithmetic to it. The same seed always gives the same "random" sequence. Games such as Minecraft use this to rebuild the same world from a seed.</p>
-<p><code>random.seed(42)</code> sets the seed to 42. Run the next program twice. Its two lines match each other, and they are the same on every run.</p>
+<p>Les ordinateurs produisent des nombres <strong>pseudo-aléatoires</strong>. Ils partent d'un nombre appelé la <strong>graine</strong> (<em>seed</em>) et lui font subir des calculs compliqués. La même graine donne toujours la même suite de nombres « au hasard ». Des jeux comme Minecraft s'en servent pour reconstruire le même monde à partir d'une graine.</p>
+<p><code>random.seed(42)</code> fixe la graine à 42. Exécute le programme suivant deux fois. Ses deux lignes sont pareilles, et elles sont les mêmes à chaque exécution.</p>
 <pre class="py run">import random
 random.seed(42)
 print(random.randint(1, 100), random.randint(1, 100), random.randint(1, 100))
 random.seed(42)
 print(random.randint(1, 100), random.randint(1, 100), random.randint(1, 100))
 </pre>
-<p>The <code>math</code> module has the tools of a scientific calculator. <code>math.pi</code> is the number pi. <code>math.sqrt()</code> gives a square root. <code>math.floor()</code> rounds down to a whole number, and <code>math.ceil()</code> rounds up.</p>
+<p>Le module <code>math</code> contient les outils d'une calculatrice scientifique. <code>math.pi</code> est le nombre pi. <code>math.sqrt()</code> donne une racine carrée (<em>square root</em>). <code>math.floor()</code> arrondit vers le bas à un entier (<em>floor</em> veut dire « plancher »), et <code>math.ceil()</code> arrondit vers le haut (<em>ceiling</em> veut dire « plafond »).</p>
 <pre class="py run">import math
 print(math.pi)
 print(math.sqrt(144))
 print(math.floor(4.9), math.ceil(4.1))
 </pre>
-<details class="result"><summary>Show the output</summary>
+<details class="result"><summary>Afficher la sortie</summary>
 <pre class="out">3.141592653589793
 12.0
 4 5
 </pre>
 </details>
-<h2>You can make modules too</h2>
-<p>In Thonny, save this as <code>my_school.py</code>:</p>
-<pre class="file" data-name="my_school.py">mascot = "Moose"
-year_opened = 1968
+<h2>Tu peux aussi créer des modules</h2>
+<p>Un module, ce n'est qu'un fichier de code Python. En voici un, appelé <code>comte.py</code> :</p>
+<pre class="file" data-name="comte.py">auberge = "Le Dragon Vert"
+repas_par_jour = 7
 </pre>
-<p>In the <strong>same folder</strong>, create <code>main.py</code> with <code>import my_school</code> and <code>print(my_school.mascot)</code>. It works in exactly the same way as <code>random</code>.</p>
-<h2>Reading the documentation</h2>
-<p>Professional programmers look things up constantly. Go to <a href="https://docs.python.org/3/library/random.html">docs.python.org</a>, open the <code>random</code> page and find:</p>
+<p>N'importe quel programme du <strong>même dossier</strong> peut l'importer. Il fonctionne exactement comme <code>random</code> : le nom du fichier, un point, puis ce que tu veux.</p>
+<pre class="py run">import comte
+
+print(comte.auberge)
+print(comte.repas_par_jour)
+</pre>
+<details class="result"><summary>Afficher la sortie</summary>
+<pre class="out">Le Dragon Vert
+7
+</pre>
+</details>
+<p>Sur cette page, la boîte de code peut voir <code>comte.py</code> parce que le fichier est affiché juste au-dessus. Sur un ordinateur, enregistre les deux fichiers dans le même dossier, sous les noms <code>comte.py</code> et <code>main.py</code>.</p>
+<h2>Lire la documentation</h2>
+<p>Les programmeuses et les programmeurs professionnels cherchent des renseignements à longueur de journée. Va sur <a href="https://docs.python.org/fr/3/library/random.html">docs.python.org</a>, la documentation officielle de Python, ouvre la page du module <code>random</code> et trouve :</p>
 <ol>
-<li>What does <code>random.choice()</code> do?</li>
-<li>What does the page warn you <strong>not</strong> to use this module for, and which module should you use for that?</li>
+<li>Que fait <code>random.choice()</code>?</li>
+<li>La page t'avertit de ne <strong>pas</strong> utiliser ce module pour une certaine chose. Laquelle? Quel module faut-il utiliser à la place?</li>
 </ol>
-<h2>Practice</h2>
-<p><strong>1. Heads or tails.</strong> Simulate one coin toss.</p>
-<p><strong>2. Two dice.</strong> Roll two dice. Print both and the total. If they match, print "Doubles!"</p>
-<p><strong>3. Who pays?</strong> With three friends, use <code>randint</code> and <code>if</code> to pick who buys lunch. (Tomorrow you will learn a much shorter way.)</p>
-<p><strong>4. Math quiz.</strong> Make up two random numbers from 2 to 12. Ask the user for the product, and say whether they are right.</p>
-<p><strong>5. Loaded die.</strong> Make a die that rolls a 6 half of the time, with the other half shared by 1 to 5.</p>
+<h2>Exercices</h2>
+<p><strong>1. Pile ou face.</strong> Merry et Pippin tirent à pile ou face le dernier champignon. Simule un lancer de pièce.</p>
+<p><strong>2. Les dés à l'auberge.</strong> Lance deux dés. Affiche les deux résultats et leur total. S'ils sont pareils, affiche « Doublé! »</p>
+<p><strong>3. Qui monte la garde?</strong> Sam, Merry et Pippin campent pour la nuit. Sers-toi de <code>randint</code> et de <code>if</code> pour choisir qui monte la première garde. (Demain, tu apprendras une façon beaucoup plus courte.)</p>
+<p><strong>4. Énigmes dans le noir.</strong> Gollum ne pose que des énigmes de nombres. Génère deux nombres au hasard de 2 à 12. Demande leur produit à l'utilisatrice ou à l'utilisateur, et dis si la réponse est bonne.</p>
+<p><strong>5. Le dé truqué.</strong> Un tricheur du Poney Fringant a un dé qui tombe sur 6 la moitié du temps. L'autre moitié du temps, il tombe sur un nombre de 1 à 5. Programme ce dé.</p>
 <details>
-<summary>Hint</summary>
-<p>First toss a coin with <code>randint</code>. Depending on the result, print 6 or roll again from 1 to 5.</p>
+<summary>Indice</summary>
+<p>Tire d'abord à pile ou face avec <code>randint</code>. Selon le résultat, affiche 6, ou lance de nouveau de 1 à 5.</p>
 </details>
-<h2>Exit ticket</h2>
-<p>Write a line that gives a random even number from 2 to 20.</p>
+<h2>Billet de sortie</h2>
+<p>Écris une ligne qui donne un nombre pair au hasard de 2 à 20.</p>
 <details>
-<summary>Would <code>random.randint(1, 6)</code> ever give 7? Would it give 6?</summary>
-<p>Never 7. It can give 6, because both ends are included.</p>
+<summary>Est-ce que <code>random.randint(1, 6)</code> pourrait donner 7? Et 6?</summary>
+<p>Jamais 7. Il peut donner 6, parce que les deux bornes sont comprises.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Ton dé truqué (exercice 5).</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-18"># Jour 18 : Les nombres aléatoires et les modules
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="quest">
-<h2>Side quest: The Lord of the Rings</h2>
-<p>Riddles in the dark. The program thinks of a number from 1 to 10, and the player gets one guess. Print "You may pass" or "Gollum wins", and show what the number was.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<h2>Quête secondaire : Le Seigneur des anneaux</h2>
+<p>Énigmes dans le noir. Le programme pense à un nombre de 1 à 10, et on a droit à un seul essai. Affiche « Tu peux passer » ou « Gollum gagne », et montre quel était le nombre.</p>
+<p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
-<h2>New today</h2>
+<h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>module</dt><dd>A file of code that somebody already wrote and tested.</dd></div>
-<div><dt><code>import</code></dt><dd>Brings a module into your program so that you can use it.</dd></div>
-<div><dt><code>random.randint(a, b)</code></dt><dd>A random whole number from a to b. Both ends are included.</dd></div>
-<div><dt><code>random.random()</code></dt><dd>A random decimal from 0 up to, but not including, 1.</dd></div>
-<div><dt><code>random.uniform(a, b)</code></dt><dd>A random decimal between a and b.</dd></div>
-<div><dt><code>random.seed()</code></dt><dd>Sets the starting number, so that the same "random" numbers come again.</dd></div>
-<div><dt>pseudorandom</dt><dd>Numbers that look random, but come from a calculation.</dd></div>
-<div><dt><code>math.sqrt()</code></dt><dd>The square root of a number.</dd></div>
-<div><dt><code>math.pi</code></dt><dd>The number pi, 3.14159...</dd></div>
-<div><dt><code>math.floor()</code>, <code>math.ceil()</code></dt><dd>Round down, and round up, to a whole number.</dd></div>
-<div><dt>documentation</dt><dd>The official instructions for a language or a module.</dd></div>
+<div><dt>module</dt><dd>Un fichier de code que quelqu'un a déjà écrit et testé.</dd></div>
+<div><dt><code>import</code></dt><dd>« Importer ». Apporte un module dans ton programme pour que tu puisses t'en servir.</dd></div>
+<div><dt><code>random.randint(a, b)</code></dt><dd>Un entier au hasard de a à b. Les deux bornes sont comprises.</dd></div>
+<div><dt><code>random.random()</code></dt><dd>Un nombre décimal au hasard de 0 jusqu'à 1, sans jamais atteindre 1.</dd></div>
+<div><dt><code>random.uniform(a, b)</code></dt><dd>Un nombre décimal au hasard entre a et b.</dd></div>
+<div><dt><code>random.seed()</code></dt><dd>Fixe la graine, le nombre de départ, pour que les mêmes nombres « au hasard » reviennent.</dd></div>
+<div><dt>pseudo-aléatoire</dt><dd>Se dit de nombres qui ont l'air d'être au hasard, mais qui viennent d'un calcul.</dd></div>
+<div><dt><code>math.sqrt()</code></dt><dd>La racine carrée d'un nombre.</dd></div>
+<div><dt><code>math.pi</code></dt><dd>Le nombre pi, 3,14159...</dd></div>
+<div><dt><code>math.floor()</code>, <code>math.ceil()</code></dt><dd>Arrondissent vers le bas, et vers le haut, à un entier.</dd></div>
+<div><dt>documentation</dt><dd>Le mode d'emploi officiel d'un langage ou d'un module.</dd></div>
 </dl>
 </section>
 </article>
 
 <aside>
 <section>
-<h2>Today's 75 minutes</h2>
+<h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>25 min</b> Lesson</li>
-<li><b>30 min</b> Practice</li>
-<li><b>10 min</b> Exit ticket</li>
+<li><b>10 min</b> Mise en train</li>
+<li><b>25 min</b> Leçon</li>
+<li><b>30 min</b> Exercices</li>
+<li><b>10 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#A3">A3.1</a>, <a href="outline.html#A2">A2.2</a>, <a href="outline.html#C3">C3.2</a></p>
+<p><a href="outline.html#A3" title="Utiliser l&#x27;aide disponible (aide de l&#x27;EDI, tutoriel, aide en ligne) pour développer des programmes">A3.4</a>, <a href="outline.html#B2" title="Expliquer le fonctionnement des structures de contrôle (séquentielle, décisionnelle et itérative) d&#x27;un programme">B2.3</a>, <a href="outline.html#C3" title="Développer des programmes en utilisant des modules préalablement conçus et des fonctions prédéfinies">C3.5</a></p>
 </section>
 </aside>
 </main>
 
-<script src="../assets/course.js"></script>
+<script src="../assets/course.fr.js"></script>
 <script src="../assets/site.js"></script>
 </body>
 </html>

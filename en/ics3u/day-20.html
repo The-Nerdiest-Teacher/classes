@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 20: for loops, totals and maximums</title>
+<meta name="description" content="Day 20: for loops, totals and maximums">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Cinzel:wght@700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-root="../" data-base="../../" data-day="20" data-world="rings">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 20</p>
+<h1>for loops, totals and maximums</h1>
+<p class="lore">Three rings for the elves, seven for the dwarves, nine for mortal men, and one to rule them. A loop never loses count.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Repeat code for every item in a list</li>
+<li>Use the accumulator pattern for totals and counts</li>
+<li>Find the largest value without max()</li>
+</ul>
+</section>
+<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+
+<h2>Warm-up</h2>
+<p>A dragon's hoard has 200 chests, and each one holds a different number of gems. You are asked which chest holds the most, and you can open only one chest at a time. Describe your method so clearly that a troll could follow it.</p>
+<h2>Repeat for each item</h2>
+<pre class="py run">hobbits = ["Frodo", "Sam", "Pippin"]
+for hobbit in hobbits:
+    print(hobbit)
+    print(f"{hobbit} is hungry")
+print("Done")
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">Frodo
+Frodo is hungry
+Sam
+Sam is hungry
+Pippin
+Pippin is hungry
+Done
+</pre>
+</details>
+<p>A <strong>loop</strong> repeats lines of code. Read <code>for hobbit in hobbits:</code> as "for each hobbit in the list of hobbits, do this". The line ends in a colon and the lines under it are indented, the same as for <code>if</code>.</p>
+<p>The indented lines run once for each item. Each time, <code>hobbit</code> becomes the next item. <code>hobbit</code> is a variable that the loop fills in for you, and you choose its name. Programmers usually name the list in the plural and the loop variable in the singular. This is <strong>repetition</strong>, the third control structure after sequence and selection. With these three you can write any algorithm there is.</p>
+<p>You can loop over a string, too: <code>for letter in "Gandalf":</code>.</p>
+<h2>The accumulator pattern</h2>
+<p>Start with an empty total, then add to it as you go. Here <code>hoard</code> holds the number of gems in each of five chests.</p>
+<pre class="py run">hoard = [72, 88, 65, 91, 79]
+total = 0
+for chest in hoard:
+    total += chest
+print(total, total / len(hoard))
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">395 79.0
+</pre>
+</details>
+<p><strong>Counting</strong> is the same idea with an <code>if</code> inside:</p>
+<pre class="py run">hoard = [72, 88, 65, 91, 79]
+count = 0
+for chest in hoard:
+    if chest &gt;= 75:
+        count += 1
+print(f"{count} chests hold 75 gems or more")
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">3 chests hold 75 gems or more
+</pre>
+</details>
+<h2>Find the maximum</h2>
+<p>Your method from the warm-up, in code:</p>
+<pre class="py run">hoard = [72, 88, 65, 91, 79]
+richest = hoard[0]
+for chest in hoard:
+    if chest &gt; richest:
+        richest = chest
+print(richest)
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">91
+</pre>
+</details>
+<p>A <strong>trace table</strong> shows the state after each trip through the loop:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>chest</th>
+<th>chest &gt; richest?</th>
+<th>richest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>72</td>
+<td>no</td>
+<td>72</td>
+</tr>
+<tr>
+<td>88</td>
+<td>yes</td>
+<td>88</td>
+</tr>
+<tr>
+<td>65</td>
+<td>no</td>
+<td>88</td>
+</tr>
+<tr>
+<td>91</td>
+<td>yes</td>
+<td>91</td>
+</tr>
+<tr>
+<td>79</td>
+<td>no</td>
+<td>91</td>
+</tr>
+</tbody>
+</table></div>
+<p>Python has <code>sum()</code>, <code>max()</code> and <code>min()</code> built in. You need to know how they work, because soon you will want something they cannot do.</p>
+<h2>Practice</h2>
+<p>Dwarves live a very long time. Six dwarves of the Lonely Mountain give their ages. Use this list for questions 1 to 5: <code>ages = [156, 178, 165, 171, 180, 159]</code></p>
+<p><strong>1.</strong> Print the average age, without <code>sum()</code>.</p>
+<p><strong>2.</strong> Print the youngest age, without <code>min()</code>.</p>
+<p><strong>3.</strong> Print how many dwarves are older than 170.</p>
+<p><strong>4.</strong> Print the <strong>index</strong> of the oldest dwarf.</p>
+<p><strong>5.</strong> Make a new list with only the ages under 170.</p>
+<p><strong>6. Vowels.</strong> Elvish names are full of vowels. Ask for a sentence and count the vowels.</p>
+<p><strong>7. Find the bug.</strong> This should count the names that start with S. Why does it always print 0 or 1?</p>
+<pre class="py run" data-name="Wrong count">names = ["Sam", "Merry", "Saruman", "Sauron"]
+for name in names:
+    count = 0
+    if name[0] == "S":
+        count += 1
+print(count)
+</pre>
+<p><strong>8. Second oldest.</strong> Challenge: find the second-oldest dwarf in one pass through the list.</p>
+<h2>Exit ticket</h2>
+<p>Why is it better to start with <code>richest = hoard[0]</code> than with <code>richest = 0</code>? Give a list where starting at 0 gives a wrong answer.</p>
+<details>
+<summary>How do you tell which lines are inside a loop?</summary>
+<p>They are indented under the for line. The first line that is not indented is outside, and runs once at the end.</p>
+</details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>One program that answers questions 1 to 5 about the dwarves' ages.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-20"># Day 20: for loops, totals and maximums
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
+<section class="quest">
+<h2>Side quest: The Lord of the Rings</h2>
+<p>Start with <code>rings = [3, 7, 9, 1]</code>. Use a loop to add up how many Rings of Power there are. Then find the largest group with a loop, without using <code>max()</code>.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>loop</dt><dd>Lines of code that repeat.</dd></div>
+<div><dt>repetition</dt><dd>The third building block of programs, after sequence and selection.</dd></div>
+<div><dt><code>for</code></dt><dd>Repeats its indented lines once for each element of a list, or each letter of a string.</dd></div>
+<div><dt>loop variable</dt><dd>The name after <code>for</code>. It holds the next element on each trip. You choose the name.</dd></div>
+<div><dt>accumulator</dt><dd>A variable that starts at 0 and grows inside a loop, to make a total.</dd></div>
+<div><dt>counter</dt><dd>A variable that goes up by 1 each time something happens.</dd></div>
+<div><dt>trace table</dt><dd>A table with a row for each trip through a loop, showing each variable.</dd></div>
+<div><dt><code>sum()</code>, <code>max()</code>, <code>min()</code></dt><dd>Functions that give the total, the largest and the smallest of a list.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>25 min</b> Lesson</li>
+<li><b>30 min</b> Practice</li>
+<li><b>10 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#B2" title="Explain algorithms that read or change the elements of a one-dimensional array">B2.2</a>, <a href="outline.html#B2" title="Explain how the control structures of a program work: sequence, selection and repetition">B2.3</a>, <a href="outline.html#B3" title="Debug programs with different methods: tracing, stepping, breakpoints, watching variables, adding print statements">B3.5</a>, <a href="outline.html#C2" title="Design data-processing algorithms, such as validating input and working with the elements of an array">C2.2</a>, <a href="outline.html#C2" title="Design nested control structures, including a sentinel value that ends a loop">C2.3</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../../assets/course.en.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

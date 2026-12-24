@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 18: Random numbers and modules</title>
+<meta name="description" content="Day 18: Random numbers and modules">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Cinzel:wght@700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-root="../" data-base="../../" data-day="18" data-world="rings">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 18</p>
+<h1>Random numbers and modules</h1>
+<p class="lore">Gollum never guessed what was in the hobbit's pocket. Today your programs learn to surprise you.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Import a module and use its functions</li>
+<li>Generate random integers, decimals and choices</li>
+<li>Look something up in the official documentation</li>
+</ul>
+</section>
+<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+
+<h2>Warm-up</h2>
+<p>Without using a coin, dice or a computer, "randomly" choose ten numbers from 1 to 10. Compare with the class. Which numbers are chosen too often? People are bad at being random, and so are hobbits. Computers need help too.</p>
+<h2>Modules</h2>
+<p>A <strong>module</strong> is a file of code somebody already wrote and tested. <code>import</code> brings it in.</p>
+<pre class="py run">import random
+
+print(random.randint(1, 6))     # whole number from 1 to 6, both included: a roll of the dice
+print(random.random())          # decimal from 0 up to, but not including, 1
+print(random.uniform(1, 10))    # decimal between 1 and 10
+</pre>
+<p>Run it a few times. The dot means "belongs to": <code>randint</code> belongs to <code>random</code>. You must write <code>import random</code> once, at the top of the program, before you use anything from it.</p>
+<ul>
+<li><code>random.randint(1, 6)</code> gives a whole number from 1 to 6.</li>
+<li><code>random.random()</code> gives a decimal from 0 up to 1.</li>
+<li><code>random.uniform(1, 10)</code> gives a decimal between the two numbers.</li>
+</ul>
+<p>Computers make <strong>pseudorandom</strong> numbers. They start with a number called a <strong>seed</strong> and do complicated arithmetic to it. The same seed always gives the same "random" sequence. Games such as Minecraft use this to rebuild the same world from a seed.</p>
+<p><code>random.seed(42)</code> sets the seed to 42. Run the next program twice. Its two lines match each other, and they are the same on every run.</p>
+<pre class="py run">import random
+random.seed(42)
+print(random.randint(1, 100), random.randint(1, 100), random.randint(1, 100))
+random.seed(42)
+print(random.randint(1, 100), random.randint(1, 100), random.randint(1, 100))
+</pre>
+<p>The <code>math</code> module has the tools of a scientific calculator. <code>math.pi</code> is the number pi. <code>math.sqrt()</code> gives a square root. <code>math.floor()</code> rounds down to a whole number, and <code>math.ceil()</code> rounds up.</p>
+<pre class="py run">import math
+print(math.pi)
+print(math.sqrt(144))
+print(math.floor(4.9), math.ceil(4.1))
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">3.141592653589793
+12.0
+4 5
+</pre>
+</details>
+<h2>You can make modules too</h2>
+<p>A module is only a file of Python code. Here is one, called <code>shire.py</code>:</p>
+<pre class="file" data-name="shire.py">biggest_town = "Michel Delving"
+meals_per_day = 7
+</pre>
+<p>Any program in the <strong>same folder</strong> can import it. It works in exactly the same way as <code>random</code>: the name of the file, a dot, then the thing you want.</p>
+<pre class="py run">import shire
+
+print(shire.biggest_town)
+print(shire.meals_per_day)
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">Michel Delving
+7
+</pre>
+</details>
+<p>On this page the Run box can see <code>shire.py</code> because the file is shown above it. On a computer, save the two files in the same folder, as <code>shire.py</code> and <code>main.py</code>.</p>
+<h2>Reading the documentation</h2>
+<p>Professional programmers look things up constantly. Go to <a href="https://docs.python.org/3/library/random.html">docs.python.org</a>, open the <code>random</code> page and find:</p>
+<ol>
+<li>What does <code>random.choice()</code> do?</li>
+<li>What does the page warn you <strong>not</strong> to use this module for, and which module should you use for that?</li>
+</ol>
+<h2>Practice</h2>
+<p><strong>1. Heads or tails.</strong> Merry and Pippin toss a coin for the last mushroom. Simulate one coin toss.</p>
+<p><strong>2. Dice at the inn.</strong> Roll two dice. Print both and the total. If they match, print "Doubles!"</p>
+<p><strong>3. Who keeps watch?</strong> Sam, Merry and Pippin camp for the night. Use <code>randint</code> and <code>if</code> to pick who keeps the first watch. (Tomorrow you will learn a much shorter way.)</p>
+<p><strong>4. Riddles in the dark.</strong> Gollum only asks number riddles. Make up two random numbers from 2 to 12. Ask the user for the product, and say whether they are right.</p>
+<p><strong>5. The crooked die.</strong> A cheat at the Prancing Pony has a die that rolls a 6 half of the time, with the other half shared by 1 to 5. Make that die.</p>
+<details>
+<summary>Hint</summary>
+<p>First toss a coin with <code>randint</code>. Depending on the result, print 6 or roll again from 1 to 5.</p>
+</details>
+<h2>Exit ticket</h2>
+<p>Write a line that gives a random even number from 2 to 20.</p>
+<details>
+<summary>Would <code>random.randint(1, 6)</code> ever give 7? Would it give 6?</summary>
+<p>Never 7. It can give 6, because both ends are included.</p>
+</details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>Your crooked die (practice 5).</p>
+<pre class="py run" data-name="My hand-in" data-save="day-18"># Day 18: Random numbers and modules
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
+<section class="quest">
+<h2>Side quest: The Lord of the Rings</h2>
+<p>Riddles in the dark. The program thinks of a number from 1 to 10, and the player gets one guess. Print "You may pass" or "Gollum wins", and show what the number was.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>module</dt><dd>A file of code that somebody already wrote and tested.</dd></div>
+<div><dt><code>import</code></dt><dd>Brings a module into your program so that you can use it.</dd></div>
+<div><dt><code>random.randint(a, b)</code></dt><dd>A random whole number from a to b. Both ends are included.</dd></div>
+<div><dt><code>random.random()</code></dt><dd>A random decimal from 0 up to, but not including, 1.</dd></div>
+<div><dt><code>random.uniform(a, b)</code></dt><dd>A random decimal between a and b.</dd></div>
+<div><dt><code>random.seed()</code></dt><dd>Sets the starting number, so that the same "random" numbers come again.</dd></div>
+<div><dt>pseudorandom</dt><dd>Numbers that look random, but come from a calculation.</dd></div>
+<div><dt><code>math.sqrt()</code></dt><dd>The square root of a number.</dd></div>
+<div><dt><code>math.pi</code></dt><dd>The number pi, 3.14159...</dd></div>
+<div><dt><code>math.floor()</code>, <code>math.ceil()</code></dt><dd>Round down, and round up, to a whole number.</dd></div>
+<div><dt>documentation</dt><dd>The official instructions for a language or a module.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>25 min</b> Lesson</li>
+<li><b>30 min</b> Practice</li>
+<li><b>10 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#A3" title="Use the help that is available: IDE help, tutorials and online documentation">A3.4</a>, <a href="outline.html#B2" title="Explain how the control structures of a program work: sequence, selection and repetition">B2.3</a>, <a href="outline.html#C3" title="Develop programs with ready-made modules and built-in functions">C3.5</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../../assets/course.en.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

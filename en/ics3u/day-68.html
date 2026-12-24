@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 68: Comprehensions: loops in one line</title>
+<meta name="description" content="Day 68: Comprehensions: loops in one line">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-root="../" data-base="../../" data-day="68" data-world="who">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 68</p>
+<h1>Comprehensions: loops in one line</h1>
+<p class="lore">The TARDIS gets there in one jump. A comprehension does a whole loop in one line.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Turn a building loop into a list comprehension</li>
+<li>Filter with a condition</li>
+<li>Build dictionaries the same way</li>
+</ul>
+</section>
+
+<h2>Warm-up</h2>
+<p>Write a loop that makes a new list where every number in <code>[1, 2, 3]</code> has gone up by 1. How many lines did you need?</p>
+<h2>List comprehensions</h2>
+<p>The pattern "make an empty list, loop, append" is so common that Python has a short form.</p>
+<pre class="py run">numbers = [1, 2, 3]
+
+longer = []
+for n in numbers:
+    longer.append(n + 1)
+
+shorter = [n + 1 for n in numbers]
+print(longer, shorter)
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">[2, 3, 4] [2, 3, 4]
+</pre>
+</details>
+<p>Read it as: <em>new item</em>, <strong>for</strong> each <em>item</em>, <strong>in</strong> <em>list</em>. Add an <code>if</code> to filter:</p>
+<pre class="py run">names = ["Alex", "Beth", "Caroline", "Dave", "Eleanor"]
+short_names = [name for name in names if len(name) &lt; 5]
+shouted = [name.upper() for name in names if len(name) &gt; 5]
+print(short_names)
+print(shouted)
+print([n * n for n in range(1, 6)])
+print([letter for letter in "Ottawa" if letter in "aeiouAEIOU"])
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">['Alex', 'Beth', 'Dave']
+['CAROLINE', 'ELEANOR']
+[1, 4, 9, 16, 25]
+['O', 'a', 'a']
+</pre>
+</details>
+<p>You can replace some code you already wrote:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reading names from a file, four lines</td>
+<td><code>names = [line.strip() for line in file]</code></td>
+</tr>
+<tr>
+<td>Counting tall people, four lines</td>
+<td><code>sum(1 for h in heights if h &gt; 170)</code></td>
+</tr>
+<tr>
+<td>Provinces still to learn</td>
+<td><code>[p for p in names if p not in found]</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Dictionary comprehensions</h2>
+<pre class="py run">import random
+names = ["Ali", "Bea", "Chen"]
+lengths = {name: len(name) for name in names}
+print(lengths)
+
+marks = {"Ali": 81, "Bea": 94, "Chen": 47}
+passed = {name: mark for name, mark in marks.items() if mark &gt;= 50}
+print(passed)
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">{'Ali': 3, 'Bea': 3, 'Chen': 4}
+{'Ali': 81, 'Bea': 94}
+</pre>
+</details>
+<div class="note">
+<p><strong>Short is not always better</strong></p>
+<p>If a comprehension does not fit on one line, or you have to read it twice, write the loop. People read code far more often than they write it.</p>
+</div>
+<h2>Practice</h2>
+<p><strong>1.</strong> From <code>[1, 1, 2, 3, 5, 8, 13, 21, 34, 55]</code>, make a list of the squares, then a list of only the even numbers.</p>
+<p><strong>2.</strong> <code>temps_c = {"Mon": 12, "Tue": 14, "Wed": -3, "Thu": 0, "Fri": 21}</code>. Make the same dictionary in Fahrenheit: F = C × 9/5 + 32.</p>
+<p><strong>3.</strong> From the sentence "What is the airspeed velocity of an unladen swallow", make a dictionary with each word and its number of letters.</p>
+<p><strong>4.</strong> Rewrite the Day 64 overlap program using comprehensions.</p>
+<div class="project">
+<h3>Today's project: spell it on the phone</h3>
+<p>Pilots and call centres use the NATO alphabet: Alfa, Bravo, Charlie. Ask for a word, and print a list of the code words for its letters.</p>
+</div>
+<pre class="file" data-name="nato.csv">letter,code
+A,Alfa
+B,Bravo
+C,Charlie
+D,Delta
+E,Echo
+F,Foxtrot
+G,Golf
+H,Hotel
+I,India
+J,Juliett
+K,Kilo
+L,Lima
+M,Mike
+N,November
+O,Oscar
+P,Papa
+Q,Quebec
+R,Romeo
+S,Sierra
+T,Tango
+U,Uniform
+V,Victor
+W,Whiskey
+X,X-ray
+Y,Yankee
+Z,Zulu
+</pre>
+<ol>
+<li>Read the file, and use a dictionary comprehension to make <code>{"A": "Alfa", "B": "Bravo", ...}</code>.</li>
+<li>Use a list comprehension to turn the word into code words.</li>
+<li>If the user types a digit or a space, catch the <code>KeyError</code>, explain, and ask again.</li>
+</ol>
+<h2>Exit ticket</h2>
+<p>Write one line that makes a list of all multiples of 7 under 100.</p>
+<details>
+<summary>What is the difference between square brackets and curly brackets in a comprehension?</summary>
+<p>Square brackets build a list. Curly brackets with key: value build a dictionary.</p>
+</details>
+<section class="quest">
+<h2>Side quest: Doctor Who</h2>
+<p>Start with <code>names = ["Rose", "Martha", "Donna", "Amy", "Clara", "Bill"]</code>. In one line each, make a list of the names in capital letters, and a list of the names that have exactly four letters.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>list comprehension</dt><dd>A list built in one line: <code>[n * 2 for n in numbers]</code>. Read it as "n times 2, for each n in numbers".</dd></div>
+<div><dt>comprehension with <code>if</code></dt><dd>Keeps only some elements: <code>[n for n in numbers if n &gt; 5]</code>.</dd></div>
+<div><dt>dictionary comprehension</dt><dd>The same idea with keys and values: <code>{name: len(name) for name in names}</code>.</dd></div>
+<div><dt><code>.upper()</code></dt><dd>A string method that gives a copy in capital letters.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>25 min</b> Lesson</li>
+<li><b>35 min</b> Practice</li>
+<li><b>5 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#B2" title="Explain algorithms that read or change the elements of a one-dimensional array">B2.2</a>, <a href="outline.html#B3" title="Apply rules for layout, comments and names so that a program can be maintained and documented">B3.6</a>, <a href="outline.html#C2" title="Design data-processing algorithms, such as validating input and working with the elements of an array">C2.2</a>, <a href="outline.html#C2" title="Design nested control structures, including a sentinel value that ends a loop">C2.3</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../../assets/course.en.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

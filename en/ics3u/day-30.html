@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 30: Dictionaries</title>
+<meta name="description" content="Day 30: Dictionaries">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Archivo+Narrow:wght@700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-root="../" data-base="../../" data-day="30" data-world="wars">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 30</p>
+<h1>Dictionaries</h1>
+<p class="lore">A protocol droid knows over six million forms of communication. It finds each one by name. That is a dictionary.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Store pairs of keys and values</li>
+<li>Add, change, look up and loop through entries</li>
+<li>Choose between a list and a dictionary</li>
+</ul>
+</section>
+<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+
+<h2>Warm-up</h2>
+<p>You keep phone numbers in two lists, <code>names</code> and <code>numbers</code>, in matching order. How would you find Bea's number? What could go wrong if you sort one of the lists?</p>
+<h2>Look things up by name</h2>
+<p>In a real dictionary, you look up a word and find its meaning. In Python, you look up a <strong>key</strong> and find its <strong>value</strong>.</p>
+<pre class="py run">phone = {
+    "Ali": "555-0142",
+    "Bea": "555-0187",
+    "Chen": "555-0110",
+}
+print(phone["Bea"])
+phone["Dana"] = "555-0165"      # add a new entry
+phone["Ali"] = "555-0199"       # change an entry
+del phone["Chen"]               # remove an entry
+print(phone)
+print(len(phone))
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">555-0187
+{'Ali': '555-0199', 'Bea': '555-0187', 'Dana': '555-0165'}
+3
+</pre>
+</details>
+<p>Adding and changing look the same. If the key is new, it is added. If it exists, the value is replaced. A dictionary can never have two copies of one key.</p>
+<p>A key that is not there causes a <strong>KeyError</strong>. Check first, or use <code>.get()</code>, which gives <code>None</code> or a default you choose:</p>
+<pre class="py run">stock = {"apples": 12, "pears": 0}
+if "plums" in stock:
+    print(stock["plums"])
+else:
+    print("We do not sell plums")
+print(stock.get("plums", 0))
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">We do not sell plums
+0
+</pre>
+</details>
+<h2>Looping</h2>
+<pre class="py run">marks = {"Ali": 81, "Bea": 94, "Chen": 67}
+for name in marks:
+    print(name, marks[name])
+
+for name, mark in marks.items():
+    if mark &gt;= 80:
+        print(f"{name} is on the honour roll")
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">Ali 81
+Bea 94
+Chen 67
+Ali is on the honour roll
+Bea is on the honour roll
+</pre>
+</details>
+<p>A simple loop gives you the <strong>keys</strong>. <code>.items()</code> gives both.</p>
+<h2>List or dictionary?</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Use a list when</th>
+<th>Use a dictionary when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Order matters</td>
+<td>You look things up by a label</td>
+</tr>
+<tr>
+<td>You need position 0, 1, 2</td>
+<td>Each item has a name</td>
+</tr>
+<tr>
+<td>Example: a queue of songs</td>
+<td>Example: a price list</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Practice</h2>
+<p><strong>1. Levels.</strong> Start with <code>scores = {"Hana": 81, "Raj": 78, "Theo": 99, "Zoe": 64}</code>. Make a <strong>new</strong> dictionary with the same names and the words "Level 4" (80 and up), "Level 3" (70 to 79) or "Level 2" (60 to 69).</p>
+<p><strong>2. Translator.</strong> Make a dictionary with ten English words and their translations in a language you know or are learning. Ask for words until the user types "quit". If the word is missing, offer to add it.</p>
+<p><strong>3. Letter counter.</strong> Ask for a sentence. Count how many times each letter appears.</p>
+<details>
+<summary>Hint</summary>
+<p>For each letter, if it is already a key, add 1 to its value. If not, set it to 1. Or in one line: <code>counts[letter] = counts.get(letter, 0) + 1</code>.</p>
+</details>
+<p><strong>4. Highest value.</strong> Print the name of the student with the highest mark, without <code>max()</code>. It is the Day 20 pattern again.</p>
+<h2>Exit ticket</h2>
+<p>Give one thing from your own life that fits a list, and one that fits a dictionary. What are the keys?</p>
+<details>
+<summary>Can a list be a value in a dictionary?</summary>
+<p>Yes. A value can be anything, even another dictionary. You will use that tomorrow.</p>
+</details>
+<section class="quest">
+<h2>Side quest: Star Wars</h2>
+<p>Make a dictionary of droids and their jobs, such as R2-D2 for astromech and C-3PO for protocol. Ask for a droid's name and print its job. If the name is missing, print "These are not the droids you are looking for."</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>dictionary</dt><dd>Pairs of keys and values inside <code>{ }</code>. You look a value up by its key, not by a number.</dd></div>
+<div><dt>key</dt><dd>The name you look up, such as <code>"Chen"</code>.</dd></div>
+<div><dt>value</dt><dd>What is stored under a key, such as a phone number.</dd></div>
+<div><dt><code>phone["Chen"]</code></dt><dd>The value stored under the key <code>"Chen"</code>. With <code>=</code> after it, it adds or changes that value.</dd></div>
+<div><dt><code>.get(key)</code></dt><dd>Looks a key up without crashing. It gives <code>None</code>, or a default that you choose, when the key is missing.</dd></div>
+<div><dt><code>del</code></dt><dd>Removes an entry: <code>del phone["Chen"]</code>.</dd></div>
+<div><dt><code>in</code> with a dictionary</dt><dd>Asks whether a key is there.</dd></div>
+<div><dt><code>.items()</code></dt><dd>Gives each key with its value, for a loop: <code>for name, number in phone.items():</code>.</dd></div>
+<div><dt>KeyError</dt><dd>The error for a key that is not in the dictionary.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>25 min</b> Lesson</li>
+<li><b>30 min</b> Practice</li>
+<li><b>10 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#B1" title="Describe the primitive data types of a programming language">B1.1</a>, <a href="outline.html#B1" title="Define literal value, constant and variable">B1.3</a>, <a href="outline.html#B1" title="Apply the basic syntax rules: declaring variables, using operators, calling functions">B1.6</a>, <a href="outline.html#B1" title="Write expressions that use Boolean, comparison and arithmetic operators">B1.7</a>, <a href="outline.html#B3" title="Interpret the error messages given by development and run-time tools">B3.2</a>, <a href="outline.html#C2" title="Design data-processing algorithms, such as validating input and working with the elements of an array">C2.2</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../../assets/course.en.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

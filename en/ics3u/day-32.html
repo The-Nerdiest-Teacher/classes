@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 32: Functions that give back an answer</title>
+<meta name="description" content="Day 32: Functions that give back an answer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Archivo+Narrow:wght@700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-root="../" data-base="../../" data-day="32" data-world="wars">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 32</p>
+<h1>Functions that give back an answer</h1>
+<p class="lore">Send out a probe droid, and it reports back. A function that returns a value does the same.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Return a value from a function and use it</li>
+<li>Explain the difference between print and return</li>
+<li>Document a function with a docstring</li>
+</ul>
+</section>
+<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+
+<h2>Warm-up</h2>
+<p>You ask a friend to work out a tip. One friend shouts the answer across the room. The other hands you a note. Which one can you use in your next calculation, without copying it down?</p>
+<h2>return</h2>
+<p><code>print()</code> shouts. <code>return</code> hands the value back to the line that called the function.</p>
+<pre class="py run">def with_tax(price):
+    return price * 1.13
+
+shoes = with_tax(80)
+hat = with_tax(20)
+print(f"{shoes + hat:.2f}")
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">113.00
+</pre>
+</details>
+<p>You have used returned values for weeks: <code>len()</code>, <code>input()</code> and <code>random.randint()</code> all return something.</p>
+<p>What happens if you forget <code>return</code>?</p>
+<pre class="py run">def add(a, b):
+    print(a + b)
+
+result = add(2, 3)
+print(result)
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">5
+None
+</pre>
+</details>
+<p>A function without <code>return</code> gives back <code>None</code>, Python's word for "nothing".</p>
+<h2>return ends the function</h2>
+<pre class="py run">def letter_grade(mark):
+    if mark &gt; 100 or mark &lt; 0:
+        return "Not a valid mark"
+    if mark &gt;= 80:
+        return "A"
+    if mark &gt;= 70:
+        return "B"
+    return "C or below"
+
+print(letter_grade(85))
+print(letter_grade(140))
+print(letter_grade(12))
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">A
+Not a valid mark
+C or below
+</pre>
+</details>
+<p>As soon as Python reaches a <code>return</code>, it leaves the function. That is why plain <code>if</code>s are enough here.</p>
+<h2>Docstrings</h2>
+<p>A string on the first line of a function explains it. PyCharm shows it when you hover over the name, and so does <code>help()</code>.</p>
+<pre class="py run">def hypotenuse(a, b):
+    """Return the longest side of a right triangle with short sides a and b."""
+    return (a ** 2 + b ** 2) ** 0.5
+
+help(hypotenuse)
+print(hypotenuse(5, 12))
+</pre>
+<p>Write what the function gives back, not how it works inside.</p>
+<h2>Practice</h2>
+<p>Write each function with a docstring, and test it at least three times.</p>
+<p><strong>1.</strong> <code>format_name(first, last)</code> returns the name with capitals: <code>format_name("aNNa", "LEE")</code> gives <code>"Anna Lee"</code>. Look up <code>.title()</code>. If either name is empty, return <code>"Please enter both names"</code>.</p>
+<p><strong>2.</strong> <code>is_leap(year)</code> returns <code>True</code> or <code>False</code>.</p>
+<p><strong>3.</strong> <code>days_in_month(year, month)</code> returns the number of days. Use your <code>is_leap()</code> and a list of month lengths. <code>days_in_month(2024, 2)</code> gives 29.</p>
+<p><strong>4.</strong> <code>biggest(numbers)</code> returns the largest number in a list, without <code>max()</code>.</p>
+<p><strong>5.</strong> <code>is_palindrome(text)</code> returns <code>True</code> if the text reads the same backward. "Never odd or even" counts, so ignore spaces and capitals.</p>
+<pre class="py run" data-name="Your functions">def is_leap(year):
+    """Return True if year is a leap year."""
+
+print(is_leap(2024), is_leap(1900), is_leap(2000))
+</pre>
+<h2>Exit ticket</h2>
+<p>Which of these should print, and which should return? <code>show_menu</code>, <code>calculate_average</code>, <code>is_valid_password</code>, <code>draw_board</code></p>
+<details>
+<summary>Can a function have more than one return?</summary>
+<p>Yes, but only one of them runs in a single call, because the first one reached ends the function.</p>
+</details>
+<section class="quest">
+<h2>Side quest: Star Wars</h2>
+<p>Write a function <code>force_level(count)</code> that returns "Jedi" when the count is 7000 or more, and "not yet" otherwise. Print the result for 20000, and for a number that you choose.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt><code>return</code></dt><dd>Sends a value back to the line that called the function, and ends the function.</dd></div>
+<div><dt>return value</dt><dd>The value that a function sends back. You can store it, print it or use it in a calculation.</dd></div>
+<div><dt><code>None</code></dt><dd>Python's word for "nothing". A function with no <code>return</code> gives <code>None</code>.</dd></div>
+<div><dt>docstring</dt><dd>A string in triple quotation marks on the first line of a function. It says what the function does.</dd></div>
+<div><dt><code>help()</code></dt><dd>A function that shows the docstring of another function.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>25 min</b> Lesson</li>
+<li><b>30 min</b> Practice</li>
+<li><b>10 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#B1" title="Define the scope and lifetime of variables">B1.4</a>, <a href="outline.html#B1" title="Describe different kinds of functions: with or without parameters, with or without a return value, recursive">B1.5</a>, <a href="outline.html#B3" title="Apply rules for layout, comments and names so that a program can be maintained and documented">B3.6</a>, <a href="outline.html#C2" title="Design algorithms for mathematical problems, such as the hypotenuse or prime numbers">C2.1</a>, <a href="outline.html#C3" title="Design functions that meet given needs">C3.1</a>, <a href="outline.html#C3" title="Apply modularity: functions that avoid repeated code, classes, and code split into files">C3.3</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../../assets/course.en.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

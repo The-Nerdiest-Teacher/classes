@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 33: Build a calculator</title>
+<meta name="description" content="Day 33: Build a calculator">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Archivo+Narrow:wght@700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-root="../" data-base="../../" data-day="33" data-world="wars">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 33</p>
+<h1>Build a calculator</h1>
+<p class="lore">Never tell a pilot the odds. But if somebody asks, your calculator had better get them right.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Store functions in a dictionary</li>
+<li>Reuse a result in the next step</li>
+<li>Prevent division by zero</li>
+</ul>
+</section>
+<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+
+<h2>Warm-up</h2>
+<p>Predict what this prints:</p>
+<pre class="py run">def double(n):
+    return n * 2
+
+print(double(double(3)) + double(1))
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">14
+</pre>
+</details>
+<h2>Functions are values too</h2>
+<p>The name of a function, without brackets, is the function itself. You can store it, just like a number.</p>
+<pre class="py run">def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+
+operations = {"+": add, "-": subtract}
+chosen = operations["-"]
+print(chosen(10, 4))
+print(operations["+"](10, 4))
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">6
+14
+</pre>
+</details>
+<p>Now the program does not need a chain of <code>if</code> and <code>elif</code>. To support a new symbol, you add one entry to the dictionary.</p>
+<div class="project">
+<h3>Today's project: calculator</h3>
+<p>Your calculator keeps going with its last answer, like a real one.</p>
+</div>
+<pre class="out">What is the first number? 8
++  -  *  /
+Pick an operation: *
+What is the next number? 3
+8.0 * 3.0 = 24.0
+Type y to continue with 24.0, or n to start again: y
+Pick an operation: /
+What is the next number? 5
+24.0 / 5.0 = 4.8
+</pre>
+<p>Steps:</p>
+<ol>
+<li>Write the four functions. Each <strong>returns</strong> its answer.</li>
+<li>Put them in the <code>operations</code> dictionary.</li>
+<li>Ask for the first number. Print the symbols with a <code>for</code> loop over the dictionary.</li>
+<li>Ask for the operation and the next number, then calculate and print.</li>
+<li>Use a loop, so that "y" makes the answer the new first number.</li>
+<li>On "n", start again from the beginning.</li>
+</ol>
+<p><strong>Must handle:</strong></p>
+<ul>
+<li>a symbol that is not in the dictionary: ask again</li>
+<li>division by zero: show a message, and keep the old number</li>
+</ul>
+<p><strong>Level up:</strong> add <code>**</code> and <code>%</code>, a square root that needs only one number, or a history list that prints when the user types "h".</p>
+<pre class="py run" data-name="Calculator">def add(a, b):
+    """Return the sum of a and b."""
+    return a + b
+
+operations = {
+    "+": add,
+}
+
+first = float(input("What is the first number? "))
+</pre>
+<h2>Exit ticket</h2>
+<p>Your partner's calculator prints <code>None</code> after each answer. What did they do?</p>
+<details>
+<summary>Why return the answer from add(), not print it there?</summary>
+<p>The calculator needs the answer for the next step. A printed value is on the screen, but the program cannot use it again.</p>
+</details>
+<section class="quest">
+<h2>Side quest: Star Wars</h2>
+<p>Add a "hyperdrive" operation to your calculator. Given a distance in light years and a speed in light years per hour, it returns the travel time in hours.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>function as a value</dt><dd>Without brackets, a function's name means the function itself. It can be stored in a variable or a dictionary, and called later.</dd></div>
+<div><dt><code>operations["+"]</code></dt><dd>Looks up a function in a dictionary. Adding brackets after it calls that function.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>15 min</b> Lesson</li>
+<li><b>40 min</b> Project</li>
+<li><b>10 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#B1" title="Define the scope and lifetime of variables">B1.4</a>, <a href="outline.html#B1" title="Describe different kinds of functions: with or without parameters, with or without a return value, recursive">B1.5</a>, <a href="outline.html#B1" title="Write expressions that use Boolean, comparison and arithmetic operators">B1.7</a>, <a href="outline.html#C2" title="Design algorithms that handle exceptions, such as division by zero">C2.4</a>, <a href="outline.html#C3" title="Design functions that meet given needs">C3.1</a>, <a href="outline.html#C3" title="Apply modularity: functions that avoid repeated code, classes, and code split into files">C3.3</a>, <a href="outline.html#C3" title="Design user-friendly interfaces: console, web page or graphical">C3.4</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../../assets/course.en.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

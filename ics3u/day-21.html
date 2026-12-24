@@ -1,150 +1,159 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 21: range, nested loops and a password maker</title>
-<meta name="description" content="Day 21: range, nested loops and a password maker">
+<title>Jour 21 : range, les boucles imbriquées et un générateur de mots de passe</title>
+<meta name="description" content="Jour 21 : range, les boucles imbriquées et un générateur de mots de passe">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Cinzel:wght@700&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body data-root="../" data-day="21" data-world="rings">
+<body data-root="../" data-base="../" data-day="21" data-world="rings">
 <header class="page-head"><div class="wrap">
-<p id="crumb">Day 21</p>
-<h1>range, nested loops and a password maker</h1>
-<p class="lore">The beacons are lit. One fire after another, in order, from mountain to mountain: that is a loop with range().</p>
+<p id="crumb">Jour 21</p>
+<h1>range, les boucles imbriquées et un générateur de mots de passe</h1>
+<p class="lore">Les feux d'alarme sont allumés. Un feu après l'autre, en ordre, de montagne en montagne : c'est une boucle avec range().</p>
 </div></header>
 
 <main class="wrap lesson">
 <article>
 <section class="goals">
-<h2>By the end of this period</h2>
+<h2>À la fin de cette période</h2>
 <ul>
-<li>Loop a set number of times with range()</li>
-<li>Put a loop inside a loop</li>
-<li>Build a password generator</li>
+<li>Répéter un nombre précis de fois avec range()</li>
+<li>Placer une boucle à l'intérieur d'une boucle</li>
+<li>Construire un générateur de mots de passe</li>
 </ul>
 </section>
-<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+<p class="no-ai"><strong>Pas d'IA dans cette unité.</strong> Écris chaque ligne toi-même : pas de ChatGPT, de Copilot, de Gemini ni d'aucun autre outil d'IA, en classe comme à la maison. Tu es ici pour développer une habileté, et personne ne peut la développer à ta place. <a href="outline.html#ai">Pourquoi?</a></p>
 
-<h2>Warm-up</h2>
-<p>Young Carl Gauss was told to add every whole number from 1 to 100, and answered in seconds. How? Today your computer will do it the slow way, and still beat him.</p>
+<h2>Mise en train</h2>
+<p>On a demandé au jeune Carl Gauss d'additionner tous les entiers de 1 à 100, et il a répondu en quelques secondes. Comment? Aujourd'hui, ton ordinateur le fera de la façon lente, et le battra quand même.</p>
 <h2>range()</h2>
-<pre class="py run">for number in range(1, 6):
-    print(number, end=" ")
+<pre class="py run">for nombre in range(1, 6):
+    print(nombre, end=" ")
 print()
-for number in range(0, 20, 5):
-    print(number, end=" ")
+for nombre in range(0, 20, 5):
+    print(nombre, end=" ")
 print()
-for number in range(3, 0, -1):
-    print(number, end=" ")
-print("Lift off!")
+for nombre in range(3, 0, -1):
+    print(nombre, end=" ")
+print("Feux d'artifice!")
 </pre>
-<details class="result"><summary>Show the output</summary>
+<details class="result"><summary>Afficher la sortie</summary>
 <pre class="out">1 2 3 4 5 
 0 5 10 15 
-3 2 1 Lift off!
+3 2 1 Feux d'artifice!
 </pre>
 </details>
-<p><code>range()</code> is a function that makes a run of whole numbers for a <code>for</code> loop to walk through. <code>range(start, stop, step)</code> <strong>stops before</strong> the stop value. With one number, <code>range(5)</code> gives 0, 1, 2, 3, 4, which is five trips and matches the indexes of a five-item list.</p>
+<p><code>range()</code> est une fonction qui fabrique une suite d'entiers qu'une boucle <code>for</code> peut parcourir. En anglais, <em>range</em> veut dire « intervalle ». <code>range(début, fin, pas)</code> <strong>s'arrête avant</strong> la valeur de fin. Avec un seul nombre, <code>range(5)</code> donne 0, 1, 2, 3, 4 : cela fait cinq tours, et ce sont les indices d'une liste de cinq éléments.</p>
 <pre class="py run">total = 0
-for number in range(1, 101):
-    total += number
+for nombre in range(1, 101):
+    total += nombre
 print(total)
 </pre>
-<details class="result"><summary>Show the output</summary>
+<details class="result"><summary>Afficher la sortie</summary>
 <pre class="out">5050
 </pre>
 </details>
-<p>Normally <code>print()</code> finishes by moving to a new line. Writing <code>end=" "</code> inside the brackets tells it to finish with a space, so the next <code>print()</code> carries on along the same line. An empty <code>print()</code> then ends the line.</p>
-<h2>Loops inside loops</h2>
-<p>The inner loop runs completely for each trip of the outer loop.</p>
-<pre class="py run">for row in range(1, 4):
-    for column in range(1, 6):
-        print(f"{row * column:4}", end="")
+<p>Normalement, <code>print()</code> termine en passant à une nouvelle ligne. Écrire <code>end=" "</code> entre les parenthèses lui dit de terminer plutôt par un espace, pour que le <code>print()</code> suivant continue sur la même ligne. (<em>End</em> veut dire « fin ».) Un <code>print()</code> vide termine ensuite la ligne.</p>
+<h2>Des boucles dans des boucles</h2>
+<p>La boucle intérieure s'exécute au complet à chaque tour de la boucle extérieure. On dit que les boucles sont <strong>imbriquées</strong>.</p>
+<pre class="py run">for rangee in range(1, 4):
+    for colonne in range(1, 6):
+        print(f"{rangee * colonne:4}", end="")
     print()
 </pre>
-<details class="result"><summary>Show the output</summary>
+<details class="result"><summary>Afficher la sortie</summary>
 <pre class="out">   1   2   3   4   5
    2   4   6   8  10
    3   6   9  12  15
 </pre>
 </details>
-<p>How many times does the inside line run? 3 × 5 = 15.</p>
-<p>In <code>{row * column:4}</code>, the <code>:4</code> means "make this at least 4 characters wide". That is what lines the columns up.</p>
-<h2>Practice</h2>
-<p><strong>1.</strong> Print the even numbers from 2 to 100 and their total.</p>
-<p><strong>2. FizzBuzz.</strong> A famous interview question. Print 1 to 100, but for multiples of 3 print "Fizz", for multiples of 5 print "Buzz", and for multiples of both print "FizzBuzz". Which case must you check first?</p>
-<p><strong>3.</strong> Ask for a height, and print a triangle of stars.</p>
+<p>Combien de fois la ligne intérieure s'exécute-t-elle? 3 × 5 = 15.</p>
+<p>Dans <code>{rangee * colonne:4}</code>, le <code>:4</code> veut dire « donne à cette valeur une largeur d'au moins 4 caractères ». C'est ce qui aligne les colonnes.</p>
+<h2>Exercices</h2>
+<p><strong>1.</strong> Bilbon numérote ses invitations avec des nombres pairs seulement. Affiche les nombres pairs de 2 à 100, et leur total.</p>
+<p><strong>2. FizzBuzz, à la mode de la Terre du Milieu.</strong> FizzBuzz est une question célèbre des entrevues d'embauche. Affiche les nombres de 1 à 100. Pour les multiples de 3, affiche plutôt « Elfe ». Pour les multiples de 5, affiche « Nain ». Pour les multiples des deux, affiche « ElfeNain ». Quel cas faut-il vérifier en premier?</p>
+<p><strong>3. La Montagne Solitaire.</strong> Demande une hauteur, et affiche un versant de la montagne en étoiles.</p>
 <pre class="out">*
 **
 ***
 ****
 </pre>
-<p><strong>4.</strong> Ask for a number and print whether it is <strong>prime</strong>. A prime has no divisors except 1 and itself.</p>
+<p><strong>4.</strong> Les nains disent que les nombres premiers portent chance. Demande un nombre et affiche s'il est <strong>premier</strong>. Un nombre premier n'a aucun diviseur, sauf 1 et lui-même.</p>
 <details>
-<summary>Hint</summary>
-<p>Try dividing by every number from 2 up to the number minus 1. Count how many divide evenly. If the count is 0, it is prime.</p>
+<summary>Indice</summary>
+<p>Essaie de diviser par chaque nombre, de 2 jusqu'au nombre moins 1. Compte combien de divisions tombent juste. Si le compte est 0, le nombre est premier.</p>
 </details>
 <div class="project">
-<h3>Today's project: password maker</h3>
-<p>Ask how many letters, digits and symbols the user wants. Then build a random password from them.</p>
+<h3>Projet du jour : un générateur de mots de passe pour les portes de la Moria</h3>
+<p>L'ancien mot de passe des portes de la Moria était beaucoup trop facile à deviner. Fais mieux. Demande combien de lettres, de chiffres et de symboles on veut. Construis ensuite un mot de passe au hasard avec ces caractères.</p>
 </div>
-<p><strong>Version 1:</strong> pick the letters first, then digits, then symbols, giving something like <code>kTqP83!&amp;</code>.</p>
-<p><strong>Version 2:</strong> mix up the order, giving something like <code>8k&amp;TP!3q</code>. Put the characters in a list, then use <code>random.shuffle(my_list)</code>.</p>
-<pre class="py run" data-name="Password maker">import random
-LETTERS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
-DIGITS = "0123456789"
-SYMBOLS = "!#$%&amp;()*+"
+<p><strong>Version 1 :</strong> choisis d'abord les lettres, puis les chiffres, puis les symboles. Tu obtiens quelque chose comme <code>kTqP83!&amp;</code>.</p>
+<p><strong>Version 2 :</strong> mélange l'ordre, pour obtenir quelque chose comme <code>8k&amp;TP!3q</code>. Place les caractères dans une liste, puis utilise <code>random.shuffle(ma_liste)</code>. (<em>Shuffle</em> veut dire « mélanger ».)</p>
+<pre class="py run" data-name="Générateur de mots de passe">import random
+LETTRES = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+CHIFFRES = "0123456789"
+SYMBOLES = "!#$%&amp;()*+"
 
-letter_count = int(input("How many letters? "))
+nombre_lettres = int(input("Combien de lettres? "))
 </pre>
 <div class="note">
-<p><strong>Good to know</strong></p>
-<p>Day 18's documentation said not to use <code>random</code> for real security. In a real password program, use <code>secrets.choice()</code>, which works the same way.</p>
+<p><strong>Bon à savoir</strong></p>
+<p>La documentation du jour 18 disait de ne pas utiliser <code>random</code> pour la vraie sécurité. Dans un vrai programme de mots de passe, utilise <code>secrets.choice()</code>, qui fonctionne de la même façon.</p>
 </div>
-<h2>Exit ticket</h2>
-<p>What does <code>for i in range(2, 10, 3): print(i)</code> print?</p>
+<h2>Billet de sortie</h2>
+<p>Qu'affiche <code>for i in range(2, 10, 3): print(i)</code>?</p>
 <details>
-<summary>How do you loop over both the index and the value of a list?</summary>
-<p>Use <code>for i in range(len(items)):</code> and then <code>items[i]</code>. Python also has a shortcut, <code>for i, item in enumerate(items):</code>.</p>
+<summary>Comment parcourt-on à la fois l'indice et la valeur d'une liste?</summary>
+<p>Avec <code>for i in range(len(elements)):</code>, puis <code>elements[i]</code>. Python a aussi un raccourci : <code>for i, element in enumerate(elements):</code>.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Ton générateur de mots de passe pour les portes de la Moria.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-21"># Jour 21 : range, les boucles imbriquées et un générateur de mots de passe
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="quest">
-<h2>Side quest: The Lord of the Rings</h2>
-<p>Light the seven beacons of Gondor. Use <code>range()</code> to print "Beacon 1 is lit!" up to 7, and then "Rohan will answer." For more, print a mountain of <code>^</code> characters with a nested loop: one on the first row, two on the second, up to five.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<h2>Quête secondaire : Le Seigneur des anneaux</h2>
+<p>Allume les sept feux d'alarme du Gondor. Sers-toi de <code>range()</code> pour afficher « Le feu 1 est allumé! » jusqu'à 7, puis « Le Rohan répondra. » Pour aller plus loin, affiche une montagne de caractères <code>^</code> avec une boucle imbriquée : un sur la première rangée, deux sur la deuxième, jusqu'à cinq.</p>
+<p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
-<h2>New today</h2>
+<h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt><code>range(5)</code></dt><dd>The numbers 0, 1, 2, 3, 4. It stops before 5.</dd></div>
-<div><dt><code>range(1, 6)</code></dt><dd>The numbers 1 to 5. It starts at the first number, and stops before the second.</dd></div>
-<div><dt><code>range(0, 20, 5)</code></dt><dd>Counts in steps: 0, 5, 10, 15. A step of -1 counts down.</dd></div>
-<div><dt><code>end=" "</code></dt><dd>Tells <code>print()</code> to finish with a space, not a new line, so the next <code>print()</code> continues on the same line.</dd></div>
-<div><dt>nested loop</dt><dd>A loop inside a loop. The inner loop runs completely on every trip of the outer loop.</dd></div>
-<div><dt><code>{value:4}</code></dt><dd>Inside an f-string, makes the value at least 4 characters wide, which lines up columns.</dd></div>
+<div><dt><code>range(5)</code></dt><dd>Les nombres 0, 1, 2, 3, 4. Il s'arrête avant 5.</dd></div>
+<div><dt><code>range(1, 6)</code></dt><dd>Les nombres de 1 à 5. Il commence au premier nombre, et s'arrête avant le deuxième.</dd></div>
+<div><dt><code>range(0, 20, 5)</code></dt><dd>Compte par bonds : 0, 5, 10, 15. Un pas de -1 compte à rebours.</dd></div>
+<div><dt><code>end=" "</code></dt><dd>Dit à <code>print()</code> de terminer par un espace, et non par une nouvelle ligne, pour que le <code>print()</code> suivant continue sur la même ligne.</dd></div>
+<div><dt>boucle imbriquée</dt><dd>Une boucle dans une boucle. La boucle intérieure s'exécute au complet à chaque tour de la boucle extérieure.</dd></div>
+<div><dt><code>{valeur:4}</code></dt><dd>Dans une f-string, donne à la valeur une largeur d'au moins 4 caractères, ce qui aligne les colonnes.</dd></div>
 </dl>
 </section>
 </article>
 
 <aside>
 <section>
-<h2>Today's 75 minutes</h2>
+<h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>25 min</b> Lesson</li>
-<li><b>30 min</b> Project</li>
-<li><b>10 min</b> Exit ticket</li>
+<li><b>10 min</b> Mise en train</li>
+<li><b>25 min</b> Leçon</li>
+<li><b>30 min</b> Projet</li>
+<li><b>10 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#A1">A1.6</a>, <a href="outline.html#A2">A2.2</a>, <a href="outline.html#A2">A2.3</a>, <a href="outline.html#A3">A3.1</a>, <a href="outline.html#B3">B3.2</a></p>
+<p><a href="outline.html#B2" title="Expliquer des algorithmes qui permettent de lire ou de modifier les éléments d&#x27;un tableau à une dimension">B2.2</a>, <a href="outline.html#B2" title="Expliquer le fonctionnement des structures de contrôle (séquentielle, décisionnelle et itérative) d&#x27;un programme">B2.3</a>, <a href="outline.html#C2" title="Concevoir des algorithmes qui répondent à des problèmes mathématiques donnés (hypoténuse, nombres premiers)">C2.1</a>, <a href="outline.html#C2" title="Concevoir des algorithmes de traitement des données (validation des données entrées, manipulation des éléments d&#x27;un tableau)">C2.2</a>, <a href="outline.html#C2" title="Concevoir des imbrications de structures de contrôle (structures décisionnelles imbriquées, valeur sentinelle dans une structure itérative)">C2.3</a>, <a href="outline.html#C3" title="Développer des programmes en utilisant des modules préalablement conçus et des fonctions prédéfinies">C3.5</a></p>
 </section>
 </aside>
 </main>
 
-<script src="../assets/course.js"></script>
+<script src="../assets/course.fr.js"></script>
 <script src="../assets/site.js"></script>
 </body>
 </html>

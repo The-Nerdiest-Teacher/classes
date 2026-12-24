@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 37: Classic algorithms</title>
+<meta name="description" content="Day 37: Classic algorithms">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Archivo+Narrow:wght@700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-root="../" data-base="../../" data-day="37" data-world="wars">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 37</p>
+<h1>Classic algorithms</h1>
+<p class="lore">The Jedi Archives hold every star system. Finding one quickly is a matter of choosing the right algorithm.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Search a list with linear search</li>
+<li>Insert into a sorted list and delete from the middle</li>
+<li>Compare two algorithms by counting steps</li>
+</ul>
+</section>
+<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+
+<h2>Warm-up: sort yourselves</h2>
+<p>Eight volunteers line up by birthday, with no talking. Everyone else writes down the method the group seemed to use. Then a ninth person joins. How do they find their place?</p>
+<h2>Linear search</h2>
+<p>Check each item in turn until you find it, or run out.</p>
+<pre class="py run">def linear_search(items, target):
+    """Return the index of target, or -1 if it is not in items."""
+    for i in range(len(items)):
+        if items[i] == target:
+            return i
+    return -1
+
+animals = ["lynx", "moose", "otter", "wolf"]
+print(linear_search(animals, "otter"))
+print(linear_search(animals, "zebra"))
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">2
+-1
+</pre>
+</details>
+<p>Python's <code>in</code> and <code>.index()</code> do this for you. Now you know what they cost: in a list of a million items, up to a million checks. If the list is <strong>sorted</strong>, the halving trick from Day 34 needs about 20.</p>
+<h2>Insert into a sorted list</h2>
+<p>Find the first item that is bigger, and put the new item in front of it.</p>
+<pre class="py run">def insert_sorted(items, new):
+    """Put new into a sorted list so that it stays sorted."""
+    position = 0
+    while position &lt; len(items) and items[position] &lt; new:
+        position += 1
+    items.append(None)                          # make one more space
+    for i in range(len(items) - 1, position, -1):
+        items[i] = items[i - 1]                 # shift to the right
+    items[position] = new
+
+scores = [12, 25, 31, 48]
+insert_sorted(scores, 30)
+print(scores)
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">[12, 25, 30, 31, 48]
+</pre>
+</details>
+<p>Trace it: why does the shifting go from the right end to the left? What would happen if it went the other way?</p>
+<p><code>items.insert(position, new)</code> does the shift for you. In many languages you have to do it yourself.</p>
+<h2>Delete from the middle</h2>
+<pre class="py run">def delete_at(items, position):
+    """Remove the item at position by shifting the rest to the left."""
+    for i in range(position, len(items) - 1):
+        items[i] = items[i + 1]
+    items.pop()
+
+queue = ["Ali", "Bea", "Chen", "Dana"]
+delete_at(queue, 1)
+print(queue)
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">['Ali', 'Chen', 'Dana']
+</pre>
+</details>
+<h2>Practice</h2>
+<p><strong>1.</strong> Write <code>count_matches(items, target)</code>, which returns how many times the target appears.</p>
+<p><strong>2.</strong> Write <code>find_all(items, target)</code>, which returns a list of <strong>every</strong> index where it appears.</p>
+<p><strong>3.</strong> Write <code>insertion_sort(items)</code>. Start with an empty list and insert each item with <code>insert_sorted</code>. You have built a sorting algorithm.</p>
+<p><strong>4. Better primes.</strong> Your prime checker tries every divisor up to n − 1. It is enough to stop at the square root of n. Explain why, using 36. Then write both versions, count the number of divisions, and compare them for 9973.</p>
+<p><strong>5. Reverse</strong> a list in place, by swapping the ends and moving toward the middle. Do not use <code>reverse()</code> or slicing.</p>
+<p><strong>6. Race.</strong> This program times linear search and binary search. Run it, then multiply the size by 10. What happens to each time?</p>
+<pre class="py run" data-name="Search race">import time
+
+def linear_search(items, target):
+    for i in range(len(items)):
+        if items[i] == target:
+            return i
+    return -1
+
+def binary_search(items, target):
+    low, high = 0, len(items) - 1
+    while low &lt;= high:
+        middle = (low + high) // 2
+        if items[middle] == target:
+            return middle
+        if items[middle] &lt; target:
+            low = middle + 1
+        else:
+            high = middle - 1
+    return -1
+
+SIZE = 200_000
+numbers = list(range(SIZE))
+for search in [linear_search, binary_search]:
+    start = time.time()
+    for repeat in range(20):
+        search(numbers, SIZE - 1)
+    print(search.__name__, f"{time.time() - start:.4f} seconds")
+</pre>
+<h2>Exit ticket</h2>
+<p>Your phone has 1,000 contacts in alphabetical order. At most how many checks does linear search need? Binary search? Show how you know.</p>
+<details>
+<summary>Why return -1 when nothing is found, and not 0?</summary>
+<p>0 is a real index, so it would look as if the first item matched. In Python -1 is also a real index (the last item), so always check the result before you use it.</p>
+</details>
+<section class="quest">
+<h2>Side quest: Star Wars</h2>
+<p>Start with <code>planets = ["Tatooine", "Hoth", "Endor", "Naboo", "Dagobah"]</code>. Write a linear search that reports the index of a planet, or says "It is not in the archives" when it is missing. Test it with Kamino.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>linear search</dt><dd>Checking every element in order until you find the one you want.</dd></div>
+<div><dt>sorted</dt><dd>In order, from smallest to largest or from A to Z. A sorted list can be searched much faster.</dd></div>
+<div><dt>insertion</dt><dd>Putting a new element into a list at the right place, and moving the later ones along.</dd></div>
+<div><dt>deletion</dt><dd>Removing an element from a list, and closing the gap.</dd></div>
+<div><dt><code>list()</code></dt><dd>A function that makes a new list, for example a copy of another list.</dd></div>
+<div><dt><code>import time</code></dt><dd>Brings in the time module.</dd></div>
+<div><dt><code>time.time()</code></dt><dd>The time now, in seconds. Call it before and after some code and subtract, to see how long the code took.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up: sort yourselves</li>
+<li><b>25 min</b> Lesson</li>
+<li><b>30 min</b> Practice</li>
+<li><b>10 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#B2" title="Explain algorithms that read or change the elements of a one-dimensional array">B2.2</a>, <a href="outline.html#C1" title="Use different approaches to solve problems">C1.2</a>, <a href="outline.html#C1" title="Present deliverables aloud and in writing, using the correct terms">C1.6</a>, <a href="outline.html#C2" title="Design algorithms for mathematical problems, such as the hypotenuse or prime numbers">C2.1</a>, <a href="outline.html#C2" title="Design data-processing algorithms, such as validating input and working with the elements of an array">C2.2</a>, <a href="outline.html#C2" title="Design nested control structures, including a sentinel value that ends a loop">C2.3</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../../assets/course.en.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

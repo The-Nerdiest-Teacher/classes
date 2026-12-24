@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 53: The coffee machine, rebuilt with classes</title>
+<meta name="description" content="Day 53: The coffee machine, rebuilt with classes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-root="../" data-base="../../" data-day="53" data-world="arcade">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 53</p>
+<h1>The coffee machine, rebuilt with classes</h1>
+<p class="lore">Same game, new cabinet. Rebuilding working code in a cleaner way is what professionals do every week.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Design several classes that work together</li>
+<li>Use classes from their documentation alone</li>
+<li>Compare a procedural and an object-oriented solution</li>
+</ul>
+</section>
+
+<h2>Warm-up</h2>
+<p>Open <code>coffee_functions.py</code> from Day 47. Highlight every line that changes <code>resources</code> or <code>money</code>. How many places are there?</p>
+<h2>Design first</h2>
+<p>With a partner, draw UML diagrams for these four classes. Do not look below until you have tried.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Has</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MenuItem</code></td>
+<td>name, cost, ingredients</td>
+<td>nothing, it only holds data</td>
+</tr>
+<tr>
+<td><code>Menu</code></td>
+<td>a list of <code>MenuItem</code> objects</td>
+<td>lists the drinks, finds one by name</td>
+</tr>
+<tr>
+<td><code>CoffeeMaker</code></td>
+<td>resources</td>
+<td>reports, checks the stock, makes a drink</td>
+</tr>
+<tr>
+<td><code>MoneyMachine</code></td>
+<td>profit, money received</td>
+<td>reports, takes coins, decides on payment</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Two of the classes are ready</h2>
+<p>Copy these into <code>menu.py</code> and <code>money_machine.py</code>. <strong>Read only the docstrings.</strong> That is how you use someone else's class: you need to know what it does, not how.</p>
+<pre class="py ide" data-name="menu.py">class MenuItem:
+    """One drink on the menu."""
+    def __init__(self, name, cost, **ingredients):
+        self.name = name
+        self.cost = cost
+        self.ingredients = ingredients
+
+
+class Menu:
+    """All of the drinks."""
+    def __init__(self):
+        self.items = [
+            MenuItem("espresso", 2.25, water=50, coffee=18),
+            MenuItem("latte", 3.50, water=200, milk=150, coffee=24),
+            MenuItem("cappuccino", 4.00, water=250, milk=100, coffee=24),
+        ]
+
+    def get_items(self):
+        """Return the names of all drinks as one string, such as 'espresso/latte'."""
+        return "/".join(item.name for item in self.items)
+
+    def find_drink(self, name):
+        """Return the MenuItem with this name, or None if there isn't one."""
+        for item in self.items:
+            if item.name == name:
+                return item
+        return None
+</pre>
+<pre class="py ide" data-name="money_machine.py">class MoneyMachine:
+    """Takes coins and keeps the profit."""
+    COINS = {"toonies": 2, "loonies": 1, "quarters": 0.25, "dimes": 0.10, "nickels": 0.05}
+
+    def __init__(self):
+        self.profit = 0
+
+    def report(self):
+        """Print the current profit."""
+        print(f"Money: ${self.profit:.2f}")
+
+    def make_payment(self, cost):
+        """Ask for coins. Return True if it was enough, and give change."""
+        received = 0
+        for coin, value in self.COINS.items():
+            received += int(input(f"How many {coin}? ")) * value
+        received = round(received, 2)
+        if received &lt; cost:
+            print("Sorry, that is not enough. Money refunded.")
+            return False
+        if received &gt; cost:
+            print(f"Here is ${received - cost:.2f} in change.")
+        self.profit += cost
+        return True
+</pre>
+<div class="project">
+<h3>Your job</h3>
+<p>Write <code>coffee_maker.py</code> and <code>main.py</code>.</p>
+</div>
+<p><code>CoffeeMaker</code> needs:</p>
+<ul>
+<li><code>report()</code>, which prints the resources</li>
+<li><code>is_resource_sufficient(drink)</code>, which returns <code>True</code> or <code>False</code> and names the missing ingredient</li>
+<li><code>make_coffee(drink)</code>, which takes the ingredients out of the stock</li>
+</ul>
+<p><code>main.py</code> builds one object of each class and runs the loop: ask, then <strong>off</strong>, <strong>report</strong> or a drink. It should be about 20 lines long.</p>
+<h2>Compare</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Functions (Day 47)</th>
+<th>Classes (today)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who can change the money?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>What would change if you added tea?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>How would you run two machines side by side?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Which was faster to write?</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Small programs are often better with plain functions. Classes pay off when there are many things of the same kind, or when several people work on one program.</p>
+<details>
+<summary>In main.py, how would you make a second machine with its own stock?</summary>
+<p>Build another object: second = CoffeeMaker(). It gets its own resources, with no copied code.</p>
+</details>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt>class constant</dt><dd>A value that every object of a class shares, written in capitals inside the class.</dd></div>
+<div><dt>object as an argument</dt><dd>You can pass a whole object to a method, in the same way as a number or a string.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>20 min</b> Design</li>
+<li><b>35 min</b> Project</li>
+<li><b>10 min</b> Compare</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#A3" title="Use the help that is available: IDE help, tutorials and online documentation">A3.4</a>, <a href="outline.html#B1" title="Define the scope and lifetime of variables">B1.4</a>, <a href="outline.html#B1" title="Describe different kinds of functions: with or without parameters, with or without a return value, recursive">B1.5</a>, <a href="outline.html#C1" title="Present deliverables aloud and in writing, using the correct terms">C1.6</a>, <a href="outline.html#C3" title="Design functions that meet given needs">C3.1</a>, <a href="outline.html#C3" title="Model a programming problem with a flowchart, UML, a data-flow diagram or pseudocode">C3.2</a>, <a href="outline.html#C3" title="Apply modularity: functions that avoid repeated code, classes, and code split into files">C3.3</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../../assets/course.en.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

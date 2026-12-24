@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 25: Build Hangman</title>
+<meta name="description" content="Day 25: Build Hangman">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Cinzel:wght@700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-root="../" data-base="../../" data-day="25" data-world="rings">
+<header class="page-head"><div class="wrap">
+<p id="crumb">Day 25</p>
+<h1>Build Hangman</h1>
+<p class="lore">Riddles in the dark. Guess the word, letter by letter, before your luck runs out.</p>
+</div></header>
+
+<main class="wrap lesson">
+<article>
+<section class="goals">
+<h2>By the end of this period</h2>
+<ul>
+<li>Combine lists, loops, decisions and random choice in one program</li>
+<li>Add one feature at a time and test it</li>
+</ul>
+</section>
+<p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
+
+<h2>Review</h2>
+<p>Compare your step 3 from yesterday with this version. Did you do it another way? Both can be right.</p>
+<pre class="py run" data-name="Step 3">secret = "dwarf"
+display = ["_"] * len(secret)
+guess = input("Guess a letter: ").lower()
+for i in range(len(secret)):
+    if secret[i] == guess:
+        display[i] = guess
+print(" ".join(display))
+</pre>
+<p><code>["_"] * 5</code> makes a list of five blanks. <code>" ".join(display)</code> turns the list into one string with spaces between the items.</p>
+<h2>Three ideas you will need</h2>
+<p><strong>Is it in there?</strong> <code>in</code> works for strings and lists: <code>if guess not in secret:</code></p>
+<p><strong>Has the player won?</strong> They have won when there are no blanks left: <code>if "_" not in display:</code></p>
+<p><strong>A picture for each number of lives.</strong> Store the drawings in a list, so that <code>stages[lives]</code> is the right one. In this one, a Black Rider comes closer to the hobbit each time a life is lost.</p>
+<pre class="py run">stages = ["Rider&gt;Hobbit", "Rider&gt; . Hobbit", "Rider&gt; . . Hobbit"]
+lives = 2
+print(stages[lives])
+lives -= 1
+print(stages[lives])
+</pre>
+<details class="result"><summary>Show the output</summary>
+<pre class="out">Rider&gt; . . Hobbit
+Rider&gt; . Hobbit
+</pre>
+</details>
+<div class="project">
+<h3>Assignment 3: Hangman</h3>
+<p>Turn your steps into a full game. The requirements and the rubric are in <a href="assignment-3.html">Assignment 3</a>. Tomorrow is a work period, and it is due on Day 28.</p>
+</div>
+<h2>Steps for today</h2>
+<ol start="4">
+<li>Put the guessing inside a <code>while</code> loop that runs until the word is complete.</li>
+<li>Add <code>lives = 6</code>. A wrong guess costs one life. The loop also ends at 0 lives.</li>
+<li>Print the right drawing and the number of lives left after each guess.</li>
+<li>Print a win message or a lose message. If the player loses, show the word.</li>
+</ol>
+<pre class="py run" data-name="Hangman">import random
+words = ["hobbit", "wizard", "dragon"]
+secret = random.choice(words)
+display = ["_"] * len(secret)
+lives = 6
+
+while "_" in display and lives &gt; 0:
+    guess = input("Guess a letter: ").lower()
+    # your steps 3, 5 and 6 go here
+
+# your step 7 goes here
+</pre>
+<div class="note">
+<p><strong>Losing a life for a right guess?</strong></p>
+<p>If you check <code>if secret[i] != guess</code> inside the <code>for</code> loop, you lose a life for each letter that does not match. Check <code>if guess not in secret</code> once, after the loop.</p>
+</div>
+<h2>Before you leave</h2>
+<p>Save your game in <code>unit2_basics</code> as <code>hangman.py</code>. Write a comment at the top that says what works and what is next.</p>
+<details>
+<summary>Why does the while condition use <code>and</code>, not <code>or</code>?</summary>
+<p>The game goes on only if both are true: there are blanks left, and there are lives left. With <code>or</code>, it would continue after the last life was lost.</p>
+</details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>Your Hangman as it is right now, with the comment at the top that says what works and what is next.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-25"># Day 25: Build Hangman
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
+<section class="quest">
+<h2>Side quest: The Lord of the Rings</h2>
+<p>Give your Hangman a Middle-earth word list of places, creatures and heroes. For more, add a second list of hints in the same order, and show the hint for the secret word.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
+<section class="new">
+<h2>New today</h2>
+<dl>
+<div><dt><code>["_"] * 5</code></dt><dd>A list of five blanks. <code>*</code> repeats a list in the same way that it repeats a string.</dd></div>
+<div><dt><code>" ".join(items)</code></dt><dd>A string method that turns a list into one string, with a space between the elements.</dd></div>
+<div><dt><code>not in</code></dt><dd>The opposite of <code>in</code>. <code>"_" not in display</code> is true when there are no blanks left.</dd></div>
+<div><dt><code>-=</code></dt><dd>Subtracts from a variable. <code>lives -= 1</code> takes away one life.</dd></div>
+</dl>
+</section>
+</article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Review step 3</li>
+<li><b>15 min</b> Lesson: strings and lists together</li>
+<li><b>45 min</b> Build</li>
+<li><b>5 min</b> Check in</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#B2" title="Explain algorithms that read or change the elements of a one-dimensional array">B2.2</a>, <a href="outline.html#B2" title="Explain how the control structures of a program work: sequence, selection and repetition">B2.3</a>, <a href="outline.html#B3" title="Debug programs with different methods: tracing, stepping, breakpoints, watching variables, adding print statements">B3.5</a>, <a href="outline.html#C1" title="Use different approaches to solve problems">C1.2</a>, <a href="outline.html#C2" title="Design data-processing algorithms, such as validating input and working with the elements of an array">C2.2</a>, <a href="outline.html#C2" title="Design nested control structures, including a sentinel value that ends a loop">C2.3</a>, <a href="outline.html#C3" title="Develop programs with ready-made modules and built-in functions">C3.5</a></p>
+</section>
+</aside>
+</main>
+
+<script src="../../assets/course.en.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
