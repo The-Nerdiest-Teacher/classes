@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 53: The coffee machine, rebuilt with classes</title>
-<meta name="description" content="Day 53: The coffee machine, rebuilt with classes">
+<title>Day 53: The snack machine, rebuilt with classes</title>
+<meta name="description" content="Day 53: The snack machine, rebuilt with classes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body data-root="../" data-base="../../" data-day="53" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Day 53</p>
-<h1>The coffee machine, rebuilt with classes</h1>
+<h1>The snack machine, rebuilt with classes</h1>
 <p class="lore">Same game, new cabinet. Rebuilding working code in a cleaner way is what professionals do every week.</p>
 </div></header>
 
@@ -27,9 +27,9 @@
 </section>
 
 <h2>Warm-up</h2>
-<p>Open <code>coffee_functions.py</code> from Day 47. Highlight every line that changes <code>resources</code> or <code>money</code>. How many places are there?</p>
+<p>Open <code>snack_functions.py</code> from Day 47. Highlight every line that changes <code>resources</code> or <code>money</code>. How many places are there?</p>
 <h2>Design first</h2>
-<p>With a partner, draw UML diagrams for these four classes. Do not look below until you have tried.</p>
+<p>The arcade is doing well, and the owner wants a second snack machine. With a partner, draw UML diagrams for these four classes. Do not look below until you have tried.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -47,12 +47,12 @@
 <tr>
 <td><code>Menu</code></td>
 <td>a list of <code>MenuItem</code> objects</td>
-<td>lists the drinks, finds one by name</td>
+<td>lists the snacks, finds one by name</td>
 </tr>
 <tr>
-<td><code>CoffeeMaker</code></td>
+<td><code>SnackMaker</code></td>
 <td>resources</td>
-<td>reports, checks the stock, makes a drink</td>
+<td>reports, checks the stock, makes a snack</td>
 </tr>
 <tr>
 <td><code>MoneyMachine</code></td>
@@ -64,27 +64,27 @@
 <h2>Two of the classes are ready</h2>
 <p>Copy these into <code>menu.py</code> and <code>money_machine.py</code>. <strong>Read only the docstrings.</strong> That is how you use someone else's class: you need to know what it does, not how.</p>
 <pre class="py ide" data-name="menu.py">class MenuItem:
-    """One drink on the menu."""
-    def __init__(self, name, cost, **ingredients):
+    """One snack on the menu."""
+    def __init__(self, name, cost, ingredients):
         self.name = name
         self.cost = cost
         self.ingredients = ingredients
 
 
 class Menu:
-    """All of the drinks."""
+    """All of the snacks."""
     def __init__(self):
         self.items = [
-            MenuItem("espresso", 2.25, water=50, coffee=18),
-            MenuItem("latte", 3.50, water=200, milk=150, coffee=24),
-            MenuItem("cappuccino", 4.00, water=250, milk=100, coffee=24),
+            MenuItem("cola", 2.25, {"soda": 300, "syrup": 30}),
+            MenuItem("float", 3.50, {"soda": 250, "ice cream": 150, "syrup": 30}),
+            MenuItem("shake", 4.00, {"ice cream": 250, "syrup": 40}),
         ]
 
     def get_items(self):
-        """Return the names of all drinks as one string, such as 'espresso/latte'."""
+        """Return the names of all snacks as one string, such as 'cola/float'."""
         return "/".join(item.name for item in self.items)
 
-    def find_drink(self, name):
+    def find_item(self, name):
         """Return the MenuItem with this name, or None if there isn't one."""
         for item in self.items:
             if item.name == name:
@@ -118,15 +118,15 @@ class Menu:
 </pre>
 <div class="project">
 <h3>Your job</h3>
-<p>Write <code>coffee_maker.py</code> and <code>main.py</code>.</p>
+<p>Write <code>snack_maker.py</code> and <code>main.py</code>.</p>
 </div>
-<p><code>CoffeeMaker</code> needs:</p>
+<p><code>SnackMaker</code> needs:</p>
 <ul>
 <li><code>report()</code>, which prints the resources</li>
-<li><code>is_resource_sufficient(drink)</code>, which returns <code>True</code> or <code>False</code> and names the missing ingredient</li>
-<li><code>make_coffee(drink)</code>, which takes the ingredients out of the stock</li>
+<li><code>is_resource_sufficient(item)</code>, which returns <code>True</code> or <code>False</code> and names the missing ingredient</li>
+<li><code>make_snack(item)</code>, which takes the ingredients out of the stock</li>
 </ul>
-<p><code>main.py</code> builds one object of each class and runs the loop: ask, then <strong>off</strong>, <strong>report</strong> or a drink. It should be about 20 lines long.</p>
+<p><code>main.py</code> builds one object of each class and runs the loop: ask, then <strong>off</strong>, <strong>report</strong> or a snack. It should be about 20 lines long.</p>
 <h2>Compare</h2>
 <div class="scroll"><table>
 <thead>
@@ -143,7 +143,7 @@ class Menu:
 <td></td>
 </tr>
 <tr>
-<td>What would change if you added tea?</td>
+<td>What would change if you added popcorn?</td>
 <td></td>
 <td></td>
 </tr>
@@ -162,8 +162,17 @@ class Menu:
 <p>Small programs are often better with plain functions. Classes pay off when there are many things of the same kind, or when several people work on one program.</p>
 <details>
 <summary>In main.py, how would you make a second machine with its own stock?</summary>
-<p>Build another object: second = CoffeeMaker(). It gets its own resources, with no copied code.</p>
+<p>Build another object: second = SnackMaker(). It gets its own resources, with no copied code.</p>
 </details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>Your <code>snack_maker.py</code> and <code>main.py</code>, with your answers to the four questions of the comparison table.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-53"># Day 53: The snack machine, rebuilt with classes
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
 <section class="new">
 <h2>New today</h2>
 <dl>

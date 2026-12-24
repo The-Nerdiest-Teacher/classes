@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 56: Snake, part 2: inheritance, food and crashes</title>
-<meta name="description" content="Day 56: Snake, part 2: inheritance, food and crashes">
+<title>Day 56: A snake game, part 2: inheritance, food and crashes</title>
+<meta name="description" content="Day 56: A snake game, part 2: inheritance, food and crashes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body data-root="../" data-base="../../" data-day="56" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Day 56</p>
-<h1>Snake, part 2: inheritance, food and crashes</h1>
+<h1>A snake game, part 2: inheritance, food and crashes</h1>
 <p class="lore">Every power-up is a subclass: the basic thing, plus something extra.</p>
 </div></header>
 
@@ -27,37 +27,37 @@
 </section>
 
 <h2>Warm-up</h2>
-<p>Fish and dogs are both animals: they breathe and move. Which details differ? If you wrote a class for each, what would you be copying?</p>
+<p>In a game, an ordinary enemy and a boss both move and attack. Which details differ? If you wrote a class for each, what would you be copying?</p>
 <h2>Inheritance</h2>
 <p>A class can <strong>inherit</strong> from another. It gets all of the methods and attributes, and can add or change some.</p>
-<pre class="py run">class Animal:
+<pre class="py run">class Enemy:
     def __init__(self):
-        self.eyes = 2
+        self.health = 2
 
-    def breathe(self):
-        print("Inhale, exhale")
+    def attack(self):
+        print("The enemy charges")
 
-class Fish(Animal):
+class Boss(Enemy):
     def __init__(self):
         super().__init__()        # do the parent's set-up first
-        self.fins = 7
+        self.shields = 7
 
-    def breathe(self):
-        super().breathe()
-        print("...under water")
+    def attack(self):
+        super().attack()
+        print("...and breathes fire")
 
-nemo = Fish()
-nemo.breathe()
-print(nemo.eyes, nemo.fins)
+dragon = Boss()
+dragon.attack()
+print(dragon.health, dragon.shields)
 </pre>
 <details class="result"><summary>Show the output</summary>
-<pre class="out">Inhale, exhale
-...under water
+<pre class="out">The enemy charges
+...and breathes fire
 2 7
 </pre>
 </details>
-<p><code>Animal</code> is the <strong>superclass</strong> (parent) and <code>Fish</code> is the <strong>subclass</strong> (child). In UML, draw an arrow with a hollow head from the child to the parent.</p>
-<p>The food in Snake <strong>is a</strong> turtle, with a certain look. So let it inherit:</p>
+<p><code>Enemy</code> is the <strong>superclass</strong> (parent) and <code>Boss</code> is the <strong>subclass</strong> (child). <code>super()</code> means "my parent class". In UML, draw an arrow with a hollow head from the child to the parent.</p>
+<p>The python eats gold tokens. A token <strong>is a</strong> turtle, with a certain look. So let it inherit:</p>
 <pre class="py ide" data-name="food.py">import random
 from turtle import Turtle
 
@@ -121,7 +121,7 @@ class Scoreboard(Turtle):
 </pre>
 <p>Why <code>[1:]</code>? The head is always at a distance of 0 from itself.</p>
 <figure>
-<img src="../../assets/img/snake.png" alt="A white snake on a black window with a gold piece of food and the score at the top" width="380">
+<img src="../../assets/img/snake.png" alt="A green snake on a dark blue window with a gold token and the score at the top" width="380">
 <figcaption>The finished game</figcaption>
 </figure>
 
@@ -129,9 +129,18 @@ class Scoreboard(Turtle):
 <summary>Why does Food inherit from Turtle, but Snake does not?</summary>
 <p>Food is a turtle with a different look. A snake has many turtles, so it keeps them in a list. Ask "is a" or "has a" to decide.</p>
 </details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>Your <code>main.py</code> and <code>snake.py</code>. Say in a comment which of the seven parts work.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-56"># Day 56: A snake game, part 2: inheritance, food and crashes
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
 <section class="quest">
 <h2>Side quest: Retro arcade</h2>
-<p>Add a golden apple. Make it a subclass of <code>Food</code> that has a different colour and is worth 5 points.</p>
+<p>Add a ruby token. Make it a subclass of <code>Food</code> that has a different colour and is worth 5 points.</p>
 <p class="small">Optional. It uses only what you have learned so far.</p>
 </section>
 <section class="new">

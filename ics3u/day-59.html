@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 59 : Pong, part 2: collisions and score</title>
-<meta name="description" content="Jour 59 : Pong, part 2: collisions and score">
+<title>Jour 59 : Un jeu de raquettes, partie 2 : les collisions et le pointage</title>
+<meta name="description" content="Jour 59 : Un jeu de raquettes, partie 2 : les collisions et le pointage">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="59" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 59</p>
-<h1>Pong, part 2: collisions and score</h1>
-<p class="lore">First to 11 wins. Today the ball learns to bounce off a paddle, and the screen learns to keep score.</p>
+<h1>Un jeu de raquettes, partie 2 : les collisions et le pointage</h1>
+<p class="lore">Le premier côté à 11 gagne. Aujourd'hui, la balle apprend à rebondir sur une raquette, et l'écran apprend à compter les points.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,52 +20,61 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Detect a hit on a long object</li>
-<li>Find and fix a logic error by thinking about edge cases</li>
-<li>Finish a two-player game</li>
+<li>Détecter un contact avec un objet allongé</li>
+<li>Trouver et corriger une erreur de logique en pensant aux cas limites</li>
+<li>Terminer un jeu pour deux personnes</li>
 </ul>
 </section>
 
-<h2>Warm-up</h2>
-<p>Sketch the right paddle at (350, 0), which is 100 high. The ball is at (330, 45). What is the distance to the paddle's centre? Is it touching? <code>distance()</code> measures to the <strong>centre</strong>, so it is not enough alone.</p>
-<h2>Hitting a paddle</h2>
-<p>Combine two conditions: close to the centre of the paddle <strong>and</strong> far enough to the side.</p>
-<pre class="py">if ball.distance(right_paddle) &lt; 60 and ball.xcor() &gt; 325:
-    ball.bounce_x()
+<h2>Mise en train</h2>
+<p>Fais un croquis de la raquette de droite à (350, 0). Elle mesure 100 de haut. La balle est à (330, 45). À quelle distance est-elle du centre de la raquette? La touche-t-elle? <code>distance()</code> mesure jusqu'au <strong>centre</strong>, alors elle ne suffit pas à elle seule.</p>
+<h2>Frapper une raquette</h2>
+<p>Combine deux conditions : la balle est près du centre de la raquette <strong>et</strong> assez loin sur le côté.</p>
+<pre class="py">if balle.distance(raquette_droite) &lt; 60 and balle.xcor() &gt; 325:
+    balle.rebond_x()
 </pre>
-<p>Add the left side yourself. Mind the signs.</p>
+<p>Ajoute toi-même le côté gauche. Attention aux signes.</p>
 <div class="note">
-<p><strong>The sticky ball</strong></p>
-<p>Sometimes the ball gets stuck to a paddle and shivers. Why? After the bounce, the next frame still finds it close, so it bounces again, back and forth. Fix it by bouncing only when the ball is moving <strong>toward</strong> that paddle: <code>and ball.x_move &gt; 0</code>.</p>
+<p><strong>La balle collante</strong></p>
+<p>Parfois, la balle reste collée à une raquette et tremble. Pourquoi? Après le rebond, l'image suivante la trouve encore tout près, alors elle rebondit de nouveau, dans un sens puis dans l'autre. La solution : faire rebondir la balle seulement quand elle se dirige <strong>vers</strong> cette raquette, avec <code>and balle.pas_x &gt; 0</code>.</p>
 </div>
-<h2>Missing it</h2>
-<p>If <code>ball.xcor()</code> goes over 390, the left player scores. Under -390, the right player scores. Then the ball goes back to the centre and starts toward the player who just scored.</p>
-<p>Write <code>reset_position()</code> in <code>Ball</code>: go to (0, 0), set the starting speed again, and call <code>bounce_x()</code>.</p>
-<h2>The score</h2>
-<p>Write a <code>Scoreboard</code> class. It is close to the one from Snake, but with two scores. Which lines can you reuse?</p>
-<h2>Speed</h2>
-<p>Make the game harder: every paddle hit makes the ball a little faster. Keep a <code>move_speed</code> attribute that starts at 0.03, and multiply it by 0.9 on each hit. In the main loop, use <code>time.sleep(ball.move_speed)</code>. Reset it after a miss.</p>
+<h2>Rater la balle</h2>
+<p>Si <code>balle.xcor()</code> dépasse 390, le côté gauche marque un point. Sous -390, c'est le côté droit. Ensuite, la balle revient au centre et part vers le côté qui vient de marquer.</p>
+<p>Écris <code>recentrer()</code> dans <code>Balle</code> : elle va à (0, 0), reprend sa vitesse de départ, et appelle <code>rebond_x()</code>.</p>
+<h2>Le pointage</h2>
+<p>Écris une classe <code>TableauPointage</code>. Elle ressemble à celle de Pixel Python, mais avec deux pointages. Quelles lignes peux-tu réutiliser?</p>
+<h2>La vitesse</h2>
+<p>Rends le jeu plus difficile : à chaque coup de raquette, la balle va un peu plus vite. Garde un attribut <code>pause</code> qui commence à 0.03, et multiplie-le par 0.9 à chaque coup. Dans la boucle principale, utilise <code>time.sleep(balle.pause)</code>. Remets-le à sa valeur de départ quand la balle est ratée.</p>
 <figure>
-<img src="../assets/img/pong.png" alt="Pong with two white paddles, a ball and the score 1 to 0" width="480">
-<figcaption>Two classes you wrote, one you reused</figcaption>
+<img src="../assets/img/rally.png" alt="Neon Rally : une raquette cyan et une raquette magenta, une balle jaune et le pointage de 1 à 0" width="480">
+<figcaption>Deux classes que tu as écrites, et une que tu as réutilisée</figcaption>
 </figure>
 
-<h2>Level up</h2>
+<h2>Pour aller plus loin</h2>
 <ul>
-<li>First to 7 wins, with a message.</li>
-<li>The bounce angle depends on where the ball hits the paddle.</li>
-<li><strong>Computer player.</strong> The left paddle follows the ball. How do you make it beatable?</li>
+<li>Le premier côté à 7 points gagne, avec un message.</li>
+<li>L'angle du rebond dépend de l'endroit où la balle frappe la raquette.</li>
+<li><strong>Contre l'ordinateur.</strong> La raquette de gauche suit la balle. Comment fais-tu pour qu'on puisse la battre?</li>
 </ul>
-<h2>Exit ticket</h2>
-<p>Two frames before a hit, the ball is at x = 318, moving at 5. Write x for each of the next four frames. On which frame does the ball bounce?</p>
+<h2>Billet de sortie</h2>
+<p>Deux images avant un contact, la balle est à x = 318 et avance de 5. Écris x pour chacune des quatre images suivantes. À quelle image la balle rebondit-elle?</p>
 <details>
-<summary>You raise the ball's step from 5 to 40 and it goes through the paddle. Why?</summary>
-<p>The program only checks once per frame. With big steps, the ball can be in front of the paddle in one frame and behind it in the next, so no check ever finds it close.</p>
+<summary>Tu fais passer le pas de la balle de 5 à 40, et elle traverse la raquette. Pourquoi?</summary>
+<p>Le programme vérifie une seule fois par image. Avec de grands pas, la balle peut être devant la raquette à une image et derrière à la suivante, alors aucune vérification ne la trouve tout près.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Ton jeu de raquettes terminé : les quatre fichiers.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-59"># Jour 59 : Un jeu de raquettes, partie 2 : les collisions et le pointage
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>collision detection</dt><dd>Checking whether two things on the screen are touching.</dd></div>
+<div><dt>détection de collision</dt><dd>Vérifier si deux choses à l'écran se touchent.</dd></div>
 </dl>
 </section>
 </article>
@@ -74,10 +83,10 @@
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>15 min</b> Lesson</li>
-<li><b>45 min</b> Build</li>
-<li><b>5 min</b> Exit ticket</li>
+<li><b>10 min</b> Mise en train</li>
+<li><b>15 min</b> Leçon</li>
+<li><b>45 min</b> Construction</li>
+<li><b>5 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>

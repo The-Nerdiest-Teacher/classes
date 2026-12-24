@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 55 : Snake, part 1: a moving body</title>
-<meta name="description" content="Jour 55 : Snake, part 1: a moving body">
+<title>Jour 55 : Un jeu de serpent, partie 1 : un corps qui avance</title>
+<meta name="description" content="Jour 55 : Un jeu de serpent, partie 1 : un corps qui avance">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="55" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 55</p>
-<h1>Snake, part 1: a moving body</h1>
-<p class="lore">Snake began in arcades in 1976 as a game called Blockade, long before it lived on every phone.</p>
+<h1>Un jeu de serpent, partie 1 : un corps qui avance</h1>
+<p class="lore">Les premiers jeux de serpent sont apparus dans les salles d'arcade en 1976, bien avant de vivre dans tous les téléphones.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,105 +20,114 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Break a game into small problems</li>
-<li>Animate with tracer() and update()</li>
-<li>Put a list of turtles inside a class</li>
+<li>Décomposer un jeu en petits problèmes</li>
+<li>Animer avec tracer() et update()</li>
+<li>Placer une liste de tortues dans une classe</li>
 </ul>
 </section>
 
-<h2>Plan</h2>
-<p>Everyone has played Snake. Before you code, list the separate problems. Most classes come up with these:</p>
+<h2>Le plan</h2>
+<p>Les jeux de serpent sont presque aussi vieux que les salles d'arcade : une ligne qui s'allonge chaque fois qu'elle mange, et qui ne doit jamais se toucher elle-même. Le tien s'appelle Pixel Python. Avant de coder, dresse la liste des problèmes à résoudre. La plupart des classes arrivent à ceux-ci :</p>
 <ol>
-<li>Create the snake's body</li>
-<li>Move it</li>
-<li>Control it with the keys</li>
-<li>Notice when it eats food</li>
-<li>Keep the score</li>
-<li>Notice a crash into a wall</li>
-<li>Notice a crash into its own tail</li>
+<li>Créer le corps du serpent</li>
+<li>Le faire avancer</li>
+<li>Le diriger avec les touches</li>
+<li>Remarquer qu'il mange</li>
+<li>Compter les points</li>
+<li>Remarquer une collision avec un mur</li>
+<li>Remarquer une collision avec sa propre queue</li>
 </ol>
-<p>Today: 1 to 3. Tomorrow: 4 to 7.</p>
-<h2>Smooth animation</h2>
-<p>By default, the screen redraws after every tiny step. Turn that off, and redraw once for each frame:</p>
+<p>Aujourd'hui : de 1 à 3. Demain : de 4 à 7.</p>
+<h2>Une animation fluide</h2>
+<p>Par défaut, l'écran se redessine après chaque petit déplacement. Désactive ce comportement, et redessine une seule fois par image :</p>
 <pre class="py ide" data-name="main.py">from turtle import Screen
 import time
-from snake import Snake
+from serpent import Serpent
 
-screen = Screen()
-screen.setup(width=600, height=600)
-screen.bgcolor("black")
-screen.title("Snake")
-screen.tracer(0)                # stop automatic drawing
+ecran = Screen()
+ecran.setup(width=600, height=600)
+ecran.bgcolor("midnight blue")
+ecran.title("Pixel Python")
+ecran.tracer(0)                 # arrête le dessin automatique
 
-snake = Snake()
+serpent = Serpent()
 
-screen.listen()
-screen.onkey(snake.up, "Up")
-screen.onkey(snake.down, "Down")
-screen.onkey(snake.left, "Left")
-screen.onkey(snake.right, "Right")
+ecran.listen()
+ecran.onkey(serpent.haut, "Up")
+ecran.onkey(serpent.bas, "Down")
+ecran.onkey(serpent.gauche, "Left")
+ecran.onkey(serpent.droite, "Right")
 
-game_is_on = True
-while game_is_on:
-    screen.update()             # draw one frame
-    time.sleep(0.1)             # 10 frames a second
-    snake.move()
+en_jeu = True
+while en_jeu:
+    ecran.update()              # dessine une image
+    time.sleep(0.1)             # 10 images par seconde
+    serpent.avancer()
 
-screen.exitonclick()
+ecran.exitonclick()
 </pre>
-<p>This is a <strong>game loop</strong>: draw, wait, move, repeat. Every game has one.</p>
-<h2>How does a snake turn a corner?</h2>
-<p>Try it with four people standing in a line. If everyone turns at once, the line breaks up. The trick is to move from the tail: <strong>the last segment goes to where the one in front of it is</strong>, and so on up to the head. Only the head then moves forward.</p>
-<p>Before, with the head at x = 0: positions 0, -20, -40. After: 20, 0, -20.</p>
-<h2>Build the Snake class</h2>
-<p>A turtle with the shape <code>"square"</code> is 20 by 20 units, so every step is 20.</p>
-<pre class="py ide" data-name="snake.py">from turtle import Turtle
+<p>C'est une <strong>boucle de jeu</strong> (<em>game loop</em>) : dessiner, attendre, déplacer, recommencer. Tous les jeux en ont une. <code>"Up"</code>, <code>"Down"</code>, <code>"Left"</code> et <code>"Right"</code> sont les noms des touches fléchées : haut, bas, gauche et droite. <code>time.sleep(0.1)</code> met le programme en pause pendant un dixième de seconde.</p>
+<h2>Comment un serpent prend-il un virage?</h2>
+<p>Essaie avec quatre personnes debout en file. Si tout le monde tourne en même temps, la file se défait. Le truc est de commencer par la queue : <strong>le dernier segment va là où se trouve celui qui le précède</strong>, et ainsi de suite jusqu'à la tête. Ensuite, seule la tête avance.</p>
+<p>Avant, avec la tête à x = 0 : les positions 0, -20, -40. Après : 20, 0, -20.</p>
+<h2>Construis la classe Serpent</h2>
+<p>Une tortue de forme <code>"square"</code> (carré) mesure 20 unités sur 20, alors chaque pas est de 20.</p>
+<pre class="py ide" data-name="serpent.py">from turtle import Turtle
 
-START = [(0, 0), (-20, 0), (-40, 0)]
-STEP = 20
-UP, DOWN, LEFT, RIGHT = 90, 270, 180, 0
+DEPART = [(0, 0), (-20, 0), (-40, 0)]
+PAS = 20
+HAUT, BAS, GAUCHE, DROITE = 90, 270, 180, 0
 
 
-class Snake:
+class Serpent:
     def __init__(self):
         self.segments = []
-        for position in START:
-            self.add_segment(position)
-        self.head = self.segments[0]
+        for position in DEPART:
+            self.ajouter_segment(position)
+        self.tete = self.segments[0]
 
-    def add_segment(self, position):
-        """Create one white square at position and add it to the body."""
+    def ajouter_segment(self, position):
+        """Crée un carré vert à cette position et l'ajoute au corps."""
 
-    def move(self):
-        """Move each segment, from the tail, to the place of the one in front.
-        Then move the head forward."""
+    def avancer(self):
+        """Déplace chaque segment, à partir de la queue, à la place de celui qui le précède.
+        Fait ensuite avancer la tête."""
 
-    def up(self):
-        """Turn up, unless the snake is going down."""
+    def haut(self):
+        """Tourne vers le haut, sauf si le serpent va vers le bas."""
 </pre>
-<p>Write <code>add_segment</code> and test it: you should see three squares in a row. Then write <code>move</code>. Add the four turning methods last.</p>
+<p>Écris <code>ajouter_segment</code> et teste-la : tu devrais voir trois carrés alignés. Écris ensuite <code>avancer</code>. Ajoute les quatre méthodes de direction en dernier.</p>
 <details>
 <summary>Indice</summary>
-<p>Count down with <code>range(len(self.segments) - 1, 0, -1)</code>. For each <code>i</code>, segment <code>i</code> goes to the position of segment <code>i - 1</code>. Read that with <code>.position()</code>, which returns a tuple.</p>
+<p>Compte à rebours avec <code>range(len(self.segments) - 1, 0, -1)</code>. Pour chaque <code>i</code>, le segment <code>i</code> va à la position du segment <code>i - 1</code>. Tu obtiens cette position avec <code>.position()</code>, qui renvoie un tuple.</p>
 </details>
 <div class="note">
-<p><strong>No U-turns</strong></p>
-<p>A snake cannot go straight from right to left, since it would run into its own neck. Each turning method first has to check <code>self.head.heading()</code>.</p>
+<p><strong>Pas de demi-tour</strong></p>
+<p>Un serpent ne peut pas passer directement de la droite à la gauche, puisqu'il foncerait dans son propre cou. Chaque méthode de direction doit d'abord vérifier <code>self.tete.heading()</code>.</p>
 </div>
-<h2>Before you leave</h2>
-<p>Save everything in a folder called <code>unit5_games/snake</code>. Tomorrow you need a snake that turns.</p>
+<h2>Avant de partir</h2>
+<p>Enregistre tout dans un dossier nommé <code>unite5_jeux/serpent</code>. Demain, il te faut un serpent qui tourne.</p>
 <details>
-<summary>Why move the segments from the tail to the head, and not from the head to the tail?</summary>
-<p>Moving the head first would destroy the old position that the second segment needs. It is the same reason as shifting items in a list on Day 37.</p>
+<summary>Pourquoi déplacer les segments de la queue vers la tête, et non de la tête vers la queue?</summary>
+<p>Si on déplaçait la tête en premier, on perdrait l'ancienne position dont le deuxième segment a besoin. C'est la même raison que pour le décalage des éléments d'une liste, au jour 37.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Ton fichier <code>serpent.py</code> tel qu'il est en ce moment. Dis dans un commentaire lesquelles des trois parties fonctionnent.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-55"># Jour 55 : Un jeu de serpent, partie 1 : un corps qui avance
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>game loop</dt><dd>A <code>while</code> loop that runs for the whole game: move everything, check for crashes, redraw, repeat.</dd></div>
-<div><dt><code>.tracer(0)</code></dt><dd>Turns off the turtle screen's automatic drawing.</dd></div>
-<div><dt><code>.update()</code></dt><dd>Redraws the screen once. With <code>tracer(0)</code>, this gives smooth animation.</dd></div>
-<div><dt><code>time.sleep(0.1)</code></dt><dd>Pauses the program for a tenth of a second.</dd></div>
-<div><dt>segment</dt><dd>One square of the snake's body. The body is a list of turtles.</dd></div>
+<div><dt>boucle de jeu (<em>game loop</em>)</dt><dd>Une boucle <code>while</code> qui tourne pendant toute la partie : tout déplacer, vérifier les collisions, redessiner, recommencer.</dd></div>
+<div><dt><code>.tracer(0)</code></dt><dd>Désactive le dessin automatique de l'écran de la tortue.</dd></div>
+<div><dt><code>.update()</code></dt><dd>Redessine l'écran une fois. Avec <code>tracer(0)</code>, on obtient une animation fluide.</dd></div>
+<div><dt><code>time.sleep(0.1)</code></dt><dd>Met le programme en pause pendant un dixième de seconde.</dd></div>
+<div><dt>segment</dt><dd>Un carré du corps du serpent. Le corps est une liste de tortues.</dd></div>
 </dl>
 </section>
 </article>
@@ -127,10 +136,10 @@ class Snake:
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Plan</li>
-<li><b>15 min</b> Lesson</li>
-<li><b>45 min</b> Build</li>
-<li><b>5 min</b> Save</li>
+<li><b>10 min</b> Le plan</li>
+<li><b>15 min</b> Leçon</li>
+<li><b>45 min</b> Construction</li>
+<li><b>5 min</b> Enregistrement</li>
 </ol>
 </section>
 <section>

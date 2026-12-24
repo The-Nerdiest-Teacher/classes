@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 53 : The coffee machine, rebuilt with classes</title>
-<meta name="description" content="Jour 53 : The coffee machine, rebuilt with classes">
+<title>Jour 53 : La machine du casse-croûte, reconstruite avec des classes</title>
+<meta name="description" content="Jour 53 : La machine du casse-croûte, reconstruite avec des classes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="53" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 53</p>
-<h1>The coffee machine, rebuilt with classes</h1>
-<p class="lore">Same game, new cabinet. Rebuilding working code in a cleaner way is what professionals do every week.</p>
+<h1>La machine du casse-croûte, reconstruite avec des classes</h1>
+<p class="lore">Même jeu, nouvelle borne. Reconstruire plus proprement du code qui fonctionne, c'est ce que les gens du métier font chaque semaine.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,155 +20,165 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Design several classes that work together</li>
-<li>Use classes from their documentation alone</li>
-<li>Compare a procedural and an object-oriented solution</li>
+<li>Concevoir plusieurs classes qui travaillent ensemble</li>
+<li>Utiliser des classes à partir de leur documentation seulement</li>
+<li>Comparer une solution procédurale et une solution orientée objet</li>
 </ul>
 </section>
 
-<h2>Warm-up</h2>
-<p>Open <code>coffee_functions.py</code> from Day 47. Highlight every line that changes <code>resources</code> or <code>money</code>. How many places are there?</p>
-<h2>Design first</h2>
-<p>With a partner, draw UML diagrams for these four classes. Do not look below until you have tried.</p>
+<h2>Mise en train</h2>
+<p>Ouvre <code>casse_croute_fonctions.py</code>, ton programme du jour 47. Surligne chaque ligne qui modifie <code>ressources</code> ou <code>argent</code>. Combien d'endroits y a-t-il?</p>
+<h2>Conçois d'abord</h2>
+<p>La salle d'arcade a du succès, et on veut une deuxième machine pour le casse-croûte. Avec une ou un camarade, dessine les diagrammes UML de ces quatre classes. Ne regarde pas plus bas avant d'avoir essayé.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Class</th>
-<th>Has</th>
-<th>Does</th>
+<th>Classe</th>
+<th>Ce qu'elle a</th>
+<th>Ce qu'elle fait</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>MenuItem</code></td>
-<td>name, cost, ingredients</td>
-<td>nothing, it only holds data</td>
+<td><code>ArticleMenu</code></td>
+<td>un nom, un prix, des ingrédients</td>
+<td>rien, elle contient seulement des données</td>
 </tr>
 <tr>
 <td><code>Menu</code></td>
-<td>a list of <code>MenuItem</code> objects</td>
-<td>lists the drinks, finds one by name</td>
+<td>une liste d'objets <code>ArticleMenu</code></td>
+<td>donne la liste des articles, en trouve un par son nom</td>
 </tr>
 <tr>
-<td><code>CoffeeMaker</code></td>
-<td>resources</td>
-<td>reports, checks the stock, makes a drink</td>
+<td><code>Distributrice</code></td>
+<td>des ressources</td>
+<td>fait un rapport, vérifie les réserves, prépare une commande</td>
 </tr>
 <tr>
-<td><code>MoneyMachine</code></td>
-<td>profit, money received</td>
-<td>reports, takes coins, decides on payment</td>
+<td><code>Caisse</code></td>
+<td>le profit, l'argent reçu</td>
+<td>fait un rapport, prend les pièces, accepte ou refuse le paiement</td>
 </tr>
 </tbody>
 </table></div>
-<h2>Two of the classes are ready</h2>
-<p>Copy these into <code>menu.py</code> and <code>money_machine.py</code>. <strong>Read only the docstrings.</strong> That is how you use someone else's class: you need to know what it does, not how.</p>
-<pre class="py ide" data-name="menu.py">class MenuItem:
-    """One drink on the menu."""
-    def __init__(self, name, cost, **ingredients):
-        self.name = name
-        self.cost = cost
+<h2>Deux des classes sont prêtes</h2>
+<p>Copie-les dans <code>menu.py</code> et <code>caisse.py</code>. <strong>Lis seulement les chaînes de documentation.</strong> C'est ainsi qu'on utilise la classe de quelqu'un d'autre : il faut savoir ce qu'elle fait, pas comment.</p>
+<pre class="py ide" data-name="menu.py">class ArticleMenu:
+    """Un article du menu."""
+    def __init__(self, nom, prix, ingredients):
+        self.nom = nom
+        self.prix = prix
         self.ingredients = ingredients
 
 
 class Menu:
-    """All of the drinks."""
+    """Tous les articles."""
     def __init__(self):
-        self.items = [
-            MenuItem("espresso", 2.25, water=50, coffee=18),
-            MenuItem("latte", 3.50, water=200, milk=150, coffee=24),
-            MenuItem("cappuccino", 4.00, water=250, milk=100, coffee=24),
+        self.articles = [
+            ArticleMenu("cola", 2.25, {"soda": 300, "sirop": 30}),
+            ArticleMenu("flotteur", 3.50, {"soda": 250, "crème glacée": 150, "sirop": 30}),
+            ArticleMenu("lait frappé", 4.00, {"crème glacée": 250, "sirop": 40}),
         ]
 
-    def get_items(self):
-        """Return the names of all drinks as one string, such as 'espresso/latte'."""
-        return "/".join(item.name for item in self.items)
+    def noms(self):
+        """Renvoie les noms de tous les articles en une seule chaîne, comme 'cola/flotteur'."""
+        return "/".join(article.nom for article in self.articles)
 
-    def find_drink(self, name):
-        """Return the MenuItem with this name, or None if there isn't one."""
-        for item in self.items:
-            if item.name == name:
-                return item
+    def trouver(self, nom):
+        """Renvoie l'ArticleMenu qui porte ce nom, ou None s'il n'y en a pas."""
+        for article in self.articles:
+            if article.nom == nom:
+                return article
         return None
 </pre>
-<pre class="py ide" data-name="money_machine.py">class MoneyMachine:
-    """Takes coins and keeps the profit."""
-    COINS = {"toonies": 2, "loonies": 1, "quarters": 0.25, "dimes": 0.10, "nickels": 0.05}
+<pre class="py ide" data-name="caisse.py">class Caisse:
+    """Prend les pièces et garde le profit."""
+    PIECES = {"pièces de 2 $": 2, "pièces de 1 $": 1, "pièces de 25 cents": 0.25,
+              "pièces de 10 cents": 0.10, "pièces de 5 cents": 0.05}
 
     def __init__(self):
         self.profit = 0
 
-    def report(self):
-        """Print the current profit."""
-        print(f"Money: ${self.profit:.2f}")
+    def rapport(self):
+        """Affiche le profit actuel."""
+        print(f"Argent : {self.profit:.2f} $")
 
-    def make_payment(self, cost):
-        """Ask for coins. Return True if it was enough, and give change."""
-        received = 0
-        for coin, value in self.COINS.items():
-            received += int(input(f"How many {coin}? ")) * value
-        received = round(received, 2)
-        if received &lt; cost:
-            print("Sorry, that is not enough. Money refunded.")
+    def encaisser(self, prix):
+        """Demande les pièces. Renvoie True si c'était assez, et rend la monnaie."""
+        recu = 0
+        for piece, valeur in self.PIECES.items():
+            recu += int(input(f"Combien de {piece}? ")) * valeur
+        recu = round(recu, 2)
+        if recu &lt; prix:
+            print("Oups, ce n'est pas assez. L'argent est rendu.")
             return False
-        if received &gt; cost:
-            print(f"Here is ${received - cost:.2f} in change.")
-        self.profit += cost
+        if recu &gt; prix:
+            print(f"Voici ta monnaie : {recu - prix:.2f} $")
+        self.profit += prix
         return True
 </pre>
 <div class="project">
-<h3>Your job</h3>
-<p>Write <code>coffee_maker.py</code> and <code>main.py</code>.</p>
+<h3>Ta tâche</h3>
+<p>Écris <code>distributrice.py</code> et <code>main.py</code>.</p>
 </div>
-<p><code>CoffeeMaker</code> needs:</p>
+<p><code>Distributrice</code> a besoin de :</p>
 <ul>
-<li><code>report()</code>, which prints the resources</li>
-<li><code>is_resource_sufficient(drink)</code>, which returns <code>True</code> or <code>False</code> and names the missing ingredient</li>
-<li><code>make_coffee(drink)</code>, which takes the ingredients out of the stock</li>
+<li><code>rapport()</code>, qui affiche les ressources</li>
+<li><code>assez_de_ressources(article)</code>, qui renvoie <code>True</code> ou <code>False</code> et qui nomme l'ingrédient manquant</li>
+<li><code>preparer(article)</code>, qui retire les ingrédients des réserves</li>
 </ul>
-<p><code>main.py</code> builds one object of each class and runs the loop: ask, then <strong>off</strong>, <strong>report</strong> or a drink. It should be about 20 lines long.</p>
+<p><code>main.py</code> construit un objet de chaque classe et fait tourner la boucle : il demande, puis traite <strong>arrêt</strong>, <strong>rapport</strong> ou une commande. Il devrait compter environ 20 lignes.</p>
 <h2>Compare</h2>
 <div class="scroll"><table>
 <thead>
 <tr>
 <th>Question</th>
-<th>Functions (Day 47)</th>
-<th>Classes (today)</th>
+<th>Des fonctions (jour 47)</th>
+<th>Des classes (aujourd'hui)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Who can change the money?</td>
+<td>Qui peut modifier l'argent?</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td>What would change if you added tea?</td>
+<td>Que faudrait-il changer pour ajouter du maïs soufflé?</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td>How would you run two machines side by side?</td>
+<td>Comment ferais-tu fonctionner deux machines côte à côte?</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td>Which was faster to write?</td>
+<td>Laquelle a été la plus rapide à écrire?</td>
 <td></td>
 <td></td>
 </tr>
 </tbody>
 </table></div>
-<p>Small programs are often better with plain functions. Classes pay off when there are many things of the same kind, or when several people work on one program.</p>
+<p>Les petits programmes sont souvent meilleurs avec de simples fonctions. Les classes deviennent rentables quand il y a beaucoup de choses de la même sorte, ou quand plusieurs personnes travaillent sur le même programme.</p>
 <details>
-<summary>In main.py, how would you make a second machine with its own stock?</summary>
-<p>Build another object: second = CoffeeMaker(). It gets its own resources, with no copied code.</p>
+<summary>Dans main.py, comment créerais-tu une deuxième machine avec ses propres réserves?</summary>
+<p>En construisant un autre objet : deuxieme = Distributrice(). Il reçoit ses propres ressources, sans aucun code copié.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Tes fichiers <code>distributrice.py</code> et <code>main.py</code>, avec tes réponses aux quatre questions du tableau de comparaison.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-53"># Jour 53 : La machine du casse-croûte, reconstruite avec des classes
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>class constant</dt><dd>A value that every object of a class shares, written in capitals inside the class.</dd></div>
-<div><dt>object as an argument</dt><dd>You can pass a whole object to a method, in the same way as a number or a string.</dd></div>
+<div><dt>constante de classe</dt><dd>Une valeur que tous les objets d'une classe partagent, écrite en majuscules dans la classe.</dd></div>
+<div><dt>objet en argument</dt><dd>On peut passer un objet entier à une méthode, comme on passe un nombre ou une chaîne.</dd></div>
 </dl>
 </section>
 </article>
@@ -177,10 +187,10 @@ class Menu:
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>20 min</b> Design</li>
-<li><b>35 min</b> Project</li>
-<li><b>10 min</b> Compare</li>
+<li><b>10 min</b> Mise en train</li>
+<li><b>20 min</b> Conception</li>
+<li><b>35 min</b> Projet</li>
+<li><b>10 min</b> Comparaison</li>
 </ol>
 </section>
 <section>

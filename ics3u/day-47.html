@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 47 : Moving to PyCharm: the coffee machine</title>
-<meta name="description" content="Jour 47 : Moving to PyCharm: the coffee machine">
+<title>Jour 47 : Le passage à PyCharm : la machine du casse-croûte de l&#x27;arcade</title>
+<meta name="description" content="Jour 47 : Le passage à PyCharm : la machine du casse-croûte de l&#x27;arcade">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="47" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 47</p>
-<h1>Moving to PyCharm: the coffee machine</h1>
-<p class="lore">Insert coin. Every arcade machine is a coin slot, a program and a screen. Today's machine sells coffee.</p>
+<h1>Le passage à PyCharm : la machine du casse-croûte de l&#x27;arcade</h1>
+<p class="lore">Insérez une pièce. Chaque borne d'arcade est une fente à monnaie, un programme et un écran. La machine d'aujourd'hui vend des collations.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,63 +20,76 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Work in an IDE with files saved in your own folder</li>
-<li>Turn a written specification into a program</li>
-<li>Work with a dictionary of dictionaries</li>
+<li>Travailler dans un EDI, avec des fichiers enregistrés dans ton propre dossier</li>
+<li>Transformer un cahier des charges écrit en programme</li>
+<li>Travailler avec un dictionnaire de dictionnaires</li>
 </ul>
 </section>
 
-<h2>Set up</h2>
-<p>From now on, you write programs in PyCharm, in a project called <code>unit5_games</code>. Code boxes labelled <strong>Run this one in PyCharm</strong> need a real window, so the page only offers a Copy button.</p>
-<p>Put a breakpoint in any program: click beside a line number, so that a red dot appears. Then right-click in the code and choose <strong>Debug</strong>. The program pauses at the dot, and the <strong>Threads &amp; Variables</strong> panel shows every variable. Which way of finding bugs from Day 35 does that panel replace?</p>
-<h2>The specification</h2>
-<p>A customer has sent you a list of requirements. This is how work often arrives in a real job.</p>
+<h2>Préparation</h2>
+<p>Bienvenue à la salle d'arcade. Pendant les dix-sept prochains jours, tu vas construire les machines et les jeux qui la remplissent.</p>
+<p>À partir de maintenant, tu écris tes programmes dans PyCharm, dans un projet nommé <code>unite5_jeux</code>. Les boîtes de code qui portent la mention <strong>À exécuter dans PyCharm</strong> ont besoin d'une vraie fenêtre, alors la page offre seulement un bouton pour copier.</p>
+<p>Place un point d'arrêt dans n'importe quel programme : clique à côté d'un numéro de ligne, pour qu'un point rouge apparaisse. Fais ensuite un clic droit dans le code et choisis <strong>Debug</strong>. Le programme s'arrête au point rouge, et le panneau <strong>Threads &amp; Variables</strong> montre toutes les variables. Quelle façon de trouver les bogues, vue au jour 35, ce panneau remplace-t-il?</p>
+<h2>Le cahier des charges</h2>
+<p>La personne propriétaire de la salle d'arcade veut une machine pour son casse-croûte, et t'a envoyé une liste d'exigences. Une telle liste s'appelle un <strong>cahier des charges</strong> (<em>specification</em>), et c'est souvent ainsi que le travail arrive dans un vrai emploi.</p>
 <ol>
-<li>The machine asks, "What would you like? (espresso/latte/cappuccino)". When a drink is done, it asks again.</li>
-<li>If someone types <strong>off</strong>, the program ends.</li>
-<li>If someone types <strong>report</strong>, it shows what is left: water, milk, coffee and money.</li>
-<li>When a drink is ordered, check that there are <strong>enough resources</strong>. If not, say which one is missing, such as "Sorry, not enough water."</li>
-<li>If there is enough, ask for <strong>coins</strong>: toonies ($2), loonies ($1), quarters ($0.25), dimes ($0.10) and nickels ($0.05).</li>
-<li>If the customer paid too little, give the money back. If they paid too much, give <strong>change</strong>.</li>
-<li>If the payment works, take the ingredients out of the stock, and serve the drink.</li>
+<li>La machine demande : « Que veux-tu? (cola/flotteur/lait frappé) ». Quand une commande est servie, elle redemande.</li>
+<li>Si quelqu'un tape <strong>arrêt</strong>, le programme se termine.</li>
+<li>Si quelqu'un tape <strong>rapport</strong>, elle montre ce qui reste : le soda, la crème glacée, le sirop et l'argent.</li>
+<li>Quand on commande, elle vérifie qu'il y a <strong>assez de ressources</strong>. Sinon, elle dit laquelle manque, par exemple « Oups, il ne reste pas assez de crème glacée. »</li>
+<li>S'il y en a assez, elle demande les <strong>pièces</strong> : les pièces de 2 $, de 1 $, de 25 cents, de 10 cents et de 5 cents.</li>
+<li>Si la personne n'a pas assez payé, la machine rend l'argent. Si elle a trop payé, la machine rend la <strong>monnaie</strong>.</li>
+<li>Si le paiement est bon, la machine retire les ingrédients des réserves, et sert la commande.</li>
 </ol>
-<p>The data:</p>
-<pre class="py" data-name="coffee_data.py">MENU = {
-    "espresso": {"ingredients": {"water": 50, "coffee": 18}, "cost": 2.25},
-    "latte": {"ingredients": {"water": 200, "milk": 150, "coffee": 24}, "cost": 3.50},
-    "cappuccino": {"ingredients": {"water": 250, "milk": 100, "coffee": 24}, "cost": 4.00},
+<p>Les données :</p>
+<pre class="py" data-name="donnees_casse_croute.py">MENU = {
+    "cola": {"ingredients": {"soda": 300, "sirop": 30}, "prix": 2.25},
+    "flotteur": {"ingredients": {"soda": 250, "crème glacée": 150, "sirop": 30}, "prix": 3.50},
+    "lait frappé": {"ingredients": {"crème glacée": 250, "sirop": 40}, "prix": 4.00},
 }
 
-resources = {"water": 300, "milk": 200, "coffee": 100}
+ressources = {"soda": 900, "crème glacée": 300, "sirop": 150}
 </pre>
+<p><code>MENU</code> est un dictionnaire de dictionnaires. <code>MENU["flotteur"]</code> est un dictionnaire, <code>MENU["flotteur"]["ingredients"]</code> en est un autre à l'intérieur, et <code>MENU["flotteur"]["ingredients"]["soda"]</code> vaut 250. Les quantités sont en millilitres. Les clés sont des chaînes, alors elles peuvent contenir des accents et des espaces.</p>
 <div class="project">
-<h3>Today's project: the coffee machine</h3>
-<p>Build the machine one requirement at a time. Run it after each one.</p>
+<h3>Projet du jour : la machine du casse-croûte</h3>
+<p>Construis la machine une exigence à la fois. Exécute-la après chacune.</p>
 </div>
-<p>Some functions you may want: <code>enough(ingredients)</code>, <code>take_coins()</code>, <code>paid_enough(paid, cost)</code>, <code>make(drink)</code>.</p>
+<p>Quelques fonctions qui pourraient t'être utiles : <code>assez(ingredients)</code>, <code>prendre_pieces()</code>, <code>fabriquer(commande)</code>.</p>
 <details>
 <summary>Indice</summary>
-<p>Loop over the ingredients of the drink: <code>for item in ingredients:</code>. Compare <code>ingredients[item]</code> with <code>resources[item]</code>. An espresso has no milk, and a loop over its own ingredients never asks about milk.</p>
+<p>Parcours les ingrédients de la commande : <code>for element in ingredients:</code>. Compare <code>ingredients[element]</code> avec <code>ressources[element]</code>. Un cola ne contient pas de crème glacée, et une boucle sur ses propres ingrédients ne pose jamais de question sur la crème glacée.</p>
 </details>
-<p><strong>Check it with this sequence:</strong> order a latte with 2 toonies. You get $0.50 back. The report should now say water 100, milk 50, coffee 76, money $3.50. Order another latte, and the machine should refuse.</p>
-<h2>Keep this program</h2>
-<p>On Day 53, you will build it again with classes. Save it as <code>coffee_functions.py</code>, so that you can compare.</p>
+<p><strong>Vérifie avec cette séquence :</strong> commande un flotteur avec 2 pièces de 2 $. La machine te rend 0.50 $. Le rapport devrait maintenant indiquer soda 650, crème glacée 150, sirop 120, argent 3.50 $. Commande un lait frappé, et la machine devrait refuser.</p>
+<p>Python écrit les montants avec un point, comme <code>0.50</code>. En français, on écrirait 0,50 $.</p>
+<h2>Garde ce programme</h2>
+<p>Au jour 53, tu vas le reconstruire avec des classes. Enregistre-le sous le nom <code>casse_croute_fonctions.py</code>, pour pouvoir comparer.</p>
 <details>
-<summary>The specification does not say what to do if someone types "tea". What should a good programmer do?</summary>
-<p>Ask the customer. If you cannot, choose something sensible, such as a polite message, and tell the customer what you decided.</p>
+<summary>Le cahier des charges ne dit pas quoi faire si quelqu'un tape « maïs soufflé ». Que devrait faire une bonne programmeuse ou un bon programmeur?</summary>
+<p>Demander à la personne qui a commandé le programme. Si c'est impossible, choisir une solution raisonnable, comme un message poli, et l'informer de ce qui a été décidé.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Ta machine du casse-croûte, <code>casse_croute_fonctions.py</code>.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-47"># Jour 47 : Le passage à PyCharm : la machine du casse-croûte de l&#x27;arcade
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="quest">
 <h2>Quête secondaire : Arcade rétro</h2>
-<p>Turn the coffee machine into an arcade token machine. It takes coins, gives out tokens, and its report says how many tokens are left.</p>
+<p>Apprends à ta machine à vendre aussi des jetons de jeu : 4 jetons pour une pièce de 1 $. Elle commence avec 200 jetons, et son rapport dit combien il en reste.</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>PyCharm</dt><dd>The program on your computer where you now write and run Python. Longer programs, and anything that opens a window, need it.</dd></div>
-<div><dt>Run panel</dt><dd>The panel at the bottom of PyCharm that shows a program's output. You type your answers to <code>input()</code> there.</dd></div>
-<div><dt>Variables panel</dt><dd>The panel of the PyCharm debugger that shows every variable and its value while a program is paused.</dd></div>
-<div><dt>specification</dt><dd>A list of exactly what a program must do, written before the program.</dd></div>
+<div><dt>PyCharm</dt><dd>Le programme de ton ordinateur où tu écris et exécutes maintenant ton code Python. Les programmes plus longs, et tout ce qui ouvre une fenêtre, en ont besoin.</dd></div>
+<div><dt>panneau Run</dt><dd>Le panneau au bas de PyCharm qui montre la sortie d'un programme. C'est là que tu tapes tes réponses à <code>input()</code>.</dd></div>
+<div><dt>panneau des variables</dt><dd>Le panneau du débogueur de PyCharm qui montre chaque variable et sa valeur pendant qu'un programme est en pause.</dd></div>
+<div><dt>cahier des charges (<em>specification</em>)</dt><dd>La liste précise de ce qu'un programme doit faire, rédigée avant le programme.</dd></div>
+<div><dt>dictionnaire de dictionnaires</dt><dd>Un dictionnaire dont chaque valeur est un autre dictionnaire, comme <code>MENU["flotteur"]["ingredients"]</code>.</dd></div>
 </dl>
 </section>
 </article>
@@ -85,10 +98,10 @@ resources = {"water": 300, "milk": 200, "coffee": 100}
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Set up PyCharm</li>
-<li><b>15 min</b> Read the specification</li>
-<li><b>45 min</b> Project</li>
-<li><b>5 min</b> Save and plan</li>
+<li><b>10 min</b> Préparation de PyCharm</li>
+<li><b>15 min</b> Lecture du cahier des charges</li>
+<li><b>45 min</b> Projet</li>
+<li><b>5 min</b> Enregistrement et plan</li>
 </ol>
 </section>
 <section>

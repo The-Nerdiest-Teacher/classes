@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 49: Turtle art with random numbers</title>
-<meta name="description" content="Day 49: Turtle art with random numbers">
+<title>Day 49: Arcade art with random numbers</title>
+<meta name="description" content="Day 49: Arcade art with random numbers">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body data-root="../" data-base="../../" data-day="49" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Day 49</p>
-<h1>Turtle art with random numbers</h1>
-<p class="lore">Early arcade games such as Asteroids could draw only lines. With lines and random numbers, you can still make art.</p>
+<h1>Arcade art with random numbers</h1>
+<p class="lore">Some early arcade screens could draw only lines, with no filled shapes at all. With lines and random numbers, you can still make art.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -29,8 +29,8 @@
 <h2>Warm-up</h2>
 <p>Trace this in your head. What shape is it?</p>
 <pre class="py">for i in range(36):
-    tim.forward(10)
-    tim.right(10)
+    blip.forward(10)
+    blip.right(10)
 </pre>
 <h2>Tuples</h2>
 <p>A <strong>tuple</strong> looks like a list with round brackets. You can read it in the same way, but you cannot change it.</p>
@@ -40,16 +40,16 @@ x, y = point          # unpack into two variables
 print(x + y)
 point[0] = 9
 </pre>
-<p>Use a tuple for values that should stay together, such as coordinates or a colour. Use a list if items will be added or changed.</p>
+<p>Use a tuple for values that should stay together, such as the coordinates of a spaceship or a colour. Use a list if items will be added or changed, such as a table of high scores.</p>
 <h2>Colours as numbers</h2>
 <p>On Day 6, you saw that a colour is three bytes: red, green and blue, from 0 to 255. Turtle accepts a tuple of three numbers after you set <code>colormode(255)</code>.</p>
 <pre class="py ide" data-name="random_walk.py">import random
 import turtle
 
 turtle.colormode(255)
-tim = turtle.Turtle()
-tim.pensize(12)
-tim.speed("fastest")
+blip = turtle.Turtle()
+blip.pensize(12)
+blip.speed("fastest")
 
 def random_colour():
     """Return a random (red, green, blue) tuple."""
@@ -59,35 +59,44 @@ def random_colour():
     return (r, g, b)
 
 for step in range(200):
-    tim.color(random_colour())
-    tim.forward(30)
-    tim.setheading(random.choice([0, 90, 180, 270]))
+    blip.color(random_colour())
+    blip.forward(30)
+    blip.setheading(random.choice([0, 90, 180, 270]))
 
 turtle.Screen().exitonclick()
 </pre>
-<p>This is a <strong>random walk</strong>. Scientists use random walks to model gas molecules, animals looking for food, and stock prices.</p>
+<p>This is a <strong>random walk</strong>. In a maze game, an enemy that picks a new direction at random at every corner is doing a random walk. Scientists use random walks to model gas molecules, animals looking for food, and stock prices.</p>
 <div class="note">
 <p><strong>Two ways to import</strong></p>
 <p><code>import turtle</code> means you write <code>turtle.Turtle()</code>. <code>from turtle import Turtle</code> means you write <code>Turtle()</code>. Do not use <code>from turtle import *</code>, because then nobody can tell where a name came from.</p>
 </div>
 <h2>Practice</h2>
-<p><strong>1. Spirograph.</strong> Draw circles of radius 100, turning a little after each, until you are back at the start. Use random colours. If you turn 5 degrees each time, how many circles are needed?</p>
+<p><strong>1. Rosette.</strong> Draw circles of radius 100, turning a little after each, until you are back at the start. Use random colours. If you turn 5 degrees each time, how many circles are needed?</p>
 <figure>
 <img src="../../assets/img/spirograph.png" alt="A ring made of 72 overlapping circles in random colours" width="380">
 <figcaption>Practice 1, with a turn of 5 degrees</figcaption>
 </figure>
 
-<p><strong>2. Night sky.</strong> On a dark background, draw 80 stars of random size at random positions. Look up <code>dot()</code> and <code>bgcolor()</code>.</p>
-<p><strong>3. Your own work.</strong> Make a piece of art that uses a function, a loop and at least one random choice. Give it a title.</p>
+<p><strong>2. Starfield.</strong> Every space shooter needs a background. On a dark screen, draw 80 stars of random size at random positions. Look up <code>dot()</code> and <code>bgcolor()</code>.</p>
+<p><strong>3. Your own work.</strong> Design the art for the side of an arcade cabinet. It must use a function, a loop and at least one random choice. Give your game a title.</p>
 <h2>Exit ticket</h2>
 <p>Give one thing you would store in a tuple and one you would store in a list. Why?</p>
 <details>
 <summary>Why does a random walk look different each time, though the code is the same?</summary>
 <p>Every run starts from a different seed, so the random choices differ. If you call random.seed(1) first, you get the same picture each time.</p>
 </details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>Your cabinet art (practice 3), with the title of your game in a comment at the top.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-49"># Day 49: Arcade art with random numbers
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
 <section class="quest">
 <h2>Side quest: Retro arcade</h2>
-<p>Draw a rock in the style of Asteroids: a closed shape with 8 to 12 sides, in which every side has a random length from 20 to 50.</p>
+<p>Draw a space rock for a shooting game: a closed shape with 8 to 12 sides, in which every side has a random length from 20 to 50.</p>
 <p class="small">Optional. It uses only what you have learned so far.</p>
 </section>
 <section class="new">

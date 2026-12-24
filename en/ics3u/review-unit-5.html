@@ -27,48 +27,48 @@
 <li>describe a game loop and a collision check?</li>
 </ul>
 <h2>Trace these</h2>
-<pre class="py run" data-name="1">class Counter:
+<pre class="py run" data-name="1">class Scoreboard:
     def __init__(self, start=0):
-        self.value = start
+        self.points = start
 
-    def up(self, by=1):
-        self.value += by
+    def add(self, by=1):
+        self.points += by
 
-a = Counter()
-b = Counter(10)
-a.up()
-a.up(5)
-b.up()
-c = a
-c.up()
-print(a.value, b.value, c.value)
+player1 = Scoreboard()
+player2 = Scoreboard(10)
+player1.add()
+player1.add(5)
+player2.add()
+best = player1
+best.add()
+print(player1.points, player2.points, best.points)
 </pre>
 <details class="result"><summary>Show the output</summary>
 <pre class="out">7 11 7
 </pre>
 </details>
-<p><code>c = a</code> does not make a copy. Both names point to the same object.</p>
-<pre class="py run" data-name="2">class Vehicle:
-    def __init__(self, wheels):
-        self.wheels = wheels
+<p><code>best = player1</code> does not make a copy. Both names point to the same object.</p>
+<pre class="py run" data-name="2">class Enemy:
+    def __init__(self, health):
+        self.health = health
 
     def describe(self):
-        return f"{self.wheels} wheels"
+        return f"{self.health} health"
 
-class Truck(Vehicle):
-    def __init__(self, load):
-        super().__init__(6)
-        self.load = load
+class Boss(Enemy):
+    def __init__(self, shield):
+        super().__init__(60)
+        self.shield = shield
 
     def describe(self):
-        return super().describe() + f" and {self.load} kg"
+        return super().describe() + f" and a shield of {self.shield}"
 
-print(Vehicle(2).describe())
-print(Truck(900).describe())
+print(Enemy(20).describe())
+print(Boss(900).describe())
 </pre>
 <details class="result"><summary>Show the output</summary>
-<pre class="out">2 wheels
-6 wheels and 900 kg
+<pre class="out">20 health
+60 health and a shield of 900
 </pre>
 </details>
 <h2>Short answers</h2>
@@ -81,34 +81,38 @@ print(Truck(900).describe())
 <p>In our games it is one: it inherits from Turtle so that it can write on the screen.</p>
 </details>
 <details>
-<summary>What is wrong with <code>screen.onkey(player.go_up(), "Up")</code>?</summary>
-<p>The brackets call the method at once. The screen needs the method itself, player.go_up.</p>
+<summary>What is wrong with <code>screen.onkey(paddle.go_up(), "Up")</code>?</summary>
+<p>The brackets call the method at once. The screen needs the method itself, paddle.go_up.</p>
 </details>
 <details>
-<summary>Why does Snake move its segments starting from the tail?</summary>
+<summary>Why does the snake in Pixel Python move its segments starting from the tail?</summary>
 <p>Each one needs the old position of the one in front, which would be lost if the front moved first.</p>
 </details>
 <details>
-<summary>The ball is at (0, 275), moving at x 5 and y 5. The walls are at 280. Give the next three positions.</summary>
+<summary>The ball of Neon Rally is at (0, 275), moving at x 5 and y 5. The walls are at 280. Give the next three positions.</summary>
 <p>(5, 280), then (10, 285), where y is over 280 and the direction changes, then (15, 280).</p>
+</details>
+<details>
+<summary>In the snack machine of Day 53, the money machine and the snack maker are two objects. Give one advantage of this over the version of Day 47.</summary>
+<p>Each class has one job and can be tested and reused by itself. The main program becomes short and reads almost like sentences.</p>
 </details>
 <h2>Write these</h2>
 <p><strong>1.</strong> From this diagram, write the class.</p>
 <pre class="out">+---------------------------+
-| Song                      |
+| Game                      |
 +---------------------------+
 | title: str                |
-| seconds: int              |
+| tokens: int               |
 | plays: int (starts at 0)  |
 +---------------------------+
 | play()                    |
-| is_long(): bool           |
+| is_pricey(): bool         |
 | __str__(): str            |
 +---------------------------+
 </pre>
-<p><code>play()</code> adds 1 to the plays. <code>is_long()</code> is True above 300 seconds.</p>
-<p><strong>2.</strong> Write <code>Playlist</code>, which has a list of songs, with <code>add(song)</code>, <code>total_time()</code> and <code>most_played()</code>.</p>
-<p><strong>3.</strong> Write <code>LiveSong</code>, a subclass of <code>Song</code> with a <code>city</code>. Its <code>__str__</code> adds the city to the end.</p>
+<p><code>tokens</code> is the price of one play. <code>play()</code> adds 1 to the plays. <code>is_pricey()</code> is True above 2 tokens.</p>
+<p><strong>2.</strong> Write <code>Arcade</code>, which has a list of games, with <code>add(game)</code>, <code>total_plays()</code> and <code>most_played()</code>.</p>
+<p><strong>3.</strong> Write <code>PinballTable</code>, a subclass of <code>Game</code> with a number of <code>balls</code>. Its <code>__str__</code> adds the number of balls to the end.</p>
 </article>
 </main>
 

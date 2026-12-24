@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 50 : Dot painting and coordinates</title>
-<meta name="description" content="Jour 50 : Dot painting and coordinates">
+<title>Jour 50 : Les pixels et les coordonnées</title>
+<meta name="description" content="Jour 50 : Les pixels et les coordonnées">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="50" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 50</p>
-<h1>Dot painting and coordinates</h1>
-<p class="lore">Every arcade screen is a grid of dots, and every dot has an address: x and y.</p>
+<h1>Les pixels et les coordonnées</h1>
+<p class="lore">Chaque écran d'arcade est une grille de points, et chaque point a une adresse : x et y.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,104 +20,117 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Move to exact positions with goto()</li>
-<li>Draw a grid with nested loops</li>
-<li>Plan positions with arithmetic</li>
+<li>Se déplacer à des positions exactes avec goto()</li>
+<li>Dessiner une grille avec des boucles imbriquées</li>
+<li>Planifier des positions à l'aide de calculs</li>
 </ul>
 </section>
 
-<h2>Warm-up</h2>
-<p>On squared paper, mark the centre as (0, 0). Plot a 4 × 4 grid of dots, 50 units apart, with the bottom-left dot at (-75, -75). What are the coordinates of the top-right dot?</p>
-<h2>The turtle's map</h2>
-<p>The centre of the window is (0, 0). Positive x is to the right and positive y is up, as in math class. <code>Screen().setup(width=600, height=600)</code> makes a window that reaches from about -300 to 300 each way.</p>
+<h2>Mise en train</h2>
+<p>Sur du papier quadrillé, marque le centre : c'est (0, 0). Place une grille de 4 × 4 points, espacés de 50 unités, avec le point du coin inférieur gauche à (-75, -75). Quelles sont les coordonnées du point du coin supérieur droit?</p>
+<h2>La carte de la tortue</h2>
+<p>Le centre de la fenêtre est (0, 0). Les x positifs vont vers la droite et les y positifs vont vers le haut, comme en mathématiques. <code>Screen().setup(width=600, height=600)</code> crée une fenêtre qui va d'environ -300 à 300 dans chaque direction. <em>Width</em> veut dire « largeur » et <em>height</em>, « hauteur ».</p>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Method</th>
-<th>Does</th>
+<th>Méthode</th>
+<th>Ce qu'elle fait</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>tim.goto(x, y)</code></td>
-<td>Moves to a spot, and draws a line if the pen is down</td>
+<td><code>blip.goto(x, y)</code></td>
+<td>Va à un endroit, et trace une ligne si le crayon est baissé</td>
 </tr>
 <tr>
-<td><code>tim.teleport(x, y)</code></td>
-<td>Moves with no line (Python 3.12 and later)</td>
+<td><code>blip.teleport(x, y)</code></td>
+<td>Se déplace sans tracer de ligne (Python 3.12 et plus récent)</td>
 </tr>
 <tr>
-<td><code>tim.xcor()</code>, <code>tim.ycor()</code></td>
-<td>Return the current position</td>
+<td><code>blip.xcor()</code>, <code>blip.ycor()</code></td>
+<td>Renvoient la position actuelle</td>
 </tr>
 <tr>
-<td><code>tim.setheading(0)</code></td>
-<td>Faces right. 90 is up, 180 is left, 270 is down</td>
+<td><code>blip.setheading(0)</code></td>
+<td>Pointe vers la droite. 90 est le haut, 180 la gauche, 270 le bas</td>
 </tr>
 <tr>
-<td><code>tim.dot(20, "red")</code></td>
-<td>A dot with a diameter of 20</td>
+<td><code>blip.dot(20, "red")</code></td>
+<td>Un point de 20 de diamètre</td>
 </tr>
 </tbody>
 </table></div>
+<p><code>penup()</code> lève le crayon pour que la tortue se déplace sans dessiner, et <code>pendown()</code> le baisse. <code>hideturtle()</code> cache la tortue, pour qu'on ne voie que le dessin.</p>
 <div class="project">
-<h3>Today's project: dot painting</h3>
-<p>Some modern artists have sold grids of coloured dots for a great deal of money. Yours will have 10 rows of 10 dots, each with a diameter of 20 and 50 units apart, in colours from your own palette.</p>
+<h3>Projet du jour : un écran de pixels</h3>
+<p>L'écran d'une vieille borne d'arcade était une grille de points de couleur, appelés <strong>pixels</strong>. Le tien aura 10 rangées de 10 points, chacun de 20 de diamètre, espacés de 50 unités, dans les couleurs de ta propre palette.</p>
 </div>
 <ol>
-<li>Choose a palette of at least eight colours as a list of RGB tuples. Take them from a photo you like with a colour picker.</li>
-<li>Work out where the bottom-left dot must be to put the grid in the centre.</li>
-<li>Use a loop inside a loop: one for the rows, one for the dots in a row.</li>
-<li>Hide the turtle and lift the pen, so that only dots show.</li>
+<li>Choisis une palette d'au moins huit couleurs, sous la forme d'une liste de tuples RVB. Les vieilles machines ne pouvaient montrer que quelques couleurs à la fois, alors choisis les tiennes avec soin, à l'aide d'un sélecteur de couleurs.</li>
+<li>Calcule où doit se trouver le point du coin inférieur gauche pour que la grille soit centrée.</li>
+<li>Utilise une boucle dans une boucle : une pour les rangées, une pour les points d'une rangée.</li>
+<li>Cache la tortue et lève le crayon, pour qu'on ne voie que les points.</li>
 </ol>
-<pre class="py ide" data-name="dots.py">import random
+<pre class="py ide" data-name="pixels.py">import random
 import turtle
 
 turtle.colormode(255)
-PALETTE = [(163, 22, 29), (237, 189, 76), (28, 26, 29)]    # add more of your own
-SPACING = 50
-SIZE = 20
+PALETTE = [(163, 22, 29), (237, 189, 76), (28, 26, 29)]    # ajoute les tiennes
+ESPACE = 50
+TAILLE = 20
 
-pen = turtle.Turtle()
-pen.hideturtle()
-pen.penup()
-pen.speed("fastest")
+crayon = turtle.Turtle()
+crayon.hideturtle()
+crayon.penup()
+crayon.speed("fastest")
 
-# your nested loops go here
+# tes boucles imbriquées vont ici
 
 turtle.Screen().exitonclick()
 </pre>
 <figure>
-<img src="../assets/img/dots.png" alt="A 10 by 10 grid of coloured dots" width="380">
-<figcaption>One possible painting</figcaption>
+<img src="../assets/img/dots.png" alt="Une grille de 10 sur 10 points de couleur" width="380">
+<figcaption>Un écran possible</figcaption>
 </figure>
 
-<p><strong>Level up</strong></p>
+<p><strong>Pour aller plus loin</strong></p>
 <ul>
-<li>No two neighbours in a row may have the same colour.</li>
-<li>Make the dots grow toward the centre.</li>
-<li>Read about <code>colorgram.py</code>, a package that pulls the colours out of an image. In PyCharm, the Python Packages panel installs packages.</li>
+<li>Deux voisins d'une même rangée ne peuvent pas avoir la même couleur.</li>
+<li>Fais grossir les points vers le centre.</li>
+<li>Dessine un <strong>lutin</strong> (<em>sprite</em>), une petite image pour un jeu. Planifie une créature de ton invention sur du papier quadrillé, sous la forme de rangées de 0 et de 1. Stocke chaque rangée dans une liste, et dessine un point seulement là où il y a un 1.</li>
+<li>Renseigne-toi sur <code>colorgram.py</code>, un paquet qui extrait les couleurs d'une image. Dans PyCharm, le panneau <strong>Python Packages</strong> installe les paquets.</li>
 </ul>
-<h2>Gallery</h2>
-<p>Leave your painting on the screen. Walk around and find one that used the coordinates in a way you did not think of.</p>
+<h2>Galerie</h2>
+<p>Laisse ton écran affiché. Promène-toi dans la classe et trouve une personne qui a utilisé les coordonnées d'une façon à laquelle tu n'avais pas pensé.</p>
 <details>
-<summary>Why does 10 dots with 50 between them cover 450 units, and not 500?</summary>
-<p>Ten dots have nine gaps. Counting gaps in place of posts is called a fencepost error, and it is a common source of bugs.</p>
+<summary>Pourquoi 10 points espacés de 50 couvrent-ils 450 unités, et non 500?</summary>
+<p>Dix points ont neuf espaces entre eux. Compter les espaces au lieu des poteaux s'appelle une erreur de poteaux de clôture (fencepost error), et c'est une source fréquente de bogues.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Ton écran de pixels, <code>pixels.py</code>.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-50"># Jour 50 : Les pixels et les coordonnées
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="quest">
 <h2>Quête secondaire : Arcade rétro</h2>
-<p>Draw a Space Invader out of dots. Plan it on graph paper as rows of 0s and 1s, store each row in a list, and loop through the rows.</p>
+<p>Dessine un cœur fait de points, pour l'affichage des vies d'un jeu. Planifie-le sur du papier quadrillé sous la forme de rangées de 0 et de 1, stocke chaque rangée dans une liste, et parcours les rangées.</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>coordinates</dt><dd>A pair of numbers, x and y, that name a place in the window. The centre is (0, 0).</dd></div>
-<div><dt><code>.penup()</code>, <code>.pendown()</code></dt><dd>Lift the pen so that moving draws nothing, and put it down again.</dd></div>
-<div><dt><code>.goto(x, y)</code></dt><dd>Moves the turtle straight to a place.</dd></div>
-<div><dt><code>.dot(size, colour)</code></dt><dd>Draws a filled circle where the turtle is.</dd></div>
-<div><dt><code>.hideturtle()</code></dt><dd>Hides the turtle shape, so that only the drawing shows.</dd></div>
-<div><dt><code>.setup(width, height)</code></dt><dd>A method of the screen that sets the size of the window.</dd></div>
+<div><dt>pixel</dt><dd>Un point d'un écran. Une image à l'écran est une grille de pixels.</dd></div>
+<div><dt>coordonnées</dt><dd>Une paire de nombres, x et y, qui désigne un endroit de la fenêtre. Le centre est (0, 0).</dd></div>
+<div><dt><code>.penup()</code>, <code>.pendown()</code></dt><dd>Lèvent le crayon pour que la tortue se déplace sans dessiner, et le baissent de nouveau.</dd></div>
+<div><dt><code>.goto(x, y)</code></dt><dd>Amène la tortue directement à un endroit.</dd></div>
+<div><dt><code>.dot(taille, couleur)</code></dt><dd>Dessine un cercle plein là où se trouve la tortue.</dd></div>
+<div><dt><code>.hideturtle()</code></dt><dd>Cache la tortue, pour qu'on ne voie que le dessin.</dd></div>
+<div><dt><code>.setup(width, height)</code></dt><dd>Une méthode de l'écran qui fixe la largeur et la hauteur de la fenêtre.</dd></div>
+<div><dt>lutin (<em>sprite</em>)</dt><dd>Une petite image utilisée dans un jeu, comme un personnage ou une pièce.</dd></div>
 </dl>
 </section>
 </article>
@@ -126,10 +139,10 @@ turtle.Screen().exitonclick()
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>15 min</b> Lesson</li>
-<li><b>40 min</b> Project</li>
-<li><b>10 min</b> Gallery</li>
+<li><b>10 min</b> Mise en train</li>
+<li><b>15 min</b> Leçon</li>
+<li><b>40 min</b> Projet</li>
+<li><b>10 min</b> Galerie</li>
 </ol>
 </section>
 <section>

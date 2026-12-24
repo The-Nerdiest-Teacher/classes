@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 51 : Writing your own classes</title>
-<meta name="description" content="Jour 51 : Writing your own classes">
+<title>Jour 51 : Écrire tes propres classes</title>
+<meta name="description" content="Jour 51 : Écrire tes propres classes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="51" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 51</p>
-<h1>Writing your own classes</h1>
-<p class="lore">A new challenger appears. Today you design your own kind of game character, with its own stats and moves.</p>
+<h1>Écrire tes propres classes</h1>
+<p class="lore">Un nouvel adversaire entre en scène. Aujourd'hui, tu conçois ta propre sorte de personnage de jeu, avec ses statistiques et ses mouvements.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,122 +20,132 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Define a class with attributes and methods</li>
-<li>Explain <strong>init</strong> and self</li>
-<li>Draw a class as a UML diagram</li>
+<li>Définir une classe avec des attributs et des méthodes</li>
+<li>Expliquer <strong>init</strong> et self</li>
+<li>Représenter une classe par un diagramme UML</li>
 </ul>
 </section>
 
-<h2>Warm-up</h2>
-<p>A game has 50 enemies. Each has a name, health and a position. How would you store them with what you knew last month? What gets messy?</p>
-<h2>Your first class</h2>
-<pre class="py run">class Player:
-    def __init__(self, name, lives=3):
-        self.name = name
-        self.lives = lives
-        self.score = 0
+<h2>Mise en train</h2>
+<p>Un jeu contient 50 ennemis. Chacun a un nom, des points de vie et une position. Comment les stockerais-tu avec ce que tu savais le mois dernier? Qu'est-ce qui deviendrait compliqué?</p>
+<h2>Ta première classe</h2>
+<pre class="py run">class Joueur:
+    def __init__(self, nom, vies=3):
+        self.nom = nom
+        self.vies = vies
+        self.pointage = 0
 
-    def collect_coin(self):
-        self.score += 10
+    def ramasser_piece(self):
+        self.pointage += 10
 
-    def get_hit(self):
-        self.lives -= 1
-        if self.lives == 0:
-            print(f"{self.name} is out with {self.score} points")
+    def encaisser_coup(self):
+        self.vies -= 1
+        if self.vies == 0:
+            print(f"{self.nom} est hors jeu avec {self.pointage} points")
 
-one = Player("Ada")
-two = Player("Linus", 1)
+un = Joueur("Ada")
+deux = Joueur("Linus", 1)
 
-one.collect_coin()
-one.collect_coin()
-two.collect_coin()
-two.get_hit()
-print(one.name, one.score, one.lives)
+un.ramasser_piece()
+un.ramasser_piece()
+deux.ramasser_piece()
+deux.encaisser_coup()
+print(un.nom, un.pointage, un.vies)
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">Linus is out with 10 points
+<pre class="out">Linus est hors jeu avec 10 points
 Ada 20 3
 </pre>
 </details>
 <ul>
-<li>Class names use <strong>CapitalizedWords</strong>.</li>
-<li><code>__init__</code> (two underscores on each side) is the <strong>constructor</strong>. It runs by itself each time you build an object, and sets up the attributes.</li>
-<li><code>self</code> means "the object we are talking about". In <code>one.collect_coin()</code>, <code>self</code> is <code>one</code>. Python fills it in for you, so you do not type it in the brackets.</li>
-<li><code>self.score</code> belongs to the object and lasts as long as the object does. A plain <code>score</code> inside a method would vanish at the end of the method.</li>
+<li>Les noms de classes s'écrivent avec <strong>une majuscule à chaque mot</strong>, sans tiret bas : <code>Joueur</code>, <code>CarteJetons</code>.</li>
+<li><code>__init__</code> (deux tirets bas de chaque côté) est le <strong>constructeur</strong>. Il s'exécute tout seul chaque fois que tu construis un objet, et il prépare les attributs. <em>Init</em> est l'abréviation d'<em>initialize</em>, « initialiser ».</li>
+<li><code>self</code> veut dire « soi-même » : c'est l'objet dont on parle. Dans <code>un.ramasser_piece()</code>, <code>self</code> est <code>un</code>. Python le fournit pour toi, alors tu ne l'écris pas entre les parenthèses de l'appel.</li>
+<li><code>self.pointage</code> appartient à l'objet et dure aussi longtemps que lui. Un simple <code>pointage</code> dans une méthode disparaîtrait à la fin de la méthode.</li>
 </ul>
 <h2>UML</h2>
-<p>A <strong>UML class diagram</strong> is a box with three parts: the name, the attributes and the methods.</p>
+<p>Un <strong>diagramme de classe UML</strong> est une boîte en trois parties : le nom, les attributs et les méthodes.</p>
 <pre class="out">+------------------------+
-| Player                 |
+| Joueur                 |
 +------------------------+
-| name: str              |
-| lives: int             |
-| score: int             |
+| nom: str               |
+| vies: int              |
+| pointage: int          |
 +------------------------+
-| collect_coin()         |
-| get_hit()              |
+| ramasser_piece()       |
+| encaisser_coup()       |
 +------------------------+
 </pre>
-<p>It lets you plan a program or explain it, without showing any code.</p>
-<h2>Printing an object</h2>
-<p><code>print(one)</code> shows something like <code>&lt;__main__.Player object at 0x7f...&gt;</code>. Add a method called <code>__str__</code> to choose what it says:</p>
-<pre class="py run">class Song:
-    def __init__(self, title, seconds):
-        self.title = title
-        self.seconds = seconds
+<p>Il permet de planifier un programme ou de l'expliquer, sans montrer de code.</p>
+<h2>Afficher un objet</h2>
+<p>Une borne d'arcade affiche le tableau de ses meilleurs résultats. Pourtant, si tu affiches un objet, <code>print(un)</code> montre quelque chose comme <code>&lt;__main__.Joueur object at 0x7f...&gt;</code>. Ajoute une méthode nommée <code>__str__</code> pour choisir ce qui s'affiche :</p>
+<pre class="py run">class Course:
+    def __init__(self, pilote, secondes):
+        self.pilote = pilote
+        self.secondes = secondes
 
     def __str__(self):
-        return f"{self.title} ({self.seconds // 60}:{self.seconds % 60:02})"
+        return f"{self.pilote} ({self.secondes // 60}:{self.secondes % 60:02})"
 
-playlist = [Song("Northern Lights", 215), Song("Snow Day", 187)]
-for song in playlist:
-    print(song)
+meilleurs_temps = [Course("ACE", 215), Course("ZED", 187)]
+for course in meilleurs_temps:
+    print(course)
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">Northern Lights (3:35)
-Snow Day (3:07)
+<pre class="out">ACE (3:35)
+ZED (3:07)
 </pre>
 </details>
-<h2>Practice</h2>
-<p><strong>1. Bank account.</strong> Write <code>Account</code> with an owner and a balance, and the methods <code>deposit(amount)</code> and <code>withdraw(amount)</code>. A withdrawal that is too big is refused. Show your UML diagram first.</p>
-<p><strong>2. Rectangle.</strong> Write <code>Rectangle(width, height)</code> with <code>area()</code>, <code>perimeter()</code> and <code>is_square()</code>, which all return values.</p>
-<p><strong>3. Fix it.</strong> This class has three mistakes.</p>
-<pre class="py run" data-name="Broken class">class Dog:
-    def __init__(self, name):
-        name = name
-        self.tricks = []
+<p>Chaque <code>Course</code> est une ligne du tableau des meilleurs temps d'un jeu de course. <code>:02</code> affiche les secondes sur deux chiffres, pour que 7 secondes s'écrive <code>07</code>.</p>
+<h2>Exercices</h2>
+<p><strong>1. La carte de jetons.</strong> Les gens chargent des jetons sur une carte et les dépensent aux machines. Écris <code>CarteJetons</code>, avec un nom et un solde, et les méthodes <code>ajouter(jetons)</code> et <code>jouer(prix)</code>. Une partie qui coûte plus que le solde est refusée. Montre d'abord ton diagramme UML.</p>
+<p><strong>2. La boîte de collision.</strong> Dans un jeu, le rectangle invisible qui entoure un personnage et qui sert à détecter les collisions s'appelle une boîte de collision (<em>hitbox</em>). Écris <code>BoiteCollision(largeur, hauteur)</code> avec <code>aire()</code>, <code>perimetre()</code> et <code>est_carree()</code>, qui renvoient toutes une valeur.</p>
+<p><strong>3. Corrige-la.</strong> Cette classe contient trois erreurs.</p>
+<pre class="py run" data-name="Une classe brisée">class Robot:
+    def __init__(self, nom):
+        nom = nom
+        self.mouvements = []
 
-    def learn(trick):
-        self.tricks.append(trick)
+    def apprendre(mouvement):
+        self.mouvements.append(mouvement)
 
-    def show(self):
-        print(f"{self.name} can: {tricks}")
+    def montrer(self):
+        print(f"{self.nom} sait faire : {mouvements}")
 
-rex = Dog("Rex")
-rex.learn("sit")
-rex.show()
+bolt = Robot("Bolt")
+bolt.apprendre("sauter")
+bolt.montrer()
 </pre>
-<p><strong>4. Pet.</strong> Make a virtual pet with hunger, happiness and energy, and the methods <code>feed()</code>, <code>play()</code> and <code>sleep()</code>. Each method changes at least two attributes. Run it in a loop until the pet gets too hungry.</p>
-<h2>Exit ticket</h2>
-<p>What does <code>self</code> stand for in <code>two.get_hit()</code>?</p>
+<p><strong>4. L'animal virtuel.</strong> Dans les années 1990, des millions de personnes transportaient un animal virtuel sur un porte-clés. Crée un animal virtuel qui a de la faim, de la joie et de l'énergie, et les méthodes <code>nourrir()</code>, <code>jouer()</code> et <code>dormir()</code>. Chaque méthode modifie au moins deux attributs. Fais-le vivre dans une boucle jusqu'à ce qu'il ait trop faim.</p>
+<h2>Billet de sortie</h2>
+<p>Que représente <code>self</code> dans <code>deux.encaisser_coup()</code>?</p>
 <details>
-<summary>You make two objects from one class and change an attribute of the first. Does the second change?</summary>
-<p>No. Each object has its own copy of the attributes that were set in <strong>init</strong>.</p>
+<summary>Tu crées deux objets à partir d'une même classe et tu modifies un attribut du premier. Le second change-t-il?</summary>
+<p>Non. Chaque objet a sa propre copie des attributs préparés dans <strong>init</strong>.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Ta classe <code>CarteJetons</code> et son diagramme UML. Une photo du diagramme convient.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-51"># Jour 51 : Écrire tes propres classes
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="quest">
 <h2>Quête secondaire : Arcade rétro</h2>
-<p>Write a class <code>Fighter</code> with a name, a health of 100 and a method <code>hit(damage)</code> that lowers the health. Make two fighters, and let them trade hits until one reaches 0.</p>
+<p>Écris une classe <code>Combattant</code> avec un nom, 100 points de vie et une méthode <code>frapper(degats)</code> qui réduit les points de vie. Crée deux objets, et fais-les échanger des coups jusqu'à ce que l'un des deux arrive à 0.</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt><code>class Player:</code></dt><dd>Starts the definition of your own class.</dd></div>
-<div><dt><code>__init__</code></dt><dd>The method that runs by itself when an object is built. It sets up the attributes. It is called the constructor.</dd></div>
-<div><dt><code>self</code></dt><dd>Inside a class, the object that the method is working on. <code>self.name</code> is this object's own name.</dd></div>
-<div><dt><code>self.score = 0</code></dt><dd>Makes an attribute and gives it a first value.</dd></div>
-<div><dt><code>__str__</code></dt><dd>A method that returns the string to show when you <code>print()</code> the object.</dd></div>
-<div><dt>UML class diagram</dt><dd>A box with three parts: the class name, its attributes and its methods.</dd></div>
+<div><dt><code>class Joueur:</code></dt><dd>Commence la définition de ta propre classe.</dd></div>
+<div><dt><code>__init__</code></dt><dd>La méthode qui s'exécute toute seule quand un objet est construit. Elle prépare les attributs. On l'appelle le constructeur.</dd></div>
+<div><dt><code>self</code></dt><dd>Dans une classe, l'objet sur lequel la méthode travaille. <code>self.nom</code> est le nom de cet objet-là.</dd></div>
+<div><dt><code>self.pointage = 0</code></dt><dd>Crée un attribut et lui donne une première valeur.</dd></div>
+<div><dt><code>__str__</code></dt><dd>Une méthode qui renvoie la chaîne à montrer quand on affiche l'objet avec <code>print()</code>.</dd></div>
+<div><dt>diagramme de classe UML</dt><dd>Une boîte en trois parties : le nom de la classe, ses attributs et ses méthodes.</dd></div>
 </dl>
 </section>
 </article>
@@ -144,10 +154,10 @@ rex.show()
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>25 min</b> Lesson</li>
-<li><b>30 min</b> Practice</li>
-<li><b>10 min</b> Exit ticket</li>
+<li><b>10 min</b> Mise en train</li>
+<li><b>25 min</b> Leçon</li>
+<li><b>30 min</b> Exercices</li>
+<li><b>10 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>

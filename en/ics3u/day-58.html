@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 58: Pong, part 1: paddles and a ball</title>
-<meta name="description" content="Day 58: Pong, part 1: paddles and a ball">
+<title>Day 58: A paddle game, part 1: paddles and a ball</title>
+<meta name="description" content="Day 58: A paddle game, part 1: paddles and a ball">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body data-root="../" data-base="../../" data-day="58" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Day 58</p>
-<h1>Pong, part 1: paddles and a ball</h1>
-<p class="lore">Pong, 1972: two paddles, one ball, and the start of the video game industry.</p>
+<h1>A paddle game, part 1: paddles and a ball</h1>
+<p class="lore">1972: two paddles, one ball, and the start of the video game industry.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -27,18 +27,18 @@
 </section>
 
 <h2>Plan</h2>
-<p>Pong came out in 1972 and was one of the first video games to become a hit. Two paddles, a ball and a score.</p>
-<p>With a partner, list the problems and the classes, as you did for Snake. For each class, write "is a" or "has a" turtle.</p>
+<p>In 1972, a game of electronic table tennis became one of the first video games to be a hit, and paddle games have filled arcades ever since. Yours is called Neon Rally: two paddles, a ball and a score, in colours you choose.</p>
+<p>With a partner, list the problems and the classes, as you did for your snake game. For each class, write "is a" or "has a" turtle.</p>
 <h2>Paddles</h2>
-<p>One class, two objects. The starting position is an argument.</p>
+<p>One class, two objects. The starting position and the colour are arguments, so each paddle can be different.</p>
 <pre class="py ide" data-name="paddle.py">from turtle import Turtle
 
 
 class Paddle(Turtle):
-    def __init__(self, position):
+    def __init__(self, position, colour):
         super().__init__()
         self.shape("square")
-        self.color("white")
+        self.color(colour)
         self.shapesize(stretch_wid=5, stretch_len=1)    # 100 high, 20 wide
         self.penup()
         self.goto(position)
@@ -55,12 +55,12 @@ from paddle import Paddle
 
 screen = Screen()
 screen.setup(width=800, height=600)
-screen.bgcolor("black")
-screen.title("Pong")
+screen.bgcolor("midnight blue")
+screen.title("Neon Rally")
 screen.tracer(0)
 
-right_paddle = Paddle((350, 0))
-left_paddle = Paddle((-350, 0))
+right_paddle = Paddle((350, 0), "cyan")
+left_paddle = Paddle((-350, 0), "magenta")
 
 screen.listen()
 screen.onkeypress(right_paddle.go_up, "Up")
@@ -98,7 +98,7 @@ screen.exitonclick()
 </table></div>
 <p>Write the class <code>Ball</code> in <code>ball.py</code>:</p>
 <ul>
-<li>It inherits from <code>Turtle</code>. It is a white circle with the pen up.</li>
+<li>It inherits from <code>Turtle</code>. It is a yellow circle with the pen up.</li>
 <li>It has the attributes <code>x_move</code> and <code>y_move</code>, which both start at 5.</li>
 <li><code>move()</code> goes to a new position.</li>
 <li><code>bounce_y()</code> and <code>bounce_x()</code> change the sign.</li>
@@ -108,12 +108,21 @@ screen.exitonclick()
 <h2>Extra time</h2>
 <ul>
 <li>Stop the paddles from leaving the screen.</li>
-<li>Draw a dashed line down the middle. You did this on Day 48.</li>
+<li>Draw a circle in the centre of the court, as on a hockey rink. You drew circles on Day 49.</li>
 </ul>
 <details>
 <summary>Why keep x_move and y_move as attributes, and not type 5 inside move()?</summary>
 <p>The ball needs to remember which way it is going between frames, and a bounce has to be able to change it.</p>
 </details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>Your <code>paddle.py</code>, <code>ball.py</code> and <code>main.py</code> as they are right now.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-58"># Day 58: A paddle game, part 1: paddles and a ball
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
 <section class="new">
 <h2>New today</h2>
 <dl>

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 47: Moving to PyCharm: the coffee machine</title>
-<meta name="description" content="Day 47: Moving to PyCharm: the coffee machine">
+<title>Day 47: Moving to PyCharm: the arcade snack machine</title>
+<meta name="description" content="Day 47: Moving to PyCharm: the arcade snack machine">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body data-root="../" data-base="../../" data-day="47" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Day 47</p>
-<h1>Moving to PyCharm: the coffee machine</h1>
-<p class="lore">Insert coin. Every arcade machine is a coin slot, a program and a screen. Today's machine sells coffee.</p>
+<h1>Moving to PyCharm: the arcade snack machine</h1>
+<p class="lore">Insert coin. Every arcade machine is a coin slot, a program and a screen. Today's machine sells snacks.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -27,47 +27,58 @@
 </section>
 
 <h2>Set up</h2>
+<p>Welcome to the arcade. For the next seventeen days you will build the machines and the games that fill it.</p>
 <p>From now on, you write programs in PyCharm, in a project called <code>unit5_games</code>. Code boxes labelled <strong>Run this one in PyCharm</strong> need a real window, so the page only offers a Copy button.</p>
 <p>Put a breakpoint in any program: click beside a line number, so that a red dot appears. Then right-click in the code and choose <strong>Debug</strong>. The program pauses at the dot, and the <strong>Threads &amp; Variables</strong> panel shows every variable. Which way of finding bugs from Day 35 does that panel replace?</p>
 <h2>The specification</h2>
-<p>A customer has sent you a list of requirements. This is how work often arrives in a real job.</p>
+<p>The owner of the arcade wants a machine for the snack bar, and has sent you a list of requirements. A list like this is called a <strong>specification</strong>, and it is how work often arrives in a real job.</p>
 <ol>
-<li>The machine asks, "What would you like? (espresso/latte/cappuccino)". When a drink is done, it asks again.</li>
+<li>The machine asks, "What would you like? (cola/float/shake)". When a snack is done, it asks again.</li>
 <li>If someone types <strong>off</strong>, the program ends.</li>
-<li>If someone types <strong>report</strong>, it shows what is left: water, milk, coffee and money.</li>
-<li>When a drink is ordered, check that there are <strong>enough resources</strong>. If not, say which one is missing, such as "Sorry, not enough water."</li>
+<li>If someone types <strong>report</strong>, it shows what is left: soda, ice cream, syrup and money.</li>
+<li>When a snack is ordered, check that there are <strong>enough resources</strong>. If not, say which one is missing, such as "Sorry, not enough ice cream."</li>
 <li>If there is enough, ask for <strong>coins</strong>: toonies ($2), loonies ($1), quarters ($0.25), dimes ($0.10) and nickels ($0.05).</li>
 <li>If the customer paid too little, give the money back. If they paid too much, give <strong>change</strong>.</li>
-<li>If the payment works, take the ingredients out of the stock, and serve the drink.</li>
+<li>If the payment works, take the ingredients out of the stock, and serve the snack.</li>
 </ol>
 <p>The data:</p>
-<pre class="py" data-name="coffee_data.py">MENU = {
-    "espresso": {"ingredients": {"water": 50, "coffee": 18}, "cost": 2.25},
-    "latte": {"ingredients": {"water": 200, "milk": 150, "coffee": 24}, "cost": 3.50},
-    "cappuccino": {"ingredients": {"water": 250, "milk": 100, "coffee": 24}, "cost": 4.00},
+<pre class="py" data-name="snack_data.py">MENU = {
+    "cola": {"ingredients": {"soda": 300, "syrup": 30}, "cost": 2.25},
+    "float": {"ingredients": {"soda": 250, "ice cream": 150, "syrup": 30}, "cost": 3.50},
+    "shake": {"ingredients": {"ice cream": 250, "syrup": 40}, "cost": 4.00},
 }
 
-resources = {"water": 300, "milk": 200, "coffee": 100}
+resources = {"soda": 900, "ice cream": 300, "syrup": 150}
 </pre>
+<p><code>MENU</code> is a dictionary of dictionaries. <code>MENU["float"]</code> is a dictionary, <code>MENU["float"]["ingredients"]</code> is another one inside it, and <code>MENU["float"]["ingredients"]["soda"]</code> is 250. The amounts are in millilitres.</p>
 <div class="project">
-<h3>Today's project: the coffee machine</h3>
+<h3>Today's project: the arcade snack machine</h3>
 <p>Build the machine one requirement at a time. Run it after each one.</p>
 </div>
-<p>Some functions you may want: <code>enough(ingredients)</code>, <code>take_coins()</code>, <code>paid_enough(paid, cost)</code>, <code>make(drink)</code>.</p>
+<p>Some functions you may want: <code>enough(ingredients)</code>, <code>take_coins()</code>, <code>paid_enough(paid, cost)</code>, <code>make(snack)</code>.</p>
 <details>
 <summary>Hint</summary>
-<p>Loop over the ingredients of the drink: <code>for item in ingredients:</code>. Compare <code>ingredients[item]</code> with <code>resources[item]</code>. An espresso has no milk, and a loop over its own ingredients never asks about milk.</p>
+<p>Loop over the ingredients of the snack: <code>for item in ingredients:</code>. Compare <code>ingredients[item]</code> with <code>resources[item]</code>. A cola has no ice cream, and a loop over its own ingredients never asks about ice cream.</p>
 </details>
-<p><strong>Check it with this sequence:</strong> order a latte with 2 toonies. You get $0.50 back. The report should now say water 100, milk 50, coffee 76, money $3.50. Order another latte, and the machine should refuse.</p>
+<p><strong>Check it with this sequence:</strong> order a float with 2 toonies. You get $0.50 back. The report should now say soda 650, ice cream 150, syrup 120, money $3.50. Order a shake, and the machine should refuse.</p>
 <h2>Keep this program</h2>
-<p>On Day 53, you will build it again with classes. Save it as <code>coffee_functions.py</code>, so that you can compare.</p>
+<p>On Day 53, you will build it again with classes. Save it as <code>snack_functions.py</code>, so that you can compare.</p>
 <details>
-<summary>The specification does not say what to do if someone types "tea". What should a good programmer do?</summary>
+<summary>The specification does not say what to do if someone types "popcorn". What should a good programmer do?</summary>
 <p>Ask the customer. If you cannot, choose something sensible, such as a polite message, and tell the customer what you decided.</p>
 </details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>Your snack machine, <code>snack_functions.py</code>.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-47"># Day 47: Moving to PyCharm: the arcade snack machine
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
 <section class="quest">
 <h2>Side quest: Retro arcade</h2>
-<p>Turn the coffee machine into an arcade token machine. It takes coins, gives out tokens, and its report says how many tokens are left.</p>
+<p>Teach your machine to sell game tokens too: 4 tokens for a loonie. It starts with 200 tokens, and its report says how many are left.</p>
 <p class="small">Optional. It uses only what you have learned so far.</p>
 </section>
 <section class="new">
@@ -77,6 +88,7 @@ resources = {"water": 300, "milk": 200, "coffee": 100}
 <div><dt>Run panel</dt><dd>The panel at the bottom of PyCharm that shows a program's output. You type your answers to <code>input()</code> there.</dd></div>
 <div><dt>Variables panel</dt><dd>The panel of the PyCharm debugger that shows every variable and its value while a program is paused.</dd></div>
 <div><dt>specification</dt><dd>A list of exactly what a program must do, written before the program.</dd></div>
+<div><dt>dictionary of dictionaries</dt><dd>A dictionary in which every value is another dictionary, such as <code>MENU["float"]["ingredients"]</code>.</dd></div>
 </dl>
 </section>
 </article>

@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 50: Dot painting and coordinates</title>
-<meta name="description" content="Day 50: Dot painting and coordinates">
+<title>Day 50: Pixels and coordinates</title>
+<meta name="description" content="Day 50: Pixels and coordinates">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body data-root="../" data-base="../../" data-day="50" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Day 50</p>
-<h1>Dot painting and coordinates</h1>
+<h1>Pixels and coordinates</h1>
 <p class="lore">Every arcade screen is a grid of dots, and every dot has an address: x and y.</p>
 </div></header>
 
@@ -39,33 +39,33 @@
 </thead>
 <tbody>
 <tr>
-<td><code>tim.goto(x, y)</code></td>
+<td><code>blip.goto(x, y)</code></td>
 <td>Moves to a spot, and draws a line if the pen is down</td>
 </tr>
 <tr>
-<td><code>tim.teleport(x, y)</code></td>
+<td><code>blip.teleport(x, y)</code></td>
 <td>Moves with no line (Python 3.12 and later)</td>
 </tr>
 <tr>
-<td><code>tim.xcor()</code>, <code>tim.ycor()</code></td>
+<td><code>blip.xcor()</code>, <code>blip.ycor()</code></td>
 <td>Return the current position</td>
 </tr>
 <tr>
-<td><code>tim.setheading(0)</code></td>
+<td><code>blip.setheading(0)</code></td>
 <td>Faces right. 90 is up, 180 is left, 270 is down</td>
 </tr>
 <tr>
-<td><code>tim.dot(20, "red")</code></td>
+<td><code>blip.dot(20, "red")</code></td>
 <td>A dot with a diameter of 20</td>
 </tr>
 </tbody>
 </table></div>
 <div class="project">
-<h3>Today's project: dot painting</h3>
-<p>Some modern artists have sold grids of coloured dots for a great deal of money. Yours will have 10 rows of 10 dots, each with a diameter of 20 and 50 units apart, in colours from your own palette.</p>
+<h3>Today's project: a screen of pixels</h3>
+<p>The screen of an old arcade machine was a grid of coloured dots, called <strong>pixels</strong>. Yours will have 10 rows of 10 dots, each with a diameter of 20 and 50 units apart, in colours from your own palette.</p>
 </div>
 <ol>
-<li>Choose a palette of at least eight colours as a list of RGB tuples. Take them from a photo you like with a colour picker.</li>
+<li>Choose a palette of at least eight colours as a list of RGB tuples. Old machines could show only a few colours at once, so pick yours with care, with a colour picker.</li>
 <li>Work out where the bottom-left dot must be to put the grid in the centre.</li>
 <li>Use a loop inside a loop: one for the rows, one for the dots in a row.</li>
 <li>Hide the turtle and lift the pen, so that only dots show.</li>
@@ -89,35 +89,47 @@ turtle.Screen().exitonclick()
 </pre>
 <figure>
 <img src="../../assets/img/dots.png" alt="A 10 by 10 grid of coloured dots" width="380">
-<figcaption>One possible painting</figcaption>
+<figcaption>One possible screen</figcaption>
 </figure>
 
 <p><strong>Level up</strong></p>
 <ul>
 <li>No two neighbours in a row may have the same colour.</li>
 <li>Make the dots grow toward the centre.</li>
+<li>Draw a <strong>sprite</strong>, a small picture for a game. Plan a creature of your own on squared paper as rows of 0s and 1s, store each row in a list, and draw a dot only where there is a 1.</li>
 <li>Read about <code>colorgram.py</code>, a package that pulls the colours out of an image. In PyCharm, the Python Packages panel installs packages.</li>
 </ul>
 <h2>Gallery</h2>
-<p>Leave your painting on the screen. Walk around and find one that used the coordinates in a way you did not think of.</p>
+<p>Leave your screen showing. Walk around and find one that used the coordinates in a way you did not think of.</p>
 <details>
 <summary>Why does 10 dots with 50 between them cover 450 units, and not 500?</summary>
 <p>Ten dots have nine gaps. Counting gaps in place of posts is called a fencepost error, and it is a common source of bugs.</p>
 </details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>Your screen of pixels, <code>dots.py</code>.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-50"># Day 50: Pixels and coordinates
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
 <section class="quest">
 <h2>Side quest: Retro arcade</h2>
-<p>Draw a Space Invader out of dots. Plan it on graph paper as rows of 0s and 1s, store each row in a list, and loop through the rows.</p>
+<p>Draw a heart out of dots for the lives display of a game. Plan it on graph paper as rows of 0s and 1s, store each row in a list, and loop through the rows.</p>
 <p class="small">Optional. It uses only what you have learned so far.</p>
 </section>
 <section class="new">
 <h2>New today</h2>
 <dl>
+<div><dt>pixel</dt><dd>One dot of a screen. A picture on a screen is a grid of pixels.</dd></div>
 <div><dt>coordinates</dt><dd>A pair of numbers, x and y, that name a place in the window. The centre is (0, 0).</dd></div>
 <div><dt><code>.penup()</code>, <code>.pendown()</code></dt><dd>Lift the pen so that moving draws nothing, and put it down again.</dd></div>
 <div><dt><code>.goto(x, y)</code></dt><dd>Moves the turtle straight to a place.</dd></div>
 <div><dt><code>.dot(size, colour)</code></dt><dd>Draws a filled circle where the turtle is.</dd></div>
 <div><dt><code>.hideturtle()</code></dt><dd>Hides the turtle shape, so that only the drawing shows.</dd></div>
 <div><dt><code>.setup(width, height)</code></dt><dd>A method of the screen that sets the size of the window.</dd></div>
+<div><dt>sprite</dt><dd>A small picture used in a game, such as a character or a coin.</dd></div>
 </dl>
 </section>
 </article>

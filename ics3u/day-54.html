@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 54 : Events: drawing with keys, and a turtle race</title>
-<meta name="description" content="Jour 54 : Events: drawing with keys, and a turtle race">
+<title>Jour 54 : Les événements : dessiner avec le clavier, et une course de tortues</title>
+<meta name="description" content="Jour 54 : Les événements : dessiner avec le clavier, et une course de tortues">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="54" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 54</p>
-<h1>Events: drawing with keys, and a turtle race</h1>
-<p class="lore">A joystick does nothing until somebody moves it. Games wait for events, and then react.</p>
+<h1>Les événements : dessiner avec le clavier, et une course de tortues</h1>
+<p class="lore">Une manette ne fait rien tant que personne ne la bouge. Les jeux attendent les événements, puis réagissent.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,98 +20,109 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Make a program respond to key presses</li>
-<li>Pass a function as an argument</li>
-<li>Keep several objects of one class, each with its own state</li>
+<li>Faire réagir un programme aux touches du clavier</li>
+<li>Passer une fonction en argument</li>
+<li>Garder plusieurs objets d'une même classe, chacun avec son propre état</li>
 </ul>
 </section>
 
-<h2>Warm-up</h2>
-<p>Your programs so far ask a question and wait. A game cannot wait. Name three things a game has to notice at any moment.</p>
-<h2>Listening for events</h2>
-<p>An <strong>event</strong> is something that happens: a key press, a click, a timer. You tell the screen which function to call when it happens.</p>
-<pre class="py ide" data-name="one_key.py">from turtle import Turtle, Screen
+<h2>Mise en train</h2>
+<p>Jusqu'ici, tes programmes posent une question et attendent. Un jeu d'arcade ne peut pas attendre. Nomme trois choses qu'un jeu doit remarquer à tout moment.</p>
+<h2>Écouter les événements</h2>
+<p>Un <strong>événement</strong> (<em>event</em>) est quelque chose qui se produit : une touche enfoncée, un clic, une minuterie. Sur une borne d'arcade, pousser la manette et appuyer sur le bouton de tir sont des événements. Tu dis à l'écran quelle fonction appeler quand l'événement se produit.</p>
+<pre class="py ide" data-name="une_touche.py">from turtle import Turtle, Screen
 
-tim = Turtle()
-screen = Screen()
+blip = Turtle()
+ecran = Screen()
 
-def move_forward():
-    tim.forward(10)
+def avancer():
+    blip.forward(10)
 
-screen.listen()                          # start noticing the keyboard
-screen.onkey(move_forward, "space")      # no brackets after the name!
-screen.exitonclick()
+ecran.listen()                      # commence à surveiller le clavier
+ecran.onkey(avancer, "space")       # pas de parenthèses après le nom!
+ecran.exitonclick()
 </pre>
+<p><em>Listen</em> veut dire « écouter », et <em>on key</em>, « à la touche ». <code>"space"</code> est le nom de la barre d'espacement.</p>
 <div class="note">
-<p><strong>Why no brackets?</strong></p>
-<p><code>move_forward()</code> runs the function right now and hands over its result. <code>move_forward</code> hands over the function itself, so that the screen can run it later. A function that takes another function as input is called a <strong>higher-order function</strong>.</p>
+<p><strong>Pourquoi pas de parenthèses?</strong></p>
+<p><code>avancer()</code> exécute la fonction tout de suite et donne son résultat. <code>avancer</code> donne la fonction elle-même, pour que l'écran puisse l'exécuter plus tard. Une fonction qui reçoit une autre fonction en argument s'appelle une <strong>fonction d'ordre supérieur</strong> (<em>higher-order function</em>).</p>
 </div>
-<p><code>onkey</code> reacts once per press. <code>onkeypress</code> keeps on reacting while the key is held.</p>
-<h2>Practice: drawing toy</h2>
-<p>Make a drawing toy: <strong>W</strong> forward, <strong>S</strong> backward, <strong>A</strong> turn left, <strong>D</strong> turn right, <strong>C</strong> clear and go home. Use lower-case letters in <code>onkeypress</code>.</p>
+<p><code>onkey</code> réagit une fois par touche enfoncée. <code>onkeypress</code> continue de réagir tant que la touche reste enfoncée.</p>
+<h2>Exercice : l'ardoise à dessin</h2>
+<p>Fabrique une ardoise à dessin : <strong>W</strong> pour avancer, <strong>S</strong> pour reculer, <strong>A</strong> pour tourner à gauche, <strong>D</strong> pour tourner à droite, <strong>C</strong> pour effacer et revenir au centre. Utilise des lettres minuscules dans <code>onkeypress</code>.</p>
 <details>
 <summary>Indice</summary>
-<p>To turn left by 10 degrees, use <code>tim.left(10)</code>. To clear, look up <code>clear()</code>, <code>penup()</code>, <code>home()</code> and <code>pendown()</code>.</p>
+<p>Pour tourner de 10 degrés vers la gauche, utilise <code>blip.left(10)</code>. Pour effacer, cherche ce que font <code>clear()</code>, <code>penup()</code>, <code>home()</code> et <code>pendown()</code>.</p>
 </details>
 <div class="project">
-<h3>Today's project: the great turtle race</h3>
-<p>Six turtles in six colours race across the screen. The user bets on a colour first.</p>
+<h3>Projet du jour : le derby des tortues</h3>
+<p>Les vieilles salles d'arcade avaient des machines de derby, où de petits chevaux mécaniques couraient sur une piste et où chaque personne choisissait un gagnant. Dans la tienne, six tortues de six couleurs traversent l'écran. La personne qui joue choisit d'abord une couleur.</p>
 </div>
 <figure>
-<img src="../assets/img/race.png" alt="Six coloured turtles partway through a race toward the right side of the window" width="460">
-<figcaption>Six objects, one class</figcaption>
+<img src="../assets/img/race.png" alt="Six tortues de couleur au milieu d'une course vers le côté droit de la fenêtre" width="460">
+<figcaption>Six objets, une seule classe</figcaption>
 </figure>
 
-<pre class="py ide" data-name="race.py">import random
+<pre class="py ide" data-name="course.py">import random
 from turtle import Turtle, Screen
 
-screen = Screen()
-screen.setup(width=500, height=400)
-bet = screen.textinput("Make your bet", "Which turtle will win? Enter a colour: ")
-COLOURS = ["red", "orange", "gold", "green", "blue", "purple"]
+ecran = Screen()
+ecran.setup(width=500, height=400)
+choix = ecran.textinput("Choisis la gagnante", "Quelle tortue va gagner? Entre une couleur en anglais : ")
+COULEURS = ["red", "orange", "gold", "green", "blue", "purple"]
 
-racers = []
+coureuses = []
 for i in range(6):
-    racer = Turtle(shape="turtle")
-    racer.penup()
-    racer.color(COLOURS[i])
-    # send it to its starting place: x = -230, and a different y for each i
-    racers.append(racer)
+    coureuse = Turtle(shape="turtle")
+    coureuse.penup()
+    coureuse.color(COULEURS[i])
+    # envoie-la à sa place de départ : x = -230, et un y différent pour chaque i
+    coureuses.append(coureuse)
 
-# while nobody has won:
-#     for each racer in racers:
-#         move forward by a random amount from 0 to 10
-#         if its x is past 230, it wins
+# tant que personne n'a gagné :
+#     pour chaque coureuse de la liste :
+#         avance d'une distance aléatoire de 0 à 10
+#         si son x dépasse 230, elle gagne
 
-screen.exitonclick()
+ecran.exitonclick()
 </pre>
-<p>Each racer has the same methods but its own colour and position. That is the <strong>state</strong> of the object.</p>
-<p><strong>Level up</strong></p>
+<p><code>textinput</code> ouvre une petite fenêtre qui pose une question et renvoie la réponse sous forme de chaîne. Les noms de couleurs de la tortue sont en anglais : <em>red</em> (rouge), <em>orange</em>, <em>gold</em> (or), <em>green</em> (vert), <em>blue</em> (bleu), <em>purple</em> (violet).</p>
+<p>Chaque coureuse a les mêmes méthodes, mais sa propre couleur et sa propre position. C'est l'<strong>état</strong> (<em>state</em>) de l'objet.</p>
+<p><strong>Pour aller plus loin</strong></p>
 <ul>
-<li>Draw a finish line.</li>
-<li>Let turtles have different top speeds, but keep it secret.</li>
-<li>Run 100 races with no window and count the wins. Is the race fair? The first turtle in the list moves first. Does it matter?</li>
+<li>Dessine une ligne d'arrivée.</li>
+<li>Donne aux tortues des vitesses maximales différentes, mais garde-les secrètes.</li>
+<li>Fais 100 courses sans fenêtre et compte les victoires. La course est-elle juste? La première tortue de la liste avance en premier. Est-ce que ça compte?</li>
 </ul>
-<h2>Exit ticket</h2>
-<p>What goes wrong with <code>screen.onkey(move_forward(), "space")</code>?</p>
+<h2>Billet de sortie</h2>
+<p>Qu'est-ce qui ne va pas dans <code>ecran.onkey(avancer(), "space")</code>?</p>
 <details>
-<summary>In the race, how does the program know which turtle won?</summary>
-<p>The loop variable racer is the object that crossed the line, so racer.pencolor() gives its colour.</p>
+<summary>Dans la course, comment le programme sait-il quelle tortue a gagné?</summary>
+<p>La variable de boucle coureuse est l'objet qui a franchi la ligne, alors coureuse.pencolor() donne sa couleur.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Ton derby des tortues, <code>course.py</code>.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-54"># Jour 54 : Les événements : dessiner avec le clavier, et une course de tortues
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="quest">
 <h2>Quête secondaire : Arcade rétro</h2>
-<p>Add one more key to your drawing toy. The space bar lifts the pen if it is down, and puts it down if it is up. You need a variable to remember the state.</p>
+<p>Ajoute une touche à ton ardoise à dessin. La barre d'espacement lève le crayon s'il est baissé, et le baisse s'il est levé. Il te faut une variable pour retenir l'état.</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>event</dt><dd>Something that happens while a program runs, such as a key press or a mouse click.</dd></div>
-<div><dt><code>.listen()</code></dt><dd>Tells the screen to start paying attention to the keyboard.</dd></div>
-<div><dt><code>.onkey(move, "Up")</code></dt><dd>Says "when the Up key is pressed, call the function <code>move</code>". The function's name has no brackets, because you are handing it over, not calling it.</dd></div>
-<div><dt>higher-order function</dt><dd>A function that takes another function as an argument.</dd></div>
-<div><dt><code>.textinput()</code></dt><dd>Opens a small box that asks the user to type something.</dd></div>
-<div><dt>state</dt><dd>What a program remembers about the situation right now, such as whether the pen is up.</dd></div>
+<div><dt>événement (<em>event</em>)</dt><dd>Quelque chose qui se produit pendant qu'un programme s'exécute, comme une touche enfoncée ou un clic de souris.</dd></div>
+<div><dt><code>.listen()</code></dt><dd>Dit à l'écran de commencer à surveiller le clavier.</dd></div>
+<div><dt><code>.onkey(avancer, "Up")</code></dt><dd>Dit : « quand la touche flèche du haut est enfoncée, appelle la fonction <code>avancer</code> ». Le nom de la fonction n'a pas de parenthèses, parce que tu la donnes sans l'appeler.</dd></div>
+<div><dt>fonction d'ordre supérieur</dt><dd>Une fonction qui reçoit une autre fonction en argument.</dd></div>
+<div><dt><code>.textinput()</code></dt><dd>Ouvre une petite boîte qui demande à la personne de taper quelque chose.</dd></div>
+<div><dt>état (<em>state</em>)</dt><dd>Ce qu'un programme retient de la situation actuelle, par exemple si le crayon est levé.</dd></div>
 </dl>
 </section>
 </article>
@@ -120,10 +131,10 @@ screen.exitonclick()
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>20 min</b> Lesson</li>
-<li><b>35 min</b> Project</li>
-<li><b>10 min</b> Exit ticket</li>
+<li><b>10 min</b> Mise en train</li>
+<li><b>20 min</b> Leçon</li>
+<li><b>35 min</b> Projet</li>
+<li><b>10 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>

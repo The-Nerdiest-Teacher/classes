@@ -78,50 +78,60 @@ Ada 20 3
 </pre>
 <p>It lets you plan a program or explain it, without showing any code.</p>
 <h2>Printing an object</h2>
-<p><code>print(one)</code> shows something like <code>&lt;__main__.Player object at 0x7f...&gt;</code>. Add a method called <code>__str__</code> to choose what it says:</p>
-<pre class="py run">class Song:
-    def __init__(self, title, seconds):
-        self.title = title
+<p>An arcade machine shows a table of its best players. If you <code>print()</code> an object, though, <code>print(one)</code> shows something like <code>&lt;__main__.Player object at 0x7f...&gt;</code>. Add a method called <code>__str__</code> to choose what it says:</p>
+<pre class="py run">class Run:
+    def __init__(self, player, seconds):
+        self.player = player
         self.seconds = seconds
 
     def __str__(self):
-        return f"{self.title} ({self.seconds // 60}:{self.seconds % 60:02})"
+        return f"{self.player} ({self.seconds // 60}:{self.seconds % 60:02})"
 
-playlist = [Song("Northern Lights", 215), Song("Snow Day", 187)]
-for song in playlist:
-    print(song)
+best_times = [Run("ACE", 215), Run("ZED", 187)]
+for run in best_times:
+    print(run)
 </pre>
 <details class="result"><summary>Show the output</summary>
-<pre class="out">Northern Lights (3:35)
-Snow Day (3:07)
+<pre class="out">ACE (3:35)
+ZED (3:07)
 </pre>
 </details>
+<p>Each <code>Run</code> is one line of the best-times table of a racing game. <code>:02</code> shows the seconds with two digits, so that 7 seconds appears as <code>07</code>.</p>
 <h2>Practice</h2>
-<p><strong>1. Bank account.</strong> Write <code>Account</code> with an owner and a balance, and the methods <code>deposit(amount)</code> and <code>withdraw(amount)</code>. A withdrawal that is too big is refused. Show your UML diagram first.</p>
-<p><strong>2. Rectangle.</strong> Write <code>Rectangle(width, height)</code> with <code>area()</code>, <code>perimeter()</code> and <code>is_square()</code>, which all return values.</p>
+<p><strong>1. Token card.</strong> Players load tokens on a card and spend them at the machines. Write <code>TokenCard</code> with an owner and a balance, and the methods <code>add(tokens)</code> and <code>play(cost)</code>. A game that costs more than the balance is refused. Show your UML diagram first.</p>
+<p><strong>2. Hitbox.</strong> In a game, the invisible rectangle around a character that is used to detect collisions is called a hitbox. Write <code>Hitbox(width, height)</code> with <code>area()</code>, <code>perimeter()</code> and <code>is_square()</code>, which all return values.</p>
 <p><strong>3. Fix it.</strong> This class has three mistakes.</p>
-<pre class="py run" data-name="Broken class">class Dog:
+<pre class="py run" data-name="Broken class">class Robot:
     def __init__(self, name):
         name = name
-        self.tricks = []
+        self.moves = []
 
-    def learn(trick):
-        self.tricks.append(trick)
+    def learn(move):
+        self.moves.append(move)
 
     def show(self):
-        print(f"{self.name} can: {tricks}")
+        print(f"{self.name} can: {moves}")
 
-rex = Dog("Rex")
-rex.learn("sit")
-rex.show()
+bolt = Robot("Bolt")
+bolt.learn("jump")
+bolt.show()
 </pre>
-<p><strong>4. Pet.</strong> Make a virtual pet with hunger, happiness and energy, and the methods <code>feed()</code>, <code>play()</code> and <code>sleep()</code>. Each method changes at least two attributes. Run it in a loop until the pet gets too hungry.</p>
+<p><strong>4. Virtual pet.</strong> In the 1990s, millions of people carried a virtual pet on a key chain. Make a virtual pet with hunger, happiness and energy, and the methods <code>feed()</code>, <code>play()</code> and <code>sleep()</code>. Each method changes at least two attributes. Run it in a loop until the pet gets too hungry.</p>
 <h2>Exit ticket</h2>
 <p>What does <code>self</code> stand for in <code>two.get_hit()</code>?</p>
 <details>
 <summary>You make two objects from one class and change an attribute of the first. Does the second change?</summary>
 <p>No. Each object has its own copy of the attributes that were set in <strong>init</strong>.</p>
 </details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>Your <code>TokenCard</code> class and its UML diagram. A photo of the diagram is fine.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-51"># Day 51: Writing your own classes
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
 <section class="quest">
 <h2>Side quest: Retro arcade</h2>
 <p>Write a class <code>Fighter</code> with a name, a health of 100 and a method <code>hit(damage)</code> that lowers the health. Make two fighters, and let them trade hits until one reaches 0.</p>

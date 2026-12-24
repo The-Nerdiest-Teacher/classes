@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 52 : A quiz game with classes</title>
-<meta name="description" content="Jour 52 : A quiz game with classes">
+<title>Jour 52 : Une machine à quiz avec des classes</title>
+<meta name="description" content="Jour 52 : Une machine à quiz avec des classes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&family=Pixelify+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="52" data-world="arcade">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 52</p>
-<h1>A quiz game with classes</h1>
-<p class="lore">Trivia night at the arcade. The quiz machine in the corner is three classes working together.</p>
+<h1>Une machine à quiz avec des classes</h1>
+<p class="lore">Soirée quiz à la salle d'arcade. La machine à quiz du coin, c'est trois classes qui travaillent ensemble.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,124 +20,134 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Split a program into classes with one job each</li>
-<li>Store a list of objects</li>
-<li>Use one class inside another</li>
+<li>Diviser un programme en classes qui ont chacune une seule tâche</li>
+<li>Stocker une liste d'objets</li>
+<li>Utiliser une classe à l'intérieur d'une autre</li>
 </ul>
 </section>
 
-<h2>Warm-up</h2>
-<p>Look at the attributes and methods below. Sort them into two classes: a <strong>question</strong> and a <strong>quiz</strong> that asks the questions.</p>
-<p><code>text</code> · <code>answer</code> · <code>question_number</code> · <code>score</code> · <code>question_list</code> · <code>next_question()</code> · <code>check_answer()</code> · <code>still_has_questions()</code></p>
+<h2>Mise en train</h2>
+<p>Regarde les attributs et les méthodes ci-dessous. Classe-les en deux classes : une <strong>question</strong>, et un <strong>quiz</strong> qui pose les questions.</p>
+<p><code>texte</code> · <code>reponse</code> · <code>numero_question</code> · <code>pointage</code> · <code>liste_questions</code> · <code>question_suivante()</code> · <code>verifier_reponse()</code> · <code>reste_des_questions()</code></p>
 <div class="project">
-<h3>Today's project: true or false</h3>
-<p>Build a quiz that asks true-or-false questions and keeps score. It uses two classes in separate files.</p>
+<h3>Projet du jour : la machine à quiz</h3>
+<p>À côté des jeux, beaucoup de salles d'arcade avaient une machine à quiz. Construis-en une qui pose des questions de type vrai ou faux et qui compte les points. Elle utilise deux classes, dans des fichiers séparés.</p>
 </div>
-<h2>The plan</h2>
+<h2>Le plan</h2>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>File</th>
-<th>Holds</th>
-<th>Job</th>
+<th>Fichier</th>
+<th>Contenu</th>
+<th>Tâche</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>data.py</code></td>
-<td>A list of dictionaries</td>
-<td>The facts</td>
+<td><code>donnees.py</code></td>
+<td>Une liste de dictionnaires</td>
+<td>Les faits</td>
 </tr>
 <tr>
-<td><code>question_model.py</code></td>
+<td><code>modele_question.py</code></td>
 <td><code>class Question</code></td>
-<td>One question and its answer</td>
+<td>Une question et sa réponse</td>
 </tr>
 <tr>
-<td><code>quiz_brain.py</code></td>
-<td><code>class QuizBrain</code></td>
-<td>Ask, check, keep score</td>
+<td><code>moteur_quiz.py</code></td>
+<td><code>class MoteurQuiz</code></td>
+<td>Poser les questions, vérifier, compter les points</td>
 </tr>
 <tr>
 <td><code>main.py</code></td>
-<td>A few lines</td>
-<td>Build the objects and start</td>
+<td>Quelques lignes</td>
+<td>Construire les objets et démarrer</td>
 </tr>
 </tbody>
 </table></div>
-<pre class="py ide" data-name="data.py">question_data = [
-    {"text": "A byte is 8 bits.", "answer": "True"},
-    {"text": "RAM keeps its contents when the power goes off.", "answer": "False"},
-    {"text": "The first index of a Python list is 1.", "answer": "False"},
-    {"text": "input() always returns a string.", "answer": "True"},
-    {"text": "A for loop can go through a string.", "answer": "True"},
+<p><em>Main</em> veut dire « principal » : <code>main.py</code> est le fichier qu'on exécute.</p>
+<pre class="py ide" data-name="donnees.py">donnees_questions = [
+    {"texte": "Un octet contient 8 bits.", "reponse": "Vrai"},
+    {"texte": "La mémoire vive garde son contenu quand on coupe le courant.", "reponse": "Faux"},
+    {"texte": "Le premier indice d'une liste Python est 1.", "reponse": "Faux"},
+    {"texte": "input() renvoie toujours une chaîne.", "reponse": "Vrai"},
+    {"texte": "Une boucle for peut parcourir une chaîne.", "reponse": "Vrai"},
 ]
 </pre>
-<pre class="py ide" data-name="question_model.py">class Question:
-    def __init__(self, text, answer):
-        self.text = text
-        self.answer = answer
+<pre class="py ide" data-name="modele_question.py">class Question:
+    def __init__(self, texte, reponse):
+        self.texte = texte
+        self.reponse = reponse
 </pre>
-<pre class="py ide" data-name="main.py">from data import question_data
-from question_model import Question
-from quiz_brain import QuizBrain
+<pre class="py ide" data-name="main.py">from donnees import donnees_questions
+from modele_question import Question
+from moteur_quiz import MoteurQuiz
 
-question_bank = []
-for item in question_data:
-    question_bank.append(Question(item["text"], item["answer"]))
+banque_questions = []
+for element in donnees_questions:
+    banque_questions.append(Question(element["texte"], element["reponse"]))
 
-quiz = QuizBrain(question_bank)
-while quiz.still_has_questions():
-    quiz.next_question()
-print(f"Finished. Your final score is {quiz.score}/{quiz.question_number}.")
+quiz = MoteurQuiz(banque_questions)
+while quiz.reste_des_questions():
+    quiz.question_suivante()
+print(f"Terminé. Ton pointage final est de {quiz.pointage}/{quiz.numero_question}.")
 </pre>
-<p>Your job is <code>quiz_brain.py</code>. From <code>main.py</code>, you can tell exactly what the class must offer.</p>
-<pre class="py ide" data-name="quiz_brain.py">class QuizBrain:
-    def __init__(self, question_list):
-        self.question_number = 0
-        self.score = 0
-        self.question_list = question_list
+<p>Ta tâche est d'écrire <code>moteur_quiz.py</code>. En lisant <code>main.py</code>, tu peux savoir exactement ce que la classe doit offrir.</p>
+<pre class="py ide" data-name="moteur_quiz.py">class MoteurQuiz:
+    def __init__(self, liste_questions):
+        self.numero_question = 0
+        self.pointage = 0
+        self.liste_questions = liste_questions
 
-    def still_has_questions(self):
-        """Return True if there are questions left."""
+    def reste_des_questions(self):
+        """Renvoie True s'il reste des questions."""
 
-    def next_question(self):
-        """Ask the current question, then check the answer."""
+    def question_suivante(self):
+        """Pose la question actuelle, puis vérifie la réponse."""
 
-    def check_answer(self, user_answer, correct_answer):
-        """Say whether it was right, and update the score."""
+    def verifier_reponse(self, reponse_donnee, bonne_reponse):
+        """Dit si la réponse était bonne, et met le pointage à jour."""
 </pre>
-<p>It should look like this:</p>
-<pre class="out">Q.1: A byte is 8 bits. (True/False): true
-You got it right!
-Your score is 1/1
+<p>Le résultat devrait ressembler à ceci :</p>
+<pre class="out">Q.1 : Un octet contient 8 bits. (Vrai/Faux) : vrai
+Bonne réponse!
+Ton pointage est de 1/1
 
-Q.2: RAM keeps its contents when the power goes off. (True/False): True
-That's wrong. The correct answer was False.
-Your score is 1/2
+Q.2 : La mémoire vive garde son contenu quand on coupe le courant. (Vrai/Faux) : Vrai
+Mauvaise réponse. La bonne réponse était Faux.
+Ton pointage est de 1/2
 </pre>
-<p><strong>Level up</strong></p>
+<p><strong>Pour aller plus loin</strong></p>
 <ul>
-<li>Write 12 questions from Unit 1, and try a partner's <code>data.py</code> with your own classes. Because the data and the code are separate, it should work with no changes.</li>
-<li>Shuffle the questions.</li>
-<li>Accept <code>t</code> and <code>f</code>.</li>
+<li>Écris 12 questions sur l'unité 1, puis essaie le fichier <code>donnees.py</code> d'une ou d'un camarade avec tes propres classes. Comme les données et le code sont séparés, tout devrait fonctionner sans aucun changement.</li>
+<li>Mélange les questions.</li>
+<li>Accepte <code>v</code> et <code>f</code>.</li>
 </ul>
-<h2>Exit ticket</h2>
-<p>If you wanted multiple-choice questions, which files would change, and which would not?</p>
+<h2>Billet de sortie</h2>
+<p>Si tu voulais des questions à choix multiples, quels fichiers changeraient, et lesquels ne changeraient pas?</p>
 <details>
-<summary>Why put each class in its own file?</summary>
-<p>You can find, test and reuse it more easily. Another program can import QuizBrain without copying anything.</p>
+<summary>Pourquoi placer chaque classe dans son propre fichier?</summary>
+<p>On peut la trouver, la tester et la réutiliser plus facilement. Un autre programme peut importer MoteurQuiz sans rien copier.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Ton fichier <code>moteur_quiz.py</code>.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-52"># Jour 52 : Une machine à quiz avec des classes
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="quest">
 <h2>Quête secondaire : Arcade rétro</h2>
-<p>Write five questions of your own about classic video games, and add them to the quiz data.</p>
+<p>Écris cinq questions de ton cru sur les jeux vidéo classiques, et ajoute-les aux données du quiz.</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt><code>from question_model import Question</code></dt><dd>Brings a class in from another file of your own. One class in each file keeps a big program tidy.</dd></div>
-<div><dt>list of objects</dt><dd>A list in which every element is an object, such as a list of <code>Question</code> objects.</dd></div>
+<div><dt><code>from modele_question import Question</code></dt><dd>Importe une classe d'un autre de tes fichiers. Une classe par fichier garde un gros programme bien rangé.</dd></div>
+<div><dt>liste d'objets</dt><dd>Une liste dont chaque élément est un objet, comme une liste d'objets <code>Question</code>.</dd></div>
 </dl>
 </section>
 </article>
@@ -146,10 +156,10 @@ Your score is 1/2
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>10 min</b> Plan</li>
-<li><b>45 min</b> Project</li>
-<li><b>10 min</b> Exit ticket</li>
+<li><b>10 min</b> Mise en train</li>
+<li><b>10 min</b> Le plan</li>
+<li><b>45 min</b> Projet</li>
+<li><b>10 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>
