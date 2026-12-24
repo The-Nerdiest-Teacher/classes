@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 71: A study timer</title>
-<meta name="description" content="Day 71: A study timer">
+<title>Day 71: A Time Lord&#x27;s study timer</title>
+<meta name="description" content="Day 71: A Time Lord&#x27;s study timer">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body data-root="../" data-base="../../" data-day="71" data-world="who">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Day 71</p>
-<h1>A study timer</h1>
+<h1>A Time Lord&#x27;s study timer</h1>
 <p class="lore">The Doctor says that time is not a straight line. Your timer makes it one: 25 minutes of work, then 5 of rest.</p>
 </div></header>
 
@@ -22,14 +22,22 @@
 <ul>
 <li>Schedule a function to run later with after()</li>
 <li>Format seconds as minutes and seconds</li>
-<li>Draw on a Canvas</li>
+<li>Explain how regular breaks protect your eyes and your body</li>
 </ul>
 </section>
 
 <h2>Warm-up</h2>
-<p>The Pomodoro technique: work for 25 minutes, then take a 5-minute break. After four rounds, take a longer break of 20 minutes. Write the order of the first eight periods. Which ones are odd, which are even?</p>
+<p>Even a Time Lord cannot add hours to a day. The Pomodoro technique makes the most of the ones you have: work for 25 minutes, then take a 5-minute break. After four rounds, take a longer break of 20 minutes. Write the order of the first eight periods. Which ones are odd, which are even?</p>
+<h2>Why the breaks matter</h2>
+<p>Hours in front of a screen strain your eyes, your neck and your wrists. Breaks are the cheapest way to prevent it.</p>
+<ul>
+<li><strong>Eyes:</strong> every 20 minutes, look at something 6 metres away for 20 seconds.</li>
+<li><strong>Muscles:</strong> at each break, stand up, and stretch your hands, your shoulders and your back.</li>
+<li><strong>Posture:</strong> when you sit down again, check that your feet are flat, your screen is at eye level and your elbows are bent at about 90 degrees.</li>
+</ul>
+<p>Your timer will remind you to do all three.</p>
 <h2>Time in an event-driven program</h2>
-<p>In Snake, you used <code>time.sleep()</code> in a loop. In a window, that would freeze everything, because <code>mainloop()</code> could not notice clicks. Tkinter has its own tool: "call this function after so many milliseconds".</p>
+<p>In Pixel Python, you used <code>time.sleep()</code> in a loop. In a window, that would freeze everything, because <code>mainloop()</code> could not notice clicks. Tkinter has its own tool: "call this function after so many milliseconds".</p>
 <pre class="py ide" data-name="countdown.py">from tkinter import Tk, Label
 
 def count_down(seconds):
@@ -38,6 +46,7 @@ def count_down(seconds):
         window.after(1000, count_down, seconds - 1)
 
 window = Tk()
+window.title("Leaving in...")
 window.config(padx=60, pady=40)
 label = Label(window, text="", font=("Arial", 50))
 label.pack()
@@ -59,12 +68,12 @@ print(f"{seconds // 60:02}:{seconds % 60:02}")
 </details>
 <p><code>:02</code> means at least two digits, filled with zeros.</p>
 <div class="project">
-<h3>Today's project: study timer</h3>
+<h3>Today's project: the Time Lord timer</h3>
 <p>Build a timer with Start and Reset that goes through the work and break periods by itself.</p>
 </div>
 <figure>
-<img src="../../assets/img/timer.png" alt="A red study timer window showing Work, 24:59, Start and Reset buttons and check marks" width="320">
-<figcaption>One possible design</figcaption>
+<img src="../../assets/img/timer.png" alt="A dark blue study timer window showing Work, 24:59, Start and Reset buttons and check marks" width="320">
+<figcaption>One possible design, in TARDIS blue</figcaption>
 </figure>
 
 <ol>
@@ -80,18 +89,38 @@ print(f"{seconds // 60:02}:{seconds % 60:02}")
 <p><strong>Pressing Start twice</strong></p>
 <p>Two timers now run at once, and the time goes down two seconds at a time. How will you prevent it? You can turn a button off with <code>button.config(state="disabled")</code>.</p>
 </div>
-<p><strong>Level up:</strong> use a <code>Canvas</code> with a circle that shrinks as time passes, let the user set the lengths, or make a sound with <code>window.bell()</code>.</p>
+<p><strong>Level up</strong></p>
+<ul>
+<li>During each break, show a health tip chosen from a list: look far away, stretch, drink some water.</li>
+<li>Use a <code>Canvas</code> with a circle that shrinks as time passes.</li>
+<li>Let the user set the lengths, or make a sound with <code>window.bell()</code>.</li>
+</ul>
 <h2>Exit ticket</h2>
-<p>Why must a window program never use <code>time.sleep(1500)</code>?</p>
+<p>Why must a window program never use <code>time.sleep(1500)</code>? And name two things your body needs during a break from the screen.</p>
 <details>
 <summary>What does after_cancel need, and where do you get it?</summary>
 <p>It needs the ID of the scheduled call. after() returns that ID, so save it when you schedule.</p>
 </details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>Your timer, <code>study_timer.py</code>, as it is right now.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-71"># Day 71: A Time Lord&#x27;s study timer
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
+<section class="quest">
+<h2>Side quest: Doctor Who</h2>
+<p>Add a Skip button that ends the current period and starts the next one at once.</p>
+<p class="small">Optional. It uses only what you have learned so far.</p>
+</section>
 <section class="new">
 <h2>New today</h2>
 <dl>
 <div><dt><code>.after(1000, tick)</code></dt><dd>Tells the window to call the function <code>tick</code> in 1000 milliseconds, which is one second.</dd></div>
 <div><dt>why not <code>time.sleep()</code></dt><dd>In a window, <code>sleep</code> freezes everything, including the buttons. <code>.after()</code> lets the window keep working while it waits.</dd></div>
+<div><dt><code>.after_cancel()</code></dt><dd>Cancels a call that <code>.after()</code> scheduled. It needs the ID that <code>.after()</code> returned.</dd></div>
 </dl>
 </section>
 </article>
@@ -108,7 +137,7 @@ print(f"{seconds // 60:02}:{seconds % 60:02}")
 </section>
 <section>
 <h2>Curriculum</h2>
-<p><a href="outline.html#B1" title="Define the scope and lifetime of variables">B1.4</a>, <a href="outline.html#B1" title="Describe different kinds of functions: with or without parameters, with or without a return value, recursive">B1.5</a>, <a href="outline.html#B2" title="Explain how the control structures of a program work: sequence, selection and repetition">B2.3</a>, <a href="outline.html#C1" title="Use different approaches to solve problems">C1.2</a>, <a href="outline.html#C3" title="Design functions that meet given needs">C3.1</a>, <a href="outline.html#C3" title="Design user-friendly interfaces: console, web page or graphical">C3.4</a>, <a href="outline.html#D1" title="Evaluate the impact of measures taken by public and private organizations on the environmental footprint of computing">D1.2</a>, <a href="outline.html#D1" title="Describe ways to prevent health problems linked to computer use">D1.4</a></p>
+<p><a href="outline.html#B1" title="Define the scope and lifetime of variables">B1.4</a>, <a href="outline.html#B1" title="Describe different kinds of functions: with or without parameters, with or without a return value, recursive">B1.5</a>, <a href="outline.html#B2" title="Explain how the control structures of a program work: sequence, selection and repetition">B2.3</a>, <a href="outline.html#C1" title="Use different approaches to solve problems">C1.2</a>, <a href="outline.html#C3" title="Design functions that meet given needs">C3.1</a>, <a href="outline.html#C3" title="Design user-friendly interfaces: console, web page or graphical">C3.4</a>, <a href="outline.html#D1" title="Describe ways to prevent health problems linked to computer use">D1.4</a></p>
 </section>
 </aside>
 </main>

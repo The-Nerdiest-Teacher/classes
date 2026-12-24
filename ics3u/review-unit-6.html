@@ -3,101 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unit 6 review</title>
-<meta name="description" content="Files, data and windows, Days 64 to 75. Answer on paper first, then run the code.">
+<title>Révision de l&#x27;unité 6</title>
+<meta name="description" content="Les fichiers, les données et les fenêtres, jours 64 à 75. Réponds d&#x27;abord sur papier, puis exécute le code.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-world="who">
 <header class="page-head"><div class="wrap">
-<h1>Unit 6 review</h1>
-<p>Files, data and windows, Days 64 to 75. Answer on paper first, then run the code.</p>
+<h1>Révision de l&#x27;unité 6</h1>
+<p>Les fichiers, les données et les fenêtres, jours 64 à 75. Réponds d'abord sur papier, puis exécute le code.</p>
 </div></header>
 
 <main class="wrap plain">
 <article>
-<h2>Can you...</h2>
+<h2>Peux-tu...</h2>
 <ul>
-<li>read, write and append to a text file, and explain the modes?</li>
-<li>explain relative and absolute paths?</li>
-<li>read a CSV file into a list of dictionaries, and answer questions about it?</li>
-<li>write list and dictionary comprehensions with a condition?</li>
-<li>save and load JSON?</li>
-<li>explain what an API, an endpoint and a status code are?</li>
-<li>build a small Tkinter window with <code>grid()</code>?</li>
-<li>handle missing files and bad input?</li>
+<li>lire un fichier texte, y écrire et y ajouter du texte, et expliquer les modes?</li>
+<li>expliquer ce que sont un chemin relatif et un chemin absolu?</li>
+<li>lire un fichier CSV dans une liste de dictionnaires, et répondre à des questions sur ses données?</li>
+<li>écrire des compréhensions de liste et de dictionnaire avec une condition?</li>
+<li>enregistrer et charger du JSON?</li>
+<li>expliquer ce que sont une API, un point de terminaison et un code d'état?</li>
+<li>construire une petite fenêtre Tkinter avec <code>grid()</code>?</li>
+<li>prévoir les fichiers absents et les mauvaises entrées?</li>
 </ul>
-<h2>Trace these</h2>
-<pre class="py run" data-name="1">with open("a.txt", "w") as f:
-    f.write("one\n")
-with open("a.txt", "a") as f:
-    f.write("two\n")
-with open("a.txt", "w") as f:
-    f.write("three\n")
-with open("a.txt") as f:
+<h2>Fais la trace de ces programmes</h2>
+<pre class="py run" data-name="1">with open("journal.txt", "w", encoding="utf-8") as f:
+    f.write("Londres\n")
+with open("journal.txt", "a", encoding="utf-8") as f:
+    f.write("Mars\n")
+with open("journal.txt", "w", encoding="utf-8") as f:
+    f.write("Skaro\n")
+with open("journal.txt", encoding="utf-8") as f:
     print(f.readlines())
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">['three\n']
+<pre class="out">['Skaro\n']
 </pre>
 </details>
-<pre class="py run" data-name="2">words = ["sky", "river", "ice", "maple"]
-print([w[0] for w in words])
-print([len(w) for w in words if "i" in w])
-print({w: w.upper() for w in words if len(w) == 3})
+<pre class="py run" data-name="2">lieux = ["lac", "rivage", "île", "forêt"]
+print([lieu[0] for lieu in lieux])
+print([len(lieu) for lieu in lieux if "r" in lieu])
+print({lieu: lieu.upper() for lieu in lieux if len(lieu) == 3})
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">['s', 'r', 'i', 'm']
-[5, 3]
-{'sky': 'SKY', 'ice': 'ICE'}
+<pre class="out">['l', 'r', 'î', 'f']
+[6, 5]
+{'lac': 'LAC', 'île': 'ÎLE'}
 </pre>
 </details>
 <pre class="py run" data-name="3">import json
-text = '{"team": "Moose", "scores": [3, 1, 4], "home": true}'
-data = json.loads(text)
-print(data["scores"][-1], sum(data["scores"]), data["home"])
+texte = '{"vaisseau": "TARDIS", "voyages": [3, 1, 4], "bleu": true}'
+donnees = json.loads(texte)
+print(donnees["voyages"][-1], sum(donnees["voyages"]), donnees["bleu"])
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
 <pre class="out">4 8 True
 </pre>
 </details>
-<h2>Short answers</h2>
+<h2>Réponses courtes</h2>
 <details>
-<summary>What is the difference between modes "w" and "a"?</summary>
-<p>"w" erases the file first. "a" adds to the end. Both create the file if it is missing.</p>
+<summary>Quelle est la différence entre les modes "w" et "a"?</summary>
+<p>"w" efface d'abord le fichier. "a" ajoute à la fin. Les deux créent le fichier s'il n'existe pas.</p>
 </details>
 <details>
-<summary>Every value from csv.DictReader has the same type. Which one, and why does it matter?</summary>
-<p>String. You have to convert before doing math or comparing numbers.</p>
+<summary>Toutes les valeurs que donne csv.DictReader ont le même type. Lequel, et pourquoi est-ce important?</summary>
+<p>Ce sont des chaînes. Il faut les convertir avant de calculer ou de comparer des nombres.</p>
 </details>
 <details>
-<summary>Why use a relative path?</summary>
-<p>The program still works when the folder is moved or used on another computer.</p>
+<summary>Pourquoi utiliser un chemin relatif?</summary>
+<p>Le programme fonctionne encore quand on déplace le dossier ou qu'on l'utilise sur un autre ordinateur.</p>
 </details>
 <details>
-<summary>Why does a Tkinter program use after() and not time.sleep()?</summary>
-<p>sleep() freezes the window. after() lets the window react while it waits.</p>
+<summary>Pourquoi un programme Tkinter utilise-t-il after() et non time.sleep()?</summary>
+<p>sleep() fait geler la fenêtre. after() laisse la fenêtre réagir pendant qu'elle attend.</p>
 </details>
 <details>
-<summary>What does status code 404 mean?</summary>
-<p>The thing you asked for does not exist at that address.</p>
+<summary>Que veut dire le code d'état 404?</summary>
+<p>Ce qu'on a demandé n'existe pas à cette adresse.</p>
 </details>
 <details>
-<summary>What is the difference between <code>command=save</code> and <code>command=save()</code>?</summary>
-<p>The first gives the button the function to call later. The second calls it immediately and gives the button its result.</p>
+<summary>Quelle est la différence entre <code>command=enregistrer</code> et <code>command=enregistrer()</code>?</summary>
+<p>Le premier donne au bouton la fonction à appeler plus tard. Le deuxième l'appelle tout de suite et donne son résultat au bouton.</p>
 </details>
-<h2>Write these</h2>
-<p>Use this file, <code>runs.csv</code>:</p>
-<pre class="file" data-name="runs.csv">runner,km,minutes
-Ali,5,27
-Bea,10,52
-Ali,8,45
-Chen,5,24
+<h2>Écris ces programmes</h2>
+<p>Utilise ce fichier, <code>voyages.csv</code>. Chaque ligne est un voyage du TARDIS : la personne qui pilote, la distance en années-lumière et la durée en minutes.</p>
+<pre class="file" data-name="voyages.csv">pilote,annees_lumiere,minutes
+Rose,5,27
+Donna,10,52
+Rose,8,45
+Clara,5,24
 </pre>
-<p><strong>1.</strong> Print the total distance.</p>
-<p><strong>2.</strong> Print the runner with the best pace: the fewest minutes per km.</p>
-<p><strong>3.</strong> Make a dictionary with each runner and their total distance, and save it as JSON.</p>
-<p><strong>4.</strong> Write a Tkinter window with an entry for kilometres, an entry for minutes, a button, and a label that shows the pace. Show a message if a box does not hold a number, or if km is 0.</p>
+<p><strong>1.</strong> Affiche la distance totale.</p>
+<p><strong>2.</strong> Affiche la personne qui a fait le voyage le plus rapide : le moins de minutes pour chaque année-lumière.</p>
+<p><strong>3.</strong> Crée un dictionnaire qui contient chaque pilote et sa distance totale, et enregistre-le en JSON.</p>
+<p><strong>4.</strong> Écris une fenêtre Tkinter avec un champ pour les années-lumière, un champ pour les minutes, un bouton, et une étiquette qui affiche le nombre de minutes pour chaque année-lumière. Affiche un message si un champ ne contient pas un nombre, ou si la distance vaut 0.</p>
 </article>
 </main>
 

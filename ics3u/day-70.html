@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 70 : Laying out a converter with grid</title>
-<meta name="description" content="Jour 70 : Laying out a converter with grid">
+<title>Jour 70 : Disposer un convertisseur avec une grille</title>
+<meta name="description" content="Jour 70 : Disposer un convertisseur avec une grille">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="70" data-world="who">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 70</p>
-<h1>Laying out a converter with grid</h1>
-<p class="lore">The TARDIS translates every language. Your converter translates units, on a tidy grid.</p>
+<h1>Disposer un convertisseur avec une grille</h1>
+<p class="lore">Le TARDIS traduit toutes les langues. Ton convertisseur traduit les unités, sur une grille bien rangée.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,89 +20,92 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Place widgets in rows and columns</li>
-<li>Handle bad input in a window</li>
-<li>Turn a sketch into a working app</li>
+<li>Placer des composants en rangées et en colonnes</li>
+<li>Traiter une mauvaise entrée dans une fenêtre</li>
+<li>Transformer un croquis en application qui fonctionne</li>
 </ul>
 </section>
 
-<h2>Warm-up</h2>
-<p>Sketch a window that turns miles into kilometres. Draw a grid over it. In which row and column is each widget?</p>
-<h2>Three layout managers</h2>
+<h2>Mise en train</h2>
+<p>Le TARDIS traduit toutes les langues, mais pas les unités. Il s'est posé en Angleterre, où les panneaux routiers sont en milles. Fais le croquis d'une fenêtre qui transforme des milles en kilomètres. Dessine une grille par-dessus. Dans quelle rangée et dans quelle colonne se trouve chaque composant?</p>
+<h2>Trois gestionnaires de disposition</h2>
+<p>Un <strong>gestionnaire de disposition</strong> (<em>layout manager</em>) est la façon dont Tkinter décide où vont les composants. Il y en a trois.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Method</th>
-<th>How it places things</th>
+<th>Méthode</th>
+<th>Comment elle place les composants</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>pack()</code></td>
-<td>One after another, from the top</td>
+<td>L'un après l'autre, à partir du haut</td>
 </tr>
 <tr>
 <td><code>place(x, y)</code></td>
-<td>At an exact spot. Breaks easily when the window changes size</td>
+<td>À un endroit exact. Se brise facilement quand la fenêtre change de taille</td>
 </tr>
 <tr>
 <td><code>grid(row, column)</code></td>
-<td>In a table. The best choice for most apps</td>
+<td>Dans un tableau. Le meilleur choix pour la plupart des applications</td>
 </tr>
 </tbody>
 </table></div>
+<p><em>Grid</em> veut dire « grille », <em>row</em> veut dire « rangée » et <em>column</em> veut dire « colonne ».</p>
 <div class="note">
-<p><strong>Do not mix</strong></p>
-<p>Using <code>pack()</code> and <code>grid()</code> in the same window makes the program freeze or crash. Choose one.</p>
+<p><strong>Ne les mélange pas</strong></p>
+<p>Utiliser <code>pack()</code> et <code>grid()</code> dans la même fenêtre fait geler ou planter le programme. Choisis-en un.</p>
 </div>
-<pre class="py ide" data-name="grid_demo.py">from tkinter import Tk, Label, Button, Entry
+<pre class="py ide" data-name="demo_grille.py">from tkinter import Tk, Label, Button, Entry
 
-window = Tk()
-window.title("Grid demo")
-window.config(padx=20, pady=20)
+fenetre = Tk()
+fenetre.title("Régler la destination")
+fenetre.config(padx=20, pady=20)
 
-Label(window, text="First name").grid(row=0, column=0)
-Entry(window, width=20).grid(row=0, column=1)
-Label(window, text="Last name").grid(row=1, column=0)
-Entry(window, width=20).grid(row=1, column=1)
-Button(window, text="Save").grid(row=2, column=0, columnspan=2, pady=10)
+Label(fenetre, text="Lieu").grid(row=0, column=0)
+Entry(fenetre, width=20).grid(row=0, column=1)
+Label(fenetre, text="Année").grid(row=1, column=0)
+Entry(fenetre, width=20).grid(row=1, column=1)
+Button(fenetre, text="Partir").grid(row=2, column=0, columnspan=2, pady=10)
 
-window.mainloop()
+fenetre.mainloop()
 </pre>
 <ul>
-<li><code>columnspan=2</code> lets a widget cover two columns.</li>
-<li><code>padx</code> and <code>pady</code> add space.</li>
-<li><code>sticky="w"</code> pulls a widget to the west side of its cell.</li>
+<li><code>columnspan=2</code> permet à un composant de couvrir deux colonnes.</li>
+<li><code>padx</code> et <code>pady</code> ajoutent de l'espace.</li>
+<li><code>sticky="w"</code> colle un composant du côté ouest (<em>west</em>) de sa case.</li>
 </ul>
 <div class="project">
-<h3>Today's project: distance converter</h3>
-<p>Type miles, press the button, and see kilometres. One mile is 1.60934 km.</p>
+<h3>Projet du jour : le convertisseur de distances du TARDIS</h3>
+<p>On tape des milles, on clique sur le bouton, et on voit des kilomètres. Un mille vaut 1.60934 km.</p>
 </div>
 <figure>
-<img src="../assets/img/converter.png" alt="A small window with an entry box for miles, the answer in kilometres, a unit menu and a Convert button" width="340">
-<figcaption>A finished converter, with the first level-up</figcaption>
+<img src="../assets/img/converter-fr.png" alt="Une petite fenêtre avec un champ pour les milles, la réponse en kilomètres, un menu d'unités et un bouton Convertir" width="340">
+<figcaption>Un convertisseur terminé, avec le premier défi de la section Pour aller plus loin</figcaption>
 </figure>
 
 <ol>
-<li>Place the widgets from your sketch with <code>grid()</code>.</li>
-<li>Write <code>convert()</code>: read the entry, calculate, and show the answer to 2 decimals.</li>
-<li>If the entry is empty or has letters, show a friendly message in the window, not a crash in the shell.</li>
-<li>Pressing <strong>Enter</strong> should work as well as the button: <code>window.bind("&lt;Return&gt;", lambda event: convert())</code>.</li>
+<li>Place les composants de ton croquis avec <code>grid()</code>.</li>
+<li>Écris <code>convertir()</code> : lis le champ, calcule, et affiche la réponse avec 2 décimales.</li>
+<li>Si le champ est vide ou contient des lettres, affiche un message aimable dans la fenêtre, pas un plantage dans le panneau Run.</li>
+<li>La touche <strong>Entrée</strong> devrait fonctionner aussi bien que le bouton : <code>fenetre.bind("&lt;Return&gt;", lambda evenement: convertir())</code>.</li>
 </ol>
-<p><code>lambda</code> makes a small function with no name, in one line. <code>bind</code> sends information about the event to your function, and this lambda accepts it and ignores it.</p>
-<p><strong>Level up</strong></p>
+<p><code>lambda</code> crée une petite fonction sans nom, en une ligne. <code>bind</code> (« lier ») envoie des renseignements sur l'événement à ta fonction, et cette lambda les accepte et n'en fait rien.</p>
+<p><strong>Pour aller plus loin</strong></p>
 <ul>
-<li>Let the user choose the conversion, with radio buttons or an <code>OptionMenu</code>: miles to km, pounds to kg, Fahrenheit to Celsius.</li>
-<li>A second button swaps the direction.</li>
-<li>Put the conversions in a dictionary, so that a new one needs one line.</li>
+<li>Laisse la personne choisir la conversion, avec des boutons radio ou un <code>OptionMenu</code> : des milles aux kilomètres, des livres aux kilogrammes, des degrés Fahrenheit aux degrés Celsius.</li>
+<li>Un deuxième bouton inverse le sens de la conversion.</li>
+<li>Mets les conversions dans un dictionnaire, pour qu'une nouvelle conversion demande une seule ligne.</li>
+<li>Accepte la virgule décimale : <code>texte.replace(",", ".")</code> avant <code>float()</code>.</li>
 </ul>
-<h2>Test</h2>
+<h2>Les tests</h2>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Input</th>
-<th>Expected</th>
-<th>Pass?</th>
+<th>Entrée</th>
+<th>Résultat attendu</th>
+<th>Réussi?</th>
 </tr>
 </thead>
 <tbody>
@@ -122,39 +125,55 @@ window.mainloop()
 <td></td>
 </tr>
 <tr>
-<td>(empty)</td>
-<td>Friendly message</td>
+<td>(vide)</td>
+<td>Message aimable</td>
 <td></td>
 </tr>
 <tr>
-<td>ten</td>
-<td>Friendly message</td>
+<td>dix</td>
+<td>Message aimable</td>
+<td></td>
+</tr>
+<tr>
+<td>26,2</td>
+<td>À toi de décider : un message, ou 42.16</td>
 <td></td>
 </tr>
 <tr>
 <td>-5</td>
-<td>You decide. Write down why</td>
+<td>À toi de décider. Écris pourquoi</td>
 <td></td>
 </tr>
 </tbody>
 </table></div>
-<h2>Exit ticket</h2>
-<p>Hand in your sketch with the row and column numbers on it, and one thing you changed while coding.</p>
+<h2>Billet de sortie</h2>
+<p>Remets ton croquis avec les numéros de rangée et de colonne, et une chose que tu as changée en codant.</p>
 <details>
-<summary>Nothing appears in your window, and there is no error. What did you probably forget?</summary>
-<p>The layout call. A widget that was created but never packed or gridded does not show.</p>
+<summary>Rien n'apparaît dans ta fenêtre, et il n'y a pas d'erreur. Qu'as-tu probablement oublié?</summary>
+<p>L'appel de disposition. Un composant créé, mais jamais placé avec pack ou grid, ne s'affiche pas.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Ton croquis avec les numéros de rangée et de colonne, et ton fichier <code>convertisseur.py</code>.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-70"># Jour 70 : Disposer un convertisseur avec une grille
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="quest">
 <h2>Quête secondaire : Doctor Who</h2>
-<p>Add a second converter below the first, using the next rows of the grid. It changes Earth years into years on a planet of your choice, at a rate that you invent.</p>
+<p>Ajoute un deuxième convertisseur sous le premier, dans les rangées suivantes de la grille. Il transforme des années terrestres en années d'une planète de ton choix, à un taux que tu inventes.</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>layout manager</dt><dd>The way Tkinter decides where widgets go. There are three: pack, place and grid.</dd></div>
-<div><dt><code>.grid(row=0, column=1)</code></dt><dd>Puts a widget in a cell of an invisible table.</dd></div>
-<div><dt><code>.place(x=, y=)</code></dt><dd>Puts a widget at an exact position.</dd></div>
+<div><dt>gestionnaire de disposition (<em>layout manager</em>)</dt><dd>La façon dont Tkinter décide où vont les composants. Il y en a trois : pack, place et grid.</dd></div>
+<div><dt><code>.grid(row=0, column=1)</code></dt><dd>Place un composant dans une case d'un tableau invisible.</dd></div>
+<div><dt><code>.place(x=, y=)</code></dt><dd>Place un composant à un endroit exact.</dd></div>
+<div><dt><code>lambda</code></dt><dd>Crée une petite fonction sans nom, en une ligne.</dd></div>
+<div><dt><code>.bind()</code></dt><dd>Relie un événement, comme la touche Entrée, à une fonction.</dd></div>
 </dl>
 </section>
 </article>
@@ -163,10 +182,10 @@ window.mainloop()
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>15 min</b> Lesson</li>
-<li><b>45 min</b> Project</li>
-<li><b>5 min</b> Exit ticket</li>
+<li><b>10 min</b> Mise en train</li>
+<li><b>15 min</b> Leçon</li>
+<li><b>45 min</b> Projet</li>
+<li><b>5 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>

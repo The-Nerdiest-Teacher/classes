@@ -27,7 +27,7 @@
 </section>
 
 <h2>Warm-up</h2>
-<p>A weather app on your phone does not have its own weather station. Where does it get its numbers? What must it send, and what does it get back?</p>
+<p>The TARDIS has no windows. Before opening the doors, the Doctor wants to know the weather outside. A weather app on your phone does not have its own weather station either. Where does it get its numbers? What must it send, and what does it get back?</p>
 <h2>What is an API?</h2>
 <p>An <strong>application programming interface</strong> (API) is a set of rules for one program to ask another for something. It is like the menu at a restaurant: you order from the list, and you never have to go into the kitchen.</p>
 <p>You send a <strong>request</strong> to an address called an <strong>endpoint</strong>, often with <strong>parameters</strong>. You get a <strong>response</strong> with a status code and data, usually JSON.</p>
@@ -58,7 +58,7 @@
 </tbody>
 </table></div>
 <h2>A weather request</h2>
-<p><a href="https://open-meteo.com/">Open-Meteo</a> needs no account or key for non-commercial use. Install the <code>requests</code> package first: Tools, Manage packages.</p>
+<p><a href="https://open-meteo.com/">Open-Meteo</a> needs no account or key for non-commercial use. Its forecasts come from computer models of the atmosphere, one of the ways in which computing helps people and the planet. Install the <code>requests</code> package first: in PyCharm, open the <strong>Python Packages</strong> panel, search for <code>requests</code>, and press <strong>Install</strong>.</p>
 <pre class="py ide" data-name="weather.py">import requests
 
 parameters = {
@@ -74,23 +74,24 @@ except requests.RequestException as error:
     print("Could not get the weather:", error)
 else:
     data = response.json()
-    print(f"It is {data['current']['temperature_2m']} °C in Toronto")
+    print(f"The TARDIS has landed in Toronto. Outside, it is {data['current']['temperature_2m']} °C.")
 </pre>
+<p><code>requests.get()</code> sends the request and returns the response. <code>.json()</code> turns the response into Python dictionaries and lists.</p>
 <p>Print all of <code>data</code> first. Then find the path to the value you want, one bracket at a time, as on Day 31.</p>
 <div class="note">
 <p><strong>No internet access from your programs at school?</strong></p>
-<p>Save this as <code>sample.json</code> and practise with <code>json.load()</code>. The shape is the same, only the numbers are made up: <code>{"current": {"time": "2027-01-15T09:00", "temperature_2m": -6.4, "wind_speed_10m": 18.2}}</code></p>
+<p>Save this as <code>sample.json</code> and practise with <code>json.load()</code>. The shape is the same, only the numbers are made up: <code>{"current": {"time": "1963-11-23T17:15", "temperature_2m": -6.4, "wind_speed_10m": 18.2}}</code></p>
 </div>
 <h2>Be a good guest</h2>
 <ul>
 <li>Read the rules of the service. Some limit the number of requests.</li>
-<li>Never put a request inside a fast loop.</li>
+<li>Never put a request inside a fast loop. Every request makes a server work, and data centres use a great deal of electricity. Ask only when you need to, and keep the answer in a variable instead of asking again.</li>
 <li>If an API gives you a <strong>key</strong>, treat it as a password. Do not put it in code you share.</li>
 </ul>
 <div class="project">
 <h3>Today's project: choose one</h3>
-<p><strong>A. What should I wear?</strong> A window with a button that gets the weather for your town and gives advice for it. Use <code>current</code> with several values: <code>"temperature_2m,wind_speed_10m,precipitation"</code>. Find your latitude and longitude on a map.</p>
-<p><strong>B. Endless quiz.</strong> Connect your Day 52 quiz to the <a href="https://opentdb.com/api_config.php">Open Trivia Database</a>, and let it ask new questions each time.</p>
+<p><strong>A. What should I wear outside the TARDIS?</strong> A window with a button that gets the weather for your town and gives advice for it. Use <code>current</code> with several values: <code>"temperature_2m,wind_speed_10m,precipitation"</code>. Find your latitude and longitude on a map.</p>
+<p><strong>B. Endless quiz.</strong> Connect your Day 52 quiz machine to the <a href="https://opentdb.com/api_config.php">Open Trivia Database</a>, and let it ask new questions each time.</p>
 </div>
 <p>For B, the endpoint is <code>https://opentdb.com/api.php</code> with the parameters <code>amount</code> and <code>type</code> (<code>"boolean"</code> for true or false). The questions are in <code>data["results"]</code>. Some have codes such as <code>&amp;quot;</code>. Clean them with <code>html.unescape(text)</code>, after <code>import html</code>.</p>
 <p>Your <code>QuizBrain</code> class should not need any changes. Only the place the questions come from is different.</p>
@@ -100,6 +101,15 @@ else:
 <summary>Why use a timeout?</summary>
 <p>Without it, the program could wait forever if the server never answers.</p>
 </details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>Your project file (A or B), and your drawing from the exit ticket.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-75"># Day 75: Live data from the internet: APIs
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
 <section class="quest">
 <h2>Side quest: Doctor Who</h2>
 <p>Change the weather program so that it shows the forecast for London, England, at latitude 51.5 and longitude -0.13. The TARDIS seems to land there more than anywhere else.</p>

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 69 : Your first window with Tkinter</title>
-<meta name="description" content="Jour 69 : Your first window with Tkinter">
+<title>Jour 69 : Ta première fenêtre avec Tkinter : la console du TARDIS</title>
+<meta name="description" content="Jour 69 : Ta première fenêtre avec Tkinter : la console du TARDIS">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="69" data-world="who">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 69</p>
-<h1>Your first window with Tkinter</h1>
-<p class="lore">Every button on the TARDIS console does something. Today you build your first console.</p>
+<h1>Ta première fenêtre avec Tkinter : la console du TARDIS</h1>
+<p class="lore">Chaque bouton de la console du TARDIS fait quelque chose. Aujourd'hui, tu construis ta première console.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,162 +20,172 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Create a window with labels, buttons and entry boxes</li>
-<li>Connect a button to a function</li>
-<li>Judge an interface as a user</li>
+<li>Créer une fenêtre avec des étiquettes, des boutons et des champs de saisie</li>
+<li>Relier un bouton à une fonction</li>
+<li>Juger une interface du point de vue de la personne qui l'utilise</li>
 </ul>
 </section>
 
-<h2>Warm-up</h2>
-<p>Open any app. Name every kind of thing you can click, type in or slide. These are called <strong>widgets</strong>.</p>
-<h2>A window</h2>
-<p><strong>Tkinter</strong> comes with Python, and makes a <strong>graphical user interface</strong> (GUI).</p>
-<pre class="py ide" data-name="hello_window.py">from tkinter import Tk, Label, Button, Entry
+<h2>Mise en train</h2>
+<p>La console du TARDIS est couverte de boutons, de leviers et de cadrans, et seul le Docteur sait à quoi ils servent. Ouvre n'importe quelle application. Nomme chaque sorte de chose sur laquelle tu peux cliquer, dans laquelle tu peux taper, ou que tu peux faire glisser. On les appelle des <strong>composants</strong> (<em>widgets</em>). Comment l'application te dit-elle à quoi sert chacun?</p>
+<h2>Une fenêtre</h2>
+<p>Jusqu'ici, tes programmes parlaient à la personne avec du texte dans le panneau Run. Une <strong>interface graphique</strong> (<em>graphical user interface</em>, ou <em>GUI</em>) est une fenêtre avec des boutons et des champs. <strong>Tkinter</strong> est le module qui vient avec Python pour en construire une.</p>
+<pre class="py ide" data-name="fenetre_bonjour.py">from tkinter import Tk, Label, Button, Entry
 
-def greet():
-    name = name_entry.get()
-    message.config(text=f"Hello, {name}!")
+def accueillir():
+    nom = champ_nom.get()
+    message.config(text=f"Bienvenue à bord, {nom}!")
 
-window = Tk()
-window.title("My first window")
-window.config(padx=40, pady=30)
+fenetre = Tk()
+fenetre.title("Console du TARDIS")
+fenetre.config(padx=40, pady=30)
 
-message = Label(window, text="What is your name?", font=("Arial", 18))
+message = Label(fenetre, text="Qui voyage aujourd'hui?", font=("Arial", 18))
 message.pack()
 
-name_entry = Entry(window, width=20)
-name_entry.pack()
+champ_nom = Entry(fenetre, width=20)
+champ_nom.pack()
 
-button = Button(window, text="Say hello", command=greet)
-button.pack()
+bouton = Button(fenetre, text="Monter à bord", command=accueillir)
+bouton.pack()
 
-window.mainloop()
+fenetre.mainloop()
 </pre>
 <ul>
-<li>Every widget needs its window as the first argument, and a <strong>layout</strong> call such as <code>pack()</code>. With no layout, it is invisible.</li>
-<li><code>command=greet</code> has no brackets, just like the turtle keys on Day 54.</li>
-<li><code>entry.get()</code> reads what was typed. It is always a string.</li>
-<li><code>widget.config(text="...")</code> changes a widget later.</li>
-<li><code>mainloop()</code> keeps the window open and waits for events. It must be the last line.</li>
+<li><code>Tk()</code> construit la fenêtre. <code>Label</code> (« étiquette »), <code>Button</code> (« bouton ») et <code>Entry</code> (« entrée ») sont les classes d'un bout de texte, d'un bouton et d'un champ de saisie.</li>
+<li>Chaque composant a besoin de sa fenêtre comme premier argument, et d'un appel de <strong>disposition</strong> comme <code>pack()</code>. Sans disposition, il reste invisible.</li>
+<li><code>command=accueillir</code> n'a pas de parenthèses, exactement comme les touches de la tortue au jour 54.</li>
+<li><code>champ_nom.get()</code> lit ce qui a été tapé. C'est toujours une chaîne.</li>
+<li><code>composant.config(text="...")</code> modifie un composant plus tard.</li>
+<li><code>mainloop()</code> (« boucle principale ») garde la fenêtre ouverte et attend les événements. Ce doit être la dernière ligne.</li>
 </ul>
-<p>There is no <code>while</code> loop here. The program waits, and the user decides what happens next. This is called <strong>event-driven programming</strong>.</p>
-<h2>More widgets</h2>
+<p>Il n'y a pas de boucle <code>while</code> ici. Le programme attend, et c'est la personne qui décide de ce qui se passe ensuite. On appelle cela la <strong>programmation événementielle</strong> (<em>event-driven programming</em>).</p>
+<h2>D'autres composants</h2>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Widget</th>
-<th>For</th>
-<th>Read it with</th>
+<th>Composant</th>
+<th>Sert à</th>
+<th>On le lit avec</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>Entry</code></td>
-<td>One line of text</td>
+<td>Une ligne de texte</td>
 <td><code>.get()</code></td>
 </tr>
 <tr>
 <td><code>Text</code></td>
-<td>Several lines</td>
+<td>Plusieurs lignes</td>
 <td><code>.get("1.0", "end")</code></td>
 </tr>
 <tr>
 <td><code>Spinbox</code></td>
-<td>A number from a range</td>
+<td>Un nombre dans un intervalle</td>
 <td><code>.get()</code></td>
 </tr>
 <tr>
 <td><code>Scale</code></td>
-<td>A slider</td>
+<td>Un curseur</td>
 <td><code>.get()</code></td>
 </tr>
 <tr>
 <td><code>Checkbutton</code></td>
-<td>Yes or no</td>
-<td>its variable, an <code>IntVar</code></td>
+<td>Oui ou non</td>
+<td>sa variable, une <code>IntVar</code></td>
 </tr>
 <tr>
 <td><code>Radiobutton</code></td>
-<td>One of several</td>
-<td>its variable</td>
+<td>Un choix parmi plusieurs</td>
+<td>sa variable</td>
 </tr>
 <tr>
 <td><code>Listbox</code></td>
-<td>Pick from a list</td>
-<td><code>.get(index)</code></td>
+<td>Choisir dans une liste</td>
+<td><code>.get(indice)</code></td>
 </tr>
 </tbody>
 </table></div>
-<h2>Behind the scenes: *args and **kwargs</h2>
-<p>How can <code>Label</code> accept so many optional arguments? A star collects any number of them:</p>
-<pre class="py run">def add(*numbers):
-    print(type(numbers))
-    return sum(numbers)
+<h2>Dans les coulisses : *args et **kwargs</h2>
+<p>Comment <code>Label</code> peut-elle accepter autant d'arguments facultatifs? Une étoile ramasse tous ceux qu'on lui donne :</p>
+<pre class="py run">def total_annees(*voyages):
+    print(type(voyages))
+    return sum(voyages)
 
-def describe(**details):
-    for key, value in details.items():
-        print(key, "=", value)
+def decrire(**details):
+    for cle, valeur in details.items():
+        print(cle, "=", valeur)
 
-print(add(3, 5, 8, 13))
-describe(text="Hi", width=20)
+print(total_annees(3, 5, 8, 13))
+decrire(text="Allons-y", width=20)
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
 <pre class="out">&lt;class 'tuple'&gt;
 29
-text = Hi
+text = Allons-y
 width = 20
 </pre>
 </details>
-<p><code>*</code> gives you a tuple, and <code>**</code> gives you a dictionary. You saw <code>**ingredients</code> in the coffee machine menu.</p>
-<h2>Practice</h2>
-<p><strong>1. Counter.</strong> A label that shows 0, a button that adds 1, and one that resets. Which variable has to live outside of the function?</p>
+<p><code>*</code> te donne un tuple, et <code>**</code> te donne un dictionnaire. C'est ainsi que <code>Label(fenetre, text=..., font=...)</code> accepte les options que tu choisis de lui donner.</p>
+<h2>Exercices</h2>
+<p><strong>1. Le compteur de régénérations.</strong> Une étiquette qui affiche 0, un bouton <strong>Régénérer</strong> qui ajoute 1, et un bouton qui remet à zéro. Quelle variable doit vivre à l'extérieur de la fonction?</p>
 <details>
 <summary>Indice</summary>
-<p>A function cannot change a normal outside variable without <code>global</code>. Here are two clean ways: read the number from the label itself with <code>int(label.cget("text"))</code>, or make the whole window a class with <code>self.count</code>.</p>
+<p>Une fonction ne peut pas modifier une variable extérieure ordinaire sans <code>global</code>. Voici deux façons propres : lire le nombre dans l'étiquette elle-même avec <code>int(etiquette.cget("text"))</code>, ou faire de toute la fenêtre une classe avec <code>self.compte</code>.</p>
 </details>
-<p><strong>2. Dice.</strong> A button that rolls two dice and shows the total in large type.</p>
-<p><strong>3. Colour mixer.</strong> Three <code>Scale</code> widgets from 0 to 255 change the background colour of the window. You need Day 6: <code>f"#{r:02x}{g:02x}{b:02x}"</code>.</p>
-<p><strong>4. Fix a bad interface.</strong> This one works, but it is unpleasant to use. Copy it, run it, and list five problems. Then fix them.</p>
-<pre class="py ide" data-name="bad_interface.py">from tkinter import Tk, Label, Button, Entry
+<p><strong>2. Une destination au hasard.</strong> Un bouton qui choisit au hasard un lieu dans une liste et une année de 1 à 5000, et qui affiche les deux en gros caractères.</p>
+<p><strong>3. Le mélangeur de couleurs sonique.</strong> Trois composants <code>Scale</code> de 0 à 255 changent la couleur de fond de la fenêtre, pour choisir la lumière de ton tournevis sonique. Tu as besoin du jour 6 : <code>f"#{r:02x}{v:02x}{b:02x}"</code>.</p>
+<p><strong>4. Répare une mauvaise console.</strong> Celle-ci calcule le carburant d'un voyage : une distance multipliée par le carburant pour chaque année-lumière. Elle fonctionne, mais elle est désagréable à utiliser. Copie-la, exécute-la, et note cinq problèmes. Ensuite, corrige-les.</p>
+<pre class="py ide" data-name="mauvaise_interface.py">from tkinter import Tk, Label, Button, Entry
 
 def go():
-    result.config(text=float(a.get()) * float(b.get()))
+    resultat.config(text=float(a.get()) * float(b.get()))
 
-w = Tk()
-a = Entry(w, width=3)
+f = Tk()
+a = Entry(f, width=3)
 a.pack()
-Button(w, text="Go", command=go, fg="yellow", bg="white").pack()
-b = Entry(w, width=3)
+Button(f, text="Go", command=go, fg="yellow", bg="white").pack()
+b = Entry(f, width=3)
 b.pack()
-result = Label(w, text="", font=("Arial", 6))
-result.pack()
-w.mainloop()
+resultat = Label(f, text="", font=("Arial", 6))
+resultat.pack()
+f.mainloop()
 </pre>
-<h2>Exit ticket</h2>
-<p>Give one rule for a good interface, with an example from an app you like.</p>
+<h2>Billet de sortie</h2>
+<p>Donne une règle d'une bonne interface, avec un exemple tiré d'une application que tu aimes.</p>
 <details>
-<summary>You wrote command=greet() and the message appears at once, before any click. Why?</summary>
-<p>The brackets call the function while the button is being built, and the button gets its result, None. Give the name without brackets.</p>
+<summary>Tu as écrit command=accueillir() et le message apparaît tout de suite, avant tout clic. Pourquoi?</summary>
+<p>Les parenthèses appellent la fonction pendant que le bouton se construit, et le bouton reçoit son résultat, None. Donne le nom sans parenthèses.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Une de tes fenêtres des exercices : le code et une capture d'écran.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-69"># Jour 69 : Ta première fenêtre avec Tkinter : la console du TARDIS
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="quest">
 <h2>Quête secondaire : Doctor Who</h2>
-<p>Build a console with one label and three buttons: Past, Future and Home. Each button changes the label to say where you are going.</p>
+<p>Construis une console avec une étiquette et trois boutons : Passé, Futur et Maison. Chaque bouton change l'étiquette pour dire où tu t'en vas.</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>graphical user interface</dt><dd>A program with a window, buttons and boxes, in place of text in the shell. GUI for short.</dd></div>
-<div><dt>Tkinter</dt><dd>The module that comes with Python for building windows.</dd></div>
-<div><dt>widget</dt><dd>One part of a window, such as a label, a button or a text box.</dd></div>
-<div><dt><code>Tk()</code></dt><dd>Builds the window.</dd></div>
-<div><dt><code>Label</code>, <code>Button</code>, <code>Entry</code></dt><dd>Classes for a piece of text, a button and a box to type in.</dd></div>
-<div><dt><code>.pack()</code></dt><dd>Puts a widget into the window. A widget does not show until it has been placed.</dd></div>
-<div><dt><code>.config()</code></dt><dd>Changes a widget after it was made, for example its text.</dd></div>
-<div><dt><code>command=</code></dt><dd>The function that a button calls when it is clicked. Give the name with no brackets.</dd></div>
-<div><dt><code>.mainloop()</code></dt><dd>Keeps the window open and waits for events. It is the last line of the program.</dd></div>
-<div><dt>event-driven programming</dt><dd>A program that waits, and runs your functions when the user does something.</dd></div>
-<div><dt><code>*args</code>, <code>**kwargs</code></dt><dd>Ways for a function to accept any number of arguments. They explain how widgets can take so many options.</dd></div>
+<div><dt>interface graphique (<em>GUI</em>)</dt><dd>Un programme qui a une fenêtre, des boutons et des champs, au lieu de texte dans le panneau Run.</dd></div>
+<div><dt>Tkinter</dt><dd>Le module qui vient avec Python pour construire des fenêtres.</dd></div>
+<div><dt>composant (<em>widget</em>)</dt><dd>Un élément d'une fenêtre, comme une étiquette, un bouton ou un champ de saisie.</dd></div>
+<div><dt><code>Tk()</code></dt><dd>Construit la fenêtre.</dd></div>
+<div><dt><code>Label</code>, <code>Button</code>, <code>Entry</code></dt><dd>Les classes d'un bout de texte (une étiquette), d'un bouton et d'un champ de saisie.</dd></div>
+<div><dt><code>.pack()</code></dt><dd>Place un composant dans la fenêtre. Un composant ne s'affiche pas tant qu'il n'a pas été placé.</dd></div>
+<div><dt><code>.config()</code></dt><dd>Modifie un composant après sa création, par exemple son texte.</dd></div>
+<div><dt><code>command=</code></dt><dd>La fonction qu'un bouton appelle quand on clique dessus. Donne son nom sans parenthèses.</dd></div>
+<div><dt><code>.mainloop()</code></dt><dd>Garde la fenêtre ouverte et attend les événements. C'est la dernière ligne du programme.</dd></div>
+<div><dt>programmation événementielle</dt><dd>Un programme qui attend, et qui exécute tes fonctions quand la personne fait quelque chose.</dd></div>
+<div><dt><code>*args</code>, <code>**kwargs</code></dt><dd>Des façons pour une fonction d'accepter un nombre quelconque d'arguments. Elles expliquent comment les composants peuvent recevoir autant d'options.</dd></div>
 </dl>
 </section>
 </article>
@@ -184,10 +194,10 @@ w.mainloop()
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>25 min</b> Lesson</li>
-<li><b>35 min</b> Practice</li>
-<li><b>5 min</b> Exit ticket</li>
+<li><b>10 min</b> Mise en train</li>
+<li><b>25 min</b> Leçon</li>
+<li><b>35 min</b> Exercices</li>
+<li><b>5 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 68 : Comprehensions: loops in one line</title>
-<meta name="description" content="Jour 68 : Comprehensions: loops in one line">
+<title>Jour 68 : Les compréhensions : une boucle en une ligne</title>
+<meta name="description" content="Jour 68 : Les compréhensions : une boucle en une ligne">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="68" data-world="who">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 68</p>
-<h1>Comprehensions: loops in one line</h1>
-<p class="lore">The TARDIS gets there in one jump. A comprehension does a whole loop in one line.</p>
+<h1>Les compréhensions : une boucle en une ligne</h1>
+<p class="lore">Le TARDIS arrive en un seul saut. Une compréhension fait toute une boucle en une seule ligne.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,97 +20,97 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Turn a building loop into a list comprehension</li>
-<li>Filter with a condition</li>
-<li>Build dictionaries the same way</li>
+<li>Transformer une boucle qui construit une liste en compréhension de liste</li>
+<li>Filtrer avec une condition</li>
+<li>Construire des dictionnaires de la même façon</li>
 </ul>
 </section>
 
-<h2>Warm-up</h2>
-<p>Write a loop that makes a new list where every number in <code>[1, 2, 3]</code> has gone up by 1. How many lines did you need?</p>
-<h2>List comprehensions</h2>
-<p>The pattern "make an empty list, loop, append" is so common that Python has a short form.</p>
-<pre class="py run">numbers = [1, 2, 3]
+<h2>Mise en train</h2>
+<p>Le TARDIS arrive toujours un an trop tard. Écris une boucle qui crée une nouvelle liste où chaque année de <code>[1963, 1989, 2005]</code> a augmenté de 1. De combien de lignes as-tu eu besoin?</p>
+<h2>Les compréhensions de liste</h2>
+<p>Le modèle « créer une liste vide, parcourir, ajouter » est si courant que Python a une forme abrégée, la <strong>compréhension de liste</strong> (<em>list comprehension</em>).</p>
+<pre class="py run">annees = [1963, 1989, 2005]
 
-longer = []
-for n in numbers:
-    longer.append(n + 1)
+plus_tard = []
+for annee in annees:
+    plus_tard.append(annee + 1)
 
-shorter = [n + 1 for n in numbers]
-print(longer, shorter)
+plus_court = [annee + 1 for annee in annees]
+print(plus_tard, plus_court)
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">[2, 3, 4] [2, 3, 4]
+<pre class="out">[1964, 1990, 2006] [1964, 1990, 2006]
 </pre>
 </details>
-<p>Read it as: <em>new item</em>, <strong>for</strong> each <em>item</em>, <strong>in</strong> <em>list</em>. Add an <code>if</code> to filter:</p>
-<pre class="py run">names = ["Alex", "Beth", "Caroline", "Dave", "Eleanor"]
-short_names = [name for name in names if len(name) &lt; 5]
-shouted = [name.upper() for name in names if len(name) &gt; 5]
-print(short_names)
-print(shouted)
+<p>Lis-la ainsi : <em>nouvel élément</em>, <strong>pour</strong> chaque <em>élément</em>, <strong>dans</strong> la <em>liste</em>. Ajoute un <code>if</code> pour filtrer :</p>
+<pre class="py run">equipage = ["Rose", "Martha", "Donna", "Amy", "Clara", "Bill"]
+noms_courts = [nom for nom in equipage if len(nom) &lt; 5]
+en_majuscules = [nom.upper() for nom in equipage if len(nom) &gt; 4]
+print(noms_courts)
+print(en_majuscules)
 print([n * n for n in range(1, 6)])
-print([letter for letter in "Ottawa" if letter in "aeiouAEIOU"])
+print([lettre for lettre in "Gallifrey" if lettre in "aeiouyAEIOUY"])
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">['Alex', 'Beth', 'Dave']
-['CAROLINE', 'ELEANOR']
+<pre class="out">['Rose', 'Amy', 'Bill']
+['MARTHA', 'DONNA', 'CLARA']
 [1, 4, 9, 16, 25]
-['O', 'a', 'a']
+['a', 'i', 'e', 'y']
 </pre>
 </details>
-<p>You can replace some code you already wrote:</p>
+<p><code>.upper()</code> est une méthode des chaînes qui renvoie une copie en majuscules. <em>Upper</em> veut dire « supérieur », comme dans <em>upper case</em>, les majuscules.</p>
+<p>Tu peux remplacer du code que tu as déjà écrit :</p>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Before</th>
-<th>After</th>
+<th>Avant</th>
+<th>Après</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Reading names from a file, four lines</td>
-<td><code>names = [line.strip() for line in file]</code></td>
+<td>Lire l'équipage dans un fichier, quatre lignes</td>
+<td><code>equipage = [ligne.strip() for ligne in fichier]</code></td>
 </tr>
 <tr>
-<td>Counting tall people, four lines</td>
-<td><code>sum(1 for h in heights if h &gt; 170)</code></td>
+<td>Compter les voyages dans un futur lointain, quatre lignes</td>
+<td><code>sum(1 for annee in annees if annee &gt; 3000)</code></td>
 </tr>
 <tr>
-<td>Provinces still to learn</td>
-<td><code>[p for p in names if p not in found]</code></td>
+<td>Les provinces qui restent à apprendre</td>
+<td><code>[p for p in noms if p not in trouvees]</code></td>
 </tr>
 </tbody>
 </table></div>
-<h2>Dictionary comprehensions</h2>
-<pre class="py run">import random
-names = ["Ali", "Bea", "Chen"]
-lengths = {name: len(name) for name in names}
-print(lengths)
+<h2>Les compréhensions de dictionnaire</h2>
+<pre class="py run">equipage = ["Rose", "Amy", "Clara"]
+longueurs = {nom: len(nom) for nom in equipage}
+print(longueurs)
 
-marks = {"Ali": 81, "Bea": 94, "Chen": 47}
-passed = {name: mark for name, mark in marks.items() if mark &gt;= 50}
-print(passed)
+voyages = {"Rose": 27, "Amy": 33, "Clara": 4}
+veterans = {nom: nombre for nom, nombre in voyages.items() if nombre &gt;= 10}
+print(veterans)
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">{'Ali': 3, 'Bea': 3, 'Chen': 4}
-{'Ali': 81, 'Bea': 94}
+<pre class="out">{'Rose': 4, 'Amy': 3, 'Clara': 5}
+{'Rose': 27, 'Amy': 33}
 </pre>
 </details>
 <div class="note">
-<p><strong>Short is not always better</strong></p>
-<p>If a comprehension does not fit on one line, or you have to read it twice, write the loop. People read code far more often than they write it.</p>
+<p><strong>Plus court n'est pas toujours mieux</strong></p>
+<p>Si une compréhension ne tient pas sur une ligne, ou si tu dois la lire deux fois, écris la boucle. On lit le code bien plus souvent qu'on ne l'écrit.</p>
 </div>
-<h2>Practice</h2>
-<p><strong>1.</strong> From <code>[1, 1, 2, 3, 5, 8, 13, 21, 34, 55]</code>, make a list of the squares, then a list of only the even numbers.</p>
-<p><strong>2.</strong> <code>temps_c = {"Mon": 12, "Tue": 14, "Wed": -3, "Thu": 0, "Fri": 21}</code>. Make the same dictionary in Fahrenheit: F = C × 9/5 + 32.</p>
-<p><strong>3.</strong> From the sentence "What is the airspeed velocity of an unladen swallow", make a dictionary with each word and its number of letters.</p>
-<p><strong>4.</strong> Rewrite the Day 64 overlap program using comprehensions.</p>
+<h2>Exercices</h2>
+<p><strong>1.</strong> Le code de la porte du TARDIS est caché dans <code>[1, 1, 2, 3, 5, 8, 13, 21, 34, 55]</code>. Crée la liste des carrés, puis la liste des nombres pairs seulement.</p>
+<p><strong>2.</strong> <code>temp_c = {"Terre": 15, "Mars": -60, "Skaro": 35, "Gallifrey": 20, "Lune": -20}</code>. Crée le même dictionnaire en degrés Fahrenheit : F = C × 9/5 + 32.</p>
+<p><strong>3.</strong> À partir de la phrase « le Docteur adore les nœuds papillon », crée un dictionnaire qui contient chaque mot et son nombre de lettres.</p>
+<p><strong>4.</strong> Récris le programme des deux voyageurs du temps du jour 64 avec des compréhensions.</p>
 <div class="project">
-<h3>Today's project: spell it on the phone</h3>
-<p>Pilots and call centres use the NATO alphabet: Alfa, Bravo, Charlie. Ask for a word, and print a list of the code words for its letters.</p>
+<h3>Projet du jour : épelle-le à la radio</h3>
+<p>Les soldats qui aident le Docteur épellent les mots à la radio avec l'alphabet de l'OTAN : Alfa, Bravo, Charlie. Les pilotes d'avion et les centres d'appels s'en servent aussi. Demande un mot, et affiche la liste des mots de code de ses lettres.</p>
 </div>
-<pre class="file" data-name="nato.csv">letter,code
+<pre class="file" data-name="otan.csv">lettre,code
 A,Alfa
 B,Bravo
 C,Charlie
@@ -139,28 +139,37 @@ Y,Yankee
 Z,Zulu
 </pre>
 <ol>
-<li>Read the file, and use a dictionary comprehension to make <code>{"A": "Alfa", "B": "Bravo", ...}</code>.</li>
-<li>Use a list comprehension to turn the word into code words.</li>
-<li>If the user types a digit or a space, catch the <code>KeyError</code>, explain, and ask again.</li>
+<li>Lis le fichier, et utilise une compréhension de dictionnaire pour créer <code>{"A": "Alfa", "B": "Bravo", ...}</code>.</li>
+<li>Utilise une compréhension de liste pour transformer le mot en mots de code.</li>
+<li>Si la personne tape un chiffre, une espace ou une lettre accentuée, attrape la <code>KeyError</code>, explique le problème et redemande.</li>
 </ol>
-<h2>Exit ticket</h2>
-<p>Write one line that makes a list of all multiples of 7 under 100.</p>
+<h2>Billet de sortie</h2>
+<p>Écris une ligne qui crée la liste de tous les multiples de 7 plus petits que 100.</p>
 <details>
-<summary>What is the difference between square brackets and curly brackets in a comprehension?</summary>
-<p>Square brackets build a list. Curly brackets with key: value build a dictionary.</p>
+<summary>Quelle est la différence entre les crochets et les accolades dans une compréhension?</summary>
+<p>Les crochets construisent une liste. Les accolades, avec clé: valeur, construisent un dictionnaire.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Ton programme de l'alphabet radio (le projet du jour).</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-68"># Jour 68 : Les compréhensions : une boucle en une ligne
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="quest">
 <h2>Quête secondaire : Doctor Who</h2>
-<p>Start with <code>names = ["Rose", "Martha", "Donna", "Amy", "Clara", "Bill"]</code>. In one line each, make a list of the names in capital letters, and a list of the names that have exactly four letters.</p>
+<p>Les Daleks crient tout ce qu'ils disent. Pars de <code>ordres = ["halte", "obéissez", "exterminez"]</code>. En une ligne chaque fois, crée la liste des ordres en majuscules suivis de « ! », puis la liste des ordres qui ont plus de cinq lettres.</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>list comprehension</dt><dd>A list built in one line: <code>[n * 2 for n in numbers]</code>. Read it as "n times 2, for each n in numbers".</dd></div>
-<div><dt>comprehension with <code>if</code></dt><dd>Keeps only some elements: <code>[n for n in numbers if n &gt; 5]</code>.</dd></div>
-<div><dt>dictionary comprehension</dt><dd>The same idea with keys and values: <code>{name: len(name) for name in names}</code>.</dd></div>
-<div><dt><code>.upper()</code></dt><dd>A string method that gives a copy in capital letters.</dd></div>
+<div><dt>compréhension de liste (<em>list comprehension</em>)</dt><dd>Une liste construite en une ligne : <code>[annee + 1 for annee in annees]</code>. Lis-la ainsi : « annee plus 1, pour chaque annee dans annees ».</dd></div>
+<div><dt>compréhension avec <code>if</code></dt><dd>Garde seulement certains éléments : <code>[nom for nom in equipage if len(nom) &lt; 5]</code>.</dd></div>
+<div><dt>compréhension de dictionnaire</dt><dd>La même idée avec des clés et des valeurs : <code>{nom: len(nom) for nom in equipage}</code>.</dd></div>
+<div><dt><code>.upper()</code></dt><dd>Une méthode des chaînes qui renvoie une copie en majuscules.</dd></div>
 </dl>
 </section>
 </article>
@@ -169,10 +178,10 @@ Z,Zulu
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>25 min</b> Lesson</li>
-<li><b>35 min</b> Practice</li>
-<li><b>5 min</b> Exit ticket</li>
+<li><b>10 min</b> Mise en train</li>
+<li><b>25 min</b> Leçon</li>
+<li><b>35 min</b> Exercices</li>
+<li><b>5 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>

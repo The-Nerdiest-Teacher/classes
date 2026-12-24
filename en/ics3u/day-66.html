@@ -27,55 +27,55 @@
 </section>
 
 <h2>Collect class data</h2>
-<p>Fill in one line each in a shared spreadsheet: a nickname, hours of sleep last night, minutes to get to school, and favourite season. Download it as a <strong>CSV</strong> file. Until yours is ready, use this made-up one:</p>
-<pre class="file" data-name="class.csv">name,sleep,commute,season
-Ali,7.5,12,summer
-Bea,6,35,winter
-Chen,8,20,summer
-Dana,5.5,50,fall
-Eli,7,15,winter
-Fay,9,5,summer
+<p>The Doctor is choosing a crew, and wants to know where everyone would go first. Fill in one line each in a shared spreadsheet: a nickname, the kind of place you would visit first (Earth, another planet or a space station), the year you would set the TARDIS to, and the number of days you would stay. Download it as a <strong>CSV</strong> file. Until yours is ready, use this made-up one:</p>
+<pre class="file" data-name="crew.csv">name,place,year,days
+Ali,Earth,1889,3
+Bea,another planet,3000,10
+Chen,Earth,1969,2.5
+Dana,space station,2500,30
+Eli,Earth,65,0.5
+Fay,another planet,5000,14
 </pre>
 <p><strong>CSV</strong> means comma-separated values. It is plain text, with one record on each line, and the first line names the columns. Every spreadsheet can save and open it.</p>
 <h2>With the csv module</h2>
 <pre class="py run" data-name="csv module">import csv
 
 # This part only makes the sample file. With a real file, leave it out.
-with open("class.csv", "w") as file:
-    file.write("name,sleep,commute,season\nAli,7.5,12,summer\nBea,6,35,winter\nChen,8,20,summer\n"
-               "Dana,5.5,50,fall\nEli,7,15,winter\nFay,9,5,summer\n")
+with open("crew.csv", "w") as file:
+    file.write("name,place,year,days\nAli,Earth,1889,3\nBea,another planet,3000,10\nChen,Earth,1969,2.5\n"
+               "Dana,space station,2500,30\nEli,Earth,65,0.5\nFay,another planet,5000,14\n")
 
-with open("class.csv", newline="") as file:
+with open("crew.csv", newline="") as file:
     rows = list(csv.DictReader(file))
 
 print(rows[0])
 total = 0
 for row in rows:
-    total += float(row["sleep"])
-print(f"Average sleep: {total / len(rows):.1f} hours")
+    total += float(row["days"])
+print(f"Average stay: {total / len(rows):.1f} days")
 </pre>
 <details class="result"><summary>Show the output</summary>
-<pre class="out">{'name': 'Ali', 'sleep': '7.5', 'commute': '12', 'season': 'summer'}
-Average sleep: 7.2 hours
+<pre class="out">{'name': 'Ali', 'place': 'Earth', 'year': '1889', 'days': '3'}
+Average stay: 10.0 days
 </pre>
 </details>
-<p>You get a list of dictionaries, the shape you know from Day 31. <strong>Every value is a string</strong>, so convert before you calculate.</p>
+<p><code>csv.DictReader</code> reads the file and gives one dictionary for each row. The keys come from the first line. You get a list of dictionaries, the shape you know from Day 31. <strong>Every value is a string</strong>, so convert before you calculate.</p>
 <h2>With pandas</h2>
-<p><strong>pandas</strong> is a package used by scientists, banks and journalists. Install it in PyCharm: open the <strong>Python Packages</strong> panel, search for <code>pandas</code>, and press <strong>Install</strong>.</p>
+<p><strong>pandas</strong> is a <strong>package</strong>: a module that does not come with Python. Scientists, banks and journalists use it for tables of data. Install it once in PyCharm: open the <strong>Python Packages</strong> panel, search for <code>pandas</code>, and press <strong>Install</strong>.</p>
 <pre class="py ide" data-name="with_pandas.py">import pandas
 
-data = pandas.read_csv("class.csv")
+data = pandas.read_csv("crew.csv")
 print(data)                                   # the whole table (a DataFrame)
-print(data["sleep"].mean())                   # one column (a Series)
-print(data["commute"].max())
-print(data[data["season"] == "summer"])       # rows that match
-print(data[data["sleep"] == data["sleep"].max()])
-print(data["season"].value_counts())
+print(data["days"].mean())                    # one column (a Series)
+print(data["year"].max())
+print(data[data["place"] == "Earth"])         # rows that match
+print(data[data["days"] == data["days"].max()])
+print(data["place"].value_counts())
 
-summer = data[data["season"] == "summer"]
-summer.to_csv("summer.csv", index=False)      # save a new file
+earth = data[data["place"] == "Earth"]
+earth.to_csv("earth.csv", index=False)        # save a new file
 </pre>
-<p><code>data["season"] == "summer"</code> gives True or False for each row. When you put that inside <code>data[...]</code>, only the True rows stay.</p>
+<p><code>data["place"] == "Earth"</code> gives True or False for each row. When you put that inside <code>data[...]</code>, only the True rows stay.</p>
 <div class="note">
 <p><strong>Cannot install packages at school?</strong></p>
 <p>Do every question with the csv module. The thinking is the same, and you write the loops yourself.</p>
@@ -83,19 +83,32 @@ summer.to_csv("summer.csv", index=False)      # save a new file
 <h2>Practice</h2>
 <p>Use your class file.</p>
 <ol>
-<li>What is the longest commute, and whose is it?</li>
-<li>What is the average sleep of people with a commute over 25 minutes? And of the others?</li>
-<li>How many people chose each season? Use a dictionary to count.</li>
-<li>Write a new CSV file with only the people who slept less than 7 hours.</li>
-<li>Convert the commutes to hours, and add them as a new column.</li>
-<li><strong>Open data.</strong> Find a CSV on <a href="https://data.ontario.ca/">Ontario's Data Catalogue</a> or your city's open data site. Ask it one interesting question.</li>
+<li>Which year is the farthest in the future, and who chose it?</li>
+<li>What is the average stay of the people who chose a year after 2100? And of the others?</li>
+<li>How many people chose each kind of place? Use a dictionary to count.</li>
+<li>Write a new CSV file with only the people who would stay less than 7 days.</li>
+<li>Convert the stays to hours, and add them as a new column.</li>
+<li><strong>Open data.</strong> The Doctor reads the data of every century. Read some of ours: find a CSV about the environment or health on <a href="https://data.ontario.ca/">Ontario's Data Catalogue</a> or your city's open data site. Ask it one interesting question.</li>
 </ol>
+<div class="note">
+<p><strong>People who do this for a living</strong></p>
+<p>A <strong>data analyst</strong> cleans tables and answers questions for an organization. A <strong>data scientist</strong> builds models that predict, such as the climate models that forecast floods. A <strong>data journalist</strong> finds stories in public data. Compare two of them: what does a day of work look like, and which one would you choose?</p>
+</div>
 <h2>Exit ticket</h2>
-<p>Your class data shows that people with long commutes sleep less. Does this prove that commuting causes less sleep? What else could be going on?</p>
+<p>In the sample file, the people who chose a year far in the future also plan long stays. Does this prove that the future is a nicer place to visit than the past? What else could be going on?</p>
 <details>
 <summary>Why not just use a spreadsheet?</summary>
 <p>For six rows, you should. Code wins when there are a million rows, when you repeat the work every week, or when the answer feeds into another program.</p>
 </details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>Your answers to practice questions 1 to 4, in one Python file.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-66"># Day 66: Tables of data: CSV and pandas
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
 <section class="quest">
 <h2>Side quest: Doctor Who</h2>
 <p>Make a CSV file of five planets, with a name, the year of a visit and a danger score out of 10. Use pandas to find the most dangerous one, and the average danger.</p>
@@ -111,7 +124,7 @@ summer.to_csv("summer.csv", index=False)      # save a new file
 <div><dt>package</dt><dd>A module that does not come with Python. You install it once, in the Python Packages panel of PyCharm.</dd></div>
 <div><dt>pandas</dt><dd>A package for working with tables of data.</dd></div>
 <div><dt><code>pandas.read_csv()</code></dt><dd>Reads a CSV file into a table.</dd></div>
-<div><dt><code>data["age"]</code></dt><dd>One column of the table.</dd></div>
+<div><dt><code>data["days"]</code></dt><dd>One column of the table.</dd></div>
 <div><dt><code>.mean()</code>, <code>.max()</code></dt><dd>The average, and the largest value, of a column.</dd></div>
 <div><dt><code>.value_counts()</code></dt><dd>Counts how many times each value appears in a column.</dd></div>
 <div><dt><code>.to_csv()</code></dt><dd>Saves a table as a CSV file.</dd></div>

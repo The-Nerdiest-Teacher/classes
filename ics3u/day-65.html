@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 65 : One template, a hundred letters</title>
-<meta name="description" content="Jour 65 : One template, a hundred letters">
+<title>Jour 65 : Un gabarit, cent lettres</title>
+<meta name="description" content="Jour 65 : Un gabarit, cent lettres">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="65" data-world="who">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 65</p>
-<h1>One template, a hundred letters</h1>
-<p class="lore">The Doctor's psychic paper shows each reader what they need to see. A template does the same for a hundred readers.</p>
+<h1>Un gabarit, cent lettres</h1>
+<p class="lore">Le papier psychique du Docteur montre à chaque personne ce qu'elle a besoin de voir. Un gabarit fait la même chose pour cent personnes.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,88 +20,97 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Use several files in one program</li>
-<li>Replace part of a string</li>
-<li>Organize a project in folders</li>
+<li>Utiliser plusieurs fichiers dans un même programme</li>
+<li>Remplacer une partie d'une chaîne</li>
+<li>Organiser un projet en dossiers</li>
 </ul>
 </section>
 
-<h2>Warm-up</h2>
-<p>The office has to send 120 letters, the same except for a name and a date. How long would it take by hand? What are the input, process and output of a program that does it?</p>
-<h2>Tools</h2>
-<pre class="py run">template = "Dear [name],\nYou are invited to our play."
-letter = template.replace("[name]", "Ms. Okafor")
-print(letter)
+<h2>Mise en train</h2>
+<p>Le Docteur prépare une fête et veut inviter 120 vieilles connaissances. Les lettres sont pareilles, sauf le nom et la date. Combien de temps faudrait-il pour les écrire à la main? Quels sont l'entrée, le traitement et la sortie d'un programme qui le fait?</p>
+<h2>Les outils</h2>
+<pre class="py run">gabarit = "Bonjour [nom],\nLe TARDIS part à midi."
+lettre = gabarit.replace("[nom]", "Donna")
+print(lettre)
 print("---")
-print(template)
+print(gabarit)
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">Dear Ms. Okafor,
-You are invited to our play.
+<pre class="out">Bonjour Donna,
+Le TARDIS part à midi.
 ---
-Dear [name],
-You are invited to our play.
+Bonjour [nom],
+Le TARDIS part à midi.
 </pre>
 </details>
-<p><code>replace()</code> returns a <strong>new</strong> string. The old one is not changed, because strings, like tuples, cannot be changed.</p>
+<p>Un <strong>gabarit</strong> (<em>template</em>) est un texte qui contient des trous bien marqués, comme <code>[nom]</code>, qu'on remplit plus tard. <code>replace()</code> (« remplacer ») renvoie une <strong>nouvelle</strong> chaîne. L'ancienne ne change pas, parce qu'une chaîne, comme un tuple, ne peut pas être modifiée.</p>
 <div class="project">
-<h3>Today's project: letter maker</h3>
-<p>Read a template and a list of names. Write one finished letter for each person.</p>
+<h3>Projet du jour : la machine à invitations</h3>
+<p>Lis un gabarit et une liste de noms. Écris une invitation complète pour chaque personne.</p>
 </div>
-<p>Set up these folders:</p>
-<pre class="out">letter_maker/
+<p>Crée ces dossiers :</p>
+<pre class="out">invitations/
     main.py
-    input/
-        template.txt
-        names.txt
-    output/
+    entree/
+        gabarit.txt
+        noms.txt
+    sortie/
 </pre>
-<pre class="file" data-name="input/template.txt">Dear [name],
+<pre class="file" data-name="entree/gabarit.txt">Bonjour [nom],
 
-You are invited to the Grade 11 coding showcase on [date].
-Come and play the games our class has made.
+Nous t'invitons à bord du TARDIS le [date].
+Mets des souliers confortables. Il va falloir courir.
 
-Sincerely,
-[sender]
+Amicalement,
+[signature]
 </pre>
-<pre class="file" data-name="input/names.txt">Ms. Okafor
-Mr. Tremblay
-Coach Li
+<pre class="file" data-name="entree/noms.txt">Rose Tyler
+Martha Jones
+Donna Noble
 </pre>
-<p>Your program makes <code>output/letter_for_Ms. Okafor.txt</code>, and so on.</p>
-<p>Steps:</p>
+<p>Ton programme crée <code>sortie/lettre_pour_Rose Tyler.txt</code>, et ainsi de suite.</p>
+<p>Les étapes :</p>
 <ol>
-<li>Read the template into a string.</li>
-<li>Read the names into a list, with no <code>\n</code> at the ends.</li>
-<li>Loop over the names. Replace the placeholders, and write a new file.</li>
+<li>Lis le gabarit dans une chaîne.</li>
+<li>Lis les noms dans une liste, sans <code>\n</code> au bout.</li>
+<li>Parcours les noms. Remplace les zones à remplir, et écris un nouveau fichier.</li>
 </ol>
-<p><strong>Must handle:</strong> empty lines in <code>names.txt</code>, a missing template, and the date and sender asked for only once.</p>
-<p><strong>Level up</strong></p>
+<p><strong>À prévoir :</strong> les lignes vides dans <code>noms.txt</code>, un gabarit absent, et la date et la signature demandées une seule fois.</p>
+<p><strong>Pour aller plus loin</strong></p>
 <ul>
-<li>Put the details for each person in a second column, such as <code>Ms. Okafor;Room 204</code>, and use a placeholder for it.</li>
-<li>Create the <code>output</code> folder if it is missing. Look up <code>os.makedirs</code>.</li>
-<li>Print a summary: "3 letters written, 1 empty line skipped".</li>
+<li>Mets un détail pour chaque personne dans une deuxième colonne, par exemple <code>Rose Tyler;Londres</code>, et utilise une zone à remplir pour ce détail : « Nous passerons te prendre à [ville]. »</li>
+<li>Crée le dossier <code>sortie</code> s'il n'existe pas. Cherche <code>os.makedirs</code>.</li>
+<li>Affiche un résumé : « Lettres écrites : 3. Lignes vides sautées : 1. »</li>
 </ul>
 <div class="note">
-<p><strong>Use this power kindly</strong></p>
-<p>The same few lines could send thousands of unwanted messages. Bulk emails without consent are illegal in Canada under the anti-spam law (CASL). This program writes files on your own computer, and sends nothing.</p>
+<p><strong>Un pouvoir à utiliser avec gentillesse</strong></p>
+<p>Les mêmes quelques lignes pourraient envoyer des milliers de messages non désirés. Au Canada, la Loi canadienne anti-pourriel (LCAP) interdit les courriels envoyés en masse sans consentement. Ce programme écrit des fichiers sur ton propre ordinateur, et n'envoie rien.</p>
 </div>
-<h2>Exit ticket</h2>
-<p>What goes wrong if you forget <code>strip()</code> on the names?</p>
+<h2>Billet de sortie</h2>
+<p>Qu'est-ce qui se passe mal si tu oublies <code>strip()</code> sur les noms?</p>
 <details>
-<summary>Why does template.replace("[name]", name) on a line by itself seem to do nothing?</summary>
-<p>It makes a new string and throws it away. You have to store the result.</p>
+<summary>Pourquoi gabarit.replace("[nom]", nom), seul sur une ligne, semble-t-il ne rien faire?</summary>
+<p>Il crée une nouvelle chaîne, puis la jette. Il faut garder le résultat dans une variable.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Ton fichier <code>main.py</code> et une des invitations qu'il a écrites.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-65"># Jour 65 : Un gabarit, cent lettres
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="quest">
 <h2>Quête secondaire : Doctor Who</h2>
-<p>Write a template invitation that contains [name] and [planet]. Make a list of five travelling companions and their home planets. Produce one invitation file for each of them.</p>
+<p>Écris un ordre de mission sous la forme d'un gabarit qui contient [lieu], [monstre] et [objet]. Demande les trois mots, et affiche l'ordre de mission complet.</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>template</dt><dd>A text with marked gaps, such as <code>[name]</code>, to be filled in later.</dd></div>
-<div><dt><code>.replace(old, new)</code></dt><dd>A string method that gives a copy with every <code>old</code> changed to <code>new</code>.</dd></div>
+<div><dt>gabarit (<em>template</em>)</dt><dd>Un texte qui contient des trous bien marqués, comme <code>[nom]</code>, qu'on remplit plus tard.</dd></div>
+<div><dt><code>.replace(ancien, nouveau)</code></dt><dd>Une méthode des chaînes qui renvoie une copie où chaque <code>ancien</code> est remplacé par <code>nouveau</code>.</dd></div>
 </dl>
 </section>
 </article>
@@ -110,10 +119,10 @@ Coach Li
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>15 min</b> Lesson</li>
-<li><b>45 min</b> Project</li>
-<li><b>5 min</b> Exit ticket</li>
+<li><b>10 min</b> Mise en train</li>
+<li><b>15 min</b> Leçon</li>
+<li><b>45 min</b> Projet</li>
+<li><b>5 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>

@@ -28,23 +28,23 @@
 <li>handle missing files and bad input?</li>
 </ul>
 <h2>Trace these</h2>
-<pre class="py run" data-name="1">with open("a.txt", "w") as f:
-    f.write("one\n")
-with open("a.txt", "a") as f:
-    f.write("two\n")
-with open("a.txt", "w") as f:
-    f.write("three\n")
-with open("a.txt") as f:
+<pre class="py run" data-name="1">with open("log.txt", "w") as f:
+    f.write("London\n")
+with open("log.txt", "a") as f:
+    f.write("Mars\n")
+with open("log.txt", "w") as f:
+    f.write("Skaro\n")
+with open("log.txt") as f:
     print(f.readlines())
 </pre>
 <details class="result"><summary>Show the output</summary>
-<pre class="out">['three\n']
+<pre class="out">['Skaro\n']
 </pre>
 </details>
-<pre class="py run" data-name="2">words = ["sky", "river", "ice", "maple"]
-print([w[0] for w in words])
-print([len(w) for w in words if "i" in w])
-print({w: w.upper() for w in words if len(w) == 3})
+<pre class="py run" data-name="2">places = ["sky", "river", "ice", "maple"]
+print([p[0] for p in places])
+print([len(p) for p in places if "i" in p])
+print({p: p.upper() for p in places if len(p) == 3})
 </pre>
 <details class="result"><summary>Show the output</summary>
 <pre class="out">['s', 'r', 'i', 'm']
@@ -53,9 +53,9 @@ print({w: w.upper() for w in words if len(w) == 3})
 </pre>
 </details>
 <pre class="py run" data-name="3">import json
-text = '{"team": "Moose", "scores": [3, 1, 4], "home": true}'
+text = '{"ship": "TARDIS", "trips": [3, 1, 4], "blue": true}'
 data = json.loads(text)
-print(data["scores"][-1], sum(data["scores"]), data["home"])
+print(data["trips"][-1], sum(data["trips"]), data["blue"])
 </pre>
 <details class="result"><summary>Show the output</summary>
 <pre class="out">4 8 True
@@ -87,17 +87,17 @@ print(data["scores"][-1], sum(data["scores"]), data["home"])
 <p>The first gives the button the function to call later. The second calls it immediately and gives the button its result.</p>
 </details>
 <h2>Write these</h2>
-<p>Use this file, <code>runs.csv</code>:</p>
-<pre class="file" data-name="runs.csv">runner,km,minutes
-Ali,5,27
-Bea,10,52
-Ali,8,45
-Chen,5,24
+<p>Use this file, <code>trips.csv</code>. Each line is one trip of the TARDIS: the pilot, the distance in light-years and the time in minutes.</p>
+<pre class="file" data-name="trips.csv">pilot,light_years,minutes
+Rose,5,27
+Donna,10,52
+Rose,8,45
+Clara,5,24
 </pre>
 <p><strong>1.</strong> Print the total distance.</p>
-<p><strong>2.</strong> Print the runner with the best pace: the fewest minutes per km.</p>
-<p><strong>3.</strong> Make a dictionary with each runner and their total distance, and save it as JSON.</p>
-<p><strong>4.</strong> Write a Tkinter window with an entry for kilometres, an entry for minutes, a button, and a label that shows the pace. Show a message if a box does not hold a number, or if km is 0.</p>
+<p><strong>2.</strong> Print the pilot with the fastest trip: the fewest minutes for each light-year.</p>
+<p><strong>3.</strong> Make a dictionary with each pilot and their total distance, and save it as JSON.</p>
+<p><strong>4.</strong> Write a Tkinter window with an entry for light-years, an entry for minutes, a button, and a label that shows the minutes for each light-year. Show a message if a box does not hold a number, or if the distance is 0.</p>
 </article>
 </main>
 

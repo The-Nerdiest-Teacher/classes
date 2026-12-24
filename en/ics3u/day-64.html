@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 64: Reading and writing files</title>
-<meta name="description" content="Day 64: Reading and writing files">
+<title>Day 64: Reading and writing files: the TARDIS logbook</title>
+<meta name="description" content="Day 64: Reading and writing files: the TARDIS logbook">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body data-root="../" data-base="../../" data-day="64" data-world="who">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Day 64</p>
-<h1>Reading and writing files</h1>
+<h1>Reading and writing files: the TARDIS logbook</h1>
 <p class="lore">A file is a small time machine. What your program writes today, it can read next week.</p>
 </div></header>
 
@@ -22,28 +22,29 @@
 <ul>
 <li>Open, read, write and append to a text file</li>
 <li>Explain relative and absolute paths</li>
-<li>Keep a high score between runs</li>
+<li>Keep a number between two runs of a program</li>
 </ul>
 </section>
 
 <h2>Warm-up</h2>
-<p>Close Snake and open it again. What happened to your high score? Which part of the computer was holding it, and where would it have to go to survive?</p>
+<p>Close Pixel Python and open it again. What happened to your high score? Which part of the computer was holding it, and where would it have to go to survive?</p>
+<p>The Doctor has the same problem: centuries of travel in the TARDIS, and nothing written down. In this unit, your programs learn to remember.</p>
 <h2>Open, use, close</h2>
-<pre class="py run">with open("notes.txt", "w") as file:       # w = write, erases what was there
-    file.write("Buy milk\n")
-    file.write("Finish ICS3U\n")
+<pre class="py run">with open("logbook.txt", "w") as file:       # w = write, erases what was there
+    file.write("London, 1963\n")
+    file.write("Pompeii, 79\n")
 
-with open("notes.txt", "a") as file:       # a = append, adds to the end
-    file.write("Sleep\n")
+with open("logbook.txt", "a") as file:       # a = append, adds to the end
+    file.write("Mars, 2059\n")
 
-with open("notes.txt") as file:            # no letter = read
+with open("logbook.txt") as file:            # no letter = read
     contents = file.read()
 print(contents)
 </pre>
 <details class="result"><summary>Show the output</summary>
-<pre class="out">Buy milk
-Finish ICS3U
-Sleep
+<pre class="out">London, 1963
+Pompeii, 79
+Mars, 2059
 </pre>
 </details>
 <p><code>open()</code> is a function that opens a file. It needs the name of the file, and a letter for the <strong>mode</strong>: what you plan to do with the file. <code>as file</code> gives the open file a name that you use inside the block. <code>file.write()</code> puts a string into the file, and <code>file.read()</code> gives back everything in the file as one string.</p>
@@ -76,61 +77,76 @@ Sleep
 </table></div>
 <p>Files hold only <strong>text</strong>. Turn numbers into strings to write them, and back into <code>int</code> when you read. <code>\n</code> ends a line, because <code>write()</code> does not do it for you.</p>
 <h2>Line by line</h2>
-<pre class="py run">with open("names.txt", "w") as file:
-    file.write("Ali\nBea\nChen\n")
+<pre class="py run">with open("crew.txt", "w") as file:
+    file.write("Rose\nMartha\nDonna\n")
 
-with open("names.txt") as file:
+with open("crew.txt") as file:
     lines = file.readlines()
 print(lines)
 
-names = []
+crew = []
 for line in lines:
-    names.append(line.strip())      # strip removes the \n
-print(names)
+    crew.append(line.strip())      # strip removes the \n
+print(crew)
 </pre>
 <details class="result"><summary>Show the output</summary>
-<pre class="out">['Ali\n', 'Bea\n', 'Chen\n']
-['Ali', 'Bea', 'Chen']
+<pre class="out">['Rose\n', 'Martha\n', 'Donna\n']
+['Rose', 'Martha', 'Donna']
 </pre>
 </details>
 <h2>Where is my file?</h2>
 <ul>
-<li>A <strong>relative path</strong> starts from the folder your program is in: <code>"notes.txt"</code>, <code>"data/names.txt"</code>. <code>..</code> means one folder up.</li>
-<li>An <strong>absolute path</strong> starts from the top of the drive: <code>"C:/Users/sam/Documents/ICS3U/notes.txt"</code>.</li>
+<li>A <strong>relative path</strong> starts from the folder your program is in: <code>"logbook.txt"</code>, <code>"data/crew.txt"</code>. <code>..</code> means one folder up.</li>
+<li>An <strong>absolute path</strong> starts from the top of the drive: <code>"C:/Users/sam/Documents/ICS3U/logbook.txt"</code>.</li>
 </ul>
 <p>Use relative paths. Your program will then still work on another computer. Python accepts <code>/</code> on Windows too.</p>
+<div class="note">
+<p><strong>Accents in your files?</strong></p>
+<p>Add <code>encoding="utf-8"</code> to every <code>open()</code>, as in <code>open("logbook.txt", "a", encoding="utf-8")</code>. It tells Python how to store letters such as é and ç, so that the file reads the same on every computer.</p>
+</div>
 <h2>If the file is not there</h2>
-<pre class="py run">def load_high_score():
-    """Return the saved high score, or 0 if there isn't one."""
+<p>The first time a program runs, its file does not exist yet. This function counts the trips of the TARDIS, and it does not crash on the first day.</p>
+<pre class="py run">def load_trips():
+    """Return the saved number of trips, or 0 if there isn't one."""
     try:
-        with open("high_score.txt") as file:
+        with open("trips.txt") as file:
             return int(file.read())
     except FileNotFoundError:
         return 0
     except ValueError:
         return 0
 
-print(load_high_score())
+print(load_trips())
 </pre>
 <details class="result"><summary>Show the output</summary>
 <pre class="out">0
 </pre>
 </details>
+<p>The second <code>except</code> is for a file that is there but does not hold a number.</p>
 <h2>Practice</h2>
 <p>Do these in PyCharm, so that you can see the files. (On this page, files vanish after each run.)</p>
-<p><strong>1. Diary.</strong> Ask for one sentence, and add it to <code>diary.txt</code>. Run it three times, then look at the file.</p>
-<p><strong>2. High score.</strong> Give your Snake or arcade game a high score that survives. Write it to the file only if it was beaten.</p>
-<p><strong>3. Line counter.</strong> Ask for a file name, and print the number of lines, words and characters. Handle a missing file.</p>
-<p><strong>4. Overlap.</strong> Make two files of numbers, one number on each line. Print the numbers that are in both.</p>
+<p><strong>1. Logbook.</strong> Ask where and when the TARDIS landed, and add one line to <code>logbook.txt</code>. Run it three times, then look at the file.</p>
+<p><strong>2. High score.</strong> Give Pixel Python or your arcade game a high score that survives. Use the pattern of <code>load_trips()</code>. Write to the file only if the high score was beaten.</p>
+<p><strong>3. Line counter.</strong> Ask for a file name, and print the number of lines, words and characters. Try it on your logbook. Handle a missing file.</p>
+<p><strong>4. Two travellers.</strong> Make two files of years, one year on each line: the years that the Doctor visited, and the years that River visited. Print the years that are in both.</p>
 <h2>Exit ticket</h2>
 <p>You open a file with <code>"w"</code> only to look at it. What just happened?</p>
 <details>
 <summary>Which hardware is involved when a program writes a file?</summary>
 <p>The CPU runs the instruction, the text waits in RAM, and the storage drive keeps it.</p>
 </details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>Your logbook program (practice 1) and the <code>logbook.txt</code> that it made.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-64"># Day 64: Reading and writing files: the TARDIS logbook
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
 <section class="quest">
 <h2>Side quest: Doctor Who</h2>
-<p>Keep a time traveller's log. Each time the program runs, ask where and when the TARDIS landed, and add one line to <code>log.txt</code>. Then print the whole log.</p>
+<p>Count the regenerations. Each time the program runs, it reads a number from <code>regeneration.txt</code>, adds 1, saves the new number and prints "Regeneration number 3". The first run prints 1.</p>
 <p class="small">Optional. It uses only what you have learned so far.</p>
 </section>
 <section class="new">

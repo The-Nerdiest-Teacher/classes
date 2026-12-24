@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 73 : A password keeper</title>
-<meta name="description" content="Jour 73 : A password keeper">
+<title>Jour 73 : Un coffre à mots de passe</title>
+<meta name="description" content="Jour 73 : Un coffre à mots de passe">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="73" data-world="who">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 73</p>
-<h1>A password keeper</h1>
-<p class="lore">A sonic screwdriver opens almost any lock. Your passwords should be harder than that.</p>
+<h1>Un coffre à mots de passe</h1>
+<p class="lore">Un tournevis sonique ouvre presque toutes les serrures. Tes mots de passe devraient être plus solides que ça.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,60 +20,69 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Save the contents of a form to a file</li>
-<li>Ask for confirmation with a message box</li>
-<li>Explain why real passwords need encryption</li>
+<li>Enregistrer le contenu d'un formulaire dans un fichier</li>
+<li>Demander une confirmation avec une boîte de message</li>
+<li>Expliquer pourquoi les vrais mots de passe doivent être chiffrés</li>
 </ul>
 </section>
 
-<h2>Warm-up</h2>
-<p>On Day 8, you learned that every account needs a different password. How do people really store theirs? Rank these from safest to worst: a sticky note at home, a notes app, a password manager, the same password everywhere.</p>
-<h2>Pop-ups</h2>
-<pre class="py ide" data-name="popup.py">from tkinter import Tk, messagebox
+<h2>Mise en train</h2>
+<p>Un tournevis sonique ouvre presque toutes les serrures de l'univers. Un mot de passe faible est une serrure de ce genre. Au jour 8, tu as appris que chaque compte a besoin d'un mot de passe différent. Comment les gens rangent-ils vraiment les leurs? Classe ces moyens du plus sûr au pire : un papillon adhésif à la maison, une application de notes, un gestionnaire de mots de passe, le même mot de passe partout.</p>
+<h2>Les boîtes de message</h2>
+<pre class="py ide" data-name="boite_message.py">from tkinter import Tk, messagebox
 
-window = Tk()
-window.withdraw()     # hide the empty main window for this demo
-messagebox.showinfo(title="Saved", message="Your entry was saved.")
-answer = messagebox.askokcancel(title="Really?", message="Delete everything?")
-print(answer)         # True for OK, False for Cancel
-window.destroy()
+fenetre = Tk()
+fenetre.withdraw()     # cache la fenêtre principale vide pour cette démonstration
+messagebox.showinfo(title="TARDIS", message="Nous sommes arrivés.")
+reponse = messagebox.askokcancel(title="TARDIS", message="Ouvrir les portes?")
+print(reponse)         # True pour OK, False pour Cancel
+fenetre.destroy()
 </pre>
-<p><code>messagebox</code> has to be imported by name, since it is a separate module inside <code>tkinter</code>.</p>
+<p><code>messagebox</code> (« boîte de message ») doit être importé par son nom, parce que c'est un module à part à l'intérieur de <code>tkinter</code>. <code>showinfo()</code> (« montrer une information ») affiche un message avec un bouton OK. <code>askokcancel()</code> pose une question, et renvoie <code>True</code> pour OK et <code>False</code> pour Cancel (« annuler »). <code>destroy()</code> (« détruire ») ferme la fenêtre.</p>
 <div class="project">
-<h3>Today's project: password keeper</h3>
-<p>A form with website, username and password. It can invent a strong password, copy it, and save everything to a file.</p>
+<h3>Projet du jour : le coffre à mots de passe</h3>
+<p>Un formulaire avec le site Web, le nom d'utilisateur et le mot de passe. Il peut inventer un mot de passe solide, le copier, et tout enregistrer dans un fichier.</p>
 </div>
 <figure>
-<img src="../assets/img/keeper.png" alt="A form with fields for website, username and password, and buttons Generate, Save and Find" width="460">
-<figcaption>With the Find button that you will add tomorrow</figcaption>
+<img src="../assets/img/keeper-fr.png" alt="Un formulaire avec les champs Site Web, Nom d'utilisateur et Mot de passe, et les boutons Générer, Enregistrer et Trouver" width="460">
+<figcaption>Avec le bouton Trouver, que tu ajouteras demain</figcaption>
 </figure>
 
 <div class="note">
-<p><strong>Practice data only</strong></p>
-<p>This program writes passwords as plain text, and anyone who opens the file can read them. Real password managers <strong>encrypt</strong> the file. Never type a password that you really use.</p>
+<p><strong>Des données d'exercice seulement</strong></p>
+<p>Ce programme écrit les mots de passe en texte clair, et toute personne qui ouvre le fichier peut les lire. Les vrais gestionnaires de mots de passe <strong>chiffrent</strong> le fichier : ils le brouillent pour que seule une personne qui a le mot de passe principal puisse le lire. Ne tape jamais un mot de passe que tu utilises vraiment. Invente des comptes, comme <code>le_docteur</code> sur <code>tardis.example</code>.</p>
 </div>
 <ol>
-<li>Lay out the form with <code>grid()</code>. Let the long boxes use <code>columnspan=2</code>.</li>
-<li><strong>Generate:</strong> use your code from Day 21 as a function that <strong>returns</strong> a password. Put it in the box with <code>password_entry.insert(0, password)</code>. Clear the box first with <code>delete(0, "end")</code>.</li>
-<li>Copy it to the clipboard: <code>window.clipboard_clear()</code> and then <code>window.clipboard_append(password)</code>.</li>
-<li><strong>Save:</strong> if a field is empty, show a warning. Otherwise, ask for confirmation, then append <code>website | username | password</code> to <code>data.txt</code>.</li>
-<li>After saving, clear the website and the password, and put the cursor in the first box with <code>focus()</code>.</li>
+<li>Dispose le formulaire avec <code>grid()</code>. Donne <code>columnspan=2</code> aux longs champs.</li>
+<li><strong>Générer :</strong> reprends ton code du jour 21 sous la forme d'une fonction qui <strong>renvoie</strong> un mot de passe. Mets-le dans le champ avec <code>champ_mot_de_passe.insert(0, mot_de_passe)</code>. Vide d'abord le champ avec <code>delete(0, "end")</code>.</li>
+<li>Copie-le dans le presse-papiers : <code>fenetre.clipboard_clear()</code>, puis <code>fenetre.clipboard_append(mot_de_passe)</code>.</li>
+<li><strong>Enregistrer :</strong> si un champ est vide, affiche un avertissement. Sinon, demande une confirmation, puis ajoute <code>site | utilisateur | mot de passe</code> à la fin de <code>donnees.txt</code>.</li>
+<li>Après l'enregistrement, vide le site et le mot de passe, et place le curseur dans le premier champ avec <code>focus()</code>.</li>
 </ol>
-<h2>Test it</h2>
-<p>What happens if you save an entry with <code>|</code> in the password? If you save the same website twice? Write down the answers. They are the reasons for tomorrow's change.</p>
-<h2>Exit ticket</h2>
-<p>Why does the program ask before saving? Name an app that asks too often. What do people do then?</p>
+<h2>Mets-le à l'épreuve</h2>
+<p>Que se passe-t-il si tu enregistres une entrée dont le mot de passe contient <code>|</code>? Si tu enregistres deux fois le même site? Note tes réponses. Ce sont les raisons du changement de demain.</p>
+<h2>Billet de sortie</h2>
+<p>Pourquoi le programme pose-t-il une question avant d'enregistrer? Nomme une application qui pose trop souvent des questions. Que font alors les gens?</p>
 <details>
-<summary>Why is a text file a poor place for real passwords?</summary>
-<p>Any person or program with access to the file can read it. An encrypted file is useless without the main password.</p>
+<summary>Pourquoi un fichier texte est-il un mauvais endroit pour de vrais mots de passe?</summary>
+<p>Toute personne et tout programme qui ont accès au fichier peuvent le lire. Un fichier chiffré ne sert à rien sans le mot de passe principal.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Ton coffre à mots de passe tel qu'il est en ce moment, et tes deux réponses de la section « Mets-le à l'épreuve ».</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-73"># Jour 73 : Un coffre à mots de passe
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt><code>messagebox.showinfo()</code></dt><dd>Shows a pop-up message with an OK button.</dd></div>
-<div><dt><code>messagebox.askokcancel()</code></dt><dd>Shows a pop-up question. It returns <code>True</code> for OK and <code>False</code> for Cancel.</dd></div>
-<div><dt><code>.destroy()</code></dt><dd>Closes a window.</dd></div>
-<div><dt>encrypt</dt><dd>To scramble data so that only someone with the key can read it.</dd></div>
+<div><dt><code>messagebox.showinfo()</code></dt><dd>Affiche un message dans une petite fenêtre, avec un bouton OK.</dd></div>
+<div><dt><code>messagebox.askokcancel()</code></dt><dd>Pose une question dans une petite fenêtre. Elle renvoie <code>True</code> pour OK et <code>False</code> pour Cancel.</dd></div>
+<div><dt><code>.destroy()</code></dt><dd>Ferme une fenêtre.</dd></div>
+<div><dt>chiffrer (<em>encrypt</em>)</dt><dd>Brouiller des données pour que seule une personne qui a la clé puisse les lire.</dd></div>
 </dl>
 </section>
 </article>
@@ -82,10 +91,10 @@ window.destroy()
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>15 min</b> Lesson</li>
-<li><b>45 min</b> Project</li>
-<li><b>5 min</b> Exit ticket</li>
+<li><b>10 min</b> Mise en train</li>
+<li><b>15 min</b> Leçon</li>
+<li><b>45 min</b> Projet</li>
+<li><b>5 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>

@@ -27,41 +27,41 @@
 </section>
 
 <h2>Warm-up</h2>
-<p>Yesterday's file had lines such as <code>amazon | sam | x9!k</code>. How would you change the password for one site? Why is it hard?</p>
+<p>Yesterday's file had lines such as <code>tardis.example | the_doctor | x9!k</code>. How would you change the password for one site? Why is it hard?</p>
 <h2>JSON</h2>
-<p><strong>JSON</strong> is a text format for nested data. It looks almost exactly like Python's dictionaries and lists, and nearly every web service uses it.</p>
+<p>When the Doctor regenerates, the face changes and every memory stays, in the right order. <strong>JSON</strong> does that for your data: it is a text format that keeps nested dictionaries and lists intact. It looks almost exactly like Python, and nearly every web service uses it.</p>
 <pre class="py run">import json
 
-library = {"Dune": {"author": "Frank Herbert", "read": True}}
+planets = {"Skaro": {"visits": 4, "safe": False}}
 
-with open("library.json", "w") as file:
-    json.dump(library, file, indent=4)        # write
+with open("planets.json", "w") as file:
+    json.dump(planets, file, indent=4)        # write
 
-with open("library.json") as file:
+with open("planets.json") as file:
     data = json.load(file)                    # read
 
-data["Holes"] = {"author": "Louis Sachar", "read": False}   # change it in memory
-with open("library.json", "w") as file:
+data["Earth"] = {"visits": 250, "safe": True}   # change it in memory
+with open("planets.json", "w") as file:
     json.dump(data, file, indent=4)           # write it all back
 
-print(open("library.json").read())
+print(open("planets.json").read())
 </pre>
 <details class="result"><summary>Show the output</summary>
 <pre class="out">{
-    "Dune": {
-        "author": "Frank Herbert",
-        "read": true
+    "Skaro": {
+        "visits": 4,
+        "safe": false
     },
-    "Holes": {
-        "author": "Louis Sachar",
-        "read": false
+    "Earth": {
+        "visits": 250,
+        "safe": true
     }
 }
 </pre>
 </details>
 <p>The pattern is always: <strong>load</strong>, <strong>change</strong>, <strong>save</strong>. Notice that <code>True</code> becomes <code>true</code> in the file. <code>json</code> translates in both directions.</p>
 <h2>When there is no file yet</h2>
-<p>The first time the program runs, <code>library.json</code> does not exist.</p>
+<p>The first time the program runs, <code>planets.json</code> does not exist.</p>
 <pre class="py run">import json
 
 def load_data(name):
@@ -81,6 +81,7 @@ print(load_data("nothing.json"))
 <pre class="out">{}
 </pre>
 </details>
+<p><code>json.JSONDecodeError</code> is the exception for a file that is empty or is not correct JSON.</p>
 <div class="project">
 <h3>Today's project: a better password keeper</h3>
 <p>Change the app to use JSON, and add a <strong>Find</strong> button.</p>
@@ -103,11 +104,20 @@ print(load_data("nothing.json"))
 <p>Your own app can use the same <code>load_data</code> function. Only the shape of the dictionary changes.</p>
 </div>
 <h2>Exit ticket</h2>
-<p>Write the JSON for one song with a title, a length in seconds, and a list of two artists.</p>
+<p>Write the JSON for one travelling companion, with a name, a number of trips, and a list of two planets visited.</p>
 <details>
 <summary>Why load the whole file, change it and write it all back, instead of appending?</summary>
 <p>A JSON file has to be one complete structure. If you add text after the last bracket, it cannot be read any more.</p>
 </details>
+<section class="handin">
+<h2>Hand in today</h2>
+<p>Your <code>keeper.py</code> and the <code>data.json</code> that it made, with practice data only.</p>
+<pre class="py run" data-name="My hand-in" data-save="day-74"># Day 74: JSON: saving real data
+# Name: 
+
+</pre>
+<p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
+</section>
 <section class="quest">
 <h2>Side quest: Doctor Who</h2>
 <p>Save a dictionary about three Doctors to a JSON file, with each one's number, actor and first year. Look the facts up. Then load the file again and print one entry.</p>

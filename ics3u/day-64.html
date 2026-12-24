@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 64 : Reading and writing files</title>
-<meta name="description" content="Jour 64 : Reading and writing files">
+<title>Jour 64 : Lire et écrire des fichiers : le journal de bord du TARDIS</title>
+<meta name="description" content="Jour 64 : Lire et écrire des fichiers : le journal de bord du TARDIS">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-base="../" data-day="64" data-world="who">
 <header class="page-head"><div class="wrap">
 <p id="crumb">Jour 64</p>
-<h1>Reading and writing files</h1>
-<p class="lore">A file is a small time machine. What your program writes today, it can read next week.</p>
+<h1>Lire et écrire des fichiers : le journal de bord du TARDIS</h1>
+<p class="lore">Un fichier est une petite machine à voyager dans le temps. Ce que ton programme écrit aujourd'hui, il pourra le lire la semaine prochaine.</p>
 </div></header>
 
 <main class="wrap lesson">
@@ -20,133 +20,152 @@
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Open, read, write and append to a text file</li>
-<li>Explain relative and absolute paths</li>
-<li>Keep a high score between runs</li>
+<li>Ouvrir un fichier texte, le lire, y écrire et y ajouter du texte</li>
+<li>Expliquer ce que sont un chemin relatif et un chemin absolu</li>
+<li>Conserver un nombre entre deux exécutions d'un programme</li>
 </ul>
 </section>
 
-<h2>Warm-up</h2>
-<p>Close Snake and open it again. What happened to your high score? Which part of the computer was holding it, and where would it have to go to survive?</p>
-<h2>Open, use, close</h2>
-<pre class="py run">with open("notes.txt", "w") as file:       # w = write, erases what was there
-    file.write("Buy milk\n")
-    file.write("Finish ICS3U\n")
+<h2>Mise en train</h2>
+<p>Ferme Pixel Python, puis ouvre-le de nouveau. Qu'est-il arrivé à ton meilleur pointage? Quelle partie de l'ordinateur le gardait, et où faudrait-il le mettre pour qu'il survive?</p>
+<p>Le Docteur a le même problème : des siècles de voyages à bord du TARDIS, et rien d'écrit nulle part. Dans cette unité, tes programmes apprennent à se souvenir.</p>
+<h2>Ouvrir, utiliser, fermer</h2>
+<pre class="py run">with open("journal.txt", "w", encoding="utf-8") as fichier:    # w = écrire, efface ce qu'il y avait
+    fichier.write("Londres, 1963\n")
+    fichier.write("Pompéi, 79\n")
 
-with open("notes.txt", "a") as file:       # a = append, adds to the end
-    file.write("Sleep\n")
+with open("journal.txt", "a", encoding="utf-8") as fichier:    # a = ajouter à la fin
+    fichier.write("Mars, 2059\n")
 
-with open("notes.txt") as file:            # no letter = read
-    contents = file.read()
-print(contents)
+with open("journal.txt", encoding="utf-8") as fichier:         # pas de lettre = lire
+    contenu = fichier.read()
+print(contenu)
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">Buy milk
-Finish ICS3U
-Sleep
+<pre class="out">Londres, 1963
+Pompéi, 79
+Mars, 2059
 </pre>
 </details>
-<p><code>open()</code> is a function that opens a file. It needs the name of the file, and a letter for the <strong>mode</strong>: what you plan to do with the file. <code>as file</code> gives the open file a name that you use inside the block. <code>file.write()</code> puts a string into the file, and <code>file.read()</code> gives back everything in the file as one string.</p>
-<p><code>with</code> closes the file for you when the block ends, even if there is an error. An open file can lose data or be locked for other programs.</p>
+<p>Un <strong>fichier</strong> (<em>file</em>) est un ensemble de données qui porte un nom et qui reste dans le stockage. Il est encore là quand le programme est terminé et que l'ordinateur est éteint.</p>
+<p><code>open()</code> (« ouvrir ») est une fonction qui ouvre un fichier. Elle a besoin du nom du fichier et d'une lettre pour le <strong>mode</strong> : ce que tu comptes faire avec le fichier. <code>with</code> veut dire « avec », et <code>as fichier</code> donne au fichier ouvert un nom que tu utilises dans le bloc. <code>fichier.write()</code> (« écrire ») met une chaîne dans le fichier, et <code>fichier.read()</code> (« lire ») renvoie tout le contenu du fichier dans une seule chaîne.</p>
+<p><code>with</code> ferme le fichier pour toi à la fin du bloc, même s'il y a une erreur. Un fichier resté ouvert peut perdre des données ou être bloqué pour les autres programmes.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
 <th>Mode</th>
-<th>Does</th>
-<th>If the file is missing</th>
+<th>Ce qu'il fait</th>
+<th>Si le fichier n'existe pas</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>"r"</code> (default)</td>
-<td>Reads</td>
+<td><code>"r"</code> (<em>read</em>, par défaut)</td>
+<td>Lit</td>
 <td>FileNotFoundError</td>
 </tr>
 <tr>
-<td><code>"w"</code></td>
-<td>Writes, and <strong>erases what was there</strong></td>
-<td>Creates it</td>
+<td><code>"w"</code> (<em>write</em>)</td>
+<td>Écrit, et <strong>efface ce qu'il y avait</strong></td>
+<td>Le crée</td>
 </tr>
 <tr>
-<td><code>"a"</code></td>
-<td>Adds to the end</td>
-<td>Creates it</td>
+<td><code>"a"</code> (<em>append</em>)</td>
+<td>Ajoute à la fin</td>
+<td>Le crée</td>
 </tr>
 </tbody>
 </table></div>
-<p>Files hold only <strong>text</strong>. Turn numbers into strings to write them, and back into <code>int</code> when you read. <code>\n</code> ends a line, because <code>write()</code> does not do it for you.</p>
-<h2>Line by line</h2>
-<pre class="py run">with open("names.txt", "w") as file:
-    file.write("Ali\nBea\nChen\n")
+<p>Un fichier contient seulement du <strong>texte</strong>. Transforme les nombres en chaînes pour les écrire, et de nouveau en <code>int</code> quand tu les lis. <code>\n</code> termine une ligne, parce que <code>write()</code> ne le fait pas pour toi.</p>
+<div class="note">
+<p><strong>Les accents</strong></p>
+<p><code>encoding="utf-8"</code> dit à Python comment ranger les lettres accentuées dans le fichier. <em>Encoding</em> veut dire « encodage ». Sans lui, un « é » écrit sur un ordinateur peut devenir « Ã© » sur un autre. Mets-le dans chaque <code>open()</code>.</p>
+</div>
+<h2>Ligne par ligne</h2>
+<pre class="py run">with open("equipage.txt", "w", encoding="utf-8") as fichier:
+    fichier.write("Rose\nMartha\nDonna\n")
 
-with open("names.txt") as file:
-    lines = file.readlines()
-print(lines)
+with open("equipage.txt", encoding="utf-8") as fichier:
+    lignes = fichier.readlines()
+print(lignes)
 
-names = []
-for line in lines:
-    names.append(line.strip())      # strip removes the \n
-print(names)
+equipage = []
+for ligne in lignes:
+    equipage.append(ligne.strip())      # strip enlève le \n
+print(equipage)
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
-<pre class="out">['Ali\n', 'Bea\n', 'Chen\n']
-['Ali', 'Bea', 'Chen']
+<pre class="out">['Rose\n', 'Martha\n', 'Donna\n']
+['Rose', 'Martha', 'Donna']
 </pre>
 </details>
-<h2>Where is my file?</h2>
+<p><code>readlines()</code> (« lire les lignes ») renvoie une liste qui contient une chaîne par ligne. <code>strip()</code> est une méthode des chaînes qui enlève les espaces et les <code>\n</code> aux deux bouts.</p>
+<h2>Où est mon fichier?</h2>
 <ul>
-<li>A <strong>relative path</strong> starts from the folder your program is in: <code>"notes.txt"</code>, <code>"data/names.txt"</code>. <code>..</code> means one folder up.</li>
-<li>An <strong>absolute path</strong> starts from the top of the drive: <code>"C:/Users/sam/Documents/ICS3U/notes.txt"</code>.</li>
+<li>Un <strong>chemin relatif</strong> part du dossier où se trouve ton programme : <code>"journal.txt"</code>, <code>"donnees/equipage.txt"</code>. <code>..</code> veut dire « un dossier plus haut ».</li>
+<li>Un <strong>chemin absolu</strong> part du sommet du disque : <code>"C:/Users/sam/Documents/ICS3U/journal.txt"</code>.</li>
 </ul>
-<p>Use relative paths. Your program will then still work on another computer. Python accepts <code>/</code> on Windows too.</p>
-<h2>If the file is not there</h2>
-<pre class="py run">def load_high_score():
-    """Return the saved high score, or 0 if there isn't one."""
+<p>Utilise des chemins relatifs. Ton programme fonctionnera encore sur un autre ordinateur. Python accepte aussi <code>/</code> sous Windows.</p>
+<h2>Si le fichier n'est pas là</h2>
+<p>La première fois qu'un programme s'exécute, son fichier n'existe pas encore. Cette fonction compte les voyages du TARDIS, et elle ne plante pas le premier jour.</p>
+<pre class="py run">def charger_voyages():
+    """Renvoie le nombre de voyages enregistré, ou 0 s'il n'y en a pas."""
     try:
-        with open("high_score.txt") as file:
-            return int(file.read())
+        with open("voyages.txt", encoding="utf-8") as fichier:
+            return int(fichier.read())
     except FileNotFoundError:
         return 0
     except ValueError:
         return 0
 
-print(load_high_score())
+print(charger_voyages())
 </pre>
 <details class="result"><summary>Afficher la sortie</summary>
 <pre class="out">0
 </pre>
 </details>
-<h2>Practice</h2>
-<p>Do these in PyCharm, so that you can see the files. (On this page, files vanish after each run.)</p>
-<p><strong>1. Diary.</strong> Ask for one sentence, and add it to <code>diary.txt</code>. Run it three times, then look at the file.</p>
-<p><strong>2. High score.</strong> Give your Snake or arcade game a high score that survives. Write it to the file only if it was beaten.</p>
-<p><strong>3. Line counter.</strong> Ask for a file name, and print the number of lines, words and characters. Handle a missing file.</p>
-<p><strong>4. Overlap.</strong> Make two files of numbers, one number on each line. Print the numbers that are in both.</p>
-<h2>Exit ticket</h2>
-<p>You open a file with <code>"w"</code> only to look at it. What just happened?</p>
+<p><code>FileNotFoundError</code> veut dire « erreur : fichier introuvable ». Le deuxième <code>except</code> sert quand le fichier existe, mais ne contient pas un nombre.</p>
+<h2>Exercices</h2>
+<p>Fais ces exercices dans PyCharm, pour voir les fichiers. (Sur cette page, les fichiers disparaissent après chaque exécution.)</p>
+<p><strong>1. Le journal de bord.</strong> Demande où et quand le TARDIS s'est posé, et ajoute une ligne à <code>journal.txt</code>. Exécute le programme trois fois, puis regarde le fichier.</p>
+<p><strong>2. Le meilleur pointage.</strong> Donne à Pixel Python ou à ton jeu d'arcade un meilleur pointage qui survit. Suis le modèle de <code>charger_voyages()</code>. Écris dans le fichier seulement si le meilleur pointage a été battu.</p>
+<p><strong>3. Le compteur de lignes.</strong> Demande le nom d'un fichier, et affiche son nombre de lignes, de mots et de caractères. Essaie-le sur ton journal de bord. Prévois le cas où le fichier n'existe pas.</p>
+<p><strong>4. Deux voyageurs du temps.</strong> Crée deux fichiers d'années, une année par ligne : les années que le Docteur a visitées, et celles que River a visitées. Affiche les années qui sont dans les deux fichiers.</p>
+<h2>Billet de sortie</h2>
+<p>Tu ouvres un fichier avec <code>"w"</code> seulement pour le regarder. Que vient-il de se passer?</p>
 <details>
-<summary>Which hardware is involved when a program writes a file?</summary>
-<p>The CPU runs the instruction, the text waits in RAM, and the storage drive keeps it.</p>
+<summary>Quel matériel participe quand un programme écrit un fichier?</summary>
+<p>Le processeur exécute l'instruction, le texte attend dans la mémoire vive, et le disque de stockage le conserve.</p>
 </details>
+<section class="handin">
+<h2>À remettre aujourd'hui</h2>
+<p>Ton programme du journal de bord (exercice 1) et le fichier <code>journal.txt</code> qu'il a créé.</p>
+<pre class="py run" data-name="Ma remise du jour" data-save="jour-64"># Jour 64 : Lire et écrire des fichiers : le journal de bord du TARDIS
+# Nom : 
+
+</pre>
+<p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
+</section>
 <section class="quest">
 <h2>Quête secondaire : Doctor Who</h2>
-<p>Keep a time traveller's log. Each time the program runs, ask where and when the TARDIS landed, and add one line to <code>log.txt</code>. Then print the whole log.</p>
+<p>Compte les régénérations. Chaque fois que le programme s'exécute, il lit un nombre dans <code>regeneration.txt</code>, lui ajoute 1, enregistre le nouveau nombre et affiche « Régénération numéro 3 ». La première exécution affiche 1.</p>
 <p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
 </section>
 <section class="new">
 <h2>Nouveau aujourd'hui</h2>
 <dl>
-<div><dt>file</dt><dd>Data with a name, kept in storage. It is still there after the program ends and the computer is turned off.</dd></div>
-<div><dt><code>open()</code></dt><dd>A function that opens a file. It needs the file's name, and a mode.</dd></div>
-<div><dt>mode</dt><dd>What you plan to do with the file: <code>"r"</code> reads, <code>"w"</code> writes over it, <code>"a"</code> adds to the end.</dd></div>
-<div><dt><code>with ... as file:</code></dt><dd>Opens the file, gives it the name <code>file</code> inside the block, and closes it when the block ends.</dd></div>
-<div><dt><code>.write()</code></dt><dd>Puts a string into the file. It does not add a new line, so end the string with <code>\n</code>.</dd></div>
-<div><dt><code>.read()</code></dt><dd>Gives the whole file as one string.</dd></div>
-<div><dt><code>.readlines()</code></dt><dd>Gives the file as a list, with one string for each line.</dd></div>
-<div><dt><code>.strip()</code></dt><dd>A string method that removes spaces and <code>\n</code> from both ends.</dd></div>
-<div><dt>relative path</dt><dd>Where a file is, starting from the folder that your program is in.</dd></div>
-<div><dt>absolute path</dt><dd>Where a file is, starting from the top of the drive.</dd></div>
-<div><dt>FileNotFoundError</dt><dd>The exception for opening a file that does not exist.</dd></div>
+<div><dt>fichier (<em>file</em>)</dt><dd>Des données qui portent un nom et qui restent dans le stockage. Elles sont encore là quand le programme est terminé et que l'ordinateur est éteint.</dd></div>
+<div><dt><code>open()</code></dt><dd>Une fonction qui ouvre un fichier. Elle a besoin du nom du fichier et d'un mode.</dd></div>
+<div><dt>mode</dt><dd>Ce que tu comptes faire avec le fichier : <code>"r"</code> lit, <code>"w"</code> écrit par-dessus, <code>"a"</code> ajoute à la fin.</dd></div>
+<div><dt><code>with ... as fichier:</code></dt><dd>Ouvre le fichier, lui donne le nom <code>fichier</code> dans le bloc, et le ferme à la fin du bloc.</dd></div>
+<div><dt><code>encoding="utf-8"</code></dt><dd>Dit à Python comment ranger les lettres accentuées. Mets-le dans chaque <code>open()</code>.</dd></div>
+<div><dt><code>.write()</code></dt><dd>Met une chaîne dans le fichier. Elle n'ajoute pas de saut de ligne, alors termine la chaîne par <code>\n</code>.</dd></div>
+<div><dt><code>.read()</code></dt><dd>Renvoie tout le fichier dans une seule chaîne.</dd></div>
+<div><dt><code>.readlines()</code></dt><dd>Renvoie le fichier sous la forme d'une liste, avec une chaîne par ligne.</dd></div>
+<div><dt><code>.strip()</code></dt><dd>Une méthode des chaînes qui enlève les espaces et les <code>\n</code> aux deux bouts.</dd></div>
+<div><dt>chemin relatif</dt><dd>L'endroit où se trouve un fichier, à partir du dossier de ton programme.</dd></div>
+<div><dt>chemin absolu</dt><dd>L'endroit où se trouve un fichier, à partir du sommet du disque.</dd></div>
+<div><dt>FileNotFoundError</dt><dd>L'exception levée quand on ouvre un fichier qui n'existe pas.</dd></div>
 </dl>
 </section>
 </article>
@@ -155,10 +174,10 @@ print(load_high_score())
 <section>
 <h2>Les 75 minutes d'aujourd'hui</h2>
 <ol class="plan">
-<li><b>10 min</b> Hand in and warm-up</li>
-<li><b>25 min</b> Lesson</li>
-<li><b>35 min</b> Practice</li>
-<li><b>5 min</b> Exit ticket</li>
+<li><b>10 min</b> Remise et mise en train</li>
+<li><b>25 min</b> Leçon</li>
+<li><b>35 min</b> Exercices</li>
+<li><b>5 min</b> Billet de sortie</li>
 </ol>
 </section>
 <section>
