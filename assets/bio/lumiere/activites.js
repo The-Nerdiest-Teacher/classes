@@ -1,0 +1,18 @@
+/* The colour of the light: what each pigment absorbs, and how fast the leaf works */
+const ACTIVITES = {
+  spectre(r) {
+    const c = $('canvas', r), g = $('.reglages', r), dit = $('.effet', r); let N = 530;
+    const taux = n => { const s = Math.min(1, (SPECTRES.a(n) + .75 * SPECTRES.b(n) + .45 * SPECTRES.car(n)) / 1.02); return Math.round((44 + 54 * Math.pow(s, .7)) * (n > 690 ? Math.max(.05, 1 - (n - 690) / 30) : 1)); }, NOM = [[425, 'violette', 'violet'], [485, 'bleue', 'blue'], [505, 'bleu-vert', 'blue-green'], [565, 'verte', 'green'], [590, 'jaune', 'yellow'], [620, 'orange', 'orange'], [800, 'rouge', 'red']];
+    const d = toile(c, 20, 10.4, d => {
+      const haut = d.v, G = d.graphe({ x: haut ? .4 : 4.0, y: haut ? -2.9 : .55, w: haut ? 9.8 : 11, h: haut ? 4.0 : 6.6, xmin: 400, xmax: 700, ymax: 1.1, xs: [400, 500, 600, 700], xt: LG === 'en' ? 'Wavelength (nm)' : 'Longueur d’onde (nm)', yt: LG === 'en' ? 'Light absorbed' : 'Lumière absorbée', size: haut ? .42 : .44 });
+      for (let i = 0; i < 60; i++) { const [x0, y0] = G.P(400 + i * 5, 0), [x1] = G.P(405 + i * 5, 0); d.plaque((x0 + x1) / 2, y0 + .2, x1 - x0 + .04, .36, couleurLumiere(402 + i * 5), 1, 0); }
+      G.axes(1); G.trace(SPECTRES.a, '#1c7a34', 700, 1, { w: .11 }); G.trace(SPECTRES.b, '#1f55e0', 700, 1, { w: .11 }); G.trace(n => SPECTRES.car(n) * .9, '#e87a10', 700, 1, { w: .11 }); const p = G.P(N, 0), q = G.P(N, 1.1); d.ligne([p, q], INK, .06, 1, { tirets: 1 }); for (const [f, k] of [[SPECTRES.a, '#1c7a34'], [SPECTRES.b, '#1f55e0'], [n => SPECTRES.car(n) * .9, '#e87a10']]) G.point(N, f(N), k, 1, .19);
+      const lx = haut ? 1.4 : 5.2, ly = haut ? -.9 : 3.5; [['chlorophylle a', 'chlorophyll a', '#1c7a34'], ['chlorophylle b', 'chlorophyll b', '#1f55e0'], ['caroténoïdes', 'carotenoids', '#e87a10']].forEach(([f, e, k], i) => { const x = haut ? -4.3 + i * 3.9 : 4.2, y = haut ? -.1 : 3.5 - i * .7; if (haut) return; d.ball_([x, y], .16, k, 1); d.big(LG === 'en' ? e : f, x + .35, y, .42, 1, { al: 'left', w: 650, min: 11 }); });
+      const F = haut ? [0, 3.0] : [-6.0, -1.2], C = couleurLumiere(N), T = taux(N) / 100; d.feuille(...F, haut ? 6.4 : 6.6, 1, .05); for (let i = 0; i < 3; i++) { const x = F[0] - 1.6 + i * 1.5; d.onde(x - 1.3, F[1] + 3.0, x - .1, F[1] + .9, .16, 3, 1, C, .13, true); if (T < .55) d.onde(x + .1, F[1] + .9, x + 1.2, F[1] + 2.6, .16, 3, 1 - T, C, .10, true); }
+      d.pill(`${N} nm`, F[0] - (haut ? 3.6 : 0), F[1] + (haut ? 1.9 : 3.9), { size: .5, bg: C, w: 750, min: 12 });
+    });
+    const l = el('label', '', `<span>${bi('Longueur d’onde', 'Wavelength')} <output></output></span><input type="range" min="400" max="700" step="5" value="530">`), i = $('input', l), o = $('output', l);
+    i.oninput = () => { N = +i.value; o.textContent = N + '\u00a0nm'; const n = NOM.find(q => N <= q[0]), v = taux(N), K = [['la chlorophylle a', 'chlorophyll a', SPECTRES.a(N)], ['la chlorophylle b', 'chlorophyll b', SPECTRES.b(N)], ['les caroténoïdes', 'carotenoids', SPECTRES.car(N) * .9]].sort((x, y) => y[2] - x[2])[0]; dit.innerHTML = bi(`Lumière ${n[1]}. `, `${n[2][0].toUpperCase() + n[2].slice(1)} light. `) + (K[2] < .16 ? bi('Les pigments l’absorbent très mal. Elle rebondit dans la feuille, et une partie finit quand même par servir. ', 'The pigments absorb it very poorly. It bounces around inside the leaf, and some of it still ends up being used. ') : bi(`Elle est surtout absorbée par ${K[0]}. `, `It is mostly absorbed by ${K[1]}. `)) + bi(`La feuille travaille à ${v}\u00a0% de son maximum.`, `The leaf works at ${v}% of its best.`); d.peindre(); };
+    g.append(l); i.oninput(); quandLangue(d.peindre);
+  }
+};
