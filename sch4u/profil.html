@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le diagramme d’énergie d’une réaction | SCH4U</title>
+<meta name="description" content="Entre les réactifs et les produits, il y a presque toujours une colline à franchir. Un seul dessin montre sa hauteur, et l’énergie dégagée ou absorbée.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<meta property="og:title" content="Le diagramme d’énergie d’une réaction | SCH4U">
+<meta property="og:description" content="Entre les réactifs et les produits, il y a presque toujours une colline à franchir. Un seul dessin montre sa hauteur, et l’énergie dégagée ou absorbée.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sch4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/chi/profil/lecon.js" defer></script>
+<script src="../assets/chi/profil/voix.js" defer></script>
+<script src="../assets/chi/outils/molecules.js" defer></script>
+<script src="../assets/chi/outils/chimie.js" defer></script>
+<script src="../assets/chi/outils/thermo.js" defer></script>
+<script src="../assets/chi/profil/film.js" defer></script>
+<script src="../assets/chi/profil/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sch4u" data-lesson="profil" data-media="../chi/profil/" data-world="chimieD">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Organique</a>
+<a href="index.html#C">Structures</a>
+<a href="index.html#D">Énergie et vitesse</a>
+<a href="index.html#E">Équilibre</a>
+<a href="index.html#F">Électrochimie</a>
+</nav>
+<a class="lang" href="../en/sch4u/profil.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Cinétique chimique et thermochimie</l-fr><l-en>Energy changes and rates of reaction</l-en></a></p>
+<h1><l-fr>Le diagramme d’énergie d’une réaction</l-fr><l-en>The energy diagram of a reaction</l-en></h1>
+<p class="intro"><l-fr>Entre les réactifs et les produits, il y a presque toujours une colline à franchir. Un seul dessin montre sa hauteur, et l’énergie dégagée ou absorbée.</l-fr><l-en>Between the reactants and the products, there is almost always a hill to climb. One drawing shows its height, and the energy released or absorbed.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Le diagramme d’énergie d’une réaction" data-en="Animated lesson: The energy diagram of a reaction">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Le diagramme d’énergie d’une réaction</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Le diagramme d’énergie d’une réaction"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#tableau"><l-fr>Tout ce qu’on lit sur le dessin</l-fr><l-en>Everything you read on the drawing</l-en></a></li><li><a href="#cinetique"><l-fr>Où va l’énergie du choc?</l-fr><l-en>Where does the energy of the collision go?</l-en></a></li><li><a href="#dessin"><l-fr>Bien dessiner un diagramme</l-fr><l-en>Drawing a diagram well</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>nommer les deux axes d’un diagramme d’énergie</l-fr><l-en>name the two axes of an energy diagram</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>lire l’énergie d’activation</l-fr><l-en>read the activation energy</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>situer le complexe activé</l-fr><l-en>locate the activated complex</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>lire ΔH et son signe</l-fr><l-en>read ΔH and its sign</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>trouver l’énergie d’activation de la réaction inverse</l-fr><l-en>find the activation energy of the reverse reaction</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>dessiner un diagramme exothermique et un diagramme endothermique</l-fr><l-en>draw an exothermic and an endothermic diagram</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>relier la hauteur de la colline à la vitesse</l-fr><l-en>link the height of the hill to the rate</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Les deux axes</l-fr><l-en>The two axes</l-en></td><td><l-fr>L’axe horizontal n’est pas le temps : c’est le chemin entre réactifs et produits.</l-fr><l-en>The horizontal axis is not time: it is the path between reactants and products.</l-en></td><td><l-fr>La courbe suit un seul groupe de molécules.</l-fr><l-en>The curve follows one single group of molecules.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>L’énergie d’activation</l-fr><l-en>The activation energy</l-en></td><td><l-fr>Eₐ se mesure toujours à partir des réactifs.</l-fr><l-en>Eₐ is always measured from the reactants.</l-en></td><td><l-fr>Eₐ est toujours positive.</l-fr><l-en>Eₐ is always positive.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Au sommet</l-fr><l-en>At the top</l-en></td><td><l-fr>Le sommet n’est pas une étape où l’on s’arrête.</l-fr><l-en>The top is not a place to stop.</l-en></td><td><l-fr>Le complexe activé se note avec le signe ‡.</l-fr><l-en>The activated complex is marked with the sign ‡.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>ΔH se lit entre les deux paliers</l-fr><l-en>ΔH is read between the two levels</l-en></td><td><l-fr>Eₐ : du palier des réactifs au sommet.</l-fr><l-en>Eₐ: from the reactant level to the top.</l-en></td><td><l-fr>ΔH : du palier des réactifs au palier des produits.</l-fr><l-en>ΔH: from the reactant level to the product level.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe08a">5</button></td><td><l-fr>La réaction inverse</l-fr><l-en>The reverse reaction</l-en></td><td><l-fr>ΔH = Eₐ (directe) − Eₐ (inverse)</l-fr><l-en>ΔH = Eₐ (forward) − Eₐ (reverse)</l-en></td><td>132 − 358 = −226 kJ/mol</td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffe08a">6</button></td><td><l-fr>Exothermique ou endothermique</l-fr><l-en>Exothermic or endothermic</l-en></td><td><l-fr>Exothermique : ΔH < 0. Endothermique : ΔH > 0.</l-fr><l-en>Exothermic: ΔH < 0. Endothermic: ΔH > 0.</l-en></td><td><l-fr>Dans les deux cas, il y a une colline.</l-fr><l-en>In both cases, there is a hill.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>La colline fait la vitesse</l-fr><l-en>The hill sets the rate</l-en></td><td><l-fr>Eₐ dit si la réaction est rapide. ΔH dit combien d’énergie elle échange.</l-fr><l-en>Eₐ tells how fast the reaction is. ΔH tells how much energy it exchanges.</l-en></td><td><l-fr>Une réaction très exothermique peut être très lente.</l-fr><l-en>A very exothermic reaction can be very slow.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="tableau">
+  <h2><l-fr>Tout ce qu’on lit sur le dessin</l-fr><l-en>Everything you read on the drawing</l-en></h2>
+  <div class="fr"><p>Voici les valeurs pour CO + NO<sub>2</sub>.</p><table><tr><th>Grandeur</th><th>Chemin</th><th>kJ/mol</th></tr><tr><td>Eₐ directe</td><td>réactifs → sommet</td><td>132</td></tr><tr><td>Eₐ inverse</td><td>produits → sommet</td><td>358</td></tr><tr><td>ΔH</td><td>réactifs → produits</td><td>−226</td></tr></table><p>Une seule relation lie les trois : ΔH = Eₐ (directe) − Eₐ (inverse).</p></div>
+  <div class="en"><p>Here are the values for CO + NO<sub>2</sub>.</p><table><tr><th>Quantity</th><th>Path</th><th>kJ/mol</th></tr><tr><td>forward Eₐ</td><td>reactants → top</td><td>132</td></tr><tr><td>reverse Eₐ</td><td>products → top</td><td>358</td></tr><tr><td>ΔH</td><td>reactants → products</td><td>−226</td></tr></table><p>One relation links all three: ΔH = Eₐ (forward) − Eₐ (reverse).</p></div>
+</section>
+<section class="notes" id="cinetique">
+  <h2><l-fr>Où va l’énergie du choc?</l-fr><l-en>Where does the energy of the collision go?</l-en></h2>
+  <div class="fr"><p>Avant le choc, les molécules ont de l’énergie cinétique : elles bougent. En se serrant, elles ralentissent, et cette énergie devient de l’énergie potentielle : on monte la colline. En redescendant, l’énergie potentielle redevient cinétique. Les produits d’une réaction exothermique partent donc plus vite, ce qui veut dire que le mélange se réchauffe.</p></div>
+  <div class="en"><p>Before the collision, the molecules have kinetic energy: they move. As they press together, they slow down, and this energy becomes potential energy: we climb the hill. On the way down, potential energy becomes kinetic again. The products of an exothermic reaction therefore leave faster, which means that the mixture warms up.</p></div>
+</section>
+<section class="notes" id="dessin">
+  <h2><l-fr>Bien dessiner un diagramme</l-fr><l-en>Drawing a diagram well</l-en></h2>
+  <div class="fr"><ol><li>Trace les deux axes et nomme-les.</li><li>Place le palier des réactifs.</li><li>Place celui des produits, plus bas si ΔH < 0, plus haut si ΔH > 0, à l’échelle.</li><li>Place le sommet à Eₐ au-dessus des réactifs.</li><li>Relie le tout par une courbe et ajoute les flèches Eₐ et ΔH.</li></ol></div>
+  <div class="en"><ol><li>Draw the two axes and name them.</li><li>Place the reactant level.</li><li>Place the product level, lower if ΔH < 0, higher if ΔH > 0, to scale.</li><li>Place the top at Eₐ above the reactants.</li><li>Join everything with a curve and add the Eₐ and ΔH arrows.</li></ol></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Construis le diagramme</l-fr><l-en>1. Build the diagram</l-en></a></li><li><a href="#ex2"><l-fr>2. Lis un diagramme</l-fr><l-en>2. Read a diagram</l-en></a></li><li><a href="#ex3"><l-fr>3. Nomme les parties du diagramme</l-fr><l-en>3. Name the parts of the diagram</l-en></a></li><li><a href="#ex4"><l-fr>4. Vrai ou faux?</l-fr><l-en>4. True or false?</l-en></a></li><li><a href="#ex5"><l-fr>5. Calcule avec Eₐ et ΔH</l-fr><l-en>5. Calculate with Eₐ and ΔH</l-en></a></li><li><a href="#ex6"><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Construis le diagramme</l-fr><l-en>1. Build the diagram</l-en></h2>
+  <p><l-fr>Lis la consigne, puis place les produits et le sommet.</l-fr><l-en>Read the instruction, then place the products and the top.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Lis un diagramme</l-fr><l-en>2. Read a diagram</l-en></h2>
+  <p><l-fr>Un nouveau diagramme chaque fois. Trouve la valeur demandée.</l-fr><l-en>A new diagram each time. Find the value asked for.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Nomme les parties du diagramme</l-fr><l-en>3. Name the parts of the diagram</l-en></h2>
+  <p><l-fr>Choisis le nom du numéro allumé.</l-fr><l-en>Choose the name of the lit number.</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Vrai ou faux?</l-fr><l-en>4. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Calcule avec Eₐ et ΔH</l-fr><l-en>5. Calculate with Eₐ and ΔH</l-en></h2>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#calcul"><l-fr>D’où vient cette courbe?</l-fr><l-en>Where does this curve come from?</l-en></a></li><li><a href="#sans"><l-fr>Des réactions sans colline</l-fr><l-en>Reactions without a hill</l-en></a></li></ul>
+
+<section class="notes" id="calcul">
+  <h2><l-fr>D’où vient cette courbe?</l-fr><l-en>Where does this curve come from?</l-en></h2>
+  <div class="fr"><p>On ne peut pas photographier l’énergie. Pour CO + NO<sub>2</sub>, les chimistes calculent l’énergie des électrons pour beaucoup de positions des cinq atomes. On obtient un paysage avec des vallées et un col. Le chemin le plus facile passe par le col : c’est la courbe du diagramme.</p><p>On vérifie ensuite le calcul par des mesures : la vitesse de la réaction à plusieurs températures donne Eₐ, et la calorimétrie donne ΔH.</p></div>
+  <div class="en"><p>Energy cannot be photographed. For CO + NO<sub>2</sub>, chemists calculate the energy of the electrons for many positions of the five atoms. The result is a landscape with valleys and a pass. The easiest path goes through the pass: this is the curve of the diagram.</p><p>The calculation is then checked by measurements: the rate of the reaction at several temperatures gives Eₐ, and calorimetry gives ΔH.</p></div>
+</section>
+<section class="notes" id="sans">
+  <h2><l-fr>Des réactions sans colline</l-fr><l-en>Reactions without a hill</l-en></h2>
+  <div class="fr"><p>Quand deux atomes seuls se rencontrent, comme H et H, aucune liaison n’est à casser. Ils se lient sans colline à franchir : Eₐ est presque nulle. De même, H<sup>+</sup> et OH<sup>−</sup> s’unissent dans l’eau dès qu’ils se rencontrent. Ce qui limite la vitesse, c’est alors seulement le temps qu’il faut pour se trouver.</p></div>
+  <div class="en"><p>When two single atoms meet, such as H and H, there is no bond to break. They bond without a hill to climb: Eₐ is close to zero. In the same way, H<sup>+</sup> and OH<sup>−</sup> join in water as soon as they meet. What limits the rate is then only the time it takes to find each other.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://vrchemistry.chem.ox.ac.uk/rates/newhtml/molcol5.htm">University of Oxford, Virtual Chemistry: NO₂ + CO</a></li><li><a href="https://vrchemistry.chem.ox.ac.uk/chapter15/html/page28.htm">University of Oxford, Virtual Chemistry: activated complex</a></li><li><a href="https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory">OpenStax, Chemistry 2<sup>e</sup>, 12.5 Collision Theory</a></li><li><a href="https://openstax.org/books/chemistry-2e/pages/g-standard-thermodynamic-properties-for-selected-substances">OpenStax, Chemistry 2<sup>e</sup>, Appendix G</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH4U : D1.5, D2.8</l-fr><l-en>SCH4U curriculum (codes of the French document): D1.5, D2.8</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="collisions.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La théorie des collisions</l-fr><l-en>Collision theory</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chimie, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sch4u/profil.html" data-title="The energy diagram of a reaction | SCH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Organic</a>
+<a data-to="index.html#C">Structure</a>
+<a data-to="index.html#D">Energy and rates</a>
+<a data-to="index.html#E">Equilibrium</a>
+<a data-to="index.html#F">Electrochemistry</a>
+</nav>
+<a class="lang" data-to="../../sch4u/profil.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chemistry, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+</template>
+</body>
+</html>
