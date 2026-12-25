@@ -2,7 +2,88 @@
 charger({ ananas: '../bio/outils/biochimie/ananas.webp', pomme: '../bio/outils/biochimie/pomme.webp' });
 
 const Org = {
-  ROUGE: '#ffcfc8', BLEU: '#cbd8ff', VERT: '#c4ecd3', OR: '#ffe3a1',
+  ROUGE: '#ffcfc8', BLEU: '#cbd8ff', VERT: '#c4ecd3', OR: '#ffe3a1', EAU: '#cfe6ff', MAUVE: '#ddd2fb', GRIS: '#e4e6ee',
+  /* for film.js: scene(t, start, end) and vu(t, start, end) appear and leave, lab(words, x, y, opacity, colour, size), num(point, number, opacity) a number in a circle */
+  vu: (t, a, b) => seg(t, a, a + .4) * (b == null ? 1 : 1 - seg(t, b - .35, b)), scene: (t, a, b) => seg(t, a - .1, a + .45) * (b == null ? 1 : 1 - seg(t, b - .35, b + .05)),
+  lab: (s, x, y, al, bg, size = .5, o = {}) => D.pill(s, x, y, { al, size, bg, ...o }),
+  num([x, y], n, al = 1, c = '#c9187a', r = .27) { if (al < .01) return; D.ball_([x, y], r + .05, '#ffffff', al); D.ball_([x, y], r, c, al); D.big(String(n), x, y, r * 1.35, al, { c: '#fff', w: 750, note: false }); },
+  /* a straight chain of n carbons in space, laid along x. o.double = i or o.triple = i: multiple bond between the carbons i and i + 1 (from 1). o.fin = 'OH', 'NH2', 'Cl', 'Br'... replaces the last H; 'COOH' and 'CHO' count their own carbon in n.
+     The carbons come first (0 to n - 1), then the O, N or halogen, then the H */
+  chaine(n, o = {}) {
+    if (n === 1 && !o.fin) return MOL.methane;
+    const d = o.double || 0, t = o.triple || 0, F = o.fin, L_ = { OH: ['O', 1.42], NH2: ['N', 1.47], CHO: null, COOH: null, F: ['F', 1.35], Cl: ['Cl', 1.77], Br: ['Br', 1.94], I: ['I', 2.13] }, tete = F && L_[F], A = [], B = [];
+    /* the backbone: bonds up, down, up... ; the three bonds around a triple bond stay on one line */
+    const N = n + (tete ? 1 : 0), P = [[0, 0]]; let sens = 1; for (let k = 0; k < N - 1; k++) { const l = k === n - 1 ? tete[1] : k === d - 1 ? 1.34 : k === t - 1 ? 1.20 : 1.52; if (k && !(t && (k === t - 1 || k === t))) sens = -sens; P.push([P[k][0] + l * .826, P[k][1] + sens * l * .564]); }
+    const m = [0, 1].map(e => (Math.max(...P.map(q => q[e])) + Math.min(...P.map(q => q[e]))) / 2); P.forEach(q => { q[0] -= m[0]; q[1] -= m[1]; }); for (let i = 0; i < N; i++) A.push([i < n ? 'C' : tete[0], P[i][0], P[i][1], 0]); for (let k = 0; k < N - 1; k++) B.push([k, k + 1, k === d - 1 && d ? 2 : k === t - 1 && t ? 3 : 1]);
+    const H = (i, x, y, z, e = 'H', k = 1) => { B.push([i, A.length, k]); A.push([e, P[i][0] + x, P[i][1] + y, z]); return A.length - 1; }, vers = (i, j) => { const l = Math.hypot(P[j][0] - P[i][0], P[j][1] - P[i][1]); return [(P[j][0] - P[i][0]) / l, (P[j][1] - P[i][1]) / l]; };
+    for (let i = 0; i < n; i++) {
+      const V = [i - 1, i + 1].filter(j => j >= 0 && j < N), u = V.map(j => vers(i, j)), ordre = (d && (i === d - 1 || i === d) ? 1 : 0) + (t && (i === t - 1 || i === t) ? 2 : 0);
+      if (V.length === 1) { const v = [-u[0][0], -u[0][1]], q = [-v[1], v[0]], s = Math.sign(q[1]) * (P[V[0]][1] > P[i][1] ? 1 : -1) || 1, pl = (a, b, z) => [v[0] * a + q[0] * b * s, v[1] * a + q[1] * b * s, z];
+        if (F === 'COOH' && i === n - 1) { H(i, ...pl(.62, -1.05, 0), 'O', 2); const [x, y] = pl(.62, 1.18, 0), k = H(i, x, y, 0, 'O'); B.push([k, A.length, 1]); A.push(['H', P[i][0] + x + v[0] * .95 , P[i][1] + y + v[1] * .95, 0]); }
+        else if (F === 'CHO' && i === n - 1) { H(i, ...pl(.62, -1.05, 0), 'O', 2); H(i, ...pl(.55, .94, 0)); }
+        else if (ordre === 2) H(i, ...pl(1.06, 0, 0)); else if (ordre === 1) { H(i, ...pl(.54, .93, 0)); H(i, ...pl(.54, -.93, 0)); } else { H(i, ...pl(.36, 1.03, 0)); H(i, ...pl(.36, -.515, .89)); H(i, ...pl(.36, -.515, -.89)); } }
+      else { const w = [-(u[0][0] + u[1][0]), -(u[0][1] + u[1][1])], l = Math.hypot(...w) || 1; if (ordre === 0) { H(i, w[0] / l * .63, w[1] / l * .63, .89); H(i, w[0] / l * .63, w[1] / l * .63, -.89); } else if (ordre === 1) H(i, w[0] / l * 1.09, w[1] / l * 1.09, 0); }
+    }
+    if (tete) { const i = N - 1, v = vers(i - 1, i), s = P[i][1] > P[i - 1][1] ? 1 : -1, q = [v[1] * s, -v[0] * s]; if (F === 'OH') H(i, v[0] * .33 + q[0] * .90, v[1] * .33 + q[1] * .90, 0); if (F === 'NH2') for (const z of [.82, -.82]) H(i, v[0] * .33 + q[0] * .5, v[1] * .33 + q[1] * .5, z); }
+    return { a: A, b: B };
+  },
+  /* turns some atoms of a shape around the bond i-j by the angle a: Org.tord(MOL.ethane, 0, 1, [5, 6, 7], t) */
+  tord(M, i, j, atomes, a) { M = typeof M === 'string' ? MOL[M] : M; const P = M.a[i].slice(1), Q = M.a[j].slice(1), l = Math.hypot(...Q.map((q, n) => q - P[n])), u = Q.map((q, n) => (q - P[n]) / l), c = Math.cos(a), s = Math.sin(a), S = new Set(atomes); return { ...M, a: M.a.map((q, n) => { if (!S.has(n)) return q; const v = [q[1] - P[0], q[2] - P[1], q[3] - P[2]], d = v[0] * u[0] + v[1] * u[1] + v[2] * u[2], x = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; return [q[0], ...[0, 1, 2].map(m => P[m] + v[m] * c + x[m] * s + u[m] * d * (1 - c))]; }) }; },
+  /* the hydrogens of an atom, by number */
+  hde(M, i) { M = typeof M === 'string' ? MOL[M] : M; return M.b.flatMap(([a, b]) => a === i && M.a[b][0] === 'H' ? [b] : b === i && M.a[a][0] === 'H' ? [a] : []); },
+  /* a whole chain seen from far: a zigzag stick with n carbons, (x, y) = middle, o.p = step (.3), o.a = direction, o.t = it moves a little, o.c = colour, o.w = thickness. Gives the places of the carbons */
+  zig(n, x, y, o = {}) { const p = o.p || .3, a = o.a || 0, al = o.al ?? 1, c = Math.cos(a), s = Math.sin(a), w = o.w || p * .62, P = Array.from({ length: n }, (_, i) => { const X = (i - (n - 1) / 2) * p, Y = (i % 2 ? 1 : -1) * p * .29 + (o.t != null ? p * .35 * (o.souple || 1) * Math.sin(o.t * 1.8 + i * .55 + (o.i || 0) * 1.7) : 0); return [x + X * c - Y * s, y + X * s + Y * c]; }); if (al > .01) { if (n === 1) D.ball(o.c || '#3a3f52', x, y, w * .8, al, ''); else { D.ligne(P, sombre(o.c || '#3a3f52', .35), w, al); D.ligne(P, o.c || '#3a3f52', w * .78, al); D.ligne(P.map(q => [q[0] - w * .1, q[1] + w * .16]), clair(o.c || '#3a3f52', .45), w * .2, al * .8); } } return P; },
+  /* a molecule described by its main chain, already numbered the right way: { n: 5, double: 2, triple: 0, anneau: false, G: 'ol', p: 2, ram: [[2, 'méthyl'], [3, 'Cl']] }. double and triple: a place or a list of places.
+     G = main group: ol, one, al, oïque, amine (p = its place). Org.plat gives a flat shape for Ch.topo (the chain comes first, 0 to n - 1, then the main group, then the branches), Org.nomme its names [fr, en], Org.brute its formula, Org.semi its condensed formula */
+  RAC: [['méth', 'meth'], ['éth', 'eth'], ['prop', 'prop'], ['but', 'but'], ['pent', 'pent'], ['hex', 'hex'], ['hept', 'hept'], ['oct', 'oct'], ['non', 'non'], ['déc', 'dec']],
+  RAM: { méthyl: ['methyl', 1], éthyl: ['ethyl', 2], propyl: ['propyl', 3], Cl: ['chloro', 0, 'chloro'], Br: ['bromo', 0, 'bromo'], F: ['fluoro', 0, 'fluoro'], OH: ['hydroxy', 0, 'hydroxy'], NH2: ['amino', 0, 'amino'] },
+  _lst: v => v == null || v === 0 || v === false ? [] : Array.isArray(v) ? v : [v],
+  plat(S) {
+    const n = S.n, f = [], b = [], c30 = Math.cos(Math.PI / 6), D2 = this._lst(S.double), T3 = this._lst(S.triple), lien = (i, j) => { const k = Math.min(i, j) + 1; return Math.abs(i - j) === 1 ? D2.includes(k) ? 2 : T3.includes(k) ? 3 : 1 : D2.includes(n) ? 2 : 1; };
+    if (S.anneau) { const r = .5 / Math.sin(Math.PI / n); for (let i = 0; i < n; i++) { const a = Math.PI / 2 - 2 * Math.PI * i / n + (S.tourne || 0); f.push(['C', r * Math.cos(a), r * Math.sin(a), 0]); } for (let i = 0; i < n; i++) b.push([i, (i + 1) % n, lien(i, (i + 1) % n)]); }
+    else { let dir = S.bas ? -1 : 1, p = [0, 0]; for (let i = 0; i < n; i++) { f.push(['C', ...p, 0]); if (i < n - 1) { b.push([i, i + 1, lien(i, i + 1)]); p = [p[0] + c30, p[1] + dir * .5]; if (!(T3.includes(i + 1) || T3.includes(i + 2))) dir = -dir; } } }
+    const pris = {}, dehors = (i) => { const V = b.flatMap(([a, c]) => a === i ? [c] : c === i ? [a] : []).map(j => { const d = [f[j][1] - f[i][1], f[j][2] - f[i][2]], l = Math.hypot(...d); return [d[0] / l, d[1] / l]; }), k = pris[i] = (pris[i] || 0) + 1; if (V.length === 1) { const a = Math.atan2(V[0][1], V[0][0]), s = V[0][1] > 0 ? 1 : -1, up = Math.cos(a) < 0 ? -1 : 1; return [a + 2.0944, a - 2.0944].sort((x, y) => s > 0 ? Math.sin(x) - Math.sin(y) : Math.sin(y) - Math.sin(x)); } const m = Math.atan2(-V.slice(0, 2).reduce((q, v) => q + v[1], 0), -V.slice(0, 2).reduce((q, v) => q + v[0], 0)); return [m]; };
+    const nb = i => (S.ram || []).filter(q => q[0] - 1 === i).length + (S.G && !['al', 'oïque'].includes(S.G) && (S.p || 1) - 1 === i ? 1 : 0);
+    const pose = (i, e, h, ordre = 1, suite = 0, rang = 0) => { const A = dehors(i); let a = A[0]; const tot = nb(i), k = rang; if (A.length === 2) a = tot > 1 || rang ? A[k % 2] : A[S.bout ?? 1]; else if (tot > 1) a += (k ? -1 : 1) * .62; let q = [f[i][1] + Math.cos(a), f[i][2] + Math.sin(a)], x = f.length; f.push([e, ...q, h]); b.push([i, x, ordre]); let s = Math.cos(a) >= -.1 ? 1 : -1, t = Math.sin(a) >= 0 ? 1 : -1; for (let j = 1; j < suite; j++) { const w = j % 2 ? Math.PI / 6 * t : t * Math.PI / 2; q = [q[0] + s * Math.cos(w), q[1] + Math.sin(w)]; f.push(['C', ...q, 0]); b.push([x, f.length - 1, 1]); x = f.length - 1; } return x; };
+    const cpt = {}, r = i => { cpt[i] = (cpt[i] ?? -1) + 1; return cpt[i]; };
+    if (S.G === 'al' || S.G === 'oïque') { const i = S.G && S.p === n ? n - 1 : 0, A = dehors(i), P = a => [f[i][1] + Math.cos(a), f[i][2] + Math.sin(a)]; f.push(['O', ...P(A[0]), 0]); b.push([i, f.length - 1, 2]); if (S.G === 'oïque') { f.push(['O', ...P(A[1]), 1]); b.push([i, f.length - 1, 1]); } }
+    else if (S.G) { const i = (S.p || 1) - 1; pose(i, S.G === 'amine' ? 'N' : 'O', S.G === 'ol' ? 1 : S.G === 'amine' ? 2 : 0, S.G === 'one' ? 2 : 1, 0, r(i)); }
+    for (const [p, q] of S.ram || []) { const R = this.RAM[q], i = p - 1; if (R[1]) pose(i, 'C', 0, 1, R[1], r(i)); else pose(i, q === 'OH' ? 'O' : q === 'NH2' ? 'N' : q, q === 'OH' ? 1 : q === 'NH2' ? 2 : 0, 1, 0, r(i)); }
+    const X = f.map(q => q[1]), Y = f.map(q => q[2]), mx = (Math.max(...X) + Math.min(...X)) / 2, my = (Math.max(...Y) + Math.min(...Y)) / 2; f.forEach(q => { q[1] -= mx; q[2] -= my; }); return { f, b, a: f, l: Math.max(...X) - Math.min(...X), h: Math.max(...Y) - Math.min(...Y) };
+  },
+  nomme(S) {
+    const MULT = ['', '', 'di', 'tri', 'tétra', 'penta', 'hexa'], D2 = this._lst(S.double), T3 = this._lst(S.triple), out = [];
+    for (const l of [0, 1]) {
+      const G = {}; for (const [p, q] of S.ram || []) { const w = l ? this.RAM[q][0] : this.RAM[q][2] || q; (G[w] = G[w] || []).push(p); } const cle = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''), seul = S.anneau && Object.values(G).flat().length === 1 && !S.G && !D2.length;
+      const ram = Object.keys(G).sort((a, b) => cle(a) < cle(b) ? -1 : 1).map(w => { const P = G[w].sort((a, b) => a - b), m = MULT[P.length]; return (seul || S.n === 1 || (S.n === 2 && Object.values(G).flat().length === 1 && !S.G) ? '' : P.join(',') + '-') + (l ? cle(m) : m) + w; }).join('-');
+      const fixe = (P, w) => (S.n > 3 || (S.n === 3 && w === 'ol') || (S.n === 3 && w === 'amine')) && !(S.anneau && !(S.ram || []).length && !(S.G && D2.length)) ? '-' + P.join(',') + '-' : '', e = l ? 'e' : 'e', plus = S.G ? '' : e, fin = { ol: 'ol', one: 'one', al: 'al', oïque: l ? 'oic acid' : 'oïque', amine: 'amine' }[S.G] || '';
+      let c = (S.anneau ? 'cyclo' : '') + this.RAC[S.n - 1][l]; if (S.anneau && !ram) c = 'cyclo' + this.RAC[S.n - 1][l];
+      if (D2.length) c += (D2.length > 1 ? 'a' : '') + (fixe(D2) || '') + (D2.length > 1 ? 'di' : '') + (l ? 'en' : 'èn') + plus; else if (T3.length) c += (fixe(T3) || '') + 'yn' + plus; else c += 'an' + plus;
+      if (S.G) { const pl = !['al', 'oïque'].includes(S.G) && (S.n > 2) && !(S.G === 'one' && S.n === 3 && !ram) && !(S.G === 'one' && S.n === 4 && !ram) && !(S.anneau && !ram && !D2.length) ? '-' + (S.p || 1) + '-' : ''; c += pl + fin; }
+      const ac = S.G === 'oïque' && !l ? 'acide ' : ''; out.push(ac + ram + c);
+    }
+    return out;
+  },
+  brute(S) { const X = {}; let C = S.n; const D2 = this._lst(S.double).length, T3 = this._lst(S.triple).length; for (const [, q] of S.ram || []) { const R = this.RAM[q]; if (R[1]) C += R[1]; else X[q] = (X[q] || 0) + 1; } let H = 2 * C + 2 - 2 * D2 - 4 * T3 - (S.anneau ? 2 : 0), O = 0, N = 0; for (const q in X) { if (q === 'OH') O += X[q]; else if (q === 'NH2') { N += X[q]; H += X[q]; } else H -= X[q]; } if (S.G === 'ol') O++; if (S.G === 'one' || S.G === 'al') { O++; H -= 2; } if (S.G === 'oïque') { O += 2; H -= 2; } if (S.G === 'amine') { N++; H++; } const i = v => v > 1 ? String(v).replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]) : ''; return ['C' + i(C), 'H' + i(H), ...['Br', 'Cl', 'F'].filter(q => X[q]).map(q => q + i(X[q])), ...(N ? ['N' + i(N)] : []), ...(O ? ['O' + i(O)] : [])].join(''); },
+  semi(S) {
+    if (S.anneau) return ''; const D2 = this._lst(S.double), T3 = this._lst(S.triple), out = [], i_ = v => v > 1 ? '₀₁₂₃₄'[v] : '';
+    for (let i = 1; i <= S.n; i++) { let h = 4 - (i > 1) - (i < S.n) - (D2.includes(i) + D2.includes(i - 1)) - 2 * (T3.includes(i) + T3.includes(i - 1)), g = ''; for (const [p, q] of S.ram || []) if (p === i) { h--; const R = this.RAM[q]; g += '(' + (R[1] ? ['CH₃', 'CH₂CH₃', 'CH₂CH₂CH₃'][R[1] - 1] : q === 'NH2' ? 'NH₂' : q) + ')'; } g = g.replace(/^(\([^)]*\))\1$/, '$1₂'); const m = S.G && (S.p || 1) === i;
+      if (S.G === 'oïque' && m) { out.push(i === 1 ? 'HOOC' : 'COOH'); continue; } if (S.G === 'al' && m) { out.push(i === 1 ? 'OHC' : 'CHO'); continue; } if (m && S.G === 'one') { h -= 2; g = 'O' + g; } if (m && S.G === 'ol') { h--; g += i === S.n ? 'OH' : '(OH)'; } if (m && S.G === 'amine') { h--; g += i === S.n ? 'NH₂' : '(NH₂)'; } if (i === S.n && /^\((Cl|Br|F|OH|NH₂)\)$/.test(g)) g = g.slice(1, -1); out.push('C' + (h > 0 ? 'H' + i_(h) : '') + g + (D2.includes(i) ? '=' : T3.includes(i) ? '≡' : '')); }
+    return out.join('');
+  },
+  /* for activites.js: const S = Org.labo(root, 18, 8, [10, 11], (d, t, dt) => {...}); S.z = zone of the sliders, S.rang = zone of the buttons, S.bouton(fr, en, f) = a button, S.dit(fr, en) = the sentence under the picture, S.d.peindre() */
+  labo(root, w, h, tel, f, fixe) { root.innerHTML = ''; const c = el('canvas'), z = el('div', 'reglages'), rang = el('div', 'choisir'), p = el('p', 'effet'); p.setAttribute('role', 'status'); c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Simulation'); root.append(z, rang, c, p); const S = { c, z, rang, p, dit(fr, en) { p.innerHTML = deux([fr, en ?? fr]); }, bouton(fr, en, f, cl = 'clair') { if (!S.btn) { S.btn = el('div', 'rang'); S.btn.style.marginBottom = '.8rem'; c.before(S.btn); } const b = bouton(cl, bi(fr, en), f); S.btn.append(b); return b; } }; S.d = fixe ? toile(c, w, h, d => Ch.sur(d, () => f(d, 0, 0)), tel) : Ch.anime(c, w, h, f, tel); if (fixe) quandLangue(S.d.peindre); return S; },
+  /* the point of a click on the canvas of an activity, in units: Org.clic(S.d, (x, y) => {...}) */
+  clic(d, f) { d.toile.addEventListener('click', e => { const r = d.toile.getBoundingClientRect(); f(((e.clientX - r.left) * d.W / r.width - d.ox) / d.u, (d.oy - (e.clientY - r.top) * d.H / r.height) / d.u); }); },
+  /* two shapes made by Org.plat are the same molecule when Org.cle gives the same words (open chains only) */
+  cle(M) { const V = M.f.map(() => []); for (const [i, j, k] of M.b) { V[i].push([j, k]); V[j].push([i, k]); } const f = (i, de) => M.f[i][0] + '(' + V[i].filter(q => q[0] !== de).map(([j, k]) => k + f(j, i)).sort().join('') + ')'; return M.f.map((_, i) => f(i, -1)).sort()[0]; },
+  /* a series of drawings, each with a question: items = [{ dessin(d, t) {...}, q: [fr, en], choix: [[fr, en], ...], bon: 1, oui: [fr, en], non: [[fr, en], 0, ...] }, ...]. o.h, o.tel = size of the picture */
+  serie(root, items, o = {}) {
+    root.innerHTML = ''; let n = 0, juste = 0, premier = true; const tete = el('p', 'nom_choix'), c = el('canvas'), z = el('div', 'choisir'), p = el('p', 'effet'), suite = bouton('', bi('Suivant', 'Next'), () => { n = (n + 1) % items.length; if (!n) juste = 0; montre(); }), rang = el('div', 'rang'); p.setAttribute('role', 'status'); c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Molecule'); rang.append(suite); root.append(tete, c, z, p, rang);
+    const d = Ch.anime(c, 18, o.h || 6, (d, t) => items[n].dessin(d, t), o.tel || [10, 7]);
+    function montre() { const I = items[n]; premier = true; tete.innerHTML = `${n + 1} / ${items.length}. ` + deux(I.q); z.innerHTML = ''; p.innerHTML = ''; suite.disabled = true; const r = el('div', 'rang'); I.choix.forEach((w, i) => { const b = bouton('', deux(w), () => { b.setAttribute('aria-pressed', 'true'); if (i === I.bon) { if (premier) juste++; p.innerHTML = deux(I.oui) + (n === items.length - 1 ? ' ' + bi(`${juste} sur ${items.length} du premier coup.`, `${juste} out of ${items.length} on the first try.`) : ''); suite.disabled = false; [...r.children].forEach(q => { if (q !== b) q.disabled = true; }); suite.innerHTML = n === items.length - 1 ? bi('Recommencer', 'Start again') : bi('Suivant', 'Next'); } else { premier = false; b.disabled = true; p.innerHTML = deux(I.non[i]); } }); r.append(b); }); z.append(r); d.peindre(); }
+    montre(); return d;
+  },
   /* a fruit or a thing that smells, r = half its height: ananas, pomme, banane, poire, orange, vernis (nail polish), feuille (wintergreen) */
   odeur(n, x, y, r, al = 1, rot = 0) {
     if (al < .01) return; const g = D.g, u = D.u * r;
