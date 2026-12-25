@@ -1,0 +1,54 @@
+/* Drawings shared by the lessons of the strand "Génétique moléculaire": mouse, bacteria, virus, chromosome, tubes, plasmid, gel. */
+const BRIN1 = '#2f50d8', BRIN2 = '#ee8420', ARN = '#8a3fd1', ACIER = '#8794ab';
+const forme_ = (...n) => Object.fromEntries(n.map(q => [q, `outils/formes/${q}.webp`]));       // charger(forme_('ecori', 'taq'))
+const passe = (u, k = 6) => cl(Math.min(u * k, (1 - u) * k));                                   // appears at u = 0, goes away at u = 1
+/* the point at the part u of a road of points */
+const surRoute = (P, u) => { const l = [0]; for (let i = 1; i < P.length; i++) l.push(l[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const f = cl(u) * l[l.length - 1]; let i = 1; while (i < P.length - 1 && l[i] < f) i++; return mix(P[i - 1], P[i], cl((f - l[i - 1]) / (l[i] - l[i - 1] || 1))); };
+Object.assign(OUTILS, {
+  /* a mouse that stands on the height y (needs forme_('souris')). s = 1 looks to the right. mort: on its back */
+  souris(x, y, z = 1, s = 1, al = 1, mort = 0) {
+    if (al < .01) return; this.pic('ombre', x, y + .02, 3.9 * z, al * .4, 0, .2); const Y = y + (mort ? .74 : .92) * z; this.forme('souris', x, Y, z, al, 0, mort ? -1 : 1, s); const e = [x + s * 1.13 * z, Y + (mort ? -.02 : .06) * z];
+    if (mort) this.croix(...e, .10 * z, al, INK); else { this.ball_(e, .085 * z, INK, al); this.ball_([e[0] + .03 * z, e[1] + .03 * z], .03 * z, '#fff', al); }
+  },
+  /* a syringe: its needle ends at (x,y), it points down at the angle a. k = how much is left in it */
+  seringue(x, y, z = 1, k = 1, al = 1, c = '#e98aa8', a = -.5) { if (al < .01) return; this.tourne(x, y, a, () => { const p = (u, v) => [x + u * z, y + v * z], bx = (u0, v0, u1, v1, q, w = 0, t = q) => this.ligne([p(u0, v0), p(u1, v0), p(u1, v1), p(u0, v1)], q, w * z, al, { ferme: 1, plein: t }); this.ligne([p(0, 0), p(0, 1.0)], ACIER, .07 * z, al); bx(-.16, .95, .16, 1.2, '#c9d2e0'); bx(-.36, 1.2, .36, 3.1, '#9fb0c8', .05, '#f4f8ff'); bx(-.30, 1.25, .30, 1.25 + 1.6 * k, c); const h = 1.25 + 1.6 * k; bx(-.32, h, .32, h + .2, '#39415a'); bx(-.06, h + .2, .06, h + 1.6, '#9fb0c8'); bx(-.34, h + 1.55, .34, h + 1.72, '#7d8ca6'); bx(-.55, 3.05, .55, 3.2, '#9fb0c8'); }); },
+  /* two round bacteria side by side, as in pneumonia. caps = 0 to 1: their capsule. mortes: grey, with a cross */
+  pneumo(x, y, z = 1, caps = 0, al = 1, mortes = 0, rot = 0) {
+    if (al < .01) return; const c = mortes ? '#a9aebb' : caps > .5 ? '#d8436f' : '#3f8fd6', d = [Math.cos(rot) * .36 * z, Math.sin(rot) * .36 * z];
+    if (caps > .02) this.groupe(al * caps, () => { this.ligne([[x - d[0], y - d[1]], [x + d[0], y + d[1]]], mortes ? '#c9cdd8' : '#f3a9bf', 1.52 * z, 1); this.ligne([[x - d[0], y - d[1]], [x + d[0], y + d[1]]], mortes ? '#e9ebf1' : '#fde3ea', 1.36 * z, 1); });
+    for (const s of [-1, 1]) this.ball(c, x + s * d[0], y + s * d[1], .40 * z, al); if (mortes) this.croix(x, y, .26 * z, al * .9, '#5b6172');
+  },
+  /* a virus that attacks bacteria: its feet stand on (x,y). adn = 0 (in the head) to 1 (gone down below). o.ct, o.ca = colours of the coat and of the DNA, o.ht, o.ha = halo on them */
+  phage(x, y, z = 1, al = 1, adn = 0, o = {}) {
+    if (al < .01) return; const p = (u, v) => [x + u * z, y + v * z], c = o.ct || '#e08a3c', a = o.ca || BRIN1; this.shade(...p(0, 2.6), 1.0 * z, al * .7);
+    if (o.ht) { this.pic('halo', ...p(0, 2.75), 4.6 * z, al * o.ht); this.pic('halo', ...p(0, 1.0), 2.6 * z, al * o.ht); }
+    for (const s of [-1, 1]) for (const [k, h] of [[1.25, 1.35], [.62, 1.15]]) this.ligne([p(s * .12, .62), p(s * k * .72, h), p(s * k, .02)], sombre(c, .18), .085 * z, al);
+    this.ligne([p(0, 1.95), p(0, .45)], sombre(c, .25), .42 * z, al); for (let i = 0; i < 6; i++) this.ligne([p(-.17, .62 + i * .24), p(.17, .62 + i * .24)], clair(c, .35), .07 * z, al); this.ligne([p(-.34, .45), p(.34, .45)], sombre(c, .1), .16 * z, al); this.ligne([p(-.30, 1.92), p(.30, 1.92)], sombre(c, .1), .14 * z, al);
+    this.hexagone(...p(0, 2.85), 1.05 * z, c, al, '', 6, Math.PI / 6); this.hexagone(...p(0, 2.85), .76 * z, clair(c, .62), al, '', 6, Math.PI / 6);
+    const enroule = (cx, cy, r, n) => Array.from({ length: n * 10 + 1 }, (_, i) => { const u = i / (n * 10); return p(cx + r * Math.sin(u * n * 2 * Math.PI) * (.55 + .45 * Math.sin(u * 7)), cy + r * (1 - 2 * u) * .92); }), k1 = 1 - cl(adn * 1.7), k2 = cl(adn * 1.7 - .7);
+    if (o.ha) { this.pic('halo', ...p(0, 2.85), 2.8 * z, al * o.ha * k1); this.pic('halo', ...p(0, -1.15), 3.2 * z, al * o.ha * k2); }
+    if (k1 > .02) this.ligne(enroule(0, 2.85, .54, 5).slice(Math.floor((1 - k1) * 50)), a, .12 * z, al); if (o.vide) return; if (adn > .03 && adn < .97) this.ligne([p(0, 2.3), p(0, .2)], a, .10 * z, al); if (k2 > .02) this.ligne(enroule(0, -1.15, .62, 5).slice(0, 1 + Math.floor(k2 * 50)), a, .12 * z, al);
+  },
+  /* a rod-shaped bacterium seen from the outside or open (o.ouvert), with its chromosome (o.adn) */
+  bacille(x, y, w, al = 1, o = {}) {
+    if (al < .01) return; const c = o.c || '#4fae7a', h = w * (o.h || .46), rot = o.rot || 0; this.pic('ombre', x + .1, y - h * .35, w * 1.15, al * .35, rot, h / w * 1.2);
+    this.tourne(x, y, rot, () => this.groupe(al, () => { this.plaque(x, y, w, h, sombre(c, .22), 1, h / 2); this.plaque(x - w * .006, y + h * .02, w * .975, h * .93, c, 1, h / 2); if (o.ouvert === false) { this.plaque(x, y + h * .22, w * .80, h * .20, clair(c, .45), .75, h / 2); return; } this.plaque(x, y, w * .90, h * .78, o.dedans || '#eefaf2', 1, h / 2);
+      if (o.adn) this.ligne(Array.from({ length: 121 }, (_, i) => { const a = i / 120 * 2 * Math.PI, r = 1 + .34 * Math.sin(a * 9) + .10 * Math.sin(a * 5 + 1); return [x + (o.dx || 0) + Math.cos(a) * w * .19 * r, y + Math.sin(a) * h * .23 * r]; }), typeof o.adn === 'string' ? o.adn : '#7c8cc4', .06, 1, { ferme: 1 }); }));
+  },
+  /* an X-shaped chromosome */
+  chromosome(x, y, z = 1, al = 1, c = BRIN1, rot = 0) { if (al < .01) return; this.shade(x, y, .9 * z, al * .6); this.tourne(x, y, rot, () => { for (const s of [-1, 1]) this.tube(this.lisse([[x + s * .62 * z, y + 1.25 * z], [x + s * .44 * z, y + .55 * z], [x + s * .15 * z, y + .08 * z], [x + s * .42 * z, y - .6 * z], [x + s * .66 * z, y - 1.45 * z]], 8), .50 * z, c, al); this.ball(sombre(c, .25), x, y + .06 * z, .24 * z, al); }); },
+  /* a lab tube that stands on (x,y): w wide, h high. n = how full (0 to 1), c = colour of the liquid, culot = colour of what lies at the bottom */
+  eprouvette(x, y, w, h, al = 1, o = {}) {
+    if (al < .01) return; const r = w / 2, F = (k, i = 0) => { const P = [], R = r - i; P.push([x - R, y + r + (h - r) * k]); for (let q = 0; q <= 16; q++) { const a = Math.PI + q / 16 * Math.PI; P.push([x + R * Math.cos(a), y + r + (r - i) * (o.pointe ? 1.0 : 1) * Math.sin(a)]); } P.push([x + R, y + r + (h - r) * k]); return P; };
+    this.pic('ombre', x + .08, y + .02, w * 1.7, al * .35, 0, .22); this.ligne(F(1), '#9fb0c8', .05, al * .55, { ferme: 1, plein: '#f6faff' }); if (o.n > .01) this.ligne(F(o.n, .07), o.c || '#cfe3f7', 0, al, { ferme: 1, plein: o.c || '#cfe3f7' });
+    if (o.culot) this.ligne(F(-.0, .07).map(([a, b]) => [a, Math.min(b, y + r * .62)]), o.culot, 0, al * (o.alc ?? 1), { ferme: 1, plein: o.culot }); this.ligne(F(1), '#7f93ad', .07, al); this.ligne([[x - r * 1.22, y + h], [x + r * 1.22, y + h]], '#7f93ad', .13, al); this.ligne([[x - r * .62, y + h * .88], [x - r * .62, y + r * 1.1]], '#fff', w * .07, al * .8);
+  },
+  /* a circle of DNA. o.genes = [[from, to, colour, name], ...] in turns (0 = top, clockwise). o.ouvert = 0 to 1: it opens at o.en */
+  plasmide(x, y, r, al = 1, o = {}) {
+    if (al < .01) return; const a = u => Math.PI / 2 - u * 2 * Math.PI, w = o.w || r * .22, g0 = (o.ouvert || 0) * .075, e = o.en || 0, arc = (u0, u1, R = r, n = 60) => Array.from({ length: n + 1 }, (_, i) => { const u = u0 + (u1 - u0) * i / n; return [x + R * Math.cos(a(u)), y + R * Math.sin(a(u))]; }), T = [[e + g0, e + 1 - g0]];
+    for (const [p, q] of T) { this.tube(arc(p, q, r, 90), w, o.c || '#5c74e0', al); } for (const [p, q, c, nom] of o.genes || []) { this.tube(arc(p, q, r, 40), w * 1.12, c, al); if (nom) { const m = (p + q) / 2, R = r + w * .5 + (o.dn || .75), [X, Y] = arc(m, m, R, 1)[0]; this.big(nom, X, Y, o.size || .38, al, { w: 700 }); } }
+    if (o.barreaux !== false) for (let i = 0; i < 40; i++) { const u = i / 40, d = mod(u - e + .5, 1) - .5; if (Math.abs(d) < g0 + .012 && g0 > 0) continue; this.ligne([arc(u, u, r - w * .27, 1)[0], arc(u, u, r + w * .27, 1)[0]], '#fff', w * .11, al * .45); }
+  },
+  /* a small round loop of DNA or RNA seen from far: a wavy line */
+  ruban(x, y, l, al = 1, c = BRIN1, o = {}) { if (al < .01) return; const z = o.z || 1, t = o.t || 0, P = Array.from({ length: 41 }, (_, i) => { const u = i / 40; return [x + (u - .5) * l, y + .16 * z * Math.sin(u * (o.n || 4) * 2 * Math.PI + t * 2)]; }); this.tourne(x, y, o.rot || 0, () => { this.ligne(P.map(([a, b]) => [a + .03, b - .06]), 'rgba(27,22,51,.18)', .17 * z, al); this.ligne(P, sombre(c, .2), .16 * z, al); this.ligne(P.map(([a, b]) => [a, b + .02 * z]), clair(c, .15), .09 * z, al); }); }
+});

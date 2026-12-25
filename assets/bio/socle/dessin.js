@@ -63,7 +63,7 @@ const OUTILS = {
 
   /* ---- the size of the picture. cadre(w, h) puts at least w x h units in the canvas ---- */
   regle(W, H, k = 1) { Object.assign(this, { W, H, k, v: W / H < 1.35 }); this.g.setTransform(k, 0, 0, k, 0, 0); },
-  cadre(w, h) { this.u = Math.min(this.W / w, this.H / h); this.ox = this.W / 2; this.oy = this.H / 2; this.base = { u: this.u, ox: this.ox, oy: this.oy }; this.min = this.v ? Math.min(13, this.W * 13 / 360) : this.u < 27 ? 10.8 : 13; },
+  cadre(w, h) { this.u = Math.min(this.W / w, this.H / h); this.ox = this.W / 2; this.oy = this.H / 2; this.repos = { u: this.u, ox: this.ox, oy: this.oy }; this.min = this.v ? Math.min(13, this.W * 13 / 360) : this.u < 27 ? 10.8 : 13; },
   /* the edges of the picture, in units: { l, r, h, b } (left, right, top, bottom) */
   get bords() { return { l: -this.ox / this.u, r: (this.W - this.ox) / this.u, h: this.oy / this.u, b: -(this.H - this.oy) / this.u }; },
   /* a small world of its own: f draws around (0,0), which lands on (x,y), z times larger. Can be nested */
