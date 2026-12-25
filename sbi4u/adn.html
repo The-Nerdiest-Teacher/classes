@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La réplication de l’ADN | SBI4U</title>
+<meta name="description" content="Avant de se diviser, une cellule ouvre la double hélice et copie chacun de ses brins.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/adn/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<meta property="og:title" content="La réplication de l’ADN | SBI4U">
+<meta property="og:description" content="Avant de se diviser, une cellule ouvre la double hélice et copie chacun de ses brins.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/helix.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/adn/texte.js" defer></script>
+<script src="../assets/bio/adn/dessin.js" defer></script>
+<script src="../assets/bio/adn/film.js" defer></script>
+<script src="../assets/bio/adn/lecteur.js" defer></script>
+<script src="../assets/bio/adn/activites.js" defer></script>
+<script src="../assets/bio/adn/suite.js" defer></script>
+</head>
+<body data-base="../" data-course="sbi4u" data-lesson="adn" data-world="helix">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="glycolyse.html">Glycolyse</a>
+<a href="chaine.html">Chaîne de transport d’électrons</a>
+<a href="adn.html" aria-current="page">Réplication de l’ADN</a>
+<a href="proteines.html">Synthèse des protéines</a>
+</nav>
+<a class="lang" href="../en/sbi4u/adn.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#E"><l-fr>Génétique moléculaire</l-fr><l-en>Molecular genetics</l-en></a></p>
+<h1><l-fr>La réplication de l’ADN</l-fr><l-en>DNA replication</l-en></h1>
+<p class="intro"><l-fr>Avant de se diviser, une cellule ouvre la double hélice et copie chacun de ses brins.</l-fr><l-en>Before it divides, a cell opens the double helix and copies each of its strands.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : la réplication de l’ADN" data-en="Animated lesson: DNA replication">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">La réplication de l’ADN</p></div>
+    <nav id="carte" class="carte" aria-label="Les dix étapes" data-en="The ten steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Animation de la réplication de l’ADN"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#cinqtrois"><l-fr>Rappel : 5′ et 3′</l-fr><l-en>Reminder: 5′ and 3′</l-en></a></li><li><a href="#etapesS"><l-fr>Les dix étapes</l-fr><l-en>The ten steps</l-en></a></li><li><a href="#chromosomesS"><l-fr>Et les chromosomes</l-fr><l-en>And the chromosomes</l-en></a></li><li><a href="#compareS"><l-fr>Bactérie ou humain</l-fr><l-en>Bacterium or human</l-en></a></li><li><a href="#transcriptionS"><l-fr>Réplication ou transcription</l-fr><l-en>Replication or transcription</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts" id="listeButs"></ul>
+</section>
+
+<section class="notes" id="cinqtrois">
+  <h2><l-fr>Rappel : l’ADN, 5′ et 3′</l-fr><l-en>Reminder: DNA, 5′ and 3′</l-en></h2>
+  <div class="rappel"><div id="brinS" class="figure" role="img" aria-label="Trois nucléotides attachés : phosphate, sucre et base, avec un bout 5′ à gauche et un bout 3′ à droite" data-en="Three linked nucleotides: phosphate, sugar and base, with a 5′ end on the left and a 3′ end on the right"></div>
+  <ul>
+    <li><l-fr><b>5′ et 3′</b> sont les numéros de deux carbones du sucre. Le signe ′ se lit « prime ».</l-fr><l-en><b>5′ and 3′</b> are the numbers of two carbons of the sugar. The sign ′ is read “prime”.</l-en></li>
+    <li><l-fr><b>Bout 5′</b> (ou extrémité 5′) : le carbone 5′ du dernier sucre porte un phosphate.</l-fr><l-en><b>5′ end</b>: carbon 5′ of the last sugar carries a phosphate.</l-en></li>
+    <li><l-fr><b>Bout 3′</b> (ou extrémité 3′) : le carbone 3′ du dernier sucre porte un groupe OH libre, aussi appelé hydroxyle. La polymérase y attache le prochain nucléotide.</l-fr><l-en><b>3′ end</b>: carbon 3′ of the last sugar carries a free OH group, also called a hydroxyl group. The polymerase attaches the next nucleotide there.</l-en></li>
+    <li><l-fr>Les deux brins sont <b>antiparallèles</b> : le bout 5′ de l’un est en face du bout 3′ de l’autre.</l-fr><l-en>The two strands are <b>antiparallel</b>: the 5′ end of one is across from the 3′ end of the other.</l-en></li>
+    <li><l-fr>Dans une paire, une base à deux cycles (A ou G, une <b>purine</b>) va avec une base à un cycle (T ou C, une <b>pyrimidine</b>). A et T sont reliées par 2 liaisons hydrogène, G et C par 3.</l-fr><l-en>In a pair, a base with two rings (A or G, a <b>purine</b>) goes with a base with one ring (T or C, a <b>pyrimidine</b>). A and T are joined by 2 hydrogen bonds, G and C by 3.</l-en></li>
+    <li><l-fr>Un ADN à deux brins contient donc autant de A que de T, et autant de G que de C : c’est la <b>règle de Chargaff</b>.</l-fr><l-en>So double-stranded DNA contains as much A as T, and as much G as C: this is <b>Chargaff’s rule</b>.</l-en></li>
+  </ul></div>
+  <button id="revoirBouts" class="revoir" type="button"><l-fr>Revoir l’explication</l-fr><l-en>Watch the explanation again</l-en></button>
+</section>
+
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les dix étapes en un coup d’œil</l-fr><l-en>The ten steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th><l-fr>Protéine</l-fr><l-en>Protein</l-en></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>À quoi ça sert</l-fr><l-en>What it is for</l-en></th><th><l-fr>Quel brin</l-fr><l-en>Which strand</l-en></th></tr></thead><tbody id="lignes"></tbody></table></div>
+  <p class="bilan"><l-fr><b>Bilan&nbsp;:</b> une molécule d’ADN en donne deux, identiques. Chacune a un ancien brin et un nouveau brin&nbsp;: la réplication est <span class="uni">semi-conservatrice</span>.</l-fr><l-en><b>In short:</b> one DNA molecule gives two identical ones. Each one has an old strand and a new strand: replication is <span class="uni">semi-conservative</span>.</l-en></p>
+</section>
+
+<section class="notes" id="chromosomesS">
+  <h2><l-fr>Et les chromosomes?</l-fr><l-en>And the chromosomes?</l-en></h2>
+  <p><l-fr>Avant la copie, un chromosome contient une seule molécule d’ADN. Après la copie, il en contient deux, attachées au <b>centromère</b>, la partie resserrée du chromosome. Ce sont les <b>chromatides sœurs</b>. On compte encore un seul chromosome, jusqu’à ce que la mitose les sépare.</l-fr><l-en>Before copying, a chromosome contains a single DNA molecule. After copying, it contains two, attached at the <b>centromere</b>, the narrow part of the chromosome. They are the <b>sister chromatids</b>. They still count as one chromosome, until mitosis separates them.</l-en></p>
+  <ol class="chromo" id="chromo"></ol>
+  <p class="truc"><l-fr><b>Truc :</b> pour compter les chromosomes, compte les centromères.</l-fr><l-en><b>Tip:</b> to count the chromosomes, count the centromeres.</l-en></p>
+</section>
+
+<section class="notes" id="compareS">
+  <h2><l-fr>Bactérie ou humain?</l-fr><l-en>Bacterium or human?</l-en></h2>
+  <p><l-fr>L’animation montre les enzymes des bactéries, comme les manuels. Chez nous, les étapes sont les mêmes, mais les acteurs et les chiffres changent.</l-fr><l-en>The animation shows the enzymes of bacteria, as textbooks do. In humans, the steps are the same, but the actors and the numbers change.</l-en></p>
+  <div class="defile"><table class="compare"><thead><tr><td></td><th scope="col" class="a"><l-fr>Bactérie (<i>E.&nbsp;coli</i>)</l-fr><l-en>Bacterium (<i>E.&nbsp;coli</i>)</l-en></th><th scope="col" class="m"><l-fr>Humain</l-fr><l-en>Human</l-en></th></tr></thead><tbody>
+    <tr><th scope="row">Chromosomes</th><td><l-fr>un seul, en cercle</l-fr><l-en>only one, a circle</l-en></td><td><l-fr>46, avec des bouts</l-fr><l-en>46, with ends</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Où</l-fr><l-en>Where</l-en></th><td><l-fr>dans le cytoplasme (pas de noyau)</l-fr><l-en>in the cytoplasm (no nucleus)</l-en></td><td><l-fr>dans le noyau, pendant la phase S</l-fr><l-en>in the nucleus, during S phase</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Origines</l-fr><l-en>Origins</l-en></th><td><l-fr>une seule</l-fr><l-en>only one</l-en></td><td><l-fr>des dizaines de milliers</l-fr><l-en>tens of thousands</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Vitesse d’une fourche</l-fr><l-en>Speed of a fork</l-en></th><td><l-fr>environ 1 000 nucléotides par seconde</l-fr><l-en>about 1 000 nucleotides per second</l-en></td><td><l-fr>environ 50 nucléotides par seconde</l-fr><l-en>about 50 nucleotides per second</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Durée</l-fr><l-en>Time</l-en></th><td><l-fr>environ 40 minutes</l-fr><l-en>about 40 minutes</l-en></td><td><l-fr>environ 8 heures</l-fr><l-en>about 8 hours</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Copie</l-fr><l-en>Copying</l-en></th><td><l-fr>polymérase III</l-fr><l-en>polymerase III</l-en></td><td><l-fr>polymérase ε (epsilon) sur le brin directeur, polymérase δ (delta) sur le brin discontinu</l-fr><l-en>polymerase ε (epsilon) on the leading strand, polymerase δ (delta) on the lagging strand</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Fragments d’Okazaki</l-fr><l-en>Okazaki fragments</l-en></th><td><l-fr>de 1 000 à 2 000 nucléotides</l-fr><l-en>1 000 to 2 000 nucleotides</l-en></td><td><l-fr>de 100 à 200 nucléotides</l-fr><l-en>100 to 200 nucleotides</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Amorces enlevées par</l-fr><l-en>Primers removed by</l-en></th><td><l-fr>la polymérase I</l-fr><l-en>polymerase I</l-en></td><td><l-fr>d’autres enzymes (RNase H, FEN1)</l-fr><l-en>other enzymes (RNase H, FEN1)</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Bouts des chromosomes</l-fr><l-en>Ends of chromosomes</l-en></th><td><l-fr>aucun, donc pas de télomérase</l-fr><l-en>none, so no telomerase</l-en></td><td><l-fr>télomères, et télomérase dans certaines cellules</l-fr><l-en>telomeres, and telomerase in some cells</l-en></td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="notes" id="transcriptionS">
+  <h2><l-fr>Réplication ou transcription?</l-fr><l-en>Replication or transcription?</l-en></h2>
+  <p><l-fr>On les confond souvent, parce que les deux lisent un brin d’ADN. La <b>transcription</b> fabrique un ARN : c’est la première étape pour faire une protéine.</l-fr><l-en>They are often mixed up, because both read a strand of DNA. <b>Transcription</b> makes an RNA: it is the first step in making a protein.</l-en></p>
+  <div class="defile"><table class="compare"><thead><tr><td></td><th scope="col" class="a"><l-fr>Réplication</l-fr><l-en>Replication</l-en></th><th scope="col" class="m">Transcription</th></tr></thead><tbody>
+    <tr><th scope="row"><l-fr>But</l-fr><l-en>Purpose</l-en></th><td><l-fr>copier l’ADN avant que la cellule se divise</l-fr><l-en>copy the DNA before the cell divides</l-en></td><td><l-fr>fabriquer un ARN à partir d’un gène</l-fr><l-en>make an RNA from a gene</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Quand</l-fr><l-en>When</l-en></th><td><l-fr>une seule fois avant chaque division</l-fr><l-en>only once before each division</l-en></td><td><l-fr>chaque fois que la cellule a besoin du gène</l-fr><l-en>each time the cell needs the gene</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Partie lue</l-fr><l-en>Part that is read</l-en></th><td><l-fr>tout l’ADN, sur les deux brins</l-fr><l-en>all of the DNA, on both strands</l-en></td><td><l-fr>un gène, parfois quelques-uns, sur un seul brin</l-fr><l-en>one gene, sometimes a few, on one strand only</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Enzyme</l-fr><l-en>Enzyme</l-en></th><td><l-fr>ADN polymérase</l-fr><l-en>DNA polymerase</l-en></td><td><l-fr>ARN polymérase</l-fr><l-en>RNA polymerase</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Amorce</l-fr><l-en>Primer</l-en></th><td><l-fr>nécessaire</l-fr><l-en>needed</l-en></td><td><l-fr>pas nécessaire</l-fr><l-en>not needed</l-en></td></tr>
+    <tr><th scope="row"><l-fr>En face d’un&nbsp;A</l-fr><l-en>Across from an&nbsp;A</l-en></th><td><l-fr>un T</l-fr><l-en>a T</l-en></td><td><l-fr>un U</l-fr><l-en>a U</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Résultat</l-fr><l-en>Result</l-en></th><td><l-fr>deux molécules d’ADN à deux brins</l-fr><l-en>two double-stranded DNA molecules</l-en></td><td><l-fr>un ARN à un seul brin, qui se détache de l’ADN</l-fr><l-en>a single-stranded RNA, which comes off the DNA</l-en></td></tr>
+  </tbody></table></div>
+  <p class="truc"><l-fr><b>Point commun :</b> les deux lisent le modèle de 3′ vers 5′, et le nouveau brin s’allonge de 5′ vers 3′.</l-fr><l-en><b>In common:</b> both read the template from 3′ to 5′, and the new strand grows from 5′ to 3′.</l-en></p>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#legendeS"><l-fr>1. Nomme les parties</l-fr><l-en>1. Name the parts</l-en></a></li><li><a href="#ordreS"><l-fr>2. Remets en ordre</l-fr><l-en>2. Put in order</l-en></a></li><li><a href="#atelierS"><l-fr>3. Enlève une protéine</l-fr><l-en>3. Remove a protein</l-en></a></li><li><a href="#copierS"><l-fr>4. Copie un brin</l-fr><l-en>4. Copy a strand</l-en></a></li><li><a href="#tubesS"><l-fr>5. L’expérience de 1958</l-fr><l-en>5. The 1958 experiment</l-en></a></li><li><a href="#repareS"><l-fr>6. Répare l’ADN</l-fr><l-en>6. Repair the DNA</l-en></a></li><li><a href="#pieges"><l-fr>Vrai ou faux</l-fr><l-en>True or false</l-en></a></li><li><a href="#fin">Questions</a></li><li><a href="#ecritS"><l-fr>Réponses écrites</l-fr><l-en>Written answers</l-en></a></li><li><a href="#cartesS"><l-fr>Cartes</l-fr><l-en>Cards</l-en></a></li></ul>
+<p class="fiche"><l-fr><a href="../assets/bio/sheets/adn-fr.pdf">Imprimer la fiche à remplir</a> (PDF, 4 pages)</l-fr><l-en><a href="../assets/bio/sheets/adn-en.pdf">Print the worksheet</a> (PDF, 4 pages)</l-en></p>
+
+<section class="notes" id="legendeS">
+  <h2><l-fr>Activité 1 : nomme les parties de la fourche</l-fr><l-en>Activity 1: name the parts of the fork</l-en></h2>
+  <p><l-fr>Un numéro s’allume. Choisis son nom.</l-fr><l-en>A number lights up. Choose its name.</l-en></p>
+  <div class="cadre" id="cadre" tabindex="0" role="region" aria-label="La fourche à nommer" data-en="The fork to name"><div class="schema"><canvas id="schema" role="img" aria-label="Fourche de réplication avec douze numéros" data-en="Replication fork with twelve numbers"></canvas><div id="numeros"></div></div></div>
+  <p id="verdict" class="effet" role="status"></p>
+  <div id="noms" class="enzymes noms"></div>
+</section>
+
+<section class="notes" id="ordreS">
+  <h2><l-fr>Activité 2 : remets les étapes dans l’ordre</l-fr><l-en>Activity 2: put the steps in order</l-en></h2>
+  <p><l-fr>Suis un seul morceau du brin discontinu, du début à la fin. Touche les étapes dans l’ordre.</l-fr><l-en>Follow a single piece of the lagging strand, from start to finish. Tap the steps in order.</l-en></p>
+  <div class="ordre"><ol id="places"></ol><p id="ordreDit" class="effet" role="status"></p><div id="restes" class="restes"></div></div>
+</section>
+
+<section class="notes" id="atelierS">
+  <h2><l-fr>Activité 3&nbsp;: enlève une protéine</l-fr><l-en>Activity 3: remove a protein</l-en></h2>
+  <p><l-fr>Que devient la fourche quand il manque une protéine? Choisis-en une et regarde. Ensuite, passe à l’enquête&nbsp;: une protéine a disparu, trouve laquelle. Toutes sont des enzymes, sauf les protéines fixatrices : elles tiennent les brins, sans faire de réaction.</l-fr><l-en>What happens to the fork when a protein is missing? Choose one and watch. Then try the investigation: a protein has gone missing, find out which one. They are all enzymes, except the single-strand binding proteins: these hold the strands, without carrying out a reaction.</l-en></p>
+  <div class="outils"><label><input type="radio" name="mode" value="explorer" checked><span><l-fr>Explorer</l-fr><l-en>Explore</l-en></span></label><label><input type="radio" name="mode" value="enquete"><span><l-fr>Enquête</l-fr><l-en>Investigation</l-en></span></label><span id="indice" class="indice"></span></div>
+  <canvas id="atelier" class="atelier" role="img" aria-label="Fourche de réplication" data-en="Replication fork"></canvas>
+  <div id="enzymes" class="enzymes"></div>
+  <p id="effet" class="effet" role="status"></p>
+</section>
+
+<section class="notes" id="copierS">
+  <h2><l-fr>Activité 4&nbsp;: copie un brin</l-fr><l-en>Activity 4: copy a strand</l-en></h2>
+  <p><l-fr>Tu es l’ADN polymérase. Voici un ancien brin&nbsp;: construis le nouveau.</l-fr><l-en>You are DNA polymerase. Here is an old strand: build the new one.</l-en></p>
+  <div id="copier" class="jeu"></div>
+</section>
+
+<section class="notes" id="tubesS">
+  <h2><l-fr>Activité 5&nbsp;: refais l’expérience de 1958</l-fr><l-en>Activity 5: redo the 1958 experiment</l-en></h2>
+  <p><l-fr>Des bactéries à l’ADN lourd (<sup>15</sup>N) passent dans l’azote léger (<sup>14</sup>N). Avant chaque clic, prédis où seront les bandes.</l-fr><l-en>Bacteria with heavy DNA (<sup>15</sup>N) are moved to light nitrogen (<sup>14</sup>N). Before each click, predict where the bands will be.</l-en></p>
+  <div class="outils" id="copies" role="group" aria-label="Nombre de copies" data-en="Number of rounds of copying"></div>
+  <canvas id="tubes" class="tubes" role="img" aria-label="Trois tubes, un pour chaque modèle" data-en="Three tubes, one for each model"></canvas>
+  <p id="compte" class="effet" role="status"></p>
+</section>
+
+<section class="notes" id="repareS">
+  <h2><l-fr>Activité 6 : trouve l’erreur et répare-la</l-fr><l-en>Activity 6: find the mistake and repair it</l-en></h2>
+  <p><l-fr>Cet ADN a un problème. Trouve-le, puis choisis la bonne réparation. Il y a trois sortes de cas.</l-fr><l-en>This DNA has a problem. Find it, then choose the right repair. There are three kinds of cases.</l-en></p>
+  <div id="repare" class="jeu"></div>
+</section>
+
+<section class="notes" id="pieges">
+  <h2><l-fr>Pièges fréquents : vrai ou faux?</l-fr><l-en>Common mistakes: true or false?</l-en></h2>
+  <div id="vf" class="vf"></div>
+</section>
+
+<section class="notes" id="fin">
+  <h2><l-fr>Vérifie ce que tu as compris</l-fr><l-en>Check what you have understood</l-en></h2>
+  <p id="serie" class="petit serie"></p>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+
+<section class="notes" id="ecritS">
+  <h2><l-fr>Réponses écrites</l-fr><l-en>Written answers</l-en></h2>
+  <p><l-fr>Réponds d’abord sur une feuille, avec tes mots. Compare ensuite avec la réponse proposée.</l-fr><l-en>First answer on paper, in your own words. Then compare with the suggested answer.</l-en></p>
+  <div class="ecrit" id="ecrit"></div>
+</section>
+
+<section class="notes" id="cartesS">
+  <h2><l-fr>Cartes pour réviser les mots</l-fr><l-en>Cards to review the words</l-en></h2>
+  <p><l-fr>Dis la définition à voix haute, puis retourne la carte. Les cartes à revoir reviennent plus tard.</l-fr><l-en>Say the definition out loud, then turn the card over. The cards to review come back later.</l-en></p>
+  <div id="cartes" class="cartes"></div>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#vie"><l-fr>Dans la vraie vie</l-fr><l-en>In real life</l-en></a></li><li><a href="#histoire"><l-fr>L’histoire</l-fr><l-en>The history</l-en></a></li><li><a href="#mots"><l-fr>Les mots</l-fr><l-en>The words</l-en></a></li><li><a href="#simplifie"><l-fr>Simplifications et sources</l-fr><l-en>Simplifications and sources</l-en></a></li><li><a href="#texteS"><l-fr>Tout le texte</l-fr><l-en>The full text</l-en></a></li></ul>
+
+<section class="notes" id="vie">
+  <h2><l-fr>Dans la vraie vie</l-fr><l-en>In real life</l-en></h2>
+  <div class="vies" id="vies"></div>
+</section>
+
+<section class="notes" id="histoire">
+  <h2><l-fr>Comment on l’a découvert</l-fr><l-en>How it was discovered</l-en></h2>
+  <p><l-fr>La feuille d’érable montre un lien avec le Canada.</l-fr><l-en>The maple leaf shows a link with Canada.</l-en></p>
+  <ol class="histoire" id="dates"></ol>
+</section>
+
+<section class="notes" id="mots">
+  <h2><l-fr>Les mots de la leçon, en français et en anglais</l-fr><l-en>The words of the lesson, in English and in French</l-en></h2>
+  <dl class="lexique fr" id="lexique-fr"></dl><dl class="lexique en" id="lexique-en"></dl>
+  <h2 class="noms_"><l-fr>D’où viennent les noms?</l-fr><l-en>Where do the names come from?</l-en></h2>
+  <ul class="colonnes">
+    <li><l-fr>La fin <b>-ase</b> veut dire «&nbsp;enzyme&nbsp;»&nbsp;: hélicase, ligase, primase, polymérase.</l-fr><l-en>The ending <b>-ase</b> means “enzyme”: helicase, ligase, primase, polymerase.</l-en></li>
+    <li><l-fr><b>Ligase</b>&nbsp;: du latin <i>ligare</i>, lier. <b>Gyrase</b>&nbsp;: du grec <i>gyros</i>, cercle, tour.</l-fr><l-en><b>Ligase</b>: from Latin <i>ligare</i>, to tie. <b>Gyrase</b>: from Greek <i>gyros</i>, circle, turn.</l-en></li>
+    <li><l-fr><b>Primase</b>&nbsp;: de <i>primer</i>, «&nbsp;amorce&nbsp;» en anglais. <b>Polymérase</b>&nbsp;: elle fait un polymère, une longue chaîne de petites pièces.</l-fr><l-en><b>Primase</b>: it makes a primer. <b>Polymerase</b>: it makes a polymer, a long chain of small units.</l-en></li>
+    <li><l-fr><b>Polymérases I, II et III</b>&nbsp;: les numéros suivent l’ordre de leur découverte. La polymérase II sert surtout à réparer l’ADN.</l-fr><l-en><b>Polymerases I, II and III</b>: the numbers follow the order in which they were discovered. Polymerase II is mostly used to repair DNA.</l-en></li>
+    <li><l-fr><b>SSB</b>&nbsp;: <i>single-strand binding proteins</i>, protéines qui se fixent à un seul brin.</l-fr><l-en><b>SSB</b>: single-strand binding proteins.</l-en></li>
+    <li><l-fr><b>Fragments d’Okazaki</b>&nbsp;: Reiji et Tsuneko Okazaki, au Japon, les ont découverts dans les années 1960.</l-fr><l-en><b>Okazaki fragments</b>: Reiji and Tsuneko Okazaki, in Japan, discovered them in the 1960s.</l-en></li>
+    <li><l-fr><b>Exonucléase</b>&nbsp;: du grec <i>exo</i>, dehors. Elle enlève les nucléotides en partant du bout d’un brin.</l-fr><l-en><b>Exonuclease</b>: from Greek <i>exo</i>, outside. It removes nucleotides starting from the end of a strand.</l-en></li>
+    <li><l-fr><b>Chromosome</b>&nbsp;: du grec <i>chroma</i>, couleur, et <i>soma</i>, corps. On les a vus au microscope grâce à des colorants.</l-fr><l-en><b>Chromosome</b>: from Greek <i>chroma</i>, colour, and <i>soma</i>, body. They were seen under the microscope thanks to dyes.</l-en></li>
+    <li><l-fr><b>Télomère</b>&nbsp;: du grec <i>telos</i>, fin, et <i>meros</i>, partie.</l-fr><l-en><b>Telomere</b>: from Greek <i>telos</i>, end, and <i>meros</i>, part.</l-en></li>
+  </ul>
+</section>
+
+<section class="notes deux" id="simplifie">
+  <div><h2><l-fr>Ce que l’animation simplifie</l-fr><l-en>What the animation simplifies</l-en></h2>
+  <ul class="fr">
+    <li>Les amorces et les fragments sont très raccourcis. En réalité, une amorce compte environ 10 nucléotides.</li>
+    <li>La forme et la taille des enzymes sont simplifiées. Les couleurs aident seulement à les reconnaître.</li>
+    <li>À chaque fourche, les polymérases des deux brins travaillent ensemble, dans une seule grande machine. Ici, elles sont séparées pour qu’on les voie bien.</li>
+    <li>Une pince en forme d’anneau tient la polymérase sur le brin. Elle n’est pas montrée.</li>
+    <li>Une seule amorce suffit au brin directeur de chaque côté de la bulle. Elle est remplacée, elle aussi, à la fin.</li>
+    <li>La gyrase est une topoisomérase. Chez l’humain, d’autres topoisomérases font ce travail.</li>
+    <li>Le chromosome de presque toutes les bactéries est un cercle. Quelques espèces ont un chromosome avec des bouts.</li>
+    <li>Toutes les origines ne commencent pas au même moment&nbsp;: certaines s’ouvrent au début de la phase S, d’autres plus tard.</li>
+    <li>Après la télomérase, une polymérase copie aussi le brin d’en face, à partir d’une nouvelle amorce. Il reste toujours un petit bout à un seul brin.</li>
+    <li>Les morceaux enlevés pendant une réparation sont plus longs que sur l’image&nbsp;: environ 12 nucléotides chez les bactéries et 30 chez l’humain pour l’excision, des centaines pour un mésappariement.</li>
+  </ul>
+  <ul class="en">
+    <li>The primers and the fragments are much shorter than in reality. A real primer has about 10 nucleotides.</li>
+    <li>The shape and size of the enzymes are simplified. The colours only help you recognize them.</li>
+    <li>At each fork, the polymerases of the two strands work together, in one large machine. Here they are kept apart so that you can see them clearly.</li>
+    <li>A ring-shaped clamp holds the polymerase on the strand. It is not shown.</li>
+    <li>One primer is enough for the leading strand on each side of the bubble. It is also replaced, at the end.</li>
+    <li>Gyrase is a topoisomerase. In humans, other topoisomerases do this job.</li>
+    <li>The chromosome of almost all bacteria is a circle. A few species have a chromosome with ends.</li>
+    <li>Not all the origins start at the same time: some open at the beginning of S phase, others later.</li>
+    <li>After telomerase, a polymerase also copies the opposite strand, starting from a new primer. A short single-stranded end always remains.</li>
+    <li>The pieces removed during a repair are longer than in the picture: about 12 nucleotides in bacteria and 30 in humans for excision, hundreds for a mismatch.</li>
+  </ul></div>
+  <div><h2><l-fr>Le code de couleurs</l-fr><l-en>The colour code</l-en></h2>
+  <ul class="code">
+    <li><b style="background:#3550c8"></b><span><l-fr>Bleu&nbsp;: ancien brin (ou lourd)</l-fr><l-en>Blue: old strand (or heavy)</l-en></span></li>
+    <li><b style="background:#ff8a1f"></b><span><l-fr>Orange&nbsp;: nouveau brin (ou léger)</l-fr><l-en>Orange: new strand (or light)</l-en></span></li>
+    <li><b style="background:#e0308c"></b><span><l-fr>Rose&nbsp;: ARN</l-fr><l-en>Pink: RNA</l-en></span></li>
+    <li><b style="background:#f2b21d"></b><span><l-fr>Doré&nbsp;: télomères</l-fr><l-en>Gold: telomeres</l-en></span></li>
+    <li><b style="background:#3dbb84"></b><span>A, <l-fr>adénine</l-fr><l-en>adenine</l-en></span></li>
+    <li><b style="background:#ff7566"></b><span>T, thymine</span></li>
+    <li><b style="background:#ffc638"></b><span>G, guanine</span></li>
+    <li><b style="background:#4facf7"></b><span>C, cytosine</span></li>
+    <li><b style="background:#b48df5"></b><span>U, <l-fr>uracile (dans l’ARN seulement)</l-fr><l-en>uracil (in RNA only)</l-en></span></li>
+  </ul>
+  <p class="petit"><l-fr>Les petites flèches blanches sur les brins vont de 5′ vers 3′.</l-fr><l-en>The small white arrows on the strands go from 5′ to 3′.</l-en></p>
+  <h2 class="src">Sources</h2>
+  <ul class="sources">
+    <li><a href="https://openstax.org/books/biology-2e/pages/14-3-basics-of-dna-replication" lang="en">OpenStax, Biology 2<sup>e</sup>, 14.3 to 14.6</a></li>
+    <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK26850/" lang="en">Alberts et al., Molecular Biology of the Cell: DNA Replication Mechanisms</a></li>
+    <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK26879/" lang="en">Alberts et al., Molecular Biology of the Cell: DNA Repair</a></li>
+    <li><a href="https://ecampusontario.pressbooks.pub/biocell/"><l-fr>eCampusOntario, Biologie cellulaire, chapitre 14 (en français)</l-fr><l-en>eCampusOntario, Biologie cellulaire, chapter 14 (in French)</l-en></a></li>
+    <li><a href="https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"><l-fr>OpenStax, Biology 2<sup>e</sup>, 10.2 (chromatides sœurs)</l-fr><l-en>OpenStax, Biology 2<sup>e</sup>, 10.2 (sister chromatids)</l-en></a>, <a href="https://openstax.org/books/microbiology/pages/11-3-rna-transcription"><l-fr>OpenStax, Microbiology, 11.3 (transcription)</l-fr><l-en>OpenStax, Microbiology, 11.3 (transcription)</l-en></a></li>
+    <li><a href="https://embryo.asu.edu/pages/meselson-stahl-experiment-1957-1958-matthew-meselson-and-franklin-stahl" lang="en">Embryo Project, The Meselson-Stahl Experiment</a></li>
+    <li><l-fr>Vraie vie</l-fr><l-en>Real life</l-en><l-fr> : </l-fr><l-en>: </l-en><a href="https://www.ncbi.nlm.nih.gov/books/NBK535454/"><l-fr>ciprofloxacine</l-fr><l-en>ciprofloxacin</l-en></a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7730664">gyrase</a>, <a href="https://www.genome.gov/about-genomics/fact-sheets/Polymerase-Chain-Reaction-Fact-Sheet">PCR</a>, <a href="https://medlineplus.gov/genetics/condition/xeroderma-pigmentosum">xeroderma pigmentosum</a>, <a href="https://medlineplus.gov/genetics/condition/lynch-syndrome"><l-fr>syndrome de Lynch</l-fr><l-en>Lynch syndrome</l-en></a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4805692"><l-fr>télomérase et cancer</l-fr><l-en>telomerase and cancer</l-en></a>, <a href="https://www.aacr.org/patients-caregivers/progress-against-cancer/imetelstat-approved-for-certain-myelodysplastic-syndromes/"><l-fr>imételstat</l-fr><l-en>imetelstat</l-en></a></li>
+    <li><l-fr>Histoire</l-fr><l-en>History</l-en><l-fr> : </l-fr><l-en>: </l-en><a href="https://openstax.org/books/biology-2e/pages/14-1-historical-basis-of-modern-understanding">1928, 1952</a>, <a href="https://profiles.nlm.nih.gov/spotlight/cc/feature/biographical">Avery</a>, <a href="https://www.nature.com/scitable/topicpage/discovery-of-dna-structure-and-function-watson-397/">Chargaff</a>, <a href="https://www.genome.gov/25520255/online-education-kit-1953-dna-double-helix">1953</a>, <a href="https://www.genome.gov/25520256/online-education-kit-1955-dna-copying-enzyme">1955</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5489436">Okazaki</a>, <a href="https://www.nobelprize.org/prizes/medicine/2009/press-release/">Nobel 2009</a>, <a href="https://link.springer.com/article/10.1038/345458a0">Harley, Futcher, Greider</a>, <a href="https://www.nobelprize.org/prizes/chemistry/2015/press-release/">Nobel 2015</a></li>
+  </ul>
+  <p class="petit"><l-fr>La voix est une voix de synthèse (Supertonic 3).</l-fr><l-en>The voice is a synthetic voice (Supertonic 3).</l-en></p></div>
+</section>
+
+<section class="notes" id="texteS">
+  <h2><l-fr>Tout le texte de la leçon</l-fr><l-en>The full text of the lesson</l-en></h2>
+  <details class="prof texte"><summary><l-fr>Lire les 64 phrases</l-fr><l-en>Read the 64 sentences</l-en></summary><div id="texte"></div></details>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI4U : A2.2, E1.1, E1.5, E2.1, E2.4</l-fr><l-en>SBI4U curriculum (codes of the French document): A2.2, E1.1, E1.5, E2.1, E2.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="chaine.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La chaîne de transport d’électrons</l-fr><l-en>The electron transport chain</l-en></a>
+<a rel="next" href="proteines.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>La synthèse des protéines</l-fr><l-en>Protein synthesis</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biologie, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sbi4u/adn.html" data-title="DNA replication | SBI4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="glycolyse.html">Glycolysis</a>
+<a data-to="chaine.html">Electron transport chain</a>
+<a data-to="adn.html" aria-current="page">DNA replication</a>
+<a data-to="proteines.html">Protein synthesis</a>
+</nav>
+<a class="lang" data-to="../../sbi4u/adn.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biology, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+</template>
+</body>
+</html>

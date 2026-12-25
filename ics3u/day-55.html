@@ -3,20 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 55 : Un jeu de raquettes, partie 2 : les collisions et le pointage</title>
-<meta name="description" content="Jour 55 : Un jeu de raquettes, partie 2 : les collisions et le pointage">
+<title>Jour 55 : Un jeu de raquettes, partie 2 : les collisions et le pointage | ICS3U</title>
+<meta name="description" content="La balle traverse encore les raquettes. On lui apprend à rebondir, puis on compte les points.">
 <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
 <script src="../assets/python.js" defer></script>
+<meta property="og:title" content="Jour 55 : Un jeu de raquettes, partie 2 : les collisions et le pointage | ICS3U">
+<meta property="og:description" content="La balle traverse encore les raquettes. On lui apprend à rebondir, puis on compte les points.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/arcade.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
 </head>
 <body data-base="../" data-day="55" data-world="arcade">
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="bar"><div class="wrap">
-<a class="name" href="../index.html">Études informatiques</a>
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">ICS3U</a></p>
 <button type="button" popovertarget="menu">Menu</button>
-<nav id="menu" popover>
+<nav id="menu" aria-label="Menu du cours" popover>
 <a href="index.html">Horaire</a>
 <a href="assignments.html">Travaux</a>
 <a href="reference.html">Aide-mémoire Python</a>
@@ -29,13 +34,54 @@
 <main class="wrap" id="main">
 <header class="title">
 <p class="where">Jour 55, <a href="index.html#unit-5">unité 5 : Objets et jeux</a></p>
-<h1>Un jeu de raquettes, partie 2 : les collisions et le pointage</h1>
+<h1 class="long">Un jeu de raquettes, partie 2 : les collisions et le pointage</h1>
 <img class="art" src="../assets/img/art-arcade.svg" width="1200" height="120" alt="" style="view-transition-name:unit-5">
+<nav class="strip" aria-label="Les jours de l'unité 5"><ol>
+<li><a href="day-46.html" title="Le passage à PyCharm : la machine du casse-croûte de l&#x27;arcade">46</a></li>
+<li><a href="day-47.html" title="Les objets, et ta première tortue">47</a></li>
+<li><a href="day-48.html" title="De l&#x27;art d&#x27;arcade : les couleurs et les coordonnées">48</a></li>
+<li><a href="day-49.html" title="Écrire tes propres classes">49</a></li>
+<li><a href="day-50.html" title="Une machine à quiz avec des classes">50</a></li>
+<li><a href="day-51.html" title="Les événements : dessiner avec le clavier, et une course de tortues">51</a></li>
+<li><a href="day-52.html" title="Un jeu de serpent, partie 1 : un corps qui avance">52</a></li>
+<li><a href="day-53.html" title="Un jeu de serpent, partie 2 : l&#x27;héritage, la nourriture et les collisions">53</a></li>
+<li><a href="day-54.html" title="Un jeu de raquettes, partie 1 : les raquettes et la balle">54</a></li>
+<li><a href="day-55.html" title="Un jeu de raquettes, partie 2 : les collisions et le pointage" aria-current="page">55</a></li>
+<li><a href="day-56.html" title="Le jeu de la traversée : un projet de synthèse">56</a></li>
+<li><a href="day-57.html" title="Période de travail : travail 6, un jeu d&#x27;arcade">57</a></li>
+<li><a href="day-58.html" title="Période de travail : finition et séance d&#x27;essai">58</a></li>
+<li><a href="day-59.html" title="Test de l&#x27;unité 5 : les objets et les jeux">59</a></li>
+</ol></nav>
 </header>
 
 <div class="lesson">
+<aside>
+<details class="when">
+<summary>Les 75 minutes d’aujourd’hui</summary>
+<ol class="plan">
+<li><b>10 min</b> Mise en train</li>
+<li><b>15 min</b> Leçon</li>
+<li><b>45 min</b> Construction</li>
+<li><b>5 min</b> Billet de sortie</li>
+</ol>
+</details>
+<details class="toc">
+<summary>Dans cette leçon</summary>
+<ol>
+<li><a href="#mise-en-train">Mise en train</a></li>
+<li><a href="#frapper-une-raquette">Frapper une raquette</a></li>
+<li><a href="#rater-la-balle">Rater la balle</a></li>
+<li><a href="#le-pointage">Le pointage</a></li>
+<li><a href="#la-vitesse">La vitesse</a></li>
+<li><a href="#pour-aller-plus-loin">Pour aller plus loin</a></li>
+<li><a href="#billet-de-sortie">Billet de sortie</a></li>
+<li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
+<li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
+</ol>
+</details>
+</aside>
 <article>
-<p class="lore">La balle traverse encore les raquettes. On lui apprend à rebondir, puis on compte les points jusqu'à 11.</p>
+<p class="lore">La balle traverse encore les raquettes. On lui apprend à rebondir, puis on compte les points.</p>
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
@@ -44,10 +90,9 @@
 <li>Terminer un jeu pour deux personnes</li>
 </ul>
 </section>
-
-<h2>Mise en train</h2>
-<p>Fais un croquis de la raquette de droite à (350, 0). Elle mesure 100 de haut. La balle est à (330, 45). À quelle distance est-elle du centre de la raquette? La touche-t-elle? <code>distance()</code> mesure jusqu'au <strong>centre</strong>, alors elle ne suffit pas à elle seule.</p>
-<h2>Frapper une raquette</h2>
+<h2 id="mise-en-train">Mise en train</h2>
+<p>Fais un croquis de la raquette de droite à (350, 0). Elle mesure 100 de haut. La balle est à (330, 45). À quelle distance est-elle du centre de la raquette? La touche-t-elle? <code>distance()</code> mesure jusqu’au <strong>centre</strong>, alors elle ne suffit pas à elle seule.</p>
+<h2 id="frapper-une-raquette">Frapper une raquette</h2>
 <p>Combine deux conditions : la balle est près du centre de la raquette <strong>et</strong> assez loin sur le côté.</p>
 <pre class="py">if balle.distance(raquette_droite) &lt; 60 and balle.xcor() &gt; 325:
     balle.rebond_x()
@@ -55,34 +100,34 @@
 <p>Ajoute toi-même le côté gauche. Attention aux signes.</p>
 <div class="note">
 <p><strong>La balle collante</strong></p>
-<p>Parfois, la balle reste collée à une raquette et tremble. Pourquoi? Après le rebond, l'image suivante la trouve encore tout près, alors elle rebondit de nouveau, dans un sens puis dans l'autre. La solution : faire rebondir la balle seulement quand elle se dirige <strong>vers</strong> cette raquette, avec <code>and balle.pas_x &gt; 0</code>.</p>
+<p>Parfois, la balle reste collée à une raquette et tremble. Pourquoi? Après le rebond, l’image suivante la trouve encore tout près, alors elle rebondit de nouveau, dans un sens puis dans l’autre. La solution : faire rebondir la balle seulement quand elle se dirige <strong>vers</strong> cette raquette, avec <code>and balle.pas_x &gt; 0</code>.</p>
 </div>
-<h2>Rater la balle</h2>
-<p>Si <code>balle.xcor()</code> dépasse 390, le côté gauche marque un point. Sous -390, c'est le côté droit. Ensuite, la balle revient au centre et part vers le côté qui vient de marquer.</p>
+<h2 id="rater-la-balle">Rater la balle</h2>
+<p>Si <code>balle.xcor()</code> dépasse 390, le côté gauche marque un point. Sous -390, c’est le côté droit. Ensuite, la balle revient au centre et part vers le côté qui vient de marquer.</p>
 <p>Écris <code>recentrer()</code> dans <code>Balle</code> : elle va à (0, 0), reprend sa vitesse de départ, et appelle <code>rebond_x()</code>.</p>
-<h2>Le pointage</h2>
+<h2 id="le-pointage">Le pointage</h2>
 <p>Écris une classe <code>TableauPointage</code>. Elle ressemble à celle de Pixel Python, mais avec deux pointages. Quelles lignes peux-tu réutiliser?</p>
-<h2>La vitesse</h2>
+<h2 id="la-vitesse">La vitesse</h2>
 <p>Rends le jeu plus difficile : à chaque coup de raquette, la balle va un peu plus vite. Garde un attribut <code>pause</code> qui commence à 0.03, et multiplie-le par 0.9 à chaque coup. Dans la boucle principale, utilise <code>time.sleep(balle.pause)</code>. Remets-le à sa valeur de départ quand la balle est ratée.</p>
 <figure>
 <img src="../assets/img/rally.png" alt="Neon Rally : une raquette cyan et une raquette magenta, une balle jaune et le pointage de 1 à 0" width="480">
 <figcaption>Deux classes que tu as écrites, et une que tu as réutilisée</figcaption>
 </figure>
 
-<h2>Pour aller plus loin</h2>
+<h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>
 <ul>
 <li>Le premier côté à 7 points gagne, avec un message.</li>
-<li>L'angle du rebond dépend de l'endroit où la balle frappe la raquette.</li>
-<li><strong>Contre l'ordinateur.</strong> La raquette de gauche suit la balle. Comment fais-tu pour qu'on puisse la battre?</li>
+<li>L’angle du rebond dépend de l’endroit où la balle frappe la raquette.</li>
+<li><strong>Contre l’ordinateur.</strong> La raquette de gauche suit la balle. Comment fais-tu pour qu’on puisse la battre?</li>
 </ul>
-<h2>Billet de sortie</h2>
+<h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>Deux images avant un contact, la balle est à x = 318 et avance de 5. Écris x pour chacune des quatre images suivantes. À quelle image la balle rebondit-elle?</p>
 <details>
 <summary>Tu fais passer le pas de la balle de 5 à 40, et elle traverse la raquette. Pourquoi?</summary>
 <p>Le programme vérifie une seule fois par image. Avec de grands pas, la balle peut être devant la raquette à une image et derrière à la suivante, alors aucune vérification ne la trouve tout près.</p>
 </details>
 <section class="handin">
-<h2>À remettre aujourd'hui</h2>
+<h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
 <p>Ton jeu de raquettes terminé : les quatre fichiers.</p>
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-55"># Jour 55 : Un jeu de raquettes, partie 2 : les collisions et le pointage
 # Nom : 
@@ -91,35 +136,24 @@
 <p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
 </section>
 <section class="new">
-<h2>Nouveau aujourd'hui</h2>
+<h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>
 <dl>
-<div><dt>détection de collision</dt><dd>Vérifier si deux choses à l'écran se touchent.</dd></div>
+<div><dt>détection de collision</dt><dd>Vérifier si deux choses à l’écran se touchent.</dd></div>
 </dl>
 </section>
-<nav class="pager">
+
+<p class="codes">Curriculum : <a href="outline.html#B2" title="Expliquer le fonctionnement des structures de contrôle (séquentielle, décisionnelle et itérative) d&#x27;un programme">B2.3</a>, <a href="outline.html#B3" title="Déterminer un ensemble de valeurs appropriées pour tester l&#x27;exactitude d&#x27;un programme">B3.4</a>, <a href="outline.html#B3" title="Déboguer des programmes à l&#x27;aide de différentes méthodes (traçage, exécution pas à pas, points d&#x27;interruption, observation des variables, insertion d&#x27;instructions)">B3.5</a>, <a href="outline.html#C2" title="Concevoir des algorithmes de traitement des données (validation des données entrées, manipulation des éléments d&#x27;un tableau)">C2.2</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a></p>
+<nav class="pager" aria-label="Jour précédent et jour suivant">
 <a rel="prev" href="day-54.html"><b>Jour 54</b>Un jeu de raquettes, partie 1 : les raquettes et la balle</a>
 <a rel="next" href="day-56.html"><b>Jour 56</b>Le jeu de la traversée : un projet de synthèse</a>
 </nav>
 </article>
-
-<aside>
-<section>
-<h2>Les 75 minutes d'aujourd'hui</h2>
-<ol class="plan">
-<li><b>10 min</b> Mise en train</li>
-<li><b>15 min</b> Leçon</li>
-<li><b>45 min</b> Construction</li>
-<li><b>5 min</b> Billet de sortie</li>
-</ol>
-</section>
-<section>
-<h2>Curriculum</h2>
-<p><a href="outline.html#B2" title="Expliquer le fonctionnement des structures de contrôle (séquentielle, décisionnelle et itérative) d&#x27;un programme">B2.3</a>, <a href="outline.html#B3" title="Déterminer un ensemble de valeurs appropriées pour tester l&#x27;exactitude d&#x27;un programme">B3.4</a>, <a href="outline.html#B3" title="Déboguer des programmes à l&#x27;aide de différentes méthodes (traçage, exécution pas à pas, points d&#x27;interruption, observation des variables, insertion d&#x27;instructions)">B3.5</a>, <a href="outline.html#C2" title="Concevoir des algorithmes de traitement des données (validation des données entrées, manipulation des éléments d&#x27;un tableau)">C2.2</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a></p>
-</section>
-</aside>
 </div>
 </main>
 
-<footer class="foot"><div class="wrap"><p>Études informatiques. ICS3U, Introduction au génie informatique</p></div></footer>
+<footer class="foot"><div class="wrap">
+<p>ICS3U, Introduction au génie informatique</p>
+<p><a href="../index.html">Mes cours</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
 </body>
 </html>

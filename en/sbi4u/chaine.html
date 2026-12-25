@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The electron transport chain | SBI4U</title>
+<meta name="description" content="Electrons travel down to oxygen, and their energy keeps ATP synthase turning.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/chaine/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<meta property="og:title" content="The electron transport chain | SBI4U">
+<meta property="og:description" content="Electrons travel down to oxygen, and their energy keeps ATP synthase turning.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/membrane.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/chaine/texte.js" defer></script>
+<script src="../../assets/bio/chaine/dessin.js" defer></script>
+<script src="../../assets/bio/chaine/molecules.js" defer></script>
+<script src="../../assets/bio/chaine/film.js" defer></script>
+<script src="../../assets/bio/chaine/lecteur.js" defer></script>
+<script src="../../assets/bio/chaine/schema.js" defer></script>
+<script src="../../assets/bio/chaine/calcul.js" defer></script>
+<script src="../../assets/bio/chaine/exercices.js" defer></script>
+</head>
+<body data-base="../../" data-course="sbi4u" data-lesson="chaine" data-world="membrane">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="glycolyse.html">Glycolysis</a>
+<a href="chaine.html" aria-current="page">Electron transport chain</a>
+<a href="adn.html">DNA replication</a>
+<a href="proteines.html">Protein synthesis</a>
+</nav>
+<a class="lang" href="../../sbi4u/chaine.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Processus métaboliques</l-fr><l-en>Metabolic processes</l-en></a></p>
+<h1><l-fr>La chaîne de transport d’électrons</l-fr><l-en>The electron transport chain</l-en></h1>
+<p class="intro"><l-fr>Des électrons descendent jusqu’à l’oxygène, et leur énergie fait tourner l’ATP synthase.</l-fr><l-en>Electrons travel down to oxygen, and their energy keeps ATP synthase turning.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : la chaîne de transport d’électrons" data-en="Animated lesson: the electron transport chain">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">La chaîne de transport d’électrons</p></div>
+    <nav id="carte" class="carte" aria-label="Les neuf étapes" data-en="The nine steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Animation de la chaîne de transport d’électrons"></canvas>
+    <button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#signes"><l-fr>Les signes</l-fr><l-en>The signs</l-en></a></li><li><a href="#etapes"><l-fr>Les neuf étapes</l-fr><l-en>The nine steps</l-en></a></li><li><a href="#erreurs"><l-fr>Erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li><li><a href="#oxygene"><l-fr>Avec ou sans oxygène</l-fr><l-en>With or without oxygen</l-en></a></li><li><a href="#chloroplaste"><l-fr>Le chloroplaste</l-fr><l-en>The chloroplast</l-en></a></li><li><a href="#energie"><l-fr>L’énergie</l-fr><l-en>Energy</l-en></a></li><li><a href="#combien"><l-fr>32, 36 ou 38 ATP?</l-fr><l-en>32, 36 or 38 ATP?</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu sauras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts">
+    <li><span><l-fr>suivre les électrons, du glucose jusqu’à l’oxygène</l-fr><l-en>follow the electrons, from glucose to oxygen</l-en></span><b><l-fr>étapes 1 à 4</l-fr><l-en>steps 1 to 4</l-en></b></li>
+    <li><span><l-fr>expliquer pourquoi tu as besoin d’oxygène</l-fr><l-en>explain why you need oxygen</l-en></span><b><l-fr>étape 3</l-fr><l-en>step 3</l-en></b></li>
+    <li><span><l-fr>expliquer comment un gradient de H<sup>+</sup> se forme, et à quoi il sert</l-fr><l-en>explain how an H<sup>+</sup> gradient forms, and what it is for</l-en></span><b><l-fr>étapes 5 et 6</l-fr><l-en>steps 5 and 6</l-en></b></li>
+    <li><span><l-fr>expliquer comment l’ATP synthase fabrique l’ATP</l-fr><l-en>explain how ATP synthase makes ATP</l-en></span><b><l-fr>étapes 7 et 8</l-fr><l-en>steps 7 and 8</l-en></b></li>
+    <li><span><l-fr>comparer l’ATP obtenu avec et sans oxygène</l-fr><l-en>compare the ATP obtained with and without oxygen</l-en></span><b><l-fr>étape 9</l-fr><l-en>step 9</l-en></b></li>
+  </ul>
+</section>
+
+<section class="notes" id="signes">
+  <h2><l-fr>Les signes à connaître</l-fr><l-en>The signs to know</l-en></h2>
+  <div class="cartes">
+    <div class="carton h"><canvas data-dessin="h" aria-hidden="true"></canvas>
+      <div class="fr"><h3>H<sup>+</sup> <span>un proton</span></h3><p>Un atome d’hydrogène contient un proton et un électron. Sans son électron, il reste le proton. Le petit <b>+</b> dit que sa charge est positive.</p></div>
+      <div class="en"><h3>H<sup>+</sup> <span>a proton</span></h3><p>A hydrogen atom contains one proton and one electron. Without its electron, the proton is left. The small <b>+</b> says that its charge is positive.</p></div></div>
+    <div class="carton n"><canvas data-dessin="nad" aria-hidden="true"></canvas>
+      <div class="fr"><h3>NADH et NAD<sup>+</sup> <span>nicotinamide adénine dinucléotide</span></h3><p>Plein, le <b>NADH</b> porte deux électrons et un H<sup>+</sup>. Quand il les a donnés, c’est du <b>NAD<sup>+</sup></b>.</p></div>
+      <div class="en"><h3>NADH and NAD<sup>+</sup> <span>nicotinamide adenine dinucleotide</span></h3><p>When full, <b>NADH</b> carries two electrons and one H<sup>+</sup>. Once it has given them away, it is <b>NAD<sup>+</sup></b>.</p></div></div>
+    <div class="carton f"><canvas data-dessin="fad" aria-hidden="true"></canvas>
+      <div class="fr"><h3>FADH<sub>2</sub> et FAD <span>flavine adénine dinucléotide</span></h3><p>Plein, le <b>FADH<sub>2</sub></b> porte deux électrons et deux H<sup>+</sup>. Vide, il s’appelle <b>FAD</b>.</p></div>
+      <div class="en"><h3>FADH<sub>2</sub> and FAD <span>flavin adenine dinucleotide</span></h3><p>When full, <b>FADH<sub>2</sub></b> carries two electrons and two H<sup>+</sup>. When empty, it is called <b>FAD</b>.</p></div></div>
+    <div class="carton a"><canvas data-dessin="atp" aria-hidden="true"></canvas>
+      <div class="fr"><h3>ATP, ADP et Pi <span>adénosine triphosphate, diphosphate</span></h3><p><b>Tri</b> veut dire trois phosphates, et <b>di</b>, deux. <b>Pi</b> est un phosphate libre&nbsp;: le i veut dire «&nbsp;inorganique&nbsp;». L’ATP synthase réunit l’ADP et le Pi.</p></div>
+      <div class="en"><h3>ATP, ADP and Pi <span>adenosine triphosphate, diphosphate</span></h3><p><b>Tri</b> means three phosphates, and <b>di</b>, two. <b>Pi</b> is a free phosphate: the i means “inorganic”. ATP synthase joins ADP and Pi.</p></div></div>
+  </div>
+  <button data-voir="signes" class="revoir" type="button"><l-fr>Revoir l’explication</l-fr><l-en>Watch the explanation again</l-en></button>
+  <h3 class="sous"><l-fr>D’où viennent les autres noms</l-fr><l-en>Where the other names come from</l-en></h3>
+  <dl class="noms fr">
+    <div><dt>Oxydé, réduit</dt><dd>Oxydé&nbsp;: qui a perdu des électrons. Réduit&nbsp;: qui en a gagné. Pour t’en souvenir&nbsp;: un électron est négatif, donc la charge est «&nbsp;réduite&nbsp;».</dd></div>
+    <div><dt>Complexes&nbsp;I, II, III et IV</dt><dd>Ce sont des chiffres romains&nbsp;: 1, 2, 3 et 4. Un complexe est un groupe de protéines qui travaillent ensemble.</dd></div>
+    <div><dt>Ubiquinone, ou coenzyme Q</dt><dd>«&nbsp;Ubi&nbsp;» vient du mot latin <i lang="la">ubique</i>, partout&nbsp;: on la trouve dans presque toutes les cellules. Le Q vient de quinone, son type de molécule.</dd></div>
+    <div><dt>Cytochrome&nbsp;c</dt><dd>«&nbsp;Cyto&nbsp;» veut dire cellule, et «&nbsp;chrome&nbsp;», couleur. Cette protéine contient du fer, comme l’hémoglobine du sang. C’est pour cela qu’elle est rouge.</dd></div>
+    <div><dt>ATP synthase</dt><dd>Une synthase est une enzyme qui fabrique une molécule. Celle-ci fabrique l’ATP.</dd></div>
+    <div><dt>Chimiosmose</dt><dd>«&nbsp;Chimi&nbsp;» pour la réaction chimique, et «&nbsp;osmose&nbsp;», d’un mot grec qui veut dire poussée. Des H<sup>+</sup> poussent, et une réaction se fait.</dd></div>
+    <div><dt>Phosphorylation oxydative</dt><dd>«&nbsp;Phosphorylation&nbsp;»&nbsp;: ajouter un phosphate à l’ADP. «&nbsp;Oxydative&nbsp;»&nbsp;: grâce à l’oxydation du NADH et du FADH<sub>2</sub>, qui perdent leurs électrons.</dd></div>
+    <div><dt>Fermentation</dt><dd>Du latin <i lang="la">fervere</i>, bouillir&nbsp;: le CO<sub>2</sub> de la levure fait des bulles.</dd></div>
+  </dl>
+  <dl class="noms en">
+    <div><dt>Oxidized, reduced</dt><dd>Oxidized: has lost electrons. Reduced: has gained some. To remember it: an electron is negative, so the charge is “reduced”. Or OIL RIG: <b>O</b>xidation <b>I</b>s <b>L</b>oss, <b>R</b>eduction <b>I</b>s <b>G</b>ain.</dd></div>
+    <div><dt>Complexes&nbsp;I, II, III and IV</dt><dd>These are Roman numerals: 1, 2, 3 and 4. A complex is a group of proteins that work together.</dd></div>
+    <div><dt>Ubiquinone, or coenzyme Q</dt><dd>“Ubi” comes from the Latin word <i lang="la">ubique</i>, everywhere: it is found in almost all cells. The Q comes from quinone, its type of molecule.</dd></div>
+    <div><dt>Cytochrome&nbsp;c</dt><dd>“Cyto” means cell, and “chrome”, colour. This protein contains iron, like the hemoglobin in blood. That is why it is red.</dd></div>
+    <div><dt>ATP synthase</dt><dd>A synthase is an enzyme that makes a molecule. This one makes ATP.</dd></div>
+    <div><dt>Chemiosmosis</dt><dd>“Chemi” for the chemical reaction, and “osmosis”, from a Greek word that means push. H<sup>+</sup> push, and a reaction takes place.</dd></div>
+    <div><dt>Oxidative phosphorylation</dt><dd>“Phosphorylation”: adding a phosphate to ADP. “Oxidative”: thanks to the oxidation of NADH and FADH<sub>2</sub>, which lose their electrons.</dd></div>
+    <div><dt>Fermentation</dt><dd>From the Latin <i lang="la">fervere</i>, to boil: the CO<sub>2</sub> from yeast makes bubbles.</dd></div>
+  </dl>
+</section>
+
+<section class="notes" id="etapes">
+  <h2><l-fr>Les neuf étapes en un coup d’œil</l-fr><l-en>The nine steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th><l-fr>Acteur</l-fr><l-en>Actor</l-en></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>À quoi ça sert</l-fr><l-en>What it is for</l-en></th><th><l-fr>Où</l-fr><l-en>Where</l-en></th></tr></thead><tbody id="lignes"></tbody></table></div>
+  <p class="bilan"><l-fr><b>Bilan&nbsp;:</b> les électrons descendent jusqu’à l’oxygène. Leur énergie pompe des H<sup>+</sup>. Les H<sup>+</sup> reviennent par l’ATP synthase, qui tourne et fabrique l’ATP.</l-fr><l-en><b>In short:</b> the electrons go down to oxygen. Their energy pumps H<sup>+</sup>. The H<sup>+</sup> return through ATP synthase, which turns and makes ATP.</l-en></p>
+</section>
+
+<section class="notes" id="erreurs">
+  <h2><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="defile"><table class="erreurs"><thead><tr><th scope="col"><l-fr>On croit souvent que…</l-fr><l-en>People often think that…</l-en></th><th scope="col"><l-fr>En réalité</l-fr><l-en>In fact</l-en></th></tr></thead><tbody>
+    <tr><th scope="row"><l-fr>L’oxygène que je respire devient du CO<sub>2</sub>.</l-fr><l-en>The oxygen I breathe becomes CO<sub>2</sub>.</l-en></th><td><l-fr>Il devient de l’<b>eau</b>, au bout de la chaîne. Le CO<sub>2</sub> se forme avant, avec le carbone du glucose.</l-fr><l-en>It becomes <b>water</b>, at the end of the chain. The CO<sub>2</sub> forms earlier, from the carbon of glucose.</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Les électrons passent par les complexes I, II, III, puis IV.</l-fr><l-en>Electrons go through complexes I, II, III, then IV.</l-en></th><td><l-fr>Il y a <b>deux entrées</b>&nbsp;: le complexe&nbsp;I pour le NADH, le complexe&nbsp;II pour le FADH<sub>2</sub>. Ensuite, le chemin est le même.</l-fr><l-en>There are <b>two entrances</b>: complex&nbsp;I for NADH, complex&nbsp;II for FADH<sub>2</sub>. After that, the path is the same.</l-en></td></tr>
+    <tr><th scope="row"><l-fr>La chaîne de transport fabrique l’ATP.</l-fr><l-en>The transport chain makes ATP.</l-en></th><td><l-fr>Elle <b>pompe des H<sup>+</sup></b>. C’est l’ATP synthase qui fabrique l’ATP, avec le gradient.</l-fr><l-en>It <b>pumps H<sup>+</sup></b>. It is ATP synthase that makes ATP, using the gradient.</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Les électrons font tourner l’ATP synthase.</l-fr><l-en>Electrons turn ATP synthase.</l-en></th><td><l-fr>Ce sont les <b>H<sup>+</sup></b>. Les électrons restent dans la chaîne et finissent sur l’oxygène.</l-fr><l-en>It is the <b>H<sup>+</sup></b>. The electrons stay in the chain and end up on oxygen.</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Le glucose se change en énergie.</l-fr><l-en>Glucose turns into energy.</l-en></th><td><l-fr>Ses <b>atomes</b> finissent dans le CO<sub>2</sub> et dans l’eau. Seule son énergie passe dans l’ATP et dans la chaleur.</l-fr><l-en>Its <b>atoms</b> end up in CO<sub>2</sub> and in water. Only its energy goes into ATP and heat.</l-en></td></tr>
+    <tr><th scope="row"><l-fr>L’ATP est de l’énergie.</l-fr><l-en>ATP is energy.</l-en></th><td><l-fr>L’ATP est une <b>molécule</b>. Elle fournit de l’énergie quand elle réagit et redevient de l’ADP et du Pi.</l-fr><l-en>ATP is a <b>molecule</b>. It supplies energy when it reacts and turns back into ADP and Pi.</l-en></td></tr>
+    <tr><th scope="row"><l-fr>La fermentation fabrique de l’ATP.</l-fr><l-en>Fermentation makes ATP.</l-en></th><td><l-fr>Elle <b>vide le NADH</b>. Les 2&nbsp;ATP viennent de la glycolyse, juste avant.</l-fr><l-en>It <b>empties NADH</b>. The 2&nbsp;ATP come from glycolysis, just before.</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Les plantes font la photosynthèse, donc elles ne respirent pas.</l-fr><l-en>Plants do photosynthesis, so they do not respire.</l-en></th><td><l-fr>Elles ont <b>aussi des mitochondries</b>, et elles respirent jour et nuit.</l-fr><l-en>They <b>also have mitochondria</b>, and they respire day and night.</l-en></td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="notes" id="oxygene">
+  <h2><l-fr>Avec ou sans oxygène</l-fr><l-en>With or without oxygen</l-en></h2>
+  <div class="defile"><table class="compare trois"><thead><tr><td></td><th scope="col" class="r"><l-fr>Respiration aérobie</l-fr><l-en>Aerobic respiration</l-en></th><th scope="col" class="l"><l-fr>Fermentation lactique</l-fr><l-en>Lactic fermentation</l-en></th><th scope="col" class="e"><l-fr>Fermentation alcoolique</l-fr><l-en>Alcoholic fermentation</l-en></th></tr></thead><tbody>
+    <tr><th scope="row"><l-fr>Oxygène</l-fr><l-en>Oxygen</l-en></th><td><l-fr>nécessaire</l-fr><l-en>needed</l-en></td><td><l-fr>inutile</l-fr><l-en>not needed</l-en></td><td><l-fr>inutile</l-fr><l-en>not needed</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Où dans la cellule</l-fr><l-en>Where in the cell</l-en></th><td><l-fr>cytoplasme, puis mitochondrie</l-fr><l-en>cytoplasm, then mitochondrion</l-en></td><td><l-fr>cytoplasme</l-fr><l-en>cytoplasm</l-en></td><td><l-fr>cytoplasme</l-fr><l-en>cytoplasm</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Chez qui</l-fr><l-en>In what</l-en></th><td><l-fr>animaux, plantes, champignons et beaucoup de bactéries</l-fr><l-en>animals, plants, fungi and many bacteria</l-en></td><td><l-fr>muscles en plein effort, globules rouges, bactéries du yogourt</l-fr><l-en>muscles working hard, red blood cells, bacteria in yogurt</l-en></td><td><l-fr>levures (pain, bière, vin)</l-fr><l-en>yeasts (bread, beer, wine)</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Équation</l-fr><l-en>Equation</l-en></th><td>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6&nbsp;O<sub>2</sub> → 6&nbsp;CO<sub>2</sub> + 6&nbsp;H<sub>2</sub>O</td><td>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> → 2&nbsp;C<sub>3</sub>H<sub>6</sub>O<sub>3</sub></td><td>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> → 2&nbsp;C<sub>2</sub>H<sub>5</sub>OH + 2&nbsp;CO<sub>2</sub></td></tr>
+    <tr><th scope="row"><l-fr>Qui reçoit les électrons à la fin</l-fr><l-en>What receives the electrons at the end</l-en></th><td><l-fr>l’oxygène, qui devient de l’eau</l-fr><l-en>oxygen, which becomes water</l-en></td><td><l-fr>le pyruvate, qui devient du lactate (acide lactique)</l-fr><l-en>pyruvate, which becomes lactate (lactic acid)</l-en></td><td><l-fr>l’acétal&shy;déhyde, fait avec le pyruvate, qui devient de l’éthanol</l-fr><l-en>acetal&shy;dehyde, made from pyruvate, which becomes ethanol</l-en></td></tr>
+    <tr><th scope="row"><l-fr>ATP pour un glucose</l-fr><l-en>ATP for one glucose</l-en></th><td><b><l-fr>environ 32</l-fr><l-en>about 32</l-en></b></td><td><b>2</b></td><td><b>2</b></td></tr>
+  </tbody></table></div>
+  <p class="bilan"><l-fr><b>À quoi sert la fermentation?</b> À vider le NADH. Sans NAD<sup>+</sup>, la glycolyse s’arrête aussi, et la cellule ne fabrique aucun ATP.</l-fr><l-en><b>What is fermentation for?</b> To empty NADH. Without NAD<sup>+</sup>, glycolysis stops too, and the cell makes no ATP at all.</l-en></p>
+  <p class="bilan"><l-fr><b>Le mot «&nbsp;anaérobie&nbsp;»</b> vient du grec&nbsp;: <i>an</i>, sans; <i>aéro</i>, air; <i>bio</i>, vie. En classe, on appelle souvent la fermentation «&nbsp;respiration anaérobie&nbsp;». Mais certaines bactéries ont une vraie chaîne de transport sans oxygène&nbsp;: leur accepteur final est une autre substance, comme le sulfate.</l-fr><l-en><b>The word “anaerobic”</b> comes from Greek: <i>an</i>, without; <i>aero</i>, air; <i>bio</i>, life. In class, fermentation is often called “anaerobic respiration”. But some bacteria have a real transport chain without oxygen: their final acceptor is another substance, such as sulfate.</l-en></p>
+  <button data-voir="sans" class="revoir" type="button"><l-fr>Revoir l’explication</l-fr><l-en>Watch the explanation again</l-en></button>
+</section>
+
+<section class="notes" id="chloroplaste">
+  <h2><l-fr>La même idée dans le chloroplaste</l-fr><l-en>The same idea in the chloroplast</l-en></h2>
+  <div class="defile"><table class="compare deuxcol"><thead><tr><td></td><th scope="col" class="r"><canvas data-dessin="mito" aria-hidden="true"></canvas><l-fr>Mitochondrie</l-fr><l-en>Mitochondrion</l-en></th><th scope="col" class="v"><canvas data-dessin="chloro" aria-hidden="true"></canvas><l-fr>Chloroplaste</l-fr><l-en>Chloroplast</l-en></th></tr></thead><tbody>
+    <tr><th scope="row"><l-fr>Son travail</l-fr><l-en>Its job</l-en></th><td><l-fr>respiration cellulaire</l-fr><l-en>cellular respiration</l-en></td><td><l-fr>photosynthèse</l-fr><l-en>photosynthesis</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Où est la chaîne</l-fr><l-en>Where the chain is</l-en></th><td><l-fr>membrane interne</l-fr><l-en>inner membrane</l-en></td><td><l-fr>membrane des thylakoïdes</l-fr><l-en>thylakoid membrane</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Qui donne les électrons</l-fr><l-en>What gives the electrons</l-en></th><td><l-fr>le glucose, par le NADH et le FADH<sub>2</sub></l-fr><l-en>glucose, through NADH and FADH<sub>2</sub></l-en></td><td><l-fr>l’eau</l-fr><l-en>water</l-en></td></tr>
+    <tr><th scope="row"><l-fr>D’où vient leur énergie</l-fr><l-en>Where their energy comes from</l-en></th><td><l-fr>du glucose</l-fr><l-en>glucose</l-en></td><td><l-fr>de la lumière</l-fr><l-en>light</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Qui les reçoit à la fin</l-fr><l-en>What receives them at the end</l-en></th><td><l-fr>l’oxygène</l-fr><l-en>oxygen</l-en></td><td><l-fr>le NADP<sup>+</sup>, qui devient du NADPH</l-fr><l-en>NADP<sup>+</sup>, which becomes NADPH</l-en></td></tr>
+    <tr><th scope="row"><l-fr>L’oxygène</l-fr><l-en>Oxygen</l-en></th><td><l-fr>est utilisé, et devient de l’eau</l-fr><l-en>is used, and becomes water</l-en></td><td><l-fr>est libéré, et vient de l’eau</l-fr><l-en>is released, and comes from water</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Où les H<sup>+</sup> s’accumulent</l-fr><l-en>Where the H<sup>+</sup> build up</l-en></th><td><l-fr>espace intermembranaire</l-fr><l-en>intermembrane space</l-en></td><td><l-fr>l’intérieur des thylakoïdes</l-fr><l-en>inside the thylakoids</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Où l’ATP se forme</l-fr><l-en>Where ATP forms</l-en></th><td><l-fr>dans la matrice</l-fr><l-en>in the matrix</l-en></td><td><l-fr>dans le stroma</l-fr><l-en>in the stroma</l-en></td></tr>
+  </tbody></table></div>
+  <p class="bilan"><l-fr><b>Ce qui est pareil&nbsp;:</b> des électrons passent d’un transporteur à l’autre, leur énergie pompe des H<sup>+</sup>, et une ATP synthase fabrique l’ATP. Dans les deux cas, c’est la chimiosmose.</l-fr><l-en><b>What is the same:</b> electrons pass from one carrier to the next, their energy pumps H<sup>+</sup>, and an ATP synthase makes ATP. In both cases, this is chemiosmosis.</l-en></p>
+  <p class="bilan"><l-fr><b>Les deux se complètent.</b> Le chloroplaste fabrique du glucose et libère de l’oxygène. La mitochondrie s’en sert, et rend du CO<sub>2</sub> et de l’eau. Les plantes ont les deux.</l-fr><l-en><b>The two work as partners.</b> The chloroplast makes glucose and releases oxygen. The mitochondrion uses them, and gives back CO<sub>2</sub> and water. Plants have both.</l-en></p>
+</section>
+
+<section class="notes" id="energie">
+  <h2><l-fr>Où passe l’énergie?</l-fr><l-en>Where does the energy go?</l-en></h2>
+  <div class="defile"><table class="compare"><thead><tr><th scope="col"><l-fr>Où est l’énergie</l-fr><l-en>Where the energy is</l-en></th><th scope="col"><l-fr>Sous quelle forme</l-fr><l-en>In what form</l-en></th></tr></thead><tbody>
+    <tr><th scope="row"><l-fr>Dans le NADH et le FADH<sub>2</sub></l-fr><l-en>In NADH and FADH<sub>2</sub></l-en></th><td><l-fr><b>chimique</b>&nbsp;: leurs électrons sont riches en énergie</l-fr><l-en><b>chemical</b>: their electrons are high in energy</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Dans le gradient de H<sup>+</sup></l-fr><l-en>In the H<sup>+</sup> gradient</l-en></th><td><l-fr><b>potentielle</b>&nbsp;: une réserve, comme l’eau derrière un barrage</l-fr><l-en><b>potential</b>: a store, like the water behind a dam</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Dans l’anneau et la tige</l-fr><l-en>In the ring and the shaft</l-en></th><td><l-fr><b>cinétique</b>&nbsp;: ils tournent</l-fr><l-en><b>kinetic</b>: they turn</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Dans l’ATP</l-fr><l-en>In ATP</l-en></th><td><l-fr><b>chimique</b>&nbsp;: la cellule s’en sert quand l’ATP redevient de l’ADP et du Pi</l-fr><l-en><b>chemical</b>: the cell uses it when ATP turns back into ADP and Pi</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Autour, à chaque étape</l-fr><l-en>All around, at each step</l-en></th><td><l-fr><b>thermique</b>&nbsp;: une partie de l’énergie devient de la chaleur</l-fr><l-en><b>thermal</b>: part of the energy becomes heat</l-en></td></tr>
+  </tbody></table></div>
+  <p class="bilan"><l-fr><b>Première loi de la thermodynamique&nbsp;:</b> l’énergie ne disparaît pas, elle change de forme. <b>Deuxième loi&nbsp;:</b> à chaque changement, une partie se disperse en chaleur. Environ 34&nbsp;% de l’énergie du glucose se retrouve dans l’ATP. Le reste devient de la chaleur, qui aide à garder ton corps à 37&nbsp;°C.</l-fr><l-en><b>First law of thermodynamics:</b> energy does not disappear, it changes form. <b>Second law:</b> at each change, part of it spreads out as heat. About 34% of the energy in glucose ends up in ATP. The rest becomes heat, which helps keep your body at 37&nbsp;°C.</l-en></p>
+  <h3 class="sous"><l-fr>Combien d’énergie à chaque marche?</l-fr><l-en>How much energy at each stair?</l-en></h3>
+  <div class="defile"><table class="compare marches"><thead><tr><th scope="col"><l-fr>Les électrons passent…</l-fr><l-en>The electrons go…</l-en></th><th scope="col"><l-fr>Énergie libérée</l-fr><l-en>Energy released</l-en></th><th scope="col"><l-fr>H<sup>+</sup> pompés</l-fr><l-en>H<sup>+</sup> pumped</l-en></th></tr></thead><tbody>
+    <tr><th scope="row"><l-fr>du NADH à l’ubiquinone (complexe&nbsp;I)</l-fr><l-en>from NADH to ubiquinone (complex&nbsp;I)</l-en></th><td><span class="kj"><i style="width:31.7%"></i></span>69&nbsp;kJ</td><td>4</td></tr>
+    <tr><th scope="row"><l-fr>de l’ubiquinone au cytochrome&nbsp;c (complexe&nbsp;III)</l-fr><l-en>from ubiquinone to cytochrome&nbsp;c (complex&nbsp;III)</l-en></th><td><span class="kj"><i style="width:17%"></i></span>37&nbsp;kJ</td><td>4</td></tr>
+    <tr><th scope="row"><l-fr>du cytochrome&nbsp;c à l’oxygène (complexe&nbsp;IV)</l-fr><l-en>from cytochrome&nbsp;c to oxygen (complex&nbsp;IV)</l-en></th><td><span class="kj"><i style="width:51.4%"></i></span>112&nbsp;kJ</td><td>2</td></tr>
+    <tr class="total"><th scope="row">Total</th><td>218&nbsp;kJ</td><td>10</td></tr>
+  </tbody></table></div>
+  <p class="bilan"><l-fr>Ces nombres sont pour une mole de NADH (conditions standard). 2,5&nbsp;moles d’ATP en gardent environ 76&nbsp;kJ (2,5&nbsp;×&nbsp;30,5), donc 35&nbsp;%.</l-fr><l-en>These numbers are for one mole of NADH (standard conditions). 2.5&nbsp;moles of ATP keep about 76&nbsp;kJ of it (2.5&nbsp;×&nbsp;30.5), so 35%.</l-en></p>
+  <p class="bilan"><l-fr>Le passage des électrons <b>libère</b> de l’énergie&nbsp;: c’est une réaction <b>exergonique</b> (<i>exo</i>, dehors). Fabriquer l’ATP en <b>demande</b>&nbsp;: c’est une réaction <b>endergonique</b> (<i>endo</i>, dedans). Le gradient de H<sup>+</sup> relie les deux. On dit que ces réactions sont <b>couplées</b>.</l-fr><l-en>The movement of the electrons <b>releases</b> energy: it is an <b>exergonic</b> reaction (<i>exo</i>, outside). Making ATP <b>requires</b> energy: it is an <b>endergonic</b> reaction (<i>endo</i>, inside). The H<sup>+</sup> gradient links the two. We say that these reactions are <b>coupled</b>.</l-en></p>
+</section>
+
+<section class="notes" id="combien">
+  <h2><l-fr>32, 36 ou 38 ATP&nbsp;: qui a raison?</l-fr><l-en>32, 36 or 38 ATP: who is right?</l-en></h2>
+  <p><l-fr>Ton manuel donne peut-être un autre nombre que l’animation. Deux choses changent le compte.</l-fr><l-en>Your textbook may give a different number from the animation. Two things change the count.</l-en></p>
+  <div class="defile"><table class="compare compte"><thead><tr><td></td><th scope="col"><l-fr>Navette vers le NADH <span>(foie, par exemple)</span></l-fr><l-en>Shuttle to NADH <span>(liver, for example)</span></l-en></th><th scope="col"><l-fr>Navette vers le FADH<sub>2</sub> <span>(cerveau, par exemple)</span></l-fr><l-en>Shuttle to FADH<sub>2</sub> <span>(brain, for example)</span></l-en></th></tr></thead><tbody>
+    <tr><th scope="row"><l-fr>Mesures d’aujourd’hui <span>2,5&nbsp;ATP par NADH, 1,5 par FADH<sub>2</sub></span></l-fr><l-en>Today’s measurements <span>2.5&nbsp;ATP per NADH, 1.5 per FADH<sub>2</sub></span></l-en></th><td><b>32</b></td><td><b>30</b></td></tr>
+    <tr><th scope="row"><l-fr>Anciens manuels <span>3&nbsp;ATP par NADH, 2 par FADH<sub>2</sub></span></l-fr><l-en>Older textbooks <span>3&nbsp;ATP per NADH, 2 per FADH<sub>2</sub></span></l-en></th><td><b>38</b></td><td><b>36</b></td></tr>
+  </tbody></table></div>
+  <p class="bilan"><l-fr><b>La navette&nbsp;:</b> les 2&nbsp;NADH de la glycolyse sont dans le cytoplasme, et ils ne traversent pas la membrane interne. Ils donnent leurs électrons à une navette. Selon la cellule, cette navette remplit un NADH ou un FADH<sub>2</sub> dans la mitochondrie.</l-fr><l-en><b>The shuttle:</b> the 2&nbsp;NADH from glycolysis are in the cytoplasm, and they cannot cross the inner membrane. They give their electrons to a shuttle. Depending on the cell, this shuttle fills an NADH or an FADH<sub>2</sub> in the mitochondrion.</l-en></p>
+  <p class="bilan"><l-fr><b>En examen</b>, sers-toi des nombres de ton cours, et montre ton calcul.</l-fr><l-en><b>On a test</b>, use the numbers from your course, and show your calculation.</l-en></p>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ordre"><l-fr>Remets dans l’ordre</l-fr><l-en>Put in order</l-en></a></li><li><a href="#matiere"><l-fr>Où va chaque chose?</l-fr><l-en>Where does it all go?</l-en></a></li><li><a href="#etiquettes"><l-fr>Schéma à compléter</l-fr><l-en>Diagram to label</l-en></a></li><li><a href="#jeu"><l-fr>Dérègle la chaîne</l-fr><l-en>Break the chain</l-en></a></li><li><a href="#courbe"><l-fr>Lis un graphique</l-fr><l-en>Read a graph</l-en></a></li><li><a href="#calcul"><l-fr>Fais le compte</l-fr><l-en>Do the count</l-en></a></li><li><a href="#fin">Quiz</a></li><li><a href="#explique"><l-fr>Avec tes mots</l-fr><l-en>In your own words</l-en></a></li><li><a href="#mots"><l-fr>Vocabulaire</l-fr><l-en>Vocabulary</l-en></a></li></ul>
+
+<section class="notes" id="ordre">
+  <h2><l-fr>À toi de jouer&nbsp;: remets dans l’ordre</l-fr><l-en>Your turn: put the steps in order</l-en></h2>
+  <p class="aide"><l-fr>Du glucose jusqu’à l’ATP, chaque étape cause la suivante. Touche les phrases dans le bon ordre.</l-fr><l-en>From glucose to ATP, each step causes the next one. Tap the sentences in the right order.</l-en></p>
+  <div id="melange" class="melange" role="group" aria-label="Les phrases mélangées" data-en="The mixed-up sentences"></div>
+  <p id="avisO" class="effet" role="status"></p>
+  <ol id="rangee" class="rangee"></ol>
+  <button id="refaireO" class="revoir" type="button"><l-fr>Recommencer</l-fr><l-en>Start again</l-en></button>
+</section>
+
+<section class="notes" id="matiere">
+  <h2><l-fr>À toi de jouer&nbsp;: où va chaque chose?</l-fr><l-en>Your turn: where does everything go?</l-en></h2>
+  <p><l-fr>La respiration utilise du glucose et de l’oxygène. Elle donne du CO<sub>2</sub>, de l’eau, de l’ATP et de la chaleur. Choisis une chose, puis trouve où elle finit.</l-fr><l-en>Respiration uses glucose and oxygen. It gives CO<sub>2</sub>, water, ATP and heat. Choose one thing, then find where it ends up.</l-en></p>
+  <div id="choses" class="choses" role="group" aria-label="Ce que l’on suit" data-en="What we follow"></div>
+  <canvas id="flux" class="flux" role="img" aria-label="Schéma de la respiration : glycolyse, entrée du pyruvate, cycle de Krebs, chaîne de transport, ATP synthase" data-en="Flow chart of respiration: glycolysis, entry of pyruvate, Krebs cycle, transport chain, ATP synthase"></canvas>
+  <p id="demande" class="demande"></p>
+  <div id="sorties" class="banque" role="group" aria-label="Les réponses" data-en="The answers"></div>
+  <p id="avisM" class="effet" role="status"></p>
+  <button id="refaireM" class="revoir" type="button"><l-fr>Recommencer</l-fr><l-en>Start again</l-en></button>
+  <h3 class="sous"><l-fr>Compte les atomes</l-fr><l-en>Count the atoms</l-en></h3>
+  <div class="defile"><table class="compare atomes"><thead><tr><td></td><th scope="col"><l-fr>Avant</l-fr><l-en>Before</l-en> <span>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6&nbsp;O<sub>2</sub></span></th><th scope="col"><l-fr>Après</l-fr><l-en>After</l-en> <span>6&nbsp;CO<sub>2</sub> + 6&nbsp;H<sub>2</sub>O</span></th></tr></thead><tbody>
+    <tr><th scope="row"><l-fr>Carbone</l-fr><l-en>Carbon</l-en></th><td>6</td><td>6</td></tr>
+    <tr><th scope="row"><l-fr>Hydrogène</l-fr><l-en>Hydrogen</l-en></th><td>12</td><td>6&nbsp;×&nbsp;2 = 12</td></tr>
+    <tr><th scope="row"><l-fr>Oxygène</l-fr><l-en>Oxygen</l-en></th><td>6 + 12 = 18</td><td>12 + 6 = 18</td></tr>
+    <tr><th scope="row"><l-fr>Masse, pour une mole de glucose</l-fr><l-en>Mass, for one mole of glucose</l-en></th><td>180&nbsp;g + 192&nbsp;g = <b>372&nbsp;g</b></td><td>264&nbsp;g + 108&nbsp;g = <b>372&nbsp;g</b></td></tr>
+  </tbody></table></div>
+  <p class="bilan"><l-fr><b>Rien ne se perd.</b> Les mêmes atomes sont là avant et après, dans d’autres molécules. L’énergie du glucose, elle, passe dans l’ATP et dans la chaleur.</l-fr><l-en><b>Nothing is lost.</b> The same atoms are there before and after, in other molecules. The energy of glucose goes into ATP and into heat.</l-en></p>
+</section>
+
+<section class="notes" id="etiquettes">
+  <h2><l-fr>À toi de jouer&nbsp;: complète le schéma</l-fr><l-en>Your turn: label the diagram</l-en></h2>
+  <p class="aide"><l-fr>Le numéro en jaune attend son nom. Touche le bon mot. Tu peux aussi toucher un autre numéro.</l-fr><l-en>The number in yellow is waiting for its name. Tap the right word. You can also tap another number.</l-en></p>
+  <canvas id="schema" class="schema" role="img" aria-label="Schéma de la membrane interne avec dix numéros à nommer" data-en="Diagram of the inner membrane with ten numbers to name"></canvas>
+  <div id="banque" class="banque" role="group" aria-label="Les mots" data-en="The words"></div>
+  <ol id="reponses" class="reponses"></ol>
+  <p id="avis" class="effet" role="status"></p>
+  <div class="rang"><button id="refaire" class="revoir" type="button"><l-fr>Recommencer</l-fr><l-en>Start again</l-en></button></div>
+  <p class="fiche"><l-fr><a href="../../assets/bio/sheets/chaine-fr.pdf">Imprimer la feuille d’exercices</a> (PDF, 2 pages)</l-fr><l-en><a href="../../assets/bio/sheets/chaine-en.pdf">Print the worksheet</a> (PDF, 2 pages)</l-en></p>
+</section>
+
+<section class="notes" id="jeu">
+  <h2><l-fr>À toi de jouer&nbsp;: dérègle la chaîne</l-fr><l-en>Your turn: break the chain</l-en></h2>
+  <p><l-fr>Choisis une panne et regarde ce qui change. Tu peux en mettre plusieurs à la fois.</l-fr><l-en>Choose a problem and watch what changes. You can use several at the same time.</l-en></p>
+  <div class="pannes" role="group" aria-label="Pannes" data-en="Problems">
+    <button type="button" data-panne="o2" aria-pressed="false"><b><l-fr>Enlever l’oxygène</l-fr><l-en>Remove oxygen</l-en></b><span><l-fr>sans accepteur final</l-fr><l-en>no final acceptor</l-en></span></button>
+    <button type="button" data-panne="cn" aria-pressed="false"><b><l-fr>Ajouter du cyanure</l-fr><l-en>Add cyanide</l-en></b><span><l-fr>il bloque le complexe&nbsp;IV</l-fr><l-en>it blocks complex&nbsp;IV</l-en></span></button>
+    <button type="button" data-panne="dnp" aria-pressed="false"><b><l-fr>Ajouter du DNP</l-fr><l-en>Add DNP</l-en></b><span><l-fr>il fait traverser les H<sup>+</sup></l-fr><l-en>it carries H<sup>+</sup> across</l-en></span></button>
+    <button type="button" data-panne="oli" aria-pressed="false"><b><l-fr>Ajouter de l’oligomycine</l-fr><l-en>Add oligomycin</l-en></b><span><l-fr>elle bouche l’ATP synthase</l-fr><l-en>it plugs ATP synthase</l-en></span></button>
+  </div>
+  <canvas id="atelier" class="atelier" role="img" aria-label="La chaîne de transport d’électrons et l’ATP synthase en marche" data-en="The electron transport chain and ATP synthase at work"></canvas>
+  <div id="jauges" class="jauges"></div>
+  <p id="effet" class="effet" role="status"></p>
+  <button id="normal" class="revoir" type="button"><l-fr>Tout remettre en marche</l-fr><l-en>Put everything back to normal</l-en></button>
+  <h3 class="sous"><l-fr>Quatre défis</l-fr><l-en>Four challenges</l-en></h3>
+  <ol id="defis" class="defis"></ol>
+  <p id="bravo" class="score" role="status"></p>
+</section>
+
+<section class="notes" id="courbe">
+  <h2><l-fr>À toi de jouer&nbsp;: lis un graphique</l-fr><l-en>Your turn: read a graph</l-en></h2>
+  <p><l-fr>Des mitochondries sont dans une boîte fermée, avec du pyruvate et de l’oxygène, mais sans ADP. Un capteur mesure l’oxygène qui reste. Ensuite, on ajoute quatre produits, un par un&nbsp;: A, B, C et D. Ils restent tous dans la boîte.</l-fr><l-en>Mitochondria are in a closed box, with pyruvate and oxygen but no ADP. A sensor measures the oxygen that is left. Then four products are added, one at a time: A, B, C and D. They all stay in the box.</l-en></p>
+  <p><l-fr><b>Comment lire la ligne&nbsp;:</b> au bout de la chaîne, les électrons changent l’oxygène en eau. Si la ligne descend vite, les électrons avancent vite. Si elle est plate, ils sont arrêtés.</l-fr><l-en><b>How to read the line:</b> at the end of the chain, the electrons turn oxygen into water. If the line falls quickly, the electrons are moving quickly. If it is flat, they have stopped.</l-en></p>
+  <p class="aide"><l-fr>La lettre en jaune attend son produit. Touche le bon produit sous le graphique.</l-fr><l-en>The letter in yellow is waiting for its product. Tap the right product under the graph.</l-en></p>
+  <figure class="graphique"><div id="trace" class="trace" role="img" aria-label="Graphique : l’oxygène qui reste, en pour cent, pendant dix minutes. La ligne descend lentement, puis vite après A, lentement après B, très vite après C, et reste plate après D." data-en="Graph: the oxygen left, in per cent, over ten minutes. The line falls slowly, then quickly after A, slowly after B, very quickly after C, and stays flat after D."></div>
+  <figcaption><l-fr>Ligne simplifiée, dessinée pour l’exercice.</l-fr><l-en>Simplified line, drawn for this exercise.</l-en></figcaption></figure>
+  <details class="solution nombres"><summary><l-fr>Voir les nombres du graphique</l-fr><l-en>See the numbers of the graph</l-en></summary>
+    <table><tbody><tr><th scope="row"><l-fr>Temps (min)</l-fr><l-en>Time (min)</l-en></th><td>0</td><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td></tr><tr><th scope="row"><l-fr>Oxygène (%)</l-fr><l-en>Oxygen (%)</l-en></th><td>100</td><td>96</td><td>72</td><td>69</td><td>37</td><td>37</td></tr></tbody></table></details>
+  <div id="produits" class="pannes produits" role="group" aria-label="Les produits" data-en="The products"></div>
+  <p id="avisG" class="effet" role="status"></p>
+  <ol id="lettres" class="reponses quatre"></ol>
+  <button id="refaireG" class="revoir" type="button"><l-fr>Recommencer</l-fr><l-en>Start again</l-en></button>
+  <h3 class="sous"><l-fr>Calcule la vitesse</l-fr><l-en>Work out the rate</l-en></h3>
+  <div class="compteur"><ol id="vitesses" class="calculs"></ol></div>
+  <p id="pente" class="effet rien" role="status" hidden></p>
+  <h3 class="sous"><l-fr>Et si… le DNP venait en premier?</l-fr><l-en>What if… DNP came first?</l-en></h3>
+  <p><l-fr>On recommence avec des mitochondries neuves. Cette fois, on ajoute le DNP en A, puis l’oligomycine en B. Quelle ligne obtient-on?</l-fr><l-en>We start again with fresh mitochondria. This time, DNP is added at A, then oligomycin at B. Which line do we get?</l-en></p>
+  <div id="trio" class="trio" role="group" aria-label="Trois lignes possibles" data-en="Three possible lines"></div>
+  <p id="avisS" class="effet" role="status" hidden></p>
+  <p class="fiche"><l-fr><a href="../../assets/bio/sheets/graphique-fr.pdf">Imprimer l’exercice sur feuille</a> (PDF, 2 pages)</l-fr><l-en><a href="../../assets/bio/sheets/graphique-en.pdf">Print the exercise on paper</a> (PDF, 2 pages)</l-en></p>
+</section>
+
+<section class="notes" id="calcul">
+  <h2><l-fr>À toi de jouer&nbsp;: fais le compte</l-fr><l-en>Your turn: do the count</l-en></h2>
+  <p class="aide"><l-fr>Ces transporteurs pleins arrivent à la chaîne. Calcule de tête ou sur papier, puis vérifie chaque réponse.</l-fr><l-en>These full carriers arrive at the chain. Work it out in your head or on paper, then check each answer.</l-en></p>
+  <div class="compteur">
+    <p id="enonce" class="enonce" role="status"></p>
+    <div id="jetons" class="jetons" aria-hidden="true"></div>
+    <ol id="calculs" class="calculs"></ol>
+  </div>
+  <p id="verdict" class="effet" role="status"></p>
+  <button id="nouveau" class="revoir" type="button"><l-fr>Nouveaux nombres</l-fr><l-en>New numbers</l-en></button>
+</section>
+
+<section class="notes" id="fin">
+  <h2><l-fr>Vérifie ce que tu as compris</l-fr><l-en>Check what you have understood</l-en></h2>
+  <div id="series" class="rang caches" role="group" aria-label="Séries de questions" data-en="Sets of questions"><button type="button" value="0" aria-pressed="true"><l-fr>Série&nbsp;1</l-fr><l-en>Set&nbsp;1</l-en></button><button type="button" value="1" aria-pressed="false"><l-fr>Série&nbsp;2</l-fr><l-en>Set&nbsp;2</l-en></button></div>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+
+<section class="notes" id="explique">
+  <h2><l-fr>Explique avec tes mots</l-fr><l-en>Explain in your own words</l-en></h2>
+  <p><l-fr>Écris ta réponse, sur papier ou ici. Ensuite, ouvre la réponse possible et compare. Rien n’est envoyé ni gardé.</l-fr><l-en>Write your answer, on paper or here. Then open the possible answer and compare. Nothing is sent or saved.</l-en></p>
+  <div id="ouvertes" class="ouvertes"></div>
+</section>
+
+<section class="notes" id="mots">
+  <h2><l-fr>Le vocabulaire, en français et en anglais</l-fr><l-en>The vocabulary, in English and in French</l-en></h2>
+  <p class="aide"><l-fr>Pour réviser, cache une colonne. Dis la réponse, puis touche la case pour vérifier.</l-fr><l-en>To review, hide a column. Say the answer, then tap the box to check.</l-en></p>
+  <div id="caches" class="rang caches" role="group" aria-label="Ce qui est caché" data-en="What is hidden"><button type="button" value="" aria-pressed="true"><l-fr>Tout voir</l-fr><l-en>Show all</l-en></button><button type="button" value="sens" aria-pressed="false"><l-fr>Cacher le sens</l-fr><l-en>Hide the meaning</l-en></button><button type="button" value="mot" aria-pressed="false"><l-fr>Cacher les mots</l-fr><l-en>Hide the words</l-en></button><button type="button" value="autre" aria-pressed="false"><l-fr>Cacher l’anglais</l-fr><l-en>Hide the French</l-en></button></div>
+  <div class="defile"><table class="lexique"><thead><tr><th scope="col"><l-fr>En français</l-fr><l-en>In English</l-en></th><th scope="col"><l-fr>En anglais</l-fr><l-en>In French</l-en></th><th scope="col"><l-fr>Ce que cela veut dire</l-fr><l-en>What it means</l-en></th></tr></thead><tbody id="lexique"></tbody></table></div>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#vie"><l-fr>Dans la vie</l-fr><l-en>In real life</l-en></a></li><li><a href="#experience"><l-fr>L’expérience</l-fr><l-en>The experiment</l-en></a></li><li><a href="#preuves"><l-fr>Comment le sait-on?</l-fr><l-en>How do we know?</l-en></a></li><li><a href="#metiers"><l-fr>Des métiers</l-fr><l-en>Careers</l-en></a></li><li><a href="#notes"><l-fr>Ce qui est simplifié</l-fr><l-en>What is simplified</l-en></a></li><li><a href="#texte"><l-fr>Texte complet</l-fr><l-en>Full text</l-en></a></li><li><a href="#sources">Sources</a></li></ul>
+
+<section class="notes" id="vie">
+  <h2><l-fr>Dans la vie de tous les jours</l-fr><l-en>In everyday life</l-en></h2>
+  <div class="cartes vie">
+    <div class="carton a"><canvas data-dessin="cycleATP" aria-hidden="true"></canvas>
+      <div class="fr"><h3>Ton poids en ATP</h3><p>Chaque jour, ton corps fabrique à peu près son propre poids en ATP. C’est possible parce que les mêmes molécules resservent sans arrêt&nbsp;: ADP, ATP, puis ADP.</p></div>
+      <div class="en"><h3>Your weight in ATP</h3><p>Each day, your body makes about its own weight in ATP. This is possible because the same molecules are used again and again: ADP, ATP, then ADP.</p></div></div>
+    <div class="carton n"><canvas data-dessin="muscle" aria-hidden="true"></canvas>
+      <div class="fr"><h3>L’entraînement</h3><p>Après quelques semaines d’entraînement, tes muscles ont environ un quart de mitochondries de plus. Ils fabriquent mieux l’ATP avec l’oxygène.</p></div>
+      <div class="en"><h3>Training</h3><p>After a few weeks of training, your muscles have about one quarter more mitochondria. They are better at making ATP with oxygen.</p></div></div>
+    <div class="carton b"><canvas data-dessin="brune" aria-hidden="true"></canvas>
+      <div class="fr"><h3>La graisse brune des bébés</h3><p>Dans cette graisse, une protéine (UCP1) laisse revenir des H<sup>+</sup> sans passer par l’ATP synthase. L’énergie devient de la chaleur, et le bébé reste au chaud.</p></div>
+      <div class="en"><h3>Brown fat in babies</h3><p>In this fat, a protein (UCP1) lets H<sup>+</sup> return without going through ATP synthase. The energy becomes heat, and the baby stays warm.</p></div></div>
+    <div class="carton f"><canvas data-dessin="genes" aria-hidden="true"></canvas>
+      <div class="fr"><h3>Les maladies mitochondriales</h3><p>Une mitochondrie a son propre ADN&nbsp;: 37&nbsp;gènes, dont 13 pour des protéines de la chaîne et de l’ATP synthase. Il vient presque toujours de la mère. Une mutation peut ralentir la chaîne. Le cerveau, le cœur et les muscles en souffrent le plus, car ils ont besoin de beaucoup d’ATP.</p></div>
+      <div class="en"><h3>Mitochondrial diseases</h3><p>A mitochondrion has its own DNA: 37&nbsp;genes, 13 of them for proteins of the chain and of ATP synthase. It almost always comes from the mother. A mutation can slow the chain down. The brain, the heart and the muscles suffer the most, because they need a lot of ATP.</p></div></div>
+    <div class="carton g"><canvas data-dessin="poisons" aria-hidden="true"></canvas>
+      <div class="fr"><h3>Le cyanure et le monoxyde de carbone</h3><p>Tous les deux bloquent le complexe&nbsp;IV. Le monoxyde de carbone (CO) empêche aussi le sang de transporter l’oxygène. Il n’a pas d’odeur&nbsp;: à la maison, un détecteur peut sauver des vies.</p></div>
+      <div class="en"><h3>Cyanide and carbon monoxide</h3><p>Both block complex&nbsp;IV. Carbon monoxide (CO) also keeps the blood from carrying oxygen. It has no smell: at home, a detector can save lives.</p></div></div>
+    <div class="carton h"><canvas data-dessin="dnp" aria-hidden="true"></canvas>
+      <div class="fr"><h3>Le danger du DNP</h3><p>Ce produit, vendu en ligne pour maigrir, fait traverser les H<sup>+</sup>. L’énergie part en chaleur, et la fièvre peut tuer. Santé Canada avertit qu’on ne connaît aucune dose sans danger.</p></div>
+      <div class="en"><h3>The danger of DNP</h3><p>This product, sold online for weight loss, carries H<sup>+</sup> across. The energy is lost as heat, and the fever can kill. Health Canada warns that there is no known safe dose.</p></div></div>
+  </div>
+</section>
+
+<section class="notes" id="experience">
+  <h2><l-fr>Fais l’expérience&nbsp;: la levure au travail</l-fr><l-en>Do the experiment: yeast at work</l-en></h2>
+  <p><l-fr>Que fabrique la levure avec du sucre? Trois bouteilles et trois ballons suffisent pour le voir. Les bouteilles 2 et 3 sont des témoins&nbsp;: elles servent à comparer.</l-fr><l-en>What does yeast make from sugar? Three bottles and three balloons are enough to see it. Bottles 2 and 3 are controls: they are there for comparison.</l-en></p>
+  <div class="defile"><table class="compare trois labo"><thead><tr><td></td><th scope="col" class="e"><l-fr>Bouteille 1</l-fr><l-en>Bottle 1</l-en></th><th scope="col"><l-fr>Bouteille 2 <span>témoin</span></l-fr><l-en>Bottle 2 <span>control</span></l-en></th><th scope="col"><l-fr>Bouteille 3 <span>témoin</span></l-fr><l-en>Bottle 3 <span>control</span></l-en></th></tr></thead><tbody>
+    <tr><th scope="row"><l-fr>Eau tiède (30 à 40&nbsp;°C)</l-fr><l-en>Warm water (30 to 40&nbsp;°C)</l-en></th><td>50&nbsp;mL</td><td>50&nbsp;mL</td><td>50&nbsp;mL</td></tr>
+    <tr><th scope="row"><l-fr>Levure sèche</l-fr><l-en>Dry yeast</l-en></th><td>1&nbsp;g</td><td>1&nbsp;g</td><td><l-fr>aucune</l-fr><l-en>none</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Glucose (ou sucre)</l-fr><l-en>Glucose (or sugar)</l-en></th><td>5&nbsp;g</td><td><l-fr>aucun</l-fr><l-en>none</l-en></td><td>5&nbsp;g</td></tr>
+  </tbody></table></div>
+  <ol class="marche fr">
+    <li>Mélange doucement, puis étire un ballon sur chaque goulot. Ne mets jamais de bouchon&nbsp;: la pression monterait.</li>
+    <li>Garde les bouteilles au chaud. Toutes les 10&nbsp;minutes, mesure le tour de chaque ballon avec une ficelle et une règle.</li>
+    <li>Après 40&nbsp;minutes, retire les ballons. Penche chaque bouteille au-dessus de 5&nbsp;mL d’eau de chaux, sans verser de liquide. Le CO<sub>2</sub> est plus lourd que l’air, donc il descend. Agite doucement.</li>
+    <li>Avec la main, ramène vers ton nez un peu d’air de la bouteille&nbsp;1. Que sens-tu?</li>
+  </ol>
+  <ol class="marche en">
+    <li>Mix gently, then stretch a balloon over each neck. Never use a cap: the pressure would build up.</li>
+    <li>Keep the bottles warm. Every 10&nbsp;minutes, measure the circumference of each balloon with a string and a ruler.</li>
+    <li>After 40&nbsp;minutes, take off the balloons. Tip each bottle over 5&nbsp;mL of limewater, without pouring any liquid. CO<sub>2</sub> is heavier than air, so it flows down. Swirl gently.</li>
+    <li>With your hand, waft a little air from bottle&nbsp;1 toward your nose. What do you smell?</li>
+  </ol>
+  <p class="effet grave"><l-fr><b>Sécurité&nbsp;:</b> porte des lunettes. L’eau de chaux irrite la peau et les yeux. Ne goûte rien. La mousse peut déborder&nbsp;: pose les bouteilles dans un bac.</l-fr><l-en><b>Safety:</b> wear safety glasses. Limewater irritates the skin and the eyes. Do not taste anything. The foam may overflow: place the bottles in a tray.</l-en></p>
+  <details class="solution"><summary><l-fr>Ce que tu devrais observer, et pourquoi</l-fr><l-en>What you should observe, and why</l-en></summary>
+    <ul class="fr">
+      <li><b>Le ballon&nbsp;1 gonfle.</b> Les deux autres restent presque plats&nbsp;: il faut la levure et le sucre.</li>
+      <li><b>L’eau de chaux devient trouble</b> avec la bouteille&nbsp;1. Le gaz est donc du CO<sub>2</sub>.</li>
+      <li><b>La bouteille&nbsp;1 sent l’alcool.</b> C’est l’éthanol, l’autre produit de la fermentation.</li>
+      <li><b>Attention à la conclusion&nbsp;:</b> le CO<sub>2</sub> seul ne prouve pas la fermentation, car la respiration avec oxygène en donne aussi. C’est l’éthanol qui la montre.</li>
+    </ul>
+    <ul class="en">
+      <li><b>Balloon&nbsp;1 inflates.</b> The other two stay almost flat: both yeast and sugar are needed.</li>
+      <li><b>Limewater turns cloudy</b> with bottle&nbsp;1. So the gas is CO<sub>2</sub>.</li>
+      <li><b>Bottle&nbsp;1 smells of alcohol.</b> This is ethanol, the other product of fermentation.</li>
+      <li><b>Be careful with the conclusion:</b> CO<sub>2</sub> alone does not prove fermentation, because respiration with oxygen gives some too. Ethanol is what shows it.</li>
+    </ul>
+  </details>
+  <p class="bilan"><l-fr><b>Pour aller plus loin&nbsp;:</b> change une seule chose, par exemple la température. Dans l’eau froide, la réaction est très lente. Dans l’eau trop chaude, la levure meurt et ses enzymes ne fonctionnent plus.</l-fr><l-en><b>To go further:</b> change only one thing, for example the temperature. In cold water, the reaction is very slow. In water that is too hot, the yeast dies and its enzymes no longer work.</l-en></p>
+  <p class="fiche"><l-fr><a href="../../assets/bio/sheets/labo-fr.pdf">Imprimer la fiche de laboratoire</a> (PDF, 2 pages)</l-fr><l-en><a href="../../assets/bio/sheets/labo-en.pdf">Print the lab sheet</a> (PDF, 2 pages)</l-en></p>
+</section>
+
+<section class="notes" id="preuves">
+  <h2><l-fr>Comment le sait-on?</l-fr><l-en>How do we know?</l-en></h2>
+  <p><l-fr>Personne n’a vu tout cela d’un seul coup. Voici six découvertes, dans l’ordre.</l-fr><l-en>Nobody saw all of this at once. Here are six discoveries, in order.</l-en></p>
+  <div class="cartes vie">
+    <div class="carton h"><canvas data-dessin="idee" aria-hidden="true"></canvas>
+      <div class="fr"><h3>1961 <span>Peter Mitchell, Royaume-Uni</span></h3><p>Il propose une idée nouvelle, la chimiosmose&nbsp;: la chaîne pompe des H<sup>+</sup>, et leur retour fait fabriquer l’ATP. Beaucoup de scientifiques n’y croient pas.</p><p class="montre"><b>La suite&nbsp;:</b> les expériences lui donnent raison. Il reçoit le prix Nobel de chimie en 1978.</p></div>
+      <div class="en"><h3>1961 <span>Peter Mitchell, United Kingdom</span></h3><p>He proposes a new idea, chemiosmosis: the chain pumps H<sup>+</sup>, and their return makes ATP. Many scientists do not believe it.</p><p class="montre"><b>What happened next:</b> experiments prove him right. He receives the Nobel Prize in Chemistry in 1978.</p></div></div>
+    <div class="carton n"><canvas data-dessin="bain" aria-hidden="true"></canvas>
+      <div class="fr"><h3>1966 <span>André Jagendorf et Ernest Uribe, <i>États-Unis</i></span></h3><p>Ils trempent des chloroplastes dans un bain acide, puis dans un bain à pH&nbsp;8 avec de l’ADP et du phosphate. Dans le noir, de l’ATP se forme.</p><p class="montre"><b>Ce que cela montre&nbsp;:</b> un gradient de H<sup>+</sup> suffit pour fabriquer de l’ATP.</p></div>
+      <div class="en"><h3>1966 <span>André Jagendorf and Ernest Uribe, United States</span></h3><p>They soak chloroplasts in an acidic bath, then in a bath at pH&nbsp;8 with ADP and phosphate. In the dark, ATP forms.</p><p class="montre"><b>What it shows:</b> an H<sup>+</sup> gradient is enough to make ATP.</p></div></div>
+    <div class="carton f"><canvas data-dessin="oscp" aria-hidden="true"></canvas>
+      <div class="fr"><h3>1968 <span>David MacLennan, Canadien, et Alexander Tzagoloff</span></h3><p>Ils isolent une protéine de l’ATP synthase, l’OSCP. Elle attache la tête à son bras, qui la garde immobile. Né au Manitoba, David MacLennan devient ensuite professeur à l’Université de Toronto.</p><p class="montre"><b>On sait maintenant que</b> sans l’OSCP, le passage des H<sup>+</sup> ne fait plus d’ATP. Chaque pièce compte.</p></div>
+      <div class="en"><h3>1968 <span>David MacLennan, a Canadian, and Alexander Tzagoloff</span></h3><p>They isolate a protein of ATP synthase, OSCP. It ties the head to its arm, which keeps it still. Born in Manitoba, David MacLennan then becomes a professor at the University of Toronto.</p><p class="montre"><b>We now know that</b> without OSCP, the flow of H<sup>+</sup> no longer makes ATP. Every part counts.</p></div></div>
+    <div class="carton b"><canvas data-dessin="bulle" aria-hidden="true"></canvas>
+      <div class="fr"><h3>1974 <span>Efraim Racker et Walther Stoeckenius, <i>États-Unis</i></span></h3><p>Ils mettent deux protéines dans une petite bulle de membrane&nbsp;: une pompe à H<sup>+</sup> qui marche à la lumière, prise chez un microbe, et l’ATP synthase. À la lumière, l’ATP se forme. Dans le noir, rien.</p><p class="montre"><b>Ce que cela montre&nbsp;:</b> le gradient suffit pour relier une pompe à l’ATP synthase.</p></div>
+      <div class="en"><h3>1974 <span>Efraim Racker and Walther Stoeckenius, United States</span></h3><p>They put two proteins in a small membrane bubble: an H<sup>+</sup> pump that runs on light, taken from a microbe, and ATP synthase. In the light, ATP forms. In the dark, nothing.</p><p class="montre"><b>What it shows:</b> the gradient is enough to link a pump to ATP synthase.</p></div></div>
+    <div class="carton a"><canvas data-dessin="filament" aria-hidden="true"></canvas>
+      <div class="fr"><h3>1997 <span>Hiroyuki Noji, Masasuke Yoshida et leurs collègues, Japon</span></h3><p>Ils fixent un filament lumineux à la tige de l’ATP synthase. Au microscope, ils le voient tourner.</p><p class="montre"><b>Ce que cela montre&nbsp;:</b> l’ATP synthase est un vrai moteur. La même année, Paul Boyer et John Walker partagent le prix Nobel de chimie pour avoir expliqué comment elle fabrique l’ATP.</p></div>
+      <div class="en"><h3>1997 <span>Hiroyuki Noji, Masasuke Yoshida and colleagues, Japan</span></h3><p>They attach a glowing filament to the shaft of ATP synthase. Under the microscope, they see it turn.</p><p class="montre"><b>What it shows:</b> ATP synthase is a real motor. The same year, Paul Boyer and John Walker share the Nobel Prize in Chemistry for explaining how it makes ATP.</p></div></div>
+    <div class="carton g"><canvas data-dessin="gene" aria-hidden="true"></canvas>
+      <div class="fr"><h3>2003 <span>Des équipes du Québec, de l’Ontario et des <i>États-Unis</i></span></h3><p>Elles trouvent le gène d’une maladie grave, présente dès la naissance&nbsp;: l’acidose lactique congénitale. Au Saguenay–Lac-Saint-Jean, environ une personne sur 23 porte une copie changée de ce gène, souvent sans le savoir.</p><p class="montre"><b>Ce que cela montre&nbsp;:</b> avec deux copies changées, le complexe&nbsp;IV marche mal. Les cellules manquent d’ATP, et le lactate s’accumule.</p></div>
+      <div class="en"><h3>2003 <span>Teams from Quebec, Ontario and the United States</span></h3><p>They find the gene behind a serious disease that is present from birth: congenital lactic acidosis. In Saguenay–Lac-Saint-Jean, about one person in 23 carries a changed copy of this gene, often without knowing it.</p><p class="montre"><b>What it shows:</b> with two changed copies, complex&nbsp;IV works badly. The cells run short of ATP, and lactate builds up.</p></div></div>
+  </div>
+</section>
+
+<section class="notes" id="metiers">
+  <h2><l-fr>Des métiers où cela sert</l-fr><l-en>Careers that use this</l-en></h2>
+  <div class="cartes vie paires">
+    <div class="carton n"><canvas data-dessin="effort" aria-hidden="true"></canvas>
+      <div class="fr"><h3>Kinésiologue</h3><p>Cette personne peut mesurer l’oxygène que le corps utilise pendant l’effort. Cette quantité montre le travail des mitochondries. Elle prépare ensuite des exercices pour s’entraîner, ou pour se rétablir après une blessure.</p><p class="montre"><b>Études&nbsp;:</b> baccalauréat de quatre ans en kinésiologie, examen, puis inscription à l’Ordre des kinésiologues de l’Ontario.</p></div>
+      <div class="en"><h3>Kinesiologist</h3><p>This person can measure the oxygen that the body uses during exercise. This amount shows the work of the mitochondria. Then they plan exercises to train, or to recover from an injury.</p><p class="montre"><b>Studies:</b> four-year bachelor’s degree in kinesiology, an exam, then registration with the College of Kinesiologists of Ontario.</p></div></div>
+    <div class="carton h"><canvas data-dessin="tube" aria-hidden="true"></canvas>
+      <div class="fr"><h3>Technologiste de laboratoire médical</h3><p>Cette personne analyse le sang. Trop de lactate peut vouloir dire que les cellules manquent d’oxygène, ou que les mitochondries marchent mal.</p><p class="montre"><b>Études&nbsp;:</b> trois ou quatre ans au collège ou à l’université, puis un examen national.</p></div>
+      <div class="en"><h3>Medical laboratory technologist</h3><p>This person tests blood. Too much lactate can mean that the cells lack oxygen, or that the mitochondria work badly.</p><p class="montre"><b>Studies:</b> three or four years at college or university, then a national exam.</p></div></div>
+    <div class="carton g"><canvas data-dessin="famille" aria-hidden="true"></canvas>
+      <div class="fr"><h3>Conseiller ou conseillère en génétique</h3><p>Cette personne explique aux familles comment une maladie des mitochondries se transmet&nbsp;: par la mère si le gène est dans la mitochondrie, et souvent par les deux parents s’il est dans le noyau.</p><p class="montre"><b>Études&nbsp;:</b> baccalauréat, maîtrise de deux ans (à l’Université de Toronto, par exemple), puis un examen.</p></div>
+      <div class="en"><h3>Genetic counsellor</h3><p>This person explains to families how a mitochondrial disease is passed on: by the mother if the gene is in the mitochondrion, and often by both parents if it is in the nucleus.</p><p class="montre"><b>Studies:</b> bachelor’s degree, two-year master’s degree (at the University of Toronto, for example), then an exam.</p></div></div>
+    <div class="carton b"><canvas data-dessin="bacterie" aria-hidden="true"></canvas>
+      <div class="fr"><h3>Chercheur ou chercheuse en biochimie</h3><p>Cette personne peut chercher de nouveaux médicaments. Un exemple&nbsp;: la bédaquiline bloque l’ATP synthase de la bactérie de la tuberculose, qui manque alors d’ATP.</p><p class="montre"><b>Études&nbsp;:</b> baccalauréat, maîtrise, puis souvent un doctorat.</p></div>
+      <div class="en"><h3>Biochemistry researcher</h3><p>This person can look for new medicines. One example: bedaquiline blocks the ATP synthase of the tuberculosis bacterium, which then runs short of ATP.</p><p class="montre"><b>Studies:</b> bachelor’s degree, master’s degree, then often a doctorate.</p></div></div>
+  </div>
+</section>
+
+<section class="notes deux" id="notes">
+  <div><h2><l-fr>Ce que l’animation simplifie</l-fr><l-en>What the animation simplifies</l-en></h2>
+  <ul class="fr">
+    <li>Le glucose n’est pas la seule source d’électrons&nbsp;: les graisses et les protéines que tu manges en donnent aussi.</li>
+    <li>Dans la cellule, le FAD reste attaché au complexe&nbsp;II. Ici, il arrive et repart comme le NADH, pour que tu puisses les comparer.</li>
+    <li>Quand l’ubiquinone prend deux électrons, elle prend aussi deux H<sup>+</sup>. Elle les relâche de l’autre côté, au complexe&nbsp;III.</li>
+    <li>Pour former l’eau, le complexe&nbsp;IV prend aussi des H<sup>+</sup> dans la matrice. Cela renforce encore le gradient.</li>
+    <li>Dans la membrane, les complexes sont très nombreux. Ils bougent et ne sont pas rangés en ligne.</li>
+    <li>Un complexe contient plus de relais que sur le dessin, et une pompe à protons n’est pas un canal tout droit.</li>
+    <li>Les marches de l’escalier sont à l’échelle, dans des conditions standard. Dans la cellule, elles changent un peu.</li>
+    <li>Quelques H<sup>+</sup> passent toujours à travers la membrane. Les nombres 2,5 et 1,5&nbsp;ATP sont donc des moyennes arrondies.</li>
+    <li>Dans le cycle de Krebs, la cellule fabrique souvent du GTP, une molécule qui vaut un ATP.</li>
+    <li>L’anneau de l’ATP synthase a 8&nbsp;places chez les animaux comme nous, 10 chez la levure et 14 dans les chloroplastes de l’épinard.</li>
+    <li>Le lactate et l’acide lactique sont presque la même molécule&nbsp;: l’acide a un H<sup>+</sup> de plus. Dans la cellule, c’est surtout du lactate.</li>
+    <li>Le chloroplaste fabrique d’abord un sucre à trois carbones, le G3P. La plante s’en sert ensuite pour faire du glucose, de l’amidon et d’autres molécules.</li>
+  </ul>
+  <ul class="en">
+    <li>Glucose is not the only source of electrons: the fats and proteins that you eat provide some too.</li>
+    <li>In the cell, FAD stays attached to complex&nbsp;II. Here, it comes and goes like NADH, so that you can compare them.</li>
+    <li>When ubiquinone takes two electrons, it also takes two H<sup>+</sup>. It releases them on the other side, at complex&nbsp;III.</li>
+    <li>To form water, complex&nbsp;IV also takes H<sup>+</sup> from the matrix. This makes the gradient even stronger.</li>
+    <li>In the membrane, there are very many complexes. They move around and are not lined up in a row.</li>
+    <li>A complex has more relays than in the drawing, and a proton pump is not a straight channel.</li>
+    <li>The stairs are drawn to scale, under standard conditions. In the cell, they change a little.</li>
+    <li>A few H<sup>+</sup> always leak through the membrane. So the numbers 2.5 and 1.5&nbsp;ATP are rounded averages.</li>
+    <li>In the Krebs cycle, the cell often makes GTP, a molecule that is worth one ATP.</li>
+    <li>The ring of ATP synthase has 8&nbsp;seats in animals like us, 10 in yeast and 14 in the chloroplasts of spinach.</li>
+    <li>Lactate and lactic acid are almost the same molecule: the acid has one more H<sup>+</sup>. In the cell, it is mostly lactate.</li>
+    <li>The chloroplast first makes a three-carbon sugar, G3P. The plant then uses it to make glucose, starch and other molecules.</li>
+  </ul></div>
+  <div><h2><l-fr>Le code de couleurs</l-fr><l-en>The colour code</l-en></h2>
+  <ul class="code">
+    <li><b style="background:#f5c211"></b><span><l-fr>Jaune&nbsp;: électrons</l-fr><l-en>Yellow: electrons</l-en></span></li>
+    <li><b style="background:#e6277f"></b><span><l-fr>Rose&nbsp;: H<sup>+</sup></l-fr><l-en>Pink: H<sup>+</sup></l-en></span></li>
+    <li><b style="background:#1c8f56"></b><span><l-fr>Vert&nbsp;: NADH et NAD<sup>+</sup></l-fr><l-en>Green: NADH and NAD<sup>+</sup></l-en></span></li>
+    <li><b style="background:#1a93a5"></b><span><l-fr>Turquoise&nbsp;: FADH<sub>2</sub> et FAD</l-fr><l-en>Teal: FADH<sub>2</sub> and FAD</l-en></span></li>
+    <li><b style="background:#2f3f8f"></b><span><l-fr>Bleu nuit&nbsp;: ubiquinone (Q)</l-fr><l-en>Dark blue: ubiquinone (Q)</l-en></span></li>
+    <li><b style="background:#c9203a"></b><span><l-fr>Rouge foncé&nbsp;: cytochrome&nbsp;c</l-fr><l-en>Dark red: cytochrome&nbsp;c</l-en></span></li>
+    <li><b style="background:#dd2a22"></b><span><l-fr>Rouge&nbsp;: oxygène</l-fr><l-en>Red: oxygen</l-en></span></li>
+    <li><b style="background:#6c7079"></b><span><l-fr>Gris&nbsp;: carbone</l-fr><l-en>Grey: carbon</l-en></span></li>
+    <li><b style="background:#1f55e0"></b><span><l-fr>Bleu vif&nbsp;: ATP et ADP</l-fr><l-en>Bright blue: ATP and ADP</l-en></span></li>
+    <li><b style="background:#ff9a3d"></b><span><l-fr>Orange&nbsp;: anneau et tige de l’ATP synthase</l-fr><l-en>Orange: ring and shaft of ATP synthase</l-en></span></li>
+  </ul>
+  <p class="petit"><l-fr>Le fond est violet ou rose dans l’espace intermembranaire, et pêche dans la matrice. Plus il est rose, plus il y a de H<sup>+</sup>.</l-fr><l-en>The background is violet or pink in the intermembrane space, and peach in the matrix. The pinker it is, the more H<sup>+</sup> there are.</l-en></p></div>
+</section>
+
+<section class="notes" id="texte">
+  <h2><l-fr>Le texte complet de la leçon</l-fr><l-en>The full text of the lesson</l-en></h2>
+  <details class="solution"><summary><l-fr>Lire le texte, en français et en anglais</l-fr><l-en>Read the text, in English and in French</l-en></summary><div id="recit" class="recit"></div></details>
+</section>
+
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://ecampusontario.pressbooks.pub/biocell/chapter/7-4-phosphorylation-oxydative/"><l-fr>eCampusOntario, Biologie cellulaire, 7.4 Phosphorylation oxydative (en français)</l-fr><l-en>eCampusOntario, <span lang="fr">Biologie cellulaire, 7.4 Phosphorylation oxydative</span> (in French)</l-en></a></li>
+    <li><a href="https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation" lang="en">OpenStax, Biology 2e, 7.4 Oxidative Phosphorylation</a>, <a href="https://openstax.org/books/biology-2e/pages/7-5-metabolism-without-oxygen" lang="en">7.5 Metabolism without Oxygen</a></li>
+    <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2947889/" lang="en">Watt et al., 2010: H<sup>+</sup> per ATP in animal mitochondria</a></li>
+    <li><a href="https://www.biology-pages.info/A/ATPsynthase.html" lang="en">Kimball’s Biology Pages, ATP synthase</a></li>
+    <li><a href="https://bio.libretexts.org/Courses/Coastline_College/Book-_Cells_-_Molecules_and_Mechanisms_(Wong)/07%3A_Membrane_Boundaries_and_Capturing_Energy/7.06%3A_Metabolism_I__Catabolic_Reactions/7.6.08%3A_Uncoupling_Electron_Transport_from_ATP_Synthesis" lang="en">LibreTexts, Uncoupling Electron Transport from ATP Synthesis (DNP, brown fat)</a></li>
+    <li><a href="https://medlineplus.gov/genetics/chromosome/mitochondrial-dna/" lang="en">MedlinePlus Genetics, Mitochondrial DNA</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11787188/" lang="en">Mitochondria in muscle after training (review, 2024)</a></li>
+    <li><a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=105606" lang="en">BioNumbers, daily ATP turnover</a></li>
+    <li><l-fr><a href="https://recalls-rappels.canada.ca/fr/avis-rappel/sante-canada-avise-consommateurs-ne-pas-utiliser-produits-sante-contenant-du-dnp">Santé Canada, avis sur le DNP</a></l-fr><l-en><a href="https://recalls-rappels.canada.ca/en/alert-recall/health-canada-warns-consumers-not-use-health-products-containing-potentially-dangerous">Health Canada, warning about DNP</a></l-en></li>
+    <li><a href="https://edu.rsc.org/experiments/fermentation-of-glucose-using-yeast-14-16-years/470.article" lang="en">Royal Society of Chemistry, Fermentation of glucose using yeast</a></li>
+    <li><a href="https://digfir-published.macmillanusa.com/lodish8e/asset/img_ch12/lodish8e_fig12_19.html" lang="en">Lodish et al., Molecular Cell Biology, figure 12-19 (oxygen and pH around mitochondria)</a></li>
+    <li><a href="https://ecampusontario.pressbooks.pub/bioc2580/chapter/oxidative-phosphorylation-chemiosmotic-energy-transduction/" lang="en">eCampusOntario, Oxidative phosphorylation: chemiosmotic energy transduction (ADP, oligomycin, DNP, cyanide)</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3076726" lang="en">Brand and Nicholls, 2011: measuring the oxygen used by mitochondria</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Oligomycin" lang="en">Wikipedia, Oligomycin</a></li>
+    <li><a href="https://www.bioc.cam.ac.uk/about-us/history/nobel-prizes/peter-dennis-mitchell" lang="en">University of Cambridge, Peter Mitchell (1961, Nobel 1978)</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC285771" lang="en">Jagendorf and Uribe, 1966: ATP made in the dark by an acid bath</a></li>
+    <li><a href="https://www.cdnmedhall.ca/laureates/davidmaclennan" lang="en">Canadian Medical Hall of Fame, David MacLennan</a></li>
+    <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4057687/" lang="en">OSCP, the protein that ties the head of ATP synthase to its arm (review)</a></li>
+    <li><a href="https://digfir-published.macmillanusa.com/morris2e/asset/img_ch7/morris2e_ch07_fig_07_12.html" lang="en">Morris et al., Biology: How Life Works, the experiment of Racker and Stoeckenius</a></li>
+    <li><a href="https://ideas.repec.org/a/nat/nature/v386y1997i6622d10.1038_386299a0.html" lang="en">Noji et al., 1997: direct observation of the rotation of F1-ATPase</a></li>
+    <li><a href="https://nobelprize.org/prizes/chemistry/1997/press-release" lang="en">Nobel Prize in Chemistry 1997 (Boyer, Walker, Skou)</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC141043" lang="en">Mootha et al., 2003: the gene of the Saguenay–Lac-Saint-Jean disease (LRPPRC, complex IV)</a></li>
+    <li><a href="https://www.quebec.ca/sante/problemes-de-sante/a-z/maladies-hereditaires-recessives/saguenay-lac-saint-jean-charlevoix-haute-cote-nord/acidose-lactique-congenitale"><l-fr>Gouvernement du Québec, Acidose lactique congénitale</l-fr><l-en>Government of Quebec, <span lang="fr">Acidose lactique congénitale</span> (in French)</l-en></a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6963887" lang="en">Bedaquiline and the ATP synthase of the tuberculosis bacterium (review)</a></li>
+    <li><a href="https://medlineplus.gov/lab-tests/lactate-test/" lang="en">MedlinePlus, Lactate test</a></li>
+    <li><a href="https://coko.ca/applicants/" lang="en">College of Kinesiologists of Ontario, applicants</a></li>
+    <li><a href="https://csmls.org/certification/medical-laboratory-professionals/how-to-become-a-medical-lab-professional/" lang="en">CSMLS, how to become a medical laboratory professional</a></li>
+    <li><a href="https://moleculargenetics.utoronto.ca/master-science-genetic-counselling" lang="en">University of Toronto, MSc in Genetic Counselling</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1681358" lang="en">Wilson et al., 2006: why students should trace matter and energy</a></li>
+  </ul>
+  <p class="petit"><l-fr>La voix est une voix de synthèse (Supertonic&nbsp;3).</l-fr><l-en>The voice is a synthetic voice (Supertonic&nbsp;3).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI4U : A1.9, A1.10, A2.1, A2.2, C1.1, C1.3, C1.4, C1.5, C1.6, C2.1, C2.3, C3.2</l-fr><l-en>SBI4U curriculum (codes of the French document): A1.9, A1.10, A2.1, A2.2, C1.1, C1.3, C1.4, C1.5, C1.6, C2.1, C2.3, C3.2</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="glycolyse.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La glycolyse</l-fr><l-en>Glycolysis</l-en></a>
+<a rel="next" href="adn.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>La réplication de l’ADN</l-fr><l-en>DNA replication</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biology, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sbi4u/chaine.html" data-title="La chaîne de transport d’électrons | SBI4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="glycolyse.html">Glycolyse</a>
+<a data-to="chaine.html" aria-current="page">Chaîne de transport d’électrons</a>
+<a data-to="adn.html">Réplication de l’ADN</a>
+<a data-to="proteines.html">Synthèse des protéines</a>
+</nav>
+<a class="lang" data-to="../en/sbi4u/chaine.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biologie, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+</template>
+</body>
+</html>

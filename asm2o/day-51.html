@@ -3,19 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 51 : Précompositions et boucles</title>
-<meta name="description" content="Ranger une animation dans une précomposition">
+<title>Jour 51 : Précompositions et boucles | ASM2O</title>
+<meta name="description" content="Dans une machine, un programme peut en contenir un autre, qui en contient un autre. Dans After Effects, une composition aussi.">
 <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
+<meta property="og:title" content="Jour 51 : Précompositions et boucles | ASM2O">
+<meta property="og:description" content="Dans une machine, un programme peut en contenir un autre, qui en contient un autre. Dans After Effects, une composition aussi.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/grid.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
 </head>
 <body data-base="../" data-course="asm2o" data-day="51" data-world="grid">
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="bar"><div class="wrap">
-<a class="name" href="../index.html">Arts médiatiques</a>
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">ASM2O</a></p>
 <button type="button" popovertarget="menu">Menu</button>
-<nav id="menu" popover>
+<nav id="menu" aria-label="Menu du cours" popover>
 <a href="index.html">Horaire</a>
 <a href="projects.html">Projets</a>
 <a href="files.html">Fichiers</a>
@@ -30,9 +35,48 @@
 <p class="where">Jour 51, <a href="index.html#unit-5">unité 5 : Animer avec After Effects</a></p>
 <h1>Précompositions et boucles</h1>
 <img class="art" src="../assets/img/art-grid.svg" width="1200" height="114" alt="" style="view-transition-name:unit-5">
+<nav class="strip" aria-label="Les jours de l'unité 5"><ol>
+<li><a href="day-45.html" title="Entrer dans After Effects">45</a></li>
+<li><a href="day-46.html" title="Les cinq propriétés">46</a></li>
+<li><a href="day-47.html" title="Le lissage">47</a></li>
+<li><a href="day-48.html" title="Donner la vie">48</a></li>
+<li><a href="day-49.html" title="Des lignes de lumière">49</a></li>
+<li><a href="day-50.html" title="Parents et objets nuls">50</a></li>
+<li><a href="day-51.html" title="Précompositions et boucles" aria-current="page">51</a></li>
+<li><a href="day-52.html" title="Masques et caches">52</a></li>
+<li><a href="day-53.html" title="Réveiller son affiche">53</a></li>
+<li><a href="day-54.html" title="Le scénarimage">54</a></li>
+<li><a href="day-55.html" title="Les expressions">55</a></li>
+<li><a href="day-56.html" title="Projet 4 : planifier un logo animé">56</a></li>
+<li><a href="day-57.html" title="Projet 4 : période de travail">57</a></li>
+<li><a href="day-58.html" title="Projet 4 : la projection">58</a></li>
+</ol></nav>
 </header>
 
 <div class="lesson">
+<aside>
+<details class="when">
+<summary>Les 75 minutes d’aujourd’hui</summary>
+<ol class="plan">
+<li><b>10 min</b> Mise en train</li>
+<li><b>20 min</b> Leçon</li>
+<li><b>35 min</b> La boucle</li>
+<li><b>10 min</b> Remise</li>
+</ol>
+</details>
+<details class="toc">
+<summary>Dans cette leçon</summary>
+<ol>
+<li><a href="#une-boite-encore">Une boîte, encore</a></li>
+<li><a href="#une-boucle-parfaite">Une boucle parfaite</a></li>
+<li><a href="#le-flou-de-mouvement">Le flou de mouvement</a></li>
+<li><a href="#a-toi-la-boucle">À toi : la boucle</a></li>
+<li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
+<li><a href="#quete-secondaire-tron">Quête secondaire</a></li>
+<li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
+</ol>
+</details>
+</aside>
 <article>
 <p class="lore">Dans une machine, un programme peut en contenir un autre, qui en contient un autre. Dans After Effects, une composition aussi.</p>
 <section class="goals">
@@ -43,84 +87,72 @@
 <li>Utiliser le flou de mouvement</li>
 </ul>
 </section>
-
-<h2>Une boîte, encore</h2>
-<p>Tu connais l'objet dynamique de Photoshop. La <strong>précomposition</strong> est sa cousine. Sélectionne des calques et appuie sur <kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>C</kbd> : <strong>Layer &gt; Pre-compose</strong> (<em>Calque &gt; Précomposer</em>). Ils entrent dans une boîte qui se comporte comme un seul calque.</p>
+<h2 id="une-boite-encore">Une boîte, encore</h2>
+<p>Tu connais l’objet dynamique de Photoshop. La <strong>précomposition</strong> est sa cousine. Sélectionne des calques et appuie sur <kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>C</kbd> : <strong>Layer &gt; Pre-compose</strong> (<em>Calque &gt; Précomposer</em>). Ils entrent dans une boîte qui se comporte comme un seul calque.</p>
 <p>À quoi cela sert :</p>
 <ul>
 <li><strong>ranger</strong> un montage qui compte trente calques;</li>
 <li><strong>répéter</strong> : anime une roue une seule fois, place-la vingt fois;</li>
 <li><strong>appliquer</strong> un effet, un fondu ou un masque à tout le groupe.</li>
 </ul>
-<p>Double-clique pour entrer. Le chemin au-dessus de l'image te ramène à la sortie.</p>
+<p>Double-clique pour entrer. Le chemin au-dessus de l’image te ramène à la sortie.</p>
 <div class="note">
 <p><strong>Deux choix dans la fenêtre</strong></p>
-<p><strong>Move all attributes</strong> (<em>Déplacer tous les attributs</em>) met aussi les animations dans la boîte. C'est presque toujours celui que tu veux.</p>
+<p><strong>Move all attributes</strong> (<em>Déplacer tous les attributs</em>) met aussi les animations dans la boîte. C’est presque toujours celui que tu veux.</p>
 </div>
-<h2>Une boucle parfaite</h2>
+<h2 id="une-boucle-parfaite">Une boucle parfaite</h2>
 <p>Une boucle est réussie quand personne ne peut dire où elle commence.</p>
 <ol>
-<li>La dernière pose est <strong>identique</strong> à la première : copie-colle l'image clé.</li>
-<li>La boucle s'arrête <strong>une image avant</strong> cette dernière pose. Sinon, la même image passe deux fois et on voit un petit arrêt.</li>
-<li>Tout ce qui bouge finit en même temps, ou à une fraction exacte : une roue fait deux tours pendant que l'autre en fait un.</li>
+<li>La dernière pose est <strong>identique</strong> à la première : copie-colle l’image clé.</li>
+<li>La boucle s’arrête <strong>une image avant</strong> cette dernière pose. Sinon, la même image passe deux fois et on voit un petit arrêt.</li>
+<li>Tout ce qui bouge finit en même temps, ou à une fraction exacte : une roue fait deux tours pendant que l’autre en fait un.</li>
 </ol>
 <p>Ensuite, clic droit sur la précomposition : <strong>Time &gt; Enable Time Remapping</strong> (<em>Temps &gt; Activer le remappage temporel</em>), ou, plus simple, duplique-la bout à bout.</p>
-<h2>Le flou de mouvement</h2>
-<p>Un appareil photo garde l'obturateur ouvert un court instant, et ce qui est rapide laisse une trace. Coche la case <strong>Motion Blur</strong> (<em>Flou de mouvement</em>), celle avec les trois cercles, sur le calque, <strong>puis</strong> le même bouton en haut du panneau Timeline. Il en faut deux.</p>
-<h2>À toi : la boucle</h2>
-<p>Crée une boucle carrée de 1080 × 1080 pixels, de quatre secondes, qu'on pourrait regarder pendant une heure.</p>
-<figure><video controls loop muted playsinline preload="none" poster="../assets/studio/ex/boucle.webp" src="../assets/studio/ex/boucle.mp4"></video><figcaption>Un seul disque animé, copié seize fois avec un décalage. Trouve le moment où la boucle recommence.</figcaption></figure>
+<h2 id="le-flou-de-mouvement">Le flou de mouvement</h2>
+<p>Un appareil photo garde l’obturateur ouvert un court instant, et ce qui est rapide laisse une trace. Coche la case <strong>Motion Blur</strong> (<em>Flou de mouvement</em>), celle avec les trois cercles, sur le calque, <strong>puis</strong> le même bouton en haut du panneau Timeline. Il en faut deux.</p>
+<h2 id="a-toi-la-boucle">À toi : la boucle</h2>
+<p>Crée une boucle carrée de 1080 × 1080 pixels, de quatre secondes, qu’on pourrait regarder pendant une heure.</p>
+<figure><video width="720" height="720" controls loop muted playsinline preload="none" poster="../assets/studio/ex/boucle.webp" src="../assets/studio/ex/boucle.mp4"></video><figcaption>Un seul disque animé, copié seize fois avec un décalage. Trouve le moment où la boucle recommence.</figcaption></figure>
 <ol>
 <li>Choisis une machine imaginaire : une horloge, un réacteur, une usine à disques, un cœur de programme.</li>
 <li>Dessine une pièce. Anime-la. Précompose.</li>
-<li>Répète la précomposition au moins quatre fois, avec un <strong>décalage</strong> dans le temps. Glisse chaque barre de quelques images : c'est ce qui donne une vague.</li>
+<li>Répète la précomposition au moins quatre fois, avec un <strong>décalage</strong> dans le temps. Glisse chaque barre de quelques images : c’est ce qui donne une vague.</li>
 <li>Limite-toi à trois couleurs.</li>
 <li>Ajoute un petit événement, une seule fois par boucle : une étincelle, une porte, un regard.</li>
 <li>Active le flou de mouvement.</li>
-<li>Rends le fichier et lis-le en boucle, dix fois. Demande à quelqu'un de lever la main quand ça recommence.</li>
+<li>Rends le fichier et lis-le en boucle, dix fois. Demande à quelqu’un de lever la main quand ça recommence.</li>
 </ol>
 <section class="handin">
-<h2>À remettre aujourd'hui</h2>
+<h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
 <p>Ta boucle en MP4 et le nom de chacune de tes précompositions.</p>
 <p class="small">Dans Teams, avant la fin de la période.</p>
 </section>
 <section class="quest">
-<h2>Quête secondaire : Tron</h2>
-<p>Relie ta boucle à celle d'une ou d'un camarade : une bille sort de ton carré et entre dans le sien.</p>
-<p class="small">Facultatif. Tu n&#39;as besoin que de ce que tu as appris jusqu&#39;ici.</p>
+<h2 id="quete-secondaire-tron">Quête secondaire : Tron</h2>
+<p>Relie ta boucle à celle d’une ou d’un camarade : une bille sort de ton carré et entre dans le sien.</p>
+<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
 </section>
 <section class="new">
-<h2>Nouveau aujourd'hui</h2>
+<h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>
 <dl>
 <div><dt>précomposition</dt><dd>une composition placée dans une autre comme un seul calque (<em>precomp</em>)</dd></div>
 <div><dt>boucle</dt><dd>une animation dont la fin rejoint le début</dd></div>
-<div><dt>flou de mouvement</dt><dd>la traînée d'un objet rapide, comme en photo (<em>motion blur</em>)</dd></div>
+<div><dt>flou de mouvement</dt><dd>la traînée d’un objet rapide, comme en photo (<em>motion blur</em>)</dd></div>
 </dl>
 </section>
-<nav class="pager">
+
+<p class="codes">Curriculum : <a href="outline.html#A2" title="utiliser des principes (hybridation, interactivité, temps, point de vue) selon les effets recherchés">A2.2</a>, <a href="outline.html#A3" title="utiliser des techniques, des outils et des logiciels pour intégrer l&#x27;image, le texte, le son et le mouvement">A3.2</a></p>
+<nav class="pager" aria-label="Jour précédent et jour suivant">
 <a rel="prev" href="day-50.html"><b>Jour 50</b>Parents et objets nuls</a>
 <a rel="next" href="day-52.html"><b>Jour 52</b>Masques et caches</a>
 </nav>
 </article>
-
-<aside>
-<section>
-<h2>Les 75 minutes d'aujourd'hui</h2>
-<ol class="plan">
-<li><b>10 min</b> Mise en train</li>
-<li><b>20 min</b> Leçon</li>
-<li><b>35 min</b> La boucle</li>
-<li><b>10 min</b> Remise</li>
-</ol>
-</section>
-<section>
-<h2>Curriculum</h2>
-<p><a href="outline.html#A2" title="utiliser des principes (hybridation, interactivité, temps, point de vue) selon les effets recherchés">A2.2</a>, <a href="outline.html#A3" title="utiliser des techniques, des outils et des logiciels pour intégrer l&#x27;image, le texte, le son et le mouvement">A3.2</a></p>
-</section>
-</aside>
 </div>
 </main>
 
-<footer class="foot"><div class="wrap"><p>Arts médiatiques. ASM2O, Arts médiatiques</p></div></footer>
+<footer class="foot"><div class="wrap">
+<p>ASM2O, Arts médiatiques</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
 </body>
 </html>

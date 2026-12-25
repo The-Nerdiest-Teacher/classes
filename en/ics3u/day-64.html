@@ -3,20 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 64: A shift timer for the control room</title>
-<meta name="description" content="Day 64: A shift timer for the control room">
+<title>Day 64: A shift timer for the control room | ICS3U</title>
+<meta name="description" content="Nobody can watch screens for twelve hours without a break. We build a timer that alternates 25 minutes of work with 5 minutes of rest.">
 <link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="../../assets/site.js" defer></script>
 <script src="../../assets/python.js" defer></script>
+<meta property="og:title" content="Day 64: A shift timer for the control room | ICS3U">
+<meta property="og:description" content="Nobody can watch screens for twelve hours without a break. We build a timer that alternates 25 minutes of work with 5 minutes of rest.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/jurassic.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
 </head>
 <body data-base="../../" data-day="64" data-world="jurassic">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar"><div class="wrap">
-<a class="name" href="../index.html">Computer Studies</a>
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">ICS3U</a></p>
 <button type="button" popovertarget="menu">Menu</button>
-<nav id="menu" popover>
+<nav id="menu" aria-label="Course menu" popover>
 <a href="index.html">Schedule</a>
 <a href="assignments.html">Assignments</a>
 <a href="reference.html">Python reference</a>
@@ -31,9 +36,46 @@
 <p class="where">Day 64, <a href="index.html#unit-6">Unit 6: Files, data and windows</a></p>
 <h1>A shift timer for the control room</h1>
 <img class="art" src="../../assets/img/art-jurassic.svg" width="1200" height="196" alt="" style="view-transition-name:unit-6">
+<nav class="strip" aria-label="The days of unit 6"><ol>
+<li><a href="day-60.html" title="Reading and writing files: the park&#x27;s logbook">60</a></li>
+<li><a href="day-61.html" title="Tables of data: CSV and pandas">61</a></li>
+<li><a href="day-62.html" title="Your first window with Tkinter: a control room panel">62</a></li>
+<li><a href="day-63.html" title="Laying out a converter with grid">63</a></li>
+<li><a href="day-64.html" title="A shift timer for the control room" aria-current="page">64</a></li>
+<li><a href="day-65.html" title="Work period: Assignment 7, a tool for the park">65</a></li>
+<li><a href="day-66.html" title="A password keeper">66</a></li>
+<li><a href="day-67.html" title="JSON: saving real data">67</a></li>
+<li><a href="day-68.html" title="Work period: finish your tool for the park">68</a></li>
+<li><a href="day-69.html" title="Unit 6 test: files, data and windows">69</a></li>
+</ol></nav>
 </header>
 
 <div class="lesson">
+<aside>
+<details class="when">
+<summary>Today’s 75 minutes</summary>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>20 min</b> Lesson</li>
+<li><b>40 min</b> Project</li>
+<li><b>5 min</b> Exit ticket</li>
+</ol>
+</details>
+<details class="toc">
+<summary>In this lesson</summary>
+<ol>
+<li><a href="#warm-up">Warm-up</a></li>
+<li><a href="#why-the-breaks-matter">Why the breaks matter</a></li>
+<li><a href="#time-in-an-event-driven-program">Time in an event-driven program</a></li>
+<li><a href="#minutes-and-seconds">Minutes and seconds</a></li>
+<li><a href="#today-s-project-the-control-room-timer">Today’s project</a></li>
+<li><a href="#exit-ticket">Exit ticket</a></li>
+<li><a href="#hand-in-today">Hand in today</a></li>
+<li><a href="#side-quest-jurassic-park">Side quest</a></li>
+<li><a href="#new-today">New today</a></li>
+</ol>
+</details>
+</aside>
 <article>
 <p class="lore">Nobody can watch screens for twelve hours without a break. We build a timer that alternates 25 minutes of work with 5 minutes of rest.</p>
 <section class="goals">
@@ -44,10 +86,9 @@
 <li>Explain how regular breaks protect your eyes and your body</li>
 </ul>
 </section>
-
-<h2>Warm-up</h2>
+<h2 id="warm-up">Warm-up</h2>
 <p>In the control room, the operators watch their screens for hours, and a tired operator misses the alarm that matters. The Pomodoro technique keeps a mind fresh: work for 25 minutes, then take a 5-minute break. After four rounds, take a longer break of 20 minutes. Write the order of the first eight periods. Which ones are odd, which are even?</p>
-<h2>Why the breaks matter</h2>
+<h2 id="why-the-breaks-matter">Why the breaks matter</h2>
 <p>Hours in front of a screen strain your eyes, your neck and your wrists. Breaks are the cheapest way to prevent it.</p>
 <ul>
 <li><strong>Eyes:</strong> every 20 minutes, look at something 6 metres away for 20 seconds.</li>
@@ -55,7 +96,7 @@
 <li><strong>Posture:</strong> when you sit down again, check that your feet are flat, your screen is at eye level and your elbows are bent at about 90 degrees.</li>
 </ul>
 <p>Your timer will remind you to do all three.</p>
-<h2>Time in an event-driven program</h2>
+<h2 id="time-in-an-event-driven-program">Time in an event-driven program</h2>
 <p>In Pixel Python, you used <code>time.sleep()</code> in a loop. In a window, that would freeze everything, because <code>mainloop()</code> could not notice clicks. Tkinter has its own tool: "call this function after so many milliseconds".</p>
 <pre class="py ide" data-name="countdown.py">from tkinter import Tk, Label
 
@@ -74,7 +115,7 @@ window.mainloop()
 </pre>
 <p>The function arranges its own next call, a second later. In between, the window is free to react.</p>
 <p>To stop it, keep the ID that <code>after()</code> returns: <code>timer = window.after(...)</code>, and later <code>window.after_cancel(timer)</code>.</p>
-<h2>Minutes and seconds</h2>
+<h2 id="minutes-and-seconds">Minutes and seconds</h2>
 <pre class="py run">seconds = 1485
 print(f"{seconds // 60:02}:{seconds % 60:02}")
 seconds = 245
@@ -87,7 +128,7 @@ print(f"{seconds // 60:02}:{seconds % 60:02}")
 </details>
 <p><code>:02</code> means at least two digits, filled with zeros.</p>
 <div class="project">
-<h3>Today's project: the control room timer</h3>
+<h2 id="today-s-project-the-control-room-timer">Today’s project: the control room timer</h2>
 <p>Build a timer with Start and Reset that goes through the work and break periods by itself.</p>
 </div>
 <figure>
@@ -114,14 +155,14 @@ print(f"{seconds // 60:02}:{seconds % 60:02}")
 <li>Use a <code>Canvas</code> with a circle that shrinks as time passes.</li>
 <li>Let the user set the lengths, or make a sound with <code>window.bell()</code>.</li>
 </ul>
-<h2>Exit ticket</h2>
+<h2 id="exit-ticket">Exit ticket</h2>
 <p>Why must a window program never use <code>time.sleep(1500)</code>? And name two things your body needs during a break from the screen.</p>
 <details>
 <summary>What does after_cancel need, and where do you get it?</summary>
 <p>It needs the ID of the scheduled call. after() returns that ID, so save it when you schedule.</p>
 </details>
 <section class="handin">
-<h2>Hand in today</h2>
+<h2 id="hand-in-today">Hand in today</h2>
 <p>Your timer, <code>study_timer.py</code>, as it is right now.</p>
 <pre class="py run" data-name="My hand-in" data-save="day-64"># Day 64: A shift timer for the control room
 # Name: 
@@ -130,42 +171,31 @@ print(f"{seconds // 60:02}:{seconds % 60:02}")
 <p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
 </section>
 <section class="quest">
-<h2>Side quest: Jurassic Park</h2>
+<h2 id="side-quest-jurassic-park">Side quest: Jurassic Park</h2>
 <p>Add a Skip button that ends the current period and starts the next one at once.</p>
 <p class="small">Optional. It uses only what you have learned so far.</p>
 </section>
 <section class="new">
-<h2>New today</h2>
+<h2 id="new-today">New today</h2>
 <dl>
 <div><dt><code>.after(1000, tick)</code></dt><dd>Tells the window to call the function <code>tick</code> in 1000 milliseconds, which is one second.</dd></div>
 <div><dt>why not <code>time.sleep()</code></dt><dd>In a window, <code>sleep</code> freezes everything, including the buttons. <code>.after()</code> lets the window keep working while it waits.</dd></div>
 <div><dt><code>.after_cancel()</code></dt><dd>Cancels a call that <code>.after()</code> scheduled. It needs the ID that <code>.after()</code> returned.</dd></div>
 </dl>
 </section>
-<nav class="pager">
+
+<p class="codes">Curriculum: <a href="outline.html#B1" title="Define the scope and lifetime of variables">B1.4</a>, <a href="outline.html#B1" title="Describe different kinds of functions: with or without parameters, with or without a return value, recursive">B1.5</a>, <a href="outline.html#B2" title="Explain how the control structures of a program work: sequence, selection and repetition">B2.3</a>, <a href="outline.html#C1" title="Use different approaches to solve problems">C1.2</a>, <a href="outline.html#C3" title="Design functions that meet given needs">C3.1</a>, <a href="outline.html#C3" title="Design user-friendly interfaces: console, web page or graphical">C3.4</a>, <a href="outline.html#D1" title="Describe ways to prevent health problems linked to computer use">D1.4</a></p>
+<nav class="pager" aria-label="Previous and next day">
 <a rel="prev" href="day-63.html"><b>Day 63</b>Laying out a converter with grid</a>
 <a rel="next" href="day-65.html"><b>Day 65</b>Work period: Assignment 7, a tool for the park</a>
 </nav>
 </article>
-
-<aside>
-<section>
-<h2>Today's 75 minutes</h2>
-<ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>20 min</b> Lesson</li>
-<li><b>40 min</b> Project</li>
-<li><b>5 min</b> Exit ticket</li>
-</ol>
-</section>
-<section>
-<h2>Curriculum</h2>
-<p><a href="outline.html#B1" title="Define the scope and lifetime of variables">B1.4</a>, <a href="outline.html#B1" title="Describe different kinds of functions: with or without parameters, with or without a return value, recursive">B1.5</a>, <a href="outline.html#B2" title="Explain how the control structures of a program work: sequence, selection and repetition">B2.3</a>, <a href="outline.html#C1" title="Use different approaches to solve problems">C1.2</a>, <a href="outline.html#C3" title="Design functions that meet given needs">C3.1</a>, <a href="outline.html#C3" title="Design user-friendly interfaces: console, web page or graphical">C3.4</a>, <a href="outline.html#D1" title="Describe ways to prevent health problems linked to computer use">D1.4</a></p>
-</section>
-</aside>
 </div>
 </main>
 
-<footer class="foot"><div class="wrap"><p>Computer Studies. ICS3U, Introduction to Computer Science</p></div></footer>
+<footer class="foot"><div class="wrap">
+<p>ICS3U, Introduction to Computer Science</p>
+<p><a href="../index.html">My courses</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
 </body>
 </html>

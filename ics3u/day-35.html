@@ -3,20 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 35 : Le débogage et les plans de tests</title>
-<meta name="description" content="Jour 35 : Le débogage et les plans de tests">
+<title>Jour 35 : Le débogage et les plans de tests | ICS3U</title>
+<meta name="description" content="Dans presque tous les films, quelqu’un a un mauvais pressentiment. En programmation, on fait mieux que le ressentir : on écrit un plan de tests et on vérifie.">
 <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
 <script src="../assets/python.js" defer></script>
+<meta property="og:title" content="Jour 35 : Le débogage et les plans de tests | ICS3U">
+<meta property="og:description" content="Dans presque tous les films, quelqu’un a un mauvais pressentiment. En programmation, on fait mieux que le ressentir : on écrit un plan de tests et on vérifie.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/wars.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
 </head>
 <body data-base="../" data-day="35" data-world="wars">
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="bar"><div class="wrap">
-<a class="name" href="../index.html">Études informatiques</a>
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">ICS3U</a></p>
 <button type="button" popovertarget="menu">Menu</button>
-<nav id="menu" popover>
+<nav id="menu" aria-label="Menu du cours" popover>
 <a href="index.html">Horaire</a>
 <a href="assignments.html">Travaux</a>
 <a href="reference.html">Aide-mémoire Python</a>
@@ -31,11 +36,52 @@
 <p class="where">Jour 35, <a href="index.html#unit-3">unité 3 : Fonctions et données</a></p>
 <h1>Le débogage et les plans de tests</h1>
 <img class="art" src="../assets/img/art-wars.svg" width="1200" height="120" alt="" style="view-transition-name:unit-3">
+<nav class="strip" aria-label="Les jours de l'unité 3"><ol>
+<li><a href="day-28.html" title="Les fonctions à paramètres">28</a></li>
+<li><a href="day-29.html" title="Des messages secrets avec le chiffre de César">29</a></li>
+<li><a href="day-30.html" title="Les dictionnaires">30</a></li>
+<li><a href="day-31.html" title="Les structures imbriquées et un encan silencieux">31</a></li>
+<li><a href="day-32.html" title="Les fonctions qui renvoient une réponse">32</a></li>
+<li><a href="day-33.html" title="Construis une calculatrice">33</a></li>
+<li><a href="day-34.html" title="La portée, les constantes et un jeu de devinette">34</a></li>
+<li><a href="day-35.html" title="Le débogage et les plans de tests" aria-current="page">35</a></li>
+<li><a href="day-36.html" title="Gérer les erreurs avec try et except">36</a></li>
+<li><a href="day-37.html" title="Les algorithmes classiques">37</a></li>
+<li><a href="day-38.html" title="Le blackjack de la cantina : le plan et les premières fonctions">38</a></li>
+<li><a href="day-39.html" title="Période de travail : travail 4, le blackjack de la cantina">39</a></li>
+<li><a href="day-40.html" title="Période de travail : tests et finition du blackjack">40</a></li>
+<li><a href="day-41.html" title="Test de l&#x27;unité 3 : les fonctions et les données">41</a></li>
+</ol></nav>
 </header>
 
 <div class="lesson">
+<aside>
+<details class="when">
+<summary>Les 75 minutes d’aujourd’hui</summary>
+<ol class="plan">
+<li><b>5 min</b> Mise en train</li>
+<li><b>20 min</b> Leçon</li>
+<li><b>40 min</b> Chasse aux bogues</li>
+<li><b>10 min</b> Billet de sortie</li>
+</ol>
+</details>
+<details class="toc">
+<summary>Dans cette leçon</summary>
+<ol>
+<li><a href="#mise-en-train">Mise en train</a></li>
+<li><a href="#trois-sortes-d-erreurs">Trois sortes d’erreurs</a></li>
+<li><a href="#une-methode-qui-fonctionne">Une méthode qui fonctionne</a></li>
+<li><a href="#un-plan-de-tests">Un plan de tests</a></li>
+<li><a href="#chasse-aux-bogues">Chasse aux bogues</a></li>
+<li><a href="#billet-de-sortie">Billet de sortie</a></li>
+<li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
+<li><a href="#quete-secondaire-star-wars">Quête secondaire</a></li>
+<li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
+</ol>
+</details>
+</aside>
 <article>
-<p class="lore">Dans presque tous les films, quelqu'un a un mauvais pressentiment. En programmation, on fait mieux que le ressentir : on écrit un plan de tests et on vérifie.</p>
+<p class="lore">Dans presque tous les films, quelqu’un a un mauvais pressentiment. En programmation, on fait mieux que le ressentir : on écrit un plan de tests et on vérifie.</p>
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
@@ -44,11 +90,10 @@
 <li>Rédiger un plan de tests qui couvre les entrées normales, limites et incorrectes</li>
 </ul>
 </section>
-<p class="no-ai"><strong>Pas d'IA dans cette unité.</strong> Écris chaque ligne toi-même : pas de ChatGPT, de Copilot, de Gemini ni d'aucun autre outil d'IA, en classe comme à la maison. Tu es ici pour développer une habileté, et personne ne peut la développer à ta place. <a href="outline.html#ai">Pourquoi?</a></p>
-
-<h2>Mise en train</h2>
-<p>Même le meilleur droïde a besoin de réparations, et c'est pareil pour un programme. En 1947, des ingénieurs ont trouvé un vrai papillon de nuit coincé dans un relais de l'ordinateur Harvard Mark II, et l'ont collé dans leur journal de bord. En anglais, <em>bug</em> veut dire « insecte », et c'est de là que vient le mot <strong>bogue</strong>. Quel est le plus long moment que tu as passé sur un seul bogue jusqu'ici? Qu'est-ce que c'était?</p>
-<h2>Trois sortes d'erreurs</h2>
+<p class="no-ai"><strong>Pas d’IA dans cette unité.</strong> Écris chaque ligne toi-même : pas de ChatGPT, de Copilot, de Gemini ni d’aucun autre outil d’IA, en classe comme à la maison. Tu es ici pour développer une habileté, et personne ne peut la développer à ta place. <a href="outline.html#ai">Pourquoi?</a></p>
+<h2 id="mise-en-train">Mise en train</h2>
+<p>Même le meilleur droïde a besoin de réparations, et c’est pareil pour un programme. En 1947, des ingénieurs ont trouvé un vrai papillon de nuit coincé dans un relais de l’ordinateur Harvard Mark II, et l’ont collé dans leur journal de bord. En anglais, <em>bug</em> veut dire « insecte », et c’est de là que vient le mot <strong>bogue</strong>. Quel est le plus long moment que tu as passé sur un seul bogue jusqu’ici? Qu’est-ce que c’était?</p>
+<h2 id="trois-sortes-d-erreurs">Trois sortes d’erreurs</h2>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -60,12 +105,12 @@
 <tbody>
 <tr>
 <td><strong>Erreur de syntaxe</strong></td>
-<td>Avant que quoi que ce soit s'exécute</td>
+<td>Avant que quoi que ce soit s’exécute</td>
 <td>Une parenthèse oubliée</td>
 </tr>
 <tr>
-<td><strong>Erreur d'exécution</strong> (<em>run-time error</em>)</td>
-<td>Quand la ligne s'exécute</td>
+<td><strong>Erreur d’exécution</strong> (<em>run-time error</em>)</td>
+<td>Quand la ligne s’exécute</td>
 <td><code>int("wookiee")</code>, un indice hors de la liste</td>
 </tr>
 <tr>
@@ -75,19 +120,19 @@
 </tr>
 </tbody>
 </table></div>
-<h2>Une méthode qui fonctionne</h2>
-<p>Trouver et corriger les bogues, c'est <strong>déboguer</strong>.</p>
+<h2 id="une-methode-qui-fonctionne">Une méthode qui fonctionne</h2>
+<p>Trouver et corriger les bogues, c’est <strong>déboguer</strong>.</p>
 <ol>
-<li><strong>Décris le problème.</strong> À quoi t'attendais-tu, et que s'est-il passé?</li>
+<li><strong>Décris le problème.</strong> À quoi t’attendais-tu, et que s’est-il passé?</li>
 <li><strong>Reproduis-le.</strong> Trouve une entrée qui fait échouer le programme chaque fois.</li>
-<li><strong>Joue à l'ordinateur.</strong> Parcours le code une ligne à la fois, en notant les variables dans une table de trace.</li>
+<li><strong>Joue à l’ordinateur.</strong> Parcours le code une ligne à la fois, en notant les variables dans une table de trace.</li>
 <li><strong>Affiche.</strong> Ajoute des lignes <code>print()</code> temporaires qui montrent où en sont les variables : <code>print("DEBUG", i, total)</code>.</li>
-<li><strong>Utilise un débogueur.</strong> Dans PyCharm, clique à côté d'un numéro de ligne pour y placer un point rouge (un point d'arrêt, <em>breakpoint</em>). Fais un clic droit dans le code et choisis <strong>Debug</strong>. Le programme s'arrête au point rouge et montre toutes les variables. Avance avec F8 (<strong>Step Over</strong>, par-dessus) et F7 (<strong>Step Into</strong>, à l'intérieur).</li>
+<li><strong>Utilise un débogueur.</strong> Dans PyCharm, clique à côté d’un numéro de ligne pour y placer un point rouge (un point d’arrêt, <em>breakpoint</em>). Fais un clic droit dans le code et choisis <strong>Debug</strong>. Le programme s’arrête au point rouge et montre toutes les variables. Avance avec F8 (<strong>Step Over</strong>, par-dessus) et F7 (<strong>Step Into</strong>, à l’intérieur).</li>
 <li><strong>Change une seule chose à la fois</strong>, et exécute après chaque changement.</li>
-<li><strong>Prends une pause,</strong> ou explique le problème à quelqu'un.</li>
+<li><strong>Prends une pause,</strong> ou explique le problème à quelqu’un.</li>
 </ol>
-<h2>Un plan de tests</h2>
-<p>À l'école de pilotage des Rebelles, un pointage de 50 ou plus au simulateur est une réussite. Voici un plan pour tester une fonction qui transforme un pointage en « Réussite » ou en « Échec » :</p>
+<h2 id="un-plan-de-tests">Un plan de tests</h2>
+<p>À l’école de pilotage des Rebelles, un pointage de 50 ou plus au simulateur est une réussite. Voici un plan pour tester une fonction qui transforme un pointage en « Réussite » ou en « Échec » :</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -144,29 +189,29 @@
 <tr>
 <td>Impossible</td>
 <td>140</td>
-<td>Message d'erreur</td>
+<td>Message d’erreur</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td>Mauvais type</td>
 <td>wookiee</td>
-<td>Message d'erreur</td>
+<td>Message d’erreur</td>
 <td></td>
 <td></td>
 </tr>
 </tbody>
 </table></div>
-<p>Remplis la colonne <strong>Résultat attendu</strong> avant d'exécuter quoi que ce soit. Si tu la remplis après, tu auras tendance à croire ce que l'écran affiche.</p>
-<h2>Chasse aux bogues</h2>
-<p>Ces six programmes sortent d'un droïde dont le motivateur est défectueux. Chacun contient au moins un bogue. Pour chacun, écris la sorte d'erreur, comment tu l'as trouvée, et la correction.</p>
-<p><strong>Bogue 1.</strong> Devrait afficher le nom d'un droïde choisi au hasard. Il plante parfois.</p>
+<p>Remplis la colonne <strong>Résultat attendu</strong> avant d’exécuter quoi que ce soit. Si tu la remplis après, tu auras tendance à croire ce que l’écran affiche.</p>
+<h2 id="chasse-aux-bogues">Chasse aux bogues</h2>
+<p>Ces six programmes sortent d’un droïde dont le motivateur est défectueux. Chacun contient au moins un bogue. Pour chacun, écris la sorte d’erreur, comment tu l’as trouvée, et la correction.</p>
+<p><strong>Bogue 1.</strong> Devrait afficher le nom d’un droïde choisi au hasard. Il plante parfois.</p>
 <pre class="py run" data-name="Bogue 1">import random
 droides = ["R2-D2", "C-3PO", "BB-8", "K-2SO", "IG-88", "R5-D4"]
 choix = random.randint(1, 6)
 print(droides[choix])
 </pre>
-<p><strong>Bogue 2.</strong> Devrait donner une réponse pour un vaisseau de n'importe quelle longueur. Essaie 100.</p>
+<p><strong>Bogue 2.</strong> Devrait donner une réponse pour un vaisseau de n’importe quelle longueur. Essaie 100.</p>
 <pre class="py run" data-name="Bogue 2">longueur = int(input("Quelle est la longueur du vaisseau, en mètres? "))
 if longueur &gt; 10 and longueur &lt; 100:
     print("C'est un petit vaisseau.")
@@ -205,16 +250,16 @@ while i &lt; len(noms):
         i += 1
 print(compte)
 </pre>
-<p><strong>À ton tour d'en cacher.</strong> Prends un programme que tu as écrit, glisses-y trois bogues (un de chaque sorte), et échange-le avec une ou un camarade.</p>
-<h2>Billet de sortie</h2>
+<p><strong>À ton tour d’en cacher.</strong> Prends un programme que tu as écrit, glisses-y trois bogues (un de chaque sorte), et échange-le avec une ou un camarade.</p>
+<h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>Rédige un plan de tests de six lignes pour <code>peut_sauter(carburant, distance)</code>, la fonction du jour 32.</p>
 <details>
 <summary>Un programme réussit tous tes tests. Est-il sans bogue?</summary>
-<p>Pas avec certitude. Les tests peuvent montrer qu'il y a des bogues, mais ils ne peuvent pas prouver qu'il n'en reste aucun. Des tests variés réduisent le risque.</p>
+<p>Pas avec certitude. Les tests peuvent montrer qu’il y a des bogues, mais ils ne peuvent pas prouver qu’il n’en reste aucun. Des tests variés réduisent le risque.</p>
 </details>
 <section class="handin">
-<h2>À remettre aujourd'hui</h2>
-<p>Tes notes de la chasse aux bogues : pour chacun des six bogues, la sorte d'erreur, comment tu l'as trouvée, et la correction.</p>
+<h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
+<p>Tes notes de la chasse aux bogues : pour chacun des six bogues, la sorte d’erreur, comment tu l’as trouvée, et la correction.</p>
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-35"># Jour 35 : Le débogage et les plans de tests
 # Nom : 
 
@@ -222,46 +267,35 @@ print(compte)
 <p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
 </section>
 <section class="quest">
-<h2>Quête secondaire : Star Wars</h2>
-<p>C-3PO dit qu'il y a 3720 chances contre une de ne pas survivre à un champ d'astéroïdes. Un programme affiche <code>3720 / 1 * 100</code> et appelle ce résultat le pourcentage de chances de survie. Trouve l'erreur de logique, et écris le bon calcul.</p>
-<p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
+<h2 id="quete-secondaire-star-wars">Quête secondaire : Star Wars</h2>
+<p>C-3PO dit qu’il y a 3720 chances contre une de ne pas survivre à un champ d’astéroïdes. Un programme affiche <code>3720 / 1 * 100</code> et appelle ce résultat le pourcentage de chances de survie. Trouve l’erreur de logique, et écris le bon calcul.</p>
+<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
 </section>
 <section class="new">
-<h2>Nouveau aujourd'hui</h2>
+<h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>
 <dl>
-<div><dt>bogue (<em>bug</em>)</dt><dd>Une erreur dans un programme. Trouver et corriger les bogues, c'est déboguer.</dd></div>
-<div><dt>erreur de syntaxe</dt><dd>Python ne comprend pas le code, alors rien ne s'exécute.</dd></div>
-<div><dt>erreur d'exécution (<em>run-time error</em>)</dt><dd>Le programme démarre, puis s'arrête avec un message quand il arrive à une ligne impossible à exécuter.</dd></div>
-<div><dt>erreur de logique</dt><dd>Le programme s'exécute jusqu'à la fin, mais la réponse est fausse.</dd></div>
-<div><dt>point d'arrêt (<em>breakpoint</em>)</dt><dd>Une marque sur une ligne, un point rouge dans PyCharm. Le débogueur y met le programme en pause pour que tu puisses regarder les variables.</dd></div>
+<div><dt>bogue (<em>bug</em>)</dt><dd>Une erreur dans un programme. Trouver et corriger les bogues, c’est déboguer.</dd></div>
+<div><dt>erreur de syntaxe</dt><dd>Python ne comprend pas le code, alors rien ne s’exécute.</dd></div>
+<div><dt>erreur d’exécution (<em>run-time error</em>)</dt><dd>Le programme démarre, puis s’arrête avec un message quand il arrive à une ligne impossible à exécuter.</dd></div>
+<div><dt>erreur de logique</dt><dd>Le programme s’exécute jusqu’à la fin, mais la réponse est fausse.</dd></div>
+<div><dt>point d’arrêt (<em>breakpoint</em>)</dt><dd>Une marque sur une ligne, un point rouge dans PyCharm. Le débogueur y met le programme en pause pour que tu puisses regarder les variables.</dd></div>
 <div><dt>plan de tests</dt><dd>Un tableau des entrées et des résultats attendus, rédigé avant de tester.</dd></div>
-<div><dt>résultat attendu et résultat obtenu</dt><dd>Ce qui devrait se passer, et ce qui s'est passé. S'ils sont différents, tu as trouvé un bogue.</dd></div>
+<div><dt>résultat attendu et résultat obtenu</dt><dd>Ce qui devrait se passer, et ce qui s’est passé. S’ils sont différents, tu as trouvé un bogue.</dd></div>
 </dl>
 </section>
-<nav class="pager">
+
+<p class="codes">Curriculum : <a href="outline.html#B3" title="Expliquer la différence entre les erreurs de logique, les erreurs de syntaxe et les erreurs d&#x27;exécution d&#x27;un programme">B3.1</a>, <a href="outline.html#B3" title="Interpréter les messages d&#x27;erreur émis par les environnements de développement et d&#x27;exécution">B3.2</a>, <a href="outline.html#B3" title="Corriger des erreurs de logique, des erreurs de syntaxe et des erreurs d&#x27;exécution d&#x27;un programme">B3.3</a>, <a href="outline.html#B3" title="Déterminer un ensemble de valeurs appropriées pour tester l&#x27;exactitude d&#x27;un programme">B3.4</a>, <a href="outline.html#B3" title="Déboguer des programmes à l&#x27;aide de différentes méthodes (traçage, exécution pas à pas, points d&#x27;interruption, observation des variables, insertion d&#x27;instructions)">B3.5</a>, <a href="outline.html#C1" title="Appliquer un plan de test (scénarios possibles, entrée des données, prédiction des résultats, comparaison avec les données de sortie)">C1.5</a></p>
+<nav class="pager" aria-label="Jour précédent et jour suivant">
 <a rel="prev" href="day-34.html"><b>Jour 34</b>La portée, les constantes et un jeu de devinette</a>
 <a rel="next" href="day-36.html"><b>Jour 36</b>Gérer les erreurs avec try et except</a>
 </nav>
 </article>
-
-<aside>
-<section>
-<h2>Les 75 minutes d'aujourd'hui</h2>
-<ol class="plan">
-<li><b>5 min</b> Mise en train</li>
-<li><b>20 min</b> Leçon</li>
-<li><b>40 min</b> Chasse aux bogues</li>
-<li><b>10 min</b> Billet de sortie</li>
-</ol>
-</section>
-<section>
-<h2>Curriculum</h2>
-<p><a href="outline.html#B3" title="Expliquer la différence entre les erreurs de logique, les erreurs de syntaxe et les erreurs d&#x27;exécution d&#x27;un programme">B3.1</a>, <a href="outline.html#B3" title="Interpréter les messages d&#x27;erreur émis par les environnements de développement et d&#x27;exécution">B3.2</a>, <a href="outline.html#B3" title="Corriger des erreurs de logique, des erreurs de syntaxe et des erreurs d&#x27;exécution d&#x27;un programme">B3.3</a>, <a href="outline.html#B3" title="Déterminer un ensemble de valeurs appropriées pour tester l&#x27;exactitude d&#x27;un programme">B3.4</a>, <a href="outline.html#B3" title="Déboguer des programmes à l&#x27;aide de différentes méthodes (traçage, exécution pas à pas, points d&#x27;interruption, observation des variables, insertion d&#x27;instructions)">B3.5</a>, <a href="outline.html#C1" title="Appliquer un plan de test (scénarios possibles, entrée des données, prédiction des résultats, comparaison avec les données de sortie)">C1.5</a></p>
-</section>
-</aside>
 </div>
 </main>
 
-<footer class="foot"><div class="wrap"><p>Études informatiques. ICS3U, Introduction au génie informatique</p></div></footer>
+<footer class="foot"><div class="wrap">
+<p>ICS3U, Introduction au génie informatique</p>
+<p><a href="../index.html">Mes cours</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
 </body>
 </html>

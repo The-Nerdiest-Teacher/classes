@@ -3,20 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 37: Classic algorithms</title>
-<meta name="description" content="Day 37: Classic algorithms">
+<title>Day 37: Classic algorithms | ICS3U</title>
+<meta name="description" content="The Jedi Archives hold thousands of star systems. We compare two ways to find one, and then ways to put them all in order.">
 <link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="../../assets/site.js" defer></script>
 <script src="../../assets/python.js" defer></script>
+<meta property="og:title" content="Day 37: Classic algorithms | ICS3U">
+<meta property="og:description" content="The Jedi Archives hold thousands of star systems. We compare two ways to find one, and then ways to put them all in order.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/wars.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
 </head>
 <body data-base="../../" data-day="37" data-world="wars">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar"><div class="wrap">
-<a class="name" href="../index.html">Computer Studies</a>
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">ICS3U</a></p>
 <button type="button" popovertarget="menu">Menu</button>
-<nav id="menu" popover>
+<nav id="menu" aria-label="Course menu" popover>
 <a href="index.html">Schedule</a>
 <a href="assignments.html">Assignments</a>
 <a href="reference.html">Python reference</a>
@@ -31,9 +36,51 @@
 <p class="where">Day 37, <a href="index.html#unit-3">Unit 3: Functions and data</a></p>
 <h1>Classic algorithms</h1>
 <img class="art" src="../../assets/img/art-wars.svg" width="1200" height="120" alt="" style="view-transition-name:unit-3">
+<nav class="strip" aria-label="The days of unit 3"><ol>
+<li><a href="day-28.html" title="Functions with inputs">28</a></li>
+<li><a href="day-29.html" title="Secret messages with the Caesar cipher">29</a></li>
+<li><a href="day-30.html" title="Dictionaries">30</a></li>
+<li><a href="day-31.html" title="Nesting, and a silent auction">31</a></li>
+<li><a href="day-32.html" title="Functions that give back an answer">32</a></li>
+<li><a href="day-33.html" title="Build a calculator">33</a></li>
+<li><a href="day-34.html" title="Scope, constants and a guessing game">34</a></li>
+<li><a href="day-35.html" title="Debugging and test plans">35</a></li>
+<li><a href="day-36.html" title="Handling errors with try and except">36</a></li>
+<li><a href="day-37.html" title="Classic algorithms" aria-current="page">37</a></li>
+<li><a href="day-38.html" title="Blackjack at the cantina: plan and first functions">38</a></li>
+<li><a href="day-39.html" title="Work period: Assignment 4, Blackjack at the cantina">39</a></li>
+<li><a href="day-40.html" title="Work period: Blackjack testing and polish">40</a></li>
+<li><a href="day-41.html" title="Unit 3 test: functions and data">41</a></li>
+</ol></nav>
 </header>
 
 <div class="lesson">
+<aside>
+<details class="when">
+<summary>Today’s 75 minutes</summary>
+<ol class="plan">
+<li><b>10 min</b> Warm-up: sort yourselves</li>
+<li><b>25 min</b> Lesson</li>
+<li><b>30 min</b> Practice</li>
+<li><b>10 min</b> Exit ticket</li>
+</ol>
+</details>
+<details class="toc">
+<summary>In this lesson</summary>
+<ol>
+<li><a href="#warm-up-sort-yourselves">Warm-up: sort yourselves</a></li>
+<li><a href="#linear-search">Linear search</a></li>
+<li><a href="#insert-into-a-sorted-list">Insert into a sorted list</a></li>
+<li><a href="#delete-from-the-middle">Delete from the middle</a></li>
+<li><a href="#compare">Compare two algorithms</a></li>
+<li><a href="#practice">Practice</a></li>
+<li><a href="#exit-ticket">Exit ticket</a></li>
+<li><a href="#hand-in-today">Hand in today</a></li>
+<li><a href="#side-quest-star-wars">Side quest</a></li>
+<li><a href="#new-today">New today</a></li>
+</ol>
+</details>
+</aside>
 <article>
 <p class="lore">The Jedi Archives hold thousands of star systems. We compare two ways to find one, and then ways to put them all in order.</p>
 <section class="goals">
@@ -45,10 +92,9 @@
 </ul>
 </section>
 <p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
-
-<h2>Warm-up: sort yourselves</h2>
+<h2 id="warm-up-sort-yourselves">Warm-up: sort yourselves</h2>
 <p>Eight volunteers line up by birthday, with no talking, like new cadets lining up for inspection. Everyone else writes down the method the group seemed to use. Then a ninth person joins. How do they find their place?</p>
-<h2>Linear search</h2>
+<h2 id="linear-search">Linear search</h2>
 <p>The Jedi Archives hold a file for every star system. The simplest way to find one is a <strong>linear search</strong>: check each item in turn until you find it, or run out.</p>
 <pre class="py run">def linear_search(items, target):
     """Return the index of target, or -1 if it is not in items."""
@@ -66,8 +112,8 @@ print(linear_search(planets, "Kamino"))
 -1
 </pre>
 </details>
-<p>Python's <code>in</code> and <code>.index()</code> do this for you. Now you know what they cost: in a list of a million items, up to a million checks.</p>
-<h2>Insert into a sorted list</h2>
+<p>Python’s <code>in</code> and <code>.index()</code> do this for you. Now you know what they cost: in a list of a million items, up to a million checks.</p>
+<h2 id="insert-into-a-sorted-list">Insert into a sorted list</h2>
 <p>A list is <strong>sorted</strong> when its items are in order. These are the docking bays in use, in order. To add one, find the first item that is bigger, and put the new item in front of it.</p>
 <pre class="py run">def insert_sorted(items, new):
     """Put new into a sorted list so that it stays sorted."""
@@ -89,7 +135,7 @@ print(bays)
 </details>
 <p>Trace it: why does the shifting go from the right end to the left? What would happen if it went the other way?</p>
 <p><code>items.insert(position, new)</code> does the shift for you. In many languages you have to do it yourself.</p>
-<h2>Delete from the middle</h2>
+<h2 id="delete-from-the-middle">Delete from the middle</h2>
 <p>Four ships are waiting to land, and the second one gives up.</p>
 <pre class="py run">def delete_at(items, position):
     """Remove the item at position by shifting the rest to the left."""
@@ -191,7 +237,7 @@ print(linear_steps(systems, 999), binary_steps(systems, 999))
 </tbody>
 </table></div>
 <p>Neither is always the best. For a short list that is not sorted, linear search is the right choice.</p>
-<h2>Practice</h2>
+<h2 id="practice">Practice</h2>
 <p><strong>1.</strong> Write <code>count_matches(items, target)</code>, which returns how many times the target appears. Test it with a flight log such as <code>["Hoth", "Endor", "Hoth", "Naboo"]</code>.</p>
 <p><strong>2.</strong> Write <code>find_all(items, target)</code>, which returns a list of <strong>every</strong> index where it appears.</p>
 <p><strong>3.</strong> Write <code>insertion_sort(items)</code>. Start with an empty list and insert each item with <code>insert_sorted</code>. You have built a sorting algorithm.</p>
@@ -226,15 +272,15 @@ for search in [linear_search, binary_search]:
         search(numbers, SIZE - 1)
     print(search.__name__, f"{time.time() - start:.4f} seconds")
 </pre>
-<p><code>time.time()</code> gives the time now, in seconds. The program calls it before and after the searches, and subtracts. <code>search.__name__</code> gives the name of a function as a string, so the program can print which search it timed.</p>
-<h2>Exit ticket</h2>
+<p><code>200_000</code> is the number 200000. Python ignores the underscore, which is only there to make a large number easier to read. <code>time.time()</code> gives the time now, in seconds. The program calls it before and after the searches, and subtracts. <code>search.__name__</code> gives the name of a function as a string, so the program can print which search it timed.</p>
+<h2 id="exit-ticket">Exit ticket</h2>
 <p>The Jedi Archives list 1,000 star systems in alphabetical order. At most how many checks does linear search need? Binary search? Show how you know.</p>
 <details>
 <summary>Why return -1 when nothing is found, and not 0?</summary>
 <p>0 is a real index, so it would look as if the first item matched. In Python -1 is also a real index (the last item), so always check the result before you use it.</p>
 </details>
 <section class="handin">
-<h2>Hand in today</h2>
+<h2 id="hand-in-today">Hand in today</h2>
 <p>Your functions for practice 1 to 4, with the two numbers of divisions for 9973 in a comment.</p>
 <pre class="py run" data-name="My hand-in" data-save="day-37"># Day 37: Classic algorithms
 # Name: 
@@ -243,12 +289,12 @@ for search in [linear_search, binary_search]:
 <p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
 </section>
 <section class="quest">
-<h2>Side quest: Star Wars</h2>
-<p>Write <code>search_archives(planets, name)</code>. It prints a sentence such as "Hoth is file number 3", counting from 1 as a person would, or "It is not in the archives". Test it with <code>["Tatooine", "Hoth", "Endor", "Naboo", "Dagobah"]</code> and with Kamino.</p>
+<h2 id="side-quest-star-wars">Side quest: Star Wars</h2>
+<p>Write <code>search_archives(planets, name)</code>. It prints a sentence such as "Hoth is file number 2", counting from 1 as a person would, or "It is not in the archives". Test it with <code>["Tatooine", "Hoth", "Endor", "Naboo", "Dagobah"]</code> and with Kamino.</p>
 <p class="small">Optional. It uses only what you have learned so far.</p>
 </section>
 <section class="new">
-<h2>New today</h2>
+<h2 id="new-today">New today</h2>
 <dl>
 <div><dt>linear search</dt><dd>Checking every element in order until you find the one you want.</dd></div>
 <div><dt>sorted</dt><dd>In order, from smallest to largest or from A to Z. A sorted list can be searched much faster.</dd></div>
@@ -260,30 +306,19 @@ for search in [linear_search, binary_search]:
 <div><dt><code>time.time()</code></dt><dd>The time now, in seconds. Call it before and after some code and subtract, to see how long the code took.</dd></div>
 </dl>
 </section>
-<nav class="pager">
+
+<p class="codes">Curriculum: <a href="outline.html#B2" title="Explain algorithms that read or change the elements of a one-dimensional array">B2.2</a>, <a href="outline.html#C1" title="Use different approaches to solve problems">C1.2</a>, <a href="outline.html#C1" title="Present deliverables aloud and in writing, using the correct terms">C1.6</a>, <a href="outline.html#C2" title="Design algorithms for mathematical problems, such as the hypotenuse or prime numbers">C2.1</a>, <a href="outline.html#C2" title="Design data-processing algorithms, such as validating input and working with the elements of an array">C2.2</a>, <a href="outline.html#C2" title="Design nested control structures, including a sentinel value that ends a loop">C2.3</a>, <a href="outline.html#C2" title="Compare the performance of two algorithms that solve the same problem">C2.5</a></p>
+<nav class="pager" aria-label="Previous and next day">
 <a rel="prev" href="day-36.html"><b>Day 36</b>Handling errors with try and except</a>
 <a rel="next" href="day-38.html"><b>Day 38</b>Blackjack at the cantina: plan and first functions</a>
 </nav>
 </article>
-
-<aside>
-<section>
-<h2>Today's 75 minutes</h2>
-<ol class="plan">
-<li><b>10 min</b> Warm-up: sort yourselves</li>
-<li><b>25 min</b> Lesson</li>
-<li><b>30 min</b> Practice</li>
-<li><b>10 min</b> Exit ticket</li>
-</ol>
-</section>
-<section>
-<h2>Curriculum</h2>
-<p><a href="outline.html#B2" title="Explain algorithms that read or change the elements of a one-dimensional array">B2.2</a>, <a href="outline.html#C1" title="Use different approaches to solve problems">C1.2</a>, <a href="outline.html#C1" title="Present deliverables aloud and in writing, using the correct terms">C1.6</a>, <a href="outline.html#C2" title="Design algorithms for mathematical problems, such as the hypotenuse or prime numbers">C2.1</a>, <a href="outline.html#C2" title="Design data-processing algorithms, such as validating input and working with the elements of an array">C2.2</a>, <a href="outline.html#C2" title="Design nested control structures, including a sentinel value that ends a loop">C2.3</a>, <a href="outline.html#C2" title="Compare the performance of two algorithms that solve the same problem">C2.5</a></p>
-</section>
-</aside>
 </div>
 </main>
 
-<footer class="foot"><div class="wrap"><p>Computer Studies. ICS3U, Introduction to Computer Science</p></div></footer>
+<footer class="foot"><div class="wrap">
+<p>ICS3U, Introduction to Computer Science</p>
+<p><a href="../index.html">My courses</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
 </body>
 </html>

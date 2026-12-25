@@ -3,20 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 52: A snake game, part 1: a moving body</title>
-<meta name="description" content="Day 52: A snake game, part 1: a moving body">
+<title>Day 52: A snake game, part 1: a moving body | ICS3U</title>
+<meta name="description" content="Snake games have been around since 1976. We start ours with the hardest part: a body made of several pieces that moves without falling apart.">
 <link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="../../assets/site.js" defer></script>
 <script src="../../assets/python.js" defer></script>
+<meta property="og:title" content="Day 52: A snake game, part 1: a moving body | ICS3U">
+<meta property="og:description" content="Snake games have been around since 1976. We start ours with the hardest part: a body made of several pieces that moves without falling apart.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/arcade.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
 </head>
 <body data-base="../../" data-day="52" data-world="arcade">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar"><div class="wrap">
-<a class="name" href="../index.html">Computer Studies</a>
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">ICS3U</a></p>
 <button type="button" popovertarget="menu">Menu</button>
-<nav id="menu" popover>
+<nav id="menu" aria-label="Course menu" popover>
 <a href="index.html">Schedule</a>
 <a href="assignments.html">Assignments</a>
 <a href="reference.html">Python reference</a>
@@ -31,9 +36,48 @@
 <p class="where">Day 52, <a href="index.html#unit-5">Unit 5: Objects and games</a></p>
 <h1>A snake game, part 1: a moving body</h1>
 <img class="art" src="../../assets/img/art-arcade.svg" width="1200" height="120" alt="" style="view-transition-name:unit-5">
+<nav class="strip" aria-label="The days of unit 5"><ol>
+<li><a href="day-46.html" title="Moving to PyCharm: the arcade snack machine">46</a></li>
+<li><a href="day-47.html" title="Objects, and your first turtle">47</a></li>
+<li><a href="day-48.html" title="Arcade art: colours and coordinates">48</a></li>
+<li><a href="day-49.html" title="Writing your own classes">49</a></li>
+<li><a href="day-50.html" title="A quiz machine with classes">50</a></li>
+<li><a href="day-51.html" title="Events: drawing with keys, and a turtle race">51</a></li>
+<li><a href="day-52.html" title="A snake game, part 1: a moving body" aria-current="page">52</a></li>
+<li><a href="day-53.html" title="A snake game, part 2: inheritance, food and crashes">53</a></li>
+<li><a href="day-54.html" title="A paddle game, part 1: paddles and a ball">54</a></li>
+<li><a href="day-55.html" title="A paddle game, part 2: collisions and score">55</a></li>
+<li><a href="day-56.html" title="The crossing game: a capstone">56</a></li>
+<li><a href="day-57.html" title="Work period: Assignment 6, Arcade game">57</a></li>
+<li><a href="day-58.html" title="Work period: polish and playtest">58</a></li>
+<li><a href="day-59.html" title="Unit 5 test: objects and games">59</a></li>
+</ol></nav>
 </header>
 
 <div class="lesson">
+<aside>
+<details class="when">
+<summary>Today’s 75 minutes</summary>
+<ol class="plan">
+<li><b>10 min</b> Plan</li>
+<li><b>15 min</b> Lesson</li>
+<li><b>45 min</b> Build</li>
+<li><b>5 min</b> Save</li>
+</ol>
+</details>
+<details class="toc">
+<summary>In this lesson</summary>
+<ol>
+<li><a href="#plan">Plan</a></li>
+<li><a href="#smooth-animation">Smooth animation</a></li>
+<li><a href="#how-does-a-snake-turn-a-corner">How does a snake turn a corner?</a></li>
+<li><a href="#build-the-snake-class">Build the Snake class</a></li>
+<li><a href="#before-you-leave">Before you leave</a></li>
+<li><a href="#hand-in-today">Hand in today</a></li>
+<li><a href="#new-today">New today</a></li>
+</ol>
+</details>
+</aside>
 <article>
 <p class="lore">Snake games have been around since 1976. We start ours with the hardest part: a body made of several pieces that moves without falling apart.</p>
 <section class="goals">
@@ -44,11 +88,10 @@
 <li>Put a list of turtles inside a class</li>
 </ul>
 </section>
-
-<h2>Plan</h2>
+<h2 id="plan">Plan</h2>
 <p>Snake games are almost as old as the arcade itself: a line that grows each time it eats, and that must never run into itself. Yours is called Pixel Python. Before you code, list the separate problems. Most classes come up with these:</p>
 <ol>
-<li>Create the snake's body</li>
+<li>Create the snake’s body</li>
 <li>Move it</li>
 <li>Control it with the keys</li>
 <li>Notice when it eats food</li>
@@ -57,7 +100,7 @@
 <li>Notice a crash into its own tail</li>
 </ol>
 <p>Today: 1 to 3. Tomorrow: 4 to 7.</p>
-<h2>Smooth animation</h2>
+<h2 id="smooth-animation">Smooth animation</h2>
 <p>By default, the screen redraws after every tiny step. Turn that off, and redraw once for each frame:</p>
 <pre class="py ide" data-name="main.py">from turtle import Screen
 import time
@@ -86,10 +129,10 @@ while game_is_on:
 screen.exitonclick()
 </pre>
 <p>This is a <strong>game loop</strong>: draw, wait, move, repeat. Every game has one.</p>
-<h2>How does a snake turn a corner?</h2>
+<h2 id="how-does-a-snake-turn-a-corner">How does a snake turn a corner?</h2>
 <p>Try it with four people standing in a line. If everyone turns at once, the line breaks up. The trick is to move from the tail: <strong>the last segment goes to where the one in front of it is</strong>, and so on up to the head. Only the head then moves forward.</p>
 <p>Before, with the head at x = 0: positions 0, -20, -40. After: 20, 0, -20.</p>
-<h2>Build the Snake class</h2>
+<h2 id="build-the-snake-class">Build the Snake class</h2>
 <p>A turtle with the shape <code>"square"</code> is 20 by 20 units, so every step is 20.</p>
 <pre class="py ide" data-name="snake.py">from turtle import Turtle
 
@@ -124,14 +167,14 @@ class Snake:
 <p><strong>No U-turns</strong></p>
 <p>A snake cannot go straight from right to left, since it would run into its own neck. Each turning method first has to check <code>self.head.heading()</code>.</p>
 </div>
-<h2>Before you leave</h2>
+<h2 id="before-you-leave">Before you leave</h2>
 <p>Save everything in a folder called <code>unit5_games/snake</code>. Tomorrow you need a snake that turns.</p>
 <details>
 <summary>Why move the segments from the tail to the head, and not from the head to the tail?</summary>
 <p>Moving the head first would destroy the old position that the second segment needs. It is the same reason as shifting items in a list on Day 37.</p>
 </details>
 <section class="handin">
-<h2>Hand in today</h2>
+<h2 id="hand-in-today">Hand in today</h2>
 <p>Your <code>snake.py</code> as it is right now. Say in a comment which of the three parts work.</p>
 <pre class="py run" data-name="My hand-in" data-save="day-52"># Day 52: A snake game, part 1: a moving body
 # Name: 
@@ -140,39 +183,28 @@ class Snake:
 <p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
 </section>
 <section class="new">
-<h2>New today</h2>
+<h2 id="new-today">New today</h2>
 <dl>
 <div><dt>game loop</dt><dd>A <code>while</code> loop that runs for the whole game: move everything, check for crashes, redraw, repeat.</dd></div>
-<div><dt><code>.tracer(0)</code></dt><dd>Turns off the turtle screen's automatic drawing.</dd></div>
+<div><dt><code>.tracer(0)</code></dt><dd>Turns off the turtle screen’s automatic drawing.</dd></div>
 <div><dt><code>.update()</code></dt><dd>Redraws the screen once. With <code>tracer(0)</code>, this gives smooth animation.</dd></div>
 <div><dt><code>time.sleep(0.1)</code></dt><dd>Pauses the program for a tenth of a second.</dd></div>
-<div><dt>segment</dt><dd>One square of the snake's body. The body is a list of turtles.</dd></div>
+<div><dt>segment</dt><dd>One square of the snake’s body. The body is a list of turtles.</dd></div>
 </dl>
 </section>
-<nav class="pager">
+
+<p class="codes">Curriculum: <a href="outline.html#B1" title="Define the scope and lifetime of variables">B1.4</a>, <a href="outline.html#B1" title="Describe different kinds of functions: with or without parameters, with or without a return value, recursive">B1.5</a>, <a href="outline.html#B2" title="Explain algorithms that read or change the elements of a one-dimensional array">B2.2</a>, <a href="outline.html#C1" title="Use different approaches to solve problems">C1.2</a>, <a href="outline.html#C2" title="Design data-processing algorithms, such as validating input and working with the elements of an array">C2.2</a>, <a href="outline.html#C2" title="Design nested control structures, including a sentinel value that ends a loop">C2.3</a>, <a href="outline.html#C3" title="Design functions that meet given needs">C3.1</a>, <a href="outline.html#C3" title="Apply modularity: functions that avoid repeated code, classes, and code split into files">C3.3</a></p>
+<nav class="pager" aria-label="Previous and next day">
 <a rel="prev" href="day-51.html"><b>Day 51</b>Events: drawing with keys, and a turtle race</a>
 <a rel="next" href="day-53.html"><b>Day 53</b>A snake game, part 2: inheritance, food and crashes</a>
 </nav>
 </article>
-
-<aside>
-<section>
-<h2>Today's 75 minutes</h2>
-<ol class="plan">
-<li><b>10 min</b> Plan</li>
-<li><b>15 min</b> Lesson</li>
-<li><b>45 min</b> Build</li>
-<li><b>5 min</b> Save</li>
-</ol>
-</section>
-<section>
-<h2>Curriculum</h2>
-<p><a href="outline.html#B1" title="Define the scope and lifetime of variables">B1.4</a>, <a href="outline.html#B1" title="Describe different kinds of functions: with or without parameters, with or without a return value, recursive">B1.5</a>, <a href="outline.html#B2" title="Explain algorithms that read or change the elements of a one-dimensional array">B2.2</a>, <a href="outline.html#C1" title="Use different approaches to solve problems">C1.2</a>, <a href="outline.html#C2" title="Design data-processing algorithms, such as validating input and working with the elements of an array">C2.2</a>, <a href="outline.html#C2" title="Design nested control structures, including a sentinel value that ends a loop">C2.3</a>, <a href="outline.html#C3" title="Design functions that meet given needs">C3.1</a>, <a href="outline.html#C3" title="Apply modularity: functions that avoid repeated code, classes, and code split into files">C3.3</a></p>
-</section>
-</aside>
 </div>
 </main>
 
-<footer class="foot"><div class="wrap"><p>Computer Studies. ICS3U, Introduction to Computer Science</p></div></footer>
+<footer class="foot"><div class="wrap">
+<p>ICS3U, Introduction to Computer Science</p>
+<p><a href="../index.html">My courses</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
 </body>
 </html>

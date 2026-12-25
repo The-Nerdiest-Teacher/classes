@@ -3,20 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 64 : Un minuteur pour la salle de contrôle</title>
-<meta name="description" content="Jour 64 : Un minuteur pour la salle de contrôle">
+<title>Jour 64 : Un minuteur pour la salle de contrôle | ICS3U</title>
+<meta name="description" content="Personne ne peut surveiller des écrans pendant douze heures sans pause. On construit un minuteur qui alterne 25 minutes de travail et 5 minutes de repos.">
 <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
 <script src="../assets/python.js" defer></script>
+<meta property="og:title" content="Jour 64 : Un minuteur pour la salle de contrôle | ICS3U">
+<meta property="og:description" content="Personne ne peut surveiller des écrans pendant douze heures sans pause. On construit un minuteur qui alterne 25 minutes de travail et 5 minutes de repos.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/jurassic.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
 </head>
 <body data-base="../" data-day="64" data-world="jurassic">
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="bar"><div class="wrap">
-<a class="name" href="../index.html">Études informatiques</a>
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">ICS3U</a></p>
 <button type="button" popovertarget="menu">Menu</button>
-<nav id="menu" popover>
+<nav id="menu" aria-label="Menu du cours" popover>
 <a href="index.html">Horaire</a>
 <a href="assignments.html">Travaux</a>
 <a href="reference.html">Aide-mémoire Python</a>
@@ -31,31 +36,67 @@
 <p class="where">Jour 64, <a href="index.html#unit-6">unité 6 : Fichiers, données et fenêtres</a></p>
 <h1>Un minuteur pour la salle de contrôle</h1>
 <img class="art" src="../assets/img/art-jurassic.svg" width="1200" height="196" alt="" style="view-transition-name:unit-6">
+<nav class="strip" aria-label="Les jours de l'unité 6"><ol>
+<li><a href="day-60.html" title="Lire et écrire des fichiers : le journal de bord du parc">60</a></li>
+<li><a href="day-61.html" title="Des tableaux de données : CSV et pandas">61</a></li>
+<li><a href="day-62.html" title="Ta première fenêtre avec Tkinter : un panneau de la salle de contrôle">62</a></li>
+<li><a href="day-63.html" title="Disposer un convertisseur avec une grille">63</a></li>
+<li><a href="day-64.html" title="Un minuteur pour la salle de contrôle" aria-current="page">64</a></li>
+<li><a href="day-65.html" title="Période de travail : le travail 7, un outil pour le parc">65</a></li>
+<li><a href="day-66.html" title="Un coffre à mots de passe">66</a></li>
+<li><a href="day-67.html" title="JSON : enregistrer de vraies données">67</a></li>
+<li><a href="day-68.html" title="Période de travail : termine ton outil pour le parc">68</a></li>
+<li><a href="day-69.html" title="Test de l&#x27;unité 6 : les fichiers, les données et les fenêtres">69</a></li>
+</ol></nav>
 </header>
 
 <div class="lesson">
+<aside>
+<details class="when">
+<summary>Les 75 minutes d’aujourd’hui</summary>
+<ol class="plan">
+<li><b>10 min</b> Mise en train</li>
+<li><b>20 min</b> Leçon</li>
+<li><b>40 min</b> Projet</li>
+<li><b>5 min</b> Billet de sortie</li>
+</ol>
+</details>
+<details class="toc">
+<summary>Dans cette leçon</summary>
+<ol>
+<li><a href="#mise-en-train">Mise en train</a></li>
+<li><a href="#pourquoi-les-pauses-comptent">Pourquoi les pauses comptent</a></li>
+<li><a href="#le-temps-dans-un-programme-evenementiel">Le temps dans un programme événementiel</a></li>
+<li><a href="#les-minutes-et-les-secondes">Les minutes et les secondes</a></li>
+<li><a href="#projet-du-jour-le-minuteur-de-la-salle-de-contro">Projet du jour</a></li>
+<li><a href="#billet-de-sortie">Billet de sortie</a></li>
+<li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
+<li><a href="#quete-secondaire-le-parc-jurassique">Quête secondaire</a></li>
+<li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
+</ol>
+</details>
+</aside>
 <article>
 <p class="lore">Personne ne peut surveiller des écrans pendant douze heures sans pause. On construit un minuteur qui alterne 25 minutes de travail et 5 minutes de repos.</p>
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Programmer l'appel d'une fonction pour plus tard avec after()</li>
+<li>Programmer l’appel d’une fonction pour plus tard avec after()</li>
 <li>Afficher des secondes sous la forme minutes:secondes</li>
 <li>Expliquer comment des pauses régulières protègent tes yeux et ton corps</li>
 </ul>
 </section>
-
-<h2>Mise en train</h2>
-<p>Dans la salle de contrôle, les opératrices et les opérateurs surveillent leurs écrans pendant des heures, et une personne fatiguée rate l'alarme qui compte. La technique Pomodoro garde l'esprit frais : travaille 25 minutes, puis prends une pause de 5 minutes. Après quatre tours, prends une pause plus longue, de 20 minutes. Écris l'ordre des huit premières périodes. Lesquelles ont un numéro impair, et lesquelles un numéro pair?</p>
-<h2>Pourquoi les pauses comptent</h2>
-<p>Des heures devant un écran fatiguent les yeux, le cou et les poignets. Les pauses sont le moyen le plus simple de l'éviter.</p>
+<h2 id="mise-en-train">Mise en train</h2>
+<p>Dans la salle de contrôle, les opératrices et les opérateurs surveillent leurs écrans pendant des heures, et une personne fatiguée rate l’alarme qui compte. La technique Pomodoro garde l’esprit frais : travaille 25 minutes, puis prends une pause de 5 minutes. Après quatre tours, prends une pause plus longue, de 20 minutes. Écris l’ordre des huit premières périodes. Lesquelles ont un numéro impair, et lesquelles un numéro pair?</p>
+<h2 id="pourquoi-les-pauses-comptent">Pourquoi les pauses comptent</h2>
+<p>Des heures devant un écran fatiguent les yeux, le cou et les poignets. Les pauses sont le moyen le plus simple de l’éviter.</p>
 <ul>
 <li><strong>Les yeux :</strong> toutes les 20 minutes, regarde quelque chose à 6 mètres pendant 20 secondes.</li>
 <li><strong>Les muscles :</strong> à chaque pause, lève-toi, et étire tes mains, tes épaules et ton dos.</li>
 <li><strong>La posture :</strong> quand tu te rassois, vérifie que tes pieds sont à plat, que ton écran est à la hauteur de tes yeux et que tes coudes sont pliés à environ 90 degrés.</li>
 </ul>
 <p>Ton minuteur te rappellera de faire les trois.</p>
-<h2>Le temps dans un programme événementiel</h2>
+<h2 id="le-temps-dans-un-programme-evenementiel">Le temps dans un programme événementiel</h2>
 <p>Dans Pixel Python, tu utilisais <code>time.sleep()</code> dans une boucle. Dans une fenêtre, cela ferait tout geler, parce que <code>mainloop()</code> ne pourrait plus remarquer les clics. Tkinter a son propre outil : « appelle cette fonction dans tant de millisecondes ». <em>After</em> veut dire « après ».</p>
 <pre class="py ide" data-name="compte_a_rebours.py">from tkinter import Tk, Label
 
@@ -73,8 +114,8 @@ decompte(10)
 fenetre.mainloop()
 </pre>
 <p>La fonction organise elle-même son prochain appel, une seconde plus tard. Entre les deux, la fenêtre est libre de réagir.</p>
-<p>Pour l'arrêter, garde l'identifiant que <code>after()</code> renvoie : <code>minuterie = fenetre.after(...)</code>, et plus tard <code>fenetre.after_cancel(minuterie)</code>. <em>Cancel</em> veut dire « annuler ».</p>
-<h2>Les minutes et les secondes</h2>
+<p>Pour l’arrêter, garde l’identifiant que <code>after()</code> renvoie : <code>minuterie = fenetre.after(...)</code>, et plus tard <code>fenetre.after_cancel(minuterie)</code>. <em>Cancel</em> veut dire « annuler ».</p>
+<h2 id="les-minutes-et-les-secondes">Les minutes et les secondes</h2>
 <pre class="py run">secondes = 1485
 print(f"{secondes // 60:02}:{secondes % 60:02}")
 secondes = 245
@@ -87,7 +128,7 @@ print(f"{secondes // 60:02}:{secondes % 60:02}")
 </details>
 <p><code>:02</code> veut dire « au moins deux chiffres, avec des zéros devant au besoin ».</p>
 <div class="project">
-<h3>Projet du jour : le minuteur de la salle de contrôle</h3>
+<h2 id="projet-du-jour-le-minuteur-de-la-salle-de-contro">Projet du jour : le minuteur de la salle de contrôle</h2>
 <p>Construis un minuteur, avec les boutons Démarrer et Remettre à zéro, qui passe tout seul des périodes de travail aux pauses.</p>
 </div>
 <figure>
@@ -106,23 +147,23 @@ print(f"{secondes // 60:02}:{secondes % 60:02}")
 <p>Une classe rend tout cela bien plus facile, parce que toutes les méthodes peuvent partager <code>self.tour</code> et <code>self.minuterie</code>.</p>
 <div class="note">
 <p><strong>Cliquer deux fois sur Démarrer</strong></p>
-<p>Deux minuteries tournent maintenant en même temps, et le temps descend de deux secondes à la fois. Comment vas-tu l'empêcher? Tu peux désactiver un bouton avec <code>bouton.config(state="disabled")</code>.</p>
+<p>Deux minuteries tournent maintenant en même temps, et le temps descend de deux secondes à la fois. Comment vas-tu l’empêcher? Tu peux désactiver un bouton avec <code>bouton.config(state="disabled")</code>.</p>
 </div>
 <p><strong>Pour aller plus loin</strong></p>
 <ul>
-<li>Pendant chaque pause, affiche un conseil santé choisi dans une liste : regarde au loin, étire-toi, bois un peu d'eau.</li>
+<li>Pendant chaque pause, affiche un conseil santé choisi dans une liste : regarde au loin, étire-toi, bois un peu d’eau.</li>
 <li>Utilise un <code>Canvas</code> avec un cercle qui rétrécit à mesure que le temps passe.</li>
 <li>Laisse la personne régler les durées, ou fais entendre un son avec <code>fenetre.bell()</code>.</li>
 </ul>
-<h2>Billet de sortie</h2>
-<p>Pourquoi un programme à fenêtre ne doit-il jamais utiliser <code>time.sleep(1500)</code>? Nomme aussi deux choses dont ton corps a besoin pendant une pause loin de l'écran.</p>
+<h2 id="billet-de-sortie">Billet de sortie</h2>
+<p>Pourquoi un programme à fenêtre ne doit-il jamais utiliser <code>time.sleep(1500)</code>? Nomme aussi deux choses dont ton corps a besoin pendant une pause loin de l’écran.</p>
 <details>
 <summary>De quoi after_cancel a-t-elle besoin, et où le trouves-tu?</summary>
-<p>Elle a besoin de l'identifiant de l'appel programmé. after() renvoie cet identifiant, alors garde-le au moment où tu programmes l'appel.</p>
+<p>Elle a besoin de l’identifiant de l’appel programmé. after() renvoie cet identifiant, alors garde-le au moment où tu programmes l’appel.</p>
 </details>
 <section class="handin">
-<h2>À remettre aujourd'hui</h2>
-<p>Ton minuteur, <code>minuteur.py</code>, tel qu'il est en ce moment.</p>
+<h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
+<p>Ton minuteur, <code>minuteur.py</code>, tel qu’il est en ce moment.</p>
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-64"># Jour 64 : Un minuteur pour la salle de contrôle
 # Nom : 
 
@@ -130,42 +171,31 @@ print(f"{secondes // 60:02}:{secondes % 60:02}")
 <p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
 </section>
 <section class="quest">
-<h2>Quête secondaire : Le Parc jurassique</h2>
+<h2 id="quete-secondaire-le-parc-jurassique">Quête secondaire : Le Parc jurassique</h2>
 <p>Ajoute un bouton Passer qui termine la période en cours et commence tout de suite la suivante.</p>
-<p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
+<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
 </section>
 <section class="new">
-<h2>Nouveau aujourd'hui</h2>
+<h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>
 <dl>
-<div><dt><code>.after(1000, tic)</code></dt><dd>Dit à la fenêtre d'appeler la fonction <code>tic</code> dans 1000 millisecondes, soit une seconde.</dd></div>
-<div><dt>pourquoi pas <code>time.sleep()</code></dt><dd>Dans une fenêtre, <code>sleep</code> fait tout geler, y compris les boutons. <code>.after()</code> laisse la fenêtre travailler pendant qu'elle attend.</dd></div>
-<div><dt><code>.after_cancel()</code></dt><dd>Annule un appel programmé avec <code>.after()</code>. Elle a besoin de l'identifiant que <code>.after()</code> a renvoyé.</dd></div>
+<div><dt><code>.after(1000, tic)</code></dt><dd>Dit à la fenêtre d’appeler la fonction <code>tic</code> dans 1000 millisecondes, soit une seconde.</dd></div>
+<div><dt>pourquoi pas <code>time.sleep()</code></dt><dd>Dans une fenêtre, <code>sleep</code> fait tout geler, y compris les boutons. <code>.after()</code> laisse la fenêtre travailler pendant qu’elle attend.</dd></div>
+<div><dt><code>.after_cancel()</code></dt><dd>Annule un appel programmé avec <code>.after()</code>. Elle a besoin de l’identifiant que <code>.after()</code> a renvoyé.</dd></div>
 </dl>
 </section>
-<nav class="pager">
+
+<p class="codes">Curriculum : <a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#B2" title="Expliquer le fonctionnement des structures de contrôle (séquentielle, décisionnelle et itérative) d&#x27;un programme">B2.3</a>, <a href="outline.html#C1" title="Utiliser différentes approches pour résoudre des problèmes">C1.2</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a>, <a href="outline.html#D1" title="Décrire des moyens pour prévenir des problèmes de santé liés à l&#x27;usage des ordinateurs">D1.4</a></p>
+<nav class="pager" aria-label="Jour précédent et jour suivant">
 <a rel="prev" href="day-63.html"><b>Jour 63</b>Disposer un convertisseur avec une grille</a>
 <a rel="next" href="day-65.html"><b>Jour 65</b>Période de travail : le travail 7, un outil pour le parc</a>
 </nav>
 </article>
-
-<aside>
-<section>
-<h2>Les 75 minutes d'aujourd'hui</h2>
-<ol class="plan">
-<li><b>10 min</b> Mise en train</li>
-<li><b>20 min</b> Leçon</li>
-<li><b>40 min</b> Projet</li>
-<li><b>5 min</b> Billet de sortie</li>
-</ol>
-</section>
-<section>
-<h2>Curriculum</h2>
-<p><a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#B2" title="Expliquer le fonctionnement des structures de contrôle (séquentielle, décisionnelle et itérative) d&#x27;un programme">B2.3</a>, <a href="outline.html#C1" title="Utiliser différentes approches pour résoudre des problèmes">C1.2</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a>, <a href="outline.html#D1" title="Décrire des moyens pour prévenir des problèmes de santé liés à l&#x27;usage des ordinateurs">D1.4</a></p>
-</section>
-</aside>
 </div>
 </main>
 
-<footer class="foot"><div class="wrap"><p>Études informatiques. ICS3U, Introduction au génie informatique</p></div></footer>
+<footer class="foot"><div class="wrap">
+<p>ICS3U, Introduction au génie informatique</p>
+<p><a href="../index.html">Mes cours</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
 </body>
 </html>

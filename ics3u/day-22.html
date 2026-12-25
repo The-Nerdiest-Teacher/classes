@@ -3,20 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 22 : Les boucles while et la validation des entrées</title>
-<meta name="description" content="Jour 22 : Les boucles while et la validation des entrées">
+<title>Jour 22 : Les boucles while et la validation des entrées | ICS3U</title>
+<meta name="description" content="Sur le pont, Gandalf ne laisse passer personne. Une boucle while peut faire la même chose avec une mauvaise réponse : elle repose la question jusqu’à ce que la réponse soit bonne.">
 <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
 <script src="../assets/python.js" defer></script>
+<meta property="og:title" content="Jour 22 : Les boucles while et la validation des entrées | ICS3U">
+<meta property="og:description" content="Sur le pont, Gandalf ne laisse passer personne. Une boucle while peut faire la même chose avec une mauvaise réponse : elle repose la question jusqu’à ce que la réponse soit bonne.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/rings.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
 </head>
 <body data-base="../" data-day="22" data-world="rings">
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="bar"><div class="wrap">
-<a class="name" href="../index.html">Études informatiques</a>
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">ICS3U</a></p>
 <button type="button" popovertarget="menu">Menu</button>
-<nav id="menu" popover>
+<nav id="menu" aria-label="Menu du cours" popover>
 <a href="index.html">Horaire</a>
 <a href="assignments.html">Travaux</a>
 <a href="reference.html">Aide-mémoire Python</a>
@@ -29,28 +34,71 @@
 <main class="wrap" id="main">
 <header class="title">
 <p class="where">Jour 22, <a href="index.html#unit-2">unité 2 : Les bases de Python</a></p>
-<h1>Les boucles while et la validation des entrées</h1>
+<h1 class="long">Les boucles while et la validation des entrées</h1>
 <img class="art" src="../assets/img/art-rings.svg" width="1200" height="120" alt="" style="view-transition-name:unit-2">
+<nav class="strip" aria-label="Les jours de l'unité 2"><ol>
+<li><a href="day-11.html" title="Tes premiers programmes en Python">11</a></li>
+<li><a href="day-12.html" title="Les entrées et les variables">12</a></li>
+<li><a href="day-13.html" title="Les nombres, les chaînes et les types de données">13</a></li>
+<li><a href="day-14.html" title="Les f-strings et le partage de l&#x27;addition">14</a></li>
+<li><a href="day-15.html" title="Prendre des décisions avec if et else">15</a></li>
+<li><a href="day-16.html" title="elif, and, or, not">16</a></li>
+<li><a href="day-17.html" title="Période de travail : travail 2, Choisis ton chemin">17</a></li>
+<li><a href="day-18.html" title="Les nombres aléatoires et les modules">18</a></li>
+<li><a href="day-19.html" title="Les listes">19</a></li>
+<li><a href="day-20.html" title="Les boucles for, les totaux et les maximums">20</a></li>
+<li><a href="day-21.html" title="range, les boucles imbriquées et un générateur de mots de passe">21</a></li>
+<li><a href="day-22.html" title="Les boucles while et la validation des entrées" aria-current="page">22</a></li>
+<li><a href="day-23.html" title="Écrire tes propres fonctions">23</a></li>
+<li><a href="day-24.html" title="Les organigrammes, le pseudocode et le plan du jeu du pendu">24</a></li>
+<li><a href="day-25.html" title="Construire le jeu du pendu">25</a></li>
+<li><a href="day-26.html" title="Période de travail : travail 3, le jeu du pendu">26</a></li>
+<li><a href="day-27.html" title="Test de l&#x27;unité 2 : les bases de Python">27</a></li>
+</ol></nav>
 </header>
 
 <div class="lesson">
+<aside>
+<details class="when">
+<summary>Les 75 minutes d’aujourd’hui</summary>
+<ol class="plan">
+<li><b>10 min</b> Mise en train</li>
+<li><b>25 min</b> Leçon</li>
+<li><b>30 min</b> Exercices</li>
+<li><b>10 min</b> Billet de sortie</li>
+</ol>
+</details>
+<details class="toc">
+<summary>Dans cette leçon</summary>
+<ol>
+<li><a href="#mise-en-train">Mise en train</a></li>
+<li><a href="#while">while</a></li>
+<li><a href="#valider-les-entrees">Valider les entrées</a></li>
+<li><a href="#les-boucles-avec-un-drapeau">Les boucles avec un drapeau</a></li>
+<li><a href="#exercices">Exercices</a></li>
+<li><a href="#billet-de-sortie">Billet de sortie</a></li>
+<li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
+<li><a href="#quete-secondaire-le-seigneur-des-anneaux">Quête secondaire</a></li>
+<li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
+</ol>
+</details>
+</aside>
 <article>
-<p class="lore">Sur le pont, Gandalf ne laisse passer personne. Une boucle while peut faire la même chose avec une mauvaise réponse : elle repose la question jusqu'à ce que la réponse soit bonne.</p>
+<p class="lore">Sur le pont, Gandalf ne laisse passer personne. Une boucle while peut faire la même chose avec une mauvaise réponse : elle repose la question jusqu’à ce que la réponse soit bonne.</p>
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Répéter jusqu'à ce que quelque chose change, avec while</li>
+<li>Répéter jusqu’à ce que quelque chose change, avec while</li>
 <li>Éviter et arrêter les boucles infinies</li>
-<li>Redemander une entrée jusqu'à ce qu'elle soit valide</li>
+<li>Redemander une entrée jusqu’à ce qu’elle soit valide</li>
 </ul>
 </section>
-<p class="no-ai"><strong>Pas d'IA dans cette unité.</strong> Écris chaque ligne toi-même : pas de ChatGPT, de Copilot, de Gemini ni d'aucun autre outil d'IA, en classe comme à la maison. Tu es ici pour développer une habileté, et personne ne peut la développer à ta place. <a href="outline.html#ai">Pourquoi?</a></p>
-
-<h2>Mise en train</h2>
-<p>Pour lesquelles de ces tâches connais-tu le nombre de répétitions avant de commencer? Remettre une cape à chacun des neuf marcheurs. Marcher jusqu'à ce qu'on atteigne la montagne. Essayer des mots de passe devant une porte magique jusqu'à ce que l'un d'eux fonctionne. Monter un escalier de 20 marches.</p>
-<h2>while</h2>
+<p class="no-ai"><strong>Pas d’IA dans cette unité.</strong> Écris chaque ligne toi-même : pas de ChatGPT, de Copilot, de Gemini ni d’aucun autre outil d’IA, en classe comme à la maison. Tu es ici pour développer une habileté, et personne ne peut la développer à ta place. <a href="outline.html#ai">Pourquoi?</a></p>
+<h2 id="mise-en-train">Mise en train</h2>
+<p>Pour lesquelles de ces tâches connais-tu le nombre de répétitions avant de commencer? Remettre une cape à chacun des neuf marcheurs. Marcher jusqu’à ce qu’on atteigne la montagne. Essayer des mots de passe devant une porte magique jusqu’à ce que l’un d’eux fonctionne. Monter un escalier de 20 marches.</p>
+<h2 id="while">while</h2>
 <p>Utilise <code>for</code> quand tu sais combien de fois répéter. Utilise <code>while</code> quand tu attends que quelque chose change. En anglais, <em>while</em> veut dire « tant que ».</p>
-<p>Lis <code>while pieces_or &lt; 200:</code> comme ceci : « tant que l'or est sous 200, continue ». Python vérifie la condition. Si elle est vraie, il exécute les lignes indentées, puis il remonte et vérifie de nouveau. Quand la condition devient fausse, la boucle est terminée, et le programme continue en dessous.</p>
+<p>Lis <code>while pieces_or &lt; 200:</code> comme ceci : « tant que l’or est sous 200, continue ». Python vérifie la condition. Si elle est vraie, il exécute les lignes indentées, puis il remonte et vérifie de nouveau. Quand la condition devient fausse, la boucle est terminée, et le programme continue en dessous.</p>
 <pre class="py run">pieces_or = 100
 annees = 0
 while pieces_or &lt; 200:
@@ -66,23 +114,23 @@ print(f"À 5 % par année, l'or du dragon double en {annees} ans")
 <ol>
 <li>une variable préparée <strong>avant</strong> la boucle</li>
 <li>une condition qui se sert de cette variable</li>
-<li>un changement à cette variable <strong>à l'intérieur</strong> de la boucle</li>
+<li>un changement à cette variable <strong>à l’intérieur</strong> de la boucle</li>
 </ol>
-<p>Si tu oublies la troisième, la boucle ne se termine jamais. C'est ce qu'on appelle une <strong>boucle infinie</strong>. Exécute ce programme, puis appuie sur <strong>Arrêter</strong>. Dans PyCharm, sers-toi du bouton Stop, le carré rouge.</p>
+<p>Si tu oublies la troisième, la boucle ne se termine jamais. C’est ce qu’on appelle une <strong>boucle infinie</strong>. Exécute ce programme, puis appuie sur <strong>Arrêter</strong>. Dans PyCharm, sers-toi du bouton Stop, le carré rouge.</p>
 <pre class="py run" data-name="Une boucle infinie">compteur = 1
 while compteur &lt; 5:
     print("Toujours en route vers le Mordor...")
 </pre>
-<h2>Valider les entrées</h2>
-<p>Ne fais jamais confiance aux entrées. Une boucle <code>while</code> peut refuser d'avancer tant que l'entrée n'a pas de sens. Vérifier les entrées de cette façon s'appelle la <strong>validation</strong>.</p>
+<h2 id="valider-les-entrees">Valider les entrées</h2>
+<p>Ne fais jamais confiance aux entrées. Une boucle <code>while</code> peut refuser d’avancer tant que l’entrée n’a pas de sens. Vérifier les entrées de cette façon s’appelle la <strong>validation</strong>.</p>
 <pre class="py run">tourtes = int(input("Combien de tourtes, de 1 à 10? "))
 while tourtes &lt; 1 or tourtes &gt; 10:
     print("La cuisine ne peut pas faire ça.")
     tourtes = int(input("Combien de tourtes, de 1 à 10? "))
 print(f"Merci. {tourtes} tourtes s'en viennent.")
 </pre>
-<h2>Les boucles avec un drapeau</h2>
-<p>Une variable booléenne peut contrôler la boucle. On l'appelle un <strong>drapeau</strong> (<em>flag</em>), parce qu'elle signale s'il faut continuer. Le code se lit alors presque comme une phrase.</p>
+<h2 id="les-boucles-avec-un-drapeau">Les boucles avec un drapeau</h2>
+<p>Une variable booléenne peut contrôler la boucle. On l’appelle un <strong>drapeau</strong> (<em>flag</em>), parce qu’elle signale s’il faut continuer. Le code se lit alors presque comme une phrase.</p>
 <pre class="py run">en_marche = True
 jours = 0
 while en_marche:
@@ -92,7 +140,7 @@ while en_marche:
         en_marche = False
 print("Tu montes le camp pour la nuit")
 </pre>
-<p>Tu peux aussi écrire <code>while True:</code> et sortir avec <code>break</code>. <code>True</code> est toujours vrai, alors cette boucle tournerait sans fin par elle-même. <code>break</code> (« briser ») fait sortir de la boucle immédiatement. Sers-t'en quand la sortie se trouve au milieu de la boucle. Dans ce programme, les portes s'ouvrent seulement pour <em>mellon</em>, le mot elfique qui veut dire « ami ».</p>
+<p>Tu peux aussi écrire <code>while True:</code> et sortir avec <code>break</code>. <code>True</code> est toujours vrai, alors cette boucle tournerait sans fin par elle-même. <code>break</code> (« briser ») fait sortir de la boucle immédiatement. Sers-t’en quand la sortie se trouve au milieu de la boucle. Dans ce programme, les portes s’ouvrent seulement pour <em>mellon</em>, le mot elfique qui veut dire « ami ».</p>
 <pre class="py run">while True:
     mot = input("Prononce le mot de passe : ")
     if mot == "mellon":
@@ -100,20 +148,20 @@ print("Tu montes le camp pour la nuit")
     print(f"Tu dis {mot}. Les portes ne bougent pas.")
 print("Les portes s'ouvrent toutes grandes")
 </pre>
-<h2>Exercices</h2>
+<h2 id="exercices">Exercices</h2>
 <p><strong>1. Compte à rebours</strong> de 10 à 1 avec <code>while</code>, puis affiche « Bonne fête, Bilbon! »</p>
-<p><strong>2. Le compte de l'aubergiste.</strong> Continue à demander des prix jusqu'à ce que l'aubergiste tape 0. Affiche le nombre d'articles vendus, et le total en pièces d'argent.</p>
-<p><strong>3. Les portes de la Moria.</strong> Le mot de passe est « mellon ». Donne trois essais à la personne qui voyage. Affiche « Les portes s'ouvrent » ou « Quelque chose remue dans le lac ».</p>
-<p><strong>4. Double six.</strong> Au Poney Fringant, lance deux dés jusqu'à ce que les deux tombent sur 6. Affiche le nombre de lancers qu'il a fallu. Ensuite, répète toute l'expérience 1000 fois et affiche la moyenne. À quel nombre t'attends-tu?</p>
-<p><strong>5. Collatz.</strong> Commence avec n'importe quel entier positif. S'il est pair, divise-le par deux. S'il est impair, multiplie-le par 3 et ajoute 1. Répète jusqu'à ce que tu arrives à 1. Affiche chaque nombre et compte les étapes. Essaie 27. Personne n'a jamais prouvé qu'on arrive toujours à 1, pas même un magicien.</p>
-<h2>Billet de sortie</h2>
-<p>Réécris <code>for i in range(3): print(i)</code> sous la forme d'une boucle <code>while</code>. Quelle version est la meilleure ici, et pourquoi?</p>
+<p><strong>2. Le compte de l’aubergiste.</strong> Continue à demander des prix jusqu’à ce que l’aubergiste tape 0. Affiche le nombre d’articles vendus, et le total en pièces d’argent.</p>
+<p><strong>3. Les portes de la Moria.</strong> Le mot de passe est « mellon ». Donne trois essais à la personne qui voyage. Affiche « Les portes s’ouvrent » ou « Quelque chose remue dans le lac ».</p>
+<p><strong>4. Double six.</strong> Au Poney Fringant, lance deux dés jusqu’à ce que les deux tombent sur 6. Affiche le nombre de lancers qu’il a fallu. Ensuite, répète toute l’expérience 1000 fois et affiche la moyenne. À quel nombre t’attends-tu?</p>
+<p><strong>5. Collatz.</strong> Commence avec n’importe quel entier positif. S’il est pair, divise-le par deux. S’il est impair, multiplie-le par 3 et ajoute 1. Répète jusqu’à ce que tu arrives à 1. Affiche chaque nombre et compte les étapes. Essaie 27. Personne n’a jamais prouvé qu’on arrive toujours à 1, pas même un magicien.</p>
+<h2 id="billet-de-sortie">Billet de sortie</h2>
+<p>Réécris <code>for i in range(3): print(i)</code> sous la forme d’une boucle <code>while</code>. Quelle version est la meilleure ici, et pourquoi?</p>
 <details>
-<summary>Pourquoi la boucle de validation demande-t-elle l'entrée à deux endroits?</summary>
+<summary>Pourquoi la boucle de validation demande-t-elle l’entrée à deux endroits?</summary>
 <p>Le premier donne à la condition une valeur à vérifier. Le deuxième donne une nouvelle chance à la personne. Sans lui, la boucle vérifierait le même mauvais nombre sans fin.</p>
 </details>
 <section class="handin">
-<h2>À remettre aujourd'hui</h2>
+<h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
 <p>Ton programme des portes de la Moria (exercice 3).</p>
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-22"># Jour 22 : Les boucles while et la validation des entrées
 # Nom : 
@@ -122,45 +170,34 @@ print("Les portes s'ouvrent toutes grandes")
 <p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
 </section>
 <section class="quest">
-<h2>Quête secondaire : Le Seigneur des anneaux</h2>
-<p>Garde le pont. Redemande le mot de passe jusqu'à ce que la personne tape « ami ». Compte les essais, et affiche leur nombre à la fin.</p>
-<p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
+<h2 id="quete-secondaire-le-seigneur-des-anneaux">Quête secondaire : Le Seigneur des anneaux</h2>
+<p>Garde le pont. Redemande le mot de passe jusqu’à ce que la personne tape « ami ». Compte les essais, et affiche leur nombre à la fin.</p>
+<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
 </section>
 <section class="new">
-<h2>Nouveau aujourd'hui</h2>
+<h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>
 <dl>
 <div><dt><code>while</code></dt><dd>« Tant que ». Répète ses lignes indentées aussi longtemps que sa condition est vraie.</dd></div>
-<div><dt>boucle infinie</dt><dd>Une boucle qui ne se termine jamais, parce que rien à l'intérieur ne change la condition.</dd></div>
-<div><dt>validation</dt><dd>Vérifier qu'une entrée a du sens avant de s'en servir.</dd></div>
-<div><dt>drapeau (<em>flag</em>)</dt><dd>Une variable booléenne qui dit s'il faut continuer, comme <code>en_jeu = True</code>.</dd></div>
-<div><dt><code>while True:</code></dt><dd>Une boucle qui n'a pas de fin par elle-même. Il faut en sortir avec <code>break</code>.</dd></div>
+<div><dt>boucle infinie</dt><dd>Une boucle qui ne se termine jamais, parce que rien à l’intérieur ne change la condition.</dd></div>
+<div><dt>validation</dt><dd>Vérifier qu’une entrée a du sens avant de s’en servir.</dd></div>
+<div><dt>drapeau (<em>flag</em>)</dt><dd>Une variable booléenne qui dit s’il faut continuer, comme <code>en_jeu = True</code>.</dd></div>
+<div><dt><code>while True:</code></dt><dd>Une boucle qui n’a pas de fin par elle-même. Il faut en sortir avec <code>break</code>.</dd></div>
 <div><dt><code>break</code></dt><dd>Fait sortir de la boucle immédiatement.</dd></div>
 </dl>
 </section>
-<nav class="pager">
+
+<p class="codes">Curriculum : <a href="outline.html#B2" title="Expliquer le fonctionnement des structures de contrôle (séquentielle, décisionnelle et itérative) d&#x27;un programme">B2.3</a>, <a href="outline.html#B3" title="Expliquer la différence entre les erreurs de logique, les erreurs de syntaxe et les erreurs d&#x27;exécution d&#x27;un programme">B3.1</a>, <a href="outline.html#B3" title="Corriger des erreurs de logique, des erreurs de syntaxe et des erreurs d&#x27;exécution d&#x27;un programme">B3.3</a>, <a href="outline.html#C2" title="Concevoir des algorithmes de traitement des données (validation des données entrées, manipulation des éléments d&#x27;un tableau)">C2.2</a>, <a href="outline.html#C2" title="Concevoir des imbrications de structures de contrôle (structures décisionnelles imbriquées, valeur sentinelle dans une structure itérative)">C2.3</a>, <a href="outline.html#C2" title="Concevoir des algorithmes traitant des exceptions (division par zéro, racine carrée d&#x27;un nombre négatif)">C2.4</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a></p>
+<nav class="pager" aria-label="Jour précédent et jour suivant">
 <a rel="prev" href="day-21.html"><b>Jour 21</b>range, les boucles imbriquées et un générateur de mots de passe</a>
 <a rel="next" href="day-23.html"><b>Jour 23</b>Écrire tes propres fonctions</a>
 </nav>
 </article>
-
-<aside>
-<section>
-<h2>Les 75 minutes d'aujourd'hui</h2>
-<ol class="plan">
-<li><b>10 min</b> Mise en train</li>
-<li><b>25 min</b> Leçon</li>
-<li><b>30 min</b> Exercices</li>
-<li><b>10 min</b> Billet de sortie</li>
-</ol>
-</section>
-<section>
-<h2>Curriculum</h2>
-<p><a href="outline.html#B2" title="Expliquer le fonctionnement des structures de contrôle (séquentielle, décisionnelle et itérative) d&#x27;un programme">B2.3</a>, <a href="outline.html#B3" title="Expliquer la différence entre les erreurs de logique, les erreurs de syntaxe et les erreurs d&#x27;exécution d&#x27;un programme">B3.1</a>, <a href="outline.html#B3" title="Corriger des erreurs de logique, des erreurs de syntaxe et des erreurs d&#x27;exécution d&#x27;un programme">B3.3</a>, <a href="outline.html#C2" title="Concevoir des algorithmes de traitement des données (validation des données entrées, manipulation des éléments d&#x27;un tableau)">C2.2</a>, <a href="outline.html#C2" title="Concevoir des imbrications de structures de contrôle (structures décisionnelles imbriquées, valeur sentinelle dans une structure itérative)">C2.3</a>, <a href="outline.html#C2" title="Concevoir des algorithmes traitant des exceptions (division par zéro, racine carrée d&#x27;un nombre négatif)">C2.4</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a></p>
-</section>
-</aside>
 </div>
 </main>
 
-<footer class="foot"><div class="wrap"><p>Études informatiques. ICS3U, Introduction au génie informatique</p></div></footer>
+<footer class="foot"><div class="wrap">
+<p>ICS3U, Introduction au génie informatique</p>
+<p><a href="../index.html">Mes cours</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
 </body>
 </html>

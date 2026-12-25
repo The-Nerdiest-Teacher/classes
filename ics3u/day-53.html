@@ -3,20 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 53 : Un jeu de serpent, partie 2 : l&#x27;héritage, la nourriture et les collisions</title>
-<meta name="description" content="Jour 53 : Un jeu de serpent, partie 2 : l&#x27;héritage, la nourriture et les collisions">
+<title>Jour 53 : Un jeu de serpent, partie 2 : l’héritage, la nourriture et les collisions | ICS3U</title>
+<meta name="description" content="Le serpent avance. Il lui faut maintenant des jetons à manger, un pointage et une façon de perdre. Pour les jetons, on part de la classe Turtle et on lui ajoute ce qui manque.">
 <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
 <script src="../assets/python.js" defer></script>
+<meta property="og:title" content="Jour 53 : Un jeu de serpent, partie 2 : l’héritage, la nourriture et les collisions | ICS3U">
+<meta property="og:description" content="Le serpent avance. Il lui faut maintenant des jetons à manger, un pointage et une façon de perdre. Pour les jetons, on part de la classe Turtle et on lui ajoute ce qui manque.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/arcade.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
 </head>
 <body data-base="../" data-day="53" data-world="arcade">
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="bar"><div class="wrap">
-<a class="name" href="../index.html">Études informatiques</a>
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">ICS3U</a></p>
 <button type="button" popovertarget="menu">Menu</button>
-<nav id="menu" popover>
+<nav id="menu" aria-label="Menu du cours" popover>
 <a href="index.html">Horaire</a>
 <a href="assignments.html">Travaux</a>
 <a href="reference.html">Aide-mémoire Python</a>
@@ -29,26 +34,67 @@
 <main class="wrap" id="main">
 <header class="title">
 <p class="where">Jour 53, <a href="index.html#unit-5">unité 5 : Objets et jeux</a></p>
-<h1>Un jeu de serpent, partie 2 : l&#x27;héritage, la nourriture et les collisions</h1>
+<h1 class="long">Un jeu de serpent, partie 2 : l’héritage, la nourriture et les collisions</h1>
 <img class="art" src="../assets/img/art-arcade.svg" width="1200" height="120" alt="" style="view-transition-name:unit-5">
+<nav class="strip" aria-label="Les jours de l'unité 5"><ol>
+<li><a href="day-46.html" title="Le passage à PyCharm : la machine du casse-croûte de l&#x27;arcade">46</a></li>
+<li><a href="day-47.html" title="Les objets, et ta première tortue">47</a></li>
+<li><a href="day-48.html" title="De l&#x27;art d&#x27;arcade : les couleurs et les coordonnées">48</a></li>
+<li><a href="day-49.html" title="Écrire tes propres classes">49</a></li>
+<li><a href="day-50.html" title="Une machine à quiz avec des classes">50</a></li>
+<li><a href="day-51.html" title="Les événements : dessiner avec le clavier, et une course de tortues">51</a></li>
+<li><a href="day-52.html" title="Un jeu de serpent, partie 1 : un corps qui avance">52</a></li>
+<li><a href="day-53.html" title="Un jeu de serpent, partie 2 : l&#x27;héritage, la nourriture et les collisions" aria-current="page">53</a></li>
+<li><a href="day-54.html" title="Un jeu de raquettes, partie 1 : les raquettes et la balle">54</a></li>
+<li><a href="day-55.html" title="Un jeu de raquettes, partie 2 : les collisions et le pointage">55</a></li>
+<li><a href="day-56.html" title="Le jeu de la traversée : un projet de synthèse">56</a></li>
+<li><a href="day-57.html" title="Période de travail : travail 6, un jeu d&#x27;arcade">57</a></li>
+<li><a href="day-58.html" title="Période de travail : finition et séance d&#x27;essai">58</a></li>
+<li><a href="day-59.html" title="Test de l&#x27;unité 5 : les objets et les jeux">59</a></li>
+</ol></nav>
 </header>
 
 <div class="lesson">
+<aside>
+<details class="when">
+<summary>Les 75 minutes d’aujourd’hui</summary>
+<ol class="plan">
+<li><b>10 min</b> Mise en train</li>
+<li><b>20 min</b> Leçon</li>
+<li><b>40 min</b> Construction</li>
+<li><b>5 min</b> Enregistrement</li>
+</ol>
+</details>
+<details class="toc">
+<summary>Dans cette leçon</summary>
+<ol>
+<li><a href="#mise-en-train">Mise en train</a></li>
+<li><a href="#l-heritage">L’héritage</a></li>
+<li><a href="#probleme-4-manger">Problème 4 : manger</a></li>
+<li><a href="#probleme-5-le-pointage">Problème 5 : le pointage</a></li>
+<li><a href="#probleme-6-les-murs">Problème 6 : les murs</a></li>
+<li><a href="#probleme-7-la-queue">Problème 7 : la queue</a></li>
+<li><a href="#pas-fini-fini-tot">Pas fini? Fini tôt?</a></li>
+<li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
+<li><a href="#quete-secondaire-arcade-retro">Quête secondaire</a></li>
+<li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
+</ol>
+</details>
+</aside>
 <article>
 <p class="lore">Le serpent avance. Il lui faut maintenant des jetons à manger, un pointage et une façon de perdre. Pour les jetons, on part de la classe Turtle et on lui ajoute ce qui manque.</p>
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Créer une classe qui hérite d'une autre</li>
+<li>Créer une classe qui hérite d’une autre</li>
 <li>Détecter les collisions avec la distance et les coordonnées</li>
-<li>Utiliser une tranche pour sauter une partie d'une liste</li>
+<li>Utiliser une tranche pour sauter une partie d’une liste</li>
 </ul>
 </section>
-
-<h2>Mise en train</h2>
-<p>Dans un jeu, un ennemi ordinaire et un boss se déplacent et attaquent tous les deux. Quels détails sont différents? Si tu écrivais une classe pour chacun, qu'est-ce que tu copierais?</p>
-<h2>L'héritage</h2>
-<p>Une classe peut <strong>hériter</strong> d'une autre. Elle reçoit toutes ses méthodes et tous ses attributs, et elle peut en ajouter ou en modifier. C'est l'<strong>héritage</strong> (<em>inheritance</em>).</p>
+<h2 id="mise-en-train">Mise en train</h2>
+<p>Dans un jeu, un ennemi ordinaire et un boss se déplacent et attaquent tous les deux. Quels détails sont différents? Si tu écrivais une classe pour chacun, qu’est-ce que tu copierais?</p>
+<h2 id="l-heritage">L’héritage</h2>
+<p>Une classe peut <strong>hériter</strong> d’une autre. Elle reçoit toutes ses méthodes et tous ses attributs, et elle peut en ajouter ou en modifier. C’est l’<strong>héritage</strong> (<em>inheritance</em>).</p>
 <pre class="py run">class Ennemi:
     def __init__(self):
         self.vie = 2
@@ -75,8 +121,8 @@ print(dragon.vie, dragon.boucliers)
 2 7
 </pre>
 </details>
-<p><code>Ennemi</code> est la <strong>superclasse</strong> (le parent) et <code>Boss</code> est la <strong>sous-classe</strong> (l'enfant). <code>super()</code> veut dire « ma classe parente ». En UML, on dessine une flèche à pointe vide de l'enfant vers le parent.</p>
-<p>Le python mange des jetons d'or. Un jeton <strong>est une</strong> tortue, avec une apparence particulière. Il peut donc hériter :</p>
+<p><code>Ennemi</code> est la <strong>superclasse</strong> (le parent) et <code>Boss</code> est la <strong>sous-classe</strong> (l’enfant). <code>super()</code> veut dire « ma classe parente ». En UML, on dessine une flèche à pointe vide de l’enfant vers le parent.</p>
+<p>Le python mange des jetons d’or. Un jeton <strong>est une</strong> tortue, avec une apparence particulière. Il peut donc hériter :</p>
 <pre class="py ide" data-name="jeton.py">import random
 from turtle import Turtle
 
@@ -94,15 +140,15 @@ class Jeton(Turtle):
         """Va à un endroit choisi au hasard."""
         self.goto(random.randint(-14, 14) * 20, random.randint(-14, 14) * 20)
 </pre>
-<h2>Problème 4 : manger</h2>
-<p><code>distance()</code> te dit à quelle distance une tortue se trouve d'une autre. Dans la boucle de jeu :</p>
+<h2 id="probleme-4-manger">Problème 4 : manger</h2>
+<p><code>distance()</code> te dit à quelle distance une tortue se trouve d’une autre. Dans la boucle de jeu :</p>
 <pre class="py">if serpent.tete.distance(jeton) &lt; 15:
     jeton.replacer()
     serpent.allonger()
     tableau.augmenter()
 </pre>
 <p>Écris <code>allonger()</code> dans <code>Serpent</code> : elle ajoute un segment à la position du dernier. Quelle méthode écrite hier permet de le faire en une seule ligne?</p>
-<h2>Problème 5 : le pointage</h2>
+<h2 id="probleme-5-le-pointage">Problème 5 : le pointage</h2>
 <p><code>TableauPointage</code> hérite aussi de <code>Turtle</code>. Cette tortue est cachée, et elle écrit du texte.</p>
 <pre class="py ide" data-name="tableau_pointage.py">from turtle import Turtle
 
@@ -130,23 +176,23 @@ class TableauPointage(Turtle):
         self.write("PARTIE TERMINÉE", align="center", font=("Arial", 28, "bold"))
 </pre>
 <p><code>write</code> veut dire « écrire ». <code>align="center"</code> centre le texte, et <code>font</code> choisit la police, la taille et le style.</p>
-<h2>Problème 6 : les murs</h2>
+<h2 id="probleme-6-les-murs">Problème 6 : les murs</h2>
 <p>La fenêtre va de -300 à 300. La partie se termine si le x ou le y de la tête dépasse 290 ou descend sous -290. Écris un seul <code>if</code> avec <code>or</code>. Ou trouve une façon plus courte avec <code>abs()</code>, qui donne la valeur absolue.</p>
-<h2>Problème 7 : la queue</h2>
-<p>Si la tête est à moins de 10 d'un autre segment, la partie se termine.</p>
+<h2 id="probleme-7-la-queue">Problème 7 : la queue</h2>
+<p>Si la tête est à moins de 10 d’un autre segment, la partie se termine.</p>
 <pre class="py">for segment in serpent.segments[1:]:
     if serpent.tete.distance(segment) &lt; 10:
         en_jeu = False
         tableau.fin_de_partie()
 </pre>
-<p>Pourquoi <code>[1:]</code>? La tête est toujours à une distance de 0 d'elle-même.</p>
+<p>Pourquoi <code>[1:]</code>? La tête est toujours à une distance de 0 d’elle-même.</p>
 <figure>
 <img src="../assets/img/snake-fr.png" alt="Un serpent vert dans une fenêtre bleu foncé, avec un jeton d'or et le pointage en haut" width="380">
 <figcaption>Le jeu terminé</figcaption>
 </figure>
 
-<h2>Pas fini? Fini tôt?</h2>
-<p>Pixel Python n'est pas noté. Remets ce qui fonctionne aujourd'hui, et termine les sept parties dans tes temps libres si tu le peux : tu auras besoin de ses idées pour le jeu de raquettes et pour le <a href="assignment-6.html">travail 6</a>.</p>
+<h2 id="pas-fini-fini-tot">Pas fini? Fini tôt?</h2>
+<p>Pixel Python n’est pas noté. Remets ce qui fonctionne aujourd’hui, et termine les sept parties dans tes temps libres si tu le peux : tu auras besoin de ses idées pour le jeu de raquettes et pour le <a href="assignment-6.html">travail 6</a>.</p>
 <p>Quand les sept parties fonctionnent, personnalise ton jeu. Choisis un changement dans cette liste, ou inventes-en un.</p>
 <div class="scroll"><table>
 <thead>
@@ -161,7 +207,7 @@ class TableauPointage(Turtle):
 <td>Une variable pour la durée de la pause</td>
 </tr>
 <tr>
-<td>Le serpent traverse un mur et ressort de l'autre côté</td>
+<td>Le serpent traverse un mur et ressort de l’autre côté</td>
 <td>Changer x en -x, au lieu de terminer la partie</td>
 </tr>
 <tr>
@@ -178,16 +224,16 @@ class TableauPointage(Turtle):
 </tr>
 <tr>
 <td>Une pause</td>
-<td>Un booléen que la barre d'espacement inverse</td>
+<td>Un booléen que la barre d’espacement inverse</td>
 </tr>
 </tbody>
 </table></div>
 <details>
-<summary>Pourquoi Jeton hérite-t-il de Turtle, alors que Serpent n'en hérite pas?</summary>
+<summary>Pourquoi Jeton hérite-t-il de Turtle, alors que Serpent n’en hérite pas?</summary>
 <p>Un jeton est une tortue qui a une apparence différente. Un serpent a plusieurs tortues, alors il les garde dans une liste. Pour décider, demande-toi « est un » ou « a un ».</p>
 </details>
 <section class="handin">
-<h2>À remettre aujourd'hui</h2>
+<h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
 <p>Tes fichiers <code>main.py</code> et <code>serpent.py</code>. Dis dans un commentaire lesquelles des sept parties fonctionnent.</p>
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-53"># Jour 53 : Un jeu de serpent, partie 2 : l&#x27;héritage, la nourriture et les collisions
 # Nom : 
@@ -196,47 +242,36 @@ class TableauPointage(Turtle):
 <p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
 </section>
 <section class="quest">
-<h2>Quête secondaire : Arcade rétro</h2>
+<h2 id="quete-secondaire-arcade-retro">Quête secondaire : Arcade rétro</h2>
 <p>Ajoute un jeton de rubis. Fais-en une sous-classe de <code>Jeton</code> qui a une couleur différente et qui vaut 5 points.</p>
-<p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
+<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
 </section>
 <section class="new">
-<h2>Nouveau aujourd'hui</h2>
+<h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>
 <dl>
-<div><dt>héritage (<em>inheritance</em>)</dt><dd>Créer une nouvelle classe à partir d'une classe qui existe. La nouvelle classe reçoit gratuitement tous ses attributs et toutes ses méthodes.</dd></div>
+<div><dt>héritage (<em>inheritance</em>)</dt><dd>Créer une nouvelle classe à partir d’une classe qui existe. La nouvelle classe reçoit gratuitement tous ses attributs et toutes ses méthodes.</dd></div>
 <div><dt>superclasse</dt><dd>La classe dont on hérite. On dit aussi la classe parente.</dd></div>
 <div><dt>sous-classe</dt><dd>La nouvelle classe. <code>class Jeton(Turtle):</code> fait de <code>Jeton</code> une sous-classe de <code>Turtle</code>.</dd></div>
-<div><dt><code>super().__init__()</code></dt><dd>Exécute d'abord le constructeur de la superclasse, pour que le nouvel objet soit une tortue complète.</dd></div>
+<div><dt><code>super().__init__()</code></dt><dd>Exécute d’abord le constructeur de la superclasse, pour que le nouvel objet soit une tortue complète.</dd></div>
 <div><dt><code>.distance()</code></dt><dd>Donne la distance entre une tortue et une autre tortue, ou un endroit.</dd></div>
-<div><dt><code>.write()</code></dt><dd>Écrit du texte à l'écran, là où se trouve la tortue.</dd></div>
+<div><dt><code>.write()</code></dt><dd>Écrit du texte à l’écran, là où se trouve la tortue.</dd></div>
 <div><dt><code>.clear()</code></dt><dd>Efface ce que cette tortue a dessiné ou écrit.</dd></div>
 <div><dt><code>.shapesize()</code></dt><dd>Étire la forme de la tortue.</dd></div>
 </dl>
 </section>
-<nav class="pager">
+
+<p class="codes">Curriculum : <a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#C2" title="Concevoir des algorithmes qui répondent à des problèmes mathématiques donnés (hypoténuse, nombres premiers)">C2.1</a>, <a href="outline.html#C2" title="Concevoir des algorithmes de traitement des données (validation des données entrées, manipulation des éléments d&#x27;un tableau)">C2.2</a>, <a href="outline.html#C2" title="Concevoir des imbrications de structures de contrôle (structures décisionnelles imbriquées, valeur sentinelle dans une structure itérative)">C2.3</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Modéliser un problème de programmation en utilisant diverses techniques (organigramme, UML, diagramme de flux, pseudocode)">C3.2</a>, <a href="outline.html#C3" title="Appliquer le principe de modularisation au développement de programmes (fonctions, classes, plusieurs fichiers)">C3.3</a></p>
+<nav class="pager" aria-label="Jour précédent et jour suivant">
 <a rel="prev" href="day-52.html"><b>Jour 52</b>Un jeu de serpent, partie 1 : un corps qui avance</a>
 <a rel="next" href="day-54.html"><b>Jour 54</b>Un jeu de raquettes, partie 1 : les raquettes et la balle</a>
 </nav>
 </article>
-
-<aside>
-<section>
-<h2>Les 75 minutes d'aujourd'hui</h2>
-<ol class="plan">
-<li><b>10 min</b> Mise en train</li>
-<li><b>20 min</b> Leçon</li>
-<li><b>40 min</b> Construction</li>
-<li><b>5 min</b> Enregistrement</li>
-</ol>
-</section>
-<section>
-<h2>Curriculum</h2>
-<p><a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#C2" title="Concevoir des algorithmes qui répondent à des problèmes mathématiques donnés (hypoténuse, nombres premiers)">C2.1</a>, <a href="outline.html#C2" title="Concevoir des algorithmes de traitement des données (validation des données entrées, manipulation des éléments d&#x27;un tableau)">C2.2</a>, <a href="outline.html#C2" title="Concevoir des imbrications de structures de contrôle (structures décisionnelles imbriquées, valeur sentinelle dans une structure itérative)">C2.3</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Modéliser un problème de programmation en utilisant diverses techniques (organigramme, UML, diagramme de flux, pseudocode)">C3.2</a>, <a href="outline.html#C3" title="Appliquer le principe de modularisation au développement de programmes (fonctions, classes, plusieurs fichiers)">C3.3</a></p>
-</section>
-</aside>
 </div>
 </main>
 
-<footer class="foot"><div class="wrap"><p>Études informatiques. ICS3U, Introduction au génie informatique</p></div></footer>
+<footer class="foot"><div class="wrap">
+<p>ICS3U, Introduction au génie informatique</p>
+<p><a href="../index.html">Mes cours</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
 </body>
 </html>

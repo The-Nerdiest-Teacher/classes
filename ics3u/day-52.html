@@ -3,20 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 52 : Un jeu de serpent, partie 1 : un corps qui avance</title>
-<meta name="description" content="Jour 52 : Un jeu de serpent, partie 1 : un corps qui avance">
+<title>Jour 52 : Un jeu de serpent, partie 1 : un corps qui avance | ICS3U</title>
+<meta name="description" content="Les jeux de serpent existent depuis 1976. On commence le nôtre par la partie la plus difficile : un corps en plusieurs morceaux qui avance sans se défaire.">
 <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
 <script src="../assets/python.js" defer></script>
+<meta property="og:title" content="Jour 52 : Un jeu de serpent, partie 1 : un corps qui avance | ICS3U">
+<meta property="og:description" content="Les jeux de serpent existent depuis 1976. On commence le nôtre par la partie la plus difficile : un corps en plusieurs morceaux qui avance sans se défaire.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/arcade.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
 </head>
 <body data-base="../" data-day="52" data-world="arcade">
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="bar"><div class="wrap">
-<a class="name" href="../index.html">Études informatiques</a>
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">ICS3U</a></p>
 <button type="button" popovertarget="menu">Menu</button>
-<nav id="menu" popover>
+<nav id="menu" aria-label="Menu du cours" popover>
 <a href="index.html">Horaire</a>
 <a href="assignments.html">Travaux</a>
 <a href="reference.html">Aide-mémoire Python</a>
@@ -29,11 +34,50 @@
 <main class="wrap" id="main">
 <header class="title">
 <p class="where">Jour 52, <a href="index.html#unit-5">unité 5 : Objets et jeux</a></p>
-<h1>Un jeu de serpent, partie 1 : un corps qui avance</h1>
+<h1 class="long">Un jeu de serpent, partie 1 : un corps qui avance</h1>
 <img class="art" src="../assets/img/art-arcade.svg" width="1200" height="120" alt="" style="view-transition-name:unit-5">
+<nav class="strip" aria-label="Les jours de l'unité 5"><ol>
+<li><a href="day-46.html" title="Le passage à PyCharm : la machine du casse-croûte de l&#x27;arcade">46</a></li>
+<li><a href="day-47.html" title="Les objets, et ta première tortue">47</a></li>
+<li><a href="day-48.html" title="De l&#x27;art d&#x27;arcade : les couleurs et les coordonnées">48</a></li>
+<li><a href="day-49.html" title="Écrire tes propres classes">49</a></li>
+<li><a href="day-50.html" title="Une machine à quiz avec des classes">50</a></li>
+<li><a href="day-51.html" title="Les événements : dessiner avec le clavier, et une course de tortues">51</a></li>
+<li><a href="day-52.html" title="Un jeu de serpent, partie 1 : un corps qui avance" aria-current="page">52</a></li>
+<li><a href="day-53.html" title="Un jeu de serpent, partie 2 : l&#x27;héritage, la nourriture et les collisions">53</a></li>
+<li><a href="day-54.html" title="Un jeu de raquettes, partie 1 : les raquettes et la balle">54</a></li>
+<li><a href="day-55.html" title="Un jeu de raquettes, partie 2 : les collisions et le pointage">55</a></li>
+<li><a href="day-56.html" title="Le jeu de la traversée : un projet de synthèse">56</a></li>
+<li><a href="day-57.html" title="Période de travail : travail 6, un jeu d&#x27;arcade">57</a></li>
+<li><a href="day-58.html" title="Période de travail : finition et séance d&#x27;essai">58</a></li>
+<li><a href="day-59.html" title="Test de l&#x27;unité 5 : les objets et les jeux">59</a></li>
+</ol></nav>
 </header>
 
 <div class="lesson">
+<aside>
+<details class="when">
+<summary>Les 75 minutes d’aujourd’hui</summary>
+<ol class="plan">
+<li><b>10 min</b> Le plan</li>
+<li><b>15 min</b> Leçon</li>
+<li><b>45 min</b> Construction</li>
+<li><b>5 min</b> Enregistrement</li>
+</ol>
+</details>
+<details class="toc">
+<summary>Dans cette leçon</summary>
+<ol>
+<li><a href="#le-plan">Le plan</a></li>
+<li><a href="#une-animation-fluide">Une animation fluide</a></li>
+<li><a href="#comment-un-serpent-prend-il-un-virage">Comment un serpent prend-il un virage?</a></li>
+<li><a href="#construis-la-classe-serpent">Construis la classe Serpent</a></li>
+<li><a href="#avant-de-partir">Avant de partir</a></li>
+<li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
+<li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
+</ol>
+</details>
+</aside>
 <article>
 <p class="lore">Les jeux de serpent existent depuis 1976. On commence le nôtre par la partie la plus difficile : un corps en plusieurs morceaux qui avance sans se défaire.</p>
 <section class="goals">
@@ -44,21 +88,20 @@
 <li>Placer une liste de tortues dans une classe</li>
 </ul>
 </section>
-
-<h2>Le plan</h2>
-<p>Les jeux de serpent sont presque aussi vieux que les salles d'arcade : une ligne qui s'allonge chaque fois qu'elle mange, et qui ne doit jamais se toucher elle-même. Le tien s'appelle Pixel Python. Avant de coder, dresse la liste des problèmes à résoudre. La plupart des classes arrivent à ceux-ci :</p>
+<h2 id="le-plan">Le plan</h2>
+<p>Les jeux de serpent sont presque aussi vieux que les salles d’arcade : une ligne qui s’allonge chaque fois qu’elle mange, et qui ne doit jamais se toucher elle-même. Le tien s’appelle Pixel Python. Avant de coder, dresse la liste des problèmes à résoudre. La plupart des classes arrivent à ceux-ci :</p>
 <ol>
 <li>Créer le corps du serpent</li>
 <li>Le faire avancer</li>
 <li>Le diriger avec les touches</li>
-<li>Remarquer qu'il mange</li>
+<li>Remarquer qu’il mange</li>
 <li>Compter les points</li>
 <li>Remarquer une collision avec un mur</li>
 <li>Remarquer une collision avec sa propre queue</li>
 </ol>
-<p>Aujourd'hui : de 1 à 3. Demain : de 4 à 7.</p>
-<h2>Une animation fluide</h2>
-<p>Par défaut, l'écran se redessine après chaque petit déplacement. Désactive ce comportement, et redessine une seule fois par image :</p>
+<p>Aujourd’hui : de 1 à 3. Demain : de 4 à 7.</p>
+<h2 id="une-animation-fluide">Une animation fluide</h2>
+<p>Par défaut, l’écran se redessine après chaque petit déplacement. Désactive ce comportement, et redessine une seule fois par image :</p>
 <pre class="py ide" data-name="main.py">from turtle import Screen
 import time
 from serpent import Serpent
@@ -85,11 +128,11 @@ while en_jeu:
 
 ecran.exitonclick()
 </pre>
-<p>C'est une <strong>boucle de jeu</strong> (<em>game loop</em>) : dessiner, attendre, déplacer, recommencer. Tous les jeux en ont une. <code>"Up"</code>, <code>"Down"</code>, <code>"Left"</code> et <code>"Right"</code> sont les noms des touches fléchées : haut, bas, gauche et droite. <code>time.sleep(0.1)</code> met le programme en pause pendant un dixième de seconde.</p>
-<h2>Comment un serpent prend-il un virage?</h2>
-<p>Essaie avec quatre personnes debout en file. Si tout le monde tourne en même temps, la file se défait. Le truc est de commencer par la queue : <strong>le dernier segment va là où se trouve celui qui le précède</strong>, et ainsi de suite jusqu'à la tête. Ensuite, seule la tête avance.</p>
+<p>C’est une <strong>boucle de jeu</strong> (<em>game loop</em>) : dessiner, attendre, déplacer, recommencer. Tous les jeux en ont une. <code>"Up"</code>, <code>"Down"</code>, <code>"Left"</code> et <code>"Right"</code> sont les noms des touches fléchées : haut, bas, gauche et droite. <code>time.sleep(0.1)</code> met le programme en pause pendant un dixième de seconde.</p>
+<h2 id="comment-un-serpent-prend-il-un-virage">Comment un serpent prend-il un virage?</h2>
+<p>Essaie avec quatre personnes debout en file. Si tout le monde tourne en même temps, la file se défait. Le truc est de commencer par la queue : <strong>le dernier segment va là où se trouve celui qui le précède</strong>, et ainsi de suite jusqu’à la tête. Ensuite, seule la tête avance.</p>
 <p>Avant, avec la tête à x = 0 : les positions 0, -20, -40. Après : 20, 0, -20.</p>
-<h2>Construis la classe Serpent</h2>
+<h2 id="construis-la-classe-serpent">Construis la classe Serpent</h2>
 <p>Une tortue de forme <code>"square"</code> (carré) mesure 20 unités sur 20, alors chaque pas est de 20.</p>
 <pre class="py ide" data-name="serpent.py">from turtle import Turtle
 
@@ -122,17 +165,17 @@ class Serpent:
 </details>
 <div class="note">
 <p><strong>Pas de demi-tour</strong></p>
-<p>Un serpent ne peut pas passer directement de la droite à la gauche, puisqu'il foncerait dans son propre cou. Chaque méthode de direction doit d'abord vérifier <code>self.tete.heading()</code>.</p>
+<p>Un serpent ne peut pas passer directement de la droite à la gauche, puisqu’il foncerait dans son propre cou. Chaque méthode de direction doit d’abord vérifier <code>self.tete.heading()</code>.</p>
 </div>
-<h2>Avant de partir</h2>
+<h2 id="avant-de-partir">Avant de partir</h2>
 <p>Enregistre tout dans un dossier nommé <code>unite5_jeux/serpent</code>. Demain, il te faut un serpent qui tourne.</p>
 <details>
 <summary>Pourquoi déplacer les segments de la queue vers la tête, et non de la tête vers la queue?</summary>
-<p>Si on déplaçait la tête en premier, on perdrait l'ancienne position dont le deuxième segment a besoin. C'est la même raison que pour le décalage des éléments d'une liste, au jour 37.</p>
+<p>Si on déplaçait la tête en premier, on perdrait l’ancienne position dont le deuxième segment a besoin. C’est la même raison que pour le décalage des éléments d’une liste, au jour 37.</p>
 </details>
 <section class="handin">
-<h2>À remettre aujourd'hui</h2>
-<p>Ton fichier <code>serpent.py</code> tel qu'il est en ce moment. Dis dans un commentaire lesquelles des trois parties fonctionnent.</p>
+<h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
+<p>Ton fichier <code>serpent.py</code> tel qu’il est en ce moment. Dis dans un commentaire lesquelles des trois parties fonctionnent.</p>
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-52"># Jour 52 : Un jeu de serpent, partie 1 : un corps qui avance
 # Nom : 
 
@@ -140,39 +183,28 @@ class Serpent:
 <p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
 </section>
 <section class="new">
-<h2>Nouveau aujourd'hui</h2>
+<h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>
 <dl>
 <div><dt>boucle de jeu (<em>game loop</em>)</dt><dd>Une boucle <code>while</code> qui tourne pendant toute la partie : tout déplacer, vérifier les collisions, redessiner, recommencer.</dd></div>
-<div><dt><code>.tracer(0)</code></dt><dd>Désactive le dessin automatique de l'écran de la tortue.</dd></div>
-<div><dt><code>.update()</code></dt><dd>Redessine l'écran une fois. Avec <code>tracer(0)</code>, on obtient une animation fluide.</dd></div>
+<div><dt><code>.tracer(0)</code></dt><dd>Désactive le dessin automatique de l’écran de la tortue.</dd></div>
+<div><dt><code>.update()</code></dt><dd>Redessine l’écran une fois. Avec <code>tracer(0)</code>, on obtient une animation fluide.</dd></div>
 <div><dt><code>time.sleep(0.1)</code></dt><dd>Met le programme en pause pendant un dixième de seconde.</dd></div>
 <div><dt>segment</dt><dd>Un carré du corps du serpent. Le corps est une liste de tortues.</dd></div>
 </dl>
 </section>
-<nav class="pager">
+
+<p class="codes">Curriculum : <a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#B2" title="Expliquer des algorithmes qui permettent de lire ou de modifier les éléments d&#x27;un tableau à une dimension">B2.2</a>, <a href="outline.html#C1" title="Utiliser différentes approches pour résoudre des problèmes">C1.2</a>, <a href="outline.html#C2" title="Concevoir des algorithmes de traitement des données (validation des données entrées, manipulation des éléments d&#x27;un tableau)">C2.2</a>, <a href="outline.html#C2" title="Concevoir des imbrications de structures de contrôle (structures décisionnelles imbriquées, valeur sentinelle dans une structure itérative)">C2.3</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Appliquer le principe de modularisation au développement de programmes (fonctions, classes, plusieurs fichiers)">C3.3</a></p>
+<nav class="pager" aria-label="Jour précédent et jour suivant">
 <a rel="prev" href="day-51.html"><b>Jour 51</b>Les événements : dessiner avec le clavier, et une course de tortues</a>
-<a rel="next" href="day-53.html"><b>Jour 53</b>Un jeu de serpent, partie 2 : l&#x27;héritage, la nourriture et les collisions</a>
+<a rel="next" href="day-53.html"><b>Jour 53</b>Un jeu de serpent, partie 2 : l’héritage, la nourriture et les collisions</a>
 </nav>
 </article>
-
-<aside>
-<section>
-<h2>Les 75 minutes d'aujourd'hui</h2>
-<ol class="plan">
-<li><b>10 min</b> Le plan</li>
-<li><b>15 min</b> Leçon</li>
-<li><b>45 min</b> Construction</li>
-<li><b>5 min</b> Enregistrement</li>
-</ol>
-</section>
-<section>
-<h2>Curriculum</h2>
-<p><a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#B2" title="Expliquer des algorithmes qui permettent de lire ou de modifier les éléments d&#x27;un tableau à une dimension">B2.2</a>, <a href="outline.html#C1" title="Utiliser différentes approches pour résoudre des problèmes">C1.2</a>, <a href="outline.html#C2" title="Concevoir des algorithmes de traitement des données (validation des données entrées, manipulation des éléments d&#x27;un tableau)">C2.2</a>, <a href="outline.html#C2" title="Concevoir des imbrications de structures de contrôle (structures décisionnelles imbriquées, valeur sentinelle dans une structure itérative)">C2.3</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Appliquer le principe de modularisation au développement de programmes (fonctions, classes, plusieurs fichiers)">C3.3</a></p>
-</section>
-</aside>
 </div>
 </main>
 
-<footer class="foot"><div class="wrap"><p>Études informatiques. ICS3U, Introduction au génie informatique</p></div></footer>
+<footer class="foot"><div class="wrap">
+<p>ICS3U, Introduction au génie informatique</p>
+<p><a href="../index.html">Mes cours</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
 </body>
 </html>

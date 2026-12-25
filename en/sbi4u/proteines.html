@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protein synthesis | SBI4U</title>
+<meta name="description" content="A gene is copied into RNA, then a ribosome reads the copy and builds a protein.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/proteines/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<meta property="og:title" content="Protein synthesis | SBI4U">
+<meta property="og:description" content="A gene is copied into RNA, then a ribosome reads the copy and builds a protein.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ribosome.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/proteines/texte.js" defer></script>
+<script src="../../assets/bio/proteines/dessin.js" defer></script>
+<script src="../../assets/bio/proteines/film.js" defer></script>
+<script src="../../assets/bio/proteines/lecteur.js" defer></script>
+<script src="../../assets/bio/proteines/activites.js" defer></script>
+<script src="../../assets/bio/proteines/exercices.js" defer></script>
+</head>
+<body data-base="../../" data-course="sbi4u" data-lesson="proteines" data-world="ribosome">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="glycolyse.html">Glycolysis</a>
+<a href="chaine.html">Electron transport chain</a>
+<a href="adn.html">DNA replication</a>
+<a href="proteines.html" aria-current="page">Protein synthesis</a>
+</nav>
+<a class="lang" href="../../sbi4u/proteines.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#E"><l-fr>Génétique moléculaire</l-fr><l-en>Molecular genetics</l-en></a></p>
+<h1><l-fr>La synthèse des protéines</l-fr><l-en>Protein synthesis</l-en></h1>
+<p class="intro"><l-fr>Un gène est copié en ARN, puis un ribosome lit cette copie et assemble une protéine.</l-fr><l-en>A gene is copied into RNA, then a ribosome reads the copy and builds a protein.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : la synthèse des protéines" data-en="Animated lesson: protein synthesis">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">La synthèse des protéines</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes de la leçon" data-en="The steps of the lesson"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Animation de la synthèse des protéines"></canvas>
+    <button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question à la fin de chaque étape, et cinq prédictions" data-en="A question at the end of each step, and five predictions"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#arns"><l-fr>Les trois ARN</l-fr><l-en>The three RNAs</l-en></a></li><li><a href="#rappel"><l-fr>ADN et ARN</l-fr><l-en>DNA and RNA</l-en></a></li><li><a href="#etapes"><l-fr>En douze images</l-fr><l-en>In twelve pictures</l-en></a></li><li><a href="#processus"><l-fr>Ne pas confondre</l-fr><l-en>Do not mix up</l-en></a></li><li><a href="#code"><l-fr>Le code génétique</l-fr><l-en>The genetic code</l-en></a></li><li><a href="#devenir"><l-fr>Après la traduction</l-fr><l-en>After translation</l-en></a></li><li><a href="#bacterie"><l-fr>Bactérie et humain</l-fr><l-en>Bacteria and humans</l-en></a></li><li><a href="#essentiel"><l-fr>Mutations et gènes</l-fr><l-en>Mutations and genes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts" id="listeButs"></ul>
+</section>
+
+<section class="notes" id="arns">
+  <h2><l-fr>Trois ARN, trois rôles</l-fr><l-en>Three RNAs, three roles</l-en></h2>
+  <div class="arns">
+    <div class="arn m"><canvas data-dessin="arnm" aria-hidden="true"></canvas>
+      <div class="fr"><h3>ARNm <span>ARN messager</span></h3><p><b>Il porte le message.</b> C’est la copie d’un gène. Il sort du noyau, et le ribosome lit ses codons.</p><p class="autre">En anglais&nbsp;: <span lang="en">mRNA</span></p></div>
+      <div class="en"><h3>mRNA <span>messenger RNA</span></h3><p><b>It carries the message.</b> It is the copy of a gene. It leaves the nucleus, and the ribosome reads its codons.</p><p class="autre">In French: <span lang="fr">ARNm</span></p></div></div>
+    <div class="arn t"><canvas data-dessin="arnt" aria-hidden="true"></canvas>
+      <div class="fr"><h3>ARNt <span>ARN de transfert</span></h3><p><b>Il apporte les acides aminés.</b> En bas, son anticodon va en face d’un codon. En haut, il porte l’acide aminé qui correspond.</p><p class="autre">En anglais&nbsp;: <span lang="en">tRNA</span></p></div>
+      <div class="en"><h3>tRNA <span>transfer RNA</span></h3><p><b>It brings the amino acids.</b> At the bottom, its anticodon faces a codon. At the top, it carries the amino acid that matches.</p><p class="autre">In French: <span lang="fr">ARNt</span></p></div></div>
+    <div class="arn r"><canvas data-dessin="arnr" aria-hidden="true"></canvas>
+      <div class="fr"><h3>ARNr <span>ARN ribosomique</span></h3><p><b>Il attache les acides aminés.</b> Avec des protéines, il forme les deux sous-unités du ribosome.</p><p class="autre">En anglais&nbsp;: <span lang="en">rRNA</span></p></div>
+      <div class="en"><h3>rRNA <span>ribosomal RNA</span></h3><p><b>It joins the amino acids.</b> With proteins, it makes up the two subunits of the ribosome.</p><p class="autre">In French: <span lang="fr">ARNr</span></p></div></div>
+  </div>
+</section>
+
+<section class="notes" id="rappel">
+  <h2><l-fr>Rappel&nbsp;: ADN, ARN, 5′ et 3′</l-fr><l-en>Reminder: DNA, RNA, 5′ and 3′</l-en></h2>
+  <div class="defile"><table class="compare"><thead><tr><td></td><th scope="col" class="a"><l-fr>ADN</l-fr><l-en>DNA</l-en></th><th scope="col" class="m"><l-fr>ARN</l-fr><l-en>RNA</l-en></th></tr></thead><tbody>
+    <tr><th scope="row"><l-fr>Brins</l-fr><l-en>Strands</l-en></th><td><l-fr>deux, en double hélice</l-fr><l-en>two, in a double helix</l-en></td><td><l-fr>un seul, souvent replié</l-fr><l-en>only one, often folded</l-en></td></tr>
+    <tr><th scope="row">Bases</th><td><l-fr>A, C, G et <b>T</b> (thymine)</l-fr><l-en>A, C, G and <b>T</b> (thymine)</l-en></td><td><l-fr>A, C, G et <b>U</b> (uracile)</l-fr><l-en>A, C, G and <b>U</b> (uracil)</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Sucre</l-fr><l-en>Sugar</l-en></th><td><l-fr>désoxyribose&nbsp;: un H sur le carbone 2′</l-fr><l-en>deoxyribose: an H on carbon 2′</l-en></td><td><l-fr>ribose&nbsp;: un OH sur le carbone 2′</l-fr><l-en>ribose: an OH on carbon 2′</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Longueur</l-fr><l-en>Length</l-en></th><td><l-fr>des millions de bases</l-fr><l-en>millions of bases</l-en></td><td><l-fr>souvent de 80 à quelques milliers de bases</l-fr><l-en>often from 80 to a few thousand bases</l-en></td></tr>
+  </tbody></table></div>
+  <p><l-fr>Les signes 5′ et 3′ sont les numéros de deux carbones du sucre. Au <b>bout 5′</b>, un brin porte un phosphate. Au <b>bout 3′</b>, il porte un groupe OH libre&nbsp;: c’est là que l’ARN polymérase ajoute le prochain nucléotide. L’ARN s’allonge donc de 5′ vers 3′, et le ribosome le lit dans le même sens.</l-fr><l-en>The signs 5′ and 3′ are the numbers of two carbons of the sugar. At the <b>5′ end</b>, a strand has a phosphate. At the <b>3′ end</b>, it has a free OH group: this is where RNA polymerase adds the next nucleotide. So the RNA grows from 5′ to 3′, and the ribosome reads it in the same direction.</l-en></p>
+  <button id="revoirArn" class="revoir" type="button"><l-fr>Revoir l’explication</l-fr><l-en>Watch the explanation again</l-en></button>
+</section>
+
+<section class="notes" id="etapes">
+  <h2><l-fr>La leçon en douze images</l-fr><l-en>The lesson in twelve pictures</l-en></h2>
+  <ol class="planche" id="planche"></ol>
+  <p class="fiche"><l-fr><a href="../../assets/bio/sheets/images-fr.pdf">Imprimer les douze images</a> (PDF, 2 pages)</l-fr><l-en><a href="../../assets/bio/sheets/images-en.pdf">Print the twelve pictures</a> (PDF, 2 pages)</l-en></p>
+</section>
+
+<section class="notes" id="processus">
+  <h2><l-fr>Trois processus à ne pas confondre</l-fr><l-en>Three processes not to mix up</l-en></h2>
+  <div class="defile"><table class="resume proc" id="tableProc"></table></div>
+  <p class="bilan"><l-fr><b>Pour retenir&nbsp;:</b> transcrire, c’est recopier dans la même langue, celle des bases. Traduire, c’est passer à une autre langue, celle des acides aminés.</l-fr><l-en><b>To remember:</b> to transcribe is to write in the same language again, the language of bases. To translate is to go into another language, the language of amino acids.</l-en></p>
+  <p class="bilan"><l-fr>Le chemin de l’ADN à l’ARN, puis de l’ARN à la protéine, s’appelle le <b>dogme central</b> de la biologie moléculaire. Certains virus, comme le VIH, font aussi le chemin inverse&nbsp;: une enzyme, la <b>transcriptase inverse</b>, recopie leur ARN en ADN.</l-fr><l-en>The path from DNA to RNA, then from RNA to protein, is called the <b>central dogma</b> of molecular biology. Some viruses, such as HIV, also go the other way: an enzyme, <b>reverse transcriptase</b>, copies their RNA into DNA.</l-en></p>
+  <p class="bilan"><l-fr>Une erreur de réplication peut rester dans l’ADN pour toujours. Une erreur dans un ARN ou dans une protéine disparaît avec cette molécule.</l-fr><l-en>A mistake in replication can stay in the DNA forever. A mistake in an RNA or in a protein disappears with that molecule.</l-en></p>
+</section>
+
+<section class="notes" id="code">
+  <h2><l-fr>Le code génétique</l-fr><l-en>The genetic code</l-en></h2>
+  <p><l-fr>Pour lire le codon GUG&nbsp;: choisis la ligne <b>G</b>, puis la colonne <b>U</b>, puis cherche GUG dans la case. C’est la valine.</l-fr><l-en>To read the codon GUG: choose row <b>G</b>, then column <b>U</b>, then look for GUG in the box. It is valine.</l-en></p>
+  <div class="defile"><table class="genetique"><thead><tr><td></td><th colspan="4" scope="colgroup"><l-fr>Deuxième base</l-fr><l-en>Second base</l-en></th></tr><tr><th scope="col"><l-fr>Première base</l-fr><l-en>First base</l-en></th><th scope="col">U</th><th scope="col">C</th><th scope="col">A</th><th scope="col">G</th></tr></thead><tbody id="genetique"></tbody></table></div>
+  <p class="bilan"><l-fr>Les codons se lisent sur l’<b>ARNm</b>, de 5′ vers 3′. Plusieurs codons peuvent désigner le même acide aminé.</l-fr><l-en>Codons are read on the <b>mRNA</b>, from 5′ to 3′. Several codons can stand for the same amino acid.</l-en></p>
+</section>
+
+<section class="notes" id="devenir">
+  <h2><l-fr>Après la traduction&nbsp;: que devient la chaîne?</l-fr><l-en>After translation: what becomes of the chain?</l-en></h2>
+  <div class="arns">
+    <div class="arn p"><canvas data-dessin="replier" aria-hidden="true"></canvas><h3><l-fr>Elle se replie</l-fr><l-en>It folds</l-en></h3><p><l-fr>L’ordre des acides aminés décide de la forme. Des protéines, les <b>chaperons</b>, aident la chaîne à bien se replier. Une protéine mal repliée ne marche pas.</l-fr><l-en>The order of the amino acids decides the shape. Proteins called <b>chaperones</b> help the chain to fold properly. A badly folded protein does not work.</l-en></p><p class="autre"><l-fr><b>1.</b> Structure primaire&nbsp;: l’ordre des acides aminés.<br><b>2.</b> Secondaire&nbsp;: des hélices et des feuillets.<br><b>3.</b> Tertiaire&nbsp;: la forme en trois dimensions.<br><b>4.</b> Quaternaire&nbsp;: plusieurs chaînes ensemble, comme dans l’hémoglobine.</l-fr><l-en><b>1.</b> Primary structure: the order of the amino acids.<br><b>2.</b> Secondary: helices and sheets.<br><b>3.</b> Tertiary: the shape in three dimensions.<br><b>4.</b> Quaternary: several chains together, as in hemoglobin.</l-en></p></div>
+    <div class="arn t"><canvas data-dessin="couper" aria-hidden="true"></canvas><h3><l-fr>Elle est modifiée</l-fr><l-en>It is modified</l-en></h3><p><l-fr>Une enzyme peut couper la chaîne, ou y ajouter un sucre ou un phosphate. L’insuline, par exemple, est d’abord une seule longue chaîne. Des enzymes enlèvent le morceau du milieu.</l-fr><l-en>An enzyme can cut the chain, or add a sugar or a phosphate to it. Insulin, for example, is at first one long chain. Enzymes remove the piece in the middle.</l-en></p><p class="autre"><l-fr>Souvent, la première méthionine est enlevée aussi.</l-fr><l-en>Often, the first methionine is removed as well.</l-en></p></div>
+    <div class="arn r"><canvas data-dessin="adresse" aria-hidden="true"></canvas><h3><l-fr>Elle va à sa place</l-fr><l-en>It goes where it is needed</l-en></h3><p><l-fr>Les ribosomes libres fabriquent les protéines qui travaillent dans le cytoplasme, comme l’hémoglobine. D’autres chaînes commencent par un <b>signal</b>, une sorte d’adresse. Le ribosome s’attache alors au réticulum endoplasmique rugueux <b>(1)</b>. La protéine passe par l’appareil de Golgi <b>(2)</b>, puis sort de la cellule <b>(3)</b> ou va dans une membrane.</l-fr><l-en>Free ribosomes make the proteins that work in the cytoplasm, such as hemoglobin. Other chains begin with a <b>signal</b>, a kind of address. The ribosome then attaches to the rough endoplasmic reticulum <b>(1)</b>. The protein goes through the Golgi apparatus <b>(2)</b>, then leaves the cell <b>(3)</b> or goes into a membrane.</l-en></p><p class="autre"><l-fr>C’est ainsi que l’insuline arrive dans le sang.</l-fr><l-en>This is how insulin gets into the blood.</l-en></p></div>
+  </div>
+</section>
+
+<section class="notes" id="bacterie">
+  <h2><l-fr>Bactérie ou cellule humaine&nbsp;: ce qui change</l-fr><l-en>Bacterium or human cell: what changes</l-en></h2>
+  <div class="defile"><table class="resume proc deuxc"><thead><tr><td></td><th scope="col" class="b"><l-fr>Bactérie</l-fr><l-en>Bacterium</l-en></th><th scope="col" class="h"><l-fr>Cellule humaine</l-fr><l-en>Human cell</l-en></th></tr></thead><tbody>
+    <tr><th scope="row"><l-fr>Où</l-fr><l-en>Where</l-en></th><td><b class="qui b" aria-hidden="true"><l-fr>Bactérie</l-fr><l-en>Bacterium</l-en></b> <l-fr>tout se passe dans le cytoplasme&nbsp;: il n’y a pas de noyau</l-fr><l-en>everything happens in the cytoplasm: there is no nucleus</l-en></td><td><b class="qui h" aria-hidden="true"><l-fr>Cellule humaine</l-fr><l-en>Human cell</l-en></b> <l-fr>la transcription dans le noyau, la traduction dans le cytoplasme</l-fr><l-en>transcription in the nucleus, translation in the cytoplasm</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Quand</l-fr><l-en>When</l-en></th><td><b class="qui b" aria-hidden="true"><l-fr>Bactérie</l-fr><l-en>Bacterium</l-en></b> <l-fr>les ribosomes lisent l’ARNm pendant qu’il est encore copié</l-fr><l-en>ribosomes read the mRNA while it is still being copied</l-en></td><td><b class="qui h" aria-hidden="true"><l-fr>Cellule humaine</l-fr><l-en>Human cell</l-en></b> <l-fr>l’ARNm est d’abord fini, puis il sort du noyau</l-fr><l-en>the mRNA is finished first, then it leaves the nucleus</l-en></td></tr>
+    <tr><th scope="row"><l-fr>ARN polymérase</l-fr><l-en>RNA polymerase</l-en></th><td><b class="qui b" aria-hidden="true"><l-fr>Bactérie</l-fr><l-en>Bacterium</l-en></b> <l-fr>une seule sorte; une protéine, sigma, l’aide à trouver le promoteur</l-fr><l-en>only one kind; a protein, sigma, helps it find the promoter</l-en></td><td><b class="qui h" aria-hidden="true"><l-fr>Cellule humaine</l-fr><l-en>Human cell</l-en></b> <l-fr>trois sortes; la polymérase II copie les gènes des protéines, avec des facteurs de transcription</l-fr><l-en>three kinds; polymerase II copies the genes of proteins, with transcription factors</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Préparation de l’ARN</l-fr><l-en>Preparing the RNA</l-en></th><td><b class="qui b" aria-hidden="true"><l-fr>Bactérie</l-fr><l-en>Bacterium</l-en></b> <l-fr>presque aucune&nbsp;: pas de coiffe, presque jamais d’introns</l-fr><l-en>almost none: no cap, almost never any introns</l-en></td><td><b class="qui h" aria-hidden="true"><l-fr>Cellule humaine</l-fr><l-en>Human cell</l-en></b> <l-fr>une coiffe, une queue poly-A et l’épissage</l-fr><l-en>a cap, a poly-A tail and splicing</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Un ARNm porte</l-fr><l-en>One mRNA carries</l-en></th><td><b class="qui b" aria-hidden="true"><l-fr>Bactérie</l-fr><l-en>Bacterium</l-en></b> <l-fr>souvent plusieurs gènes, dans un opéron</l-fr><l-en>often several genes, in an operon</l-en></td><td><b class="qui h" aria-hidden="true"><l-fr>Cellule humaine</l-fr><l-en>Human cell</l-en></b> <l-fr>en général un seul gène</l-fr><l-en>usually a single gene</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Trouver AUG</l-fr><l-en>Finding AUG</l-en></th><td><b class="qui b" aria-hidden="true"><l-fr>Bactérie</l-fr><l-en>Bacterium</l-en></b> <l-fr>le ribosome se pose juste avant AUG, sur une séquence qu’il reconnaît (la séquence de Shine-Dalgarno)</l-fr><l-en>the ribosome binds just before AUG, to a sequence it recognizes (the Shine-Dalgarno sequence)</l-en></td><td><b class="qui h" aria-hidden="true"><l-fr>Cellule humaine</l-fr><l-en>Human cell</l-en></b> <l-fr>la petite sous-unité part de la coiffe et avance jusqu’à AUG</l-fr><l-en>the small subunit starts at the cap and moves along to AUG</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Premier acide aminé</l-fr><l-en>First amino acid</l-en></th><td><b class="qui b" aria-hidden="true"><l-fr>Bactérie</l-fr><l-en>Bacterium</l-en></b> <l-fr>une méthionine modifiée (fMet)</l-fr><l-en>a modified methionine (fMet)</l-en></td><td><b class="qui h" aria-hidden="true"><l-fr>Cellule humaine</l-fr><l-en>Human cell</l-en></b> <l-fr>la méthionine (Met)</l-fr><l-en>methionine (Met)</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Ribosome</l-fr><l-en>Ribosome</l-en></th><td><b class="qui b" aria-hidden="true"><l-fr>Bactérie</l-fr><l-en>Bacterium</l-en></b> <l-fr>70S&nbsp;: une sous-unité 30S et une 50S</l-fr><l-en>70S: a 30S subunit and a 50S one</l-en></td><td><b class="qui h" aria-hidden="true"><l-fr>Cellule humaine</l-fr><l-en>Human cell</l-en></b> <l-fr>80S, plus gros&nbsp;: une sous-unité 40S et une 60S</l-fr><l-en>80S, larger: a 40S subunit and a 60S one</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Vie d’un ARNm</l-fr><l-en>Life of an mRNA</l-en></th><td><b class="qui b" aria-hidden="true"><l-fr>Bactérie</l-fr><l-en>Bacterium</l-en></b> <l-fr>quelques minutes</l-fr><l-en>a few minutes</l-en></td><td><b class="qui h" aria-hidden="true"><l-fr>Cellule humaine</l-fr><l-en>Human cell</l-en></b> <l-fr>souvent plusieurs heures</l-fr><l-en>often several hours</l-en></td></tr>
+    <tr><th scope="row"><l-fr>Régulation</l-fr><l-en>Regulation</l-en></th><td><b class="qui b" aria-hidden="true"><l-fr>Bactérie</l-fr><l-en>Bacterium</l-en></b> <l-fr>surtout à la transcription, avec des opérons</l-fr><l-en>mostly at transcription, with operons</l-en></td><td><b class="qui h" aria-hidden="true"><l-fr>Cellule humaine</l-fr><l-en>Human cell</l-en></b> <l-fr>à toutes les étapes, de l’ADN à la protéine</l-fr><l-en>at every step, from DNA to protein</l-en></td></tr>
+  </tbody></table></div>
+  <p class="bilan"><l-fr><b>S</b> est l’unité svedberg. Elle mesure la vitesse à laquelle une particule descend dans une centrifugeuse, et non sa masse. C’est pourquoi 30S et 50S donnent 70S, et non 80S.</l-fr><l-en><b>S</b> is the svedberg unit. It measures how fast a particle sinks in a centrifuge, not its mass. This is why 30S and 50S give 70S, not 80S.</l-en></p>
+  <p class="bilan"><l-fr>Ces différences sont utiles&nbsp;: un antibiotique peut bloquer les ribosomes des bactéries sans arrêter les tiens.</l-fr><l-en>These differences are useful: an antibiotic can block the ribosomes of bacteria without stopping yours.</l-en></p>
+</section>
+
+<section class="notes" id="essentiel">
+  <h2><l-fr>Quand l’ADN change&nbsp;: les mutations</l-fr><l-en>When DNA changes: mutations</l-en></h2>
+  <div class="defile"><table class="resume mut"><thead><tr><th scope="col"><l-fr>Mutation</l-fr><l-en>Mutation</l-en></th><th scope="col"><l-fr>Ce qui change dans l’ADN</l-fr><l-en>What changes in the DNA</l-en></th><th scope="col"><l-fr>Effet sur la protéine</l-fr><l-en>Effect on the protein</l-en></th><th scope="col"><l-fr>Exemple, dans l’ARNm</l-fr><l-en>Example, in the mRNA</l-en></th></tr></thead><tbody><tr><th scope="row"><l-fr>Silencieuse</l-fr><l-en>Silent</l-en></th><td><l-fr>Une base est remplacée.</l-fr><l-en>One base is replaced.</l-en></td><td><l-fr>Aucun&nbsp;: le nouveau codon désigne le même acide aminé.</l-fr><l-en>None: the new codon stands for the same amino acid.</l-en></td><td><l-fr>GAG devient GAA&nbsp;: toujours l’acide glutamique.</l-fr><l-en>GAG becomes GAA: still glutamic acid.</l-en></td></tr><tr><th scope="row"><l-fr>Faux-sens</l-fr><l-en>Missense</l-en></th><td><l-fr>Une base est remplacée.</l-fr><l-en>One base is replaced.</l-en></td><td><l-fr>Un acide aminé est remplacé par un autre.</l-fr><l-en>One amino acid is replaced by another.</l-en></td><td><l-fr>GAG devient GUG&nbsp;: la valine remplace l’acide glutamique. C’est l’anémie falciforme.</l-fr><l-en>GAG becomes GUG: valine replaces glutamic acid. This is sickle cell anemia.</l-en></td></tr><tr><th scope="row"><l-fr>Non-sens</l-fr><l-en>Nonsense</l-en></th><td><l-fr>Une base est remplacée.</l-fr><l-en>One base is replaced.</l-en></td><td><l-fr>La protéine s’arrête trop tôt.</l-fr><l-en>The protein ends too early.</l-en></td><td><l-fr>GAG devient UAG, un codon d’arrêt.</l-fr><l-en>GAG becomes UAG, a stop codon.</l-en></td></tr><tr><th scope="row"><l-fr>Décalage du cadre de lecture</l-fr><l-en>Frameshift</l-en></th><td><l-fr>Une ou deux bases sont ajoutées ou perdues.</l-fr><l-en>One or two bases are added or lost.</l-en></td><td><l-fr>Tous les codons suivants changent. Souvent, un codon d’arrêt apparaît trop tôt.</l-fr><l-en>All the codons after it change. Often, a stop codon comes too early.</l-en></td><td><l-fr>CCU GAG GAG devient CCU GGG AGA.</l-fr><l-en>CCU GAG GAG becomes CCU GGG AGA.</l-en></td></tr></tbody></table></div>
+  <p class="bilan"><l-fr>Une <b>mutation ponctuelle</b> ne touche qu’une seule base. Elle peut venir d’une erreur de copie ou d’un <b>agent mutagène</b>&nbsp;: les ultraviolets, les rayons&nbsp;X, la fumée du tabac.</l-fr><l-en>A <b>point mutation</b> affects a single base. It can come from a copying error or from a <b>mutagen</b>: ultraviolet light, X-rays, tobacco smoke.</l-en></p>
+  <button class="revoir" type="button" data-voir="mut"><l-fr>Revoir ce chapitre</l-fr><l-en>Watch this chapter again</l-en></button>
+  <h2 class="suite"><l-fr>Allumer ou éteindre un gène&nbsp;: la régulation</l-fr><l-en>Turning a gene on or off: regulation</l-en></h2>
+  <div class="defile"><table class="resume reg"><thead><tr><th scope="col"><l-fr>Où</l-fr><l-en>Where</l-en></th><th scope="col"><l-fr>À quel moment</l-fr><l-en>When</l-en></th><th scope="col"><l-fr>Comment</l-fr><l-en>How</l-en></th></tr></thead><tbody><tr><th scope="row"><l-fr>Bactérie, opéron <i class="esp">lac</i></l-fr><l-en>Bacterium, <i class="esp">lac</i> operon</l-en></th><td><l-fr>Transcription</l-fr><l-en>Transcription</l-en></td><td><l-fr>Sans lactose, le répresseur se pose sur l’opérateur et bloque l’ARN polymérase. Avec du lactose, il se détache.</l-fr><l-en>Without lactose, the repressor sits on the operator and blocks RNA polymerase. With lactose, it comes off.</l-en></td></tr><tr><th scope="row"><l-fr>Bactérie, opéron <i class="esp">trp</i></l-fr><l-en>Bacterium, <i class="esp">trp</i> operon</l-en></th><td><l-fr>Transcription</l-fr><l-en>Transcription</l-en></td><td><l-fr>Quand il y a assez de tryptophane, le tryptophane aide le répresseur à se poser sur l’opérateur. Les gènes s’éteignent.</l-fr><l-en>When there is enough tryptophan, tryptophan helps the repressor sit on the operator. The genes turn off.</l-en></td></tr><tr><th scope="row"><l-fr>Cellule humaine</l-fr><l-en>Human cell</l-en></th><td><l-fr>Avant la transcription</l-fr><l-en>Before transcription</l-en></td><td><l-fr>L’ADN trop serré autour des histones ne peut pas être lu. La cellule peut l’ouvrir ou le refermer.</l-fr><l-en>DNA wound too tightly around histones cannot be read. The cell can open it or close it again.</l-en></td></tr><tr><th scope="row"><l-fr>Cellule humaine</l-fr><l-en>Human cell</l-en></th><td><l-fr>Transcription</l-fr><l-en>Transcription</l-en></td><td><l-fr>Des facteurs de transcription se posent sur l’ADN et aident l’ARN polymérase à démarrer.</l-fr><l-en>Transcription factors sit on the DNA and help RNA polymerase get started.</l-en></td></tr><tr><th scope="row"><l-fr>Cellule humaine</l-fr><l-en>Human cell</l-en></th><td><l-fr>Après la transcription</l-fr><l-en>After transcription</l-en></td><td><l-fr>L’épissage choisit les exons&nbsp;: un même gène peut donner plusieurs protéines. C’est l’épissage alternatif. L’ARNm est gardé longtemps, ou vite détruit.</l-fr><l-en>Splicing chooses the exons: the same gene can give several proteins. This is alternative splicing. The mRNA is kept for a long time, or quickly destroyed.</l-en></td></tr><tr><th scope="row"><l-fr>Cellule humaine</l-fr><l-en>Human cell</l-en></th><td><l-fr>Après la traduction</l-fr><l-en>After translation</l-en></td><td><l-fr>La protéine est activée, bloquée ou détruite.</l-fr><l-en>The protein is activated, blocked or destroyed.</l-en></td></tr></tbody></table></div>
+  <p class="bilan"><l-fr>Presque toutes tes cellules ont le même ADN. Elles sont différentes parce qu’elles n’allument pas les mêmes gènes.</l-fr><l-en>Almost all of your cells have the same DNA. They are different because they do not turn on the same genes.</l-en></p>
+  <button class="revoir" type="button" data-voir="ctrl"><l-fr>Revoir ce chapitre</l-fr><l-en>Watch this chapter again</l-en></button>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#jeu"><l-fr>Change une base</l-fr><l-en>Change a base</l-en></a></li><li><a href="#atelier"><l-fr>Exercices</l-fr><l-en>Exercises</l-en></a></li><li><a href="#pieges"><l-fr>Vrai ou faux</l-fr><l-en>True or false</l-en></a></li><li><a href="#fin"><l-fr>Trente questions</l-fr><l-en>Thirty questions</l-en></a></li><li><a href="#ecrire"><l-fr>Réponses écrites</l-fr><l-en>Written answers</l-en></a></li><li><a href="#mots"><l-fr>Vocabulaire</l-fr><l-en>Vocabulary</l-en></a></li></ul>
+
+<section class="notes" id="jeu">
+  <h2><l-fr>À toi de jouer&nbsp;: change une base</l-fr><l-en>Your turn: change a base</l-en></h2>
+  <p><l-fr>Voici le début du gène d’une chaîne de l’hémoglobine. Touche une base de l’ADN et regarde ce qui arrive à l’ARNm, puis à la protéine.</l-fr><l-en>Here is the start of the gene for one chain of hemoglobin. Tap a base of the DNA and watch what happens to the mRNA, then to the protein.</l-en></p>
+  <div class="outils"><label><input type="radio" name="mode" value="changer" checked><span><l-fr>Changer la base</l-fr><l-en>Change the base</l-en></span></label><label><input type="radio" name="mode" value="enlever"><span><l-fr>Enlever la base</l-fr><l-en>Remove the base</l-en></span></label><button id="exemple" type="button"><l-fr>Exemple&nbsp;: l’anémie falciforme</l-fr><l-en>Example: sickle cell anemia</l-en></button><button id="depart" type="button"><l-fr>Revenir au départ</l-fr><l-en>Start over</l-en></button></div>
+  <div class="legende"><span class="a"><l-fr>ADN, brin matrice (3′ vers 5′)</l-fr><l-en>DNA, template strand (3′ to 5′)</l-en></span><span class="m"><l-fr>ARNm (5′ vers 3′)</l-fr><l-en>mRNA (5′ to 3′)</l-en></span><span class="p"><l-fr>protéine</l-fr><l-en>protein</l-en></span></div>
+  <div id="codons" class="codons"></div>
+  <p id="effet" class="effet" role="status"></p>
+</section>
+
+<section class="notes" id="atelier">
+  <h2><l-fr>Exerce-toi&nbsp;: du nouveau à chaque fois</l-fr><l-en>Practise: something new every time</l-en></h2>
+  <div class="modes" id="modes" role="group" aria-label="Choisir un exercice" data-en="Choose an exercise"></div>
+  <div class="exercice" id="exercice" tabindex="-1"></div>
+  <details class="prof" id="tableauIci"><summary><l-fr>Voir le tableau du code génétique</l-fr><l-en>Show the table of the genetic code</l-en></summary></details>
+</section>
+
+<section class="notes" id="pieges">
+  <h2><l-fr>Pièges fréquents&nbsp;: vrai ou faux?</l-fr><l-en>Common mistakes: true or false?</l-en></h2>
+  <div id="vf" class="vf"></div>
+</section>
+
+<section class="notes" id="fin">
+  <h2><l-fr>Vérifie ce que tu as compris</l-fr><l-en>Check what you have understood</l-en></h2>
+  <div class="modes" id="series" role="group" aria-label="Choisir une série de questions" data-en="Choose a set of questions"></div>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+
+<section class="notes" id="ecrire">
+  <h2><l-fr>Réponds avec tes mots</l-fr><l-en>Answer in your own words</l-en></h2>
+  <p><l-fr>Écris d’abord ta réponse sur une feuille. Compare-la ensuite avec la réponse proposée.</l-fr><l-en>First write your answer on paper. Then compare it with the suggested answer.</l-en></p>
+  <div class="ecrit" id="ecrit"></div>
+</section>
+
+<section class="notes" id="mots">
+  <h2><l-fr>Les mots à connaître</l-fr><l-en>Words to know</l-en></h2>
+  <p><l-fr>Pense à ta réponse, puis retourne la carte. Un mot à revoir revient un peu plus tard.</l-fr><l-en>Think of your answer, then turn the card. A word to see again comes back a little later.</l-en></p>
+  <div class="outils"><label><input type="radio" name="sens" value="0" checked><span><l-fr>Du mot à la définition</l-fr><l-en>From word to definition</l-en></span></label><label><input type="radio" name="sens" value="1"><span><l-fr>De la définition au mot</l-fr><l-en>From definition to word</l-en></span></label></div>
+  <div id="cartes" class="cartes"></div>
+  <details class="prof" id="motsListe"><summary><l-fr>Voir la liste de tous les mots, en français et en anglais</l-fr><l-en>Show the list of all the words, in English and in French</l-en></summary><ul class="liste-mots" id="listeMots"></ul></details>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#vie"><l-fr>Dans la vraie vie</l-fr><l-en>In real life</l-en></a></li><li><a href="#histoire"><l-fr>L’histoire</l-fr><l-en>The history</l-en></a></li><li><a href="#texte"><l-fr>Texte complet</l-fr><l-en>Full text</l-en></a></li><li><a href="#simplifie">Simplifications</a></li><li><a href="#sources">Sources</a></li></ul>
+
+<section class="notes" id="vie">
+  <h2><l-fr>Dans la vraie vie</l-fr><l-en>In real life</l-en></h2>
+  <div class="arns">
+    <div class="arn m"><canvas data-dessin="vaccin" aria-hidden="true"></canvas><h3><l-fr>Les vaccins à ARNm</l-fr><l-en>mRNA vaccines</l-en></h3><p><l-fr>Le vaccin apporte un ARNm fabriqué en laboratoire, avec une coiffe et une queue poly-A. Tes ribosomes le lisent et fabriquent une protéine du virus, sans danger. Tes défenses apprennent à la reconnaître.</l-fr><l-en>The vaccine brings an mRNA made in a laboratory, with a cap and a poly-A tail. Your ribosomes read it and make one protein of the virus, which is harmless. Your immune system learns to recognize it.</l-en></p><p class="autre"><l-fr>Cet ARNm ne change pas ton ADN. La cellule le détruit en quelques jours.</l-fr><l-en>This mRNA does not change your DNA. The cell destroys it within a few days.</l-en></p></div>
+    <div class="arn p"><canvas data-dessin="insuline" aria-hidden="true"></canvas><h3><l-fr>L’insuline faite par des bactéries</l-fr><l-en>Insulin made by bacteria</l-en></h3><p><l-fr>Le code génétique est presque universel. On a donc placé dans des bactéries une copie du gène humain de l’insuline, sans ses introns&nbsp;: elles la lisent comme toi et fabriquent de l’insuline humaine.</l-fr><l-en>The genetic code is almost universal. So a copy of the human insulin gene, without its introns, was placed in bacteria: they read it just as you do, and make human insulin.</l-en></p><p class="autre"><l-fr>Il faut enlever les introns avant, car une bactérie n’a pas de splicéosome. C’est un médicament contre le diabète depuis 1982. L’insuline, elle, a été découverte à Toronto en 1921.</l-fr><l-en>The introns must be removed first, because a bacterium has no spliceosome. It has been a medicine for diabetes since 1982. Insulin itself was discovered in Toronto in 1921.</l-en></p></div>
+    <div class="arn r"><canvas data-dessin="antibio" aria-hidden="true"></canvas><h3><l-fr>Des antibiotiques contre les ribosomes</l-fr><l-en>Antibiotics against ribosomes</l-en></h3><p><l-fr>Les ribosomes des bactéries ne sont pas tout à fait comme les tiens. La tétracycline s’y fixe et empêche l’ARNt d’entrer.</l-fr><l-en>The ribosomes of bacteria are not quite like yours. Tetracycline binds to them and keeps tRNA from entering.</l-en></p><p class="autre"><l-fr>La bactérie ne fabrique plus de protéines. Tes cellules, elles, continuent.</l-fr><l-en>The bacterium can no longer make proteins. Your own cells carry on.</l-en></p></div>
+  </div>
+</section>
+
+<section class="notes" id="histoire">
+  <h2><l-fr>Comment on l’a découvert</l-fr><l-en>How it was discovered</l-en></h2>
+  <ol class="histoire">
+    <li><b class="an">1941</b><div><h3><l-fr>Un gène, une enzyme</l-fr><l-en>One gene, one enzyme</l-en></h3><p><l-fr>George Beadle et Edward Tatum abîment les gènes d’une moisissure avec des rayons&nbsp;X. À chaque gène abîmé, il manque une enzyme&nbsp;: un gène sert donc à fabriquer une protéine. Prix Nobel en 1958.</l-fr><l-en>George Beadle and Edward Tatum damage the genes of a mould with X-rays. For each damaged gene, one enzyme is missing: so a gene is used to make a protein. Nobel Prize in 1958.</l-en></p></div></li>
+    <li><b class="an">1944</b><div><h3><l-fr>Les gènes sont faits d’ADN</l-fr><l-en>Genes are made of DNA</l-en></h3><p><l-fr>En 1928, Frederick Griffith voit des bactéries mortes transmettre un caractère à des bactéries vivantes. Oswald Avery et Colin MacLeod, tous deux nés en Nouvelle-Écosse, trouvent avec Maclyn McCarty la molécule responsable&nbsp;: c’est l’ADN. Alfred Hershey et Martha Chase le confirment en 1952.</l-fr><l-en>In 1928, Frederick Griffith sees dead bacteria pass a trait on to living bacteria. Oswald Avery and Colin MacLeod, both born in Nova Scotia, find with Maclyn McCarty the molecule responsible: it is DNA. Alfred Hershey and Martha Chase confirm it in 1952.</l-en></p></div></li>
+    <li><b class="an">1953</b><div><h3><l-fr>La double hélice</l-fr><l-en>The double helix</l-en></h3><p><l-fr>James Watson et Francis Crick décrivent la structure de l’ADN, grâce aux images aux rayons&nbsp;X de Rosalind Franklin et de Maurice Wilkins. A va avec T, et G va avec C&nbsp;: un brin peut donc servir de modèle.</l-fr><l-en>James Watson and Francis Crick describe the structure of DNA, thanks to the X-ray images of Rosalind Franklin and Maurice Wilkins. A goes with T, and G goes with C: so a strand can serve as a template.</l-en></p></div></li>
+    <li><b class="an"><l-fr>1955 à 1958</l-fr><l-en>1955 to 1958</l-en></b><div><h3><l-fr>L’ARN de transfert</l-fr><l-en>Transfer RNA</l-en></h3><p><l-fr>Francis Crick prédit qu’une petite molécule doit faire le lien entre les bases et les acides aminés. Mahlon Hoagland et Paul Zamecnik la trouvent&nbsp;: c’est l’ARN de transfert.</l-fr><l-en>Francis Crick predicts that a small molecule must link the bases to the amino acids. Mahlon Hoagland and Paul Zamecnik find it: it is transfer RNA.</l-en></p></div></li>
+    <li><b class="an"><l-fr>1956 à 1957</l-fr><l-en>1956 to 1957</l-en></b><div><h3><l-fr>Une mutation change un seul acide aminé</l-fr><l-en>A mutation changes a single amino acid</l-en></h3><p><l-fr>Vernon Ingram compare l’hémoglobine normale et celle de l’anémie falciforme. Une seule différence&nbsp;: une valine à la place d’un acide glutamique, dans une des deux sortes de chaînes. «&nbsp;Un gène, une enzyme&nbsp;» devient alors «&nbsp;un gène, un polypeptide&nbsp;», c’est-à-dire une chaîne.</l-fr><l-en>Vernon Ingram compares normal hemoglobin and the one of sickle cell anemia. A single difference: a valine in place of a glutamic acid, in one of the two kinds of chains. “One gene, one enzyme” then becomes “one gene, one polypeptide”, which means one chain.</l-en></p></div></li>
+    <li><b class="an">1961</b><div><h3><l-fr>Un ARN porte le message</l-fr><l-en>An RNA carries the message</l-en></h3><p><l-fr>Sydney Brenner, François Jacob et Matthew Meselson, puis François Gros et James Watson, montrent qu’un ARN de courte durée apporte la copie du gène au ribosome&nbsp;: l’ARN messager.</l-fr><l-en>Sydney Brenner, François Jacob and Matthew Meselson, then François Gros and James Watson, show that a short-lived RNA brings the copy of the gene to the ribosome: messenger RNA.</l-en></p></div></li>
+    <li><b class="an">1961</b><div><h3><l-fr>L’opéron</l-fr><l-en>The operon</l-en></h3><p><l-fr>François Jacob et Jacques Monod expliquent comment une bactérie allume ses gènes seulement quand un sucre est là. Prix Nobel en 1965.</l-fr><l-en>François Jacob and Jacques Monod explain how a bacterium turns on its genes only when a sugar is there. Nobel Prize in 1965.</l-en></p></div></li>
+    <li><b class="an"><l-fr>1961 à 1966</l-fr><l-en>1961 to 1966</l-en></b><div><h3><l-fr>Le code génétique</l-fr><l-en>The genetic code</l-en></h3><p><l-fr>Marshall Nirenberg et Heinrich Matthaei donnent aux ribosomes un ARN fait seulement de U. La chaîne qui sort ne contient que de la phénylalanine&nbsp;: UUU veut donc dire phénylalanine. En 1966, les 64 codons sont connus. Nirenberg partage le prix Nobel de 1968 avec Robert Holley et Har Gobind Khorana, qui avait commencé son travail sur l’ADN à Vancouver.</l-fr><l-en>Marshall Nirenberg and Heinrich Matthaei give ribosomes an RNA made only of U. The chain that comes out contains only phenylalanine: so UUU means phenylalanine. By 1966, all 64 codons are known. Nirenberg shares the 1968 Nobel Prize with Robert Holley and Har Gobind Khorana, who had begun his work on DNA in Vancouver.</l-en></p></div></li>
+    <li><b class="an">1970</b><div><h3><l-fr>De l’ARN vers l’ADN</l-fr><l-en>From RNA to DNA</l-en></h3><p><l-fr>Howard Temin et David Baltimore découvrent la transcriptase inverse, une enzyme de certains virus qui recopie l’ARN en ADN. Au laboratoire, elle sert à obtenir, à partir d’un ARNm, un gène sans introns. Prix Nobel en 1975.</l-fr><l-en>Howard Temin and David Baltimore discover reverse transcriptase, an enzyme of some viruses that copies RNA into DNA. In the laboratory, it is used to get, from an mRNA, a gene without introns. Nobel Prize in 1975.</l-en></p></div></li>
+    <li><b class="an">1977</b><div><h3><l-fr>Des gènes en morceaux</l-fr><l-en>Genes in pieces</l-en></h3><p><l-fr>Richard Roberts et Phillip Sharp découvrent les introns&nbsp;: dans nos cellules, un gène est souvent bien plus long que son ARNm. Prix Nobel en 1993.</l-fr><l-en>Richard Roberts and Phillip Sharp discover introns: in our cells, a gene is often much longer than its mRNA. Nobel Prize in 1993.</l-en></p></div></li>
+    <li><b class="an">1978</b><div><h3><l-fr>Changer une base exprès</l-fr><l-en>Changing a base on purpose</l-en></h3><p><l-fr>À Vancouver, Michael Smith met au point une méthode pour changer une base choisie dans un gène, et voir ce que devient la protéine. Prix Nobel en 1993.</l-fr><l-en>In Vancouver, Michael Smith develops a method to change a chosen base in a gene, and see what happens to the protein. Nobel Prize in 1993.</l-en></p></div></li>
+    <li><b class="an">1989</b><div><h3><l-fr>Un ARN peut agir comme une enzyme</l-fr><l-en>An RNA can act as an enzyme</l-en></h3><p><l-fr>Sidney Altman, né à Montréal, partage le prix Nobel avec Thomas Cech&nbsp;: un ARN peut accélérer une réaction chimique. C’est ce que fait l’ARNr quand il attache les acides aminés.</l-fr><l-en>Sidney Altman, born in Montreal, shares the Nobel Prize with Thomas Cech: an RNA can speed up a chemical reaction. This is what rRNA does when it joins the amino acids.</l-en></p></div></li>
+    <li><b class="an">1989</b><div><h3><l-fr>Le gène de la fibrose kystique</l-fr><l-en>The cystic fibrosis gene</l-en></h3><p><l-fr>À Toronto, Lap-Chee Tsui et Jack Riordan trouvent ce gène, avec Francis Collins au Michigan. La mutation la plus courante enlève trois bases&nbsp;: il manque un seul acide aminé, et la protéine se replie mal.</l-fr><l-en>In Toronto, Lap-Chee Tsui and Jack Riordan find this gene, together with Francis Collins in Michigan. The most common mutation removes three bases: a single amino acid is missing, and the protein folds badly.</l-en></p></div></li>
+    <li><b class="an">2009</b><div><h3><l-fr>Le ribosome, atome par atome</l-fr><l-en>The ribosome, atom by atom</l-en></h3><p><l-fr>Ada Yonath, Venkatraman Ramakrishnan et Thomas Steitz reçoivent le prix Nobel pour avoir montré la place de chaque atome du ribosome.</l-fr><l-en>Ada Yonath, Venkatraman Ramakrishnan and Thomas Steitz receive the Nobel Prize for showing the place of every atom in the ribosome.</l-en></p></div></li>
+    <li><b class="an">2023</b><div><h3><l-fr>Les vaccins à ARNm</l-fr><l-en>mRNA vaccines</l-en></h3><p><l-fr>Katalin Karikó et Drew Weissman reçoivent le prix Nobel. En modifiant des bases de l’ARNm, ils ont rendu ces vaccins possibles.</l-fr><l-en>Katalin Karikó and Drew Weissman receive the Nobel Prize. By modifying bases of the mRNA, they made these vaccines possible.</l-en></p></div></li>
+  </ol>
+</section>
+
+<section class="notes" id="texte">
+  <h2><l-fr>Tout le texte de la leçon</l-fr><l-en>The full text of the lesson</l-en></h2>
+  <details class="prof"><summary><l-fr>Lire le texte. Un clic sur une phrase lance la leçon à cet endroit.</l-fr><l-en>Read the text. A click on a sentence plays the lesson from there.</l-en></summary><div id="texteComplet"></div></details>
+</section>
+
+<section class="notes deux" id="simplifie">
+  <div><h2><l-fr>Ce que l’animation simplifie</l-fr><l-en>What the animation simplifies</l-en></h2>
+  <div class="precis"><h3><l-fr>L’exemple</l-fr><l-en>The example</l-en></h3>
+  <ul><li><l-fr>Le gène est celui d’une chaîne de l’hémoglobine humaine (la chaîne bêta), mais il est raccourci. La vraie chaîne compte 147 acides aminés. Le premier, la méthionine, est enlevé ensuite.</l-fr><l-en>The gene is the one for a chain of human hemoglobin (the beta chain), but it is shortened. The real chain has 147 amino acids. The first one, methionine, is removed afterwards.</l-en></li><li><l-fr>Un globule rouge mûr n’a plus de noyau. Il a fabriqué son hémoglobine avant, pendant qu’il se formait dans la moelle osseuse.</l-fr><l-en>A mature red blood cell no longer has a nucleus. It made its hemoglobin earlier, while it was forming in the bone marrow.</l-en></li><li><l-fr>L’hémoglobine a deux chaînes alpha et deux chaînes bêta. Les deux sortes de chaînes viennent de gènes différents. Chacune porte un hème, le petit disque qui retient l’oxygène.</l-fr><l-en>Hemoglobin has two alpha chains and two beta chains. The two kinds of chains come from different genes. Each one carries a heme, the small disc that holds the oxygen.</l-en></li></ul>
+  <h3><l-fr>Transcrire et préparer</l-fr><l-en>Transcribe and prepare</l-en></h3>
+  <ul><li><l-fr>Chez l’humain, des protéines aident l’ARN polymérase à trouver le promoteur et à ouvrir l’hélice&nbsp;: les facteurs de transcription. Certains se posent loin du gène, et l’ADN se replie pour les rapprocher.</l-fr><l-en>In humans, proteins help RNA polymerase find the promoter and open the helix: transcription factors. Some of them sit far from the gene, and the DNA folds to bring them close.</l-en></li><li><l-fr>À la fin, la polymérase dépasse le gène, et une enzyme coupe l’ARN avant l’ajout de la queue poly-A. La coiffe, elle, est posée dès le début de la copie.</l-fr><l-en>At the end, the polymerase goes past the gene, and an enzyme cuts the RNA before the poly-A tail is added. The cap is added as soon as the copying begins.</l-en></li><li><l-fr>Le début du premier exon et la fin du dernier ne sont pas traduits&nbsp;: ils se trouvent avant AUG et après le codon d’arrêt.</l-fr><l-en>The start of the first exon and the end of the last one are not translated: they lie before AUG and after the stop codon.</l-en></li></ul>
+  <h3><l-fr>Traduire</l-fr><l-en>Translate</l-en></h3>
+  <ul><li><l-fr>Un ARNt peut parfois lire plusieurs codons du même acide aminé, car la troisième base est moins stricte.</l-fr><l-en>A tRNA can sometimes read several codons of the same amino acid, because the third base is less strict.</l-en></li><li><l-fr>L’ARNt est montré à plat, en forme de trèfle. En réalité, il se replie encore et ressemble à un L. Son anticodon est écrit dans l’ordre où il fait face au codon, donc de 3′ vers 5′.</l-fr><l-en>The tRNA is shown flat, in the shape of a cloverleaf. In reality it folds further and looks like an L. Its anticodon is written in the order in which it faces the codon, so from 3′ to 5′.</l-en></li><li><l-fr>Les vrais noms des sites du ribosome sont A pour aminoacyl, P pour peptidyl et E pour <span lang="en">exit</span>, la sortie. «&nbsp;Arrivée&nbsp;» et «&nbsp;protéine&nbsp;» aident à les retenir.</l-fr><l-en>The real names of the ribosome’s sites are A for aminoacyl, P for peptidyl and E for exit. “Arrival” and “protein” help to remember them.</l-en></li><li><l-fr>Chez l’humain, la polymérase copie de 20 à 100 bases par seconde, et un ribosome ajoute de 2 à 6 acides aminés par seconde.</l-fr><l-en>In humans, the polymerase copies 20 to 100 bases per second, and a ribosome adds 2 to 6 amino acids per second.</l-en></li><li><l-fr>Les mitochondries ont aussi un peu d’ADN et leurs propres ribosomes. Elles fabriquent quelques protéines elles-mêmes.</l-fr><l-en>Mitochondria also have a little DNA and their own ribosomes. They make a few proteins themselves.</l-en></li></ul>
+  <h3><l-fr>Mutations et régulation</l-fr><l-en>Mutations and regulation</l-en></h3>
+  <ul><li><l-fr>Moins d’un dégât sur mille devient une mutation permanente&nbsp;: les enzymes réparent presque tout.</l-fr><l-en>Fewer than one in a thousand damaged spots becomes a permanent mutation: enzymes repair almost everything.</l-en></li><li><l-fr>Le cadre de lecture se décale seulement si le nombre de bases ajoutées ou perdues n’est pas un multiple de trois.</l-fr><l-en>The reading frame shifts only if the number of bases added or lost is not a multiple of three.</l-en></li><li><l-fr>En fait, ce n’est pas le lactose lui-même qui se fixe au répresseur, mais l’allolactose, une molécule que la bactérie fait à partir du lactose.</l-fr><l-en>In fact, it is not lactose itself that binds to the repressor, but allolactose, a molecule that the bacterium makes from lactose.</l-en></li><li><l-fr>L’opéron <i class="esp">lac</i> travaille à plein régime seulement s’il y a du lactose et peu de glucose, le sucre que la bactérie préfère. Une autre protéine, CAP, aide alors l’ARN polymérase.</l-fr><l-en>The <i class="esp">lac</i> operon works at full speed only if there is lactose and little glucose, the sugar that the bacterium prefers. Another protein, CAP, then helps RNA polymerase.</l-en></li><li><l-fr>Le troisième gène de l’opéron, <i class="esp">lacA</i>, sert à une autre enzyme. La bactérie peut digérer le lactose sans elle.</l-fr><l-en>The third gene of the operon, <i class="esp">lacA</i>, is for another enzyme. The bacterium can digest lactose without it.</l-en></li></ul>
+  </div></div>
+  <div><h2><l-fr>Le code de couleurs</l-fr><l-en>The colour code</l-en></h2>
+  <ul class="code">
+    <li><b style="background:#3550c8"></b><span><l-fr>Bleu&nbsp;: ADN</l-fr><l-en>Blue: DNA</l-en></span></li>
+    <li><b style="background:#e0308c"></b><span><l-fr>Rose&nbsp;: ARN messager</l-fr><l-en>Pink: messenger RNA</l-en></span></li>
+    <li><b style="background:#17a79a"></b><span><l-fr>Turquoise&nbsp;: ARN de transfert</l-fr><l-en>Teal: transfer RNA</l-en></span></li>
+    <li><b style="background:#a8a2bb"></b><span><l-fr>Gris&nbsp;: introns</l-fr><l-en>Grey: introns</l-en></span></li>
+    <li><b style="background:#3dbb84"></b><span>A, <l-fr>adénine</l-fr><l-en>adenine</l-en></span></li>
+    <li><b style="background:#ff7566"></b><span>T, thymine (<l-fr>dans l’ADN seulement</l-fr><l-en>in DNA only</l-en>)</span></li>
+    <li><b style="background:#ffc638"></b><span>G, guanine</span></li>
+    <li><b style="background:#4facf7"></b><span>C, cytosine</span></li>
+    <li><b style="background:#b48df5"></b><span>U, <l-fr>uracile (dans l’ARN seulement)</l-fr><l-en>uracil (in RNA only)</l-en></span></li>
+  </ul>
+  <p class="petit"><l-fr>Le fond est violet dans le noyau et pêche dans le cytoplasme. Les petites flèches blanches sur les brins vont de 5′ vers 3′.</l-fr><l-en>The background is violet in the nucleus and peach in the cytoplasm. The small white arrows on the strands go from 5′ to 3′.</l-en></p></div>
+</section>
+
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <div class="precis"><h3><l-fr>Les dix étapes</l-fr><l-en>The ten steps</l-en></h3><ul class="sources"><li><a href="https://ecampusontario.pressbooks.pub/biocell/chapter/15-1-le-code-genetique/"><l-fr>eCampusOntario, Biologie cellulaire, chapitre 15 (en français)</l-fr><l-en>eCampusOntario, Biologie cellulaire, chapter 15 (in French)</l-en></a></li><li><a href="https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis" lang="en">OpenStax, Biology 2e, 15.5 Ribosomes and Protein Synthesis</a></li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK26887/" lang="en">Alberts et al., Molecular Biology of the Cell: From DNA to RNA</a></li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK26829/" lang="en">Alberts et al., Molecular Biology of the Cell: From RNA to Protein</a></li><li><a href="https://databases.lovd.nl/shared/refseq/HBB_NM_000518.4_codingDNA.html"><l-fr>Séquence du gène HBB (NM_000518)</l-fr><l-en>Sequence of the HBB gene (NM_000518)</l-en></a></li><li><a href="https://medlineplus.gov/genetics/gene/hbb/" lang="en">MedlinePlus Genetics, HBB gene</a></li><li><a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=105569" lang="en">BioNumbers, RNA polymerase II elongation rate</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC96686"><l-fr>Des ARNt qui lisent un codon d’arrêt (Beier et Grimm, 2001, en anglais)</l-fr><l-en>tRNAs that read a stop codon (Beier and Grimm, 2001)</l-en></a></li></ul><h3><l-fr>Ne pas confondre, après la traduction, bactéries et humains</l-fr><l-en>Do not mix up, after translation, bacteria and humans</l-en></h3><ul class="sources"><li><a href="https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code" lang="en">OpenStax, Biology 2e, 15.1 The Genetic Code</a></li><li><a href="https://openstax.org/books/biology-2e/pages/15-2-prokaryotic-transcription" lang="en">OpenStax, Biology 2e, 15.2 Prokaryotic Transcription</a></li><li><a href="https://openstax.org/books/biology-2e/pages/15-3-eukaryotic-transcription" lang="en">OpenStax, Biology 2e, 15.3 Eukaryotic Transcription</a></li><li><a href="https://openstax.org/books/biology-2e/pages/3-4-proteins" lang="en">OpenStax, Biology 2e, 3.4 Proteins</a></li><li><a href="https://openstax.org/books/biology-2e/pages/4-4-the-endomembrane-system-and-proteins" lang="en">OpenStax, Biology 2e, 4.4 The Endomembrane System and Proteins</a></li><li><a href="https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/03:_The_Cellular_Basis_of_Life/3.09:_Protein_Kinesis" lang="en">Kimball’s Biology, 3.9 Protein Kinesis</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2740536/figure/F1"><l-fr>Comment l’insuline est coupée (en anglais)</l-fr><l-en>How insulin is cut</l-en></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3633182" lang="en">Thein, The Molecular Basis of β-Thalassemia</a></li><li><a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=106869" lang="en">BioNumbers, mRNA half-lives</a></li><li><a href="https://www.guinnessworldrecords.com/world-records/first-synthetic-genome-to-contain-secret-coded-messages"><l-fr>Des noms écrits en acides aminés (en anglais)</l-fr><l-en>Names written in amino acids</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Svedberg"><l-fr>L’unité svedberg (en anglais)</l-fr><l-en>The svedberg unit</l-en></a></li></ul><h3><l-fr>Les mutations</l-fr><l-en>Mutations</l-en></h3><ul class="sources"><li><a href="https://openstax.org/books/biology-2e/pages/14-6-dna-repair" lang="en">OpenStax, Biology 2e, 14.6 DNA Repair</a></li><li><a href="https://ncbi.nlm.nih.gov/books/NBK26879" lang="en">Alberts et al., Molecular Biology of the Cell: DNA Repair</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/12379884/"><l-fr>Fumée du tabac et mutations (Pfeifer et al., 2002, en anglais)</l-fr><l-en>Tobacco smoke and mutations (Pfeifer et al., 2002)</l-en></a></li><li><a href="https://www.ncbi.nlm.nih.gov/clinvar/variation/7105/"><l-fr>ClinVar, la mutation F508del de la fibrose kystique (en anglais)</l-fr><l-en>ClinVar, the F508del mutation of cystic fibrosis</l-en></a></li><li><a href="https://medlineplus.gov/genetics/condition/lactose-intolerance" lang="en">MedlinePlus Genetics, Lactose intolerance</a></li></ul><h3><l-fr>La régulation des gènes</l-fr><l-en>Gene regulation</l-en></h3><ul class="sources"><li><a href="https://ecampusontario.pressbooks.pub/biocell/chapter/termes-cles-11/"><l-fr>eCampusOntario, Biologie cellulaire, chapitre 16 (en français)</l-fr><l-en>eCampusOntario, Biologie cellulaire, chapter 16 (in French)</l-en></a></li><li><a href="https://openstax.org/books/biology-2e/pages/16-2-prokaryotic-gene-regulation" lang="en">OpenStax, Biology 2e, 16.2 Prokaryotic Gene Regulation</a></li><li><a href="https://openstax.org/books/biology-2e/pages/16-5-eukaryotic-post-transcriptional-gene-regulation" lang="en">OpenStax, Biology 2e, 16.5 Eukaryotic Post-transcriptional Gene Regulation</a></li><li><a href="https://proteinatlas.org/ENSG00000163631-ALB" lang="en">The Human Protein Atlas</a></li></ul><h3><l-fr>La vraie vie et l’histoire</l-fr><l-en>Real life and history</l-en></h3><ul class="sources"><li><a href="https://cihr-irsc.gc.ca/f/52680.html"><l-fr>Instituts de recherche en santé du Canada, Qu’est-ce que l’ARNm?</l-fr><l-en>Canadian Institutes of Health Research, What is mRNA? (in French)</l-en></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10166207/figure/f1"><l-fr>Les parties d’un vaccin à ARNm (en anglais)</l-fr><l-en>The parts of an mRNA vaccine</l-en></a></li><li><a href="https://web.mit.edu/hst.160/www/quiz/Splicing.htm"><l-fr>MIT, Pourquoi enlever les introns avant de donner un gène à une bactérie (en anglais)</l-fr><l-en>MIT, Why introns must be removed before a gene is given to a bacterium</l-en></a></li><li><a href="https://nsf.gov/impacts/rdna-insulin" lang="en">National Science Foundation, Recombinant DNA and insulin</a></li><li><a href="https://www.thecanadianencyclopedia.ca/fr/article/decouverte-de-linsuline"><l-fr>L’Encyclopédie canadienne, Découverte de l’insuline</l-fr><l-en>The Canadian Encyclopedia, Discovery of insulin (in French)</l-en></a></li><li><a href="https://openstax.org/books/microbiology/pages/14-3-mechanisms-of-antibacterial-drugs" lang="en">OpenStax, Microbiology, 14.3 Mechanisms of Antibacterial Drugs</a></li><li><a href="https://www.genome.gov/25520248/online-education-kit-1941-one-gene-one-enzyme" lang="en">National Human Genome Research Institute, 1941: One Gene, One Enzyme</a></li><li><a href="https://profiles.nlm.nih.gov/spotlight/cc/feature/biographical" lang="en">National Library of Medicine, Oswald Avery</a></li><li><a href="https://openstax.org/books/biology-2e/pages/14-1-historical-basis-of-modern-understanding" lang="en">OpenStax, Biology 2e, 14.1 Historical Basis of Modern Understanding</a></li><li><a href="https://www.genome.gov/25520255/online-education-kit-1953-dna-double-helix" lang="en">National Human Genome Research Institute, 1953: DNA Double Helix</a></li><li><a href="https://dnalc.cshl.edu/view/16490-Biography-21-Mahlon-Hoagland-1921-.html" lang="en">DNA Learning Center, Mahlon Hoagland</a></li><li><a href="https://www.genome.gov/25520257/online-education-kit-1956-cause-of-disease-traced-to-alteration" lang="en">National Human Genome Research Institute, 1956: Cause of Disease Traced to Alteration</a></li><li><a href="https://embryo.asu.edu/pages/george-w-beadles-one-gene-one-enzyme-hypothesis" lang="en">Embryo Project Encyclopedia, One Gene-One Enzyme Hypothesis</a></li><li><a href="https://www.nobelprize.org/prizes/medicine/1975/press-release/"><l-fr>Prix Nobel de médecine 1975, la transcriptase inverse (en anglais)</l-fr><l-en>Nobel Prize in Medicine 1975, reverse transcriptase</l-en></a></li><li><a href="https://www.nobelprize.org/prizes/chemistry/1993/press-release/"><l-fr>Prix Nobel de chimie 1993, Michael Smith (en anglais)</l-fr><l-en>Nobel Prize in Chemistry 1993, Michael Smith</l-en></a></li><li><a href="https://www.genome.gov/25520306/online-education-kit-1977-introns-discovered" lang="en">National Human Genome Research Institute, 1977: Introns Discovered</a></li><li><a href="https://www.pasteur.fr/fr/en-ce-moment/nos-actualites/actualites/decouverte-de-larn-messager-en-1961"><l-fr>Institut Pasteur, Découverte de l’ARN messager en 1961</l-fr><l-en>Institut Pasteur, Discovery of messenger RNA in 1961 (in French)</l-en></a></li><li><a href="https://profiles.nlm.nih.gov/spotlight/jj/feature/codeoflife" lang="en">National Library of Medicine, Marshall Nirenberg</a></li><li><a href="https://www.thecanadianencyclopedia.ca/fr/article/har-gobind-khorana"><l-fr>L’Encyclopédie canadienne, Har Gobind Khorana</l-fr><l-en>The Canadian Encyclopedia, Har Gobind Khorana (in French)</l-en></a></li><li><a href="https://www.sickkids.ca/en/research/medical-research-history-at-sickkids/discovery-cystic-fibrosis-gene/"><l-fr>Hôpital SickKids, Toronto, La découverte du gène de la fibrose kystique (en anglais)</l-fr><l-en>SickKids Hospital, Toronto, Discovery of the cystic fibrosis gene</l-en></a></li><li><a href="https://www.nobelprize.org/prizes/chemistry/1993/smith/facts/"><l-fr>Les prix Nobel&nbsp;: 1958, 1962, 1965, 1968, 1989, 1993, 2009, 2023 (en anglais)</l-fr><l-en>The Nobel Prizes: 1958, 1962, 1965, 1968, 1989, 1993, 2009, 2023</l-en></a></li></ul></div>
+  <p class="petit"><l-fr>La voix est une voix de synthèse (Supertonic 3).</l-fr><l-en>The voice is a synthetic voice (Supertonic 3).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI4U : A2.2, E1.2, E1.3, E1.4, E1.5, E2.1, E2.4</l-fr><l-en>SBI4U curriculum (codes of the French document): A2.2, E1.2, E1.3, E1.4, E1.5, E2.1, E2.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="adn.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La réplication de l’ADN</l-fr><l-en>DNA replication</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biology, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sbi4u/proteines.html" data-title="La synthèse des protéines | SBI4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="glycolyse.html">Glycolyse</a>
+<a data-to="chaine.html">Chaîne de transport d’électrons</a>
+<a data-to="adn.html">Réplication de l’ADN</a>
+<a data-to="proteines.html" aria-current="page">Synthèse des protéines</a>
+</nav>
+<a class="lang" data-to="../en/sbi4u/proteines.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biologie, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+</template>
+</body>
+</html>
