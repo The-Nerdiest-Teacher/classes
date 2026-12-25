@@ -3,25 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 55: A paddle game, part 2: collisions and score | ICS3U</title>
-<meta name="description" content="The ball still goes straight through the paddles. We teach it to bounce, and then we keep score.">
+<title>Day 55: A paddle game, part 2: collisions and score</title>
+<meta name="description" content="Day 55: A paddle game, part 2: collisions and score">
 <link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="../../assets/site.js" defer></script>
 <script src="../../assets/python.js" defer></script>
-<meta property="og:title" content="Day 55: A paddle game, part 2: collisions and score | ICS3U">
-<meta property="og:description" content="The ball still goes straight through the paddles. We teach it to bounce, and then we keep score.">
-<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/arcade.png">
-<meta name="twitter:card" content="summary_large_image">
-<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
 </head>
 <body data-base="../../" data-day="55" data-world="arcade">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar"><div class="wrap">
-<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">ICS3U</a></p>
+<a class="name" href="../index.html">Computer Studies</a>
 <button type="button" popovertarget="menu">Menu</button>
-<nav id="menu" aria-label="Course menu" popover>
+<nav id="menu" popover>
 <a href="index.html">Schedule</a>
 <a href="assignments.html">Assignments</a>
 <a href="reference.html">Python reference</a>
@@ -34,54 +29,13 @@
 <main class="wrap" id="main">
 <header class="title">
 <p class="where">Day 55, <a href="index.html#unit-5">Unit 5: Objects and games</a></p>
-<h1 class="long">A paddle game, part 2: collisions and score</h1>
+<h1>A paddle game, part 2: collisions and score</h1>
 <img class="art" src="../../assets/img/art-arcade.svg" width="1200" height="120" alt="" style="view-transition-name:unit-5">
-<nav class="strip" aria-label="The days of unit 5"><ol>
-<li><a href="day-46.html" title="Moving to PyCharm: the arcade snack machine">46</a></li>
-<li><a href="day-47.html" title="Objects, and your first turtle">47</a></li>
-<li><a href="day-48.html" title="Arcade art: colours and coordinates">48</a></li>
-<li><a href="day-49.html" title="Writing your own classes">49</a></li>
-<li><a href="day-50.html" title="A quiz machine with classes">50</a></li>
-<li><a href="day-51.html" title="Events: drawing with keys, and a turtle race">51</a></li>
-<li><a href="day-52.html" title="A snake game, part 1: a moving body">52</a></li>
-<li><a href="day-53.html" title="A snake game, part 2: inheritance, food and crashes">53</a></li>
-<li><a href="day-54.html" title="A paddle game, part 1: paddles and a ball">54</a></li>
-<li><a href="day-55.html" title="A paddle game, part 2: collisions and score" aria-current="page">55</a></li>
-<li><a href="day-56.html" title="The crossing game: a capstone">56</a></li>
-<li><a href="day-57.html" title="Work period: Assignment 6, Arcade game">57</a></li>
-<li><a href="day-58.html" title="Work period: polish and playtest">58</a></li>
-<li><a href="day-59.html" title="Unit 5 test: objects and games">59</a></li>
-</ol></nav>
 </header>
 
 <div class="lesson">
-<aside>
-<details class="when">
-<summary>Today’s 75 minutes</summary>
-<ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>15 min</b> Lesson</li>
-<li><b>45 min</b> Build</li>
-<li><b>5 min</b> Exit ticket</li>
-</ol>
-</details>
-<details class="toc">
-<summary>In this lesson</summary>
-<ol>
-<li><a href="#warm-up">Warm-up</a></li>
-<li><a href="#hitting-a-paddle">Hitting a paddle</a></li>
-<li><a href="#missing-it">Missing it</a></li>
-<li><a href="#the-score">The score</a></li>
-<li><a href="#speed">Speed</a></li>
-<li><a href="#level-up">Level up</a></li>
-<li><a href="#exit-ticket">Exit ticket</a></li>
-<li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#new-today">New today</a></li>
-</ol>
-</details>
-</aside>
 <article>
-<p class="lore">The ball still goes straight through the paddles. We teach it to bounce, and then we keep score.</p>
+<p class="lore">The ball still goes straight through the paddles. We teach it to bounce, then keep score up to 11.</p>
 <section class="goals">
 <h2>By the end of this period</h2>
 <ul>
@@ -90,9 +44,10 @@
 <li>Finish a two-player game</li>
 </ul>
 </section>
-<h2 id="warm-up">Warm-up</h2>
-<p>Sketch the right paddle at (350, 0), which is 100 high. The ball is at (330, 45). What is the distance to the paddle’s centre? Is it touching? <code>distance()</code> measures to the <strong>centre</strong>, so it is not enough alone.</p>
-<h2 id="hitting-a-paddle">Hitting a paddle</h2>
+
+<h2>Warm-up</h2>
+<p>Sketch the right paddle at (350, 0), which is 100 high. The ball is at (330, 45). What is the distance to the paddle's centre? Is it touching? <code>distance()</code> measures to the <strong>centre</strong>, so it is not enough alone.</p>
+<h2>Hitting a paddle</h2>
 <p>Combine two conditions: close to the centre of the paddle <strong>and</strong> far enough to the side.</p>
 <pre class="py">if ball.distance(right_paddle) &lt; 60 and ball.xcor() &gt; 325:
     ball.bounce_x()
@@ -102,32 +57,32 @@
 <p><strong>The sticky ball</strong></p>
 <p>Sometimes the ball gets stuck to a paddle and shivers. Why? After the bounce, the next frame still finds it close, so it bounces again, back and forth. Fix it by bouncing only when the ball is moving <strong>toward</strong> that paddle: <code>and ball.x_move &gt; 0</code>.</p>
 </div>
-<h2 id="missing-it">Missing it</h2>
+<h2>Missing it</h2>
 <p>If <code>ball.xcor()</code> goes over 390, the left player scores. Under -390, the right player scores. Then the ball goes back to the centre and starts toward the player who just scored.</p>
 <p>Write <code>reset_position()</code> in <code>Ball</code>: go to (0, 0), set the starting speed again, and call <code>bounce_x()</code>.</p>
-<h2 id="the-score">The score</h2>
+<h2>The score</h2>
 <p>Write a <code>Scoreboard</code> class. It is close to the one from Pixel Python, but with two scores. Which lines can you reuse?</p>
-<h2 id="speed">Speed</h2>
+<h2>Speed</h2>
 <p>Make the game harder: every paddle hit makes the ball a little faster. Keep a <code>move_speed</code> attribute that starts at 0.03, and multiply it by 0.9 on each hit. In the main loop, use <code>time.sleep(ball.move_speed)</code>. Reset it after a miss.</p>
 <figure>
 <img src="../../assets/img/rally.png" alt="Neon Rally: a cyan paddle and a magenta paddle, a yellow ball and the score 1 to 0" width="480">
 <figcaption>Two classes you wrote, one you reused</figcaption>
 </figure>
 
-<h2 id="level-up">Level up</h2>
+<h2>Level up</h2>
 <ul>
 <li>First to 7 wins, with a message.</li>
 <li>The bounce angle depends on where the ball hits the paddle.</li>
 <li><strong>Computer player.</strong> The left paddle follows the ball. How do you make it beatable?</li>
 </ul>
-<h2 id="exit-ticket">Exit ticket</h2>
+<h2>Exit ticket</h2>
 <p>Two frames before a hit, the ball is at x = 318, moving at 5. Write x for each of the next four frames. On which frame does the ball bounce?</p>
 <details>
-<summary>You raise the ball’s step from 5 to 40 and it goes through the paddle. Why?</summary>
+<summary>You raise the ball's step from 5 to 40 and it goes through the paddle. Why?</summary>
 <p>The program only checks once per frame. With big steps, the ball can be in front of the paddle in one frame and behind it in the next, so no check ever finds it close.</p>
 </details>
 <section class="handin">
-<h2 id="hand-in-today">Hand in today</h2>
+<h2>Hand in today</h2>
 <p>Your finished paddle game: all four files.</p>
 <pre class="py run" data-name="My hand-in" data-save="day-55"># Day 55: A paddle game, part 2: collisions and score
 # Name: 
@@ -136,24 +91,35 @@
 <p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
 </section>
 <section class="new">
-<h2 id="new-today">New today</h2>
+<h2>New today</h2>
 <dl>
 <div><dt>collision detection</dt><dd>Checking whether two things on the screen are touching.</dd></div>
 </dl>
 </section>
-
-<p class="codes">Curriculum: <a href="outline.html#B2" title="Explain how the control structures of a program work: sequence, selection and repetition">B2.3</a>, <a href="outline.html#B3" title="Choose a suitable set of values to test that a program is correct">B3.4</a>, <a href="outline.html#B3" title="Debug programs with different methods: tracing, stepping, breakpoints, watching variables, adding print statements">B3.5</a>, <a href="outline.html#C2" title="Design data-processing algorithms, such as validating input and working with the elements of an array">C2.2</a>, <a href="outline.html#C3" title="Design user-friendly interfaces: console, web page or graphical">C3.4</a></p>
-<nav class="pager" aria-label="Previous and next day">
+<nav class="pager">
 <a rel="prev" href="day-54.html"><b>Day 54</b>A paddle game, part 1: paddles and a ball</a>
 <a rel="next" href="day-56.html"><b>Day 56</b>The crossing game: a capstone</a>
 </nav>
 </article>
+
+<aside>
+<section>
+<h2>Today's 75 minutes</h2>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>15 min</b> Lesson</li>
+<li><b>45 min</b> Build</li>
+<li><b>5 min</b> Exit ticket</li>
+</ol>
+</section>
+<section>
+<h2>Curriculum</h2>
+<p><a href="outline.html#B2" title="Explain how the control structures of a program work: sequence, selection and repetition">B2.3</a>, <a href="outline.html#B3" title="Choose a suitable set of values to test that a program is correct">B3.4</a>, <a href="outline.html#B3" title="Debug programs with different methods: tracing, stepping, breakpoints, watching variables, adding print statements">B3.5</a>, <a href="outline.html#C2" title="Design data-processing algorithms, such as validating input and working with the elements of an array">C2.2</a>, <a href="outline.html#C3" title="Design user-friendly interfaces: console, web page or graphical">C3.4</a></p>
+</section>
+</aside>
 </div>
 </main>
 
-<footer class="foot"><div class="wrap">
-<p>ICS3U, Introduction to Computer Science</p>
-<p><a href="../index.html">My courses</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
-</div></footer>
+<footer class="foot"><div class="wrap"><p>Computer Studies. ICS3U, Introduction to Computer Science</p></div></footer>
 </body>
 </html>
