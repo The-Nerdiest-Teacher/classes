@@ -1,0 +1,129 @@
+const LECON = {
+  volet: 'B', rang: 90, outils: 'biochimie',
+  titre: ['L’activité d’une enzyme', 'Enzyme activity'], court: ['Activité enzymatique', 'Enzyme activity'],
+  intro: ['La température, le pH et les quantités changent la vitesse d’une enzyme. Tu peux le mesurer et le lire sur un graphique.', 'Temperature, pH and amounts change the speed of an enzyme. You can measure it and read it on a graph.'],
+  codes: 'A1.11, B1.4, B2.4, B2.5',
+  vignette: [4, 2, 'denat'],
+  couleurs: { e: '#12794a', s: '#1f55e0', p: '#c9187a' },
+  blocs: [
+    [['Mesurer', 'Measure'], '#ffe08a', [1]],
+    [['Les quantités', 'The amounts'], '#cfe0ff', [2, 3]],
+    [['Le milieu', 'The surroundings'], '#ffd0c8', [4, 5, 6]]
+  ],
+  scenes: [
+    { id: 0, titre: ['L’activité d’une enzyme', 'Enzyme activity'], phrases: [
+      ['Mets de l’{frais}ananas frais dans de la gelée : elle reste {liquide}liquide.', 'Put {frais}fresh pineapple in gelatin dessert: it stays {liquide}runny.'],
+      ['L’ananas contient une [e:enzyme] qui {coupe}coupe les protéines de la gelée.', 'Pineapple contains an [e:enzyme] that {coupe}cuts the proteins of the gelatin.'],
+      ['Avec de l’ananas en {conserve}conserve, la gelée {prend}prend très bien. Pourquoi?', 'With {conserve}canned pineapple, the gelatin {prend}sets just fine. Why?']
+    ] },
+    { id: 1, titre: ['Mesurer la vitesse', 'Measure the speed'], tag: ['vitesse', 'speed'], phrases: [
+      ['La pomme de terre contient de la {cata}[e:catalase]. Cette enzyme coupe le peroxyde d’hydrogène : il se forme de l’eau et du {gaz}dioxygène.', 'A potato contains {cata}[e:catalase]. This enzyme breaks down hydrogen peroxide: water and {gaz}oxygen gas form.'],
+      ['On recueille les bulles et on {note}note leur volume chaque minute.', 'The bubbles are collected and their volume is {note}written down every minute.'],
+      ['La {pente}pente du début donne la [w:vitesse de réaction].', 'The {pente}slope at the start gives the [w:reaction rate].'],
+      ['Ensuite, la courbe s’{plat}aplatit, car le [s:substrat] s’épuise.', 'Then the curve {plat}flattens, because the [s:substrate] is running out.']
+    ],
+      ligne: [['On mesure le produit formé en un temps donné.', 'The product formed in a given time is measured.'], ['La pente au début donne la vitesse.', 'The slope at the start gives the rate.']],
+      question: { q: ['Pourquoi mesurer la vitesse au début?', 'Why measure the rate at the start?'], choix: [['l’enzyme disparaît ensuite', 'the enzyme disappears later'], ['il y a encore beaucoup de substrat', 'there is still a lot of substrate'], ['les bulles sont plus grosses', 'the bubbles are bigger']], bon: 1, oui: ['Oui! Plus tard, le substrat manque et la réaction ralentit.', 'Yes! Later, substrate runs short and the reaction slows down.'], non: [['Pas tout à fait. L’enzyme sort intacte de chaque réaction. Qu’est-ce qui s’épuise?', 'Not quite. The enzyme comes out of each reaction intact. What runs out?'], 0, ['Pas tout à fait. On mesure un volume total. Qu’est-ce qui s’épuise avec le temps?', 'Not quite. A total volume is measured. What runs out over time?']] } },
+    { id: 2, titre: ['La quantité de substrat', 'The amount of substrate'], tag: ['substrat', 'substrate'], phrases: [
+      ['Avec {peu}peu de [s:substrat], beaucoup d’[e:enzymes] attendent.', 'With {peu}little [s:substrate], many [e:enzymes] are waiting.'],
+      ['Avec {plus}plus de substrat, elles travaillent davantage et la vitesse {monte}monte.', 'With {plus}more substrate, they work more and the rate {monte}goes up.'],
+      ['Quand toutes sont {occup}occupées, l’enzyme est [w:saturée] : la vitesse ne {max}monte plus.', 'When all of them are {occup}busy, the enzyme is [w:saturated]: the rate {max}stops rising.']
+    ],
+      ligne: [['Les sites actifs se remplissent peu à peu.', 'The active sites fill up little by little.'], ['Quand tous sont occupés, la vitesse est maximale.', 'When all are busy, the rate is at its maximum.']],
+      predis: { avant: 2, vu: [2, 'max'], q: ['On ajoute encore plus de substrat. Que fait la vitesse?', 'Even more substrate is added. What does the rate do?'], choix: [['elle monte toujours autant', 'it keeps rising just as much'], ['elle finit par ne plus monter', 'it stops rising in the end'], ['elle tombe à zéro', 'it drops to zero']], bon: 1 },
+      question: { q: ['L’enzyme est saturée. Comment augmenter encore la vitesse?', 'The enzyme is saturated. How can the rate still go up?'], choix: [['ajouter de l’enzyme', 'add enzyme'], ['ajouter du substrat', 'add substrate'], ['ajouter du produit', 'add product']], bon: 0, oui: ['Oui! De nouveaux sites actifs deviennent libres.', 'Yes! New active sites become free.'], non: [0, ['Pas tout à fait. Tous les sites sont déjà occupés. Que manque-t-il?', 'Not quite. All the sites are already busy. What is missing?'], ['Pas tout à fait. Le produit ne sert plus. De quoi le substrat a-t-il besoin pour entrer?', 'Not quite. The product is of no use. What does the substrate need to go in?']] } },
+    { id: 3, titre: ['La quantité d’enzyme', 'The amount of enzyme'], tag: ['enzyme', 'enzyme'], phrases: [
+      ['Avec {deux}deux fois plus d’[e:enzymes], il y a deux fois plus de sites actifs.', 'With {deux}twice as many [e:enzymes], there are twice as many active sites.'],
+      ['La réaction va {vite}deux fois plus vite, s’il y a assez de [s:substrat].', 'The reaction goes {vite}twice as fast, if there is enough [s:substrate].'],
+      ['Sur le graphique, c’est une {droite}droite.', 'On the graph, this is a {droite}straight line.']
+    ],
+      ligne: [['Plus d’enzymes, donc plus de sites actifs.', 'More enzymes, so more active sites.'], ['La vitesse double quand l’enzyme double.', 'The rate doubles when the enzyme doubles.']],
+      question: { q: ['Dans quel cas ajouter de l’enzyme ne sert-il à rien?', 'When does adding enzyme not help?'], choix: [['quand il fait 37 °C', 'when it is 37 °C'], ['quand il y a trop de substrat', 'when there is too much substrate'], ['quand le substrat manque', 'when substrate is short']], bon: 2, oui: ['Oui! Les nouvelles enzymes attendraient sans rien faire.', 'Yes! The new enzymes would wait and do nothing.'], non: [['Pas tout à fait. À 37 °C, tes enzymes marchent bien. De quoi ont-elles besoin?', 'Not quite. At 37 °C, your enzymes work well. What do they need?'], ['Pas tout à fait. Avec beaucoup de substrat, chaque nouvelle enzyme a du travail.', 'Not quite. With a lot of substrate, every new enzyme has work to do.'], 0] } },
+    { id: 4, titre: ['La température', 'Temperature'], tag: ['température', 'temperature'], phrases: [
+      ['Au {froid}froid, les molécules bougent lentement et se rencontrent peu. L’[e:enzyme] garde sa forme.', 'In the {froid}cold, molecules move slowly and seldom meet. The [e:enzyme] keeps its shape.'],
+      ['À la chaleur, elles bougent {vite}plus vite. La vitesse monte jusqu’à la [w:température {opt}optimale] : environ 37 °C pour tes enzymes.', 'In the heat, they move {vite}faster. The rate goes up to the [w:{opt}optimal temperature]: about 37 °C for your enzymes.'],
+      ['Plus haut, les liaisons faibles se brisent et l’enzyme se {denat}déplie : c’est la [w:dénaturation].', 'Higher up, the weak bonds break and the enzyme {denat}unfolds: this is [w:denaturation].'],
+      ['Le site actif {perdu}disparaît, et la vitesse {tombe}tombe.', 'The active site {perdu}disappears, and the rate {tombe}drops.']
+    ],
+      ligne: [['La chaleur accélère la réaction, puis déforme l’enzyme.', 'Heat speeds up the reaction, then distorts the enzyme.'], ['Chaque enzyme a une température optimale.', 'Each enzyme has an optimal temperature.']],
+      predis: { avant: 2, vu: [3, 'tombe'], q: ['Que fait la vitesse si on chauffe l’enzyme à 70 °C?', 'What does the rate do if the enzyme is heated to 70 °C?'], choix: [['elle monte encore', 'it keeps going up'], ['elle reste au maximum', 'it stays at the maximum'], ['elle tombe', 'it drops']], bon: 2 },
+      question: { q: ['On sort une enzyme du réfrigérateur et on la réchauffe à 37 °C. Que fait-elle?', 'An enzyme is taken out of the fridge and warmed to 37 °C. What does it do?'], choix: [['elle reste inactive', 'it stays inactive'], ['elle se remet à bien travailler', 'it works well again'], ['elle se dénature', 'it denatures']], bon: 1, oui: ['Oui! Le froid la ralentit, mais ne change pas sa forme.', 'Yes! Cold slows it down but does not change its shape.'], non: [['Pas tout à fait. Regarde sa forme au froid : a-t-elle changé?', 'Not quite. Look at its shape in the cold: has it changed?'], 0, ['Pas tout à fait. C’est la forte chaleur qui dénature. 37 °C est la bonne température.', 'Not quite. Strong heat denatures it. 37 °C is the right temperature.']] } },
+    { id: 5, titre: ['Le pH', 'pH'], tag: ['pH', 'pH'], phrases: [
+      ['Chaque enzyme a aussi un [w:pH {opt}optimal].', 'Each enzyme also has an [w:{opt}optimal pH].'],
+      ['La {pep}[p:pepsine] digère les protéines dans ton estomac, très {acide}acide : elle préfère un pH de 2.', '{pep}[p:Pepsin] digests proteins in your very {acide}acidic stomach: it prefers a pH of 2.'],
+      ['La {try}[s:trypsine] prend la suite dans l’intestin, à un pH d’environ {huit}8.', '{try}[s:Trypsin] takes over in the intestine, at a pH of about {huit}8.'],
+      ['Un mauvais pH change les {charges}charges des acides aminés, et l’enzyme perd sa {forme}forme.', 'The wrong pH changes the {charges}charges on the amino acids, and the enzyme loses its {forme}shape.']
+    ],
+      ligne: [['Le pH change les charges qui tiennent l’enzyme en forme.', 'pH changes the charges that hold the enzyme in shape.'], ['Chaque enzyme est adaptée au pH de son milieu.', 'Each enzyme suits the pH of its surroundings.']],
+      question: { q: ['Que devient la pepsine quand elle passe dans l’intestin?', 'What happens to pepsin when it moves into the intestine?'], choix: [['elle s’arrête de travailler', 'it stops working'], ['elle travaille plus vite', 'it works faster'], ['elle devient de la trypsine', 'it becomes trypsin']], bon: 0, oui: ['Oui! À pH 8, elle n’a plus la bonne forme.', 'Yes! At pH 8, it no longer has the right shape.'], non: [0, ['Pas tout à fait. Regarde la hauteur de sa courbe à pH 8.', 'Not quite. Look at the height of its curve at pH 8.'], ['Pas tout à fait. Ce sont deux protéines différentes. Regarde la courbe de la pepsine à pH 8.', 'Not quite. They are two different proteins. Look at the pepsin curve at pH 8.']] } },
+    { id: 6, titre: ['Retour à l’ananas', 'Back to the pineapple'], tag: ['ananas', 'pineapple'], phrases: [
+      ['Pour faire une {conserve}conserve, on chauffe l’ananas à près de 100 °C.', 'To make {conserve}canned pineapple, the fruit is heated to nearly 100 °C.'],
+      ['Son [e:enzyme] est {denat}dénaturée. Elle ne coupe plus rien, et la gelée {prend}prend.', 'Its [e:enzyme] is {denat}denatured. It no longer cuts anything, and the gelatin {prend}sets.'],
+      ['Un ananas congelé ne suffit pas : en {degel}dégelant, son enzyme se remet à {coupe}couper.', 'Frozen pineapple does not do the trick: as it {degel}thaws, its enzyme starts {coupe}cutting again.']
+    ],
+      ligne: [['La chaleur dénature l’enzyme de l’ananas; le froid la ralentit.', 'Heat denatures the pineapple’s enzyme; cold slows it down.'], ['On chauffe les légumes avant de les congeler pour la même raison.', 'Vegetables are heated before freezing for the same reason.']],
+      question: { q: ['On ébouillante les petits pois avant de les congeler. Pourquoi?', 'Peas are dipped in boiling water before freezing. Why?'], choix: [['pour ajouter de l’eau', 'to add water'], ['pour les nourrir', 'to feed them'], ['pour arrêter leurs enzymes', 'to stop their enzymes']], bon: 2, oui: ['Oui! Sinon, elles changeraient peu à peu leur goût et leur couleur.', 'Yes! Otherwise they would slowly change their taste and colour.'], non: [['Pas tout à fait. Que fait l’eau bouillante à une protéine?', 'Not quite. What does boiling water do to a protein?'], ['Pas tout à fait. Que fait l’eau bouillante à une protéine?', 'Not quite. What does boiling water do to a protein?'], 0] } },
+    { id: 'bilan', titre: ['Bilan', 'The big picture'], phrases: [
+      ['Le {sub}substrat, la quantité d’{enz}enzyme, la {temp}température et le {ph}pH : quatre facteurs règlent la vitesse.', '{sub}Substrate, the amount of {enz}enzyme, {temp}temperature and {ph}pH: four factors set the rate.'],
+      ['Regarde la {forme}forme de la courbe : elle te dit quel facteur change.', 'Look at the {forme}shape of the curve: it tells you which factor is changing.']
+    ] }
+  ],
+  buts: [
+    ['mesurer la vitesse d’une réaction à partir d’un graphique', 'measure the rate of a reaction from a graph', 1],
+    ['expliquer pourquoi la vitesse plafonne quand on ajoute du substrat', 'explain why the rate levels off when substrate is added', 2],
+    ['prédire l’effet de la quantité d’enzyme', 'predict the effect of the amount of enzyme', 3],
+    ['expliquer la dénaturation par la chaleur', 'explain denaturation by heat', 4],
+    ['comparer le pH optimal de deux enzymes', 'compare the optimal pH of two enzymes', 5]
+  ],
+  comprendre: [
+    { id: 'facteurs', titre: ['Les quatre facteurs', 'The four factors'], html: [
+      '<div class="defile"><table><thead><tr><th>Facteur</th><th>Forme de la courbe</th><th>Pourquoi</th></tr></thead><tbody><tr><th>Substrat</th><td>monte, puis plafonne</td><td>tous les sites actifs finissent par être occupés</td></tr><tr><th>Enzyme</th><td>droite, s’il y a assez de substrat</td><td>chaque enzyme ajoute un site actif</td></tr><tr><th>Température</th><td>monte, puis tombe vite</td><td>plus de rencontres, puis dénaturation</td></tr><tr><th>pH</th><td>une bosse</td><td>les charges qui tiennent la forme changent</td></tr></tbody></table></div>',
+      '<div class="defile"><table><thead><tr><th>Factor</th><th>Shape of the curve</th><th>Why</th></tr></thead><tbody><tr><th>Substrate</th><td>rises, then levels off</td><td>all the active sites end up busy</td></tr><tr><th>Enzyme</th><td>straight line, if there is enough substrate</td><td>each enzyme adds an active site</td></tr><tr><th>Temperature</th><td>rises, then drops quickly</td><td>more meetings, then denaturation</td></tr><tr><th>pH</th><td>a hump</td><td>the charges that hold the shape change</td></tr></tbody></table></div>'] },
+    { id: 'calcul', titre: ['Calculer une vitesse', 'Calculate a rate'], html: [
+      '<p>Pendant une expérience, on recueille 12 mL de dioxygène au cours des 3 premières minutes.</p><p>vitesse = volume ÷ temps = 12 mL ÷ 3 min = <b>4 mL/min</b></p><p>On prend toujours les premières minutes, quand la courbe est encore une droite. Pour comparer deux conditions, on ne change qu’une variable à la fois : c’est la variable indépendante. La vitesse est la variable dépendante.</p>',
+      '<p>During an experiment, 12 mL of oxygen are collected in the first 3 minutes.</p><p>rate = volume ÷ time = 12 mL ÷ 3 min = <b>4 mL/min</b></p><p>Always use the first minutes, while the curve is still a straight line. To compare two conditions, change only one variable at a time: this is the independent variable. The rate is the dependent variable.</p>'] },
+    { id: 'pieges', titre: ['Les pièges', 'Common mistakes'], html: [
+      '<ul><li><b>« Le froid dénature l’enzyme. »</b> Non. Il la ralentit. Quand on la réchauffe, elle repart.</li><li><b>« La chaleur tue l’enzyme. »</b> Une enzyme n’est pas vivante. On dit qu’elle est dénaturée.</li><li><b>« Toutes les enzymes aiment 37 °C. »</b> Non. Celles des bactéries de sources chaudes travaillent à plus de 70 °C.</li><li><b>« La dénaturation coupe la protéine en morceaux. »</b> Non. La chaîne d’acides aminés reste entière. Elle perd seulement sa forme.</li></ul>',
+      '<ul><li><b>“Cold denatures the enzyme.”</b> No. It slows it down. When it is warmed up, it starts again.</li><li><b>“Heat kills the enzyme.”</b> An enzyme is not alive. We say it is denatured.</li><li><b>“All enzymes like 37 °C.”</b> No. Those of bacteria from hot springs work at more than 70 °C.</li><li><b>“Denaturation cuts the protein into pieces.”</b> No. The chain of amino acids stays whole. It only loses its shape.</li></ul>'] }
+  ],
+  exercices: [
+    { type: 'perso', id: 'simu', titre: ['Règle l’enzyme', 'Set up the enzyme'], texte: ['Une enzyme humaine coupe un sucre. Change une seule chose à la fois et regarde la vitesse.', 'A human enzyme cuts a sugar. Change one thing at a time and watch the rate.'] },
+    { type: 'trier', titre: ['La vitesse monte ou descend?', 'Does the rate go up or down?'], texte: ['Une enzyme humaine travaille à 25 °C et à pH 7, avec peu de substrat. Que fait chaque changement?', 'A human enzyme is working at 25 °C and pH 7, with little substrate. What does each change do?'], boites: [['la vitesse monte', 'the rate goes up'], ['la vitesse descend', 'the rate goes down']], items: [
+      [['On chauffe à 37 °C.', 'Heat to 37 °C.'], 0, ['Les molécules se rencontrent plus souvent.', 'Molecules meet more often.']],
+      [['On chauffe à 80 °C.', 'Heat to 80 °C.'], 1, ['L’enzyme est dénaturée.', 'The enzyme is denatured.']],
+      [['On ajoute du substrat.', 'Add substrate.'], 0, ['Beaucoup de sites actifs étaient libres.', 'Many active sites were free.']],
+      [['On ajoute de l’acide jusqu’à pH 2.', 'Add acid down to pH 2.'], 1, ['Cette enzyme perd sa forme à un pH si bas.', 'This enzyme loses its shape at such a low pH.']],
+      [['On met le mélange dans la glace.', 'Put the mixture on ice.'], 1, ['Les molécules bougent plus lentement.', 'Molecules move more slowly.']],
+      [['On double la quantité d’enzyme.', 'Double the amount of enzyme.'], 0, ['Il y a deux fois plus de sites actifs.', 'There are twice as many active sites.']]] },
+    { type: 'vraifaux', titre: ['Vrai ou faux?', 'True or false?'], items: [
+      [['Une enzyme refroidie à 4 °C est dénaturée.', 'An enzyme cooled to 4 °C is denatured.'], false, ['Elle est seulement ralentie. Elle garde sa forme.', 'It is only slowed down. It keeps its shape.']],
+      [['À saturation, tous les sites actifs sont occupés.', 'At saturation, all the active sites are busy.'], true, ['Ajouter du substrat ne change alors plus la vitesse.', 'Adding substrate then no longer changes the rate.']],
+      [['Le pH optimal est 7 pour toutes les enzymes.', 'The optimal pH is 7 for all enzymes.'], false, ['Celui de la pepsine est d’environ 2.', 'For pepsin it is about 2.']],
+      [['La dénaturation brise la chaîne d’acides aminés.', 'Denaturation breaks the chain of amino acids.'], false, ['Elle brise des liaisons faibles. La chaîne reste entière.', 'It breaks weak bonds. The chain stays whole.']]] },
+    { type: 'ecrit', titre: ['Explique avec tes mots', 'Explain in your own words'], items: [
+      [['Pourquoi une fièvre de plus de 41 °C est-elle dangereuse?', 'Why is a fever of more than 41 °C dangerous?'], ['Certaines protéines commencent à perdre leur forme. Des enzymes ralentissent ou s’arrêtent, et des réactions dont la cellule a besoin ne se font plus assez vite.', 'Some proteins start to lose their shape. Enzymes slow down or stop, and reactions that the cell needs no longer go fast enough.']],
+      [['Tu veux trouver le pH optimal de la catalase de pomme de terre. Décris ton expérience.', 'You want to find the optimal pH of potato catalase. Describe your experiment.'], ['Je prépare des tubes à pH 4, 5, 6, 7, 8 et 9. Je mets dans chacun la même masse de pomme de terre et le même volume de peroxyde d’hydrogène, à la même température. Je mesure le volume de dioxygène pendant la première minute. Je trace la vitesse selon le pH : le sommet donne le pH optimal.', 'I prepare tubes at pH 4, 5, 6, 7, 8 and 9. In each I put the same mass of potato and the same volume of hydrogen peroxide, at the same temperature. I measure the volume of oxygen during the first minute. I plot the rate against pH: the peak gives the optimal pH.']]] }
+  ],
+  quiz: [
+    { q: ['On recueille 10 mL de gaz en 2 minutes au début de la réaction. Quelle est la vitesse?', '10 mL of gas are collected in 2 minutes at the start of the reaction. What is the rate?'], choix: [['20 mL/min', '20 mL/min'], ['5 mL/min', '5 mL/min'], ['12 mL/min', '12 mL/min']], bon: 1, oui: ['Oui. 10 ÷ 2 = 5.', 'Yes. 10 ÷ 2 = 5.'], non: ['On divise le volume par le temps : 10 ÷ 2 = 5 mL/min.', 'Divide the volume by the time: 10 ÷ 2 = 5 mL/min.'], voir: 1 },
+    { q: ['Pourquoi la courbe s’aplatit-elle après quelques minutes?', 'Why does the curve flatten after a few minutes?'], choix: [['le substrat s’épuise', 'the substrate is running out'], ['l’enzyme est usée', 'the enzyme is worn out'], ['le chronomètre ralentit', 'the timer slows down']], bon: 0, oui: ['Oui. Il reste de moins en moins de substrat.', 'Yes. There is less and less substrate left.'], non: ['Le substrat s’épuise. L’enzyme, elle, reste intacte.', 'The substrate is running out. The enzyme stays intact.'], voir: 1 },
+    { q: ['Que veut dire « enzyme saturée »?', 'What does “saturated enzyme” mean?'], choix: [['elle a perdu sa forme', 'it has lost its shape'], ['elle est pleine d’eau', 'it is full of water'], ['tous les sites actifs sont occupés', 'all the active sites are busy']], bon: 2, oui: ['Oui. La vitesse est alors maximale.', 'Yes. The rate is then at its maximum.'], non: ['Tous les sites actifs sont occupés, et la vitesse est maximale.', 'All the active sites are busy, and the rate is at its maximum.'], voir: 2 },
+    { q: ['On triple la quantité d’enzyme, avec beaucoup de substrat. La vitesse…', 'The amount of enzyme is tripled, with a lot of substrate. The rate…'], choix: [['triple', 'triples'], ['ne change pas', 'does not change'], ['tombe', 'drops']], bon: 0, oui: ['Oui. Il y a trois fois plus de sites actifs.', 'Yes. There are three times as many active sites.'], non: ['Elle triple : il y a trois fois plus de sites actifs.', 'It triples: there are three times as many active sites.'], voir: 3 },
+    { q: ['Pourquoi la vitesse monte-t-elle de 10 °C à 35 °C?', 'Why does the rate go up from 10 °C to 35 °C?'], choix: [['l’enzyme grossit', 'the enzyme grows'], ['les molécules se rencontrent plus souvent', 'molecules meet more often'], ['le substrat fond', 'the substrate melts']], bon: 1, oui: ['Oui. Elles bougent plus vite.', 'Yes. They move faster.'], non: ['Les molécules bougent plus vite et se rencontrent plus souvent.', 'Molecules move faster and meet more often.'], voir: 4 },
+    { q: ['Qu’est-ce qui change quand une enzyme est dénaturée?', 'What changes when an enzyme is denatured?'], choix: [['sa forme', 'its shape'], ['l’ordre de ses acides aminés', 'the order of its amino acids'], ['sa couleur', 'its colour']], bon: 0, oui: ['Oui. Le site actif disparaît.', 'Yes. The active site disappears.'], non: ['Sa forme. L’ordre des acides aminés reste le même.', 'Its shape. The order of the amino acids stays the same.'], voir: 4 },
+    { q: ['Une enzyme travaille très bien à pH 2 et pas du tout à pH 7. D’où vient-elle?', 'An enzyme works very well at pH 2 and not at all at pH 7. Where does it come from?'], choix: [['de la salive', 'saliva'], ['de l’intestin', 'the intestine'], ['de l’estomac', 'the stomach']], bon: 2, oui: ['Oui. C’est le milieu le plus acide de ton corps.', 'Yes. It is the most acidic place in your body.'], non: ['De l’estomac, le milieu le plus acide de ton corps.', 'The stomach, the most acidic place in your body.'], voir: 5 },
+    { q: ['Quel ananas laisse la gelée prendre?', 'Which pineapple lets the gelatin set?'], choix: [['frais', 'fresh'], ['cuit', 'cooked'], ['congelé, puis dégelé', 'frozen, then thawed']], bon: 1, oui: ['Oui. La cuisson a dénaturé son enzyme.', 'Yes. Cooking has denatured its enzyme.'], non: ['L’ananas cuit : la chaleur a dénaturé son enzyme.', 'Cooked pineapple: heat has denatured its enzyme.'], voir: 6 }
+  ],
+  loin: [
+    { id: 'pcr', titre: ['Une enzyme qui aime la chaleur', 'An enzyme that likes heat'], html: [
+      '<p>Pour copier de l’ADN en laboratoire, on chauffe le mélange à 95 °C plusieurs dizaines de fois. Une enzyme humaine serait dénaturée dès le premier tour. On utilise la <b>polymérase Taq</b>, qui vient d’une bactérie des sources chaudes de Yellowstone, <i>Thermus aquaticus</i>. Son activité est la plus grande vers 72 °C.</p><p>Cette méthode, la PCR, sert à dépister des virus, à identifier une personne à partir d’un cheveu et à étudier des fossiles.</p>',
+      '<p>To copy DNA in a lab, the mixture is heated to 95 °C dozens of times. A human enzyme would be denatured in the first round. <b>Taq polymerase</b> is used instead. It comes from a bacterium of the hot springs of Yellowstone, <i>Thermus aquaticus</i>. It works best around 72 °C.</p><p>This method, PCR, is used to detect viruses, to identify a person from a hair and to study fossils.</p>'] },
+    { id: 'metiers', titre: ['Des métiers', 'Careers'], html: [
+      '<p>Dans une fromagerie, une boulangerie industrielle ou une usine de jus, une ou un <b>technologue alimentaire</b> choisit la température et le pH qui donnent la bonne vitesse aux enzymes. Dans un hôpital, une ou un <b>technologiste de laboratoire médical</b> mesure l’activité des enzymes du sang : trop d’enzymes du foie dans le sang montre que des cellules du foie sont abîmées.</p>',
+      '<p>In a cheese factory, an industrial bakery or a juice plant, a <b>food technologist</b> chooses the temperature and pH that give enzymes the right speed. In a hospital, a <b>medical laboratory technologist</b> measures the activity of enzymes in the blood: too many liver enzymes in the blood show that liver cells are damaged.</p>'] }
+  ],
+  sources: [
+    ['OpenStax, Biology 2e, 6.5 Enzymes', 'https://openstax.org/books/biology-2e/pages/6-5-enzymes']
+  ],
+  dire: { fr: { 'pH': 'pé-hache' }, en: { 'pH': 'P H' } }
+};

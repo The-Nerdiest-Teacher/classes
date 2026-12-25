@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enzyme activity | SBI4U</title>
+<meta name="description" content="Temperature, pH and amounts change the speed of an enzyme. You can measure it and read it on a graph.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<meta property="og:title" content="Enzyme activity | SBI4U">
+<meta property="og:description" content="Temperature, pH and amounts change the speed of an enzyme. You can measure it and read it on a graph.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sbi4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/bio/activite/lecon.js" defer></script>
+<script src="../../assets/bio/activite/voix.js" defer></script>
+<script src="../../assets/bio/outils/biochimie.js" defer></script>
+<script src="../../assets/bio/activite/film.js" defer></script>
+<script src="../../assets/bio/activite/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sbi4u" data-lesson="activite" data-world="voletB">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Biochemistry</a>
+<a href="index.html#C">Metabolic processes</a>
+<a href="index.html#E">Molecular genetics</a>
+</nav>
+<a class="lang" href="../../sbi4u/activite.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Biochimie cellulaire</l-fr><l-en>Biochemistry</l-en></a></p>
+<h1><l-fr>L’activité d’une enzyme</l-fr><l-en>Enzyme activity</l-en></h1>
+<p class="intro"><l-fr>La température, le pH et les quantités changent la vitesse d’une enzyme. Tu peux le mesurer et le lire sur un graphique.</l-fr><l-en>Temperature, pH and amounts change the speed of an enzyme. You can measure it and read it on a graph.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : L’activité d’une enzyme" data-en="Animated lesson: Enzyme activity">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">L’activité d’une enzyme</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="L’activité d’une enzyme"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#facteurs"><l-fr>Les quatre facteurs</l-fr><l-en>The four factors</l-en></a></li><li><a href="#calcul"><l-fr>Calculer une vitesse</l-fr><l-en>Calculate a rate</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>mesurer la vitesse d’une réaction à partir d’un graphique</l-fr><l-en>measure the rate of a reaction from a graph</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>expliquer pourquoi la vitesse plafonne quand on ajoute du substrat</l-fr><l-en>explain why the rate levels off when substrate is added</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>prédire l’effet de la quantité d’enzyme</l-fr><l-en>predict the effect of the amount of enzyme</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>expliquer la dénaturation par la chaleur</l-fr><l-en>explain denaturation by heat</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>comparer le pH optimal de deux enzymes</l-fr><l-en>compare the optimal pH of two enzymes</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffe08a">1</button></td><td><l-fr>Mesurer la vitesse</l-fr><l-en>Measure the speed</l-en></td><td><l-fr>On mesure le produit formé en un temps donné.</l-fr><l-en>The product formed in a given time is measured.</l-en></td><td><l-fr>La pente au début donne la vitesse.</l-fr><l-en>The slope at the start gives the rate.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>La quantité de substrat</l-fr><l-en>The amount of substrate</l-en></td><td><l-fr>Les sites actifs se remplissent peu à peu.</l-fr><l-en>The active sites fill up little by little.</l-en></td><td><l-fr>Quand tous sont occupés, la vitesse est maximale.</l-fr><l-en>When all are busy, the rate is at its maximum.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>La quantité d’enzyme</l-fr><l-en>The amount of enzyme</l-en></td><td><l-fr>Plus d’enzymes, donc plus de sites actifs.</l-fr><l-en>More enzymes, so more active sites.</l-en></td><td><l-fr>La vitesse double quand l’enzyme double.</l-fr><l-en>The rate doubles when the enzyme doubles.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffd0c8">4</button></td><td><l-fr>La température</l-fr><l-en>Temperature</l-en></td><td><l-fr>La chaleur accélère la réaction, puis déforme l’enzyme.</l-fr><l-en>Heat speeds up the reaction, then distorts the enzyme.</l-en></td><td><l-fr>Chaque enzyme a une température optimale.</l-fr><l-en>Each enzyme has an optimal temperature.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffd0c8">5</button></td><td><l-fr>Le pH</l-fr><l-en>pH</l-en></td><td><l-fr>Le pH change les charges qui tiennent l’enzyme en forme.</l-fr><l-en>pH changes the charges that hold the enzyme in shape.</l-en></td><td><l-fr>Chaque enzyme est adaptée au pH de son milieu.</l-fr><l-en>Each enzyme suits the pH of its surroundings.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffd0c8">6</button></td><td><l-fr>Retour à l’ananas</l-fr><l-en>Back to the pineapple</l-en></td><td><l-fr>La chaleur dénature l’enzyme de l’ananas; le froid la ralentit.</l-fr><l-en>Heat denatures the pineapple’s enzyme; cold slows it down.</l-en></td><td><l-fr>On chauffe les légumes avant de les congeler pour la même raison.</l-fr><l-en>Vegetables are heated before freezing for the same reason.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="facteurs">
+  <h2><l-fr>Les quatre facteurs</l-fr><l-en>The four factors</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>Facteur</th><th>Forme de la courbe</th><th>Pourquoi</th></tr></thead><tbody><tr><th>Substrat</th><td>monte, puis plafonne</td><td>tous les sites actifs finissent par être occupés</td></tr><tr><th>Enzyme</th><td>droite, s’il y a assez de substrat</td><td>chaque enzyme ajoute un site actif</td></tr><tr><th>Température</th><td>monte, puis tombe vite</td><td>plus de rencontres, puis dénaturation</td></tr><tr><th>pH</th><td>une bosse</td><td>les charges qui tiennent la forme changent</td></tr></tbody></table></div></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>Factor</th><th>Shape of the curve</th><th>Why</th></tr></thead><tbody><tr><th>Substrate</th><td>rises, then levels off</td><td>all the active sites end up busy</td></tr><tr><th>Enzyme</th><td>straight line, if there is enough substrate</td><td>each enzyme adds an active site</td></tr><tr><th>Temperature</th><td>rises, then drops quickly</td><td>more meetings, then denaturation</td></tr><tr><th>pH</th><td>a hump</td><td>the charges that hold the shape change</td></tr></tbody></table></div></div>
+</section>
+<section class="notes" id="calcul">
+  <h2><l-fr>Calculer une vitesse</l-fr><l-en>Calculate a rate</l-en></h2>
+  <div class="fr"><p>Pendant une expérience, on recueille 12 mL de dioxygène au cours des 3 premières minutes.</p><p>vitesse = volume ÷ temps = 12 mL ÷ 3 min = <b>4 mL/min</b></p><p>On prend toujours les premières minutes, quand la courbe est encore une droite. Pour comparer deux conditions, on ne change qu’une variable à la fois : c’est la variable indépendante. La vitesse est la variable dépendante.</p></div>
+  <div class="en"><p>During an experiment, 12 mL of oxygen are collected in the first 3 minutes.</p><p>rate = volume ÷ time = 12 mL ÷ 3 min = <b>4 mL/min</b></p><p>Always use the first minutes, while the curve is still a straight line. To compare two conditions, change only one variable at a time: this is the independent variable. The rate is the dependent variable.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>« Le froid dénature l’enzyme. »</b> Non. Il la ralentit. Quand on la réchauffe, elle repart.</li><li><b>« La chaleur tue l’enzyme. »</b> Une enzyme n’est pas vivante. On dit qu’elle est dénaturée.</li><li><b>« Toutes les enzymes aiment 37 °C. »</b> Non. Celles des bactéries de sources chaudes travaillent à plus de 70 °C.</li><li><b>« La dénaturation coupe la protéine en morceaux. »</b> Non. La chaîne d’acides aminés reste entière. Elle perd seulement sa forme.</li></ul></div>
+  <div class="en"><ul><li><b>“Cold denatures the enzyme.”</b> No. It slows it down. When it is warmed up, it starts again.</li><li><b>“Heat kills the enzyme.”</b> An enzyme is not alive. We say it is denatured.</li><li><b>“All enzymes like 37 °C.”</b> No. Those of bacteria from hot springs work at more than 70 °C.</li><li><b>“Denaturation cuts the protein into pieces.”</b> No. The chain of amino acids stays whole. It only loses its shape.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Règle l’enzyme</l-fr><l-en>1. Set up the enzyme</l-en></a></li><li><a href="#ex2"><l-fr>2. La vitesse monte ou descend?</l-fr><l-en>2. Does the rate go up or down?</l-en></a></li><li><a href="#ex3"><l-fr>3. Vrai ou faux?</l-fr><l-en>3. True or false?</l-en></a></li><li><a href="#ex4"><l-fr>4. Explique avec tes mots</l-fr><l-en>4. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Règle l’enzyme</l-fr><l-en>1. Set up the enzyme</l-en></h2>
+  <p><l-fr>Une enzyme humaine coupe un sucre. Change une seule chose à la fois et regarde la vitesse.</l-fr><l-en>A human enzyme cuts a sugar. Change one thing at a time and watch the rate.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. La vitesse monte ou descend?</l-fr><l-en>2. Does the rate go up or down?</l-en></h2>
+  <p><l-fr>Une enzyme humaine travaille à 25 °C et à pH 7, avec peu de substrat. Que fait chaque changement?</l-fr><l-en>A human enzyme is working at 25 °C and pH 7, with little substrate. What does each change do?</l-en></p>
+  <div class="trier" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Vrai ou faux?</l-fr><l-en>3. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Explique avec tes mots</l-fr><l-en>4. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="3"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#pcr"><l-fr>Une enzyme qui aime la chaleur</l-fr><l-en>An enzyme that likes heat</l-en></a></li><li><a href="#metiers"><l-fr>Des métiers</l-fr><l-en>Careers</l-en></a></li></ul>
+
+<section class="notes" id="pcr">
+  <h2><l-fr>Une enzyme qui aime la chaleur</l-fr><l-en>An enzyme that likes heat</l-en></h2>
+  <div class="fr"><p>Pour copier de l’ADN en laboratoire, on chauffe le mélange à 95 °C plusieurs dizaines de fois. Une enzyme humaine serait dénaturée dès le premier tour. On utilise la <b>polymérase Taq</b>, qui vient d’une bactérie des sources chaudes de Yellowstone, <i>Thermus aquaticus</i>. Son activité est la plus grande vers 72 °C.</p><p>Cette méthode, la PCR, sert à dépister des virus, à identifier une personne à partir d’un cheveu et à étudier des fossiles.</p></div>
+  <div class="en"><p>To copy DNA in a lab, the mixture is heated to 95 °C dozens of times. A human enzyme would be denatured in the first round. <b>Taq polymerase</b> is used instead. It comes from a bacterium of the hot springs of Yellowstone, <i>Thermus aquaticus</i>. It works best around 72 °C.</p><p>This method, PCR, is used to detect viruses, to identify a person from a hair and to study fossils.</p></div>
+</section>
+<section class="notes" id="metiers">
+  <h2><l-fr>Des métiers</l-fr><l-en>Careers</l-en></h2>
+  <div class="fr"><p>Dans une fromagerie, une boulangerie industrielle ou une usine de jus, une ou un <b>technologue alimentaire</b> choisit la température et le pH qui donnent la bonne vitesse aux enzymes. Dans un hôpital, une ou un <b>technologiste de laboratoire médical</b> mesure l’activité des enzymes du sang : trop d’enzymes du foie dans le sang montre que des cellules du foie sont abîmées.</p></div>
+  <div class="en"><p>In a cheese factory, an industrial bakery or a juice plant, a <b>food technologist</b> chooses the temperature and pH that give enzymes the right speed. In a hospital, a <b>medical laboratory technologist</b> measures the activity of enzymes in the blood: too many liver enzymes in the blood show that liver cells are damaged.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/biology-2e/pages/6-5-enzymes">OpenStax, Biology 2e, 6.5 Enzymes</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI4U : A1.11, B1.4, B2.4, B2.5</l-fr><l-en>SBI4U curriculum (codes of the French document): A1.11, B1.4, B2.4, B2.5</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="enzymes.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les enzymes</l-fr><l-en>Enzymes</l-en></a>
+<a rel="next" href="inhibition.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>La régulation des enzymes</l-fr><l-en>Enzyme regulation</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biology, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sbi4u/activite.html" data-title="L’activité d’une enzyme | SBI4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Biochimie cellulaire</a>
+<a data-to="index.html#C">Processus métaboliques</a>
+<a data-to="index.html#E">Génétique moléculaire</a>
+</nav>
+<a class="lang" data-to="../en/sbi4u/activite.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biologie, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+</template>
+</body>
+</html>

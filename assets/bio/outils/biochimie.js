@@ -1,0 +1,139 @@
+/* Drawings shared by the biochemistry lessons (strand B): loaded after dessin.js and before film.js (outils: 'biochimie' in lecon.js).
+   The pictures come from bio/images/images.py. BOITES gives their frame in units: the point (0,0) of a picture
+   is the point where B.img puts it, so that the open and the closed enzyme stay in place. */
+const BOITES = /*BOITES*/{"suc0":[-4.7,-3.4,4.7,2.6],"suc1":[-4.7,-3.4,4.7,2.6],"suc2":[-4.7,-3.4,4.7,2.6],"suc3":[-4.7,-3.4,4.7,2.6],"recept":[-2.2,-3.4,2.2,3.6],"integ":[-1.9,-2.8,1.9,3.1],"enzm":[-2.2,-2.8,2.2,3.1],"periph":[-1.9,-1.3,1.9,1.3],"glob":[-2,-2,2,2],"canal":[-2.6,-2.8,2.6,2.8],"aqua":[-2.3,-2.8,2.3,2.8],"porte":[-1,-0.8,1,0.8],"port0":[-3,-2.9,3,2.9],"sym0":[-3,-2.9,3,2.9],"port1":[-3,-2.9,3,2.9],"sym1":[-3,-2.9,3,2.9],"pompe0":[-3.4,-4.2,4.3,2.9],"pompe1":[-3.4,-4.2,4.3,2.9],"allo0":[-3.4,-2.9,3.4,2.5],"allo1":[-3.4,-2.9,3.4,2.5],"allo2":[-3.4,-2.9,3.4,2.5],"allo3":[-3.4,-2.9,3.4,2.5],"e1":[-1.9,-1.9,1.9,1.2],"e2":[-1.9,-1.9,1.9,1.2],"e3":[-1.9,-1.9,1.9,1.2],"e4":[-1.9,-1.9,1.9,1.2],"gr_iso":[-1.8,-1.8,1.8,1.8],"gr_hypo":[-2.1,-2.1,2.1,2.1],"gr_hyper":[-1.7,-1.7,1.7,1.7],"patate":[-2.3,-1.7,2.3,1.7],"buche":[-2.5,-1.3,2.7,1.3],"beurre":[-2.7,-1.5,2.7,1.3],"cube":[-1.5,-1.4,1.5,1.4],"pomme":[-1.6,-1.4,1.6,1.9],"huile":[-1.1,-2,1.1,2.4],"oeuf":[-1.3,-1.5,1.3,1.5],"comprime":[-1.5,-1.3,1.5,1.3],"glc":[-1.1,-1.1,1.1,1.1],"gal":[-1.1,-1.1,1.1,1.1],"fru":[-1.1,-1.1,1.1,1.1],"rib":[-1.1,-1.1,1.1,1.1],"dex":[-1.1,-1.1,1.1,1.1],"man":[-1.1,-1.1,1.1,1.1],"suc4":[-4.7,-3.4,4.7,2.6],"suc5":[-4.7,-3.4,4.7,2.6],"suc6":[-4.7,-3.4,4.7,2.6],"gelee":[-2.6,-2.8,2.6,1.7],"flaque":[-2.6,-2.8,2.6,1.7],"ananas":[-1.7,-1.7,1.7,1.7],"conserve":[-1.6,-1.9,1.6,2.0],"carotte0":[-3.6,-2.2,2.5,1.5],"carotte1":[-3.6,-2.2,2.5,1.5],"oeufcuit":[-2.5,-1.5,2.5,1.5],"estomac":[-2.6,-2.4,1.9,2.7],"intestin":[-2.4,-2.1,2.4,2.0]}/*FIN*/;
+const B = {
+  C: { C: '#3a4152', O: '#e2332b', H: '#f3f4fa', N: '#3c5be0', S: '#dcbf16', P: '#f5a81c', Na: '#8a5cf0', K: '#149a86', Cl: '#5cb547', R: '#a06bf0' },
+  R: { C: .42, O: .38, H: .27, N: .39, S: .46, P: .47, R: .5 },
+  /* names the pictures that a lesson needs */
+  images: (...n) => charger(Object.fromEntries(n.map(k => [k, `outils/biochimie/${k}.webp`]))),
+  /* the same drawings on another canvas (PLANCHES, activities): B.sur(d, () => { ... }) */
+  sur(d, f) { const a = D; D = d; try { f(); } finally { D = a; } },
+  img(n, x, y, s = 1, al = 1, rot = 0) {
+    const q = BOITES[n]; if (!q || al < .01) return;
+    const cx = (q[0] + q[2]) / 2 * s, cy = (q[1] + q[3]) / 2 * s, c = Math.cos(rot), i = Math.sin(rot);
+    D.pic(n, x + cx * c - cy * i, y + cx * i + cy * c, (q[2] - q[0]) * s, al, rot);
+  },
+  /* pictures n0, n1, n2... one shape turning into another: k from 0 to 1 */
+  serie(n, k, x, y, s = 1, al = 1, rot = 0) {
+    let m = 1; while (BOITES[n + (m + 1)]) m++; const f = cl(k) * m, i = Math.min(m - 1, Math.floor(f)), r = f - i;
+    this.img(n + i, x, y, s, al, rot); if (r > .02) this.img(n + (i + 1), x, y, s, al * r, rot);
+  },
+  /* draws f in a frame of its own: its (0,0) is at x, y, and one unit is z times as long */
+  dans(x, y, z, f) { const { ox, oy, u } = D; D.ox = D.X(x); D.oy = D.Y(y); D.u = u * z; try { f(); } finally { D.ox = ox; D.oy = oy; D.u = u; } },
+  alpha(al, f) { if (al < .01) return; const g = D.g; g.save(); f(); g.restore(); },
+  bille(k, x, y, r, al = 1, txt, o) { D.ball(this.C[k] || k, x, y, r, al, txt === undefined ? '' : txt, { tc: 'HSP'.includes(k) || k === 'Cl' ? INK : '#fff', ...o }); },
+  mots(s, x, y, size, al = 1, o = {}) { if (al < .01) return; D.big(s, x, y, size, al, { w: 650, min: 11, ...o }); },
+  /* a label and a thin line to what it names */
+  nom(s, x, y, tx, ty, al = 1, o = {}) {
+    if (al < .02) return; const g = D.g; g.globalAlpha = al; g.strokeStyle = o.c || INK; g.lineCap = 'round'; g.lineWidth = Math.max(1.4, .05 * D.u);
+    g.beginPath(); g.moveTo(D.X(x), D.Y(y)); g.lineTo(D.X(tx), D.Y(ty)); g.stroke(); g.fillStyle = o.c || INK; g.beginPath(); g.arc(D.X(tx), D.Y(ty), Math.max(2.4, .09 * D.u), 0, 7); g.fill(); g.globalAlpha = 1;
+    D.pill(s, x, y, { al, ...o });
+  },
+  ligne(p, c, w, al = 1, o = {}) {
+    if (al < .01) return; const g = D.g; g.globalAlpha = al; g.strokeStyle = c; g.lineWidth = w * D.u; g.lineCap = o.cap || 'round'; g.lineJoin = 'round'; if (o.tirets) g.setLineDash(o.tirets.map(v => v * D.u));
+    g.beginPath(); p.forEach((q, i) => i ? g.lineTo(D.X(q[0]), D.Y(q[1])) : g.moveTo(D.X(q[0]), D.Y(q[1]))); if (o.ferme) g.closePath(); if (o.fond) { g.fillStyle = o.fond; g.fill(); } if (w) g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
+  },
+  /* hydrogen bond, or another weak attraction */
+  faible(p, q, al = 1, c = '#4a72d8', w = .1) { this.ligne([p, q], c, w, al, { tirets: [.02, .22] }); },
+  /* a round cord with light on top */
+  cordon(p, tons, w, al = 1) { this.ligne(p, tons[0], w, al); const d = p.map(q => [q[0], q[1] + w * .1]); this.ligne(d, tons[1], w * .74, al); this.ligne(p.map(q => [q[0], q[1] + w * .24]), tons[2], w * .2, al); },
+  courbe(p, n = 8) { /* a soft line through the points */ const r = []; for (let i = 0; i < p.length - 1; i++) { const a = p[Math.max(0, i - 1)], b = p[i], c = p[i + 1], d = p[Math.min(p.length - 1, i + 2)]; for (let j = 0; j < n; j++) { const t = j / n, u = t * t, v = u * t; r.push([0, 1].map(k => .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * u + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * v))); } } r.push(p[p.length - 1]); return r; },
+
+  /* ---- molecules ---- */
+  /* water: the oxygen is at x, y; a = direction of the open side, between the two hydrogens. ch: shows the partial charges */
+  eau(x, y, z = 1, a = -Math.PI / 2, al = 1, o = {}) {
+    if (al < .01) return []; const h = [-1, 1].map(s => [x + Math.cos(a + s * .91) * .62 * z, y + Math.sin(a + s * .91) * .62 * z]);
+    for (const q of h) this.bille('H', q[0], q[1], .30 * z, al, o.nu ? '' : 'H'); this.bille('O', x, y, .46 * z, al, o.nu ? '' : 'O');
+    if (o.ch) { this.mots('2δ⁻', x - Math.cos(a) * .85 * z, y - Math.sin(a) * .85 * z, .36 * z, al * o.ch, { c: '#b3261e', w: 700 }); for (const s of [-1, 1]) this.mots('δ⁺', x + Math.cos(a + s * .91) * 1.2 * z, y + Math.sin(a + s * .91) * 1.2 * z, .36 * z, al * o.ch, { c: '#1f55e0', w: 700 }); }
+    return h;
+  },
+  /* M = { a: { name: [kind, x, y, text] }, b: [[name, name, 1 or 2]] }. o.montre(name) = 0 to 1 shows an atom little by little; o.dep(name) moves it */
+  mol(M, x, y, z = 1, al = 1, o = {}) {
+    if (al < .01) return {}; const q = {}, vu = k => o.montre ? cl(o.montre(k)) : 1;
+    for (const k in M.a) { const [n, X, Y, s] = M.a[k], d = o.dep ? o.dep(k) || [0, 0] : [0, 0], c = Math.cos(o.rot || 0), i = Math.sin(o.rot || 0), fx = o.miroir ? -1 : 1; q[k] = [x + (X * fx * c - Y * i + d[0]) * z, y + (X * fx * i + Y * c + d[1]) * z, n, s]; }
+    if (o.ombre !== 0) for (const k in q) D.shade(q[k][0], q[k][1], this.R[q[k][2]] * z, al * vu(k));
+    for (const [a, b, n] of M.b) D.bond(q[a], q[b], n || 1, al * Math.min(vu(a), vu(b)) * (o.lien ? cl(o.lien(a, b)) : 1), .18 * z);
+    for (const k in q) { const [X, Y, n, s] = q[k], v = vu(k); if (v > .01) this.bille(n, X, Y, this.R[n] * z * (v < 1 ? .6 + .4 * pop(v) : 1), al * Math.min(1, v * 2), s === undefined ? n : s, { ts: String(s === undefined ? n : s).length > 1 ? .85 : 1.05 }); }
+    return q;
+  },
+  /* a sugar as a flat tile: glc, gal, fru, rib, dex. (x, y) is its middle, r its radius */
+  sucre(n, x, y, r, al = 1, rot = 0, txt) { D.shade(x, y, r * .8, al * .8); this.img(n, x, y, r, al, rot); if (txt) this.mots(txt, x, y, r * .5, al, { c: '#fff', w: 700, min: 8 }); },
+  /* two sugars joined by an oxygen, as seen by an enzyme: e = how far apart they are, tord = how much the bond is bent */
+  duo(a, b, x, y, r = 1, al = 1, o = {}) {
+    const e = 1.22 * r + (o.e || 0), k = o.tord || 0, dy = -.28 * k * r;
+    if (!o.coupe) this.pont(x - e + r * .8, y + dy, x + e - r * .8, y + dy, .23 * r, al);
+    this.sucre(a, x - e, y, r, al, .16 * k); this.sucre(b, x + e, y, r, al, -.16 * k);
+  },
+  /* the oxygen between two sugars */
+  pont(x0, y0, x1, y1, r = .2, al = 1) { D.bond([x0, y0], [(x0 + x1) / 2, (y0 + y1) / 2], 1, al, r * .55); D.bond([(x0 + x1) / 2, (y0 + y1) / 2], [x1, y1], 1, al, r * .55); this.bille('O', (x0 + x1) / 2, (y0 + y1) / 2, r, al); },
+
+  /* ---- membrane ---- 3 units thick at size 1: heads at y = 1.35 and -1.35 */
+  lipide(x, y, s = 1, haut = 1, al = 1, t = 0, o = {}) { /* (x, y) = head; the tails go toward the middle */
+    if (al < .01) return; const d = -haut, w = .1 * s, ph = x * 1.7 + (o.ph || 0);
+    for (const q of [-1, 1]) { const p = []; const coude = o.coude && q === 1 ? 1 : 0; for (let i = 0; i <= 8; i++) { const f = i / 8; p.push([x + s * (q * .13 + .035 * Math.sin(f * 7 + t * 2.2 + ph + q) * f + (coude ? .30 * Math.max(0, f - .45) : 0)), y + s * d * (.2 + f * 1.05 * (o.long || 1))]); } this.ligne(p, '#c98a35', w, al); this.ligne(p.map(v => [v[0] - .012 * s, v[1]]), '#ffd9a0', w * .55, al); }
+    D.ball(o.c || '#f2745c', x, y, .245 * s, al);
+  },
+  bicouche(x0, x1, y, t, o = {}) { /* trous: [[from, to]] places left free for proteins */
+    const s = o.s || 1, pas = .52 * s, al = o.al === undefined ? 1 : o.al; if (al < .01) return;
+    const n = Math.ceil((x1 - x0) / pas); for (let i = 0; i <= n; i++) { const x = x0 + i * pas + .05 * s * Math.sin(t * .9 + i * 2.1); if ((o.trous || []).some(q => x > q[0] - .2 * s && x < q[1] + .2 * s)) continue; const b = .05 * s * Math.sin(t * 1.1 + i * 1.7); this.lipide(x, y + 1.36 * s + b, s, 1, al, t, { ph: i, c: o.c }); this.lipide(x, y - 1.36 * s + b * .7, s, -1, al, t, { ph: i + 3, c: o.c }); }
+  },
+  /* cholesterol: a small head that likes water, four stiff rings and a short tail. (x, y) = its head */
+  cholesterol(x, y, s = 1, haut = 1, al = 1) {
+    if (al < .01) return; const d = -haut * s; this.ligne([[x, y + d * .95], [x + .1 * s, y + d * 1.12], [x - .06 * s, y + d * 1.3]], '#8a6a00', .11 * s, al); this.ligne([[x, y + d * .95], [x + .1 * s, y + d * 1.12], [x - .06 * s, y + d * 1.3]], '#f2cf3a', .06 * s, al);
+    this.ligne([[x, y + d * .22], [x, y + d * .92]], '#8a6a00', .36 * s, al); this.ligne([[x, y + d * .22], [x, y + d * .92]], '#ffd83d', .27 * s, al); for (const q of [.24, .46, .68]) this.ligne([[x - .1 * s, y + d * q], [x + .1 * s, y + d * (q + .1)]], '#c79a10', .045 * s, al); D.ball('#e2332b', x, y, .13 * s, al);
+  },
+  /* a chain of sugars standing on (x, y): l = list of sugars, r = their radius, a = direction */
+  chaineSucres(l, x, y, r, al = 1, a = Math.PI / 2, t = 0) { const p = []; let X = x, Y = y; l.forEach((n, i) => { const q = a + .10 * Math.sin(t * 1.3 + i) + (i % 2 ? .22 : -.22); X += Math.cos(q) * r * 1.95; Y += Math.sin(q) * r * 1.95; p.push([X, Y]); }); this.ligne([[x, y], ...p], '#8b97ad', .3 * r, al); p.forEach((q, i) => typeof l[i] === 'string' && BOITES[l[i]] ? this.sucre(l[i], q[0], q[1], r, al, .3 * i) : D.ball(l[i], q[0], q[1], r * .9, al)); return p; },
+  /* the two sides of a membrane: water outside (above y1) and inside (under y0) */
+  milieux(y1, y0, al = 1, o = {}) { if (al < .01) return; const g = D.g, W = D.W, a = D.Y(y1), b = D.Y(y0); g.globalAlpha = al; g.fillStyle = 'rgba(120,180,255,.20)'; g.fillRect(0, 0, W, a); g.fillStyle = 'rgba(255,190,120,.20)'; g.fillRect(0, b, W, D.H - b); g.globalAlpha = 1; },
+  /* thermometer from 0 to 80 °C: (x, y) = its foot, h = its height, c = degrees */
+  thermo(x, y, h, c, al = 1, z = 1) {
+    if (al < .01) return; const f = cl(c / 80), col = c < 37 ? this.couleur('#3f8df0', '#e8902a', c / 37) : this.couleur('#e8902a', '#d8322a', (c - 37) / 28), k = '#' + col.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+    this.ligne([[x, y], [x, y + h]], '#8b97ad', .62 * z, al); this.ligne([[x, y], [x, y + h]], '#fff', .46 * z, al); this.ligne([[x, y], [x, y + h * f]], k, .26 * z, al); D.ball(k, x, y - .2 * z, .52 * z, al);
+    for (const d of [0, 20, 40, 60, 80]) this.ligne([[x + .34 * z, y + h * d / 80], [x + .56 * z, y + h * d / 80]], INK, .05, al * .7);
+    D.pill(Math.round(c) + ' °C', x, y + h + .75 * z, { al, size: .46 * z, bg: k, fg: '#fff' });
+  },
+  flocon(x, y, r, al = 1) { for (let i = 0; i < 3; i++) { const a = i * Math.PI / 3; this.ligne([[x - r * Math.cos(a), y - r * Math.sin(a)], [x + r * Math.cos(a), y + r * Math.sin(a)]], '#5aa8f0', r * .2, al); for (const s of [-1, 1]) for (const q of [-.5, .5]) { const X = x + s * r * .62 * Math.cos(a), Y = y + s * r * .62 * Math.sin(a); this.ligne([[X, Y], [X + s * r * .36 * Math.cos(a + q * 1.4), Y + s * r * .36 * Math.sin(a + q * 1.4)]], '#5aa8f0', r * .15, al); } } },
+  /* antibody: a Y whose two arms point to a (radians) */
+  anticorps(x, y, z, a, al = 1, c = '#7a4fd6') { for (const [k, w] of [[sombre(c, .35), .34], [c, .24]]) { const P = (l, q) => [x + z * l * Math.cos(a + q), y + z * l * Math.sin(a + q)]; this.ligne([P(-1.1, 0), [x, y]], k, w * z, al); for (const s of [-1, 1]) this.ligne([[x, y], P(1.05, s * .62)], k, w * z, al); } },
+
+  /* a closed bubble of membrane, seen in section: two rings of heads */
+  vesicule(x, y, r, t, o = {}) {
+    const s = o.s || .5, al = o.al === undefined ? 1 : o.al, n = Math.round(2 * Math.PI * r / (.5 * s)), g = D.g; if (al < .01) return;
+    if (o.fond) { g.globalAlpha = al; g.fillStyle = o.fond; g.beginPath(); g.arc(D.X(x), D.Y(y), (r - .6 * s) * D.u, 0, 7); g.fill(); g.globalAlpha = 1; }
+    for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI, c = Math.cos(a), q = Math.sin(a); if (o.ouvert && Math.abs(((a - o.ouvert[0] + 9.42478) % 6.28319) - 3.14159) < o.ouvert[1]) continue; const R = r + .04 * s * Math.sin(t + i); this.ligne([[x + c * R, y + q * R], [x + c * (R - 2.1 * s * .62), y + q * (R - 2.1 * s * .62)]], '#efb970', .16 * s, al); D.ball('#f2745c', x + c * R, y + q * R, .22 * s, al); D.ball('#f2745c', x + c * (R - 1.4 * s), y + q * (R - 1.4 * s), .2 * s, al); }
+  },
+
+  /* ---- laboratory ---- */
+  /* test tube: (x, y) = middle of the bottom */
+  tube(x, y, w, h, c, niveau = .6, al = 1, o = {}) {
+    if (al < .01) return; const g = D.g, X = D.X(x - w / 2), Y = D.Y(y + h), W = w * D.u, H = h * D.u, r = W / 2; g.save(); g.globalAlpha = al;
+    const forme = (e, haut) => { g.beginPath(); g.moveTo(X + e, Y + haut); g.lineTo(X + e, Y + H - r); g.arc(X + r, Y + H - r, r - e, Math.PI, 0, true); g.lineTo(X + W - e, Y + haut); };
+    forme(0, 0); g.closePath(); g.fillStyle = 'rgba(255,255,255,.72)'; g.fill();
+    const e = W * .09, top = H * (1 - niveau); forme(e, top); g.closePath(); const q = g.createLinearGradient(X, 0, X + W, 0), f = typeof c === 'string' ? c : `rgb(${c.map(Math.round)})`; g.fillStyle = f; g.fill(); q.addColorStop(0, 'rgba(255,255,255,.28)'); q.addColorStop(.35, 'rgba(255,255,255,.05)'); q.addColorStop(1, 'rgba(20,20,50,.22)'); g.fillStyle = q; g.fill();
+    g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.ellipse(X + r, Y + top, r - e, (r - e) * .26, 0, 0, 7); g.fill();
+    forme(0, 0); g.strokeStyle = '#8b97ad'; g.lineWidth = Math.max(1.5, W * .05); g.stroke(); g.beginPath(); g.ellipse(X + r, Y, r * 1.1, r * .28, 0, 0, 7); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = W * .06; g.lineCap = 'round'; g.beginPath(); g.moveTo(X + W * .24, Y + H * .12); g.lineTo(X + W * .24, Y + H * .72); g.stroke(); g.restore();
+  },
+  couleur(a, b, k) { const h = c => typeof c === 'string' ? [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)) : c; const p = h(a), q = h(b); return p.map((v, i) => L(v, q[i], cl(k))); },
+  goutte(x, y, r, c, al = 1) { if (al < .01) return; const g = D.g; g.globalAlpha = al; g.fillStyle = typeof c === 'string' ? c : `rgb(${c.map(Math.round)})`; g.beginPath(); g.moveTo(D.X(x), D.Y(y + r * 1.9)); g.bezierCurveTo(D.X(x + r * .4), D.Y(y + r * .9), D.X(x + r), D.Y(y + r * .5), D.X(x + r), D.Y(y)); g.arc(D.X(x), D.Y(y), r * D.u, 0, Math.PI); g.bezierCurveTo(D.X(x - r), D.Y(y + r * .5), D.X(x - r * .4), D.Y(y + r * .9), D.X(x), D.Y(y + r * 1.9)); g.fill(); g.fillStyle = 'rgba(255,255,255,.6)'; g.beginPath(); g.arc(D.X(x - r * .35), D.Y(y - r * .1), r * .2 * D.u, 0, 7); g.fill(); g.globalAlpha = 1; },
+
+  /* ---- graph ---- the frame starts at x, y (lower left corner) */
+  axes(x, y, w, h, xl, yl, al = 1, o = {}) {
+    if (al < .01) return; D.arrow(x, y, x + w + .35, y, al, INK, .07); D.arrow(x, y, x, y + h + .35, al, INK, .07);
+    const g = D.g, px = Math.max(D.min || 12, (o.size || .36) * D.u); if (xl) D.big(xl, x + w, y - .3 - px * .55 / D.u, px / D.u, al, { w: 600, al: 'right' }); g.globalAlpha = al; g.fillStyle = INK;
+    g.save(); g.translate(D.X(x - .3) - px * .55, D.Y(y + h)); g.rotate(-Math.PI / 2); D.text(yl, 0, 0, px, 600, 'right'); g.restore(); g.globalAlpha = 1;
+  },
+  trace(x, y, w, h, f, c, k = 1, al = 1, e = .11, k0 = 0) { if (k <= k0 || al < .01) return [x, y]; const p = [], n = 80; for (let i = 0; i <= n; i++) { const q = k0 + (k - k0) * i / n; p.push([x + q * w, y + f(q) * h]); } this.ligne(p, '#fff', e * 2, al * .8); this.ligne(p, c, e, al); return p[n]; },
+  /* a plate behind text or a small drawing */
+  plaque(x, y, w, h, al = 1, c = 'rgba(255,255,255,.86)', r = .35) { if (al < .01) return; const g = D.g; g.globalAlpha = al; g.fillStyle = 'rgba(27,22,51,.10)'; D.rr(D.X(x - w / 2), D.Y(y + h / 2) + .08 * D.u, w * D.u, h * D.u, r * D.u); g.fill(); g.fillStyle = c; D.rr(D.X(x - w / 2), D.Y(y + h / 2), w * D.u, h * D.u, r * D.u); g.fill(); g.globalAlpha = 1; },
+  croix(x, y, r, al = 1, k = 1) { if (al < .01) return; this.ligne([[x - r, y - r], [x - r + 2 * r * k, y - r + 2 * r * k]], '#fff', .34 * r * 1.6, al); this.ligne([[x + r, y - r], [x + r - 2 * r * k, y - r + 2 * r * k]], '#fff', .34 * r * 1.6, al); this.ligne([[x - r, y - r], [x - r + 2 * r * k, y - r + 2 * r * k]], RED, .34 * r, al); this.ligne([[x + r, y - r], [x + r - 2 * r * k, y - r + 2 * r * k]], RED, .34 * r, al); },
+  coche(x, y, r, al = 1) { if (al < .01) return; const p = [[x - r, y], [x - r * .25, y - r * .7], [x + r, y + r * .8]]; this.ligne(p, '#fff', .6 * r, al); this.ligne(p, GREEN, .34 * r, al); },
+  /* a steady false chance: always the same number between 0 and 1 for the same i */
+  hasard: i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+};
+/* seen from a to z, with soft edges */
+const vu = (t, a, z, d = .4) => seg(t, a, a + d) * (z === undefined ? 1 : 1 - seg(t, z - d, z));
+/* value that goes through key points: [time0, time1, value reached] */
+const pas = (t, v, K) => { for (const [a, b, w] of K) { if (t <= a) break; v = L(v, w, seg(t, a, b)); } return v; };

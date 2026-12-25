@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enzymes | SBI4U</title>
+<meta name="description" content="An enzyme grips a molecule, changes it, then starts again, without ever being used up.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<meta property="og:title" content="Enzymes | SBI4U">
+<meta property="og:description" content="An enzyme grips a molecule, changes it, then starts again, without ever being used up.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sbi4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/bio/enzymes/lecon.js" defer></script>
+<script src="../../assets/bio/enzymes/voix.js" defer></script>
+<script src="../../assets/bio/outils/biochimie.js" defer></script>
+<script src="../../assets/bio/enzymes/film.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sbi4u" data-lesson="enzymes" data-world="voletB">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Biochemistry</a>
+<a href="index.html#C">Metabolic processes</a>
+<a href="index.html#E">Molecular genetics</a>
+</nav>
+<a class="lang" href="../../sbi4u/enzymes.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Biochimie cellulaire</l-fr><l-en>Biochemistry</l-en></a></p>
+<h1><l-fr>Les enzymes</l-fr><l-en>Enzymes</l-en></h1>
+<p class="intro"><l-fr>Une enzyme saisit une molécule, la transforme, puis recommence, sans jamais s’user.</l-fr><l-en>An enzyme grips a molecule, changes it, then starts again, without ever being used up.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Les enzymes" data-en="Animated lesson: Enzymes">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Les enzymes</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Les enzymes"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#modeles"><l-fr>Deux modèles</l-fr><l-en>Two models</l-en></a></li><li><a href="#noms"><l-fr>Lire le nom d’une enzyme</l-fr><l-en>Read the name of an enzyme</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer comment une enzyme accélère une réaction</l-fr><l-en>explain how an enzyme speeds up a reaction</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>décrire le site actif et la spécificité d’une enzyme</l-fr><l-en>describe the active site and the specificity of an enzyme</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>expliquer l’ajustement induit et le complexe enzyme-substrat</l-fr><l-en>explain induced fit and the enzyme-substrate complex</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>suivre une réaction complète, du substrat aux produits</l-fr><l-en>follow a complete reaction, from substrate to products</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>distinguer un cofacteur et une coenzyme</l-fr><l-en>tell a cofactor from a coenzyme</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffd9c9">1</button></td><td><l-fr>Abaisser la barrière</l-fr><l-en>Lower the barrier</l-en></td><td><l-fr>L’enzyme abaisse l’énergie d’activation.</l-fr><l-en>The enzyme lowers the activation energy.</l-en></td><td><l-fr>La réaction se fait vite, à la température du corps.</l-fr><l-en>The reaction goes fast, at body temperature.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#dcd0ff">2</button></td><td><l-fr>Le site actif</l-fr><l-en>The active site</l-en></td><td><l-fr>Le substrat trouve un creux qui lui convient.</l-fr><l-en>The substrate finds a hollow that suits it.</l-en></td><td><l-fr>Chaque enzyme fait une seule réaction, ou quelques réactions semblables.</l-fr><l-en>Each enzyme does one reaction, or a few similar ones.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#dcd0ff">3</button></td><td><l-fr>L’ajustement induit</l-fr><l-en>Induced fit</l-en></td><td><l-fr>L’enzyme se referme sur le substrat.</l-fr><l-en>The enzyme closes around the substrate.</l-en></td><td><l-fr>Le substrat est bien tenu, dans la bonne position.</l-fr><l-en>The substrate is held firmly, in the right position.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe08a">4</button></td><td><l-fr>Couper la liaison</l-fr><l-en>Cut the bond</l-en></td><td><l-fr>La liaison est tordue, puis coupée par une molécule d’eau.</l-fr><l-en>The bond is bent, then cut by a water molecule.</l-en></td><td><l-fr>Le saccharose devient du glucose et du fructose.</l-fr><l-en>Sucrose becomes glucose and fructose.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe08a">5</button></td><td><l-fr>Libérer et recommencer</l-fr><l-en>Let go and start again</l-en></td><td><l-fr>Les produits partent, et l’enzyme est intacte.</l-fr><l-en>The products leave, and the enzyme is unchanged.</l-en></td><td><l-fr>Une petite quantité d’enzyme suffit.</l-fr><l-en>A small amount of enzyme is enough.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#bfe8d2">6</button></td><td><l-fr>Les cofacteurs</l-fr><l-en>Cofactors</l-en></td><td><l-fr>Un cofacteur se place dans le site actif.</l-fr><l-en>A cofactor takes its place in the active site.</l-en></td><td><l-fr>L’enzyme peut alors travailler.</l-fr><l-en>The enzyme can then work.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="modeles">
+  <h2><l-fr>Deux modèles</l-fr><l-en>Two models</l-en></h2>
+  <div class="fr"><p>En 1894, Emil Fischer compare l’enzyme à une serrure et le substrat à sa clé. Le modèle explique bien la spécificité, mais il est trop rigide.</p><p>En 1958, Daniel Koshland propose l’ajustement induit : le site actif prend sa forme finale quand le substrat arrive. C’est le modèle qu’on utilise aujourd’hui.</p><div class="defile"><table><thead><tr><th></th><th>Clé et serrure</th><th>Ajustement induit</th></tr></thead><tbody><tr><th>Forme du site actif</th><td>toujours la même</td><td>change quand le substrat arrive</td></tr><tr><th>Ce que le modèle explique</th><td>la spécificité</td><td>la spécificité, et comment la liaison est tordue</td></tr></tbody></table></div></div>
+  <div class="en"><p>In 1894, Emil Fischer compared the enzyme to a lock and the substrate to its key. The model explains specificity well, but it is too rigid.</p><p>In 1958, Daniel Koshland proposed induced fit: the active site takes its final shape when the substrate arrives. This is the model we use today.</p><div class="defile"><table><thead><tr><th></th><th>Lock and key</th><th>Induced fit</th></tr></thead><tbody><tr><th>Shape of the active site</th><td>always the same</td><td>changes when the substrate arrives</td></tr><tr><th>What the model explains</th><td>specificity</td><td>specificity, and how the bond is bent</td></tr></tbody></table></div></div>
+</section>
+<section class="notes" id="noms">
+  <h2><l-fr>Lire le nom d’une enzyme</l-fr><l-en>Read the name of an enzyme</l-en></h2>
+  <div class="fr"><p>La plupart des noms finissent par <b>-ase</b>. Le début du nom dit souvent sur quoi l’enzyme agit, ou ce qu’elle fait.</p><div class="defile"><table><thead><tr><th>Enzyme</th><th>Elle agit sur</th><th>Elle donne</th></tr></thead><tbody><tr><td>sucrase</td><td>saccharose</td><td>glucose et fructose</td></tr><tr><td>lactase</td><td>lactose</td><td>glucose et galactose</td></tr><tr><td>amylase</td><td>amidon</td><td>maltose et courtes chaînes de glucose</td></tr><tr><td>lipase</td><td>triglycérides</td><td>acides gras et glycérol ou monoglycéride</td></tr><tr><td>pepsine</td><td>protéines</td><td>morceaux de protéines (peptides)</td></tr><tr><td>catalase</td><td>peroxyde d’hydrogène</td><td>eau et dioxygène</td></tr></tbody></table></div></div>
+  <div class="en"><p>Most names end in <b>-ase</b>. The beginning often tells you what the enzyme acts on, or what it does.</p><div class="defile"><table><thead><tr><th>Enzyme</th><th>It acts on</th><th>It gives</th></tr></thead><tbody><tr><td>sucrase</td><td>sucrose</td><td>glucose and fructose</td></tr><tr><td>lactase</td><td>lactose</td><td>glucose and galactose</td></tr><tr><td>amylase</td><td>starch</td><td>maltose and short chains of glucose</td></tr><tr><td>lipase</td><td>triglycerides</td><td>fatty acids and glycerol or monoglyceride</td></tr><tr><td>pepsin</td><td>proteins</td><td>pieces of protein (peptides)</td></tr><tr><td>catalase</td><td>hydrogen peroxide</td><td>water and oxygen</td></tr></tbody></table></div></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>« L’enzyme donne de l’énergie à la réaction. »</b> Non. Elle abaisse la barrière. L’énergie du départ et celle de l’arrivée ne changent pas.</li><li><b>« L’enzyme est consommée. »</b> Non. Elle sort de la réaction intacte et recommence.</li><li><b>« Une enzyme rend possible une réaction impossible. »</b> Non. Elle accélère une réaction qui pourrait se faire sans elle, mais trop lentement.</li><li><b>« Toutes les enzymes sont des protéines. »</b> Presque toutes. Quelques-unes sont faites d’ARN : les ribozymes.</li></ul></div>
+  <div class="en"><ul><li><b>“The enzyme gives energy to the reaction.”</b> No. It lowers the barrier. The energy at the start and at the finish does not change.</li><li><b>“The enzyme is used up.”</b> No. It comes out of the reaction unchanged and starts again.</li><li><b>“An enzyme makes an impossible reaction possible.”</b> No. It speeds up a reaction that could happen without it, but too slowly.</li><li><b>“All enzymes are proteins.”</b> Almost all. A few are made of RNA: the ribozymes.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Remets le cycle dans l’ordre</l-fr><l-en>1. Put the cycle in order</l-en></a></li><li><a href="#ex2"><l-fr>2. Nomme les parties</l-fr><l-en>2. Name the parts</l-en></a></li><li><a href="#ex3"><l-fr>3. Avec ou sans enzyme?</l-fr><l-en>3. With or without an enzyme?</l-en></a></li><li><a href="#ex4"><l-fr>4. Vrai ou faux?</l-fr><l-en>4. True or false?</l-en></a></li><li><a href="#ex5"><l-fr>5. Explique avec tes mots</l-fr><l-en>5. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Remets le cycle dans l’ordre</l-fr><l-en>1. Put the cycle in order</l-en></h2>
+  <p><l-fr>Du début à la fin d’un tour.</l-fr><l-en>From the start to the end of one turn.</l-en></p>
+  <div class="ordre" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Nomme les parties</l-fr><l-en>2. Name the parts</l-en></h2>
+  <p><l-fr>Écris ou choisis le nom qui va avec chaque numéro.</l-fr><l-en>Write or choose the name that goes with each number.</l-en></p>
+  <div class="nommer" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Avec ou sans enzyme?</l-fr><l-en>3. With or without an enzyme?</l-en></h2>
+  <p><l-fr>Qu’est-ce qui change quand on ajoute une enzyme?</l-fr><l-en>What changes when an enzyme is added?</l-en></p>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Vrai ou faux?</l-fr><l-en>4. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Explique avec tes mots</l-fr><l-en>5. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="4"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#industrie"><l-fr>Des enzymes au travail</l-fr><l-en>Enzymes at work</l-en></a></li><li><a href="#maladies"><l-fr>Quand une enzyme manque</l-fr><l-en>When an enzyme is missing</l-en></a></li></ul>
+
+<section class="notes" id="industrie">
+  <h2><l-fr>Des enzymes au travail</l-fr><l-en>Enzymes at work</l-en></h2>
+  <div class="fr"><p>L’industrie utilise des enzymes parce qu’elles travaillent vite, à basse température, et sur une seule molécule.</p><div class="defile"><table><thead><tr><th>Enzyme</th><th>Où</th><th>Ce qu’elle fait</th></tr></thead><tbody><tr><td>lactase</td><td>lait sans lactose, comprimés</td><td>coupe le lactose en glucose et galactose</td></tr><tr><td>pectinase</td><td>jus de pomme</td><td>coupe la pectine qui rend le jus trouble</td></tr><tr><td>chymosine (présure)</td><td>fromage</td><td>coupe une protéine du lait, qui se solidifie</td></tr><tr><td>glucose isomérase</td><td>sirop de maïs</td><td>change du glucose en fructose, plus sucré</td></tr><tr><td>protéases et lipases</td><td>détergents</td><td>coupent les taches de sang, d’œuf ou de gras</td></tr></tbody></table></div><p>Une personne qui digère mal le lactose produit peu de lactase. Le lactose reste dans l’intestin, et des bactéries le transforment en gaz et en acides. Un comprimé de lactase apporte l’enzyme qui manque.</p></div>
+  <div class="en"><p>Industry uses enzymes because they work fast, at low temperature, and on a single molecule.</p><div class="defile"><table><thead><tr><th>Enzyme</th><th>Where</th><th>What it does</th></tr></thead><tbody><tr><td>lactase</td><td>lactose-free milk, tablets</td><td>cuts lactose into glucose and galactose</td></tr><tr><td>pectinase</td><td>apple juice</td><td>cuts the pectin that makes juice cloudy</td></tr><tr><td>chymosin (rennet)</td><td>cheese</td><td>cuts a milk protein, which turns solid</td></tr><tr><td>glucose isomerase</td><td>corn syrup</td><td>changes glucose into fructose, which is sweeter</td></tr><tr><td>proteases and lipases</td><td>detergents</td><td>cut stains of blood, egg or fat</td></tr></tbody></table></div><p>A person who digests lactose poorly makes little lactase. The lactose stays in the intestine, and bacteria turn it into gas and acids. A lactase tablet brings the missing enzyme.</p></div>
+</section>
+<section class="notes" id="maladies">
+  <h2><l-fr>Quand une enzyme manque</l-fr><l-en>When an enzyme is missing</l-en></h2>
+  <div class="fr"><p>En Ontario, on prend une goutte de sang au talon de chaque nouveau-né. On y cherche entre autres la <b>phénylcétonurie</b> : l’enzyme qui transforme la phénylalanine, un acide aminé, ne marche pas. La phénylalanine s’accumule et abîme le cerveau. Un régime pauvre en phénylalanine, commencé dès les premiers jours, évite ces dommages.</p></div>
+  <div class="en"><p>In Ontario, a drop of blood is taken from the heel of every newborn. One of the things it is tested for is <b>phenylketonuria</b>: the enzyme that transforms phenylalanine, an amino acid, does not work. Phenylalanine builds up and damages the brain. A diet low in phenylalanine, started in the first days of life, prevents this damage.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/biology-2e/pages/6-5-enzymes">OpenStax, Biology 2e, 6.5 Enzymes</a></li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK26911/">Alberts et al., Molecular Biology of the Cell, Protein Function</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI4U : A1.10, B1.1, B1.4, B1.5, B2.5, B3.1</l-fr><l-en>SBI4U curriculum (codes of the French document): A1.10, B1.1, B1.4, B1.5, B2.5, B3.1</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="next" href="activite.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>L’activité d’une enzyme</l-fr><l-en>Enzyme activity</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biology, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sbi4u/enzymes.html" data-title="Les enzymes | SBI4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Biochimie cellulaire</a>
+<a data-to="index.html#C">Processus métaboliques</a>
+<a data-to="index.html#E">Génétique moléculaire</a>
+</nav>
+<a class="lang" data-to="../en/sbi4u/enzymes.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biologie, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+</template>
+</body>
+</html>
