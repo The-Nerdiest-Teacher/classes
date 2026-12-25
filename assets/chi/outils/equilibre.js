@@ -52,8 +52,8 @@ const Eq = {
   /* Fe³⁺ + SCN⁻ ⇌ FeSCN²⁺ seen from very close: N possible pairs, n joined, ka Fe³⁺ and kb SCN⁻ more. o.t, o.ph, o.r, o.al, o.fond = colour of the solution, o.entre(i) = 0 to 1 for the SCN⁻ that arrive from the top */
   FER: '#e8a21c', THIO: '#3f8f86',
   ionsFe(x, y, w, h, N, n, o = {}) {
-    const al = o.al ?? 1, r = o.r || .34, F = this.foule(w, h, N, n, { t: o.t || 0, ph: o.ph, v: o.v || .9, d: r * 1.7, ra: r * 1.15, ka: o.ka, kb: o.kb }), lie = [], seuls = []; if (al < .01) return; D.plaque(x, y, w, h, 'rgba(255,255,255,.75)', al, .3); D.plaque(x, y, w, h, o.fond || '#f3d58c', al * .34, .3); D.cadreFin(x, y, w, h, al, '#5f6d8a', .06);
-    F.P.forEach(p => { if (p.q > .05) D.ligne([[x + p.a[0], y + p.a[1]], [x + p.b[0], y + p.b[1]]], '#c4231b', r * 3.1, al * .55 * p.q); }); const fe = q => D.ball(this.FER, x + q[0], y + q[1], r, al, r * D.u > 9 ? 'Fe' : '', { tc: '#3a2500', ts: .8 }), sc = (q, i) => { const k = o.entre && i >= 0 ? o.entre(i) : 1; if (k > 0) D.ball(this.THIO, x + q[0], y + L(h / 2 + 1.2, q[1], k), r * .86, al * cl(k * 4), r * D.u > 9 ? 'SCN' : '', { tc: '#fff', ts: .58 }); };
+    const al = o.al ?? 1, r = o.r || .34, F = this.foule(w, h, N, n, { t: o.t || 0, ph: o.ph, v: o.v || .9, d: r * 1.7, ra: r * 1.15, ka: o.ka, kb: o.kb }), R = .12 * Math.min(w, h); if (al < .01) return; D.plaque(x, y, w, h, 'rgba(255,255,255,.75)', al, R); D.plaque(x, y, w, h, o.fond || '#f3d58c', al * .34, R); D.cadreFin(x, y, w, h, al, '#5f6d8a', .06);
+    F.P.forEach(p => { if (p.q > .5) D.ligne([[x + p.a[0], y + p.a[1]], [x + p.b[0], y + p.b[1]]], '#c4231b', r * 3.1, al * 1.1 * (p.q - .5)); }); const fe = q => D.ball(this.FER, x + q[0], y + q[1], r, al, r * D.u > 9 ? 'Fe' : '', { tc: '#3a2500', ts: .8 }), sc = (q, i) => { const k = o.entre && i >= 0 ? o.entre(i) : 1; if (k > 0) D.ball(this.THIO, x + q[0], y + L(h / 2 + 1.2, q[1], k), r * .86, al * cl(k * 4), r * D.u > 9 ? 'SCN' : '', { tc: '#fff', ts: .58 }); };
     F.P.forEach(p => { fe(p.a); sc(p.b, -1); }); F.A.forEach(fe); F.B.forEach(sc);
   },
   /* the colour of that solution when n pairs out of 12 are joined */
