@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesurer la photosynthèse | SBI4U</title>
+<meta name="description" content="De petits disques de feuille coulent, puis remontent à la lumière. Le temps qu’ils prennent montre la vitesse de la photosynthèse.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<meta property="og:title" content="Mesurer la photosynthèse | SBI4U">
+<meta property="og:description" content="De petits disques de feuille coulent, puis remontent à la lumière. Le temps qu’ils prennent montre la vitesse de la photosynthèse.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sbi4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/bio/disques/lecon.js" defer></script>
+<script src="../assets/bio/disques/voix.js" defer></script>
+<script src="../assets/bio/outils/metabolisme.js" defer></script>
+<script src="../assets/bio/disques/film.js" defer></script>
+<script src="../assets/bio/disques/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sbi4u" data-lesson="disques" data-world="voletC">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Biochimie</a>
+<a href="index.html#C">Métabolisme</a>
+<a href="index.html#D">Homéostasie</a>
+<a href="index.html#E">Génétique</a>
+<a href="index.html#F">Populations</a>
+</nav>
+<a class="lang" href="../en/sbi4u/disques.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Processus métaboliques</l-fr><l-en>Metabolic processes</l-en></a></p>
+<h1><l-fr>Mesurer la photosynthèse</l-fr><l-en>Measuring photosynthesis</l-en></h1>
+<p class="intro"><l-fr>De petits disques de feuille coulent, puis remontent à la lumière. Le temps qu’ils prennent montre la vitesse de la photosynthèse.</l-fr><l-en>Small leaf disks sink, then rise again in the light. The time they take shows the rate of photosynthesis.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Mesurer la photosynthèse" data-en="Animated lesson: Measuring photosynthesis">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Mesurer la photosynthèse</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Mesurer la photosynthèse"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#protocole"><l-fr>Le protocole</l-fr><l-en>The procedure</l-en></a></li><li><a href="#net"><l-fr>Ce que l’on mesure vraiment</l-fr><l-en>What is really measured</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer pourquoi un disque coule, puis remonte;</l-fr><l-en>explain why a disk sinks, then rises;</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>dire à quoi sert le bicarbonate;</l-fr><l-en>state what the baking soda is for;</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>trouver le temps où la moitié des disques flotte;</l-fr><l-en>find the time when half of the disks are floating;</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>expliquer ce que montrent les témoins;</l-fr><l-en>explain what the controls show;</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>nommer les deux produits de la photosynthèse et un test pour chacun.</l-fr><l-en>name the two products of photosynthesis and a test for each.</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Faire sortir l’air</l-fr><l-en>Getting the air out</l-en></td><td><l-fr>La seringue retire l’air caché entre les cellules.</l-fr><l-en>The syringe removes the air hidden between the cells.</l-en></td><td><l-fr>Tous les disques partent du fond.</l-fr><l-en>All the disks start from the bottom.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Du CO<sub>2</sub> dans l’eau</l-fr><l-en>CO<sub>2</sub> in the water</l-en></td><td><l-fr>Le bicarbonate dissous fournit du CO<sub>2</sub>.</l-fr><l-en>Dissolved baking soda supplies CO<sub>2</sub>.</l-en></td><td><l-fr>Le cycle de Calvin peut ainsi continuer.</l-fr><l-en>This lets the Calvin cycle keep going.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffe7ad">3</button></td><td><l-fr>La lumière s’allume</l-fr><l-en>The light goes on</l-en></td><td><l-fr>L’eau est cassée : le dioxygène s’accumule dans le disque.</l-fr><l-en>Water is split: oxygen builds up in the disk.</l-en></td><td><l-fr>Un disque qui remonte a fait de la photosynthèse.</l-fr><l-en>A disk that rises has photosynthesized.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe7ad">4</button></td><td><l-fr>Compter les disques</l-fr><l-en>Counting the disks</l-en></td><td><l-fr>Le temps où la moitié flotte s’appelle le TE50.</l-fr><l-en>The time when half are floating is called the ET50.</l-en></td><td><l-fr>On préfère la moitié, car le dernier disque peut traîner longtemps.</l-fr><l-en>Half is preferred, because the last disk can take very long.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe7ad">5</button></td><td><l-fr>Et si l’on enlève quelque chose?</l-fr><l-en>What if something is taken away?</l-en></td><td><l-fr>Sans CO<sub>2</sub> ou sans lumière, les disques ne remontent pas.</l-fr><l-en>Without CO<sub>2</sub> or without light, the disks do not rise.</l-en></td><td><l-fr>Dans le noir, la respiration vide les bulles.</l-fr><l-en>In the dark, respiration empties the bubbles.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#d5efc4">6</button></td><td><l-fr>Plus de lumière, plus vite?</l-fr><l-en>More light, faster?</l-en></td><td><l-fr>La vitesse augmente avec la lumière, puis plafonne.</l-fr><l-en>The rate increases with light, then levels off.</l-en></td><td><l-fr>Sur le plateau, c’est autre chose qui limite.</l-fr><l-en>On the plateau, something else is the limit.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#d5efc4">7</button></td><td><l-fr>L’autre produit : le sucre</l-fr><l-en>The other product: sugar</l-en></td><td><l-fr>L’iode montre l’amidon, qui vient du sucre.</l-fr><l-en>Iodine shows starch, which comes from sugar.</l-en></td><td><l-fr>Sans lumière, la feuille n’en a pas fait.</l-fr><l-en>Without light, the leaf did not make any.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="protocole">
+  <h2><l-fr>Le protocole</l-fr><l-en>The procedure</l-en></h2>
+  <div class="fr"><p><b>Matériel.</b> Des feuilles d’épinard fraîches, une perforatrice ou une paille, deux seringues de 10 mL sans aiguille, deux verres transparents, 300 mL d’eau, une grosse pincée de bicarbonate de sodium (0,6 g), un peu de savon à vaisselle dilué, une lampe à DEL puissante, un chronomètre.</p><ol><li>Dissous le bicarbonate dans 300 mL d’eau. Ajoute une seule goutte de savon dilué.</li><li>Découpe au moins 10 disques par verre, sans prendre les grosses nervures.</li><li>Mets 10 disques dans la seringue, chasse l’air, puis aspire 5 mL de solution.</li><li>Bouche le bout avec un doigt et tire sur le piston pendant 10 secondes. Secoue, relâche. Fais-le deux ou trois fois, jusqu’à ce que les disques coulent.</li><li>Verse le tout dans un verre et ajoute de la solution. Prépare le deuxième verre avec de l’eau sans bicarbonate.</li><li>Allume la lampe. Compte les disques qui flottent chaque minute, jusqu’à ce qu’ils soient tous remontés.</li></ol><p><b>Sécurité.</b> Garde la lampe et son fil loin de l’eau. Porte des lunettes de protection. Pour le test à l’iode, l’alcool chaud se prépare dans un bain d’eau, sans aucune flamme, avec ton enseignant.</p></div>
+  <div class="en"><p><b>Materials.</b> Fresh spinach leaves, a hole punch or a straw, two 10 mL syringes without needles, two clear glasses, 300 mL of water, a large pinch of baking soda (0.6 g), a little diluted dish soap, a bright LED lamp, a stopwatch.</p><ol><li>Dissolve the baking soda in 300 mL of water. Add a single drop of diluted soap.</li><li>Cut at least 10 disks per glass, avoiding the large veins.</li><li>Put 10 disks in the syringe, push out the air, then draw in 5 mL of solution.</li><li>Block the tip with a finger and pull the plunger for 10 seconds. Shake, then let go. Do this two or three times, until the disks sink.</li><li>Pour everything into a glass and add solution. Prepare the second glass with water without baking soda.</li><li>Switch on the lamp. Count the floating disks every minute until all of them have risen.</li></ol><p><b>Safety.</b> Keep the lamp and its cord away from the water. Wear safety goggles. For the iodine test, hot alcohol is prepared in a water bath, with no flame at all, with your teacher.</p></div>
+</section>
+<section class="notes" id="net">
+  <h2><l-fr>Ce que l’on mesure vraiment</l-fr><l-en>What is really measured</l-en></h2>
+  <div class="fr"><p>Pendant que le disque fait du dioxygène, ses mitochondries en utilisent. Les bulles montrent donc la différence entre les deux : c’est la photosynthèse <b>nette</b>.</p><p>Pour comparer des vitesses, on calcule souvent 1 divisé par le TE50. Un temps de 5 minutes donne 0,20 par minute, et un temps de 10 minutes donne 0,10 par minute, soit deux fois moins.</p></div>
+  <div class="en"><p>While the disk makes oxygen, its mitochondria use some of it. The bubbles therefore show the difference between the two: this is <b>net</b> photosynthesis.</p><p>To compare rates, 1 divided by the ET50 is often calculated. A time of 5 minutes gives 0.20 per minute, and a time of 10 minutes gives 0.10 per minute, which is half as much.</p></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Ton expérience</l-fr><l-en>1. Your experiment</l-en></a></li><li><a href="#ex2"><l-fr>2. Remets les étapes en ordre</l-fr><l-en>2. Put the steps in order</l-en></a></li><li><a href="#ex3"><l-fr>3. Lire un tableau de données</l-fr><l-en>3. Reading a data table</l-en></a></li><li><a href="#ex4"><l-fr>4. Flotte ou coule?</l-fr><l-en>4. Float or sink?</l-en></a></li><li><a href="#ex5"><l-fr>5. Explique avec tes mots</l-fr><l-en>5. Explain in your own words</l-en></a></li><li><a href="#ex6"><l-fr>6. Les mots de la leçon</l-fr><l-en>6. The words of the lesson</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Ton expérience</l-fr><l-en>1. Your experiment</l-en></h2>
+  <p><l-fr>Règle la lumière et le bicarbonate, puis lance la mesure. Combien de minutes faut-il pour que la moitié des disques flotte?</l-fr><l-en>Set the light and the baking soda, then start the measurement. How many minutes does it take for half of the disks to float?</l-en></p>
+  <div class="perso" data-exercice="0"><div class="choixs"></div><div class="reglages"></div><canvas width="1000" height="520"></canvas><p class="effet" role="status"></p></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Remets les étapes en ordre</l-fr><l-en>2. Put the steps in order</l-en></h2>
+  <div class="ordre" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Lire un tableau de données</l-fr><l-en>3. Reading a data table</l-en></h2>
+  <p><l-fr>Dix disques. Nombre de disques qui flottent : minute 2 : 0; minute 4 : 1; minute 6 : 3; minute 8 : 5; minute 10 : 8; minute 12 : 10.</l-fr><l-en>Ten disks. Number of floating disks: minute 2: 0; minute 4: 1; minute 6: 3; minute 8: 5; minute 10: 8; minute 12: 10.</l-en></p>
+  <div class="calcul" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Flotte ou coule?</l-fr><l-en>4. Float or sink?</l-en></h2>
+  <p><l-fr>Où seront la plupart des disques après 15 minutes?</l-fr><l-en>Where will most of the disks be after 15 minutes?</l-en></p>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Explique avec tes mots</l-fr><l-en>5. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Les mots de la leçon</l-fr><l-en>6. The words of the lesson</l-en></h2>
+  <div class="cartes" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#satellite"><l-fr>Mesurer la photosynthèse depuis l’espace</l-fr><l-en>Measuring photosynthesis from space</l-en></a></li><li><a href="#priestley"><l-fr>Une bougie sous une cloche</l-fr><l-en>A candle under a glass</l-en></a></li></ul>
+
+<section class="notes" id="satellite">
+  <h2><l-fr>Mesurer la photosynthèse depuis l’espace</l-fr><l-en>Measuring photosynthesis from space</l-en></h2>
+  <div class="fr"><p>Une feuille au soleil rend une petite partie de la lumière qu’elle absorbe sous forme d’une lueur rouge, invisible à l’œil nu : la fluorescence de la chlorophylle. Des satellites la mesurent. Les scientifiques peuvent ainsi suivre la photosynthèse des champs et des forêts, et voir une sécheresse avant même que les feuilles jaunissent.</p></div>
+  <div class="en"><p>A leaf in the sun gives back a small part of the light it absorbs as a red glow that the naked eye cannot see: chlorophyll fluorescence. Satellites measure it. Scientists can use this to follow the photosynthesis of fields and forests, and see a drought even before the leaves turn yellow.</p></div>
+</section>
+<section class="notes" id="priestley">
+  <h2><l-fr>Une bougie sous une cloche</l-fr><l-en>A candle under a glass</l-en></h2>
+  <div class="fr"><p>En 1771, Joseph Priestley laisse brûler une bougie sous une cloche de verre jusqu’à ce qu’elle s’éteigne. Il y place ensuite une branche de menthe. Quelques jours plus tard, une bougie peut y brûler de nouveau. La plante avait « réparé » l’air. En 1779, Jan Ingenhousz montre que cela n’arrive qu’à la lumière, et seulement avec les parties vertes.</p></div>
+  <div class="en"><p>In 1771, Joseph Priestley let a candle burn under a glass jar until it went out. He then placed a sprig of mint inside. A few days later, a candle could burn there again. The plant had “repaired” the air. In 1779, Jan Ingenhousz showed that this happens only in the light, and only with the green parts.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://secure-media.collegeboard.org/digitalServices/pdf/ap/bio-manual/Bio_Lab5-Photosynthesis.pdf">College Board, AP Biology Investigative Labs, Investigation 5: Photosynthesis</a></li><li><a href="https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis">OpenStax, Biology 2<sup>e</sup>, 8.1: Overview of Photosynthesis</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI4U : C1.2, C2.2, C2.3</l-fr><l-en>SBI4U curriculum (codes of the French document): C1.2, C2.2, C2.3</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="calvin.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Le cycle de Calvin</l-fr><l-en>The Calvin cycle</l-en></a>
+<a rel="next" href="c4cam.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Les plantes des pays chauds</l-fr><l-en>Plants of hot places</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biologie, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sbi4u/disques.html" data-title="Measuring photosynthesis | SBI4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Biochemistry</a>
+<a data-to="index.html#C">Metabolism</a>
+<a data-to="index.html#D">Homeostasis</a>
+<a data-to="index.html#E">Genetics</a>
+<a data-to="index.html#F">Populations</a>
+</nav>
+<a class="lang" data-to="../../sbi4u/disques.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biology, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+</template>
+</body>
+</html>

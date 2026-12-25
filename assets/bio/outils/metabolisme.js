@@ -119,3 +119,27 @@ Object.assign(OUTILS, {
   /* a thermometer: its bulb is at (x,y), h high. k = how high the red goes (0 to 1) */
   thermometre(x, y, h, k, al = 1) { if (al < .01) return; this.tube([[x, y], [x, y + h]], .42, '#eef3fb', al); this.tube([[x, y], [x, y + .3 + (h - .5) * k]], .18, '#e23a2e', al); this.ball('#e23a2e', x, y, .36, al); }
 });
+/* ---- leaf disks ---- */
+Object.assign(OUTILS, {
+  /* a desk lamp whose bulb is at (x,y), turned by a (0 = it shines down). on = 0 to 1, o.l = length of its beam */
+  lampe(x, y, z = 1, al = 1, on = 1, a = 0, o = {}) {
+    if (al < .01) return; this.tourne(x, y, a, () => { const p = (u, v) => [x + u * z, y + v * z], l = o.l || 4; if (on > .01) { this.ligne([p(-.7, 0), p(.7, 0), p(1.2 + l * .30, -l), p(-1.2 - l * .30, -l)], '#ffdf6b', 0, al * on * .26, { ferme: 1, plein: '#ffdf6b' }); this.pic('halo', x, y, 4.6 * z, al * on); }
+      this.ball_(p(0, -.02), .42 * z, melange('#d9dee8', '#fff3b0', on), al); this.ligne([p(-1.0, .02), p(-.42, 1.15), p(.42, 1.15), p(1.0, .02)], '#33415c', .05 * z, al, { ferme: 1, plein: '#44557a' }); this.ligne([p(-.62, .25), p(-.24, 1.0)], '#7f92bd', .10 * z, al); this.ball('#33415c', x, y + 1.25 * z, .22 * z, al); });
+  },
+  /* the inside of a leaf, w x h around (x,y). o.eau = 0 (air between the cells) to 1 (water), o.bulles = 0 to 1 */
+  tissu(x, y, w, h, al = 1, o = {}) {
+    if (al < .01) return; const X = u => x + u * w, Y = v => y + v * h, e = o.eau || 0, b = o.bulles || 0, cel = (u, v, cw, ch, n) => { this.plaque(X(u), Y(v), cw * w, ch * h, '#3f8f35', al, .5 * Math.min(cw * w, ch * h) * .8); this.plaque(X(u), Y(v), cw * w - .10, ch * h - .10, '#c9ecb4', al, .5 * Math.min(cw * w, ch * h) * .75); for (let i = 0; i < n; i++) { const a = i / n * 6.283 + u * 9; this.ball('#3fa335', X(u) + Math.cos(a) * cw * w * .30, Y(v) + Math.sin(a) * ch * h * .34, Math.min(.17, .045 * h), al); } };
+    this.plaque(x, y, w, h, melange('#fffdf6', '#a5d3f0', e), al, .1);
+    const G = [[-.36, -.09], [-.12, -.06], [.13, -.09], [.37, -.06], [-.25, -.235], [.0, -.225], [.26, -.235], [-.42, -.37], [-.13, -.375], [.13, -.38], [.42, -.37]]; if (b > .01) G.forEach(([u, v], i) => { const r = .052 * h * cl(b * 1.6 - hasard(i) * .6) * 1.35; this.ball_([X(u), Y(v)], r + .05, '#3f86c9', al); this.ball_([X(u), Y(v)], r, '#fff', al); });
+    for (let i = 0; i < 6; i++) { this.plaque(X(-.417 + i * .167), Y(.455), w * .163, h * .085, '#a9c98c', al, .1); this.plaque(X(-.417 + i * .167), Y(.455), w * .163 - .08, h * .085 - .08, '#eef7e2', al, .1); }
+    for (let i = 0; i < 7; i++) cel(-.43 + i * .143, .20, .125, .40, 7); for (const [u, v] of [[-.24, -.10], [.01, -.085], [.25, -.10], [-.40, -.23], [-.12, -.245], [.13, -.235], [.40, -.23], [-.27, -.365], [.0, -.385], [.28, -.37], [.48, -.10], [-.48, -.09]]) cel(u, v, .155, .105, 4);
+    for (let i = 0; i < 6; i++) if (i !== 3) { this.plaque(X(-.417 + i * .167), Y(-.47), w * .163, h * .06, '#a9c98c', al, .1); this.plaque(X(-.417 + i * .167), Y(-.47), w * .163 - .08, h * .06 - .08, '#eef7e2', al, .1); }
+  },
+  /* a glass with leaf disks. o.k(i) = 0 (bottom) to 1 (surface), o.gaz(i) = gas in the disk, o.n = how full, o.nb = how many disks, o.c = colour of the water */
+  verreDisques(x, y, w, h, al = 1, o = {}) {
+    if (al < .01) return; const n = o.n || .80, nb = o.nb || 10, s = y + .08 + h * n, l = w * .185; this.becher(x, y, w, h, al, { n, c: o.c || '#cfe8f8' }); this.ligne([[x - w / 2 + .1, s], [x + w / 2 - .1, s]], '#8fc3e6', .06, al);
+    for (let i = 0; i < nb; i++) { const u = i % 5, r = Math.floor(i / 5), k = cl(o.k ? o.k(i) : 0), g = o.gaz ? o.gaz(i) : k, dx = (u - 2) * l * 1.03 * (r ? .93 : 1) + (r ? l * .18 : 0), Y = L(y + .30 + r * l * .42 + (i % 2) * .05, s - .02 - r * l * .30, k); this.disque(x + dx + .10 * Math.sin(k * 9 + i) * (k > 0 && k < 1 ? 1 : 0), Y, l * .92, al, g, (hasard(i + 2) - .5) * .30 * (1 - k) + .25 * Math.sin(k * 7) * (k > 0 && k < 1 ? 1 : 0)); }
+  },
+  /* a round piece of leaf seen from above */
+  rondFeuille(x, y, r, al = 1) { if (al < .01) return; this.shade(x, y, r, al * .8); this.ball_([x, y], r, '#3f8f35', al); this.ball_([x, y], r * .93, '#66bd50', al); this.ligne([[x - r * .7, y - r * .3], [x + r * .7, y + r * .35]], '#a5dc8f', r * .09, al); this.ligne([[x - r * .1, y - r * .05], [x + r * .1, y - r * .65]], '#a5dc8f', r * .06, al); this.ligne([[x + r * .15, y + r * .08], [x - r * .05, y + r * .7]], '#a5dc8f', r * .06, al); }
+});
