@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les mécanismes de réaction | SCH4U</title>
+<meta name="description" content="Une équation donne le début et la fin. Entre les deux, les molécules avancent par petites étapes, et une seule fixe le rythme.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<meta property="og:title" content="Les mécanismes de réaction | SCH4U">
+<meta property="og:description" content="Une équation donne le début et la fin. Entre les deux, les molécules avancent par petites étapes, et une seule fixe le rythme.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sch4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/chi/mecanisme/lecon.js" defer></script>
+<script src="../assets/chi/mecanisme/voix.js" defer></script>
+<script src="../assets/chi/outils/molecules.js" defer></script>
+<script src="../assets/chi/outils/chimie.js" defer></script>
+<script src="../assets/chi/outils/thermo.js" defer></script>
+<script src="../assets/chi/mecanisme/film.js" defer></script>
+<script src="../assets/chi/mecanisme/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sch4u" data-lesson="mecanisme" data-media="../chi/mecanisme/" data-world="chimieD">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Organique</a>
+<a href="index.html#C">Structures</a>
+<a href="index.html#D">Énergie et vitesse</a>
+<a href="index.html#E">Équilibre</a>
+<a href="index.html#F">Électrochimie</a>
+</nav>
+<a class="lang" href="../en/sch4u/mecanisme.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Cinétique chimique et thermochimie</l-fr><l-en>Energy changes and rates of reaction</l-en></a></p>
+<h1><l-fr>Les mécanismes de réaction</l-fr><l-en>Reaction mechanisms</l-en></h1>
+<p class="intro"><l-fr>Une équation donne le début et la fin. Entre les deux, les molécules avancent par petites étapes, et une seule fixe le rythme.</l-fr><l-en>An equation gives the start and the end. In between, the molecules go through small steps, and only one sets the pace.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Les mécanismes de réaction" data-en="Animated lesson: Reaction mechanisms">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Les mécanismes de réaction</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Les mécanismes de réaction"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#verifier"><l-fr>Vérifier un mécanisme</l-fr><l-en>Checking a mechanism</l-en></a></li><li><a href="#pasconfondre"><l-fr>Intermédiaire et complexe activé</l-fr><l-en>Intermediate and activated complex</l-en></a></li><li><a href="#temps"><l-fr>Attention à l’étape lente</l-fr><l-en>Careful with the slow step</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer pourquoi une réaction se fait en plusieurs étapes</l-fr><l-en>explain why a reaction happens in several steps</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>suivre les atomes dans un mécanisme en deux étapes</l-fr><l-en>follow the atoms in a two-step mechanism</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>additionner les étapes et trouver l’intermédiaire</l-fr><l-en>add the steps and find the intermediate</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>expliquer le rôle de l’étape lente</l-fr><l-en>explain the role of the slow step</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>lire un diagramme d’énergie à deux sommets</l-fr><l-en>read an energy diagram with two peaks</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>relier un mécanisme à des mesures de vitesse</l-fr><l-en>link a mechanism to rate measurements</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>distinguer un catalyseur d’un intermédiaire</l-fr><l-en>tell a catalyst from an intermediate</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>L’étape élémentaire</l-fr><l-en>The elementary step</l-en></td><td><l-fr>Un mécanisme est la liste des étapes élémentaires d’une réaction.</l-fr><l-en>A mechanism is the list of the elementary steps of a reaction.</l-en></td><td><l-fr>L’équation globale ne montre pas ces étapes.</l-fr><l-en>The overall equation does not show these steps.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Première étape</l-fr><l-en>First step</l-en></td><td><l-fr>Étape 1 : NO<sub>2</sub> + NO<sub>2</sub> → NO<sub>3</sub> + NO</l-fr><l-en>Step 1: NO<sub>2</sub> + NO<sub>2</sub> → NO<sub>3</sub> + NO</l-en></td><td><l-fr>Cette étape est lente : son énergie d’activation est haute.</l-fr><l-en>This step is slow: its activation energy is high.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Deuxième étape</l-fr><l-en>Second step</l-en></td><td><l-fr>Étape 2 : NO<sub>3</sub> + CO → NO<sub>2</sub> + CO<sub>2</sub></l-fr><l-en>Step 2: NO<sub>3</sub> + CO → NO<sub>2</sub> + CO<sub>2</sub></l-en></td><td><l-fr>Bilan : NO<sub>2</sub> + CO → NO + CO<sub>2</sub></l-fr><l-en>Overall: NO<sub>2</sub> + CO → NO + CO<sub>2</sub></l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe08a">4</button></td><td><l-fr>L’étape lente fixe le rythme</l-fr><l-en>The slow step sets the pace</l-en></td><td><l-fr>On l’appelle l’étape déterminante.</l-fr><l-en>It is called the rate-determining step.</l-en></td><td><l-fr>Pour accélérer la réaction, il faut accélérer cette étape.</l-fr><l-en>To speed up the reaction, this step must be sped up.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe08a">5</button></td><td><l-fr>Deux barrières à franchir</l-fr><l-en>Two barriers to cross</l-en></td><td><l-fr>Autant de sommets que d’étapes.</l-fr><l-en>As many peaks as steps.</l-en></td><td><l-fr>ΔH ne dépend que du départ et de l’arrivée.</l-fr><l-en>ΔH depends only on the start and the end.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffe08a">6</button></td><td><l-fr>Les indices de l’expérience</l-fr><l-en>Clues from the experiment</l-en></td><td><l-fr>Un mécanisme est une hypothèse : il doit expliquer les vitesses mesurées.</l-fr><l-en>A mechanism is a hypothesis: it must explain the measured rates.</l-en></td><td><l-fr>Au-dessus de 225 °C, la réaction se fait plutôt en un seul choc.</l-fr><l-en>Above 225 °C, the reaction happens in a single collision instead.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#bff0d3">7</button></td><td><l-fr>Catalyseur ou intermédiaire?</l-fr><l-en>Catalyst or intermediate?</l-en></td><td><l-fr>Catalyseur : d’abord réactif, puis produit.</l-fr><l-en>Catalyst: first a reactant, then a product.</l-en></td><td><l-fr>Intermédiaire : d’abord produit, puis réactif.</l-fr><l-en>Intermediate: first a product, then a reactant.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="verifier">
+  <h2><l-fr>Vérifier un mécanisme</l-fr><l-en>Checking a mechanism</l-en></h2>
+  <div class="fr"><ol><li><b>Additionne les étapes.</b> Barre ce qui apparaît autant de fois à gauche qu’à droite. Tu dois retrouver l’équation globale.</li><li><b>Compte les particules de chaque étape.</b> Une ou deux, rarement trois.</li><li><b>Compare avec les vitesses mesurées.</b> Seules les espèces de l’étape lente, ou d’une étape qui la précède, changent la vitesse.</li></ol><p>Si les trois points sont vérifiés, le mécanisme est possible. Cela ne prouve pas qu’il est vrai : un autre peut expliquer les mêmes mesures.</p></div>
+  <div class="en"><ol><li><b>Add the steps.</b> Cross out what appears as many times on the left as on the right. You must find the overall equation.</li><li><b>Count the particles in each step.</b> One or two, rarely three.</li><li><b>Compare with the measured rates.</b> Only the species in the slow step, or in a step before it, change the rate.</li></ol><p>If all three points hold, the mechanism is possible. This does not prove that it is true: another one may explain the same measurements.</p></div>
+</section>
+<section class="notes" id="pasconfondre">
+  <h2><l-fr>Intermédiaire et complexe activé</l-fr><l-en>Intermediate and activated complex</l-en></h2>
+  <div class="fr"><ul><li><b>L’intermédiaire</b> est une vraie molécule, dans un creux du diagramme. On peut parfois la détecter, comme NO<sub>3</sub> ou ClO.</li><li><b>Le complexe activé</b> est au sommet. Ses liaisons sont à moitié cassées et à moitié formées, et il ne dure qu’un instant.</li></ul></div>
+  <div class="en"><ul><li><b>The intermediate</b> is a real molecule, in a dip of the diagram. It can sometimes be detected, like NO<sub>3</sub> or ClO.</li><li><b>The activated complex</b> is at the peak. Its bonds are half broken and half formed, and it lasts only an instant.</li></ul></div>
+</section>
+<section class="notes" id="temps">
+  <h2><l-fr>Attention à l’étape lente</l-fr><l-en>Careful with the slow step</l-en></h2>
+  <div class="fr"><p>L’étape lente n’est pas toujours la première. Si une étape rapide la précède, les réactifs de cette étape rapide comptent aussi dans la vitesse. Et si on chauffe, une autre étape, ou même un autre mécanisme, peut prendre le relais, comme pour NO<sub>2</sub> et CO au-dessus de 225 °C.</p></div>
+  <div class="en"><p>The slow step is not always the first one. If a fast step comes before it, the reactants of that fast step also count in the rate. And if we heat, another step, or even another mechanism, can take over, as for NO<sub>2</sub> and CO above 225 °C.</p></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. A devient I, puis I devient P</l-fr><l-en>1. A becomes I, then I becomes P</l-en></a></li><li><a href="#ex2"><l-fr>2. Qui joue quel rôle?</l-fr><l-en>2. Who plays which role?</l-en></a></li><li><a href="#ex3"><l-fr>3. Le diagramme à deux sommets</l-fr><l-en>3. The diagram with two peaks</l-en></a></li><li><a href="#ex4"><l-fr>4. Combien de particules?</l-fr><l-en>4. How many particles?</l-en></a></li><li><a href="#ex5"><l-fr>5. Le vocabulaire</l-fr><l-en>5. Vocabulary</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. A devient I, puis I devient P</l-fr><l-en>1. A becomes I, then I becomes P</l-en></h2>
+  <p><l-fr>Règle la vitesse des deux étapes, puis regarde combien d’intermédiaire I s’accumule.</l-fr><l-en>Set the speed of the two steps, then see how much of the intermediate I builds up.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Qui joue quel rôle?</l-fr><l-en>2. Who plays which role?</l-en></h2>
+  <p><l-fr>Donne un rôle à chaque espèce, puis vérifie.</l-fr><l-en>Give each species a role, then check.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Le diagramme à deux sommets</l-fr><l-en>3. The diagram with two peaks</l-en></h2>
+  <p><l-fr>Choisis le nom du numéro allumé.</l-fr><l-en>Choose the name of the lit number.</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Combien de particules?</l-fr><l-en>4. How many particles?</l-en></h2>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Le vocabulaire</l-fr><l-en>5. Vocabulary</l-en></h2>
+  <div class="cartes" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#jets"><l-fr>Observer un seul choc</l-fr><l-en>Watching a single collision</l-en></a></li><li><a href="#trois"><l-fr>Quelques rencontres à trois</l-fr><l-en>A few meetings of three</l-en></a></li></ul>
+
+<section class="notes" id="jets">
+  <h2><l-fr>Observer un seul choc</l-fr><l-en>Watching a single collision</l-en></h2>
+  <div class="fr"><p>Dans un flacon, des milliards de chocs se mélangent. Dudley Herschbach et Yuan T. Lee ont trouvé comment en étudier un à la fois : ils croisent deux jets très fins de molécules dans le vide, puis ils mesurent où partent les produits et à quelle vitesse. On voit ainsi une étape élémentaire, seule. Ils ont reçu le prix Nobel de chimie en 1986, avec John Polanyi, de l’Université de Toronto.</p></div>
+  <div class="en"><p>In a flask, billions of collisions mix together. Dudley Herschbach and Yuan T. Lee found out how to study one at a time: they cross two very fine beams of molecules in a vacuum, then measure where the products go and how fast. This shows a single elementary step on its own. They received the Nobel Prize in Chemistry in 1986, with John Polanyi, of the University of Toronto.</p></div>
+</section>
+<section class="notes" id="trois">
+  <h2><l-fr>Quelques rencontres à trois</l-fr><l-en>A few meetings of three</l-en></h2>
+  <div class="fr"><p>Il existe quand même des étapes à trois particules. OpenStax cite 2 NO + O<sub>2</sub> → 2 NO<sub>2</sub> et 2 NO + Cl<sub>2</sub> → 2 NOCl. Leur vitesse mesurée est compatible avec un choc à trois. Elle l’est aussi avec un autre mécanisme : deux molécules se lient d’abord pour un instant, puis une troisième arrive. Les mesures de vitesse seules ne permettent pas de choisir.</p></div>
+  <div class="en"><p>Steps with three particles do exist. OpenStax gives 2 NO + O<sub>2</sub> → 2 NO<sub>2</sub> and 2 NO + Cl<sub>2</sub> → 2 NOCl. Their measured rate fits a collision of three. It also fits another mechanism: two molecules first stick together for an instant, then a third one arrives. Rate measurements alone cannot decide.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/chemistry-2e/pages/12-6-reaction-mechanisms">OpenStax, Chemistry 2<sup>e</sup>, 12.6 Reaction Mechanisms</a></li><li><a href="https://openstax.org/books/chemistry-2e/pages/12-7-catalysis">OpenStax, Chemistry 2<sup>e</sup>, 12.7 Catalysis</a></li><li><a href="https://www.nobelprize.org/prizes/chemistry/1986/press-release/">Prix Nobel de chimie 1986</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH4U : D1.7</l-fr><l-en>SCH4U curriculum (codes of the French document): D1.7</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="catalyseur.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les catalyseurs</l-fr><l-en>Catalysts</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chimie, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sch4u/mecanisme.html" data-title="Reaction mechanisms | SCH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Organic</a>
+<a data-to="index.html#C">Structure</a>
+<a data-to="index.html#D">Energy and rates</a>
+<a data-to="index.html#E">Equilibrium</a>
+<a data-to="index.html#F">Electrochemistry</a>
+</nav>
+<a class="lang" data-to="../../sch4u/mecanisme.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chemistry, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+</template>
+</body>
+</html>
