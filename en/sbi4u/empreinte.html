@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many Earths? | SBI4U</title>
+<meta name="description" content="What our way of life asks of the Earth, and how a species comes back.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<meta property="og:title" content="How many Earths? | SBI4U">
+<meta property="og:description" content="What our way of life asks of the Earth, and how a species comes back.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sbi4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/bio/empreinte/lecon.js" defer></script>
+<script src="../../assets/bio/empreinte/voix.js" defer></script>
+<script src="../../assets/bio/outils/populations.js" defer></script>
+<script src="../../assets/bio/empreinte/film.js" defer></script>
+<script src="../../assets/bio/empreinte/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sbi4u" data-lesson="empreinte" data-world="voletF">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Biochemistry</a>
+<a href="index.html#C">Metabolic processes</a>
+<a href="index.html#D">Homeostasis</a>
+<a href="index.html#E">Molecular genetics</a>
+<a href="index.html#F">Population dynamics</a>
+</nav>
+<a class="lang" href="../../sbi4u/empreinte.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#F"><l-fr>Populations et écosystèmes</l-fr><l-en>Population dynamics</l-en></a></p>
+<h1><l-fr>Combien de Terres?</l-fr><l-en>How many Earths?</l-en></h1>
+<p class="intro"><l-fr>Ce que notre façon de vivre demande à la Terre, et comment une espèce revient.</l-fr><l-en>What our way of life asks of the Earth, and how a species comes back.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Combien de Terres?" data-en="Animated lesson: How many Earths?">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Combien de Terres?</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Combien de Terres?"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#moyens"><l-fr>Quatre façons de protéger une espèce</l-fr><l-en>Four ways to protect a species</l-en></a></li><li><a href="#recolte"><l-fr>La plus grande récolte qui peut durer</l-fr><l-en>The largest harvest that can last</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>définir l’empreinte écologique et la comparer à la part que la Terre offre</l-fr><l-en>define the ecological footprint and compare it with the share the Earth offers</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>expliquer le jour du dépassement</l-fr><l-en>explain Earth Overshoot Day</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>relier la surpêche à la croissance d’une population</l-fr><l-en>link overfishing to the growth of a population</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>expliquer la bioamplification du DDT</l-fr><l-en>explain the biomagnification of DDT</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>décrire un programme de rétablissement et un programme de surveillance</l-fr><l-en>describe a recovery program and a monitoring program</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>L’empreinte écologique</l-fr><l-en>The ecological footprint</l-en></td><td><l-fr>Empreinte = surface qu’il faut pour produire ce qu’on utilise et absorber le CO<sub>2</sub>.</l-fr><l-en>Footprint = area needed to produce what we use and to absorb the CO<sub>2</sub>.</l-en></td><td><l-fr>Comparer l’empreinte d’une personne à la part que la Terre peut lui offrir.</l-fr><l-en>Compare a person’s footprint with the share the Earth can offer.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Une Terre ne suffit pas</l-fr><l-en>One Earth is not enough</l-en></td><td><l-fr>Dépasser, c’est utiliser plus en un an que la Terre ne renouvelle en un an.</l-fr><l-en>Overshoot means using more in one year than the Earth renews in one year.</l-en></td><td><l-fr>Expliquer comment on peut utiliser 1,7 Terre alors qu’il n’y en a qu’une.</l-fr><l-en>Explain how we can use 1.7 Earths when there is only one.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffc9c2">3</button></td><td><l-fr>La morue de Terre-Neuve</l-fr><l-en>The cod of Newfoundland</l-en></td><td><l-fr>Une récolte peut durer seulement si elle reste plus petite que la croissance de la population.</l-fr><l-en>A harvest can last only if it stays smaller than the growth of the population.</l-en></td><td><l-fr>Relier la surpêche au modèle logistique.</l-fr><l-en>Link overfishing to the logistic model.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffc9c2">4</button></td><td><l-fr>Le DDT remonte la chaîne</l-fr><l-en>DDT climbs the chain</l-en></td><td><l-fr>L’énergie diminue à chaque étage, mais un poison durable s’y concentre.</l-fr><l-en>Energy decreases at each level, but a lasting poison becomes concentrated.</l-en></td><td><l-fr>Expliquer pourquoi le prédateur du haut est le plus touché.</l-fr><l-en>Explain why the top predator is hit hardest.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#c9eccb">5</button></td><td><l-fr>Le retour du pygargue</l-fr><l-en>The bald eagle returns</l-en></td><td><l-fr>Enlever la cause, protéger le milieu, puis aider les naissances.</l-fr><l-en>Remove the cause, protect the habitat, then help reproduction.</l-en></td><td><l-fr>Nommer les étapes d’un programme de rétablissement.</l-fr><l-en>Name the steps of a recovery program.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9eccb">6</button></td><td><l-fr>Protéger et compter</l-fr><l-en>Protecting and counting</l-en></td><td><l-fr>Une aire protégée garde le milieu. Un programme de surveillance montre si ça marche.</l-fr><l-en>A protected area keeps the habitat. A monitoring program shows whether it works.</l-en></td><td><l-fr>Dire à quoi sert un programme de surveillance.</l-fr><l-en>Say what a monitoring program is for.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9eccb">7</button></td><td><l-fr>Trois leviers</l-fr><l-en>Three levers</l-en></td><td><l-fr>Effet = nombre de personnes × consommation × technologie.</l-fr><l-en>Effect = number of people × consumption × technology.</l-en></td><td><l-fr>Expliquer comment la technologie peut augmenter ou réduire notre effet.</l-fr><l-en>Explain how technology can increase or reduce our effect.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="moyens">
+  <h2><l-fr>Quatre façons de protéger une espèce</l-fr><l-en>Four ways to protect a species</l-en></h2>
+  <div class="fr"><div class="defile"><table class="compare"><thead><tr><th>Moyen</th><th>Ce qu’il fait</th><th>Exemple</th></tr></thead><tbody><tr><td><b>Aire protégée</b></td><td>garde le milieu et les ressources</td><td>un parc national, une réserve marine</td></tr><tr><td><b>Loi ou quota</b></td><td>enlève la cause du déclin</td><td>le retrait du DDT, la fermeture de la pêche à la morue</td></tr><tr><td><b>Élevage et réintroduction</b></td><td>ajoute des individus</td><td>le faucon pèlerin, la grue blanche</td></tr><tr><td><b>Surveillance</b></td><td>montre si la population monte ou descend</td><td>le recensement des oiseaux de Noël</td></tr></tbody></table></div><p>Ces moyens vont ensemble. Libérer des faucons ne servait à rien tant que le DDT restait dans leurs proies.</p></div>
+  <div class="en"><div class="defile"><table class="compare"><thead><tr><th>Method</th><th>What it does</th><th>Example</th></tr></thead><tbody><tr><td><b>Protected area</b></td><td>keeps the habitat and the resources</td><td>a national park, a marine reserve</td></tr><tr><td><b>Law or quota</b></td><td>removes the cause of the decline</td><td>phasing out DDT, closing the cod fishery</td></tr><tr><td><b>Breeding and release</b></td><td>adds individuals</td><td>peregrine falcon, whooping crane</td></tr><tr><td><b>Monitoring</b></td><td>shows whether the population is rising or falling</td><td>the Christmas Bird Count</td></tr></tbody></table></div><p>These methods work together. Releasing falcons was useless as long as DDT stayed in their prey.</p></div>
+</section>
+<section class="notes" id="recolte">
+  <h2><l-fr>La plus grande récolte qui peut durer</l-fr><l-en>The largest harvest that can last</l-en></h2>
+  <div class="fr"><p>Une population logistique grandit le plus vite quand elle est à la moitié de K. C’est là qu’on peut récolter le plus, année après année.</p><p class="formule">récolte maximale durable = r × K ÷ 4</p><p>Avec r = 0,2 par an et K = 1 000 000 tonnes, on obtient 0,2 × 1 000 000 ÷ 4 = 50 000 tonnes par an. En pratique, on reste sous ce nombre : K et r sont mal connus, et une mauvaise année suffit à faire chuter la population.</p></div>
+  <div class="en"><p>A logistic population grows fastest when it is at half of K. That is where the most can be harvested, year after year.</p><p class="formule">maximum sustainable yield = r × K ÷ 4</p><p>With r = 0.2 per year and K = 1,000,000 tonnes, this gives 0.2 × 1,000,000 ÷ 4 = 50,000 tonnes a year. In practice, catches are kept below this number: K and r are not well known, and one bad year is enough to make the population crash.</p></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Pêche sans vider la mer</l-fr><l-en>1. Fish without emptying the sea</l-en></a></li><li><a href="#ex2"><l-fr>2. Change une vie</l-fr><l-en>2. Change a way of life</l-en></a></li><li><a href="#ex3"><l-fr>3. À toi de calculer</l-fr><l-en>3. Your turn to calculate</l-en></a></li><li><a href="#ex4"><l-fr>4. À toi d’expliquer</l-fr><l-en>4. Your turn to explain</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Pêche sans vider la mer</l-fr><l-en>1. Fish without emptying the sea</l-en></h2>
+  <p><l-fr>La mer peut porter 1 000 000 de tonnes de morues, et r vaut 0,2 par an. Choisis la pêche de chaque année. Peux-tu pêcher pendant 60 ans? Qui en pêche le plus au total?</l-fr><l-en>The sea can hold 1,000,000 tonnes of cod, and r is 0.2 per year. Choose the catch for each year. Can you fish for 60 years? Who catches the most in total?</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Change une vie</l-fr><l-en>2. Change a way of life</l-en></h2>
+  <p><l-fr>Les nombres de départ sont une moyenne pour l’Ontario (2015, en hectares par personne). Règle chaque partie. Laquelle change le plus le nombre de Terres?</l-fr><l-en>The starting numbers are an average for Ontario (2015, in hectares per person). Adjust each part. Which one changes the number of Earths the most?</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. À toi de calculer</l-fr><l-en>3. Your turn to calculate</l-en></h2>
+  <div class="calcul" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. À toi d’expliquer</l-fr><l-en>4. Your turn to explain</l-en></h2>
+  <div class="ecrit" data-exercice="3"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<section class="notes" id="critique">
+  <h2><l-fr>L’empreinte écologique est-elle une bonne mesure?</l-fr><l-en>Is the ecological footprint a good measure?</l-en></h2>
+  <div class="fr"><p>Un seul nombre est facile à retenir : 1,7 Terre. Mais des scientifiques l’ont critiqué. En 2013, une équipe a montré que tout le dépassement vient de la forêt qu’il faudrait pour absorber le CO<sub>2</sub>. Le résultat dépend donc beaucoup de la quantité de CO<sub>2</sub> qu’on suppose absorbée par un hectare de forêt.</p><p>L’empreinte ne compte pas non plus l’érosion des sols, l’eau souterraine qu’on vide, les espèces qui disparaissent ou les poisons comme le DDT. Elle peut donc cacher des problèmes.</p><p>Les auteurs de la mesure ont répondu que leurs nombres sont plutôt trop petits, justement parce qu’ils laissent de côté les sols abîmés et la surpêche, et que le CO<sub>2</sub> s’accumule bel et bien dans l’air. En science, avant d’utiliser un nombre, demande toujours : qu’est-ce qu’il compte, et qu’est-ce qu’il laisse de côté?</p></div>
+  <div class="en"><p>A single number is easy to remember: 1.7 Earths. But scientists have criticized it. In 2013, a team showed that all of the overshoot comes from the forest that would be needed to absorb the CO<sub>2</sub>. So the result depends a lot on how much CO<sub>2</sub> one hectare of forest is assumed to absorb.</p><p>The footprint also leaves out soil erosion, groundwater being emptied, species disappearing, and poisons such as DDT. So it can hide problems.</p><p>The authors of the measure answered that their numbers are, if anything, too small, precisely because they leave out damaged soils and overfishing, and that CO<sub>2</sub> really is building up in the air. In science, before using a number, always ask: what does it count, and what does it leave out?</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.yorku.ca/yfile/2026/04/29/global-consumption-exceeds-earths-limits-york-researchers-find/">Université York, l’empreinte écologique du Canada, 2026 (en anglais)</a></li><li><a href="https://footprint.info.yorku.ca/files/2021/11/OntarioEFBreport_20211119.pdf?x61824">Université York, l’empreinte écologique de l’Ontario, 2021 (en anglais)</a></li><li><a href="https://overshoot.footprintnetwork.org/newsroom/country-overshoot-days/">Global Footprint Network, jours du dépassement par pays (en anglais)</a></li><li><a href="https://thecanadianencyclopedia.ca/en/article/le-moratoire-sur-la-morue-de-1992">L’Encyclopédie canadienne, le moratoire sur la morue de 1992</a></li><li><a href="https://web.stanford.edu/group/stanfordbirds/text/essays/DDT_and_Birds">Université Stanford, « DDT and Birds » (en anglais)</a></li><li><a href="https://www.canada.ca/fr/environnement-changement-climatique/services/gestion-substances-toxiques/liste-loi-canadienne-protection-environnement/dichlorodiphenyltrichloroethane.html">Gouvernement du Canada, le DDT</a></li><li><a href="https://ontarionature.org/bald-eagles-in-ontario-blog/">Ontario Nature, le pygargue à tête blanche en Ontario (en anglais)</a></li><li><a href="https://toronto.ctvnews.ca/the-bald-eagle-is-no-longer-an-at-risk-species-in-ontario-1.6403611">CTV News, le pygargue n’est plus en péril en Ontario, 2023 (en anglais)</a></li><li><a href="https://www.canada.ca/content/dam/eccc/documents/pdf/cesindicators/canada-conserved-areas/2026/conserved-areas-2026.pdf">Environnement Canada, aires conservées, 2026 (en anglais)</a></li><li><a href="https://amp.cbc.ca/lite/story/1.7069878">CBC, le recensement des oiseaux de Noël (en anglais)</a></li><li><a href="https://www.audubon.org/content/history-christmas-bird-count">Audubon, histoire du recensement des oiseaux de Noël (en anglais)</a></li><li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3818165/">PLOS Biology, une critique de l’empreinte écologique, 2013 (en anglais)</a></li><li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3818166/">PLOS Biology, la réponse des auteurs de la mesure, 2013 (en anglais)</a></li><li><a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/"><l-fr>NASA, « Blue Marble » : la surface de la Terre (domaine public)</l-fr><l-en>NASA, “Blue Marble”: the surface of the Earth (public domain)</l-en></a></li><li><a href="https://www.inaturalist.org/photos/66342483"><l-fr>Photo de Aleksandr Novikov (Gadus morhua, CC BY 4.0), détourée, iNaturalist</l-fr><l-en>Photo by Aleksandr Novikov (Gadus morhua, CC BY 4.0), cut out, iNaturalist</l-en></a></li><li><a href="https://www.inaturalist.org/photos/404610087"><l-fr>Photo de Julien Savoie (Gadus morhua, CC BY 4.0), détourée, iNaturalist</l-fr><l-en>Photo by Julien Savoie (Gadus morhua, CC BY 4.0), cut out, iNaturalist</l-en></a></li><li><a href="https://www.inaturalist.org/"><l-fr>Autres photos, dans le domaine public (CC0), iNaturalist : Gordon Shepherd, Jason Leduc, Jeff Davis, jeffcherry, Joshua Smith, joy4birds, Paulo Caseirito, Stephen Matthews</l-fr><l-en>Other photos, public domain (CC0), iNaturalist: Gordon Shepherd, Jason Leduc, Jeff Davis, jeffcherry, Joshua Smith, joy4birds, Paulo Caseirito, Stephen Matthews</l-en></a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI4U : F1.4, F3.1, F3.2</l-fr><l-en>SBI4U curriculum (codes of the French document): F1.4, F3.1, F3.2</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="humains.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Huit milliards</l-fr><l-en>Eight billion</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biology, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sbi4u/empreinte.html" data-title="Combien de Terres? | SBI4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Biochimie cellulaire</a>
+<a data-to="index.html#C">Processus métaboliques</a>
+<a data-to="index.html#D">Homéostasie</a>
+<a data-to="index.html#E">Génétique moléculaire</a>
+<a data-to="index.html#F">Populations et écosystèmes</a>
+</nav>
+<a class="lang" data-to="../en/sbi4u/empreinte.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biologie, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+</template>
+</body>
+</html>
