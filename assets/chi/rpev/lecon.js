@@ -128,6 +128,7 @@ const LECON = {
   ],
   sources: [
     ['OpenStax, Chemistry 2e, 7.6 Molecular Structure and Polarity', 'https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity'],
+    ['LibreTexts, Stereoisomerism and Smell', 'https://chem.libretexts.org/Ancillary_Materials/Exemplars_and_Case_Studies/Exemplars/Foods/Stereoisomerism_and_Smell'],
     ['McMaster University, Professor Ron Gillespie (1924–2021)', 'https://chemistry.mcmaster.ca/professor-ron-gillespie-1924-2021/']
   ],
   dire: { fr: {}, en: {} }
