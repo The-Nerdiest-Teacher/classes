@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicting if a reaction is spontaneous | SCH4U</title>
+<meta name="description" content="Will this metal react with this solution? Can we keep this liquid in this tank? The table of potentials answers before we even touch a beaker.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<meta property="og:title" content="Predicting if a reaction is spontaneous | SCH4U">
+<meta property="og:description" content="Will this metal react with this solution? Can we keep this liquid in this tank? The table of potentials answers before we even touch a beaker.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sch4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/chi/spontane/lecon.js" defer></script>
+<script src="../../assets/chi/spontane/voix.js" defer></script>
+<script src="../../assets/chi/outils/molecules.js" defer></script>
+<script src="../../assets/chi/outils/chimie.js" defer></script>
+<script src="../../assets/chi/outils/electrochimie.js" defer></script>
+<script src="../../assets/chi/spontane/film.js" defer></script>
+<script src="../../assets/chi/spontane/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sch4u" data-lesson="spontane" data-media="../chi/spontane/" data-world="chimieF">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Organic</a>
+<a href="index.html#C">Structure</a>
+<a href="index.html#D">Energy and rates</a>
+<a href="index.html#E">Equilibrium</a>
+<a href="index.html#F">Electrochemistry</a>
+</nav>
+<a class="lang" href="../../sch4u/spontane.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#F"><l-fr>Électrochimie</l-fr><l-en>Electrochemistry</l-en></a></p>
+<h1><l-fr>Prévoir si une réaction est spontanée</l-fr><l-en>Predicting if a reaction is spontaneous</l-en></h1>
+<p class="intro"><l-fr>Ce métal va-t-il réagir avec cette solution? Peut-on garder ce liquide dans ce réservoir? La table des potentiels répond avant même de toucher à un bécher.</l-fr><l-en>Will this metal react with this solution? Can we keep this liquid in this tank? The table of potentials answers before we even touch a beaker.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Prévoir si une réaction est spontanée" data-en="Animated lesson: Predicting if a reaction is spontaneous">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Prévoir si une réaction est spontanée</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Prévoir si une réaction est spontanée"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#methode"><l-fr>La méthode, étape par étape</l-fr><l-en>The method, step by step</l-en></a></li><li><a href="#nitrique"><l-fr>Pourquoi l’acide nitrique attaque le cuivre</l-fr><l-en>Why nitric acid attacks copper</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>utiliser le signe de E° pour prévoir une réaction</l-fr><l-en>use the sign of E° to predict a reaction</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>lire la réponse directement dans la table</l-fr><l-en>read the answer directly in the table</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>écrire les demi-réactions et l’équation nette, puis calculer E°</l-fr><l-en>write the half-reactions and the net equation, then calculate E°</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>choisir un réservoir qui résiste à une solution</l-fr><l-en>choose a tank that resists a solution</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>prévoir quel ion réagit en premier dans un mélange</l-fr><l-en>predict which ion reacts first in a mixture</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>distinguer spontanée et rapide</l-fr><l-en>tell apart spontaneous and fast</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Le signe de E° décide</l-fr><l-en>The sign of E° decides</l-en></td><td><l-fr>E° positif : spontanée. E° négatif : non spontanée.</l-fr><l-en>Positive E°: spontaneous. Negative E°: not spontaneous.</l-en></td><td><l-fr>Une réaction spontanée se fait sans apport d’énergie.</l-fr><l-en>A spontaneous reaction happens without any energy input.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>La règle de la diagonale</l-fr><l-en>The diagonal rule</l-en></td><td><l-fr>Oxydant plus haut que le réducteur : la réaction est spontanée.</l-fr><l-en>Oxidizing agent higher than the reducing agent: the reaction is spontaneous.</l-en></td><td><l-fr>Cette règle suppose une table où E° diminue vers le bas.</l-fr><l-en>This rule assumes a table where E° decreases going down.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffd9b8">3</button></td><td><l-fr>Du cuivre dans des ions Ag<sup>+</sup></l-fr><l-en>Copper in Ag<sup>+</sup> ions</l-en></td><td><l-fr>Cu + 2 Ag<sup>+</sup> → Cu<sup>2+</sup> + 2 Ag, E° = +0,46 V</l-fr><l-en>Cu + 2 Ag<sup>+</sup> → Cu<sup>2+</sup> + 2 Ag, E° = +0.46 V</l-en></td><td><l-fr>Demi-réactions, équation nette, E°, conclusion : toujours dans cet ordre.</l-fr><l-en>Half-reactions, net equation, E°, conclusion: always in this order.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffd9b8">4</button></td><td><l-fr>Un métal dans un acide</l-fr><l-en>A metal in an acid</l-en></td><td><l-fr>Un métal sous H<sub>2</sub> dans la table réagit avec H<sup>+</sup>.</l-fr><l-en>A metal below H<sub>2</sub> in the table reacts with H<sup>+</sup>.</l-en></td><td><l-fr>Zn, Fe, Mg et Al réagissent. Cu, Ag et Au résistent.</l-fr><l-en>Zn, Fe, Mg and Al react. Cu, Ag and Au resist.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffd9b8">5</button></td><td><l-fr>Quel réservoir choisir?</l-fr><l-en>Which tank should we choose?</l-en></td><td><l-fr>Un bon réservoir donne un E° négatif avec tout ce qu’il contient.</l-fr><l-en>A good tank gives a negative E° with everything it contains.</l-en></td><td><l-fr>Son métal doit être plus haut dans la table que les ions de la solution.</l-fr><l-en>Its metal must be higher in the table than the ions of the solution.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Quand plusieurs ions sont présents</l-fr><l-en>When several ions are present</l-en></td><td><l-fr>L’oxydant le plus fort réagit d’abord, avec le réducteur le plus fort.</l-fr><l-en>The strongest oxidizing agent reacts first, with the strongest reducing agent.</l-en></td><td><l-fr>C’est la réaction qui a le plus grand E°.</l-fr><l-en>It is the reaction with the largest E°.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Spontanée ne veut pas dire rapide</l-fr><l-en>Spontaneous does not mean fast</l-en></td><td><l-fr>E° parle de la direction, pas de la vitesse.</l-fr><l-en>E° is about direction, not speed.</l-en></td><td><l-fr>Il suppose aussi des conditions standards. Loin de ces conditions, une petite valeur peut changer de signe.</l-fr><l-en>It also assumes standard conditions. Far from them, a small value can change sign.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>La méthode, étape par étape</l-fr><l-en>The method, step by step</l-en></h2>
+  <div class="fr"><ol><li>Fais la liste de toutes les espèces présentes : ions, métaux, H<sup>+</sup> dans un acide, et l’eau.</li><li>Trouve dans la table l’oxydant le plus haut et le réducteur le plus bas.</li><li>Écris la réduction de l’oxydant et l’oxydation du réducteur.</li><li>Égalise les électrons et additionne.</li><li>Calcule E° = E° de la réduction moins E° de l’espèce oxydée, avec les deux valeurs de la table.</li><li>Conclus : positif, spontanée; négatif, non spontanée.</li></ol></div>
+  <div class="en"><ol><li>List all the species present: ions, metals, H<sup>+</sup> in an acid, and water.</li><li>In the table, find the highest oxidizing agent and the lowest reducing agent.</li><li>Write the reduction of the oxidizing agent and the oxidation of the reducing agent.</li><li>Balance the electrons and add.</li><li>Calculate E° = E° of the reduction minus E° of the oxidized species, with both values from the table.</li><li>Conclude: positive, spontaneous; negative, not spontaneous.</li></ol></div>
+</section>
+<section class="notes" id="nitrique">
+  <h2><l-fr>Pourquoi l’acide nitrique attaque le cuivre</l-fr><l-en>Why nitric acid attacks copper</l-en></h2>
+  <div class="fr"><p>Le cuivre résiste à l’acide chlorhydrique, mais pas à l’acide nitrique. Dans celui-ci, un oxydant plus fort que H<sup>+</sup> est présent : l’ion nitrate, NO<sub>3</sub><sup>−</sup>. Son potentiel (+0,96 V pour donner NO en milieu acide) est plus élevé que celui du cuivre. E° vaut donc 0,96 − 0,34 = +0,62 V. Il faut toujours vérifier <b>toutes</b> les espèces présentes, pas seulement H<sup>+</sup>.</p></div>
+  <div class="en"><p>Copper resists hydrochloric acid, but not nitric acid. Nitric acid contains an oxidizing agent stronger than H<sup>+</sup>: the nitrate ion, NO<sub>3</sub><sup>−</sup>. Its potential (+0.96 V to give NO in acid) is higher than that of copper. So E° is 0.96 − 0.34 = +0.62 V. Always check <b>all</b> the species present, not only H<sup>+</sup>.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Choisir un réducteur dans la colonne des oxydants.</b> Un ion Zn<sup>2+</sup> ne peut pas perdre d’électrons ici : seul le zinc métallique est un réducteur.</li><li><b>Oublier l’inversion de la table.</b> Certains manuels rangent les potentiels en ordre croissant. La diagonale se lit alors dans l’autre sens. Le calcul de E°, lui, marche toujours.</li><li><b>Confondre spontanée et rapide.</b> Le fer rouille spontanément, mais il lui faut des années.</li></ul></div>
+  <div class="en"><ul><li><b>Picking a reducing agent from the column of oxidizing agents.</b> A Zn<sup>2+</sup> ion cannot lose electrons here: only zinc metal is a reducing agent.</li><li><b>Forgetting that some tables are upside down.</b> Some textbooks list potentials in increasing order. The diagonal is then read the other way. Calculating E° always works.</li><li><b>Confusing spontaneous and fast.</b> Iron rusts spontaneously, but it takes years.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Quel réservoir?</l-fr><l-en>1. Which tank?</l-en></a></li><li><a href="#ex2"><l-fr>2. Spontanée ou non?</l-fr><l-en>2. Spontaneous or not?</l-en></a></li><li><a href="#ex3"><l-fr>3. L’équation nette</l-fr><l-en>3. The net equation</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule E°</l-fr><l-en>4. Calculate E°</l-en></a></li><li><a href="#ex5"><l-fr>5. Résous dans le bon ordre</l-fr><l-en>5. Solve in the right order</l-en></a></li><li><a href="#ex6"><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Quel réservoir?</l-fr><l-en>1. Which tank?</l-en></h2>
+  <p><l-fr>Choisis un liquide et un métal. Fais ta prédiction, puis laisse passer le temps.</l-fr><l-en>Choose a liquid and a metal. Make your prediction, then let time pass.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Spontanée ou non?</l-fr><l-en>2. Spontaneous or not?</l-en></h2>
+  <p><l-fr>Compare les places dans la table des potentiels.</l-fr><l-en>Compare the places in the table of potentials.</l-en></p>
+  <div class="trier" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. L’équation nette</l-fr><l-en>3. The net equation</l-en></h2>
+  <p><l-fr>Égalise les électrons pour trouver les coefficients.</l-fr><l-en>Balance the electrons to find the coefficients.</l-en></p>
+  <div class="equation" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule E°</l-fr><l-en>4. Calculate E°</l-en></h2>
+  <p><l-fr>Toutes ces réactions sont spontanées.</l-fr><l-en>All these reactions are spontaneous.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Résous dans le bon ordre</l-fr><l-en>5. Solve in the right order</l-en></h2>
+  <p><l-fr>On te demande si le nickel réagit avec Ag<sup>+</sup>. Remets les étapes en ordre.</l-fr><l-en>You are asked whether nickel reacts with Ag<sup>+</sup>. Put the steps in order.</l-en></p>
+  <div class="ordre" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#cementation"><l-fr>Récupérer du cuivre avec de la ferraille</l-fr><l-en>Recovering copper with scrap iron</l-en></a></li><li><a href="#gibbs"><l-fr>Le lien avec l’énergie</l-fr><l-en>The link with energy</l-en></a></li></ul>
+
+<section class="notes" id="cementation">
+  <h2><l-fr>Récupérer du cuivre avec de la ferraille</l-fr><l-en>Recovering copper with scrap iron</l-en></h2>
+  <div class="fr"><p>La réaction qui perce notre réservoir peut aussi rendre service. Dans une mine de cuivre, de l’eau acide coule parfois sur des roches pauvres en minerai et en ressort chargée d’ions Cu<sup>2+</sup>. Si on la fait passer sur de la ferraille, le fer se dissout et le cuivre se dépose. Ce procédé s’appelle la <b>cémentation</b>. E° vaut +0,79 V : aucune électricité n’est nécessaire.</p></div>
+  <div class="en"><p>The reaction that breaks through our tank can also be useful. In a copper mine, acidic water sometimes runs over low-grade rock and comes out loaded with Cu<sup>2+</sup> ions. If it is passed over scrap iron, the iron dissolves and copper is deposited. This process is called <b>cementation</b>. E° is +0.79 V: no electricity is needed.</p></div>
+</section>
+<section class="notes" id="gibbs">
+  <h2><l-fr>Le lien avec l’énergie</l-fr><l-en>The link with energy</l-en></h2>
+  <div class="fr"><p>À l’université, tu verras une grandeur appelée énergie libre, notée ΔG. Une réaction est spontanée quand ΔG est négatif. Les deux idées disent la même chose, car ΔG° = −nFE°, où n est le nombre de moles d’électrons et F la constante de Faraday, environ 96 485 C/mol. Pour la pile zinc-cuivre, ΔG° = −2 × 96 485 × 1,10, soit environ −212 kJ pour une mole de zinc. C’est l’énergie maximale que la pile peut fournir en travail électrique.</p></div>
+  <div class="en"><p>At university, you will meet a quantity called free energy, written ΔG. A reaction is spontaneous when ΔG is negative. Both ideas say the same thing, because ΔG° = −nFE°, where n is the number of moles of electrons and F is the Faraday constant, about 96 485 C/mol. For the zinc-copper cell, ΔG° = −2 × 96 485 × 1.10, or about −212 kJ for one mole of zinc. That is the most energy the cell can supply as electrical work.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials">OpenStax, Chemistry 2e, 17.3 Electrode and Cell Potentials</a></li><li><a href="https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium">OpenStax, Chemistry 2e, 17.4 Potential, Free Energy, and Equilibrium</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH4U : F2.4, F2.5, F1.3</l-fr><l-en>SCH4U curriculum (codes of the French document): F2.4, F2.5, F1.3</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="potentiels.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les potentiels standards</l-fr><l-en>Standard potentials</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chemistry, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sch4u/spontane.html" data-title="Prévoir si une réaction est spontanée | SCH4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Organique</a>
+<a data-to="index.html#C">Structures</a>
+<a data-to="index.html#D">Énergie et vitesse</a>
+<a data-to="index.html#E">Équilibre</a>
+<a data-to="index.html#F">Électrochimie</a>
+</nav>
+<a class="lang" data-to="../en/sch4u/spontane.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chimie, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+</template>
+</body>
+</html>

@@ -1,0 +1,19 @@
+const ACTIVITES = {
+  /* a liquid, a metal, a prediction, then time passes */
+  reservoir(root) {
+    root.innerHTML = ''; const _ = (fr, en) => LG === 'en' ? en : fr, c = el('canvas'), dit = el('p', 'effet'), z = el('div'), zb = el('div', 'rang'); dit.setAttribute('role', 'status'); c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Simulation');
+    const LIQ = [['CuSO₄', 'Cu²⁺', El.SOL.Cu, '#2f86e0', 'Cu'], ['AgNO₃', 'Ag⁺', '#d9e2ef', '#8a93a8', 'Ag'], ['NiSO₄', 'Ni²⁺', El.SOL.Ni, '#2f9b6b', 'Ni'], ['ZnSO₄', 'Zn²⁺', El.SOL.Zn, '#7486a8', 'Zn'], ['HCl', 'H⁺', '#dbe6f3', '#e2574c', '']], MET = [['Mg', 'Mg²⁺'], ['Zn', 'Zn²⁺'], ['Fe', 'Fe²⁺'], ['Ni', 'Ni²⁺'], ['Cu', 'Cu²⁺'], ['Ag', 'Ag⁺']], COUL = { Mg: '#7f93b4', Zn: '#7486a8', Fe: '#5d9440', Ni: '#2f9b6b', Cu: '#2f86e0', Ag: '#8a93a8' };
+    let k = 0, avis = null; const neuf = () => { k = 0; avis = null; voir(); };
+    const rangee = (fr, en, N, v) => { const r = el('div', 'reglages'), b = el('b'); b.innerHTML = bi(fr, en); r.append(b); z.append(r); return Ch.choix(r, N, v, neuf); };
+    const L_ = rangee('Liquide :', 'Liquid:', LIQ.map(l => [l[0], l[0]]), 1), M = rangee('Réservoir :', 'Tank:', MET.map(m => [m[0], m[0]]), 4);
+    const juge = a => { avis = a; k = 0; voir(); }; zb.append(bouton('clair', bi('Il va tenir', 'It will hold'), () => juge(false)), bouton('clair', bi('Il va être rongé', 'It will be eaten away'), () => juge(true)));
+    const E = () => El.pot(LIQ[L_.v][1]) - El.pot(MET[M.v][1]), att = () => E() > .005;
+    Ch.anime(c, 18, 8.6, (d, t, dt) => { const v = d.v, l = LIQ[L_.v], m = MET[M.v], r = att() && avis !== null ? k : 0; if (avis !== null && k < 1) { const p = k; k = Math.min(1, k + dt / 5); if (k >= 1 && p < 1) voir(); }
+      const W = v ? 9.4 : 10.4, H = v ? 5.6 : 5.9, y = v ? -3.6 : -3.2, h = l[1] === 'H⁺'; El.cuve(0, y, W, H, { m: m[0], e: .7, c: melange(l[2], m[0] === 'Cu' ? '#8fc3f4' : m[0] === 'Fe' ? '#bfd9ab' : m[0] === 'Ni' ? '#a9dcc2' : '#dbe5f1', r * .85), niveau: .8, ronge: r, depot: h ? 0 : r, cd: l[4] || 'Cu', fuite: seg(r, .85, 1), t, dans: S => { for (let i = 0; i < 7; i++) { const b = Ch.errer(i + 3, t, .28), f = r > .15 + i * .11; if (f && h && i % 2) continue; Ch.ion(f ? m[1] : l[1], (i - 3) * W * .115 + b[0], y + H * (.28 + .32 * hasard(i + 2)) + b[1], v ? .42 : .46, 1, f ? COUL[m[0]] : l[3]); } if (h && r > 0) for (let i = 0; i < 26; i++) { const f = mod(t * .5 + hasard(i), 1); Ch.bulle(L(-W / 2 + .9, W / 2 - .9, hasard(i + 9)), L(y + .8, S, f), .05 + .08 * hasard(i + 3), bump(f, -.02, 1.02) * cl(3 - 3 * r + .4)); } } });
+      d.big(l[0], 0, y + H + .55, v ? .7 : .7, 1, { note: false }); }, [11, 9.6]);
+    root.append(c, z, zb, dit);
+    function voir() { const l = LIQ[L_.v], m = MET[M.v], e = E(), f = x => El.volts(x), p = x => (f(x)[0] === '−' ? '(' + f(x) + ')' : f(x).replace('+', '')), calc = 'E° = ' + f(El.pot(l[1])).replace('+', '') + ' − ' + p(El.pot(m[1])) + ' = ' + (Math.abs(e) < .005 ? '0' : f(e)) + ' V.', v = s => s.replace(/\./g, ',').replace(/V,$/, 'V.'), u = s => s.replace(/(\d),(\d)/g, '$1.$2');
+      dit.innerHTML = avis === null ? bi('Fais ta prédiction : que va devenir la paroi en ' + m[0] + '?', 'Make your prediction: what will happen to the ' + m[0] + ' wall?') : k < 1 ? bi('Le temps passe…', 'Time passes…') : Math.abs(e) < .005 ? bi('Il tient. Un métal ne réagit pas avec ses propres ions.' + (avis ? '' : ' Tu l’avais prévu.'), 'It holds. A metal does not react with its own ions.' + (avis ? '' : ' You predicted it.')) : bi((avis === att() ? 'C’est ce que tu avais prévu. ' : 'Ce n’est pas ce que tu avais prévu. ') + v(calc) + (att() ? ' Le métal est oxydé : la paroi se perce.' : ' Aucune réaction : le réservoir tient.'), (avis === att() ? 'Just as you predicted. ' : 'Not what you predicted. ') + u(calc) + (att() ? ' The metal is oxidized: the wall breaks through.' : ' No reaction: the tank holds.')); }
+    voir(); quandLangue(voir);
+  }
+};
