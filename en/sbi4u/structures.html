@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protein structure | SBI4U</title>
+<meta name="description" content="A protein is a chain that folds by itself. Its shape decides its job. If it loses that shape, it is no longer of any use.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<meta property="og:title" content="Protein structure | SBI4U">
+<meta property="og:description" content="A protein is a chain that folds by itself. Its shape decides its job. If it loses that shape, it is no longer of any use.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sbi4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/bio/structures/lecon.js" defer></script>
+<script src="../../assets/bio/structures/voix.js" defer></script>
+<script src="../../assets/bio/outils/biochimie.js" defer></script>
+<script src="../../assets/bio/structures/film.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sbi4u" data-lesson="structures" data-world="voletB">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Biochemistry</a>
+<a href="index.html#C">Metabolic processes</a>
+<a href="index.html#D">Homeostasis</a>
+<a href="index.html#E">Molecular genetics</a>
+<a href="index.html#F">Population dynamics</a>
+</nav>
+<a class="lang" href="../../sbi4u/structures.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Biochimie cellulaire</l-fr><l-en>Biochemistry</l-en></a></p>
+<h1><l-fr>La structure des protéines</l-fr><l-en>Protein structure</l-en></h1>
+<p class="intro"><l-fr>Une protéine est une chaîne qui se plie toute seule. Sa forme décide de son travail. Si elle la perd, elle ne sert plus à rien.</l-fr><l-en>A protein is a chain that folds by itself. Its shape decides its job. If it loses that shape, it is no longer of any use.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : La structure des protéines" data-en="Animated lesson: Protein structure">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">La structure des protéines</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="La structure des protéines"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#niveaux"><l-fr>Les quatre niveaux</l-fr><l-en>The four levels</l-en></a></li><li><a href="#lateral"><l-fr>Lire une chaîne latérale</l-fr><l-en>Reading a side chain</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>nommer les parties d’un acide aminé</l-fr><l-en>name the parts of an amino acid</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>décrire la formation d’une liaison peptidique</l-fr><l-en>describe how a peptide bond forms</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>distinguer l’hélice alpha et le feuillet bêta</l-fr><l-en>tell the alpha helix from the beta sheet</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>expliquer pourquoi une protéine se plie dans l’eau</l-fr><l-en>explain why a protein folds in water</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>décrire la structure quaternaire de l’hémoglobine</l-fr><l-en>describe the quaternary structure of hemoglobin</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>expliquer ce que la dénaturation change et ne change pas</l-fr><l-en>explain what denaturation changes and does not change</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffe6b8">1</button></td><td><l-fr>L’acide aminé</l-fr><l-en>The amino acid</l-en></td><td><l-fr>Vingt chaînes latérales, vingt caractères.</l-fr><l-en>Twenty side chains, twenty personalities.</l-en></td><td><l-fr>Avec 20 morceaux, ton corps fait des milliers de protéines.</l-fr><l-en>With 20 pieces, your body makes thousands of proteins.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffe6b8">2</button></td><td><l-fr>La structure primaire</l-fr><l-en>Primary structure</l-en></td><td><l-fr>Une liaison peptidique, une molécule d’eau.</l-fr><l-en>One peptide bond, one water molecule.</l-en></td><td><l-fr>L’insuline a 51 acides aminés, toujours dans le même ordre.</l-fr><l-en>Insulin has 51 amino acids, always in the same order.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>La structure secondaire</l-fr><l-en>Secondary structure</l-en></td><td><l-fr>Des liaisons hydrogène entre les parties du squelette.</l-fr><l-en>Hydrogen bonds between parts of the backbone.</l-en></td><td><l-fr>Un cheveu mouillé s’étire : ses hélices se déroulent.</l-fr><l-en>Wet hair stretches: its helices uncoil.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>La structure tertiaire</l-fr><l-en>Tertiary structure</l-en></td><td><l-fr>Au centre, ce qui fuit l’eau. Dehors, ce qui l’aime.</l-fr><l-en>In the centre, what avoids water. Outside, what likes it.</l-en></td><td><l-fr>Personne ne plie la protéine : elle trouve sa forme.</l-fr><l-en>Nobody folds the protein: it finds its shape.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#cfe0ff">5</button></td><td><l-fr>La structure quaternaire</l-fr><l-en>Quaternary structure</l-en></td><td><l-fr>Quatre chaînes, quatre dioxygènes.</l-fr><l-en>Four chains, four oxygen molecules.</l-en></td><td><l-fr>Dans le poumon, l’hémoglobine se remplit en un instant.</l-fr><l-en>In the lung, hemoglobin fills up in an instant.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffd0ca">6</button></td><td><l-fr>Perdre sa forme</l-fr><l-en>Losing its shape</l-en></td><td><l-fr>La forme part, la chaîne reste.</l-fr><l-en>The shape goes, the chain stays.</l-en></td><td><l-fr>L’acide et le sel peuvent faire la même chose.</l-fr><l-en>Acid and salt can do the same thing.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ffd0ca">7</button></td><td><l-fr>Un seul acide aminé</l-fr><l-en>A single amino acid</l-en></td><td><l-fr>Une seule valine de plus, et les molécules se collent.</l-fr><l-en>A single extra valine, and the molecules stick together.</l-en></td><td><l-fr>Les globules déformés bloquent les petits vaisseaux.</l-fr><l-en>The misshapen cells block small blood vessels.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="niveaux">
+  <h2><l-fr>Les quatre niveaux</l-fr><l-en>The four levels</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>Structure</th><th>Ce que c’est</th><th>Ce qui la tient</th></tr></thead><tbody><tr><th>Primaire</th><td>l’ordre des acides aminés</td><td>liaisons peptidiques, fortes</td></tr><tr><th>Secondaire</th><td>hélices alpha et feuillets bêta</td><td>liaisons hydrogène entre C=O et N–H du squelette</td></tr><tr><th>Tertiaire</th><td>la forme complète d’une chaîne</td><td>attractions entre les chaînes latérales, ponts disulfure</td></tr><tr><th>Quaternaire</th><td>plusieurs chaînes assemblées</td><td>les mêmes attractions, entre chaînes différentes</td></tr></tbody></table></div></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>Structure</th><th>What it is</th><th>What holds it</th></tr></thead><tbody><tr><th>Primary</th><td>the order of the amino acids</td><td>peptide bonds, strong</td></tr><tr><th>Secondary</th><td>alpha helices and beta sheets</td><td>hydrogen bonds between C=O and N–H of the backbone</td></tr><tr><th>Tertiary</th><td>the complete shape of one chain</td><td>attractions between side chains, disulfide bridges</td></tr><tr><th>Quaternary</th><td>several chains assembled</td><td>the same attractions, between different chains</td></tr></tbody></table></div></div>
+</section>
+<section class="notes" id="lateral">
+  <h2><l-fr>Lire une chaîne latérale</l-fr><l-en>Reading a side chain</l-en></h2>
+  <div class="fr"><ol><li>Que des C et des H, ou presque : elle fuit l’eau. Exemples : valine, leucine.</li><li>Un OH ou un C=O : elle est polaire et aime l’eau. Exemple : sérine.</li><li>Un COO<sup>−</sup> ou un NH<sub>3</sub><sup>+</sup> : elle est chargée et aime beaucoup l’eau. Exemples : acide glutamique, lysine.</li><li>Un SH : c’est la cystéine. Deux cystéines forment un pont disulfure.</li></ol></div>
+  <div class="en"><ol><li>Only C and H, or nearly: it avoids water. Examples: valine, leucine.</li><li>An OH or a C=O: it is polar and likes water. Example: serine.</li><li>A COO<sup>−</sup> or an NH<sub>3</sub><sup>+</sup>: it is charged and likes water a lot. Examples: glutamic acid, lysine.</li><li>An SH: this is cysteine. Two cysteines form a disulfide bridge.</li></ol></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Dénaturer n’est pas digérer.</b> La chaleur déplie la chaîne. Une enzyme de la digestion la coupe en morceaux.</li><li><b>Une protéine n’est pas « tuée ».</b> Ce n’est pas un être vivant. Elle perd sa forme.</li><li><b>Les liaisons hydrogène de l’hélice ne viennent pas des chaînes R.</b> Elles viennent du squelette.</li><li><b>Toutes les protéines n’ont pas de structure quaternaire.</b> Beaucoup n’ont qu’une chaîne.</li></ul></div>
+  <div class="en"><ul><li><b>Denaturing is not digesting.</b> Heat unfolds the chain. A digestive enzyme cuts it into pieces.</li><li><b>A protein is not “killed”.</b> It is not a living thing. It loses its shape.</li><li><b>The hydrogen bonds of the helix do not come from the R chains.</b> They come from the backbone.</li><li><b>Not all proteins have a quaternary structure.</b> Many have only one chain.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Les parties d’un acide aminé</l-fr><l-en>1. The parts of an amino acid</l-en></a></li><li><a href="#ex2"><l-fr>2. Quel niveau?</l-fr><l-en>2. Which level?</l-en></a></li><li><a href="#ex3"><l-fr>3. Au centre ou dehors?</l-fr><l-en>3. In the centre or outside?</l-en></a></li><li><a href="#ex4"><l-fr>4. Des chiffres</l-fr><l-en>4. Some numbers</l-en></a></li><li><a href="#ex5"><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></a></li><li><a href="#ex6"><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Les parties d’un acide aminé</l-fr><l-en>1. The parts of an amino acid</l-en></h2>
+  <p><l-fr>Place chaque nom sur la molécule.</l-fr><l-en>Place each name on the molecule.</l-en></p>
+  <div class="nommer" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Quel niveau?</l-fr><l-en>2. Which level?</l-en></h2>
+  <p><l-fr>Associe chaque description à une structure.</l-fr><l-en>Match each description with a structure.</l-en></p>
+  <div class="trier" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Au centre ou dehors?</l-fr><l-en>3. In the centre or outside?</l-en></h2>
+  <p><l-fr>La protéine est dans le cytoplasme. Où ira chaque chaîne latérale?</l-fr><l-en>The protein is in the cytoplasm. Where will each side chain go?</l-en></p>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Des chiffres</l-fr><l-en>4. Some numbers</l-en></h2>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#prion"><l-fr>Une forme contagieuse</l-fr><l-en>A contagious shape</l-en></a></li><li><a href="#predire"><l-fr>Deviner la forme à partir de l’ordre</l-fr><l-en>Guessing the shape from the order</l-en></a></li></ul>
+
+<section class="notes" id="prion">
+  <h2><l-fr>Une forme contagieuse</l-fr><l-en>A contagious shape</l-en></h2>
+  <div class="fr"><p>Un prion est une protéine mal pliée. Quand elle touche une protéine normale de la même sorte, elle la force à prendre la mauvaise forme, qui en force une autre, et ainsi de suite. La maladie de la vache folle se transmet ainsi, sans virus ni bactérie. L’ordre des acides aminés est le même : seule la forme change.</p></div>
+  <div class="en"><p>A prion is a misfolded protein. When it touches a normal protein of the same kind, it forces it into the wrong shape, which forces another, and so on. Mad cow disease spreads this way, without any virus or bacterium. The order of the amino acids is the same: only the shape changes.</p></div>
+</section>
+<section class="notes" id="predire">
+  <h2><l-fr>Deviner la forme à partir de l’ordre</l-fr><l-en>Guessing the shape from the order</l-en></h2>
+  <div class="fr"><p>Pendant cinquante ans, trouver la forme d’une protéine demandait des mois de laboratoire. En 2020, le programme AlphaFold a appris à la prédire à partir de l’ordre des acides aminés, en quelques minutes. Demis Hassabis et John Jumper ont partagé le prix Nobel de chimie de 2024 avec David Baker, qui, lui, invente des protéines qui n’existent pas dans la nature.</p></div>
+  <div class="en"><p>For fifty years, finding the shape of a protein took months of laboratory work. In 2020, the program AlphaFold learned to predict it from the order of the amino acids, in a few minutes. Demis Hassabis and John Jumper shared the 2024 Nobel Prize in Chemistry with David Baker, who invents proteins that do not exist in nature.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/biology-2e/pages/3-4-proteins">OpenStax, Biology 2e, 3.4 Proteins</a></li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK26830/">Alberts, Molecular Biology of the Cell, The Shape and Structure of Proteins</a></li><li><a href="https://www.nobelprize.org/prizes/chemistry/2024/press-release/">The Nobel Prize, Chemistry 2024</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI4U : B1.1, B1.3, B2.2, B2.5</l-fr><l-en>SBI4U curriculum (codes of the French document): B1.1, B1.3, B2.2, B2.5</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="lipides.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les lipides</l-fr><l-en>Lipids</l-en></a>
+<a rel="next" href="enzymes.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Les enzymes</l-fr><l-en>Enzymes</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biology, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sbi4u/structures.html" data-title="La structure des protéines | SBI4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Biochimie cellulaire</a>
+<a data-to="index.html#C">Processus métaboliques</a>
+<a data-to="index.html#D">Homéostasie</a>
+<a data-to="index.html#E">Génétique moléculaire</a>
+<a data-to="index.html#F">Populations et écosystèmes</a>
+</nav>
+<a class="lang" data-to="../en/sbi4u/structures.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biologie, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+</template>
+</body>
+</html>

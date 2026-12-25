@@ -125,7 +125,8 @@ const LECON = {
   ],
   sources: [
     ['OpenStax, Biology 2e, 3.3 Lipids', 'https://openstax.org/books/biology-2e/pages/3-3-lipids'],
-    ['OpenStax, Biology 2e, 5.1 Components and Structure', 'https://openstax.org/books/biology-2e/pages/5-1-components-and-structure']
+    ['OpenStax, Biology 2e, 5.1 Components and Structure', 'https://openstax.org/books/biology-2e/pages/5-1-components-and-structure'],
+    ['Health Canada, Ban on Trans Fats, 2018', 'https://www.canada.ca/en/health-canada/news/2018/09/canadian-ban-on-trans-fats-comes-into-force-today.html']
   ],
   dire: { fr: { 'lipides': 'lippides', 'phospholipide': 'fosfolippide', 'phospholipides': 'fosfolippides', 'ester': 'estère' }, en: {  } }
 };
