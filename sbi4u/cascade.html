@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un seul changement | SBI4U</title>
+<meta name="description" content="On enlève une espèce, ou on en ajoute une. Toute la communauté change.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<meta property="og:title" content="Un seul changement | SBI4U">
+<meta property="og:description" content="On enlève une espèce, ou on en ajoute une. Toute la communauté change.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sbi4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/bio/cascade/lecon.js" defer></script>
+<script src="../assets/bio/cascade/voix.js" defer></script>
+<script src="../assets/bio/outils/populations.js" defer></script>
+<script src="../assets/bio/cascade/film.js" defer></script>
+<script src="../assets/bio/cascade/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sbi4u" data-lesson="cascade" data-world="voletF">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Biochimie cellulaire</a>
+<a href="index.html#C">Processus métaboliques</a>
+<a href="index.html#D">Homéostasie</a>
+<a href="index.html#E">Génétique moléculaire</a>
+<a href="index.html#F">Populations et écosystèmes</a>
+</nav>
+<a class="lang" href="../en/sbi4u/cascade.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#F"><l-fr>Populations et écosystèmes</l-fr><l-en>Population dynamics</l-en></a></p>
+<h1><l-fr>Un seul changement</l-fr><l-en>One single change</l-en></h1>
+<p class="intro"><l-fr>On enlève une espèce, ou on en ajoute une. Toute la communauté change.</l-fr><l-en>Remove one species, or add one. The whole community changes.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Un seul changement" data-en="Animated lesson: One single change">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Un seul changement</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Un seul changement"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#trois"><l-fr>Clé, fondatrice, envahissante</l-fr><l-en>Keystone, foundation, invasive</l-en></a></li><li><a href="#gestes"><l-fr>Ce que tu peux faire</l-fr><l-en>What you can do</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>définir une espèce clé et donner un exemple</l-fr><l-en>define a keystone species and give an example</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>suivre une cascade trophique, étage par étage</l-fr><l-en>follow a trophic cascade, level by level</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>distinguer un effet direct d’un effet indirect</l-fr><l-en>tell a direct effect from an indirect one</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>expliquer l’effet d’une espèce envahissante des Grands Lacs</l-fr><l-en>explain the effect of an invasive species of the Great Lakes</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>prévoir ce qui arrive quand une population change</l-fr><l-en>predict what happens when one population changes</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#c9eccb">1</button></td><td><l-fr>L’étoile de mer de Paine</l-fr><l-en>Paine’s sea star</l-en></td><td><l-fr>Une espèce clé a un effet beaucoup plus grand que son nombre.</l-fr><l-en>A keystone species has an effect much greater than its numbers.</l-en></td><td><l-fr>Reconnaître une espèce clé à ce qui arrive quand on l’enlève.</l-fr><l-en>Recognize a keystone species by what happens when it is removed.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#c9eccb">2</button></td><td><l-fr>Loutre, oursin, varech</l-fr><l-en>Otter, urchin, kelp</l-en></td><td><l-fr>L’effet change de sens à chaque étage : plus, moins, plus.</l-fr><l-en>The effect changes direction at each level: more, fewer, more.</l-en></td><td><l-fr>Suivre un changement le long d’une chaîne.</l-fr><l-en>Follow a change along a chain.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#c9eccb">3</button></td><td><l-fr>Sans loutres</l-fr><l-en>Without otters</l-en></td><td><l-fr>Un effet indirect passe par une autre espèce.</l-fr><l-en>An indirect effect passes through another species.</l-en></td><td><l-fr>Distinguer un effet direct d’un effet indirect.</l-fr><l-en>Tell a direct effect from an indirect one.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe0a8">4</button></td><td><l-fr>Le retour des loutres</l-fr><l-en>The otters return</l-en></td><td><l-fr>Ramener une espèce clé peut ramener tout un écosystème.</l-fr><l-en>Bringing back a keystone species can bring back a whole ecosystem.</l-en></td><td><l-fr>Peser les gains et les pertes d’une réintroduction.</l-fr><l-en>Weigh the gains and losses of a reintroduction.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffc9c2">5</button></td><td><l-fr>La lamproie marine</l-fr><l-en>The sea lamprey</l-en></td><td><l-fr>Une espèce envahissante arrive sans ses prédateurs, face à des proies sans défense contre elle.</l-fr><l-en>An invasive species arrives without its predators, facing prey with no defence against it.</l-en></td><td><l-fr>Expliquer pourquoi l’envahisseur se multiplie si vite.</l-fr><l-en>Explain why the invader multiplies so fast.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffc9c2">6</button></td><td><l-fr>La moule zébrée</l-fr><l-en>The zebra mussel</l-en></td><td><l-fr>Une eau claire n’est pas toujours une eau en santé : elle peut manquer de plancton.</l-fr><l-en>Clear water is not always healthy water: it may lack plankton.</l-en></td><td><l-fr>Suivre l’effet d’un envahisseur sur la lumière, le plancton et les poissons.</l-fr><l-en>Follow the effect of an invader on light, plankton and fish.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ffc9c2">7</button></td><td><l-fr>Le gobie arrive</l-fr><l-en>The goby arrives</l-en></td><td><l-fr>Chaque nouvelle espèce change le réseau pour toutes les autres.</l-fr><l-en>Each new species changes the web for all the others.</l-en></td><td><l-fr>Prévoir l’effet d’un changement avec les flèches du réseau.</l-fr><l-en>Predict the effect of a change with the arrows of the web.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="trois">
+  <h2><l-fr>Clé, fondatrice, envahissante</l-fr><l-en>Keystone, foundation, invasive</l-en></h2>
+  <div class="fr"><div class="defile"><table class="compare"><thead><tr><th></th><th>Ce que c’est</th><th>Exemple</th></tr></thead><tbody><tr><td><b>Espèce clé</b></td><td>peu nombreuse, mais tout change sans elle</td><td>étoile de mer, loutre de mer</td></tr><tr><td><b>Espèce ingénieure</b></td><td>elle construit le milieu des autres</td><td>castor et son étang</td></tr><tr><td><b>Espèce dominante</b></td><td>elle change tout parce qu’elle est très nombreuse</td><td>varech, érable à sucre</td></tr><tr><td><b>Espèce envahissante</b></td><td>elle vient d’ailleurs, se multiplie et cause des dégâts</td><td>lamproie marine, moule zébrée</td></tr></tbody></table></div><p>Une espèce exotique n’est pas toujours envahissante. La plupart des plantes d’un jardin viennent d’ailleurs, et ne s’échappent jamais.</p></div>
+  <div class="en"><div class="defile"><table class="compare"><thead><tr><th></th><th>What it is</th><th>Example</th></tr></thead><tbody><tr><td><b>Keystone species</b></td><td>not numerous, but everything changes without it</td><td>sea star, sea otter</td></tr><tr><td><b>Ecosystem engineer</b></td><td>it builds the habitat of the others</td><td>beaver and its pond</td></tr><tr><td><b>Dominant species</b></td><td>it changes everything because it is very numerous</td><td>kelp, sugar maple</td></tr><tr><td><b>Invasive species</b></td><td>it comes from elsewhere, multiplies and causes damage</td><td>sea lamprey, zebra mussel</td></tr></tbody></table></div><p>An exotic species is not always invasive. Most garden plants come from elsewhere, and never escape.</p></div>
+</section>
+<section class="notes" id="gestes">
+  <h2><l-fr>Ce que tu peux faire</l-fr><l-en>What you can do</l-en></h2>
+  <div class="fr"><ul><li>Vider, laver et sécher ton bateau, ton canot et tes bottes avant de changer de lac.</li><li>Ne jamais vider un aquarium ou un seau d’appâts dans un cours d’eau.</li><li>Signaler une espèce que tu ne connais pas, avec une photo, sur iNaturalist ou sur EDDMapS.</li><li>Acheter ton bois de chauffage là où tu vas le brûler.</li></ul></div>
+  <div class="en"><ul><li>Drain, clean and dry your boat, canoe and boots before changing lakes.</li><li>Never empty an aquarium or a bait bucket into a stream or lake.</li><li>Report a species you do not know, with a photo, on iNaturalist or EDDMapS.</li><li>Buy firewood where you are going to burn it.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Change une population</l-fr><l-en>1. Change one population</l-en></a></li><li><a href="#ex2"><l-fr>2. Remets la cascade dans l’ordre</l-fr><l-en>2. Put the cascade in order</l-en></a></li><li><a href="#ex3"><l-fr>3. À toi de calculer</l-fr><l-en>3. Your turn to calculate</l-en></a></li><li><a href="#ex4"><l-fr>4. À toi d’expliquer</l-fr><l-en>4. Your turn to explain</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Change une population</l-fr><l-en>1. Change one population</l-en></h2>
+  <p><l-fr>Choisis un réseau, puis une espèce qui augmente ou diminue. Prévois la suite avant de regarder.</l-fr><l-en>Choose a web, then a species that goes up or down. Predict what comes next before you look.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Remets la cascade dans l’ordre</l-fr><l-en>2. Put the cascade in order</l-en></h2>
+  <div class="ordre" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. À toi de calculer</l-fr><l-en>3. Your turn to calculate</l-en></h2>
+  <div class="calcul" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. À toi d’expliquer</l-fr><l-en>4. Your turn to explain</l-en></h2>
+  <div class="ecrit" data-exercice="3"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<section class="notes" id="yellowstone">
+  <h2><l-fr>Les loups de Yellowstone : une histoire plus compliquée</l-fr><l-en>The wolves of Yellowstone: a more complicated story</l-en></h2>
+  <div class="fr"><p>En 1995, on a ramené des loups dans le parc de Yellowstone. On raconte souvent qu’ils ont mangé des wapitis, que les saules ont repoussé et que les castors sont revenus. C’est une belle cascade trophique.</p><p>Les scientifiques ne sont pas tous d’accord. Une étude de 20 ans, publiée en 2024, montre que beaucoup de saules sont restés petits. Les castors étaient partis depuis longtemps, et sans leurs barrages, le sol était devenu trop sec. D’autres équipes trouvent que des trembles repoussent bien. Ramener une espèce clé peut donc aider, mais ne répare pas toujours tout.</p></div>
+  <div class="en"><p>In 1995, wolves were brought back to Yellowstone National Park. The story often told is that they ate elk, that the willows grew back and that the beavers returned. It is a beautiful trophic cascade.</p><p>Scientists do not all agree. A 20-year study published in 2024 shows that many willows stayed short. The beavers had been gone for a long time, and without their dams, the soil had become too dry. Other teams find that aspens are growing back well. So bringing back a keystone species can help, but does not always repair everything.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.scientificamerican.com/article/the-man-whose-dynasty-changed-ecology/">Scientific American, « The Man Whose Dynasty Changed Ecology » : Robert Paine (en anglais)</a></li><li><a href="https://parks.canada.ca/nature/science/autochtones-indigenous/loutre-otter">Parcs Canada, la loutre de mer (en anglais)</a></li><li><a href="https://www.cbc.ca/news/technology/sea-otter-study-1.5608282">CBC, « Sea otters » : gains et pertes du retour des loutres, 2020 (en anglais)</a></li><li><a href="https://dfo-mpo.gc.ca/species-especes/publications/ais-eae/lamprey-lamproie/index-eng.html">Pêches et Océans Canada, la lamproie marine (en anglais)</a></li><li><a href="https://fws.gov/story/all-about-invasive-sea-lamprey">U.S. Fish and Wildlife Service, « All about invasive sea lamprey » (en anglais)</a></li><li><a href="https://www.iisd.org/ela/blog/this-is-what-zebra-mussels-do-to-a-lake/">IISD Région des lacs expérimentaux, ce que fait la moule zébrée (en anglais)</a></li><li><a href="https://pubs.usgs.gov/publication/70028010">USGS, le gobie dans le centre du lac Érié (résumé en anglais)</a></li><li><a href="https://www.denvergazette.com/2024/02/16/did-wolves-restore-habitat-csu-study-says-maybe-not-e7b62170-cd17-11ee-ab7c-634cec9b786d/">Denver Gazette, les loups et les saules de Yellowstone, 2024 (en anglais)</a></li><li><a href="https://www.inaturalist.org/photos/321543223"><l-fr>Photo de portioid (Radianthus magnifica, CC BY 4.0), détourée, iNaturalist</l-fr><l-en>Photo by portioid (Radianthus magnifica, CC BY 4.0), cut out, iNaturalist</l-en></a></li><li><a href="https://www.inaturalist.org/photos/389505093"><l-fr>Photo de Nancy Tognan (Petromyzon marinus, CC BY 4.0), détourée, iNaturalist</l-fr><l-en>Photo by Nancy Tognan (Petromyzon marinus, CC BY 4.0), cut out, iNaturalist</l-en></a></li><li><a href="https://www.inaturalist.org/"><l-fr>Autres photos, dans le domaine public (CC0), iNaturalist : Al Kordesch, Allan Harris, Ben Keen, Braden J. Judson, Chris Spain, Dan Horowitz, Diego Blanco, Gordon Shepherd, Joshua Smith, Joshua Zupan, Laura Holloway, wilderbombyx, Zoltán Stekkelpak</l-fr><l-en>Other photos, public domain (CC0), iNaturalist: Al Kordesch, Allan Harris, Ben Keen, Braden J. Judson, Chris Spain, Dan Horowitz, Diego Blanco, Gordon Shepherd, Joshua Smith, Joshua Zupan, Laura Holloway, wilderbombyx, Zoltán Stekkelpak</l-en></a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI4U : F1.1, F2.3, F2.4, F3.2</l-fr><l-en>SBI4U curriculum (codes of the French document): F1.1, F2.3, F2.4, F3.2</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="pyramide.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Dix pour cent</l-fr><l-en>Ten percent</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biologie, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sbi4u/cascade.html" data-title="One single change | SBI4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Biochemistry</a>
+<a data-to="index.html#C">Metabolic processes</a>
+<a data-to="index.html#D">Homeostasis</a>
+<a data-to="index.html#E">Molecular genetics</a>
+<a data-to="index.html#F">Population dynamics</a>
+</nav>
+<a class="lang" data-to="../../sbi4u/cascade.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biology, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+</template>
+</body>
+</html>
