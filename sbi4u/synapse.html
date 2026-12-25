@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La synapse | SBI4U</title>
+<meta name="description" content="Deux neurones ne se touchent pas. Pour passer de l’un à l’autre, le message électrique devient chimique, puis redevient électrique.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<meta property="og:title" content="La synapse | SBI4U">
+<meta property="og:description" content="Deux neurones ne se touchent pas. Pour passer de l’un à l’autre, le message électrique devient chimique, puis redevient électrique.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sbi4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/bio/synapse/lecon.js" defer></script>
+<script src="../assets/bio/synapse/voix.js" defer></script>
+<script src="../assets/bio/outils/homeostasie.js" defer></script>
+<script src="../assets/bio/synapse/film.js" defer></script>
+<script src="../assets/bio/synapse/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sbi4u" data-lesson="synapse" data-world="voletD">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Biochimie cellulaire</a>
+<a href="index.html#C">Processus métaboliques</a>
+<a href="index.html#D">Homéostasie</a>
+<a href="index.html#E">Génétique moléculaire</a>
+<a href="index.html#F">Populations et écosystèmes</a>
+</nav>
+<a class="lang" href="../en/sbi4u/synapse.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Homéostasie</l-fr><l-en>Homeostasis</l-en></a></p>
+<h1><l-fr>La synapse</l-fr><l-en>The synapse</l-en></h1>
+<p class="intro"><l-fr>Deux neurones ne se touchent pas. Pour passer de l’un à l’autre, le message électrique devient chimique, puis redevient électrique.</l-fr><l-en>Two neurons do not touch. To pass from one to the other, the electrical message becomes chemical, then electrical again.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : La synapse" data-en="Animated lesson: The synapse">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">La synapse</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="La synapse"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#substances"><l-fr>Où agissent les médicaments et les drogues?</l-fr><l-en>Where do medicines and drugs act?</l-en></a></li><li><a href="#pieges"><l-fr>Les erreurs à éviter</l-fr><l-en>Mistakes to avoid</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>nommer les parties d’une synapse</l-fr><l-en>name the parts of a synapse</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>expliquer le rôle du calcium et des vésicules</l-fr><l-en>explain the role of calcium and vesicles</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>expliquer comment un récepteur transforme le message</l-fr><l-en>explain how a receptor changes the message</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>distinguer une synapse excitatrice d’une synapse inhibitrice</l-fr><l-en>tell an excitatory synapse from an inhibitory one</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>expliquer comment le message s’arrête</l-fr><l-en>explain how the message stops</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cdeee6">1</button></td><td><l-fr>Une synapse vue de près</l-fr><l-en>A synapse up close</l-en></td><td><l-fr>Une synapse, c’est une terminaison, une fente et une membrane qui porte des récepteurs.</l-fr><l-en>A synapse is a terminal, a cleft and a membrane with receptors.</l-en></td><td><l-fr>Les vésicules contiennent les neurotransmetteurs, qui portent le message.</l-fr><l-en>Vesicles contain neurotransmitters, which carry the message.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cdeee6">2</button></td><td><l-fr>Libérer le message</l-fr><l-en>Releasing the message</l-en></td><td><l-fr>L’influx ouvre des canaux à calcium, et le calcium fait fusionner les vésicules.</l-fr><l-en>The impulse opens calcium channels, and calcium makes the vesicles fuse.</l-en></td><td><l-fr>Les neurotransmetteurs sortent par exocytose.</l-fr><l-en>Neurotransmitters leave by exocytosis.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cdeee6">3</button></td><td><l-fr>Recevoir le message</l-fr><l-en>Receiving the message</l-en></td><td><l-fr>Le neurotransmetteur se lie à son récepteur, et le canal s’ouvre.</l-fr><l-en>The neurotransmitter binds to its receptor, and the channel opens.</l-en></td><td><l-fr>Le message a été électrique, puis chimique, puis de nouveau électrique.</l-fr><l-en>The message was electrical, then chemical, then electrical again.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe7ad">4</button></td><td><l-fr>Exciter ou inhiber</l-fr><l-en>Excite or inhibit</l-en></td><td><l-fr>Synapse excitatrice : du sodium entre et le voltage monte.</l-fr><l-en>Excitatory synapse: sodium enters and the voltage rises.</l-en></td><td><l-fr>Synapse inhibitrice : du chlorure entre et le voltage descend.</l-fr><l-en>Inhibitory synapse: chloride enters and the voltage drops.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe7ad">5</button></td><td><l-fr>Le neurone additionne</l-fr><l-en>The neuron adds up</l-en></td><td><l-fr>Le neurone additionne tous les messages, positifs et négatifs.</l-fr><l-en>The neuron adds up all the messages, positive and negative.</l-en></td><td><l-fr>Un influx part seulement si la somme atteint le seuil.</l-fr><l-en>An impulse is sent only if the sum reaches the threshold.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffd0ca">6</button></td><td><l-fr>Nettoyer la fente</l-fr><l-en>Clearing the cleft</l-en></td><td><l-fr>Une enzyme détruit le neurotransmetteur, ou le premier neurone le reprend.</l-fr><l-en>An enzyme destroys the neurotransmitter, or the first neuron takes it back.</l-en></td><td><l-fr>Beaucoup de médicaments et de drogues agissent à cette étape.</l-fr><l-en>Many medicines and drugs act at this step.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="substances">
+  <h2><l-fr>Où agissent les médicaments et les drogues?</l-fr><l-en>Where do medicines and drugs act?</l-en></h2>
+  <div class="fr"><div class="defile"><table><tr><th>Substance</th><th>Ce qu’elle fait à la synapse</th></tr><tr><td>Caféine</td><td>Elle bloque les récepteurs de l’adénosine, une molécule qui donne sommeil.</td></tr><tr><td>Certains antidépresseurs</td><td>Ils bloquent la recapture de la sérotonine.</td></tr><tr><td>Cocaïne</td><td>Elle bloque la recapture de la dopamine. À la longue, le cerveau retire des récepteurs, et la personne a besoin de doses plus fortes.</td></tr><tr><td>Botox</td><td>Il empêche les vésicules de fusionner : le muscle ne reçoit plus de message.</td></tr><tr><td>Alcool</td><td>Il renforce le GABA et affaiblit le glutamate : les réflexes ralentissent.</td></tr></table></div></div>
+  <div class="en"><div class="defile"><table><tr><th>Substance</th><th>What it does at the synapse</th></tr><tr><td>Caffeine</td><td>It blocks the receptors for adenosine, a molecule that makes you sleepy.</td></tr><tr><td>Some antidepressants</td><td>They block the reuptake of serotonin.</td></tr><tr><td>Cocaine</td><td>It blocks the reuptake of dopamine. Over time, the brain removes receptors, and the person needs stronger doses.</td></tr><tr><td>Botox</td><td>It keeps vesicles from fusing: the muscle no longer receives a message.</td></tr><tr><td>Alcohol</td><td>It strengthens GABA and weakens glutamate: reflexes slow down.</td></tr></table></div></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les erreurs à éviter</l-fr><l-en>Mistakes to avoid</l-en></h2>
+  <div class="fr"><ul><li><b>« Le neurotransmetteur entre dans le deuxième neurone. »</b> Il reste dehors. Il se lie au récepteur, puis il repart. Ce sont des ions qui entrent.</li><li><b>« L’influx saute par-dessus la fente. »</b> Il s’arrête à la terminaison. Un nouvel influx naît dans le deuxième neurone.</li><li><b>« Un neurotransmetteur est toujours excitateur ou toujours inhibiteur. »</b> C’est le récepteur qui décide. L’acétylcholine fait contracter le muscle du bras, mais elle ralentit le cœur.</li></ul></div>
+  <div class="en"><ul><li><b>“The neurotransmitter enters the second neuron.”</b> It stays outside. It binds to the receptor, then leaves. It is ions that enter.</li><li><b>“The impulse jumps over the cleft.”</b> It stops at the terminal. A new impulse starts in the second neuron.</li><li><b>“A neurotransmitter is always excitatory or always inhibitory.”</b> The receptor decides. Acetylcholine makes the arm muscle contract, but it slows down the heart.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Fais partir un influx</l-fr><l-en>1. Send an impulse</l-en></a></li><li><a href="#ex2"><l-fr>2. D’un neurone à l’autre</l-fr><l-en>2. From one neuron to the next</l-en></a></li><li><a href="#ex3"><l-fr>3. Nomme les parties de la synapse</l-fr><l-en>3. Name the parts of the synapse</l-en></a></li><li><a href="#ex4"><l-fr>4. Le message passe ou s’arrête?</l-fr><l-en>4. Does the message get through or stop?</l-en></a></li><li><a href="#ex5"><l-fr>5. Explique avec tes mots</l-fr><l-en>5. Explain in your own words</l-en></a></li><li><a href="#ex6"><l-fr>6. Les mots de la leçon</l-fr><l-en>6. The words of the lesson</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Fais partir un influx</l-fr><l-en>1. Send an impulse</l-en></h2>
+  <p><l-fr>Choisis combien de synapses envoient un message en même temps. Combien de synapses inhibitrices faut-il pour bloquer cinq synapses excitatrices?</l-fr><l-en>Choose how many synapses send a message at the same time. How many inhibitory synapses does it take to block five excitatory ones?</l-en></p>
+  <div class="perso" data-exercice="0"><canvas></canvas></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. D’un neurone à l’autre</l-fr><l-en>2. From one neuron to the next</l-en></h2>
+  <div class="ordre" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Nomme les parties de la synapse</l-fr><l-en>3. Name the parts of the synapse</l-en></h2>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Le message passe ou s’arrête?</l-fr><l-en>4. Does the message get through or stop?</l-en></h2>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Explique avec tes mots</l-fr><l-en>5. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Les mots de la leçon</l-fr><l-en>6. The words of the lesson</l-en></h2>
+  <div class="cartes" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#naloxone"><l-fr>La naloxone : reprendre la place</l-fr><l-en>Naloxone: taking the place back</l-en></a></li><li><a href="#loewi"><l-fr>L’expérience des deux cœurs</l-fr><l-en>The two hearts experiment</l-en></a></li></ul>
+
+<section class="notes" id="naloxone">
+  <h2><l-fr>La naloxone : reprendre la place</l-fr><l-en>Naloxone: taking the place back</l-en></h2>
+  <div class="fr"><p>Les opioïdes, comme la morphine ou le fentanyl, se lient à des récepteurs du cerveau qui réduisent la douleur, mais aussi la respiration. En cas de surdose, la personne cesse de respirer.</p><p>La naloxone se lie aux mêmes récepteurs, plus fortement, sans les activer. Elle chasse l’opioïde, et la personne se remet à respirer en quelques minutes. Son effet dure moins longtemps que celui de certains opioïdes : il faut donc toujours appeler le 911. En Ontario, beaucoup de pharmacies donnent des trousses gratuitement.</p></div>
+  <div class="en"><p>Opioids, such as morphine or fentanyl, bind to receptors in the brain that reduce pain, but also breathing. In an overdose, the person stops breathing.</p><p>Naloxone binds to the same receptors, more strongly, without activating them. It pushes the opioid out, and the person starts breathing again within minutes. Its effect does not last as long as that of some opioids, so you must always call 911. In Ontario, many pharmacies give out free kits.</p></div>
+</section>
+<section class="notes" id="loewi">
+  <h2><l-fr>L’expérience des deux cœurs</l-fr><l-en>The two hearts experiment</l-en></h2>
+  <div class="fr"><p>En 1921, on ne savait pas si le message entre un nerf et un organe était électrique ou chimique. Otto Loewi plaça deux cœurs de grenouille dans un liquide salé. Il stimula le nerf du premier : ce cœur ralentit. Il versa ensuite ce liquide sur le deuxième cœur, dont le nerf n’avait pas été stimulé. Lui aussi ralentit.</p><p>Quelque chose était donc passé dans le liquide : une molécule. C’était l’acétylcholine, le premier neurotransmetteur découvert.</p></div>
+  <div class="en"><p>In 1921, it was not known whether the message between a nerve and an organ was electrical or chemical. Otto Loewi placed two frog hearts in a salt solution. He stimulated the nerve of the first one: that heart slowed down. He then poured this liquid over the second heart, whose nerve had not been stimulated. It slowed down too.</p><p>So something had passed into the liquid: a molecule. It was acetylcholine, the first neurotransmitter to be discovered.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons">OpenStax, Anatomy and Physiology 2<sup>e</sup>, 12.5 Communication Between Neurons</a></li><li><a href="https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate">OpenStax, Biology 2<sup>e</sup>, 35.2 How Neurons Communicate</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI4U : D1.1, D2.4, D3.1</l-fr><l-en>SBI4U curriculum (codes of the French document): D1.1, D2.4, D3.1</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="influx.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>L’influx nerveux</l-fr><l-en>The nerve impulse</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biologie, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sbi4u/synapse.html" data-title="The synapse | SBI4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Biochemistry</a>
+<a data-to="index.html#C">Metabolic processes</a>
+<a data-to="index.html#D">Homeostasis</a>
+<a data-to="index.html#E">Molecular genetics</a>
+<a data-to="index.html#F">Population dynamics</a>
+</nav>
+<a class="lang" data-to="../../sbi4u/synapse.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biology, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+</template>
+</body>
+</html>
