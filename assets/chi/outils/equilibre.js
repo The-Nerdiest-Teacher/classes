@@ -49,6 +49,16 @@ const Eq = {
     const Q = this.ecarte(M, r * 3.8, 8); S.forEach(([s, q], i) => { const c = mix(Q[2 * i], Q[2 * i + 1], .5), av = s < .5, P = [0, 1].map(j => { const a = hasard(2 * i + j) * 6.28 + t * (.8 + hasard(i + j)) * (j ? -1 : 1), z = Q[2 * i + j]; return [[z[0] + Math.cos(a) * l, z[1] + Math.sin(a) * l], [z[0] - Math.cos(a) * l, z[1] - Math.sin(a) * l]]; }), C = [[-1, 1], [-1, -1], [1, 1], [1, -1]].map(([a, b]) => [c[0] + a * l, c[1] + b * l]);
       const A = av ? [P[0][0], P[0][1], P[1][0], P[1][1]] : [P[0][0], P[1][0], P[0][1], P[1][1]]; ['H', 'H', 'I', 'I'].forEach((e, j) => { const p = mix(A[j], C[j], q); D.ball(e, x + cl(p[0], -w / 2 + r, w / 2 - r), y + cl(p[1], -h / 2 + r, h / 2 - r), r * (e === 'H' ? .66 : 1.05), al, ''); }); });
   },
+  /* Fe³⁺ + SCN⁻ ⇌ FeSCN²⁺ seen from very close: N possible pairs, n joined, ka Fe³⁺ and kb SCN⁻ more. o.t, o.ph, o.r, o.al, o.fond = colour of the solution, o.entre(i) = 0 to 1 for the SCN⁻ that arrive from the top */
+  FER: '#e8a21c', THIO: '#3f8f86',
+  ionsFe(x, y, w, h, N, n, o = {}) {
+    const al = o.al ?? 1, r = o.r || .34, F = this.foule(w, h, N, n, { t: o.t || 0, ph: o.ph, v: o.v || .9, d: r * 1.7, ra: r * 1.15, ka: o.ka, kb: o.kb }), lie = [], seuls = []; if (al < .01) return; D.plaque(x, y, w, h, 'rgba(255,255,255,.75)', al, .3); D.plaque(x, y, w, h, o.fond || '#f3d58c', al * .34, .3); D.cadreFin(x, y, w, h, al, '#5f6d8a', .06);
+    F.P.forEach(p => { if (p.q > .05) D.ligne([[x + p.a[0], y + p.a[1]], [x + p.b[0], y + p.b[1]]], '#c4231b', r * 3.1, al * .55 * p.q); }); const fe = q => D.ball(this.FER, x + q[0], y + q[1], r, al, r * D.u > 9 ? 'Fe' : '', { tc: '#3a2500', ts: .8 }), sc = (q, i) => { const k = o.entre && i >= 0 ? o.entre(i) : 1; if (k > 0) D.ball(this.THIO, x + q[0], y + L(h / 2 + 1.2, q[1], k), r * .86, al * cl(k * 4), r * D.u > 9 ? 'SCN' : '', { tc: '#fff', ts: .58 }); };
+    F.P.forEach(p => { fe(p.a); sc(p.b, -1); }); F.A.forEach(fe); F.B.forEach(sc);
+  },
+  /* the colour of that solution when n pairs out of 12 are joined */
+  rougeFe(n) { return n < 6 ? melange('#f0b94a', '#c94a1c', cl(n / 6)) : melange('#c94a1c', '#8f1010', cl((n - 6) / 3.5)); },
+
   /* the outline of an open jar: middle of the bottom, inside width and height */
   bocal(x, y, w, h, al = 1) { if (al < .01) return; const r = .45, L_ = x - w / 2, R = x + w / 2, P = [[L_ - .22, y + h + .05], [L_, y + h - .08], [L_, y + r]]; for (let i = 0; i <= 8; i++) { const a = Math.PI + i / 8 * Math.PI / 2; P.push([L_ + r + Math.cos(a) * r, y + r + Math.sin(a) * r]); } for (let i = 0; i <= 8; i++) { const a = Math.PI * 1.5 + i / 8 * Math.PI / 2; P.push([R - r + Math.cos(a) * r, y + r + Math.sin(a) * r]); } P.push([R, y + h - .08], [R + .22, y + h + .05]); D.ligne(P, '#7f8dab', .09, al); D.ligne([[L_ + .3, y + h * .9], [L_ + .3, y + h * .2]], '#ffffff', .11, al * .7); },
   /* a cylinder with a piston. (x, y) = middle of the bottom, w x h inside, k = part of the height left for the gas. Gives back the box of the gas { x, y, w, h } */
