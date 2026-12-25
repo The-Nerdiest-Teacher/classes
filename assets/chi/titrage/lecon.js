@@ -57,7 +57,7 @@ const LECON = {
     { id: 6, titre: ['Choisir l’indicateur', 'Choosing the indicator'], tag: ['il doit virer dans le saut', 'it must change in the jump'], phrases: [
       ['Chaque indicateur change de couleur dans son propre {domaine}domaine de pH.', 'Each indicator changes colour in its own pH {domaine}range.'],
       ['Ce domaine doit tomber dans le {saut}saut.', 'That range must fall within the {saut}jump.'],
-      ['Ici, le saut est si {grand}grand que les trois conviennent.', 'Here, the jump is so {grand}large that all three work.']
+      ['Ici, le saut va de 3 à 11 : les trois {grand}conviennent.', 'Here, the jump goes from 3 to 11: all three {grand}work.']
     ],
       ligne: [['Méthylorange 3,1 à 4,4. Bleu de bromothymol 6,0 à 7,6. Phénolphtaléine 8,2 à 10.', 'Methyl orange 3.1 to 4.4. Bromothymol blue 6.0 to 7.6. Phenolphthalein 8.2 to 10.'], ['Avec un acide faible, il faudra choisir avec plus de soin.', 'With a weak acid, we will have to choose more carefully.']],
       question: { q: ['Un saut va de pH 7 à pH 11. Quel indicateur prends-tu?', 'A jump goes from pH 7 to pH 11. Which indicator do you use?'], choix: [['le méthylorange', 'methyl orange'], ['aucun ne convient', 'none works'], ['la phénolphtaléine', 'phenolphthalein']], bon: 2, oui: ['Oui! Elle vire entre 8,2 et 10, dans le saut.', 'Yes! It changes between 8.2 and 10, within the jump.'], non: [['Pas tout à fait. Il vire vers pH 4, bien avant.', 'Not quite. It changes near pH 4, well before.'], ['Pas tout à fait. Cherche un domaine entre 7 et 11.', 'Not quite. Look for a range between 7 and 11.'], 0] } },

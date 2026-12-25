@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titrer un acide faible | SCH4U</title>
+<meta name="description" content="La courbe d’un acide faible n’a ni le même départ, ni le même saut, ni le même pH à l’équivalence.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<meta property="og:title" content="Titrer un acide faible | SCH4U">
+<meta property="og:description" content="La courbe d’un acide faible n’a ni le même départ, ni le même saut, ni le même pH à l’équivalence.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sch4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/chi/courbes/lecon.js" defer></script>
+<script src="../assets/chi/courbes/voix.js" defer></script>
+<script src="../assets/chi/outils/molecules.js" defer></script>
+<script src="../assets/chi/outils/chimie.js" defer></script>
+<script src="../assets/chi/outils/equilibre.js" defer></script>
+<script src="../assets/chi/courbes/film.js" defer></script>
+<script src="../assets/chi/courbes/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sch4u" data-lesson="courbes" data-media="../chi/courbes/" data-world="chimieE">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Organique</a>
+<a href="index.html#C">Structures</a>
+<a href="index.html#D">Énergie et vitesse</a>
+<a href="index.html#E">Équilibre</a>
+<a href="index.html#F">Électrochimie</a>
+</nav>
+<a class="lang" href="../en/sch4u/courbes.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#E"><l-fr>Systèmes chimiques et équilibre</l-fr><l-en>Chemical systems and equilibrium</l-en></a></p>
+<h1><l-fr>Titrer un acide faible</l-fr><l-en>Titrating a weak acid</l-en></h1>
+<p class="intro"><l-fr>La courbe d’un acide faible n’a ni le même départ, ni le même saut, ni le même pH à l’équivalence.</l-fr><l-en>The curve of a weak acid has a different start, a different jump and a different pH at equivalence.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Titrer un acide faible" data-en="Animated lesson: Titrating a weak acid">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Titrer un acide faible</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Titrer un acide faible"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#quatre"><l-fr>Quatre calculs pour une courbe</l-fr><l-en>Four calculations for one curve</l-en></a></li><li><a href="#equi"><l-fr>Le pH à l’équivalence, pas à pas</l-fr><l-en>The pH at equivalence, step by step</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>comparer la courbe d’un acide faible à celle d’un acide fort</l-fr><l-en>compare the curve of a weak acid with that of a strong acid</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>trouver K<sub>a</sub> sur une courbe de titrage</l-fr><l-en>find K<sub>a</sub> on a titration curve</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>expliquer et calculer le pH à l’équivalence</l-fr><l-en>explain and calculate the pH at equivalence</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>choisir un indicateur pour un acide faible</l-fr><l-en>choose an indicator for a weak acid</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>prédire si un sel est acide, basique ou neutre</l-fr><l-en>predict whether a salt is acidic, basic or neutral</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Le même volume de NaOH</l-fr><l-en>The same volume of NaOH</l-en></td><td>CH<sub>3</sub>COOH + OH<sup>−</sup> → CH<sub>3</sub>COO<sup>−</sup> + H<sub>2</sub>O</td><td><l-fr>Le volume à l’équivalence dépend des moles, pas de la force.</l-fr><l-en>The volume at equivalence depends on moles, not on strength.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Le départ et la zone tampon</l-fr><l-en>The start and the buffer zone</l-en></td><td><l-fr>Zone tampon : le mélange contient HA et A<sup>−</sup>.</l-fr><l-en>Buffer zone: the mixture contains HA and A<sup>−</sup>.</l-en></td><td><l-fr>Le pH y change lentement.</l-fr><l-en>The pH changes slowly there.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#c9efd9">3</button></td><td><l-fr>La demi-équivalence</l-fr><l-en>The half-equivalence point</l-en></td><td><l-fr>À 12,5 mL, pH = 4,74, donc K<sub>a</sub> = 1,8 × 10<sup>−5</sup>.</l-fr><l-en>At 12.5 mL, pH = 4.74, so K<sub>a</sub> = 1.8 × 10<sup>−5</sup>.</l-en></td><td><l-fr>C’est une façon de mesurer K<sub>a</sub> au laboratoire.</l-fr><l-en>This is a way to measure K<sub>a</sub> in the lab.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#c9efd9">4</button></td><td><l-fr>Le pH à l’équivalence</l-fr><l-en>The pH at equivalence</l-en></td><td>CH<sub>3</sub>COO<sup>−</sup> + H<sub>2</sub>O ⇌ CH<sub>3</sub>COOH + OH<sup>−</sup></td><td><l-fr>Acide faible et base forte : pH plus grand que 7.</l-fr><l-en>Weak acid and strong base: pH above 7.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#c9efd9">5</button></td><td><l-fr>Un saut plus petit</l-fr><l-en>A smaller jump</l-en></td><td><l-fr>L’indicateur doit virer près du pH de l’équivalence.</l-fr><l-en>The indicator must change near the equivalence pH.</l-en></td><td><l-fr>Acide faible et NaOH : phénolphtaléine.</l-fr><l-en>Weak acid and NaOH: phenolphthalein.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffe6b8">6</button></td><td><l-fr>Titrer une base faible</l-fr><l-en>Titrating a weak base</l-en></td><td>NH<sub>3</sub> + H<sub>3</sub>O<sup>+</sup> → NH<sub>4</sub><sup>+</sup> + H<sub>2</sub>O</td><td><l-fr>Base faible et acide fort : pH plus petit que 7.</l-fr><l-en>Weak base and strong acid: pH below 7.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ffe6b8">7</button></td><td><l-fr>Les sels ne sont pas tous neutres</l-fr><l-en>Not all salts are neutral</l-en></td><td><l-fr>Base conjuguée d’un acide faible : solution basique.</l-fr><l-en>Conjugate base of a weak acid: basic solution.</l-en></td><td><l-fr>Acide conjugué d’une base faible : solution acide.</l-fr><l-en>Conjugate acid of a weak base: acidic solution.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="quatre">
+  <h2><l-fr>Quatre calculs pour une courbe</l-fr><l-en>Four calculations for one curve</l-en></h2>
+  <div class="fr"><p>25,0 mL de CH<sub>3</sub>COOH à 0,100 mol/L, avec du NaOH à 0,100 mol/L.</p><div class="defile"><table><thead><tr><th>NaOH versé</th><th>Ce qu’il y a</th><th>Le calcul</th><th>pH</th></tr></thead><tbody><tr><td>0 mL</td><td>HA</td><td>acide faible : √(K<sub>a</sub> × 0,100)</td><td>2,87</td></tr><tr><td>10,0 mL</td><td>1,50 mmol de HA, 1,00 mmol de A<sup>−</sup></td><td>tampon : K<sub>a</sub> × 1,50 ÷ 1,00</td><td>4,57</td></tr><tr><td>25,0 mL</td><td>A<sup>−</sup> à 0,0500 mol/L</td><td>base faible : √(K<sub>b</sub> × 0,0500)</td><td>8,72</td></tr><tr><td>30,0 mL</td><td>0,50 mmol de OH<sup>−</sup> en trop</td><td>base forte : 0,50 ÷ 55,0</td><td>11,96</td></tr></tbody></table></div></div>
+  <div class="en"><p>25.0 mL of 0.100 mol/L CH<sub>3</sub>COOH, with 0.100 mol/L NaOH.</p><div class="defile"><table><thead><tr><th>NaOH poured</th><th>What is there</th><th>The calculation</th><th>pH</th></tr></thead><tbody><tr><td>0 mL</td><td>HA</td><td>weak acid: √(K<sub>a</sub> × 0.100)</td><td>2.87</td></tr><tr><td>10.0 mL</td><td>1.50 mmol of HA, 1.00 mmol of A<sup>−</sup></td><td>buffer: K<sub>a</sub> × 1.50 ÷ 1.00</td><td>4.57</td></tr><tr><td>25.0 mL</td><td>0.0500 mol/L A<sup>−</sup></td><td>weak base: √(K<sub>b</sub> × 0.0500)</td><td>8.72</td></tr><tr><td>30.0 mL</td><td>0.50 mmol of extra OH<sup>−</sup></td><td>strong base: 0.50 ÷ 55.0</td><td>11.96</td></tr></tbody></table></div></div>
+</section>
+<section class="notes" id="equi">
+  <h2><l-fr>Le pH à l’équivalence, pas à pas</l-fr><l-en>The pH at equivalence, step by step</l-en></h2>
+  <div class="fr"><ol><li>Les moles : 2,50 mmol de HA sont devenues 2,50 mmol de A<sup>−</sup>.</li><li>Le volume total : 25,0 + 25,0 = 50,0 mL. Donc [A<sup>−</sup>] = 0,0500 mol/L.</li><li>La base faible : K<sub>b</sub> = 10<sup>−14</sup> ÷ (1,8 × 10<sup>−5</sup>) = 5,6 × 10<sup>−10</sup>.</li><li>[OH<sup>−</sup>] = √(5,6 × 10<sup>−10</sup> × 0,0500) = 5,3 × 10<sup>−6</sup> mol/L. pOH = 5,28, donc pH = 8,72.</li></ol></div>
+  <div class="en"><ol><li>The moles: 2.50 mmol of HA became 2.50 mmol of A<sup>−</sup>.</li><li>The total volume: 25.0 + 25.0 = 50.0 mL. So [A<sup>−</sup>] = 0.0500 mol/L.</li><li>The weak base: K<sub>b</sub> = 10<sup>−14</sup> ÷ (1.8 × 10<sup>−5</sup>) = 5.6 × 10<sup>−10</sup>.</li><li>[OH<sup>−</sup>] = √(5.6 × 10<sup>−10</sup> × 0.0500) = 5.3 × 10<sup>−6</sup> mol/L. pOH = 5.28, so pH = 8.72.</li></ol></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Croire que l’équivalence est toujours à pH 7.</b> C’est vrai seulement pour un acide fort avec une base forte.</li><li><b>Croire qu’un acide faible demande moins de base.</b> Il en demande autant, à nombre de moles égal.</li><li><b>Oublier le volume total.</b> À l’équivalence, la solution est diluée : ici, deux fois.</li><li><b>Confondre équivalence et demi-équivalence.</b> K<sub>a</sub> se lit à la moitié du volume.</li></ul></div>
+  <div class="en"><ul><li><b>Thinking equivalence is always at pH 7.</b> That is only true for a strong acid with a strong base.</li><li><b>Thinking a weak acid needs less base.</b> It needs the same amount, for equal moles.</li><li><b>Forgetting the total volume.</b> At equivalence, the solution is diluted: twofold here.</li><li><b>Mixing up equivalence and half-equivalence.</b> K<sub>a</sub> is read at half the volume.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Parcours la courbe</l-fr><l-en>1. Travel along the curve</l-en></a></li><li><a href="#ex2"><l-fr>2. Quel est cet acide?</l-fr><l-en>2. Which acid is this?</l-en></a></li><li><a href="#ex3"><l-fr>3. Acide, basique ou neutre?</l-fr><l-en>3. Acidic, basic or neutral?</l-en></a></li><li><a href="#ex4"><l-fr>4. Tes calculs</l-fr><l-en>4. Your calculations</l-en></a></li><li><a href="#ex5"><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Parcours la courbe</l-fr><l-en>1. Travel along the curve</l-en></h2>
+  <p><l-fr>Choisis un mélange, puis verse. Regarde ce que contient l’erlenmeyer à chaque moment.</l-fr><l-en>Choose a mixture, then pour. See what the flask contains at each moment.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Quel est cet acide?</l-fr><l-en>2. Which acid is this?</l-en></h2>
+  <p><l-fr>Trouve l’équivalence, puis la demi-équivalence. Lis −log K<sub>a</sub> et nomme l’acide.</l-fr><l-en>Find the equivalence point, then the half-equivalence point. Read −log K<sub>a</sub> and name the acid.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Acide, basique ou neutre?</l-fr><l-en>3. Acidic, basic or neutral?</l-en></h2>
+  <p><l-fr>Chaque sel est dissous dans l’eau.</l-fr><l-en>Each salt is dissolved in water.</l-en></p>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Tes calculs</l-fr><l-en>4. Your calculations</l-en></h2>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="4"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#fromage"><l-fr>Titrer le lait pour faire du fromage</l-fr><l-en>Titrating milk to make cheese</l-en></a></li><li><a href="#deux"><l-fr>Deux protons, deux sauts</l-fr><l-en>Two protons, two jumps</l-en></a></li></ul>
+
+<section class="notes" id="fromage">
+  <h2><l-fr>Titrer le lait pour faire du fromage</l-fr><l-en>Titrating milk to make cheese</l-en></h2>
+  <div class="fr"><p>À l’Université de Guelph, on enseigne aux fromagers à titrer le lait : du NaOH à 0,1 mol/L, quelques gouttes de phénolphtaléine, et on s’arrête quand un rose pâle tient 30 secondes. Le résultat s’exprime en pourcentage d’acide lactique, environ 0,12 à 0,25 % pour du lait frais. Quand les bactéries se mettent au travail, elles fabriquent de l’acide lactique : une hausse de 0,005 à 0,010 % en une demi-heure ou une heure montre qu’elles sont actives. Au début, ce titrage voit mieux le changement que le pH, car il compte aussi les protons retenus par les protéines et les sels du lait.</p></div>
+  <div class="en"><p>At the University of Guelph, cheese makers learn to titrate milk: 0.1 mol/L NaOH, a few drops of phenolphthalein, and we stop when a pale pink lasts 30 seconds. The result is given as a percentage of lactic acid, about 0.12 to 0.25% for fresh milk. When the bacteria get to work, they make lactic acid: a rise of 0.005 to 0.010% within half an hour to an hour shows they are active. At first, this titration sees the change better than pH does, because it also counts the protons held by the proteins and salts in milk.</p></div>
+</section>
+<section class="notes" id="deux">
+  <h2><l-fr>Deux protons, deux sauts</l-fr><l-en>Two protons, two jumps</l-en></h2>
+  <div class="fr"><p>Certains acides peuvent donner deux protons : on les appelle diprotiques. Leur ionisation se fait en deux étapes, et la deuxième constante est toujours plus petite. Pour H<sub>2</sub>CO<sub>3</sub>, K<sub>a</sub> vaut 4,3 × 10<sup>−7</sup> pour le premier proton et 4,7 × 10<sup>−11</sup> pour le second. Quand les deux constantes sont très différentes et qu’aucune n’est trop petite, la courbe de titrage montre deux sauts, un pour chaque proton, et le second demande le double du volume du premier.</p></div>
+  <div class="en"><p>Some acids can give two protons: they are called diprotic. They ionize in two steps, and the second constant is always smaller. For H<sub>2</sub>CO<sub>3</sub>, K<sub>a</sub> is 4.3 × 10<sup>−7</sup> for the first proton and 4.7 × 10<sup>−11</sup> for the second. When the two constants are very different and neither is too small, the titration curve shows two jumps, one for each proton, and the second one comes at twice the volume of the first.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations">OpenStax, Chemistry 2<sup>e</sup>, 14.7 Acid-Base Titrations</a></li><li><a href="https://openstax.org/books/chemistry-2e/pages/14-4-hydrolysis-of-salts">OpenStax, Chemistry 2<sup>e</sup>, 14.4 Hydrolysis of Salts</a></li><li><a href="https://openstax.org/books/chemistry-2e/pages/14-5-polyprotic-acids">OpenStax, Chemistry 2<sup>e</sup>, 14.5 Polyprotic Acids</a></li><li><a href="https://books.lib.uoguelph.ca/cheesemakingtechnologyebook/chapter/titratable-acidity/">Université de Guelph, Cheese Making Technology e-Book, Titratable Acidity</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH4U : E2.2, E2.4</l-fr><l-en>SCH4U curriculum (codes of the French document): E2.2, E2.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="titrage.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Le titrage acide-base</l-fr><l-en>Acid-base titration</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chimie, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sch4u/courbes.html" data-title="Titrating a weak acid | SCH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Organic</a>
+<a data-to="index.html#C">Structure</a>
+<a data-to="index.html#D">Energy and rates</a>
+<a data-to="index.html#E">Equilibrium</a>
+<a data-to="index.html#F">Electrochemistry</a>
+</nav>
+<a class="lang" data-to="../../sch4u/courbes.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chemistry, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+</template>
+</body>
+</html>
