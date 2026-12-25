@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le voyage d’une protéine | SBI4U</title>
+<meta name="description" content="Une protéine naît sur un ribosome et finit hors de la cellule. Suis-la d’un organite à l’autre et découvre le travail de chacun.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<meta property="og:title" content="Le voyage d’une protéine | SBI4U">
+<meta property="og:description" content="Une protéine naît sur un ribosome et finit hors de la cellule. Suis-la d’un organite à l’autre et découvre le travail de chacun.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sbi4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/bio/voyage/lecon.js" defer></script>
+<script src="../assets/bio/voyage/voix.js" defer></script>
+<script src="../assets/bio/outils/biochimie.js" defer></script>
+<script src="../assets/bio/voyage/film.js" defer></script>
+<script src="../assets/bio/voyage/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sbi4u" data-lesson="voyage" data-world="voletB">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Biochimie</a>
+<a href="index.html#C">Métabolisme</a>
+<a href="index.html#D">Homéostasie</a>
+<a href="index.html#E">Génétique</a>
+<a href="index.html#F">Populations</a>
+</nav>
+<a class="lang" href="../en/sbi4u/voyage.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Biochimie cellulaire</l-fr><l-en>Biochemistry</l-en></a></p>
+<h1><l-fr>Le voyage d’une protéine</l-fr><l-en>A protein’s journey</l-en></h1>
+<p class="intro"><l-fr>Une protéine naît sur un ribosome et finit hors de la cellule. Suis-la d’un organite à l’autre et découvre le travail de chacun.</l-fr><l-en>A protein is made on a ribosome and ends up outside the cell. Follow it from one organelle to the next and see what each one does.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Le voyage d’une protéine" data-en="Animated lesson: A protein’s journey">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Le voyage d’une protéine</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Le voyage d’une protéine"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#tableau"><l-fr>Qui fait quoi?</l-fr><l-en>Who does what?</l-en></a></li><li><a href="#cote"><l-fr>Un côté reste toujours dehors</l-fr><l-en>One side always stays outside</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>dire ce qui sort du noyau et ce qui y reste</l-fr><l-en>say what leaves the nucleus and what stays in it</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>expliquer comment une protéine entre dans le réticulum rugueux</l-fr><l-en>explain how a protein enters the rough reticulum</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>décrire les trois tâches de l’appareil de Golgi</l-fr><l-en>describe the three tasks of the Golgi apparatus</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>relier l’adresse d’une protéine à sa place dans la vésicule</l-fr><l-en>link the address of a protein to its place in the vesicle</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>expliquer le rôle du lysosome</l-fr><l-en>explain the role of the lysosome</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>associer chaque organite à son travail</l-fr><l-en>match each organelle with its job</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>expliquer une expérience avec un traceur radioactif</l-fr><l-en>explain an experiment that uses a radioactive tracer</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffe08a">1</button></td><td><l-fr>Le noyau et le ribosome</l-fr><l-en>The nucleus and the ribosome</l-en></td><td><l-fr>L’ARN messager sort du noyau, le gène y reste.</l-fr><l-en>Messenger RNA leaves the nucleus, the gene stays there.</l-en></td><td><l-fr>Un ribosome lit l’ARN et monte la protéine.</l-fr><l-en>A ribosome reads the RNA and builds the protein.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffe08a">2</button></td><td><l-fr>Le réticulum rugueux</l-fr><l-en>The rough reticulum</l-en></td><td><l-fr>Une étiquette envoie le ribosome vers le réticulum.</l-fr><l-en>A tag sends the ribosome to the reticulum.</l-en></td><td><l-fr>La protéine y entre, s’y plie et y reçoit des sucres.</l-fr><l-en>The protein goes in, folds and receives sugars there.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>L’appareil de Golgi</l-fr><l-en>The Golgi apparatus</l-en></td><td><l-fr>Une vésicule porte la protéine du réticulum au Golgi.</l-fr><l-en>A vesicle carries the protein from the reticulum to the Golgi.</l-en></td><td><l-fr>Le Golgi modifie, trie et emballe.</l-fr><l-en>The Golgi modifies, sorts and packs.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>Trois adresses</l-fr><l-en>Three addresses</l-en></td><td><l-fr>Le Golgi envoie chaque protéine à une adresse.</l-fr><l-en>The Golgi sends each protein to an address.</l-en></td><td><l-fr>Dehors, dans la membrane ou dans un lysosome.</l-fr><l-en>Outside, in the membrane or in a lysosome.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffd0c8">5</button></td><td><l-fr>Le lysosome</l-fr><l-en>The lysosome</l-en></td><td><l-fr>Le lysosome digère ce que la cellule avale.</l-fr><l-en>The lysosome digests what the cell swallows.</l-en></td><td><l-fr>Il recycle aussi les vieux organites.</l-fr><l-en>It also recycles old organelles.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffd0c8">6</button></td><td><l-fr>Les autres organites</l-fr><l-en>The other organelles</l-en></td><td><l-fr>Les mitochondries fournissent l’ATP.</l-fr><l-en>Mitochondria supply the ATP.</l-en></td><td><l-fr>Le réticulum lisse fait des lipides, la vacuole garde l’eau.</l-fr><l-en>The smooth reticulum makes lipids, the vacuole stores water.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Suivre la protéine à la trace</l-fr><l-en>Tracking the protein</l-en></td><td><l-fr>Un acide aminé radioactif permet de suivre les protéines neuves.</l-fr><l-en>A radioactive amino acid lets us follow new proteins.</l-en></td><td><l-fr>Réticulum, Golgi, vésicules : toujours dans cet ordre.</l-fr><l-en>Reticulum, Golgi, vesicles: always in that order.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="tableau">
+  <h2><l-fr>Qui fait quoi?</l-fr><l-en>Who does what?</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>Organite</th><th>Travail</th><th>Une cellule qui en a beaucoup</th></tr></thead><tbody><tr><th>noyau</th><td>garde l’ADN, copie les gènes en ARN</td><td>presque toutes n’en ont qu’un</td></tr><tr><th>ribosome</th><td>assemble les protéines</td><td>une cellule qui grandit</td></tr><tr><th>réticulum rugueux</th><td>reçoit et plie les protéines à livrer</td><td>pancréas, plasmocyte (fait des anticorps)</td></tr><tr><th>réticulum lisse</th><td>fabrique des lipides, détoxifie</td><td>foie, testicule, ovaire</td></tr><tr><th>appareil de Golgi</th><td>modifie, trie et emballe</td><td>une cellule qui fait du mucus</td></tr><tr><th>lysosome</th><td>digère et recycle</td><td>globule blanc</td></tr><tr><th>mitochondrie</th><td>fabrique l’ATP</td><td>muscle du cœur</td></tr><tr><th>vacuole</th><td>garde de l’eau, des sels, des déchets</td><td>cellule végétale</td></tr></tbody></table></div></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>Organelle</th><th>Job</th><th>A cell that has a lot of it</th></tr></thead><tbody><tr><th>nucleus</th><td>keeps DNA, copies genes into RNA</td><td>almost all cells have just one</td></tr><tr><th>ribosome</th><td>assembles proteins</td><td>a growing cell</td></tr><tr><th>rough reticulum</th><td>receives and folds proteins to be delivered</td><td>pancreas, plasma cell (makes antibodies)</td></tr><tr><th>smooth reticulum</th><td>makes lipids, detoxifies</td><td>liver, testis, ovary</td></tr><tr><th>Golgi apparatus</th><td>modifies, sorts and packs</td><td>a cell that makes mucus</td></tr><tr><th>lysosome</th><td>digests and recycles</td><td>white blood cell</td></tr><tr><th>mitochondrion</th><td>makes ATP</td><td>heart muscle</td></tr><tr><th>vacuole</th><td>stores water, salts and waste</td><td>plant cell</td></tr></tbody></table></div></div>
+</section>
+<section class="notes" id="cote">
+  <h2><l-fr>Un côté reste toujours dehors</l-fr><l-en>One side always stays outside</l-en></h2>
+  <div class="fr"><p>L’intérieur du réticulum, du Golgi et des vésicules ressemble à l’extérieur de la cellule : une protéine qui s’y trouve n’a plus aucune membrane à traverser pour sortir.</p><p>C’est pour cela que les sucres des protéines de membrane sont toujours <b>à l’extérieur</b> de la cellule. Ils ont été ajoutés dans le réticulum et le Golgi, du côté intérieur. Quand la vésicule s’ouvre, ce côté devient le dehors.</p></div>
+  <div class="en"><p>The inside of the reticulum, the Golgi and the vesicles is like the outside of the cell: a protein that is there no longer has any membrane to cross to get out.</p><p>This is why the sugars of membrane proteins are always <b>outside</b> the cell. They were added in the reticulum and the Golgi, on the inner side. When the vesicle opens, that side becomes the outside.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>« Toutes les protéines passent par le Golgi. »</b> Non. Celles du cytosol, comme les enzymes de la glycolyse, sont faites par des ribosomes libres et restent sur place.</li><li><b>« Les ribosomes rugueux sont différents des ribosomes libres. »</b> Ce sont les mêmes. L’étiquette de la protéine décide où le ribosome se pose.</li><li><b>« Le Golgi fabrique les protéines. »</b> Il les modifie et les trie. Ce sont les ribosomes qui les fabriquent.</li><li><b>« Une cellule végétale n’a pas de mitochondries. »</b> Elle en a, en plus de ses chloroplastes.</li></ul></div>
+  <div class="en"><ul><li><b>“All proteins go through the Golgi.”</b> No. Those of the cytosol, such as the enzymes of glycolysis, are made by free ribosomes and stay there.</li><li><b>“Ribosomes on the rough reticulum are different from free ribosomes.”</b> They are the same. The tag on the protein decides where the ribosome lands.</li><li><b>“The Golgi makes proteins.”</b> It modifies and sorts them. Ribosomes make them.</li><li><b>“A plant cell has no mitochondria.”</b> It does, in addition to its chloroplasts.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Cinq levures en panne</l-fr><l-en>1. Five broken yeasts</l-en></a></li><li><a href="#ex2"><l-fr>2. Nomme les organites</l-fr><l-en>2. Name the organelles</l-en></a></li><li><a href="#ex3"><l-fr>3. Le trajet d’une enzyme du pancréas</l-fr><l-en>3. The path of a pancreas enzyme</l-en></a></li><li><a href="#ex4"><l-fr>4. À quelle adresse?</l-fr><l-en>4. Which address?</l-en></a></li><li><a href="#ex5"><l-fr>5. Explique avec tes mots</l-fr><l-en>5. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Cinq levures en panne</l-fr><l-en>1. Five broken yeasts</l-en></h2>
+  <p><l-fr>Dans chaque levure, une étape du voyage ne marche plus. Lance le film, regarde où la protéine s’accumule et trouve l’étape brisée.</l-fr><l-en>In each yeast, one step of the journey no longer works. Start the film, see where the protein piles up and find the broken step.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Nomme les organites</l-fr><l-en>2. Name the organelles</l-en></h2>
+  <div class="nommer" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Le trajet d’une enzyme du pancréas</l-fr><l-en>3. The path of a pancreas enzyme</l-en></h2>
+  <p><l-fr>Mets les étapes en ordre.</l-fr><l-en>Put the steps in order.</l-en></p>
+  <div class="ordre" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. À quelle adresse?</l-fr><l-en>4. Which address?</l-en></h2>
+  <p><l-fr>Où chaque protéine finit-elle son voyage?</l-fr><l-en>Where does each protein end its journey?</l-en></p>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Explique avec tes mots</l-fr><l-en>5. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="4"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#levures"><l-fr>Des levures qui ont ouvert la voie</l-fr><l-en>The yeasts that showed the way</l-en></a></li><li><a href="#traceurs"><l-fr>Des traceurs à l’hôpital</l-fr><l-en>Tracers in the hospital</l-en></a></li></ul>
+
+<section class="notes" id="levures">
+  <h2><l-fr>Des levures qui ont ouvert la voie</l-fr><l-en>The yeasts that showed the way</l-en></h2>
+  <div class="fr"><p>À la fin des années 1970, Randy Schekman et son équipe cherchent des levures qui n’arrivent plus à livrer leurs protéines. Au microscope, elles se remplissent de vésicules ou de réticulum gonflé. Chaque panne vient d’un gène, et chaque gène correspond à une étape du voyage.</p><p>Des gènes semblables existent dans tes cellules. Ce travail lui a valu une part du prix Nobel de médecine de 2013, avec James Rothman et Thomas Südhof.</p></div>
+  <div class="en"><p>In the late 1970s, Randy Schekman and his team looked for yeasts that could no longer deliver their proteins. Under the microscope, they fill up with vesicles or with swollen reticulum. Each breakdown comes from one gene, and each gene matches one step of the journey.</p><p>Similar genes exist in your cells. This work earned Schekman a share of the 2013 Nobel Prize in Medicine, with James Rothman and Thomas Südhof.</p></div>
+</section>
+<section class="notes" id="traceurs">
+  <h2><l-fr>Des traceurs à l’hôpital</l-fr><l-en>Tracers in the hospital</l-en></h2>
+  <div class="fr"><p>L’idée de 1967 sert encore. Pour un examen TEP, on injecte un glucose marqué par un atome radioactif, le fluor 18. Les cellules qui consomment beaucoup de glucose, comme celles de nombreuses tumeurs, en gardent plus et brillent sur l’image.</p><p>Le fluor 18 perd la moitié de sa radioactivité en 110 minutes environ : l’examen doit se faire le jour même.</p></div>
+  <div class="en"><p>The idea of 1967 is still in use. For a PET scan, glucose marked with a radioactive atom, fluorine-18, is injected. Cells that use a lot of glucose, like those of many tumours, keep more of it and shine on the image.</p><p>Fluorine-18 loses half of its radioactivity in about 110 minutes: the exam must be done the same day.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/biology-2e/pages/4-4-the-endomembrane-system-and-proteins">OpenStax, Biology 2<sup>e</sup>, 4.4 The Endomembrane System and Proteins</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2107311">Jamieson et Palade, 1967, Journal of Cell Biology</a></li><li><a href="https://nobelprize.org/prizes/medicine/1974/press-release">Prix Nobel 1974, communiqué de presse</a></li><li><a href="https://www.nobelprize.org/prizes/medicine/2013/press-release/">Prix Nobel 2013, communiqué de presse</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI4U : B1.2, B2.5, B3.2</l-fr><l-en>SBI4U curriculum (codes of the French document): B1.2, B2.5, B3.2</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="transport.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Transport actif et vésicules</l-fr><l-en>Active transport and vesicles</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biologie, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sbi4u/voyage.html" data-title="A protein’s journey | SBI4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Biochemistry</a>
+<a data-to="index.html#C">Metabolism</a>
+<a data-to="index.html#D">Homeostasis</a>
+<a data-to="index.html#E">Genetics</a>
+<a data-to="index.html#F">Populations</a>
+</nav>
+<a class="lang" data-to="../../sbi4u/voyage.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biology, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+</template>
+</body>
+</html>
