@@ -178,3 +178,24 @@ Object.assign(OUTILS, {
   /* a circle of DNA (k = 0) that twists on itself (k = 1), R = radius */
   torsade(x, y, R, k, w, al = 1, rot = 0) { if (al < .01) return; const n = 5, f = a => { const c = [R * Math.cos(a), R * Math.sin(a)], q = [1.55 * R * Math.cos(a), .30 * R * Math.sin(n * a) * (1 + .25 * Math.abs(Math.cos(a)))]; const p = mix(c, q, k), s = Math.sin(rot), o = Math.cos(rot); return [x + p[0] * o - p[1] * s, y + p[0] * s + p[1] * o]; }, seg_ = (a, b) => Array.from({ length: 31 }, (_, i) => f(a + (b - a) * i / 30)); this.tube(seg_(Math.PI, 2 * Math.PI), w, BRIN1, al); this.tube(seg_(0, Math.PI), w, '#4a6cf0', al); }
 });
+/* ---- cloning ---- */
+Object.assign(OUTILS, {
+  /* an animal of outils/formes that stands on the height y: 'mouton' (white face), 'mouton_n' (black face), 'putois', 'chat_1', 'chat_2'. s = 1 looks to the right */
+  bete(n, x, y, z = 1, s = 1, al = 1) { if (al < .01) return; const [h, l, e] = { mouton: [1.57, 4.2, [1.84, .80]], mouton_n: [1.57, 4.2, [1.84, .80]], putois: [.76, 4.4, null], chat_1: [1.16, 3.0, [1.36, .68]], chat_2: [1.16, 3.0, [1.36, .68]] }[n]; this.pic('ombre', x, y + .03, l * z, al * .4, 0, .18); this.forme(n, x, y + h * z, z, al, 0, 1, s); if (e) { const p = [x + s * e[0] * z, y + (h + e[1]) * z]; if (n === 'mouton_n') this.ball_(p, .085 * z, '#e8c45a', al); this.ball_(p, (n === 'mouton_n' ? .05 : .075) * z, INK, al); } },
+  /* a body cell with its nucleus. o.c = colour, o.n = colour of the nucleus, o.an = how visible it is */
+  celluleC(x, y, r, al = 1, o = {}) { if (al < .01) return; const c = o.c || '#e58f7b'; this.shade(x, y, r, al * .8); this.ball_([x, y], r, c, al); this.ball_([x, y], r * .92, clair(c, .72), al); for (let i = 0; i < 5; i++) { const a = i * 1.26 + .5; this.ligne([[x + r * .68 * Math.cos(a) - r * .09, y + r * .68 * Math.sin(a)], [x + r * .68 * Math.cos(a) + r * .09, y + r * .68 * Math.sin(a) + r * .03]], o.mito || '#d9822b', r * .13, al); } this.noyauC(x, y, r * .44, al * (o.an ?? 1), o.n); },
+  /* a nucleus with its chromosomes, in one colour */
+  noyauC(x, y, r, al = 1, c = '#2f6fd6') { if (al < .01) return; this.ball_([x, y], r, c, al); this.ball_([x, y], r * .90, clair(c, .80), al); for (const [a, b, q] of [[-.38, .30, .5], [.36, .34, -.4], [-.30, -.38, -.7], [.38, -.30, .8], [0, .02, .1]]) this.tourne(x + a * r, y + b * r, q, () => { for (const s of [-1, 1]) this.ligne([[x + a * r - s * r * .09, y + b * r + r * .20], [x + a * r + s * r * .09, y + b * r - r * .20]], c, r * .10, al); }); },
+  /* an egg cell, r = radius with its clear coat. o.n = colour of its chromosomes, o.an = how visible they are, o.mito = how much its mitochondria show (0 to 1), o.cm = their colour */
+  ovuleC(x, y, r, al = 1, o = {}) {
+    if (al < .01) return; this.shade(x, y, r, al); this.ball_([x, y], r, '#c9d6ea', al); this.ball_([x, y], r * .97, '#eef3fb', al); this.ball_([x, y], r * .80, '#e2b45c', al); this.ball_([x, y], r * .77, '#fdeecb', al); const m = o.mito ?? .35;
+    for (let i = 0; i < 46; i++) { const a = i * 2.39996, q = r * .70 * Math.sqrt((i + .8) / 46), X = x + q * Math.cos(a), Y = y + q * Math.sin(a), h = hasard(i) * 3; if (Math.hypot(X - x - (o.nx || 0), Y - y - (o.ny || 0)) < r * .26 && (o.an ?? 1) > .3) continue; this.ligne([[X - r * .035 * Math.cos(h), Y - r * .035 * Math.sin(h)], [X + r * .035 * Math.cos(h), Y + r * .035 * Math.sin(h)]], o.cm || '#d9822b', r * .050, al * m); }
+    if (o.an !== 0) this.noyauC(x + (o.nx || 0), y + (o.ny || 0), r * .22, al * (o.an ?? 1), o.n || '#a0347a');
+  },
+  /* a young embryo of n cells (1, 2, 4, 8) inside the coat of the egg, c = colour of the nuclei */
+  embryonC(x, y, r, n, al = 1, c = '#2f6fd6') { if (al < .01) return; this.shade(x, y, r, al); this.ball_([x, y], r, '#c9d6ea', al); this.ball_([x, y], r * .97, '#eef3fb', al); const Q = { 1: [[0, 0, .78]], 2: [[-.36, 0, .46], [.36, 0, .46]], 4: [[-.34, .34, .40], [.34, .34, .40], [-.34, -.34, .40], [.34, -.34, .40]], 8: [[0, .55, .32], [.42, .36, .32], [.55, -.08, .32], [.30, -.48, .32], [-.18, -.55, .32], [-.52, -.22, .32], [-.46, .26, .32], [0, 0, .34]] }[n]; for (const [a, b, q] of Q) { this.ball_([x + a * r, y + b * r], q * r, '#e2b45c', al); this.ball_([x + a * r, y + b * r], q * r * .94, '#fdeecb', al); this.noyauC(x + a * r, y + b * r, q * r * .42, al, c); } },
+  /* a lightning bolt, h high */
+  eclair(x, y, h, al = 1) { if (al < .01) return; this.pic('halo', x, y, h * 1.8, al * .8); this.ligne([[.10, .5], [-.22, -.06], [-.02, -.06], [-.12, -.5], [.24, .10], [.03, .10], [.20, .5]].map(([a, b]) => [x + a * h, y + b * h]), '#a87500', h * .03, al, { ferme: 1, plein: '#f7c51e' }); },
+  /* grass from x0 to x1 on the height y */
+  herbe(x0, x1, y, al = 1) { if (al < .01) return; this.plaque((x0 + x1) / 2, y - .22, x1 - x0, .55, '#7fb560', al, .2); this.plaque((x0 + x1) / 2, y - .06, x1 - x0, .22, '#9ccb78', al, .1); }
+});
