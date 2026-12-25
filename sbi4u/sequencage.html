@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le séquençage de l’ADN | SBI4U</title>
+<meta name="description" content="Ton ADN est un texte de trois milliards de lettres. Voici comment on a appris à le lire, une lettre à la fois.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<meta property="og:title" content="Le séquençage de l’ADN | SBI4U">
+<meta property="og:description" content="Ton ADN est un texte de trois milliards de lettres. Voici comment on a appris à le lire, une lettre à la fois.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sbi4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/bio/sequencage/lecon.js" defer></script>
+<script src="../assets/bio/sequencage/voix.js" defer></script>
+<script src="../assets/bio/outils/genetique.js" defer></script>
+<script src="../assets/bio/sequencage/film.js" defer></script>
+<script src="../assets/bio/sequencage/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sbi4u" data-lesson="sequencage" data-world="voletE">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Biochimie cellulaire</a>
+<a href="index.html#C">Processus métaboliques</a>
+<a href="index.html#D">Homéostasie</a>
+<a href="index.html#E">Génétique moléculaire</a>
+<a href="index.html#F">Populations et écosystèmes</a>
+</nav>
+<a class="lang" href="../en/sbi4u/sequencage.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#E"><l-fr>Génétique moléculaire</l-fr><l-en>Molecular genetics</l-en></a></p>
+<h1><l-fr>Le séquençage de l’ADN</l-fr><l-en>DNA sequencing</l-en></h1>
+<p class="intro"><l-fr>Ton ADN est un texte de trois milliards de lettres. Voici comment on a appris à le lire, une lettre à la fois.</l-fr><l-en>Your DNA is a text of three billion letters. Here is how people learned to read it, one letter at a time.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Le séquençage de l’ADN" data-en="Animated lesson: DNA sequencing">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Le séquençage de l’ADN</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Le séquençage de l’ADN"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#ddntp"><l-fr>Trois sucres qui se ressemblent</l-fr><l-en>Three similar sugars</l-en></a></li><li><a href="#avant"><l-fr>1990 et aujourd’hui</l-fr><l-en>1990 and today</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer pourquoi un terminateur arrête la copie;</l-fr><l-en>explain why a terminator stops the copying;</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>expliquer comment des copies de toutes les longueurs donnent la suite des bases;</l-fr><l-en>explain how copies of every length give the sequence of bases;</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>lire une suite à partir de pics colorés;</l-fr><l-en>read a sequence from coloured peaks;</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>donner les grandes découvertes du projet génome humain;</l-fr><l-en>state the main findings of the Human Genome Project;</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>comparer le séquençage de 1990 et celui d’aujourd’hui;</l-fr><l-en>compare sequencing in 1990 and today;</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>donner des usages et une question éthique.</l-fr><l-en>give uses and one ethical question.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffd9bd">1</button></td><td><l-fr>Des lettres qui arrêtent tout</l-fr><l-en>Letters that stop everything</l-en></td><td><l-fr>Un terminateur n’a pas de OH en 3′ : la copie s’arrête.</l-fr><l-en>A terminator has no OH at 3′: the copying stops.</l-en></td><td><l-fr>Chacune des quatre lettres a sa couleur.</l-fr><l-en>Each of the four letters has its own colour.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffd9bd">2</button></td><td><l-fr>Des copies de toutes les longueurs</l-fr><l-en>Copies of every length</l-en></td><td><l-fr>On obtient des copies de toutes les longueurs.</l-fr><l-en>This gives copies of every length.</l-en></td><td><l-fr>La couleur montre la dernière lettre de chaque copie.</l-fr><l-en>The colour shows the last letter of each copy.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffd9bd">3</button></td><td><l-fr>Trier et lire</l-fr><l-en>Sort and read</l-en></td><td><l-fr>Les copies passent de la plus courte à la plus longue.</l-fr><l-en>The copies go by from the shortest to the longest.</l-en></td><td><l-fr>La suite des couleurs donne la suite des bases.</l-fr><l-en>The order of the colours gives the order of the bases.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>Le projet génome humain</l-fr><l-en>The Human Genome Project</l-en></td><td><l-fr>Environ 3 milliards de bases et 20 000 gènes.</l-fr><l-en>About 3 billion bases and 20,000 genes.</l-en></td><td><l-fr>Moins de 2 % de l’ADN code des protéines.</l-fr><l-en>Less than 2% of the DNA codes for proteins.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#cfe0ff">5</button></td><td><l-fr>Des millions de lectures à la fois</l-fr><l-en>Millions of reads at once</l-en></td><td><l-fr>On lit des millions de petits morceaux à la fois.</l-fr><l-en>Millions of small pieces are read at once.</l-en></td><td><l-fr>Un ordinateur les assemble grâce à leurs bouts communs.</l-fr><l-en>A computer puts them together using their shared ends.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Lire pour comprendre</l-fr><l-en>Reading to understand</l-en></td><td><l-fr>On lit l’ADN pour soigner, suivre un virus ou nommer une espèce.</l-fr><l-en>DNA is read to treat people, track a virus or name a species.</l-en></td><td><l-fr>Un génome est un renseignement privé.</l-fr><l-en>A genome is private information.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="ddntp">
+  <h2><l-fr>Trois sucres qui se ressemblent</l-fr><l-en>Three similar sugars</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>Nucléotide</th><th>Carbone 2′</th><th>Carbone 3′</th><th>Rôle</th></tr></thead><tbody><tr><td>ribonucléotide (ARN)</td><td>OH</td><td>OH</td><td>construire l’ARN</td></tr><tr><td>désoxyribonucléotide (ADN)</td><td>H</td><td>OH</td><td>construire l’ADN</td></tr><tr><td>didésoxyribonucléotide (terminateur)</td><td>H</td><td>H</td><td>arrêter la copie</td></tr></tbody></table></div><p>« Didésoxy » veut dire « sans deux oxygènes ». Sans OH en 3′, le phosphate du nucléotide suivant n’a rien où s’attacher.</p></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>Nucleotide</th><th>2′ carbon</th><th>3′ carbon</th><th>Job</th></tr></thead><tbody><tr><td>ribonucleotide (RNA)</td><td>OH</td><td>OH</td><td>build RNA</td></tr><tr><td>deoxyribonucleotide (DNA)</td><td>H</td><td>OH</td><td>build DNA</td></tr><tr><td>dideoxyribonucleotide (terminator)</td><td>H</td><td>H</td><td>stop the copying</td></tr></tbody></table></div><p>“Dideoxy” means “missing two oxygens”. With no OH at 3′, the phosphate of the next nucleotide has nothing to attach to.</p></div>
+</section>
+<section class="notes" id="avant">
+  <h2><l-fr>1990 et aujourd’hui</l-fr><l-en>1990 and today</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th></th><th>Projet génome humain</th><th>Aujourd’hui</th></tr></thead><tbody><tr><td>Durée pour un génome</td><td>13 ans</td><td>1 à 2 jours</td></tr><tr><td>Coût</td><td>près de 3 milliards de dollars américains</td><td>moins de 1 000 dollars</td></tr><tr><td>Longueur lue d’un coup</td><td>environ 800 lettres</td><td>150 lettres, ou plus de 10 000 avec d’autres appareils</td></tr><tr><td>Lectures en même temps</td><td>quelques dizaines</td><td>des millions</td></tr></tbody></table></div><p>En 2003, il manquait encore environ 8 % du génome, surtout des régions très répétitives. Le texte complet, d’un bout à l’autre, date de 2022.</p></div>
+  <div class="en"><div class="defile"><table><thead><tr><th></th><th>Human Genome Project</th><th>Today</th></tr></thead><tbody><tr><td>Time for one genome</td><td>13 years</td><td>1 to 2 days</td></tr><tr><td>Cost</td><td>nearly 3 billion US dollars</td><td>less than 1,000 dollars</td></tr><tr><td>Length read in one go</td><td>about 800 letters</td><td>150 letters, or more than 10,000 with other machines</td></tr><tr><td>Reads at the same time</td><td>a few dozen</td><td>millions</td></tr></tbody></table></div><p>In 2003, about 8% of the genome was still missing, mostly very repetitive regions. The complete text, from end to end, dates from 2022.</p></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Lis l’ADN</l-fr><l-en>1. Read the DNA</l-en></a></li><li><a href="#ex2"><l-fr>2. Assemble les morceaux</l-fr><l-en>2. Put the pieces together</l-en></a></li><li><a href="#ex3"><l-fr>3. Vrai ou faux?</l-fr><l-en>3. True or false?</l-en></a></li><li><a href="#ex4"><l-fr>4. Explique avec tes mots</l-fr><l-en>4. Explain in your own words</l-en></a></li><li><a href="#ex5"><l-fr>5. Les mots de la leçon</l-fr><l-en>5. The words of the lesson</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Lis l’ADN</l-fr><l-en>1. Read the DNA</l-en></h2>
+  <p><l-fr>Chaque pic est une copie qui passe devant le laser, la plus courte en premier. Écris la suite des lettres.</l-fr><l-en>Each peak is a copy going past the laser, the shortest first. Write the sequence of letters.</l-en></p>
+  <div class="perso" data-exercice="0"><canvas width="1000" height="360"></canvas><div class="choixs"></div><p class="effet" role="status"></p></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Assemble les morceaux</l-fr><l-en>2. Put the pieces together</l-en></h2>
+  <p><l-fr>Voici des lectures d’un même ADN. Mets-les dans l’ordre grâce à leurs bouts pareils. Commence par ATGG.</l-fr><l-en>Here are reads of the same DNA. Put them in order using their matching ends. Start with ATGG.</l-en></p>
+  <div class="ordre" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Vrai ou faux?</l-fr><l-en>3. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Explique avec tes mots</l-fr><l-en>4. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Les mots de la leçon</l-fr><l-en>5. The words of the lesson</l-en></h2>
+  <div class="cartes" data-exercice="4"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#guelph"><l-fr>Le code-barres de la vie, à Guelph</l-fr><l-en>The barcode of life, in Guelph</l-en></a></li><li><a href="#loi"><l-fr>La loi canadienne sur les tests génétiques</l-fr><l-en>Canada’s law on genetic tests</l-en></a></li></ul>
+
+<section class="notes" id="guelph">
+  <h2><l-fr>Le code-barres de la vie, à Guelph</l-fr><l-en>The barcode of life, in Guelph</l-en></h2>
+  <div class="fr"><p>En 2003, Paul Hebert et son équipe de l’Université de Guelph ont proposé de reconnaître chaque espèce animale avec un seul morceau d’environ 650 lettres, dans un gène des mitochondries. Leur base de données contient maintenant des millions de codes. Elle sert à trouver des espèces nouvelles, à repérer un insecte nuisible à la frontière, ou à vérifier que le poisson vendu au marché est bien celui de l’étiquette.</p></div>
+  <div class="en"><p>In 2003, Paul Hebert and his team at the University of Guelph proposed recognizing every animal species from a single piece of about 650 letters, in a mitochondrial gene. Their database now holds millions of codes. It is used to find new species, to spot a harmful insect at the border, or to check that the fish sold at the market is the one on the label.</p></div>
+</section>
+<section class="notes" id="loi">
+  <h2><l-fr>La loi canadienne sur les tests génétiques</l-fr><l-en>Canada’s law on genetic tests</l-en></h2>
+  <div class="fr"><p>Depuis 2017, la <i>Loi sur la non-discrimination génétique</i> interdit d’obliger quelqu’un à passer un test génétique, ou à en montrer les résultats, pour obtenir un contrat, un emploi ou une assurance. En 2020, la Cour suprême du Canada a confirmé cette loi. Elle ne règle pas tout : que peut faire une entreprise de généalogie avec l’ADN que tu lui envoies? Il faut lire ce que l’on signe.</p></div>
+  <div class="en"><p>Since 2017, the <i>Genetic Non-Discrimination Act</i> has made it illegal to force someone to take a genetic test, or to show the results, in order to get a contract, a job or insurance. In 2020, the Supreme Court of Canada upheld this law. It does not settle everything: what can a family tree company do with the DNA you send it? Read what you sign.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/biology-2e/pages/17-3-whole-genome-sequencing">OpenStax, Biology 2<sup>e</sup>, 17.3: Whole-Genome Sequencing</a></li><li><a href="https://www.genome.gov/human-genome-project"><l-fr>National Human Genome Research Institute : le projet génome humain</l-fr><l-en>National Human Genome Research Institute: The Human Genome Project</l-en></a></li><li><a href="https://laws-lois.justice.gc.ca/eng/acts/G-2.5/"><l-fr>Loi sur la non-discrimination génétique</l-fr><l-en>Genetic Non-Discrimination Act</l-en></a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI4U : E1.5, E1.6, E2.4</l-fr><l-en>SBI4U curriculum (codes of the French document): E1.5, E1.6, E2.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="electrophorese.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>L’électrophorèse sur gel</l-fr><l-en>Gel electrophoresis</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biologie, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sbi4u/sequencage.html" data-title="DNA sequencing | SBI4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Biochemistry</a>
+<a data-to="index.html#C">Metabolic processes</a>
+<a data-to="index.html#D">Homeostasis</a>
+<a data-to="index.html#E">Molecular genetics</a>
+<a data-to="index.html#F">Population dynamics</a>
+</nav>
+<a class="lang" data-to="../../sbi4u/sequencage.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biology, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+</template>
+</body>
+</html>
