@@ -131,5 +131,5 @@ const LECON = {
     ['LibreTexts, Triton College, Determination of an Equilibrium Constant', 'https://chem.libretexts.org/Courses/Triton_College/General_Chemistry_II_Lab_Manual/02%3A_Determination_of_an_Equilibrium_Constant/2.01%3A_Determination_of_an_Equilibrium_Constant_-_Experiment'],
     ['OpenStax, Chemistry 2e, 13.4 Equilibrium Calculations', 'https://openstax.org/books/chemistry-2e/pages/13-4-equilibrium-calculations']
   ],
-  dire: { fr: { 'Chatelier': 'Châtelier', 'IVÉ': 'i-vé-é', 'mol/L': 'mole par litre', 'fer(III)': 'fer trois' }, en: { 'Chatelier': 'shah tell yay', 'iron(III)': 'iron three', 'iron(III': 'iron three', '[FeSCN²⁺]': 'F E S C N two plus', 'FeSCN²⁺': 'F E S C N two plus' } }
+  dire: { fr: { 'Chatelier': 'Châtelier', 'IVÉ': 'i-vé-hé', 'mol/L': 'mole par litre', 'fer(III)': 'fer trois', 'fer(III': 'fer trois' }, en: { 'Chatelier': 'shah tell yay', 'iron(III)': 'iron three', 'iron(III': 'iron three', '[FeSCN²⁺]': 'F E S C N two plus', 'FeSCN²⁺': 'F E S C N two plus' } }
 };

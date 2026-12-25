@@ -111,6 +111,16 @@ const Eq = {
   /* ---- a crystal seen from the side: cations and anions in turn, l x c places. libre(i) = 0 (in the crystal) to 1 (in the water, at P(i)). r1, r2 = sizes ---- */
   cristal(x, y, l, c, p, o) { const N = l * c; for (let i = 0; i < N; i++) { const col = i % c, row = Math.floor(i / c), pos = (row + col) % 2 === 0, k = o.libre ? o.libre(i) : 0, q = [x + (col - (c - 1) / 2) * p, y + row * p], z = k > 0 ? mix(q, o.P(i), k) : q; Ch.ion(pos ? o.n1 : o.n2, z[0], z[1], pos ? o.r1 : o.r2, o.al ?? 1, pos ? o.c1 : o.c2); } },
 
+  /* a salt that dissolves: l rows of c ions, (x, y) = middle of the bottom row, p = step, n = how many groups are in the water at this moment (they keep changing with those of the crystal).
+     o = { g: ions of a group (2: MX, 3: MX₂ with one cation and two anions, c must be a multiple of g), m: groups that take part (from the top), n1, n2, r1, r2, c1, c2, X, Y, W, H = box of the water, t, ph, al, v } */
+  satur(x, y, l, c, p, n, o) {
+    const g = o.g || 2, G = Math.floor(l * c / g), m = Math.min(G, o.m || G), t = o.t || 0, al = o.al ?? 1, ph = o.ph ?? t * .35, F = []; if (al < .01) return;
+    for (let i = 0; i < G * g; i++) { const row = l - 1 - Math.floor(i / c), col = i % c, j = Math.floor(i / g), pos = g === 2 ? (row + col) % 2 === 0 : (col + row) % 3 === 0, q = j < m ? this.q(j, m, n, ph, .6) : 0, r = pos ? o.r1 : o.r2, z = [x + (col - (c - 1) / 2) * p, y + row * p], w = this.vol(i + 3, t, o.W - 2 * r, o.H - 2 * r, o.v || .8); F.push({ q, pos, r, z, w: [o.X + w[0], o.Y + w[1]] }); }
+    const W = this.ecarte(F.map(f => f.q > .8 ? f.w : null), Math.max(o.r1, o.r2) * 2.05, 4); F.map((f, i) => [f, f.q > .8 && W[i] ? W[i] : f.w]).sort((a, b) => a[0].q - b[0].q).forEach(([f, w]) => { const a = f.q > 0 ? mix(f.z, w, f.q) : f.z; Ch.ion(f.pos ? o.n1 : o.n2, a[0], a[1] + Math.sin(Math.PI * f.q) * .5, f.r, al, f.pos ? o.c1 : o.c2); });
+  },
+  /* a heap of powder on the bottom of a glass: (x, y) = middle of its foot, w wide, h high */
+  poudre(x, y, w, h, c, al = 1) { if (al < .01 || h < .02) return; const n = 26, H = i => h * (Math.cos((i / n - .5) * Math.PI) ** .7) * (.9 + .16 * hasard(i * 3 + 1)); D.ligne([...Array.from({ length: n + 1 }, (_, i) => [x + (i / n - .5) * w, y + (i && i < n ? H(i) : 0)])], sombre(c, .12), .03, al, { ferme: 1, plein: c }); for (let i = 0; i < 40; i++) { const a = hasard(i + 7) - .5, b = hasard(i + 91); D.ball_([x + a * w * .86, y + b * h * .8 * Math.cos(a * Math.PI) ** .7], .035 + .03 * hasard(i), i % 3 ? clair(c, .5) : sombre(c, .16), al); } },
+
   /* a still canvas of w x h units, tel = [w, h] on a phone: its height follows. f draws with D and Ch */
   toile(c, w, h, f, tel) { const T = tel && matchMedia('(max-width:640px)').matches ? tel : [w, h]; c.style.aspectRatio = T[0] + ' / ' + T[1]; const d = toile(c, w, h, d => Ch.sur(d, () => f(d)), tel); quandLangue(d.peindre); return d; },
 
