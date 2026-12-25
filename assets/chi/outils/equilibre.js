@@ -42,6 +42,13 @@ const Eq = {
     const al = o.al ?? 1, r = o.r || .22, t = o.t || 0, c = 2 * (N - n) / (w * h), R = .12 * Math.min(w, h); if (al < .01) return; if (o.fond !== false) D.plaque(x, y, w, h, 'rgba(255,255,255,.55)', al, R); D.plaque(x, y, w, h, this.BRUN, al * cl(c * (o.teinte || 1), 0, .62), o.fond === false ? .02 : R); if (o.fond !== false) D.cadreFin(x, y, w, h, al, '#5f6d8a', .06);
     const F = this.foule(w, h, N, n, { t, ph: o.ph, v: o.v || 1.3, d: r * 1.64, ra: r * 2.05 }), vers = (a, b, q) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * q; F.P.forEach((p, i) => { const l = 6.28 * hasard(i + 3) + t * 1.4; this.no2(x + p.a[0], y + p.a[1], r, vers(l, p.r + Math.PI, p.q), al); this.no2(x + p.b[0], y + p.b[1], r, vers(-l + 1, p.r, p.q), al); });
   },
+  /* H₂ + I₂ ⇌ 2 HI in a box: N pairs, k of them turned into two HI (k can be 2.5: a pair is on its way). Atoms never vanish. o.t, o.r = size, o.v = speed, o.al, o.fond = false: no box */
+  gazHI(x, y, w, h, N, k, o = {}) {
+    const al = o.al ?? 1, r = o.r || .3, t = o.t || 0, l = r * .82, R = .12 * Math.min(w, h); if (al < .01) return; if (o.fond !== false) { D.plaque(x, y, w, h, 'rgba(255,255,255,.55)', al, R); D.plaque(x, y, w, h, '#8a3fc4', al * .26 * (1 - k / Math.max(1, N) * .8), R); D.cadreFin(x, y, w, h, al, '#5f6d8a', .06); }
+    const W = w - 4.4 * r, H = h - 4.4 * r, M = [], S = []; for (let i = 0; i < N; i++) { const s = cl(k - (i * this.saut(N)) % N), q = Math.sin(Math.PI * s) ** .7; S.push([s, q]); const c = this.vol(i + .5, t, W, H, (o.v || 1.2) * .7); for (const j of [0, 1]) M.push(mix(this.vol(2 * i + j, t, W, H, o.v || 1.2), [c[0] + (j - .5) * r * 1.6, c[1]], q)); }
+    const Q = this.ecarte(M, r * 3.8, 8); S.forEach(([s, q], i) => { const c = mix(Q[2 * i], Q[2 * i + 1], .5), av = s < .5, P = [0, 1].map(j => { const a = hasard(2 * i + j) * 6.28 + t * (.8 + hasard(i + j)) * (j ? -1 : 1), z = Q[2 * i + j]; return [[z[0] + Math.cos(a) * l, z[1] + Math.sin(a) * l], [z[0] - Math.cos(a) * l, z[1] - Math.sin(a) * l]]; }), C = [[-1, 1], [-1, -1], [1, 1], [1, -1]].map(([a, b]) => [c[0] + a * l, c[1] + b * l]);
+      const A = av ? [P[0][0], P[0][1], P[1][0], P[1][1]] : [P[0][0], P[1][0], P[0][1], P[1][1]]; ['H', 'H', 'I', 'I'].forEach((e, j) => { const p = mix(A[j], C[j], q); D.ball(e, x + cl(p[0], -w / 2 + r, w / 2 - r), y + cl(p[1], -h / 2 + r, h / 2 - r), r * (e === 'H' ? .66 : 1.05), al, ''); }); });
+  },
   /* the outline of an open jar: middle of the bottom, inside width and height */
   bocal(x, y, w, h, al = 1) { if (al < .01) return; const r = .45, L_ = x - w / 2, R = x + w / 2, P = [[L_ - .22, y + h + .05], [L_, y + h - .08], [L_, y + r]]; for (let i = 0; i <= 8; i++) { const a = Math.PI + i / 8 * Math.PI / 2; P.push([L_ + r + Math.cos(a) * r, y + r + Math.sin(a) * r]); } for (let i = 0; i <= 8; i++) { const a = Math.PI * 1.5 + i / 8 * Math.PI / 2; P.push([R - r + Math.cos(a) * r, y + r + Math.sin(a) * r]); } P.push([R, y + h - .08], [R + .22, y + h + .05]); D.ligne(P, '#7f8dab', .09, al); D.ligne([[L_ + .3, y + h * .9], [L_ + .3, y + h * .2]], '#ffffff', .11, al * .7); },
   /* a cylinder with a piston. (x, y) = middle of the bottom, w x h inside, k = part of the height left for the gas. Gives back the box of the gas { x, y, w, h } */
@@ -93,6 +100,9 @@ const Eq = {
 
   /* ---- a crystal seen from the side: cations and anions in turn, l x c places. libre(i) = 0 (in the crystal) to 1 (in the water, at P(i)). r1, r2 = sizes ---- */
   cristal(x, y, l, c, p, o) { const N = l * c; for (let i = 0; i < N; i++) { const col = i % c, row = Math.floor(i / c), pos = (row + col) % 2 === 0, k = o.libre ? o.libre(i) : 0, q = [x + (col - (c - 1) / 2) * p, y + row * p], z = k > 0 ? mix(q, o.P(i), k) : q; Ch.ion(pos ? o.n1 : o.n2, z[0], z[1], pos ? o.r1 : o.r2, o.al ?? 1, pos ? o.c1 : o.c2); } },
+
+  /* a still canvas of w x h units, tel = [w, h] on a phone: its height follows. f draws with D and Ch */
+  toile(c, w, h, f, tel) { const T = tel && matchMedia('(max-width:640px)').matches ? tel : [w, h]; c.style.aspectRatio = T[0] + ' / ' + T[1]; const d = toile(c, w, h, d => Ch.sur(d, () => f(d)), tel); quandLangue(d.peindre); return d; },
 
   /* ---- what every activity needs: a canvas c, sliders in z, choices in r, buttons in b, the sentence in d ---- */
   labo(root, ordre = 'zrcbd') { root.innerHTML = ''; const o = { c: el('canvas'), z: el('div', 'reglages'), r: el('div', 'rang'), b: el('div', 'rang'), d: el('p', 'effet') }; o.d.setAttribute('role', 'status'); o.c.setAttribute('role', 'img'); o.c.setAttribute('aria-label', 'Simulation'); root.append(...[...ordre].map(k => o[k])); o.dis = (fr, en, cl_ = '') => { o.d.className = 'effet ' + cl_; o.d.innerHTML = bi(signe(fr), signe(en)); }; return o; }
