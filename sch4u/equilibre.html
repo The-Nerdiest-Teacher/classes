@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’équilibre dynamique | SCH4U</title>
+<meta name="description" content="Dans une bouteille fermée ou un tube scellé, tout semble arrêté. Voici ce que font les molécules pendant que rien ne change.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<meta property="og:title" content="L’équilibre dynamique | SCH4U">
+<meta property="og:description" content="Dans une bouteille fermée ou un tube scellé, tout semble arrêté. Voici ce que font les molécules pendant que rien ne change.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sch4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/chi/equilibre/lecon.js" defer></script>
+<script src="../assets/chi/equilibre/voix.js" defer></script>
+<script src="../assets/chi/outils/molecules.js" defer></script>
+<script src="../assets/chi/outils/chimie.js" defer></script>
+<script src="../assets/chi/outils/equilibre.js" defer></script>
+<script src="../assets/chi/equilibre/film.js" defer></script>
+<script src="../assets/chi/equilibre/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sch4u" data-lesson="equilibre" data-media="../chi/equilibre/" data-world="chimieE">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Organique</a>
+<a href="index.html#C">Structures</a>
+<a href="index.html#D">Énergie et vitesse</a>
+<a href="index.html#E">Équilibre</a>
+</nav>
+<a class="lang" href="../en/sch4u/equilibre.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#E"><l-fr>Systèmes chimiques et équilibre</l-fr><l-en>Chemical systems and equilibrium</l-en></a></p>
+<h1><l-fr>L’équilibre dynamique</l-fr><l-en>Dynamic equilibrium</l-en></h1>
+<p class="intro"><l-fr>Dans une bouteille fermée ou un tube scellé, tout semble arrêté. Voici ce que font les molécules pendant que rien ne change.</l-fr><l-en>In a closed bottle or a sealed tube, everything seems to have stopped. Here is what the molecules do while nothing changes.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : L’équilibre dynamique" data-en="Animated lesson: Dynamic equilibrium">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">L’équilibre dynamique</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="L’équilibre dynamique"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#types"><l-fr>Trois sortes d’équilibres</l-fr><l-en>Three kinds of equilibrium</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>dire pourquoi il faut un système fermé</l-fr><l-en>say why a closed system is needed</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>expliquer comment deux vitesses deviennent égales</l-fr><l-en>explain how two rates become equal</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>décrire l’équilibre d’une solution saturée</l-fr><l-en>describe the equilibrium of a saturated solution</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>reconnaître une réaction réversible et l’écrire avec ⇌</l-fr><l-en>recognize a reversible reaction and write it with ⇌</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>prédire l’équilibre selon le point de départ</l-fr><l-en>predict the equilibrium from the starting point</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>distinguer constant et égal</l-fr><l-en>tell constant from equal</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>donner une preuve que les deux sens continuent</l-fr><l-en>give evidence that both directions go on</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Ouvert ou fermé</l-fr><l-en>Open or closed</l-en></td><td><l-fr>Le couvercle garde la vapeur dans le bocal.</l-fr><l-en>The lid keeps the vapour in the jar.</l-en></td><td><l-fr>L’équilibre a besoin d’un système fermé.</l-fr><l-en>Equilibrium needs a closed system.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Deux vitesses qui se rejoignent</l-fr><l-en>Two rates that meet</l-en></td><td><l-fr>La condensation accélère jusqu’à rejoindre l’évaporation.</l-fr><l-en>Condensation speeds up until it matches evaporation.</l-en></td><td><l-fr>Les quantités ne changent plus.</l-fr><l-en>The amounts stop changing.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#c9efd9">3</button></td><td><l-fr>Un cristal qui travaille en secret</l-fr><l-en>A crystal at work in secret</l-en></td><td><l-fr>Le solide se dissout et se reforme en même temps.</l-fr><l-en>The solid dissolves and forms again at the same time.</l-en></td><td><l-fr>La concentration de la solution reste la même.</l-fr><l-en>The concentration of the solution stays the same.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffd9b8">4</button></td><td><l-fr>Une réaction réversible</l-fr><l-en>A reversible reaction</l-en></td><td><l-fr>N<sub>2</sub>O<sub>4</sub> se coupe et NO<sub>2</sub> se recolle.</l-fr><l-en>N<sub>2</sub>O<sub>4</sub> splits and NO<sub>2</sub> joins again.</l-en></td><td><l-fr>La double flèche ⇌ dit que les deux sens ont lieu.</l-fr><l-en>The double arrow ⇌ says that both ways take place.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffd9b8">5</button></td><td><l-fr>Partir d’un côté ou de l’autre</l-fr><l-en>Starting from either side</l-en></td><td><l-fr>On part des réactifs ou des produits.</l-fr><l-en>We start from the reactants or the products.</l-en></td><td><l-fr>On arrive au même équilibre à la même température.</l-fr><l-en>We reach the same equilibrium at the same temperature.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffd9b8">6</button></td><td><l-fr>Égales, mais quoi?</l-fr><l-en>Equal, but what?</l-en></td><td><l-fr>Les vitesses sont égales, les concentrations sont constantes.</l-fr><l-en>The rates are equal, the concentrations are constant.</l-en></td><td><l-fr>Constant ne veut pas dire égal.</l-fr><l-en>Constant does not mean equal.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ddd2fb">7</button></td><td><l-fr>Comment le sait-on?</l-fr><l-en>How do we know?</l-en></td><td><l-fr>L’iode marqué passe du solide à la solution.</l-fr><l-en>The labelled iodine moves from the solid to the solution.</l-en></td><td><l-fr>L’échange continue pendant l’équilibre.</l-fr><l-en>The exchange goes on during equilibrium.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="types">
+  <h2><l-fr>Trois sortes d’équilibres</l-fr><l-en>Three kinds of equilibrium</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th></th><th>Exemple</th><th>Équation</th><th>Ce qui reste constant</th></tr></thead><tbody><tr><th>Changement d’état</th><td>eau dans un bocal fermé</td><td>H<sub>2</sub>O(l) ⇌ H<sub>2</sub>O(g)</td><td>la pression de la vapeur, le niveau de l’eau</td></tr><tr><th>Dissolution</th><td>sel au fond d’une solution saturée</td><td>NaCl(s) ⇌ Na<sup>+</sup>(aq) + Cl<sup>−</sup>(aq)</td><td>la concentration des ions, la masse du solide</td></tr><tr><th>Réaction chimique</th><td>gaz brun dans un tube scellé</td><td>N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2 NO<sub>2</sub>(g)</td><td>la couleur, la pression, chaque concentration</td></tr></tbody></table></div><p>Les deux premiers sont des équilibres <b>physiques</b> : aucune nouvelle substance ne se forme. Un <b>système homogène</b> n’a qu’une seule phase, comme N<sub>2</sub>O<sub>4</sub> et NO<sub>2</sub>, tous les deux des gaz. Un <b>système hétérogène</b> en a plusieurs, comme le sel et sa solution.</p></div>
+  <div class="en"><div class="defile"><table><thead><tr><th></th><th>Example</th><th>Equation</th><th>What stays constant</th></tr></thead><tbody><tr><th>Change of state</th><td>water in a closed jar</td><td>H<sub>2</sub>O(l) ⇌ H<sub>2</sub>O(g)</td><td>the vapour pressure, the water level</td></tr><tr><th>Dissolving</th><td>salt at the bottom of a saturated solution</td><td>NaCl(s) ⇌ Na<sup>+</sup>(aq) + Cl<sup>−</sup>(aq)</td><td>the concentration of the ions, the mass of solid</td></tr><tr><th>Chemical reaction</th><td>brown gas in a sealed tube</td><td>N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2 NO<sub>2</sub>(g)</td><td>the colour, the pressure, each concentration</td></tr></tbody></table></div><p>The first two are <b>physical</b> equilibria: no new substance forms. A <b>homogeneous system</b> has only one phase, like N<sub>2</sub>O<sub>4</sub> and NO<sub>2</sub>, both gases. A <b>heterogeneous system</b> has several, like salt and its solution.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>« La réaction est finie. »</b> Non : elle continue dans les deux sens, à la même vitesse.</li><li><b>« Il y a autant de réactifs que de produits. »</b> C’est rare. Les quantités sont constantes, pas égales.</li><li><b>« Rien ne change, donc c’est l’équilibre. »</b> Une bougie qui brûle régulièrement a aussi une flamme constante, mais elle reçoit de l’air et perd des gaz. Le système est ouvert : ce n’est pas un équilibre.</li><li><b>« Il faut partir des réactifs. »</b> On peut partir des produits ou d’un mélange.</li></ul></div>
+  <div class="en"><ul><li><b>“The reaction is over.”</b> No: it goes on both ways, at the same rate.</li><li><b>“There is as much reactant as product.”</b> That is rare. The amounts are constant, not equal.</li><li><b>“Nothing changes, so it is equilibrium.”</b> A candle that burns steadily also has a constant flame, but it takes in air and loses gases. The system is open: this is not equilibrium.</li><li><b>“We must start from the reactants.”</b> We can start from the products or from a mixture.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Deux bacs, deux gobelets</l-fr><l-en>1. Two tubs, two cups</l-en></a></li><li><a href="#ex2"><l-fr>2. Le bocal</l-fr><l-en>2. The jar</l-en></a></li><li><a href="#ex3"><l-fr>3. Équilibre ou non?</l-fr><l-en>3. Equilibrium or not?</l-en></a></li><li><a href="#ex4"><l-fr>4. Du mélange à l’équilibre</l-fr><l-en>4. From the mixture to equilibrium</l-en></a></li><li><a href="#ex5"><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></a></li><li><a href="#ex6"><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Deux bacs, deux gobelets</l-fr><l-en>1. Two tubs, two cups</l-en></h2>
+  <p><l-fr>À chaque tour, un gobelet prend une part de l’eau du bac A et la verse dans B. Un autre fait l’inverse. Choisis la taille des gobelets et regarde où l’eau s’arrête.</l-fr><l-en>At each turn, one cup takes a share of the water in tub A and pours it into B. Another does the opposite. Choose the size of the cups and see where the water settles.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Le bocal</l-fr><l-en>2. The jar</l-en></h2>
+  <p><l-fr>Change la température et enlève le couvercle. Compare les deux vitesses.</l-fr><l-en>Change the temperature and take off the lid. Compare the two rates.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Équilibre ou non?</l-fr><l-en>3. Equilibrium or not?</l-en></h2>
+  <p><l-fr>Demande-toi si le système est fermé et si les deux sens ont lieu.</l-fr><l-en>Ask yourself whether the system is closed and whether both directions take place.</l-en></p>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Du mélange à l’équilibre</l-fr><l-en>4. From the mixture to equilibrium</l-en></h2>
+  <p><l-fr>On met du N<sub>2</sub>O<sub>4</sub> pur dans un tube et on le scelle.</l-fr><l-en>Pure N<sub>2</sub>O<sub>4</sub> is placed in a tube, which is sealed.</l-en></p>
+  <div class="ordre" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#autocuiseur"><l-fr>La vapeur d’une cocotte</l-fr><l-en>Steam in a pressure cooker</l-en></a></li><li><a href="#corps"><l-fr>Ton corps n’est pas à l’équilibre</l-fr><l-en>Your body is not at equilibrium</l-en></a></li></ul>
+
+<section class="notes" id="autocuiseur">
+  <h2><l-fr>La vapeur d’une cocotte</l-fr><l-en>Steam in a pressure cooker</l-en></h2>
+  <div class="fr"><p>Dans une cocotte sous pression, l’eau chaude est presque à l’équilibre avec sa vapeur. La vapeur s’accumule et la pression monte à environ deux fois celle de l’air. À cette pression, l’eau bout vers 120 °C au lieu de 100 °C, et les légumineuses cuisent beaucoup plus vite. La soupape laisse sortir un peu de vapeur : elle empêche la pression de monter trop haut. C’est aussi le principe de l’autoclave, qui stérilise les instruments à l’hôpital.</p></div>
+  <div class="en"><p>In a pressure cooker, hot water is almost at equilibrium with its vapour. The vapour builds up and the pressure rises to about twice that of the air. At this pressure, water boils at about 120 °C instead of 100 °C, and beans cook much faster. The valve lets out a little steam: it keeps the pressure from rising too high. This is also how an autoclave sterilizes instruments in a hospital.</p></div>
+</section>
+<section class="notes" id="corps">
+  <h2><l-fr>Ton corps n’est pas à l’équilibre</l-fr><l-en>Your body is not at equilibrium</l-en></h2>
+  <div class="fr"><p>Ta température et la quantité de sucre dans ton sang restent presque constantes, mais ce n’est pas un équilibre chimique. Ton corps est un système ouvert : il reçoit de la nourriture et du dioxygène, et il rejette du CO<sub>2</sub>, de l’eau et de la chaleur. On parle d’un <b>état stationnaire</b>. Une seule réaction, comme celle du bicarbonate dans le sang, peut quand même être très proche de l’équilibre.</p></div>
+  <div class="en"><p>Your temperature and the amount of sugar in your blood stay almost constant, but this is not chemical equilibrium. Your body is an open system: it takes in food and oxygen, and gives off CO<sub>2</sub>, water and heat. We call this a <b>steady state</b>. A single reaction, such as that of bicarbonate in the blood, can still be very close to equilibrium.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/chemistry-2e/pages/13-1-chemical-equilibria">OpenStax, Chemistry 2<sup>e</sup>, 13.1 Chemical Equilibria</a></li><li><a href="https://www.edu.gov.on.ca/fre/curriculum/secondary/2009science11_12Fr.pdf">Ministère de l’Éducation de l’Ontario, Sciences, 11<sup>e</sup> et 12<sup>e</sup> année</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH4U : E1.1, E1.2, E2.5</l-fr><l-en>SCH4U curriculum (codes of the French document): E1.1, E1.2, E2.5</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chimie, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sch4u/equilibre.html" data-title="Dynamic equilibrium | SCH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Organic</a>
+<a data-to="index.html#C">Structure</a>
+<a data-to="index.html#D">Energy and rates</a>
+<a data-to="index.html#E">Equilibrium</a>
+</nav>
+<a class="lang" data-to="../../sch4u/equilibre.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chemistry, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+</template>
+</body>
+</html>
