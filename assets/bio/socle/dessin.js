@@ -27,15 +27,16 @@ const lisible = c => { if (c.length === 4) c = '#' + [...c.slice(1)].map(q => q 
 
 /* ---- text: CO₂, H⁺, 5′. In film.js _('français', 'English') gives the words of the right language ---- */
 /* no line break inside "10 H⁺", thin or fixed spaces in French */
-const colle = s => String(s).replace(/(\d) (?=ATP|NADH|FADH|H⁺|%|°|m?mol|[cmµnk]?[gLms]\b)/g, '$1\u00a0');
+const colle = s => String(s).replace(/(\d) (?=ATP|NADH|FADH|H⁺|%|°|[mk]?mol|k?J\b|kPa\b|[cmµnkp]?[gLmsVAK]\b)/g, '$1\u00a0');
 const typo = s => colle(String(s).replace(/'/g, '’').replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»').replace(/ ([?!;:])/g, (m, c) => (c === ':' ? '\u00a0' : '') + c));
 const HAUTS = '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻', BAS = '₀₁₂₃₄₅₆₇₈₉₊₋', PLAT = '0123456789+−';
-const signe = s => String(s).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+/g, m => `<sup>${[...m].map(c => PLAT[HAUTS.indexOf(c)]).join('')}</sup>`).replace(/[₀-₉₊₋]+/g, m => `<sub>${[...m].map(c => PLAT[BAS.indexOf(c)]).join('')}</sub>`);
+/* K~a~ = a small a below, 10^−14^ = a small −14 above: for the letters and signs that have no small Unicode character */
+const signe = s => String(s).replace(/~([^~<>\s]{1,14})~/g, '<sub>$1</sub>').replace(/\^([^^<>\s]{1,14})\^/g, '<sup>$1</sup>').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+/g, m => `<sup>${[...m].map(c => PLAT[HAUTS.indexOf(c)]).join('')}</sup>`).replace(/[₀-₉₊₋]+/g, m => `<sub>${[...m].map(c => PLAT[BAS.indexOf(c)]).join('')}</sub>`);
 const FONT = 'Libre Franklin,Arial,sans-serif';
 
 /* ---- pictures ---- */
-const IMG = {}, IMAGES_ = [], SOURCE = new URL('../', document.currentScript.src).href;
-/* charger({ mito: 'chaine/mito.webp' }): the addresses start at assets/bio/ */
+const IMG = {}, IMAGES_ = [], SOURCE = new URL('../', MEDIA).href;
+/* charger({ mito: 'chaine/mito.webp' }): the addresses start at assets/bio/ in biology, at assets/chi/ in chemistry ('../bio/chaine/mito.webp' for a picture of biology) */
 function charger(o) { for (const n in o) IMAGES_.push(new Promise(ok => { const i = new Image; i.onload = i.onerror = () => { IMG[n] = i; ok(); if (!i.naturalWidth) console.error('no picture: ' + o[n]); }; i.src = SOURCE + o[n]; })); }
 function peint(n, l, h, f) { const c = document.createElement('canvas'); c.width = l; c.height = h; f(c.getContext('2d')); c.naturalWidth = l; c.naturalHeight = h; return IMG[n] = c; }
 const degrade = (g, f) => { const q = g.createRadialGradient(128, 128, 0, 128, 128, 128); f(q); g.fillStyle = q; g.fillRect(0, 0, 256, 256); };
@@ -193,7 +194,7 @@ const OUTILS = {
   cadreDe(x, y, w, h, al = 1, c = GOLD) { if (al < .02) return; const g = this.g; g.globalAlpha = al; for (const [k, q] of [['#fff', .17], [c, .095]]) { g.strokeStyle = k; g.lineWidth = q * this.u; this.rr(this.X(x - w / 2), this.Y(y + h / 2), w * this.u, h * this.u, .24 * this.u); g.stroke(); } g.globalAlpha = 1; },   // a frame around something
 
   /* text with small raised and lowered parts (CO₂, H⁺) and {2} = on gold. The size is in pixels */
-  parts(s) { return (LG === 'en' ? colle(s) : typo(s)).split(/([⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+|[₀-₉₊₋]+|\{.\})/).filter(Boolean).map(q => q[0] === '{' && q.length === 3 ? [q[1], 2] : HAUTS.includes(q[0]) ? [[...q].map(c => PLAT[HAUTS.indexOf(c)]).join(''), -1] : BAS.includes(q[0]) ? [[...q].map(c => PLAT[BAS.indexOf(c)]).join(''), 1] : [q, 0]); },
+  parts(s) { return (LG === 'en' ? colle(s) : typo(s)).split(/([⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+|[₀-₉₊₋]+|\{.\}|~[^~\s]{1,14}~|\^[^^\s]{1,14}\^)/).filter(Boolean).map(q => q.length > 2 && (q[0] === '~' || q[0] === '^') ? [q.slice(1, -1), q[0] === '^' ? -1 : 1] : q[0] === '{' && q.length === 3 ? [q[1], 2] : HAUTS.includes(q[0]) ? [[...q].map(c => PLAT[HAUTS.indexOf(c)]).join(''), -1] : BAS.includes(q[0]) ? [[...q].map(c => PLAT[BAS.indexOf(c)]).join(''), 1] : [q, 0]); },
   width(s, px, w = 600) { const g = this.g; let t = 0; for (const [q, k] of this.parts(s)) { g.font = `${w} ${k && k < 2 ? px * .68 : px}px ${FONT}`; t += g.measureText(q).width + (k === 2 ? px * .5 : k ? px * .02 : 0); } return t; },
   text(s, x, y, px, w = 600, al = 'left') {
     const g = this.g; g.textBaseline = 'middle'; g.textAlign = 'left'; const W = al === 'left' ? 0 : this.width(s, px, w); x -= al === 'center' ? W / 2 : al === 'right' ? W : 0;

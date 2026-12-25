@@ -234,7 +234,8 @@ const EXERCICES = {
     const L_ = X.items.map(([m, s]) => { const tr = el('tr', '', `<td>${deux(m)}</td><td>${deux(s)}</td>`); T.append(tr); return [tr.children[1], tr.children[0]]; });
     function montre(k) { B.forEach((b, i) => b.setAttribute('aria-pressed', i === k)); for (const l of L_) l.forEach((c, i) => { const cache = i === k; c.className = cache ? 'voile' : ''; cache ? (c.tabIndex = 0, c.setAttribute('role', 'button')) : (c.removeAttribute('tabindex'), c.removeAttribute('role')); c.onclick = cache ? () => c.classList.add('vu') : null; c.onkeydown = cache ? e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.classList.add('vu'); } } : null; }); } montre(0);
   },
-  perso(X, r) { const f = typeof ACTIVITES !== 'undefined' && ACTIVITES[X.id]; if (!f) return console.error(`activites.js has no ACTIVITES.${X.id}`); f(r); }
+  perso(X, r) { const f = typeof ACTIVITES !== 'undefined' && ACTIVITES[X.id]; if (!f) return console.error(`activites.js has no ACTIVITES.${X.id}`); f(r); },
+  ...(typeof EXERCICES_PLUS === 'undefined' ? {} : EXERCICES_PLUS)                       // other kinds, added by the tools of a course (chi/outils/chimie.js)
 };
 for (const r of $$('[data-exercice]')) { const X = LECON.exercices[+r.dataset.exercice]; EXERCICES[X.type](X, r); }
 

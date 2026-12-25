@@ -1,8 +1,8 @@
-/* What the four biology lessons share. This file comes first.
+/* What all the animated lessons share, biology and chemistry. This file comes first.
    Every page holds both languages: <l-fr>Suivant</l-fr><l-en>Next</l-en> for a few words, class="fr" and class="en" for whole paragraphs.
    bio.css shows only the language of <html lang>, so the FR | EN switch of the player keeps the lesson, the questions and the answers as they are. */
 
-const MEDIA = new URL(document.body.dataset.lesson + '/', document.currentScript.src).href;   // pictures and voices of this lesson
+const MEDIA = new URL(document.body.dataset.media || document.body.dataset.lesson + '/', document.currentScript.src).href;   // pictures and voices of this lesson. A chemistry page says where they are: ../chi/<lesson>/
 let LG = document.documentElement.lang === 'en' ? 'en' : 'fr';
 
 /* ---- two languages ---- */
