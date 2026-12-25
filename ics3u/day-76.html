@@ -3,17 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 76 : Construction, jour 4 : les tests et le gel des fonctionnalités</title>
-<meta name="description" content="Jour 76 : Construction, jour 4 : les tests et le gel des fonctionnalités">
+<title>Jour 76 : Construction, jour 4 : les tests et le gel des fonctionnalités | ICS3U</title>
+<meta name="description" content="Aujourd’hui, tu essaies de faire planter ton propre programme. À partir de demain, on n’ajoute plus rien : on corrige.">
 <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
+<meta property="og:title" content="Jour 76 : Construction, jour 4 : les tests et le gel des fonctionnalités | ICS3U">
+<meta property="og:description" content="Aujourd’hui, tu essaies de faire planter ton propre programme. À partir de demain, on n’ajoute plus rien : on corrige.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/marvel.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
 </head>
 <body data-base="../" data-day="76" data-world="marvel">
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="bar"><div class="wrap">
-<a class="name" href="../index.html">Études informatiques</a>
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">ICS3U</a></p>
 <button type="button" popovertarget="menu">Menu</button>
 <nav id="menu" popover>
 <a href="index.html">Horaire</a>
@@ -28,13 +33,48 @@
 <main class="wrap" id="main">
 <header class="title">
 <p class="where">Jour 76, <a href="index.html#unit-7">unité 7 : Projet final et révision</a></p>
-<h1>Construction, jour 4 : les tests et le gel des fonctionnalités</h1>
+<h1 class="long">Construction, jour 4 : les tests et le gel des fonctionnalités</h1>
 <img class="art" src="../assets/img/art-marvel.svg" width="1200" height="120" alt="" style="view-transition-name:unit-7">
+<nav class="strip" aria-label="Les jours de l'unité 7"><ol>
+<li><a href="day-70.html" title="Comment on fabrique un logiciel">70</a></li>
+<li><a href="day-71.html" title="L&#x27;analyse : une entrevue et une proposition">71</a></li>
+<li><a href="day-72.html" title="La conception : des diagrammes, des croquis et un plan de tests">72</a></li>
+<li><a href="day-73.html" title="Construction, jour 1 : un squelette qui s&#x27;exécute">73</a></li>
+<li><a href="day-74.html" title="Construction, jour 2 : le cœur">74</a></li>
+<li><a href="day-75.html" title="Construction, jour 3 : le cœur terminé et un rapport d&#x27;étape">75</a></li>
+<li><a href="day-76.html" title="Construction, jour 4 : les tests et le gel des fonctionnalités" aria-current="page">76</a></li>
+<li><a href="day-77.html" title="Construction, jour 5 : le guide d&#x27;utilisation et un code propre">77</a></li>
+<li><a href="day-78.html" title="L&#x27;essai par le client et les entrevues de projet">78</a></li>
+<li><a href="day-79.html" title="La vitrine, le portfolio et la remise">79</a></li>
+<li><a href="day-80.html" title="Révision de l&#x27;examen : les traces, le code, et au revoir">80</a></li>
+</ol></nav>
 </header>
 
 <div class="lesson">
+<aside>
+<details class="when">
+<summary>Les 75 minutes d’aujourd’hui</summary>
+<ol class="plan">
+<li><b>5 min</b> Mêlée</li>
+<li><b>50 min</b> Tester et rendre le programme sûr</li>
+<li><b>20 min</b> Échange et casse</li>
+</ol>
+</details>
+<details class="toc">
+<summary>Dans cette leçon</summary>
+<ol>
+<li><a href="#le-gel-des-fonctionnalites">Le gel des fonctionnalités</a></li>
+<li><a href="#remplis-ton-plan-de-tests">Remplis ton plan de tests</a></li>
+<li><a href="#rends-le-sur">Rends-le sûr</a></li>
+<li><a href="#de-bons-messages">De bons messages</a></li>
+<li><a href="#echange-et-casse-20-minutes">Échange et casse (20 minutes)</a></li>
+<li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
+<li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
+</ol>
+</details>
+</aside>
 <article>
-<p class="lore">Aujourd'hui, tu essaies de faire planter ton propre programme. À partir de demain, on n'ajoute plus rien : on corrige.</p>
+<p class="lore">Aujourd’hui, tu essaies de faire planter ton propre programme. À partir de demain, on n’ajoute plus rien : on corrige.</p>
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
@@ -43,14 +83,13 @@
 <li>Trouver et noter les bogues de façon organisée</li>
 </ul>
 </section>
-
-<h2>Le gel des fonctionnalités</h2>
-<p>À la fin de la période, plus de nouvelles fonctionnalités. C'est le <strong>gel des fonctionnalités</strong> (<em>feature freeze</em>). Les équipes le font avant chaque livraison, puisque chaque nouvelle fonctionnalité apporte de nouveaux bogues.</p>
-<h2>Remplis ton plan de tests</h2>
-<p>Exécute chaque test. Remplis <strong>Résultat obtenu</strong> et <strong>Réussi ou échoué</strong> honnêtement. Un plan de tests avec deux échecs et leurs corrections vaut plus qu'un plan qui dit « réussi » dix fois.</p>
-<p>Après chaque correction, exécute de nouveau <strong>tous</strong> les tests précédents. Si quelque chose qui fonctionnait est brisé, cela s'appelle une <strong>régression</strong>, et tu veux le savoir tout de suite.</p>
-<h2>Rends-le sûr</h2>
-<p>Regarde chaque endroit où la personne tape quelque chose, ou où un fichier est lu. Et si c'était :</p>
+<h2 id="le-gel-des-fonctionnalites">Le gel des fonctionnalités</h2>
+<p>À la fin de la période, plus de nouvelles fonctionnalités. C’est le <strong>gel des fonctionnalités</strong> (<em>feature freeze</em>). Les équipes le font avant chaque livraison, puisque chaque nouvelle fonctionnalité apporte de nouveaux bogues.</p>
+<h2 id="remplis-ton-plan-de-tests">Remplis ton plan de tests</h2>
+<p>Exécute chaque test. Remplis <strong>Résultat obtenu</strong> et <strong>Réussi ou échoué</strong> honnêtement. Un plan de tests avec deux échecs et leurs corrections vaut plus qu’un plan qui dit « réussi » dix fois.</p>
+<p>Après chaque correction, exécute de nouveau <strong>tous</strong> les tests précédents. Si quelque chose qui fonctionnait est brisé, cela s’appelle une <strong>régression</strong>, et tu veux le savoir tout de suite.</p>
+<h2 id="rends-le-sur">Rends-le sûr</h2>
+<p>Regarde chaque endroit où la personne tape quelque chose, ou où un fichier est lu. Et si c’était :</p>
 <ul>
 <li>vide?</li>
 <li>un mot là où tu attends un nombre?</li>
@@ -58,7 +97,7 @@
 <li>absent du disque?</li>
 </ul>
 <p>Utilise ta fonction <code>demander_entier</code> du jour 36, ou <code>try</code> et <code>except</code> autour de la ligne risquée.</p>
-<h2>De bons messages</h2>
+<h2 id="de-bons-messages">De bons messages</h2>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -77,12 +116,12 @@
 </tr>
 <tr>
 <td>Échec</td>
-<td>L'équipe n'a pas pu être enregistrée. La clé USB est-elle pleine?</td>
+<td>L’équipe n’a pas pu être enregistrée. La clé USB est-elle pleine?</td>
 </tr>
 </tbody>
 </table></div>
-<p>Un bon message dit ce qui s'est passé et quoi faire ensuite. Il ne blâme jamais la personne.</p>
-<h2>Échange et casse (20 minutes)</h2>
+<p>Un bon message dit ce qui s’est passé et quoi faire ensuite. Il ne blâme jamais la personne.</p>
+<h2 id="echange-et-casse-20-minutes">Échange et casse (20 minutes)</h2>
 <p>Hulk, écrase! Donne ton programme à une autre personne, avec cette seule consigne : « Essaie de le briser. » Note chaque problème :</p>
 <div class="scroll"><table>
 <thead>
@@ -108,41 +147,31 @@
 </tr>
 </tbody>
 </table></div>
-<p>Corrige dans cet ordre : les plantages et les données perdues, les mauvaises réponses, les écrans déroutants, l'apparence.</p>
+<p>Corrige dans cet ordre : les plantages et les données perdues, les mauvaises réponses, les écrans déroutants, l’apparence.</p>
 <section class="handin">
-<h2>À remettre aujourd'hui</h2>
+<h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
 <p>Ton plan de tests rempli et ta liste de bogues.</p>
 </section>
 <section class="new">
-<h2>Nouveau aujourd'hui</h2>
+<h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>
 <dl>
-<div><dt>gel des fonctionnalités (<em>feature freeze</em>)</dt><dd>Le moment où une équipe cesse d'ajouter des fonctionnalités et ne fait plus que corriger des bogues.</dd></div>
+<div><dt>gel des fonctionnalités (<em>feature freeze</em>)</dt><dd>Le moment où une équipe cesse d’ajouter des fonctionnalités et ne fait plus que corriger des bogues.</dd></div>
 <div><dt>régression</dt><dd>Un bogue dans quelque chose qui fonctionnait avant. Il apparaît après un changement fait ailleurs.</dd></div>
 </dl>
 </section>
+
+<p class="codes">Curriculum : <a href="outline.html#B3" title="Interpréter les messages d&#x27;erreur émis par les environnements de développement et d&#x27;exécution">B3.2</a>, <a href="outline.html#B3" title="Déterminer un ensemble de valeurs appropriées pour tester l&#x27;exactitude d&#x27;un programme">B3.4</a>, <a href="outline.html#B3" title="Déboguer des programmes à l&#x27;aide de différentes méthodes (traçage, exécution pas à pas, points d&#x27;interruption, observation des variables, insertion d&#x27;instructions)">B3.5</a>, <a href="outline.html#C1" title="Appliquer un plan de test (scénarios possibles, entrée des données, prédiction des résultats, comparaison avec les données de sortie)">C1.5</a>, <a href="outline.html#C2" title="Concevoir des algorithmes traitant des exceptions (division par zéro, racine carrée d&#x27;un nombre négatif)">C2.4</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a></p>
 <nav class="pager">
-<a rel="prev" href="day-75.html"><b>Jour 75</b>Construction, jour 3 : le cœur terminé et un rapport d&#x27;étape</a>
-<a rel="next" href="day-77.html"><b>Jour 77</b>Construction, jour 5 : le guide d&#x27;utilisation et un code propre</a>
+<a rel="prev" href="day-75.html"><b>Jour 75</b>Construction, jour 3 : le cœur terminé et un rapport d’étape</a>
+<a rel="next" href="day-77.html"><b>Jour 77</b>Construction, jour 5 : le guide d’utilisation et un code propre</a>
 </nav>
 </article>
-
-<aside>
-<section>
-<h2>Les 75 minutes d'aujourd'hui</h2>
-<ol class="plan">
-<li><b>5 min</b> Mêlée</li>
-<li><b>50 min</b> Tester et rendre le programme sûr</li>
-<li><b>20 min</b> Échange et casse</li>
-</ol>
-</section>
-<section>
-<h2>Curriculum</h2>
-<p><a href="outline.html#B3" title="Interpréter les messages d&#x27;erreur émis par les environnements de développement et d&#x27;exécution">B3.2</a>, <a href="outline.html#B3" title="Déterminer un ensemble de valeurs appropriées pour tester l&#x27;exactitude d&#x27;un programme">B3.4</a>, <a href="outline.html#B3" title="Déboguer des programmes à l&#x27;aide de différentes méthodes (traçage, exécution pas à pas, points d&#x27;interruption, observation des variables, insertion d&#x27;instructions)">B3.5</a>, <a href="outline.html#C1" title="Appliquer un plan de test (scénarios possibles, entrée des données, prédiction des résultats, comparaison avec les données de sortie)">C1.5</a>, <a href="outline.html#C2" title="Concevoir des algorithmes traitant des exceptions (division par zéro, racine carrée d&#x27;un nombre négatif)">C2.4</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a></p>
-</section>
-</aside>
 </div>
 </main>
 
-<footer class="foot"><div class="wrap"><p>Études informatiques. ICS3U, Introduction au génie informatique</p></div></footer>
+<footer class="foot"><div class="wrap">
+<p>ICS3U, Introduction au génie informatique</p>
+<p><a href="../index.html">Mes cours</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
 </body>
 </html>

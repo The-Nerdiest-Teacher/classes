@@ -3,18 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 22: while loops and checking input</title>
-<meta name="description" content="Day 22: while loops and checking input">
+<title>Day 22: while loops and checking input | ICS3U</title>
+<meta name="description" content="On the bridge, Gandalf lets nobody past. A while loop can do the same with a bad answer: it asks again until the answer is a good one.">
 <link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="../../assets/site.js" defer></script>
 <script src="../../assets/python.js" defer></script>
+<meta property="og:title" content="Day 22: while loops and checking input | ICS3U">
+<meta property="og:description" content="On the bridge, Gandalf lets nobody past. A while loop can do the same with a bad answer: it asks again until the answer is a good one.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/rings.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
 </head>
 <body data-base="../../" data-day="22" data-world="rings">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar"><div class="wrap">
-<a class="name" href="../index.html">Computer Studies</a>
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">ICS3U</a></p>
 <button type="button" popovertarget="menu">Menu</button>
 <nav id="menu" popover>
 <a href="index.html">Schedule</a>
@@ -31,9 +36,53 @@
 <p class="where">Day 22, <a href="index.html#unit-2">Unit 2: Python basics</a></p>
 <h1>while loops and checking input</h1>
 <img class="art" src="../../assets/img/art-rings.svg" width="1200" height="120" alt="" style="view-transition-name:unit-2">
+<nav class="strip" aria-label="The days of unit 2"><ol>
+<li><a href="day-11.html" title="Your first Python programs">11</a></li>
+<li><a href="day-12.html" title="Input and variables">12</a></li>
+<li><a href="day-13.html" title="Numbers, strings and data types">13</a></li>
+<li><a href="day-14.html" title="f-strings and a bill splitter">14</a></li>
+<li><a href="day-15.html" title="Making decisions with if and else">15</a></li>
+<li><a href="day-16.html" title="elif, and, or, not">16</a></li>
+<li><a href="day-17.html" title="Work period: Assignment 2, Choose your path">17</a></li>
+<li><a href="day-18.html" title="Random numbers and modules">18</a></li>
+<li><a href="day-19.html" title="Lists">19</a></li>
+<li><a href="day-20.html" title="for loops, totals and maximums">20</a></li>
+<li><a href="day-21.html" title="range, nested loops and a password maker">21</a></li>
+<li><a href="day-22.html" title="while loops and checking input" aria-current="page">22</a></li>
+<li><a href="day-23.html" title="Writing your own functions">23</a></li>
+<li><a href="day-24.html" title="Flowcharts, pseudocode and planning Hangman">24</a></li>
+<li><a href="day-25.html" title="Build Hangman">25</a></li>
+<li><a href="day-26.html" title="Work period: Assignment 3, Hangman">26</a></li>
+<li><a href="day-27.html" title="Unit 2 test: Python basics">27</a></li>
+</ol></nav>
 </header>
 
 <div class="lesson">
+<aside>
+<details class="when">
+<summary>Today’s 75 minutes</summary>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>25 min</b> Lesson</li>
+<li><b>30 min</b> Practice</li>
+<li><b>10 min</b> Exit ticket</li>
+</ol>
+</details>
+<details class="toc">
+<summary>In this lesson</summary>
+<ol>
+<li><a href="#warm-up">Warm-up</a></li>
+<li><a href="#while">while</a></li>
+<li><a href="#checking-input">Checking input</a></li>
+<li><a href="#loops-with-a-flag">Loops with a flag</a></li>
+<li><a href="#practice">Practice</a></li>
+<li><a href="#exit-ticket">Exit ticket</a></li>
+<li><a href="#hand-in-today">Hand in today</a></li>
+<li><a href="#side-quest-the-lord-of-the-rings">Side quest</a></li>
+<li><a href="#new-today">New today</a></li>
+</ol>
+</details>
+</aside>
 <article>
 <p class="lore">On the bridge, Gandalf lets nobody past. A while loop can do the same with a bad answer: it asks again until the answer is a good one.</p>
 <section class="goals">
@@ -45,10 +94,9 @@
 </ul>
 </section>
 <p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
-
-<h2>Warm-up</h2>
+<h2 id="warm-up">Warm-up</h2>
 <p>For which of these do you know the number of repeats before you start? Handing a cloak to each of nine walkers. Walking until you reach the mountain. Trying passwords at a magic door until one works. Climbing a stair of 20 steps.</p>
-<h2>while</h2>
+<h2 id="while">while</h2>
 <p>Use <code>for</code> when you know how many times. Use <code>while</code> when you are waiting for something to change.</p>
 <p>Read <code>while gold &lt; 200:</code> as "as long as the gold is under 200, keep doing this". Python checks the condition. If it is true, it runs the indented lines, then goes back up and checks again. When the condition is false, the loop is over and the program carries on below it.</p>
 <pre class="py run">gold = 100
@@ -73,7 +121,7 @@ print(f"Growing 5% a year, the dragon's gold doubles in {years} years")
 while count &lt; 5:
     print("Still walking to Mordor...")
 </pre>
-<h2>Checking input</h2>
+<h2 id="checking-input">Checking input</h2>
 <p>Never trust input. A <code>while</code> loop can refuse to go on until it makes sense. Checking input like this is called <strong>validation</strong>.</p>
 <pre class="py run">pies = int(input("How many pies, from 1 to 10? "))
 while pies &lt; 1 or pies &gt; 10:
@@ -81,7 +129,7 @@ while pies &lt; 1 or pies &gt; 10:
     pies = int(input("How many pies, from 1 to 10? "))
 print(f"Thank you. {pies} pies are on the way.")
 </pre>
-<h2>Loops with a flag</h2>
+<h2 id="loops-with-a-flag">Loops with a flag</h2>
 <p>A Boolean variable can control the loop. It is called a <strong>flag</strong>, because it signals whether to keep going. It reads almost like English.</p>
 <pre class="py run">walking = True
 days = 0
@@ -100,20 +148,20 @@ print("You make camp for the night")
     print(f"You say {word}. The doors do not move.")
 print("The doors swing open")
 </pre>
-<h2>Practice</h2>
+<h2 id="practice">Practice</h2>
 <p><strong>1. Countdown</strong> from 10 to 1 with <code>while</code>, then print "Happy birthday, Bilbo!"</p>
-<p><strong>2. The innkeeper's tally.</strong> Keep asking for prices until the innkeeper types 0. Print how many things were sold, and the total in silver.</p>
+<p><strong>2. The innkeeper’s tally.</strong> Keep asking for prices until the innkeeper types 0. Print how many things were sold, and the total in silver.</p>
 <p><strong>3. The doors of Moria.</strong> The password is "mellon". Give the traveller three tries. Print "The doors open" or "Something stirs in the lake".</p>
 <p><strong>4. Double six.</strong> At the Prancing Pony, roll two dice until both are 6. Print how many rolls it took. Then repeat the whole experiment 1,000 times and print the average. What number do you expect?</p>
 <p><strong>5. Collatz.</strong> Start with any whole number. If it is even, halve it. If it is odd, multiply by 3 and add 1. Repeat until you reach 1. Print each number and count the steps. Try 27. Nobody has ever proved that this always reaches 1, not even a wizard.</p>
-<h2>Exit ticket</h2>
+<h2 id="exit-ticket">Exit ticket</h2>
 <p>Rewrite <code>for i in range(3): print(i)</code> as a <code>while</code> loop. Which version is better here, and why?</p>
 <details>
 <summary>Why does the checking loop ask for input in two places?</summary>
 <p>The first gives the condition a value to test. The second gives the user a new chance. Without it, the loop would test the same bad number forever.</p>
 </details>
 <section class="handin">
-<h2>Hand in today</h2>
+<h2 id="hand-in-today">Hand in today</h2>
 <p>Your doors of Moria program (practice 3).</p>
 <pre class="py run" data-name="My hand-in" data-save="day-22"># Day 22: while loops and checking input
 # Name: 
@@ -122,12 +170,12 @@ print("The doors swing open")
 <p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
 </section>
 <section class="quest">
-<h2>Side quest: The Lord of the Rings</h2>
+<h2 id="side-quest-the-lord-of-the-rings">Side quest: The Lord of the Rings</h2>
 <p>Guard the bridge. Keep asking for the password until the traveller types "friend". Count the tries, and print the number at the end.</p>
 <p class="small">Optional. It uses only what you have learned so far.</p>
 </section>
 <section class="new">
-<h2>New today</h2>
+<h2 id="new-today">New today</h2>
 <dl>
 <div><dt><code>while</code></dt><dd>Repeats its indented lines for as long as its condition is true.</dd></div>
 <div><dt>infinite loop</dt><dd>A loop that never ends, because nothing inside it changes the condition.</dd></div>
@@ -137,30 +185,19 @@ print("The doors swing open")
 <div><dt><code>break</code></dt><dd>Leaves the loop at once.</dd></div>
 </dl>
 </section>
+
+<p class="codes">Curriculum: <a href="outline.html#B2" title="Explain how the control structures of a program work: sequence, selection and repetition">B2.3</a>, <a href="outline.html#B3" title="Explain the difference between logic errors, syntax errors and run-time errors">B3.1</a>, <a href="outline.html#B3" title="Correct logic errors, syntax errors and run-time errors">B3.3</a>, <a href="outline.html#C2" title="Design data-processing algorithms, such as validating input and working with the elements of an array">C2.2</a>, <a href="outline.html#C2" title="Design nested control structures, including a sentinel value that ends a loop">C2.3</a>, <a href="outline.html#C2" title="Design algorithms that handle exceptions, such as division by zero">C2.4</a>, <a href="outline.html#C3" title="Design user-friendly interfaces: console, web page or graphical">C3.4</a></p>
 <nav class="pager">
 <a rel="prev" href="day-21.html"><b>Day 21</b>range, nested loops and a password maker</a>
 <a rel="next" href="day-23.html"><b>Day 23</b>Writing your own functions</a>
 </nav>
 </article>
-
-<aside>
-<section>
-<h2>Today's 75 minutes</h2>
-<ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>25 min</b> Lesson</li>
-<li><b>30 min</b> Practice</li>
-<li><b>10 min</b> Exit ticket</li>
-</ol>
-</section>
-<section>
-<h2>Curriculum</h2>
-<p><a href="outline.html#B2" title="Explain how the control structures of a program work: sequence, selection and repetition">B2.3</a>, <a href="outline.html#B3" title="Explain the difference between logic errors, syntax errors and run-time errors">B3.1</a>, <a href="outline.html#B3" title="Correct logic errors, syntax errors and run-time errors">B3.3</a>, <a href="outline.html#C2" title="Design data-processing algorithms, such as validating input and working with the elements of an array">C2.2</a>, <a href="outline.html#C2" title="Design nested control structures, including a sentinel value that ends a loop">C2.3</a>, <a href="outline.html#C2" title="Design algorithms that handle exceptions, such as division by zero">C2.4</a>, <a href="outline.html#C3" title="Design user-friendly interfaces: console, web page or graphical">C3.4</a></p>
-</section>
-</aside>
 </div>
 </main>
 
-<footer class="foot"><div class="wrap"><p>Computer Studies. ICS3U, Introduction to Computer Science</p></div></footer>
+<footer class="foot"><div class="wrap">
+<p>ICS3U, Introduction to Computer Science</p>
+<p><a href="../index.html">My courses</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
 </body>
 </html>

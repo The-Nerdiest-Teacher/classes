@@ -3,18 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 38: Blackjack at the cantina: plan and first functions</title>
-<meta name="description" content="Day 38: Blackjack at the cantina: plan and first functions">
+<title>Day 38: Blackjack at the cantina: plan and first functions | ICS3U</title>
+<meta name="description" content="Han Solo won the Millennium Falcon from Lando at cards. Lando is also the dealer in your blackjack game, which we plan today before writing the first functions.">
 <link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="../../assets/site.js" defer></script>
 <script src="../../assets/python.js" defer></script>
+<meta property="og:title" content="Day 38: Blackjack at the cantina: plan and first functions | ICS3U">
+<meta property="og:description" content="Han Solo won the Millennium Falcon from Lando at cards. Lando is also the dealer in your blackjack game, which we plan today before writing the first functions.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/wars.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
 </head>
 <body data-base="../../" data-day="38" data-world="wars">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar"><div class="wrap">
-<a class="name" href="../index.html">Computer Studies</a>
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">ICS3U</a></p>
 <button type="button" popovertarget="menu">Menu</button>
 <nav id="menu" popover>
 <a href="index.html">Schedule</a>
@@ -29,11 +34,49 @@
 <main class="wrap" id="main">
 <header class="title">
 <p class="where">Day 38, <a href="index.html#unit-3">Unit 3: Functions and data</a></p>
-<h1>Blackjack at the cantina: plan and first functions</h1>
+<h1 class="long">Blackjack at the cantina: plan and first functions</h1>
 <img class="art" src="../../assets/img/art-wars.svg" width="1200" height="120" alt="" style="view-transition-name:unit-3">
+<nav class="strip" aria-label="The days of unit 3"><ol>
+<li><a href="day-28.html" title="Functions with inputs">28</a></li>
+<li><a href="day-29.html" title="Secret messages with the Caesar cipher">29</a></li>
+<li><a href="day-30.html" title="Dictionaries">30</a></li>
+<li><a href="day-31.html" title="Nesting, and a silent auction">31</a></li>
+<li><a href="day-32.html" title="Functions that give back an answer">32</a></li>
+<li><a href="day-33.html" title="Build a calculator">33</a></li>
+<li><a href="day-34.html" title="Scope, constants and a guessing game">34</a></li>
+<li><a href="day-35.html" title="Debugging and test plans">35</a></li>
+<li><a href="day-36.html" title="Handling errors with try and except">36</a></li>
+<li><a href="day-37.html" title="Classic algorithms">37</a></li>
+<li><a href="day-38.html" title="Blackjack at the cantina: plan and first functions" aria-current="page">38</a></li>
+<li><a href="day-39.html" title="Work period: Assignment 4, Blackjack at the cantina">39</a></li>
+<li><a href="day-40.html" title="Work period: Blackjack testing and polish">40</a></li>
+<li><a href="day-41.html" title="Unit 3 test: functions and data">41</a></li>
+</ol></nav>
 </header>
 
 <div class="lesson">
+<aside>
+<details class="when">
+<summary>Today’s 75 minutes</summary>
+<ol class="plan">
+<li><b>10 min</b> Play a few hands</li>
+<li><b>20 min</b> Plan</li>
+<li><b>40 min</b> Build the first functions</li>
+<li><b>5 min</b> Check in</li>
+</ol>
+</details>
+<details class="toc">
+<summary>In this lesson</summary>
+<ol>
+<li><a href="#play-first">Play first</a></li>
+<li><a href="#plan">Plan</a></li>
+<li><a href="#build-three-functions-today">Build three functions today</a></li>
+<li><a href="#next">Next</a></li>
+<li><a href="#hand-in-today">Hand in today</a></li>
+<li><a href="#new-today">New today</a></li>
+</ol>
+</details>
+</aside>
 <article>
 <p class="lore">Han Solo won the Millennium Falcon from Lando at cards. Lando is also the dealer in your blackjack game, which we plan today before writing the first functions.</p>
 <section class="goals">
@@ -45,20 +88,19 @@
 </ul>
 </section>
 <p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
-
-<h2>Play first</h2>
+<h2 id="play-first">Play first</h2>
 <p>Han Solo won the Millennium Falcon from Lando in a card game. In the cantinas of that galaxy the game is called sabacc. Ours has simpler rules: on Earth it is called blackjack, or twenty-one. In your program, Lando will deal the cards.</p>
 <p>In pairs, play three hands with real cards. One person is the dealer. Use our house rules:</p>
 <ul>
 <li>Number cards are worth their number. Jack, Queen and King are 10. An Ace is 11, or 1 if 11 would put you over 21.</li>
-<li>You and the dealer each get two cards. You see only the dealer's first card.</li>
+<li>You and the dealer each get two cards. You see only the dealer’s first card.</li>
 <li>You may keep taking cards ("hit") or stop ("stand"). Over 21 means you lose at once ("bust").</li>
 <li>When you stand, the dealer must take cards until they reach 17 or more.</li>
 <li>Closest to 21 wins. Equal totals are a draw. An Ace with a 10 in the first two cards is a <strong>blackjack</strong>, and beats everything except another blackjack.</li>
 <li>The deck is endless, so any card is always equally likely.</li>
 </ul>
 <p>There is no betting in this game, so nobody loses a starship today. It is a study of decisions and probability.</p>
-<h2>Plan</h2>
+<h2 id="plan">Plan</h2>
 <p>With your partner, make a list of the <strong>data</strong> you need and the <strong>functions</strong> that work on it. Compare it with this structure chart:</p>
 <figure>
 <svg viewBox="0 0 720 210" role="img" aria-label="Structure chart: play_game calls deal_card, calculate_score and compare">
@@ -70,7 +112,7 @@
 <figcaption>A structure chart shows which function calls which.</figcaption>
 </figure>
 
-<h2>Build three functions today</h2>
+<h2 id="build-three-functions-today">Build three functions today</h2>
 <pre class="py run" data-name="Blackjack">import random
 CARDS = [11, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10]    # the Ace starts as 11
 
@@ -121,14 +163,14 @@ def compare(player, dealer):
 </tbody>
 </table></div>
 <p>The fifth test catches many people. If one Ace changes to 1 and the total is still over 21, the next Ace has to change too. Which word in your code should be <code>while</code>?</p>
-<h2>Next</h2>
+<h2 id="next">Next</h2>
 <p>The next two days are work periods for <a href="assignment-4.html">Assignment 4: Blackjack at the cantina</a>.</p>
 <details>
 <summary>Why test functions one at a time?</summary>
 <p>If something goes wrong later, you already know these parts work, so you have fewer places to look.</p>
 </details>
 <section class="handin">
-<h2>Hand in today</h2>
+<h2 id="hand-in-today">Hand in today</h2>
 <p>Your three functions, with the six tests of <code>calculate_score()</code> and their results in comments.</p>
 <pre class="py run" data-name="My hand-in" data-save="day-38"># Day 38: Blackjack at the cantina: plan and first functions
 # Name: 
@@ -137,35 +179,24 @@ def compare(player, dealer):
 <p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
 </section>
 <section class="new">
-<h2>New today</h2>
+<h2 id="new-today">New today</h2>
 <dl>
 <div><dt>structure chart</dt><dd>A diagram that shows which function calls which.</dd></div>
 </dl>
 </section>
+
+<p class="codes">Curriculum: <a href="outline.html#B1" title="Define the scope and lifetime of variables">B1.4</a>, <a href="outline.html#B1" title="Describe different kinds of functions: with or without parameters, with or without a return value, recursive">B1.5</a>, <a href="outline.html#B3" title="Choose a suitable set of values to test that a program is correct">B3.4</a>, <a href="outline.html#C1" title="Describe problems in terms of input, processing and output">C1.1</a>, <a href="outline.html#C1" title="Use different approaches to solve problems">C1.2</a>, <a href="outline.html#C3" title="Design functions that meet given needs">C3.1</a>, <a href="outline.html#C3" title="Model a programming problem with a flowchart, UML, a data-flow diagram or pseudocode">C3.2</a></p>
 <nav class="pager">
 <a rel="prev" href="day-37.html"><b>Day 37</b>Classic algorithms</a>
 <a rel="next" href="day-39.html"><b>Day 39</b>Work period: Assignment 4, Blackjack at the cantina</a>
 </nav>
 </article>
-
-<aside>
-<section>
-<h2>Today's 75 minutes</h2>
-<ol class="plan">
-<li><b>10 min</b> Play a few hands</li>
-<li><b>20 min</b> Plan</li>
-<li><b>40 min</b> Build the first functions</li>
-<li><b>5 min</b> Check in</li>
-</ol>
-</section>
-<section>
-<h2>Curriculum</h2>
-<p><a href="outline.html#B1" title="Define the scope and lifetime of variables">B1.4</a>, <a href="outline.html#B1" title="Describe different kinds of functions: with or without parameters, with or without a return value, recursive">B1.5</a>, <a href="outline.html#B3" title="Choose a suitable set of values to test that a program is correct">B3.4</a>, <a href="outline.html#C1" title="Describe problems in terms of input, processing and output">C1.1</a>, <a href="outline.html#C1" title="Use different approaches to solve problems">C1.2</a>, <a href="outline.html#C3" title="Design functions that meet given needs">C3.1</a>, <a href="outline.html#C3" title="Model a programming problem with a flowchart, UML, a data-flow diagram or pseudocode">C3.2</a></p>
-</section>
-</aside>
 </div>
 </main>
 
-<footer class="foot"><div class="wrap"><p>Computer Studies. ICS3U, Introduction to Computer Science</p></div></footer>
+<footer class="foot"><div class="wrap">
+<p>ICS3U, Introduction to Computer Science</p>
+<p><a href="../index.html">My courses</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
 </body>
 </html>

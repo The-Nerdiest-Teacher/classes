@@ -3,18 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 36 : Gérer les erreurs avec try et except</title>
-<meta name="description" content="Jour 36 : Gérer les erreurs avec try et except">
+<title>Jour 36 : Gérer les erreurs avec try et except | ICS3U</title>
+<meta name="description" content="Yoda disait qu’il n’y a pas d’essai. En Python, il y en a un, et il s’écrit try. Il empêche un programme de planter quand la personne tape « banane » au lieu d’un nombre.">
 <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
 <script src="../assets/python.js" defer></script>
+<meta property="og:title" content="Jour 36 : Gérer les erreurs avec try et except | ICS3U">
+<meta property="og:description" content="Yoda disait qu’il n’y a pas d’essai. En Python, il y en a un, et il s’écrit try. Il empêche un programme de planter quand la personne tape « banane » au lieu d’un nombre.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/wars.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
 </head>
 <body data-base="../" data-day="36" data-world="wars">
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="bar"><div class="wrap">
-<a class="name" href="../index.html">Études informatiques</a>
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">ICS3U</a></p>
 <button type="button" popovertarget="menu">Menu</button>
 <nav id="menu" popover>
 <a href="index.html">Horaire</a>
@@ -31,25 +36,67 @@
 <p class="where">Jour 36, <a href="index.html#unit-3">unité 3 : Fonctions et données</a></p>
 <h1>Gérer les erreurs avec try et except</h1>
 <img class="art" src="../assets/img/art-wars.svg" width="1200" height="120" alt="" style="view-transition-name:unit-3">
+<nav class="strip" aria-label="Les jours de l'unité 3"><ol>
+<li><a href="day-28.html" title="Les fonctions à paramètres">28</a></li>
+<li><a href="day-29.html" title="Des messages secrets avec le chiffre de César">29</a></li>
+<li><a href="day-30.html" title="Les dictionnaires">30</a></li>
+<li><a href="day-31.html" title="Les structures imbriquées et un encan silencieux">31</a></li>
+<li><a href="day-32.html" title="Les fonctions qui renvoient une réponse">32</a></li>
+<li><a href="day-33.html" title="Construis une calculatrice">33</a></li>
+<li><a href="day-34.html" title="La portée, les constantes et un jeu de devinette">34</a></li>
+<li><a href="day-35.html" title="Le débogage et les plans de tests">35</a></li>
+<li><a href="day-36.html" title="Gérer les erreurs avec try et except" aria-current="page">36</a></li>
+<li><a href="day-37.html" title="Les algorithmes classiques">37</a></li>
+<li><a href="day-38.html" title="Le blackjack de la cantina : le plan et les premières fonctions">38</a></li>
+<li><a href="day-39.html" title="Période de travail : travail 4, le blackjack de la cantina">39</a></li>
+<li><a href="day-40.html" title="Période de travail : tests et finition du blackjack">40</a></li>
+<li><a href="day-41.html" title="Test de l&#x27;unité 3 : les fonctions et les données">41</a></li>
+</ol></nav>
 </header>
 
 <div class="lesson">
+<aside>
+<details class="when">
+<summary>Les 75 minutes d’aujourd’hui</summary>
+<ol class="plan">
+<li><b>10 min</b> Mise en train</li>
+<li><b>25 min</b> Leçon</li>
+<li><b>30 min</b> Exercices</li>
+<li><b>10 min</b> Billet de sortie</li>
+</ol>
+</details>
+<details class="toc">
+<summary>Dans cette leçon</summary>
+<ol>
+<li><a href="#mise-en-train">Mise en train</a></li>
+<li><a href="#try-et-except">try et except</a></li>
+<li><a href="#le-modele-complet">Le modèle complet</a></li>
+<li><a href="#nomme-l-erreur">Nomme l’erreur</a></li>
+<li><a href="#une-fonction-qui-te-servira-tout-le-semestre">Une fonction qui te servira tout le semestre</a></li>
+<li><a href="#raise">raise</a></li>
+<li><a href="#exercices">Exercices</a></li>
+<li><a href="#billet-de-sortie">Billet de sortie</a></li>
+<li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
+<li><a href="#quete-secondaire-star-wars">Quête secondaire</a></li>
+<li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
+</ol>
+</details>
+</aside>
 <article>
-<p class="lore">Yoda disait qu'il n'y a pas d'essai. En Python, il y en a un, et il s'écrit try. Il empêche un programme de planter quand la personne tape « banane » au lieu d'un nombre.</p>
+<p class="lore">Yoda disait qu’il n’y a pas d’essai. En Python, il y en a un, et il s’écrit try. Il empêche un programme de planter quand la personne tape « banane » au lieu d’un nombre.</p>
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
-<li>Attraper une erreur d'exécution pour que le programme puisse continuer</li>
-<li>Attraper seulement les erreurs auxquelles on s'attend</li>
+<li>Attraper une erreur d’exécution pour que le programme puisse continuer</li>
+<li>Attraper seulement les erreurs auxquelles on s’attend</li>
 <li>Lever sa propre erreur</li>
 </ul>
 </section>
-<p class="no-ai"><strong>Pas d'IA dans cette unité.</strong> Écris chaque ligne toi-même : pas de ChatGPT, de Copilot, de Gemini ni d'aucun autre outil d'IA, en classe comme à la maison. Tu es ici pour développer une habileté, et personne ne peut la développer à ta place. <a href="outline.html#ai">Pourquoi?</a></p>
-
-<h2>Mise en train</h2>
-<p>Dresse la liste de tous les noms d'erreurs que tu as rencontrés jusqu'ici. Pour chacun, écris une ligne de code qui cause cette erreur. Combien ta table en a-t-elle trouvé?</p>
-<h2>try et except</h2>
-<p>Jusqu'ici, <code>int(input())</code> plantait dès que quelqu'un tapait un mot. Un <code>if</code> peut difficilement l'empêcher. Python appelle les erreurs d'exécution des <strong>exceptions</strong>, et tu peux les <strong>attraper</strong> (<em>catch</em>). Un vaisseau qui perd un moteur devrait continuer de voler, et un programme qui reçoit une mauvaise réponse devrait continuer de fonctionner.</p>
+<p class="no-ai"><strong>Pas d’IA dans cette unité.</strong> Écris chaque ligne toi-même : pas de ChatGPT, de Copilot, de Gemini ni d’aucun autre outil d’IA, en classe comme à la maison. Tu es ici pour développer une habileté, et personne ne peut la développer à ta place. <a href="outline.html#ai">Pourquoi?</a></p>
+<h2 id="mise-en-train">Mise en train</h2>
+<p>Dresse la liste de tous les noms d’erreurs que tu as rencontrés jusqu’ici. Pour chacun, écris une ligne de code qui cause cette erreur. Combien ta table en a-t-elle trouvé?</p>
+<h2 id="try-et-except">try et except</h2>
+<p>Jusqu’ici, <code>int(input())</code> plantait dès que quelqu’un tapait un mot. Un <code>if</code> peut difficilement l’empêcher. Python appelle les erreurs d’exécution des <strong>exceptions</strong>, et tu peux les <strong>attraper</strong> (<em>catch</em>). Un vaisseau qui perd un moteur devrait continuer de voler, et un programme qui reçoit une mauvaise réponse devrait continuer de fonctionner.</p>
 <p><code>try</code> veut dire « essayer » et <code>except</code> veut dire « sauf ».</p>
 <pre class="py run">try:
     droides = int(input("Combien de droïdes vends-tu? "))
@@ -59,8 +106,8 @@ except ValueError:
 print("Le programme fonctionne toujours.")
 </pre>
 <p>Python essaie le premier bloc. Si une <code>ValueError</code> se produit, il saute directement à <code>except</code>. Si tout va bien, il ignore le bloc <code>except</code>.</p>
-<h2>Le modèle complet</h2>
-<p>Han partage une récompense également entre les membres de l'équipage.</p>
+<h2 id="le-modele-complet">Le modèle complet</h2>
+<p>Han partage une récompense également entre les membres de l’équipage.</p>
 <pre class="py run">def partager(recompense, equipage):
     try:
         part = recompense / equipage
@@ -86,14 +133,14 @@ None
 </pre>
 </details>
 <ul>
-<li><code>ZeroDivisionError</code> (« erreur de division par zéro ») est l'exception que Python lève quand on divise par zéro.</li>
-<li><code>else</code> s'exécute seulement s'il n'y a pas eu d'exception.</li>
-<li><code>finally</code> (« finalement ») s'exécute toujours. Il sert à faire le ménage, par exemple à fermer un fichier.</li>
+<li><code>ZeroDivisionError</code> (« erreur de division par zéro ») est l’exception que Python lève quand on divise par zéro.</li>
+<li><code>else</code> s’exécute seulement s’il n’y a pas eu d’exception.</li>
+<li><code>finally</code> (« finalement ») s’exécute toujours. Il sert à faire le ménage, par exemple à fermer un fichier.</li>
 </ul>
-<h2>Nomme l'erreur</h2>
+<h2 id="nomme-l-erreur">Nomme l’erreur</h2>
 <div class="note">
-<p><strong>N'écris jamais un except sans nom</strong></p>
-<p><code>except:</code> sans nom d'erreur attrape tout, y compris tes propres fautes de frappe. Le programme te cache alors ses bogues. Nomme toujours les exceptions auxquelles tu t'attends.</p>
+<p><strong>N’écris jamais un except sans nom</strong></p>
+<p><code>except:</code> sans nom d’erreur attrape tout, y compris tes propres fautes de frappe. Le programme te cache alors ses bogues. Nomme toujours les exceptions auxquelles tu t’attends.</p>
 </div>
 <p>Tu peux en attraper plusieurs, et lire le message avec <code>as</code> (« en tant que »). Voici deux commandes à la cantina :</p>
 <pre class="py run">prix = {"lait bleu": 2.25}
@@ -110,8 +157,8 @@ for commande in ["lait bleu", "ragoût de bantha"]:
 Nous n'avons pas de 'ragoût de bantha'
 </pre>
 </details>
-<p><code>KeyError</code> (« erreur de clé ») est l'exception qu'un dictionnaire lève quand il n'a pas la clé demandée.</p>
-<h2>Une fonction qui te servira tout le semestre</h2>
+<p><code>KeyError</code> (« erreur de clé ») est l’exception qu’un dictionnaire lève quand il n’a pas la clé demandée.</p>
+<h2 id="une-fonction-qui-te-servira-tout-le-semestre">Une fonction qui te servira tout le semestre</h2>
 <pre class="py run">def demander_entier(invite, minimum, maximum):
     """Redemande jusqu'à ce que la personne tape un nombre entier de minimum à maximum."""
     while True:
@@ -127,9 +174,9 @@ Nous n'avons pas de 'ragoût de bantha'
 quai = demander_entier("Quai (1 à 94) : ", 1, 94)
 print(f"Tu as choisi le quai {quai}")
 </pre>
-<p>Dans PyCharm, enregistre-la dans un fichier nommé <code>outils.py</code>, dans ton projet. Dans n'importe quel programme du même projet, tu peux maintenant écrire <code>from outils import demander_entier</code> (« du module outils, importe demander_entier »), puis appeler <code>demander_entier()</code> sans écrire le nom du module devant. Sur ce site, le fichier <code>mes_outils.py</code> du bac à sable fonctionne de la même façon.</p>
-<h2>raise</h2>
-<p>Parfois, Python accepte une valeur, mais toi, tu sais qu'elle est impossible. <strong>Lève</strong> (<em>raise</em>) ta propre exception, pour que l'erreur soit découverte tôt.</p>
+<p>Dans PyCharm, enregistre-la dans un fichier nommé <code>outils.py</code>, dans ton projet. Dans n’importe quel programme du même projet, tu peux maintenant écrire <code>from outils import demander_entier</code> (« du module outils, importe demander_entier »), puis appeler <code>demander_entier()</code> sans écrire le nom du module devant. Sur ce site, le fichier <code>mes_outils.py</code> du bac à sable fonctionne de la même façon.</p>
+<h2 id="raise">raise</h2>
+<p>Parfois, Python accepte une valeur, mais toi, tu sais qu’elle est impossible. <strong>Lève</strong> (<em>raise</em>) ta propre exception, pour que l’erreur soit découverte tôt.</p>
 <pre class="py run">def charger_carburant(reservoir, quantite):
     if quantite &lt; 0:
         raise ValueError("La quantité de carburant ne peut pas être négative.")
@@ -138,21 +185,21 @@ print(f"Tu as choisi le quai {quai}")
 print(charger_carburant(40, -15))
 </pre>
 <p>Sans le <code>raise</code>, la fonction répondrait tranquillement 25, et le vaisseau partirait avec moins de carburant que sa ou son pilote ne le croit.</p>
-<h2>Exercices</h2>
-<p><strong>1.</strong> Ajoute <code>try</code> et <code>except</code> au bogue 3 d'hier et à ton jeu du jour 34, pour qu'aucune entrée ne puisse les faire planter.</p>
-<p><strong>2.</strong> Écris <code>demander_reel(invite)</code>, qui redemande jusqu'à ce qu'on tape un nombre, et utilise-la dans ta calculatrice du jour 33.</p>
+<h2 id="exercices">Exercices</h2>
+<p><strong>1.</strong> Ajoute <code>try</code> et <code>except</code> au bogue 3 d’hier et à ton jeu du jour 34, pour qu’aucune entrée ne puisse les faire planter.</p>
+<p><strong>2.</strong> Écris <code>demander_reel(invite)</code>, qui redemande jusqu’à ce qu’on tape un nombre, et utilise-la dans ta calculatrice du jour 33.</p>
 <p><strong>3.</strong> Écris <code>racine_sure(n)</code>. Elle renvoie la racine carrée, ou bien elle affiche un message et renvoie <code>None</code> pour un nombre négatif. Cherche quelle exception <code>math.sqrt(-1)</code> lève.</p>
-<p><strong>4.</strong> <code>cargaison = ["blaster", "comlink", "trousse médicale"]</code>. Demande un indice et affiche l'objet. Gère un mot <strong>et</strong> un nombre hors de la liste, avec des messages différents.</p>
-<p><strong>5. L'ordinateur de visée.</strong> La trajectoire d'une torpille à protons est décrite par ax² + bx + c = 0. Demande a, b et c. Affiche les solutions réelles. Quelles entrées demandent une attention particulière?</p>
-<h2>Billet de sortie</h2>
+<p><strong>4.</strong> <code>cargaison = ["blaster", "comlink", "trousse médicale"]</code>. Demande un indice et affiche l’objet. Gère un mot <strong>et</strong> un nombre hors de la liste, avec des messages différents.</p>
+<p><strong>5. L’ordinateur de visée.</strong> La trajectoire d’une torpille à protons est décrite par ax² + bx + c = 0. Demande a, b et c. Affiche les solutions réelles. Quelles entrées demandent une attention particulière?</p>
+<h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>Quand utiliserais-tu <code>if</code>, et quand utiliserais-tu <code>try</code>? Donne un exemple de chacun.</p>
 <details>
 <summary>Quel est le problème si on place tout son programme dans un seul bloc try?</summary>
-<p>On ne saurait pas quelle ligne a échoué, et rien de ce qui suit cette ligne ne s'exécuterait. Place seulement la ligne risquée dans le bloc.</p>
+<p>On ne saurait pas quelle ligne a échoué, et rien de ce qui suit cette ligne ne s’exécuterait. Place seulement la ligne risquée dans le bloc.</p>
 </details>
 <section class="handin">
-<h2>À remettre aujourd'hui</h2>
-<p>Ton fichier <code>outils.py</code> avec <code>demander_entier()</code> et <code>demander_reel()</code>, et un programme des exercices qui s'en sert.</p>
+<h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
+<p>Ton fichier <code>outils.py</code> avec <code>demander_entier()</code> et <code>demander_reel()</code>, et un programme des exercices qui s’en sert.</p>
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-36"># Jour 36 : Gérer les erreurs avec try et except
 # Nom : 
 
@@ -160,49 +207,38 @@ print(charger_carburant(40, -15))
 <p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
 </section>
 <section class="quest">
-<h2>Quête secondaire : Star Wars</h2>
-<p>Demande combien de vaisseaux compte la flotte. Utilise <code>try</code> et <code>except</code> pour qu'une réponse comme « beaucoup » ne fasse pas planter le programme. Redemande jusqu'à ce que la réponse soit un nombre entier.</p>
-<p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
+<h2 id="quete-secondaire-star-wars">Quête secondaire : Star Wars</h2>
+<p>Demande combien de vaisseaux compte la flotte. Utilise <code>try</code> et <code>except</code> pour qu’une réponse comme « beaucoup » ne fasse pas planter le programme. Redemande jusqu’à ce que la réponse soit un nombre entier.</p>
+<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
 </section>
 <section class="new">
-<h2>Nouveau aujourd'hui</h2>
+<h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>
 <dl>
-<div><dt>exception</dt><dd>Le mot de Python pour une erreur d'exécution.</dd></div>
+<div><dt>exception</dt><dd>Le mot de Python pour une erreur d’exécution.</dd></div>
 <div><dt><code>try</code></dt><dd>Commence un bloc de lignes qui pourraient causer une exception. <em>Try</em> veut dire « essayer ».</dd></div>
-<div><dt><code>except</code></dt><dd>Le bloc qui s'exécute si une exception s'est produite dans le bloc <code>try</code>. Le programme ne plante pas.</dd></div>
-<div><dt><code>except ValueError:</code></dt><dd>Attrape seulement cette sorte d'exception. Les autres arrêtent encore le programme.</dd></div>
-<div><dt><code>else</code> après <code>try</code></dt><dd>S'exécute seulement s'il n'y a pas eu d'exception.</dd></div>
-<div><dt><code>finally</code></dt><dd>S'exécute chaque fois, avec ou sans exception.</dd></div>
-<div><dt><code>as erreur</code></dt><dd>Donne un nom à l'exception, pour que tu puisses afficher son message.</dd></div>
-<div><dt><code>raise</code></dt><dd>Cause une exception volontairement, quand ton programme reçoit une valeur qui n'a aucun sens. On dit « lever une exception ».</dd></div>
-<div><dt>ZeroDivisionError</dt><dd>L'exception pour une division par zéro.</dd></div>
-<div><dt><code>from outils import demander_entier</code></dt><dd>Va chercher une fonction dans ton propre module, pour que tu puisses l'appeler sans le nom du module.</dd></div>
+<div><dt><code>except</code></dt><dd>Le bloc qui s’exécute si une exception s’est produite dans le bloc <code>try</code>. Le programme ne plante pas.</dd></div>
+<div><dt><code>except ValueError:</code></dt><dd>Attrape seulement cette sorte d’exception. Les autres arrêtent encore le programme.</dd></div>
+<div><dt><code>else</code> après <code>try</code></dt><dd>S’exécute seulement s’il n’y a pas eu d’exception.</dd></div>
+<div><dt><code>finally</code></dt><dd>S’exécute chaque fois, avec ou sans exception.</dd></div>
+<div><dt><code>as erreur</code></dt><dd>Donne un nom à l’exception, pour que tu puisses afficher son message.</dd></div>
+<div><dt><code>raise</code></dt><dd>Cause une exception volontairement, quand ton programme reçoit une valeur qui n’a aucun sens. On dit « lever une exception ».</dd></div>
+<div><dt>ZeroDivisionError</dt><dd>L’exception pour une division par zéro.</dd></div>
+<div><dt><code>from outils import demander_entier</code></dt><dd>Va chercher une fonction dans ton propre module, pour que tu puisses l’appeler sans le nom du module.</dd></div>
 </dl>
 </section>
+
+<p class="codes">Curriculum : <a href="outline.html#B3" title="Expliquer la différence entre les erreurs de logique, les erreurs de syntaxe et les erreurs d&#x27;exécution d&#x27;un programme">B3.1</a>, <a href="outline.html#B3" title="Interpréter les messages d&#x27;erreur émis par les environnements de développement et d&#x27;exécution">B3.2</a>, <a href="outline.html#B3" title="Corriger des erreurs de logique, des erreurs de syntaxe et des erreurs d&#x27;exécution d&#x27;un programme">B3.3</a>, <a href="outline.html#C2" title="Concevoir des algorithmes traitant des exceptions (division par zéro, racine carrée d&#x27;un nombre négatif)">C2.4</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a></p>
 <nav class="pager">
 <a rel="prev" href="day-35.html"><b>Jour 35</b>Le débogage et les plans de tests</a>
 <a rel="next" href="day-37.html"><b>Jour 37</b>Les algorithmes classiques</a>
 </nav>
 </article>
-
-<aside>
-<section>
-<h2>Les 75 minutes d'aujourd'hui</h2>
-<ol class="plan">
-<li><b>10 min</b> Mise en train</li>
-<li><b>25 min</b> Leçon</li>
-<li><b>30 min</b> Exercices</li>
-<li><b>10 min</b> Billet de sortie</li>
-</ol>
-</section>
-<section>
-<h2>Curriculum</h2>
-<p><a href="outline.html#B3" title="Expliquer la différence entre les erreurs de logique, les erreurs de syntaxe et les erreurs d&#x27;exécution d&#x27;un programme">B3.1</a>, <a href="outline.html#B3" title="Interpréter les messages d&#x27;erreur émis par les environnements de développement et d&#x27;exécution">B3.2</a>, <a href="outline.html#B3" title="Corriger des erreurs de logique, des erreurs de syntaxe et des erreurs d&#x27;exécution d&#x27;un programme">B3.3</a>, <a href="outline.html#C2" title="Concevoir des algorithmes traitant des exceptions (division par zéro, racine carrée d&#x27;un nombre négatif)">C2.4</a>, <a href="outline.html#C3" title="Concevoir des interfaces utilisateurs conviviales (console, page Web, interface graphique) qui répondent aux besoins des utilisatrices et utilisateurs">C3.4</a></p>
-</section>
-</aside>
 </div>
 </main>
 
-<footer class="foot"><div class="wrap"><p>Études informatiques. ICS3U, Introduction au génie informatique</p></div></footer>
+<footer class="foot"><div class="wrap">
+<p>ICS3U, Introduction au génie informatique</p>
+<p><a href="../index.html">Mes cours</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
 </body>
 </html>

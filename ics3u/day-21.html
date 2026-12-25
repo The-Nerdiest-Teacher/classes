@@ -3,18 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 21 : range, les boucles imbriquées et un générateur de mots de passe</title>
-<meta name="description" content="Jour 21 : range, les boucles imbriquées et un générateur de mots de passe">
+<title>Jour 21 : range, les boucles imbriquées et un générateur de mots de passe | ICS3U</title>
+<meta name="description" content="Les feux d’alarme du Gondor s’allument un après l’autre, de montagne en montagne. Avec range(), une boucle peut faire la même chose dix fois ou mille fois.">
 <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
 <script src="../assets/python.js" defer></script>
+<meta property="og:title" content="Jour 21 : range, les boucles imbriquées et un générateur de mots de passe | ICS3U">
+<meta property="og:description" content="Les feux d’alarme du Gondor s’allument un après l’autre, de montagne en montagne. Avec range(), une boucle peut faire la même chose dix fois ou mille fois.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/rings.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
 </head>
 <body data-base="../" data-day="21" data-world="rings">
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="bar"><div class="wrap">
-<a class="name" href="../index.html">Études informatiques</a>
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">ICS3U</a></p>
 <button type="button" popovertarget="menu">Menu</button>
 <nav id="menu" popover>
 <a href="index.html">Horaire</a>
@@ -29,26 +34,69 @@
 <main class="wrap" id="main">
 <header class="title">
 <p class="where">Jour 21, <a href="index.html#unit-2">unité 2 : Les bases de Python</a></p>
-<h1>range, les boucles imbriquées et un générateur de mots de passe</h1>
+<h1 class="long">range, les boucles imbriquées et un générateur de mots de passe</h1>
 <img class="art" src="../assets/img/art-rings.svg" width="1200" height="120" alt="" style="view-transition-name:unit-2">
+<nav class="strip" aria-label="Les jours de l'unité 2"><ol>
+<li><a href="day-11.html" title="Tes premiers programmes en Python">11</a></li>
+<li><a href="day-12.html" title="Les entrées et les variables">12</a></li>
+<li><a href="day-13.html" title="Les nombres, les chaînes et les types de données">13</a></li>
+<li><a href="day-14.html" title="Les f-strings et le partage de l&#x27;addition">14</a></li>
+<li><a href="day-15.html" title="Prendre des décisions avec if et else">15</a></li>
+<li><a href="day-16.html" title="elif, and, or, not">16</a></li>
+<li><a href="day-17.html" title="Période de travail : travail 2, Choisis ton chemin">17</a></li>
+<li><a href="day-18.html" title="Les nombres aléatoires et les modules">18</a></li>
+<li><a href="day-19.html" title="Les listes">19</a></li>
+<li><a href="day-20.html" title="Les boucles for, les totaux et les maximums">20</a></li>
+<li><a href="day-21.html" title="range, les boucles imbriquées et un générateur de mots de passe" aria-current="page">21</a></li>
+<li><a href="day-22.html" title="Les boucles while et la validation des entrées">22</a></li>
+<li><a href="day-23.html" title="Écrire tes propres fonctions">23</a></li>
+<li><a href="day-24.html" title="Les organigrammes, le pseudocode et le plan du jeu du pendu">24</a></li>
+<li><a href="day-25.html" title="Construire le jeu du pendu">25</a></li>
+<li><a href="day-26.html" title="Période de travail : travail 3, le jeu du pendu">26</a></li>
+<li><a href="day-27.html" title="Test de l&#x27;unité 2 : les bases de Python">27</a></li>
+</ol></nav>
 </header>
 
 <div class="lesson">
+<aside>
+<details class="when">
+<summary>Les 75 minutes d’aujourd’hui</summary>
+<ol class="plan">
+<li><b>10 min</b> Mise en train</li>
+<li><b>25 min</b> Leçon</li>
+<li><b>30 min</b> Projet</li>
+<li><b>10 min</b> Billet de sortie</li>
+</ol>
+</details>
+<details class="toc">
+<summary>Dans cette leçon</summary>
+<ol>
+<li><a href="#mise-en-train">Mise en train</a></li>
+<li><a href="#range">range()</a></li>
+<li><a href="#des-boucles-dans-des-boucles">Des boucles dans des boucles</a></li>
+<li><a href="#exercices">Exercices</a></li>
+<li><a href="#projet-du-jour-un-generateur-de-mots-de-passe-po">Projet du jour</a></li>
+<li><a href="#billet-de-sortie">Billet de sortie</a></li>
+<li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
+<li><a href="#quete-secondaire-le-seigneur-des-anneaux">Quête secondaire</a></li>
+<li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
+</ol>
+</details>
+</aside>
 <article>
-<p class="lore">Les feux d'alarme du Gondor s'allument un après l'autre, de montagne en montagne. Avec range(), une boucle peut faire la même chose dix fois ou mille fois.</p>
+<p class="lore">Les feux d’alarme du Gondor s’allument un après l’autre, de montagne en montagne. Avec range(), une boucle peut faire la même chose dix fois ou mille fois.</p>
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
 <li>Répéter un nombre précis de fois avec range()</li>
-<li>Placer une boucle à l'intérieur d'une boucle</li>
+<li>Placer une boucle à l’intérieur d’une boucle</li>
 <li>Construire un générateur de mots de passe</li>
 </ul>
 </section>
-<p class="no-ai"><strong>Pas d'IA dans cette unité.</strong> Écris chaque ligne toi-même : pas de ChatGPT, de Copilot, de Gemini ni d'aucun autre outil d'IA, en classe comme à la maison. Tu es ici pour développer une habileté, et personne ne peut la développer à ta place. <a href="outline.html#ai">Pourquoi?</a></p>
-
-<h2>Mise en train</h2>
-<p>On a demandé au jeune Carl Gauss d'additionner tous les entiers de 1 à 100, et il a répondu en quelques secondes. Comment? Aujourd'hui, ton ordinateur le fera de la façon lente, et le battra quand même.</p>
-<h2>range()</h2>
+<p class="no-ai"><strong>Pas d’IA dans cette unité.</strong> Écris chaque ligne toi-même : pas de ChatGPT, de Copilot, de Gemini ni d’aucun autre outil d’IA, en classe comme à la maison. Tu es ici pour développer une habileté, et personne ne peut la développer à ta place. <a href="outline.html#ai">Pourquoi?</a></p>
+<h2 id="mise-en-train">Mise en train</h2>
+<p>On a demandé au jeune Carl Gauss d’additionner tous les entiers de 1 à 100, et il a répondu en quelques secondes. Comment? Aujourd’hui, ton ordinateur le fera de la façon lente, et le battra quand même.</p>
+<h2 id="range">range()</h2>
 <pre class="py run">for nombre in range(1, 6):
     print(nombre, end=" ")
 print()
@@ -65,7 +113,7 @@ print("Feux d'artifice!")
 3 2 1 Feux d'artifice!
 </pre>
 </details>
-<p><code>range()</code> est une fonction qui fabrique une suite d'entiers qu'une boucle <code>for</code> peut parcourir. En anglais, <em>range</em> veut dire « intervalle ». <code>range(début, fin, pas)</code> <strong>s'arrête avant</strong> la valeur de fin. Avec un seul nombre, <code>range(5)</code> donne 0, 1, 2, 3, 4 : cela fait cinq tours, et ce sont les indices d'une liste de cinq éléments.</p>
+<p><code>range()</code> est une fonction qui fabrique une suite d’entiers qu’une boucle <code>for</code> peut parcourir. En anglais, <em>range</em> veut dire « intervalle ». <code>range(début, fin, pas)</code> <strong>s’arrête avant</strong> la valeur de fin. Avec un seul nombre, <code>range(5)</code> donne 0, 1, 2, 3, 4 : cela fait cinq tours, et ce sont les indices d’une liste de cinq éléments.</p>
 <pre class="py run">total = 0
 for nombre in range(1, 101):
     total += nombre
@@ -76,8 +124,8 @@ print(total)
 </pre>
 </details>
 <p>Normalement, <code>print()</code> termine en passant à une nouvelle ligne. Écrire <code>end=" "</code> entre les parenthèses lui dit de terminer plutôt par un espace, pour que le <code>print()</code> suivant continue sur la même ligne. (<em>End</em> veut dire « fin ».) Un <code>print()</code> vide termine ensuite la ligne.</p>
-<h2>Des boucles dans des boucles</h2>
-<p>La boucle intérieure s'exécute au complet à chaque tour de la boucle extérieure. On dit que les boucles sont <strong>imbriquées</strong>.</p>
+<h2 id="des-boucles-dans-des-boucles">Des boucles dans des boucles</h2>
+<p>La boucle intérieure s’exécute au complet à chaque tour de la boucle extérieure. On dit que les boucles sont <strong>imbriquées</strong>.</p>
 <pre class="py run">for rangee in range(1, 4):
     for colonne in range(1, 6):
         print(f"{rangee * colonne:4}", end="")
@@ -89,28 +137,28 @@ print(total)
    3   6   9  12  15
 </pre>
 </details>
-<p>Combien de fois la ligne intérieure s'exécute-t-elle? 3 × 5 = 15.</p>
-<p>Dans <code>{rangee * colonne:4}</code>, le <code>:4</code> veut dire « donne à cette valeur une largeur d'au moins 4 caractères ». C'est ce qui aligne les colonnes.</p>
-<h2>Exercices</h2>
+<p>Combien de fois la ligne intérieure s’exécute-t-elle? 3 × 5 = 15.</p>
+<p>Dans <code>{rangee * colonne:4}</code>, le <code>:4</code> veut dire « donne à cette valeur une largeur d’au moins 4 caractères ». C’est ce qui aligne les colonnes.</p>
+<h2 id="exercices">Exercices</h2>
 <p><strong>1.</strong> Bilbon numérote ses invitations avec des nombres pairs seulement. Affiche les nombres pairs de 2 à 100, et leur total.</p>
-<p><strong>2. FizzBuzz, à la mode de la Terre du Milieu.</strong> FizzBuzz est une question célèbre des entrevues d'embauche. Affiche les nombres de 1 à 100. Pour les multiples de 3, affiche plutôt « Elfe ». Pour les multiples de 5, affiche « Nain ». Pour les multiples des deux, affiche « ElfeNain ». Quel cas faut-il vérifier en premier?</p>
+<p><strong>2. FizzBuzz, à la mode de la Terre du Milieu.</strong> FizzBuzz est une question célèbre des entrevues d’embauche. Affiche les nombres de 1 à 100. Pour les multiples de 3, affiche plutôt « Elfe ». Pour les multiples de 5, affiche « Nain ». Pour les multiples des deux, affiche « ElfeNain ». Quel cas faut-il vérifier en premier?</p>
 <p><strong>3. La Montagne Solitaire.</strong> Demande une hauteur, et affiche un versant de la montagne en étoiles.</p>
 <pre class="out">*
 **
 ***
 ****
 </pre>
-<p><strong>4.</strong> Les nains disent que les nombres premiers portent chance. Demande un nombre et affiche s'il est <strong>premier</strong>. Un nombre premier n'a aucun diviseur, sauf 1 et lui-même.</p>
+<p><strong>4.</strong> Les nains disent que les nombres premiers portent chance. Demande un nombre et affiche s’il est <strong>premier</strong>. Un nombre premier n’a aucun diviseur, sauf 1 et lui-même.</p>
 <details>
 <summary>Indice</summary>
-<p>Essaie de diviser par chaque nombre, de 2 jusqu'au nombre moins 1. Compte combien de divisions tombent juste. Si le compte est 0, le nombre est premier.</p>
+<p>Essaie de diviser par chaque nombre, de 2 jusqu’au nombre moins 1. Compte combien de divisions tombent juste. Si le compte est 0, le nombre est premier.</p>
 </details>
 <div class="project">
-<h3>Projet du jour : un générateur de mots de passe pour les portes de la Moria</h3>
-<p>L'ancien mot de passe des portes de la Moria était beaucoup trop facile à deviner. Fais mieux. Demande combien de lettres, de chiffres et de symboles on veut. Construis ensuite un mot de passe au hasard avec ces caractères.</p>
+<h2 id="projet-du-jour-un-generateur-de-mots-de-passe-po">Projet du jour : un générateur de mots de passe pour les portes de la Moria</h2>
+<p>L’ancien mot de passe des portes de la Moria était beaucoup trop facile à deviner. Fais mieux. Demande combien de lettres, de chiffres et de symboles on veut. Construis ensuite un mot de passe au hasard avec ces caractères.</p>
 </div>
-<p><strong>Version 1 :</strong> choisis d'abord les lettres, puis les chiffres, puis les symboles. Tu obtiens quelque chose comme <code>kTqP83!&amp;</code>.</p>
-<p><strong>Version 2 :</strong> mélange l'ordre, pour obtenir quelque chose comme <code>8k&amp;TP!3q</code>. Place les caractères dans une liste, puis utilise <code>random.shuffle(ma_liste)</code>. (<em>Shuffle</em> veut dire « mélanger ».)</p>
+<p><strong>Version 1 :</strong> choisis d’abord les lettres, puis les chiffres, puis les symboles. Tu obtiens quelque chose comme <code>kTqP83!&amp;</code>.</p>
+<p><strong>Version 2 :</strong> mélange l’ordre, pour obtenir quelque chose comme <code>8k&amp;TP!3q</code>. Place les caractères dans une liste, puis utilise <code>random.shuffle(ma_liste)</code>. (<em>Shuffle</em> veut dire « mélanger ».)</p>
 <pre class="py run" data-name="Générateur de mots de passe">import random
 LETTRES = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 CHIFFRES = "0123456789"
@@ -122,14 +170,14 @@ nombre_lettres = int(input("Combien de lettres? "))
 <p><strong>Bon à savoir</strong></p>
 <p>La documentation du jour 18 disait de ne pas utiliser <code>random</code> pour la vraie sécurité. Dans un vrai programme de mots de passe, utilise <code>secrets.choice()</code>, qui fonctionne de la même façon.</p>
 </div>
-<h2>Billet de sortie</h2>
-<p>Qu'affiche <code>for i in range(2, 10, 3): print(i)</code>?</p>
+<h2 id="billet-de-sortie">Billet de sortie</h2>
+<p>Qu’affiche <code>for i in range(2, 10, 3): print(i)</code>?</p>
 <details>
-<summary>Comment parcourt-on à la fois l'indice et la valeur d'une liste?</summary>
+<summary>Comment parcourt-on à la fois l’indice et la valeur d’une liste?</summary>
 <p>Avec <code>for i in range(len(elements)):</code>, puis <code>elements[i]</code>. Python a aussi un raccourci : <code>for i, element in enumerate(elements):</code>.</p>
 </details>
 <section class="handin">
-<h2>À remettre aujourd'hui</h2>
+<h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
 <p>Ton générateur de mots de passe pour les portes de la Moria.</p>
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-21"># Jour 21 : range, les boucles imbriquées et un générateur de mots de passe
 # Nom : 
@@ -138,45 +186,34 @@ nombre_lettres = int(input("Combien de lettres? "))
 <p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
 </section>
 <section class="quest">
-<h2>Quête secondaire : Le Seigneur des anneaux</h2>
-<p>Allume les sept feux d'alarme du Gondor. Sers-toi de <code>range()</code> pour afficher « Le feu 1 est allumé! » jusqu'à 7, puis « Le Rohan répondra. » Pour aller plus loin, affiche une montagne de caractères <code>^</code> avec une boucle imbriquée : un sur la première rangée, deux sur la deuxième, jusqu'à cinq.</p>
-<p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
+<h2 id="quete-secondaire-le-seigneur-des-anneaux">Quête secondaire : Le Seigneur des anneaux</h2>
+<p>Allume les sept feux d’alarme du Gondor. Sers-toi de <code>range()</code> pour afficher « Le feu 1 est allumé! » jusqu’à 7, puis « Le Rohan répondra. » Pour aller plus loin, affiche une montagne de caractères <code>^</code> avec une boucle imbriquée : un sur la première rangée, deux sur la deuxième, jusqu’à cinq.</p>
+<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
 </section>
 <section class="new">
-<h2>Nouveau aujourd'hui</h2>
+<h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>
 <dl>
-<div><dt><code>range(5)</code></dt><dd>Les nombres 0, 1, 2, 3, 4. Il s'arrête avant 5.</dd></div>
-<div><dt><code>range(1, 6)</code></dt><dd>Les nombres de 1 à 5. Il commence au premier nombre, et s'arrête avant le deuxième.</dd></div>
+<div><dt><code>range(5)</code></dt><dd>Les nombres 0, 1, 2, 3, 4. Il s’arrête avant 5.</dd></div>
+<div><dt><code>range(1, 6)</code></dt><dd>Les nombres de 1 à 5. Il commence au premier nombre, et s’arrête avant le deuxième.</dd></div>
 <div><dt><code>range(0, 20, 5)</code></dt><dd>Compte par bonds : 0, 5, 10, 15. Un pas de -1 compte à rebours.</dd></div>
 <div><dt><code>end=" "</code></dt><dd>Dit à <code>print()</code> de terminer par un espace, et non par une nouvelle ligne, pour que le <code>print()</code> suivant continue sur la même ligne.</dd></div>
-<div><dt>boucle imbriquée</dt><dd>Une boucle dans une boucle. La boucle intérieure s'exécute au complet à chaque tour de la boucle extérieure.</dd></div>
-<div><dt><code>{valeur:4}</code></dt><dd>Dans une f-string, donne à la valeur une largeur d'au moins 4 caractères, ce qui aligne les colonnes.</dd></div>
+<div><dt>boucle imbriquée</dt><dd>Une boucle dans une boucle. La boucle intérieure s’exécute au complet à chaque tour de la boucle extérieure.</dd></div>
+<div><dt><code>{valeur:4}</code></dt><dd>Dans une f-string, donne à la valeur une largeur d’au moins 4 caractères, ce qui aligne les colonnes.</dd></div>
 </dl>
 </section>
+
+<p class="codes">Curriculum : <a href="outline.html#B2" title="Expliquer des algorithmes qui permettent de lire ou de modifier les éléments d&#x27;un tableau à une dimension">B2.2</a>, <a href="outline.html#B2" title="Expliquer le fonctionnement des structures de contrôle (séquentielle, décisionnelle et itérative) d&#x27;un programme">B2.3</a>, <a href="outline.html#C2" title="Concevoir des algorithmes qui répondent à des problèmes mathématiques donnés (hypoténuse, nombres premiers)">C2.1</a>, <a href="outline.html#C2" title="Concevoir des algorithmes de traitement des données (validation des données entrées, manipulation des éléments d&#x27;un tableau)">C2.2</a>, <a href="outline.html#C2" title="Concevoir des imbrications de structures de contrôle (structures décisionnelles imbriquées, valeur sentinelle dans une structure itérative)">C2.3</a>, <a href="outline.html#C3" title="Développer des programmes en utilisant des modules préalablement conçus et des fonctions prédéfinies">C3.5</a></p>
 <nav class="pager">
 <a rel="prev" href="day-20.html"><b>Jour 20</b>Les boucles for, les totaux et les maximums</a>
 <a rel="next" href="day-22.html"><b>Jour 22</b>Les boucles while et la validation des entrées</a>
 </nav>
 </article>
-
-<aside>
-<section>
-<h2>Les 75 minutes d'aujourd'hui</h2>
-<ol class="plan">
-<li><b>10 min</b> Mise en train</li>
-<li><b>25 min</b> Leçon</li>
-<li><b>30 min</b> Projet</li>
-<li><b>10 min</b> Billet de sortie</li>
-</ol>
-</section>
-<section>
-<h2>Curriculum</h2>
-<p><a href="outline.html#B2" title="Expliquer des algorithmes qui permettent de lire ou de modifier les éléments d&#x27;un tableau à une dimension">B2.2</a>, <a href="outline.html#B2" title="Expliquer le fonctionnement des structures de contrôle (séquentielle, décisionnelle et itérative) d&#x27;un programme">B2.3</a>, <a href="outline.html#C2" title="Concevoir des algorithmes qui répondent à des problèmes mathématiques donnés (hypoténuse, nombres premiers)">C2.1</a>, <a href="outline.html#C2" title="Concevoir des algorithmes de traitement des données (validation des données entrées, manipulation des éléments d&#x27;un tableau)">C2.2</a>, <a href="outline.html#C2" title="Concevoir des imbrications de structures de contrôle (structures décisionnelles imbriquées, valeur sentinelle dans une structure itérative)">C2.3</a>, <a href="outline.html#C3" title="Développer des programmes en utilisant des modules préalablement conçus et des fonctions prédéfinies">C3.5</a></p>
-</section>
-</aside>
 </div>
 </main>
 
-<footer class="foot"><div class="wrap"><p>Études informatiques. ICS3U, Introduction au génie informatique</p></div></footer>
+<footer class="foot"><div class="wrap">
+<p>ICS3U, Introduction au génie informatique</p>
+<p><a href="../index.html">Mes cours</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
 </body>
 </html>

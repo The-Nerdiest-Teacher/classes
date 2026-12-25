@@ -3,18 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jour 49 : Écrire tes propres classes</title>
-<meta name="description" content="Jour 49 : Écrire tes propres classes">
+<title>Jour 49 : Écrire tes propres classes | ICS3U</title>
+<meta name="description" content="Tu as utilisé les classes des autres. Aujourd’hui, tu écris la tienne : un personnage de jeu, avec ses points de vie et ses attaques.">
 <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
 <script src="../assets/python.js" defer></script>
+<meta property="og:title" content="Jour 49 : Écrire tes propres classes | ICS3U">
+<meta property="og:description" content="Tu as utilisé les classes des autres. Aujourd’hui, tu écris la tienne : un personnage de jeu, avec ses points de vie et ses attaques.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/arcade.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
 </head>
 <body data-base="../" data-day="49" data-world="arcade">
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="bar"><div class="wrap">
-<a class="name" href="../index.html">Études informatiques</a>
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">ICS3U</a></p>
 <button type="button" popovertarget="menu">Menu</button>
 <nav id="menu" popover>
 <a href="index.html">Horaire</a>
@@ -31,11 +36,52 @@
 <p class="where">Jour 49, <a href="index.html#unit-5">unité 5 : Objets et jeux</a></p>
 <h1>Écrire tes propres classes</h1>
 <img class="art" src="../assets/img/art-arcade.svg" width="1200" height="120" alt="" style="view-transition-name:unit-5">
+<nav class="strip" aria-label="Les jours de l'unité 5"><ol>
+<li><a href="day-46.html" title="Le passage à PyCharm : la machine du casse-croûte de l&#x27;arcade">46</a></li>
+<li><a href="day-47.html" title="Les objets, et ta première tortue">47</a></li>
+<li><a href="day-48.html" title="De l&#x27;art d&#x27;arcade : les couleurs et les coordonnées">48</a></li>
+<li><a href="day-49.html" title="Écrire tes propres classes" aria-current="page">49</a></li>
+<li><a href="day-50.html" title="Une machine à quiz avec des classes">50</a></li>
+<li><a href="day-51.html" title="Les événements : dessiner avec le clavier, et une course de tortues">51</a></li>
+<li><a href="day-52.html" title="Un jeu de serpent, partie 1 : un corps qui avance">52</a></li>
+<li><a href="day-53.html" title="Un jeu de serpent, partie 2 : l&#x27;héritage, la nourriture et les collisions">53</a></li>
+<li><a href="day-54.html" title="Un jeu de raquettes, partie 1 : les raquettes et la balle">54</a></li>
+<li><a href="day-55.html" title="Un jeu de raquettes, partie 2 : les collisions et le pointage">55</a></li>
+<li><a href="day-56.html" title="Le jeu de la traversée : un projet de synthèse">56</a></li>
+<li><a href="day-57.html" title="Période de travail : travail 6, un jeu d&#x27;arcade">57</a></li>
+<li><a href="day-58.html" title="Période de travail : finition et séance d&#x27;essai">58</a></li>
+<li><a href="day-59.html" title="Test de l&#x27;unité 5 : les objets et les jeux">59</a></li>
+</ol></nav>
 </header>
 
 <div class="lesson">
+<aside>
+<details class="when">
+<summary>Les 75 minutes d’aujourd’hui</summary>
+<ol class="plan">
+<li><b>10 min</b> Mise en train</li>
+<li><b>25 min</b> Leçon</li>
+<li><b>30 min</b> Exercices</li>
+<li><b>10 min</b> Billet de sortie</li>
+</ol>
+</details>
+<details class="toc">
+<summary>Dans cette leçon</summary>
+<ol>
+<li><a href="#mise-en-train">Mise en train</a></li>
+<li><a href="#ta-premiere-classe">Ta première classe</a></li>
+<li><a href="#uml">UML</a></li>
+<li><a href="#afficher-un-objet">Afficher un objet</a></li>
+<li><a href="#exercices">Exercices</a></li>
+<li><a href="#billet-de-sortie">Billet de sortie</a></li>
+<li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
+<li><a href="#quete-secondaire-arcade-retro">Quête secondaire</a></li>
+<li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
+</ol>
+</details>
+</aside>
 <article>
-<p class="lore">Tu as utilisé les classes des autres. Aujourd'hui, tu écris la tienne : un personnage de jeu, avec ses points de vie et ses attaques.</p>
+<p class="lore">Tu as utilisé les classes des autres. Aujourd’hui, tu écris la tienne : un personnage de jeu, avec ses points de vie et ses attaques.</p>
 <section class="goals">
 <h2>À la fin de cette période</h2>
 <ul>
@@ -44,10 +90,9 @@
 <li>Représenter une classe par un diagramme UML</li>
 </ul>
 </section>
-
-<h2>Mise en train</h2>
-<p>Un jeu contient 50 ennemis. Chacun a un nom, des points de vie et une position. Comment les stockerais-tu avec ce que tu savais le mois dernier? Qu'est-ce qui deviendrait compliqué?</p>
-<h2>Ta première classe</h2>
+<h2 id="mise-en-train">Mise en train</h2>
+<p>Un jeu contient 50 ennemis. Chacun a un nom, des points de vie et une position. Comment les stockerais-tu avec ce que tu savais le mois dernier? Qu’est-ce qui deviendrait compliqué?</p>
+<h2 id="ta-premiere-classe">Ta première classe</h2>
 <pre class="py run">class Joueur:
     def __init__(self, nom, vies=3):
         self.nom = nom
@@ -77,12 +122,12 @@ Ada 20 3
 </pre>
 </details>
 <ul>
-<li>Les noms de classes s'écrivent avec <strong>une majuscule à chaque mot</strong>, sans tiret bas : <code>Joueur</code>, <code>CarteJetons</code>.</li>
-<li><code>__init__</code> (deux tirets bas de chaque côté) est le <strong>constructeur</strong>. Il s'exécute tout seul chaque fois que tu construis un objet, et il prépare les attributs. <em>Init</em> est l'abréviation d'<em>initialize</em>, « initialiser ».</li>
-<li><code>self</code> veut dire « soi-même » : c'est l'objet dont on parle. Dans <code>un.ramasser_piece()</code>, <code>self</code> est <code>un</code>. Python le fournit pour toi, alors tu ne l'écris pas entre les parenthèses de l'appel.</li>
-<li><code>self.pointage</code> appartient à l'objet et dure aussi longtemps que lui. Un simple <code>pointage</code> dans une méthode disparaîtrait à la fin de la méthode.</li>
+<li>Les noms de classes s’écrivent avec <strong>une majuscule à chaque mot</strong>, sans tiret bas : <code>Joueur</code>, <code>CarteJetons</code>.</li>
+<li><code>__init__</code> (deux tirets bas de chaque côté) est le <strong>constructeur</strong>. Il s’exécute tout seul chaque fois que tu construis un objet, et il prépare les attributs. <em>Init</em> est l’abréviation d’<em>initialize</em>, « initialiser ».</li>
+<li><code>self</code> veut dire « soi-même » : c’est l’objet dont on parle. Dans <code>un.ramasser_piece()</code>, <code>self</code> est <code>un</code>. Python le fournit pour toi, alors tu ne l’écris pas entre les parenthèses de l’appel.</li>
+<li><code>self.pointage</code> appartient à l’objet et dure aussi longtemps que lui. Un simple <code>pointage</code> dans une méthode disparaîtrait à la fin de la méthode.</li>
 </ul>
-<h2>UML</h2>
+<h2 id="uml">UML</h2>
 <p>Un <strong>diagramme de classe UML</strong> est une boîte en trois parties : le nom, les attributs et les méthodes.</p>
 <pre class="out">+------------------------+
 | Joueur                 |
@@ -95,9 +140,9 @@ Ada 20 3
 | encaisser_coup()       |
 +------------------------+
 </pre>
-<p>Il permet de planifier un programme ou de l'expliquer, sans montrer de code.</p>
-<h2>Afficher un objet</h2>
-<p>Une borne d'arcade affiche le tableau de ses meilleurs résultats. Pourtant, si tu affiches un objet, <code>print(un)</code> montre quelque chose comme <code>&lt;__main__.Joueur object at 0x7f...&gt;</code>. Ajoute une méthode nommée <code>__str__</code> pour choisir ce qui s'affiche :</p>
+<p>Il permet de planifier un programme ou de l’expliquer, sans montrer de code.</p>
+<h2 id="afficher-un-objet">Afficher un objet</h2>
+<p>Une borne d’arcade affiche le tableau de ses meilleurs résultats. Pourtant, si tu affiches un objet, <code>print(un)</code> montre quelque chose comme <code>&lt;__main__.Joueur object at 0x7f...&gt;</code>. Ajoute une méthode nommée <code>__str__</code> pour choisir ce qui s’affiche :</p>
 <pre class="py run">class Course:
     def __init__(self, pilote, secondes):
         self.pilote = pilote
@@ -115,10 +160,10 @@ for course in meilleurs_temps:
 ZED (3:07)
 </pre>
 </details>
-<p>Chaque <code>Course</code> est une ligne du tableau des meilleurs temps d'un jeu de course. <code>:02</code> affiche les secondes sur deux chiffres, pour que 7 secondes s'écrive <code>07</code>.</p>
-<h2>Exercices</h2>
-<p><strong>1. La carte de jetons.</strong> Les gens chargent des jetons sur une carte et les dépensent aux machines. Écris <code>CarteJetons</code>, avec un nom et un solde, et les méthodes <code>ajouter(jetons)</code> et <code>jouer(prix)</code>. Une partie qui coûte plus que le solde est refusée. Montre d'abord ton diagramme UML.</p>
-<p><strong>2. La boîte de collision.</strong> Dans un jeu, le rectangle invisible qui entoure un personnage et qui sert à détecter les collisions s'appelle une boîte de collision (<em>hitbox</em>). Écris <code>BoiteCollision(largeur, hauteur)</code> avec <code>aire()</code>, <code>perimetre()</code> et <code>est_carree()</code>, qui renvoient toutes une valeur.</p>
+<p>Chaque <code>Course</code> est une ligne du tableau des meilleurs temps d’un jeu de course. <code>:02</code> affiche les secondes sur deux chiffres, pour que 7 secondes s’écrive <code>07</code>.</p>
+<h2 id="exercices">Exercices</h2>
+<p><strong>1. La carte de jetons.</strong> Les gens chargent des jetons sur une carte et les dépensent aux machines. Écris <code>CarteJetons</code>, avec un nom et un solde, et les méthodes <code>ajouter(jetons)</code> et <code>jouer(prix)</code>. Une partie qui coûte plus que le solde est refusée. Montre d’abord ton diagramme UML.</p>
+<p><strong>2. La boîte de collision.</strong> Dans un jeu, le rectangle invisible qui entoure un personnage et qui sert à détecter les collisions s’appelle une boîte de collision (<em>hitbox</em>). Écris <code>BoiteCollision(largeur, hauteur)</code> avec <code>aire()</code>, <code>perimetre()</code> et <code>est_carree()</code>, qui renvoient toutes une valeur.</p>
 <p><strong>3. Corrige-la.</strong> Cette classe contient trois erreurs.</p>
 <pre class="py run" data-name="Une classe brisée">class Robot:
     def __init__(self, nom):
@@ -135,15 +180,15 @@ bolt = Robot("Bolt")
 bolt.apprendre("sauter")
 bolt.montrer()
 </pre>
-<p><strong>4. L'animal virtuel.</strong> Dans les années 1990, des millions de personnes transportaient un animal virtuel sur un porte-clés. Crée un animal virtuel qui a de la faim, de la joie et de l'énergie, et les méthodes <code>nourrir()</code>, <code>jouer()</code> et <code>dormir()</code>. Chaque méthode modifie au moins deux attributs. Fais-le vivre dans une boucle jusqu'à ce qu'il ait trop faim.</p>
-<h2>Billet de sortie</h2>
+<p><strong>4. L’animal virtuel.</strong> Dans les années 1990, des millions de personnes transportaient un animal virtuel sur un porte-clés. Crée un animal virtuel qui a de la faim, de la joie et de l’énergie, et les méthodes <code>nourrir()</code>, <code>jouer()</code> et <code>dormir()</code>. Chaque méthode modifie au moins deux attributs. Fais-le vivre dans une boucle jusqu’à ce qu’il ait trop faim.</p>
+<h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>Que représente <code>self</code> dans <code>deux.encaisser_coup()</code>?</p>
 <details>
-<summary>Tu crées deux objets à partir d'une même classe et tu modifies un attribut du premier. Le second change-t-il?</summary>
+<summary>Tu crées deux objets à partir d’une même classe et tu modifies un attribut du premier. Le second change-t-il?</summary>
 <p>Non. Chaque objet a sa propre copie des attributs préparés dans <strong>init</strong>.</p>
 </details>
 <section class="handin">
-<h2>À remettre aujourd'hui</h2>
+<h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
 <p>Ta classe <code>CarteJetons</code> et son diagramme UML. Une photo du diagramme convient.</p>
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-49"># Jour 49 : Écrire tes propres classes
 # Nom : 
@@ -152,45 +197,34 @@ bolt.montrer()
 <p class="small">Exécute-le. Ensuite, enregistre-le dans un fichier, ou copie-le, et remets-le dans Teams.</p>
 </section>
 <section class="quest">
-<h2>Quête secondaire : Arcade rétro</h2>
-<p>Écris une classe <code>Combattant</code> avec un nom, 100 points de vie et une méthode <code>frapper(degats)</code> qui réduit les points de vie. Crée deux objets, et fais-les échanger des coups jusqu'à ce que l'un des deux arrive à 0.</p>
-<p class="small">Facultatif. Tu n'as besoin que de ce que tu as appris jusqu'ici.</p>
+<h2 id="quete-secondaire-arcade-retro">Quête secondaire : Arcade rétro</h2>
+<p>Écris une classe <code>Combattant</code> avec un nom, 100 points de vie et une méthode <code>frapper(degats)</code> qui réduit les points de vie. Crée deux objets, et fais-les échanger des coups jusqu’à ce que l’un des deux arrive à 0.</p>
+<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
 </section>
 <section class="new">
-<h2>Nouveau aujourd'hui</h2>
+<h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>
 <dl>
 <div><dt><code>class Joueur:</code></dt><dd>Commence la définition de ta propre classe.</dd></div>
-<div><dt><code>__init__</code></dt><dd>La méthode qui s'exécute toute seule quand un objet est construit. Elle prépare les attributs. On l'appelle le constructeur.</dd></div>
-<div><dt><code>self</code></dt><dd>Dans une classe, l'objet sur lequel la méthode travaille. <code>self.nom</code> est le nom de cet objet-là.</dd></div>
+<div><dt><code>__init__</code></dt><dd>La méthode qui s’exécute toute seule quand un objet est construit. Elle prépare les attributs. On l’appelle le constructeur.</dd></div>
+<div><dt><code>self</code></dt><dd>Dans une classe, l’objet sur lequel la méthode travaille. <code>self.nom</code> est le nom de cet objet-là.</dd></div>
 <div><dt><code>self.pointage = 0</code></dt><dd>Crée un attribut et lui donne une première valeur.</dd></div>
-<div><dt><code>__str__</code></dt><dd>Une méthode qui renvoie la chaîne à montrer quand on affiche l'objet avec <code>print()</code>.</dd></div>
+<div><dt><code>__str__</code></dt><dd>Une méthode qui renvoie la chaîne à montrer quand on affiche l’objet avec <code>print()</code>.</dd></div>
 <div><dt>diagramme de classe UML</dt><dd>Une boîte en trois parties : le nom de la classe, ses attributs et ses méthodes.</dd></div>
 </dl>
 </section>
+
+<p class="codes">Curriculum : <a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#B3" title="Appliquer des règles de mise en page, de rédaction (commentaires) et de nomenclature au programme afin d&#x27;en assurer la maintenance et la documentation">B3.6</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Modéliser un problème de programmation en utilisant diverses techniques (organigramme, UML, diagramme de flux, pseudocode)">C3.2</a>, <a href="outline.html#C3" title="Appliquer le principe de modularisation au développement de programmes (fonctions, classes, plusieurs fichiers)">C3.3</a></p>
 <nav class="pager">
-<a rel="prev" href="day-48.html"><b>Jour 48</b>De l&#x27;art d&#x27;arcade : les couleurs et les coordonnées</a>
+<a rel="prev" href="day-48.html"><b>Jour 48</b>De l’art d’arcade : les couleurs et les coordonnées</a>
 <a rel="next" href="day-50.html"><b>Jour 50</b>Une machine à quiz avec des classes</a>
 </nav>
 </article>
-
-<aside>
-<section>
-<h2>Les 75 minutes d'aujourd'hui</h2>
-<ol class="plan">
-<li><b>10 min</b> Mise en train</li>
-<li><b>25 min</b> Leçon</li>
-<li><b>30 min</b> Exercices</li>
-<li><b>10 min</b> Billet de sortie</li>
-</ol>
-</section>
-<section>
-<h2>Curriculum</h2>
-<p><a href="outline.html#B1" title="Définir les concepts de portée et de durée de vie des variables">B1.4</a>, <a href="outline.html#B1" title="Décrire différents types de fonctions (avec ou sans paramètres, avec ou sans valeur de retour, fonction récursive)">B1.5</a>, <a href="outline.html#B3" title="Appliquer des règles de mise en page, de rédaction (commentaires) et de nomenclature au programme afin d&#x27;en assurer la maintenance et la documentation">B3.6</a>, <a href="outline.html#C3" title="Concevoir des fonctions répondant à des besoins donnés">C3.1</a>, <a href="outline.html#C3" title="Modéliser un problème de programmation en utilisant diverses techniques (organigramme, UML, diagramme de flux, pseudocode)">C3.2</a>, <a href="outline.html#C3" title="Appliquer le principe de modularisation au développement de programmes (fonctions, classes, plusieurs fichiers)">C3.3</a></p>
-</section>
-</aside>
 </div>
 </main>
 
-<footer class="foot"><div class="wrap"><p>Études informatiques. ICS3U, Introduction au génie informatique</p></div></footer>
+<footer class="foot"><div class="wrap">
+<p>ICS3U, Introduction au génie informatique</p>
+<p><a href="../index.html">Mes cours</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
 </body>
 </html>

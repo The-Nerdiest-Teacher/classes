@@ -3,18 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 32: Functions that give back an answer</title>
-<meta name="description" content="Day 32: Functions that give back an answer">
+<title>Day 32: Functions that give back an answer | ICS3U</title>
+<meta name="description" content="A probe droid flies out, looks around and sends its report back to the fleet. Until now your functions printed their answers. With return, they bring the answer back to you.">
 <link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="../../assets/site.js" defer></script>
 <script src="../../assets/python.js" defer></script>
+<meta property="og:title" content="Day 32: Functions that give back an answer | ICS3U">
+<meta property="og:description" content="A probe droid flies out, looks around and sends its report back to the fleet. Until now your functions printed their answers. With return, they bring the answer back to you.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/wars.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
 </head>
 <body data-base="../../" data-day="32" data-world="wars">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar"><div class="wrap">
-<a class="name" href="../index.html">Computer Studies</a>
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">ICS3U</a></p>
 <button type="button" popovertarget="menu">Menu</button>
 <nav id="menu" popover>
 <a href="index.html">Schedule</a>
@@ -31,9 +36,50 @@
 <p class="where">Day 32, <a href="index.html#unit-3">Unit 3: Functions and data</a></p>
 <h1>Functions that give back an answer</h1>
 <img class="art" src="../../assets/img/art-wars.svg" width="1200" height="120" alt="" style="view-transition-name:unit-3">
+<nav class="strip" aria-label="The days of unit 3"><ol>
+<li><a href="day-28.html" title="Functions with inputs">28</a></li>
+<li><a href="day-29.html" title="Secret messages with the Caesar cipher">29</a></li>
+<li><a href="day-30.html" title="Dictionaries">30</a></li>
+<li><a href="day-31.html" title="Nesting, and a silent auction">31</a></li>
+<li><a href="day-32.html" title="Functions that give back an answer" aria-current="page">32</a></li>
+<li><a href="day-33.html" title="Build a calculator">33</a></li>
+<li><a href="day-34.html" title="Scope, constants and a guessing game">34</a></li>
+<li><a href="day-35.html" title="Debugging and test plans">35</a></li>
+<li><a href="day-36.html" title="Handling errors with try and except">36</a></li>
+<li><a href="day-37.html" title="Classic algorithms">37</a></li>
+<li><a href="day-38.html" title="Blackjack at the cantina: plan and first functions">38</a></li>
+<li><a href="day-39.html" title="Work period: Assignment 4, Blackjack at the cantina">39</a></li>
+<li><a href="day-40.html" title="Work period: Blackjack testing and polish">40</a></li>
+<li><a href="day-41.html" title="Unit 3 test: functions and data">41</a></li>
+</ol></nav>
 </header>
 
 <div class="lesson">
+<aside>
+<details class="when">
+<summary>Today’s 75 minutes</summary>
+<ol class="plan">
+<li><b>10 min</b> Warm-up</li>
+<li><b>25 min</b> Lesson</li>
+<li><b>30 min</b> Practice</li>
+<li><b>10 min</b> Exit ticket</li>
+</ol>
+</details>
+<details class="toc">
+<summary>In this lesson</summary>
+<ol>
+<li><a href="#warm-up">Warm-up</a></li>
+<li><a href="#return">return</a></li>
+<li><a href="#return-ends-the-function">return ends the function</a></li>
+<li><a href="#docstrings">Docstrings</a></li>
+<li><a href="#practice">Practice</a></li>
+<li><a href="#exit-ticket">Exit ticket</a></li>
+<li><a href="#hand-in-today">Hand in today</a></li>
+<li><a href="#side-quest-star-wars">Side quest</a></li>
+<li><a href="#new-today">New today</a></li>
+</ol>
+</details>
+</aside>
 <article>
 <p class="lore">A probe droid flies out, looks around and sends its report back to the fleet. Until now your functions printed their answers. With return, they bring the answer back to you.</p>
 <section class="goals">
@@ -45,10 +91,9 @@
 </ul>
 </section>
 <p class="no-ai"><strong>No AI in this unit.</strong> Write every line yourself: no ChatGPT, Copilot, Gemini or any other AI tool, in class or at home. You are here to build the skill, and nobody can build it for you. <a href="outline.html#ai">Why?</a></p>
-
-<h2>Warm-up</h2>
-<p>You ask two droids to work out how much fuel the next trip needs. One droid says the answer out loud. The other hands you a data card with the answer on it. Which answer can the ship's computer use in its next calculation?</p>
-<h2>return</h2>
+<h2 id="warm-up">Warm-up</h2>
+<p>You ask two droids to work out how much fuel the next trip needs. One droid says the answer out loud. The other hands you a data card with the answer on it. Which answer can the ship’s computer use in its next calculation?</p>
+<h2 id="return">return</h2>
 <p><code>print()</code> says the answer out loud. <code>return</code> hands the value back to the line that called the function, like a probe droid that reports back to its ship.</p>
 <p>In Mos Eisley, Jabba takes a fee of 13% on everything that is sold. This function gives back a price with the fee added.</p>
 <pre class="py run">def with_fee(price):
@@ -75,8 +120,8 @@ print(result)
 None
 </pre>
 </details>
-<p>A function without <code>return</code> gives back <code>None</code>, Python's word for "nothing".</p>
-<h2>return ends the function</h2>
+<p>A function without <code>return</code> gives back <code>None</code>, Python’s word for "nothing".</p>
+<h2 id="return-ends-the-function">return ends the function</h2>
 <pre class="py run">def ship_class(crew):
     if crew &lt; 1:
         return "Not a valid crew"
@@ -97,8 +142,8 @@ starfighter
 </pre>
 </details>
 <p>As soon as Python reaches a <code>return</code>, it leaves the function. That is why plain <code>if</code>s are enough here, with no <code>elif</code>.</p>
-<h2>Docstrings</h2>
-<p>A string on the first line of a function explains it. It is called a <strong>docstring</strong>, and it is written between triple quotation marks. PyCharm shows it when you hover over the function's name, and so does <code>help()</code>.</p>
+<h2 id="docstrings">Docstrings</h2>
+<p>A string on the first line of a function explains it. It is called a <strong>docstring</strong>, and it is written between triple quotation marks. PyCharm shows it when you hover over the function’s name, and so does <code>help()</code>.</p>
 <pre class="py run">def distance(x, y):
     """Return the straight-line distance, in parsecs, to the point (x, y) on the star map."""
     return (x ** 2 + y ** 2) ** 0.5
@@ -107,7 +152,7 @@ help(distance)
 print(distance(5, 12))
 </pre>
 <p>Write what the function gives back, not how it works inside.</p>
-<h2>Practice</h2>
+<h2 id="practice">Practice</h2>
 <p>Write each function with a docstring, and test it at least three times.</p>
 <p><strong>1.</strong> A protocol droid must announce guests properly. <code>format_name(first, last)</code> returns the name with capitals: <code>format_name("lEIA", "ORGANA")</code> gives <code>"Leia Organa"</code>. Look up <code>.title()</code>. If either name is empty, return <code>"Please enter both names"</code>.</p>
 <p><strong>2.</strong> A jump through hyperspace uses 3 units of fuel for each parsec. <code>can_jump(fuel, distance)</code> returns <code>True</code> or <code>False</code>. <code>can_jump(60, 20)</code> gives <code>True</code>, and <code>can_jump(60, 21)</code> gives <code>False</code>.</p>
@@ -119,14 +164,14 @@ print(distance(5, 12))
 
 print(can_jump(60, 20), can_jump(60, 21))
 </pre>
-<h2>Exit ticket</h2>
+<h2 id="exit-ticket">Exit ticket</h2>
 <p>Which of these should print, and which should return? <code>show_star_map</code>, <code>fuel_needed</code>, <code>is_valid_code</code>, <code>draw_cockpit</code></p>
 <details>
 <summary>Can a function have more than one return?</summary>
 <p>Yes, but only one of them runs in a single call, because the first one reached ends the function.</p>
 </details>
 <section class="handin">
-<h2>Hand in today</h2>
+<h2 id="hand-in-today">Hand in today</h2>
 <p>Your five functions, each with a docstring and three tests.</p>
 <pre class="py run" data-name="My hand-in" data-save="day-32"># Day 32: Functions that give back an answer
 # Name: 
@@ -135,45 +180,34 @@ print(can_jump(60, 20), can_jump(60, 21))
 <p class="small">Run it. Then save it as a file, or copy it, and hand it in on Teams.</p>
 </section>
 <section class="quest">
-<h2>Side quest: Star Wars</h2>
+<h2 id="side-quest-star-wars">Side quest: Star Wars</h2>
 <p>Write a function <code>force_level(count)</code> that returns "Jedi" when the count is 7000 or more, and "not yet" otherwise. Print the result for 20000, and for a number that you choose.</p>
 <p class="small">Optional. It uses only what you have learned so far.</p>
 </section>
 <section class="new">
-<h2>New today</h2>
+<h2 id="new-today">New today</h2>
 <dl>
 <div><dt><code>return</code></dt><dd>Sends a value back to the line that called the function, and ends the function.</dd></div>
 <div><dt>return value</dt><dd>The value that a function sends back. You can store it, print it or use it in a calculation.</dd></div>
-<div><dt><code>None</code></dt><dd>Python's word for "nothing". A function with no <code>return</code> gives <code>None</code>.</dd></div>
+<div><dt><code>None</code></dt><dd>Python’s word for "nothing". A function with no <code>return</code> gives <code>None</code>.</dd></div>
 <div><dt>docstring</dt><dd>A string in triple quotation marks on the first line of a function. It says what the function does.</dd></div>
 <div><dt><code>help()</code></dt><dd>A function that shows the docstring of another function.</dd></div>
 <div><dt><code>.title()</code></dt><dd>A string method that gives a capital to the first letter of each word and makes the rest small.</dd></div>
 </dl>
 </section>
+
+<p class="codes">Curriculum: <a href="outline.html#B1" title="Define the scope and lifetime of variables">B1.4</a>, <a href="outline.html#B1" title="Describe different kinds of functions: with or without parameters, with or without a return value, recursive">B1.5</a>, <a href="outline.html#B3" title="Apply rules for layout, comments and names so that a program can be maintained and documented">B3.6</a>, <a href="outline.html#C2" title="Design algorithms for mathematical problems, such as the hypotenuse or prime numbers">C2.1</a>, <a href="outline.html#C3" title="Design functions that meet given needs">C3.1</a>, <a href="outline.html#C3" title="Apply modularity: functions that avoid repeated code, classes, and code split into files">C3.3</a></p>
 <nav class="pager">
 <a rel="prev" href="day-31.html"><b>Day 31</b>Nesting, and a silent auction</a>
 <a rel="next" href="day-33.html"><b>Day 33</b>Build a calculator</a>
 </nav>
 </article>
-
-<aside>
-<section>
-<h2>Today's 75 minutes</h2>
-<ol class="plan">
-<li><b>10 min</b> Warm-up</li>
-<li><b>25 min</b> Lesson</li>
-<li><b>30 min</b> Practice</li>
-<li><b>10 min</b> Exit ticket</li>
-</ol>
-</section>
-<section>
-<h2>Curriculum</h2>
-<p><a href="outline.html#B1" title="Define the scope and lifetime of variables">B1.4</a>, <a href="outline.html#B1" title="Describe different kinds of functions: with or without parameters, with or without a return value, recursive">B1.5</a>, <a href="outline.html#B3" title="Apply rules for layout, comments and names so that a program can be maintained and documented">B3.6</a>, <a href="outline.html#C2" title="Design algorithms for mathematical problems, such as the hypotenuse or prime numbers">C2.1</a>, <a href="outline.html#C3" title="Design functions that meet given needs">C3.1</a>, <a href="outline.html#C3" title="Apply modularity: functions that avoid repeated code, classes, and code split into files">C3.3</a></p>
-</section>
-</aside>
 </div>
 </main>
 
-<footer class="foot"><div class="wrap"><p>Computer Studies. ICS3U, Introduction to Computer Science</p></div></footer>
+<footer class="foot"><div class="wrap">
+<p>ICS3U, Introduction to Computer Science</p>
+<p><a href="../index.html">My courses</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
 </body>
 </html>
