@@ -68,7 +68,9 @@ const Ch = {
     const M = typeof n === 'string' ? MOL[n] : n, z = o.z || 1.2, al = o.al ?? 1, w = (o.w || .085) * Math.min(1.25, z), c = o.c || INK; if (!M || !M.f) { console.error('no flat formula for ' + n); return []; }
     const cr = Math.cos(o.rot || 0), sr = Math.sin(o.rot || 0), P = M.f.map(([, a, b]) => [x + z * (a * cr - b * sr), y + z * (a * sr + b * cr)]), N = P.length, B = M.b.filter(([i, j]) => i < N && j < N); if (al < .01) return P;
     const nom = i => o.lettres && o.lettres[i] != null ? o.lettres[i] : M.f[i][0] === 'C' && !M.f[i][4] && N > 1 ? '' : M.f[i][0], px = .60 * z * (o.ts || 1), vois = i => B.flatMap(([a, b]) => a === i ? [b] : b === i ? [a] : []);
-    if (o.fond) for (const [G, q] of o.fond) { for (const [i, j] of B) if (G.includes(i) && G.includes(j)) D.ligne([P[i], P[j]], q, .82 * z, al); for (const i of G) D.ball_(P[i], .46 * z, q, al); }
+    /* the H of an atom in the middle of a chain goes above or below it, not over the next bond */
+    const debout = P.map((p, i) => { const V = vois(i); if (!(M.f[i][3] && M.f[i][0] !== 'C' && V.length === 2) || o.lettres && o.lettres[i] != null) return 0; const X = V.map(j => P[j][0] - p[0]), y = V.reduce((a, j) => a + P[j][1] - p[1], 0); return Math.min(...X) < -.3 * z && Math.max(...X) > .3 * z ? (y > 0 ? -1 : 1) : 0; });
+    if (o.fond) for (const [G, q] of o.fond) { for (const i of G) if (debout[i]) D.ligne([P[i], [P[i][0], P[i][1] + debout[i] * .55 * z]], q, .82 * z, al); for (const [i, j] of B) if (G.includes(i) && G.includes(j)) D.ligne([P[i], P[j]], q, .82 * z, al); for (const i of G) D.ball_(P[i], .46 * z, q, al); }
     const k = o.k ?? 1, part = b => cl(k * B.length - b);
     B.forEach(([i, j, ordre], b) => {
       const f = part(b); if (f <= 0) return; let p = P[i], q = P[j]; const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, ux = (q[0] - p[0]) / l, uy = (q[1] - p[1]) / l, vx = -uy, vy = ux, ra = nom(i) ? .36 * z : 0, rb = nom(j) ? .36 * z : 0;
@@ -82,7 +84,7 @@ const Ch = {
     const g = D.g; P.forEach((p, i) => {
       const s = nom(i), V = vois(i), f = V.length ? Math.max(...B.map(([a, b], q) => a === i || b === i ? part(q) : 0)) : 1; if (o.carbones && !s) D.ball_(p, .10 * z, o.cc || c, al * o.carbones * f); if (o.num) D.big(String(i), p[0] + .22 * z, p[1] + .26 * z, .26 * z, al, { c: PINK, note: false });
       if (!s || f < .3) return; const libre = o.lettres && o.lettres[i] != null, h = libre ? 0 : M.f[i][3], q = M.f[i][4], H = h ? 'H' + (h > 1 ? '₀₁₂₃₄'[h] : '') : '', ch = q ? (Math.abs(q) > 1 ? '⁰¹²³'[Math.abs(q)] : '') + (q > 0 ? '⁺' : '⁻') : '', dx = V.reduce((a, j) => a + P[j][0] - p[0], 0), gauche = H && dx > .25 * z, u = px * D.u, C = (o.cl && o.cl[i]) || (M.f[i][0] === 'C' || libre ? c : sombre(ATOMES[M.f[i][0]] || c, M.f[i][0] === 'S' ? .45 : .12));
-      g.globalAlpha = al * seg(f, .3, 1); g.fillStyle = C; const m = D.width(s, u, 650), X = D.X(p[0]), Y = D.Y(p[1]); D.text(s, X - m / 2, Y, u, 650); if (gauche) D.text(H + ch, X - m / 2 - D.width(H + ch, u, 650), Y, u, 650); else if (H || ch) D.text(H + ch, X + m / 2, Y, u, 650); g.globalAlpha = 1;
+      g.globalAlpha = al * seg(f, .3, 1); g.fillStyle = C; const m = D.width(s, u, 650), X = D.X(p[0]), Y = D.Y(p[1]); D.text(s, X - m / 2, Y, u, 650); if (debout[i]) { D.text(H, X - D.width(H, u, 650) / 2, Y - debout[i] * u * .92, u, 650); if (ch) D.text(ch, X + m / 2, Y, u, 650); } else if (gauche) D.text(H + ch, X - m / 2 - D.width(H + ch, u, 650), Y, u, 650); else if (H || ch) D.text(H + ch, X + m / 2, Y, u, 650); g.globalAlpha = 1;
     });
     return P;
   },

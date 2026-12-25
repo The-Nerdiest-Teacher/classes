@@ -57,6 +57,12 @@ const Org = {
     for (const [p, q] of S.ram || []) { const R = this.RAM[q], i = p - 1; if (R[1]) pose(i, 'C', 0, 1, R[1], r(i)); else pose(i, q === 'OH' ? 'O' : q === 'NH2' ? 'N' : q, q === 'OH' ? 1 : q === 'NH2' ? 2 : 0, 1, 0, r(i)); }
     const X = f.map(q => q[1]), Y = f.map(q => q[2]), mx = (Math.max(...X) + Math.min(...X)) / 2, my = (Math.max(...Y) + Math.min(...Y)) / 2; f.forEach(q => { q[1] -= mx; q[2] -= my; }); return { f, b, a: f, l: Math.max(...X) - Math.min(...X), h: Math.max(...Y) - Math.min(...Y) };
   },
+  /* a flat zigzag with any atoms: Org.fil('CCCNC', { O: [2], r: { 1: 'C' } }) is a chain with =O on the atom 2 and a CH3 on the atom 1 (counted from 0). For Ch.topo, like Org.plat */
+  fil(s, o = {}) {
+    const c = Math.cos(Math.PI / 6), n = s.length, d = o.bas ? 1 : 0, f = [...s].map((e, i) => [e, i * c, (i + d) % 2 ? .5 : 0, 0]), b = Array.from({ length: n - 1 }, (_, i) => [i, i + 1, (o.double || []).includes(i) ? 2 : 1]), sur = (i, e, k) => { f.push([e, i * c, (i + d) % 2 ? 1.5 : -1, 0]); b.push([i, f.length - 1, k]); };
+    (o.O || []).forEach(i => sur(i, 'O', 2)); for (const i in o.r || {}) sur(+i, o.r[i], 1); f.forEach((q, i) => { const v = { N: 3, O: 2, S: 2 }[q[0]]; if (v) q[3] = v - b.reduce((a, [p, r, k]) => a + (p === i || r === i ? k : 0), 0); });
+    const X = f.map(q => q[1]), Y = f.map(q => q[2]), mx = (Math.max(...X) + Math.min(...X)) / 2, my = (Math.max(...Y) + Math.min(...Y)) / 2; f.forEach(q => { q[1] -= mx; q[2] -= my; }); return { f, b, a: f, l: Math.max(...X) - Math.min(...X), h: Math.max(...Y) - Math.min(...Y) };
+  },
   nomme(S) {
     const MULT = ['', '', 'di', 'tri', 'tétra', 'penta', 'hexa'], D2 = this._lst(S.double), T3 = this._lst(S.triple), out = [];
     for (const l of [0, 1]) {

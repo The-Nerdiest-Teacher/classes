@@ -1,0 +1,123 @@
+const LECON = {
+  volet: 'B', rang: 90, outils: 'organique',
+  titre: ['Les amines et les amides', 'Amines and amides'], court: ['Amines et amides', 'Amines and amides'],
+  intro: ['L’odeur du poisson, l’adrénaline, tes muscles et le nylon ont un atome en commun : l’azote. Voici ce qu’il fait dans une molécule organique.', 'The smell of fish, adrenaline, your muscles and nylon have one atom in common: nitrogen. Here is what it does in an organic molecule.'],
+  codes: 'B1.1, B1.2, B2.1',
+  vignette: [2, 1, 'citron'],
+  couleurs: { b: '#1f55e0', r: '#c2262e', g: '#0f7a45', p: '#b4540a' },
+  blocs: [
+    [['Les amines', 'Amines'], '#c9d8ff', [1, 2, 3]],
+    [['Les amides', 'Amides'], '#ffd9b0', [4, 5, 6]]
+  ],
+  scenes: [
+    { id: 0, titre: ['De l’ammoniac aux amines', 'From ammonia to amines'], phrases: [
+      ['Prends l’{ammoniac}ammoniac, NH₃, et remplace un H par une chaîne de carbones. C’est une [b:{amine}amine].', 'Take {ammoniac}ammonia, NH₃, and replace one H with a carbon chain. It is an [b:{amine}amine].'],
+      ['Avec une chaîne, l’amine est {un}primaire. Avec deux, elle est {deux}secondaire. Avec trois, elle est {trois}tertiaire.', 'With one chain, the amine is {un}primary. With two, it is {deux}secondary. With three, it is {trois}tertiary.']
+    ] },
+    { id: 1, titre: ['Nommer une amine', 'Naming an amine'], tag: ['-amine', '-amine'], phrases: [
+      ['Le nom finit par {amine}-amine, et un numéro dit quel carbone porte l’azote : {deux}propan-2-amine.', 'The name ends in {amine}-amine, and a number says which carbon carries the nitrogen: {deux}propan-2-amine.'],
+      ['Une chaîne plus courte sur l’azote se nomme en premier, avec la lettre {n}N : N-méthylpropan-1-amine.', 'A shorter chain on the nitrogen is named first, with the letter {n}N: N-methylpropan-1-amine.']
+    ],
+      ligne: [['Le N du nom est la « place » de la branche : elle est sur l’azote.', 'The N in the name is the “place” of the branch: it is on the nitrogen.'], ['La plus longue chaîne donne le nom principal.', 'The longest chain gives the main name.']],
+      question: { q: ['Quel est le nom de CH₃CH₂CH₂CH₂NH₂?', 'What is the name of CH₃CH₂CH₂CH₂NH₂?'], choix: [['N-butylméthanamine', 'N-butylmethanamine'], ['butan-1-amine', 'butan-1-amine'], ['butanamide', 'butanamide']], bon: 1, oui: ['Oui! Quatre carbones, et l’azote sur le premier.', 'Yes! Four carbons, and the nitrogen on the first one.'], non: [['Pas tout à fait. Le N sert pour une deuxième chaîne sur l’azote.', 'Not quite. The N is for a second chain on the nitrogen.'], 0, ['Pas tout à fait. Un amide a un C=O.', 'Not quite. An amide has a C=O.']] } },
+    { id: 2, titre: ['Les amines sont des bases', 'Amines are bases'], tag: ['capter un H⁺', 'taking an H⁺'], phrases: [
+      ['L’azote garde un {doublet}doublet libre. Il s’en sert pour {capte}capter un H⁺ : l’amine est une base, comme l’ammoniac.', 'Nitrogen keeps a {doublet}lone pair. It uses it to {capte}take an H⁺: the amine is a base, like ammonia.'],
+      ['L’odeur du {poisson}poisson vient d’une petite amine. Ajoute du {citron}citron : elle devient un ion, qui ne s’évapore plus.', 'The smell of {poisson}fish comes from a small amine. Add {citron}lemon: it becomes an ion, which no longer evaporates.']
+    ],
+      ligne: [['Une base capte un H⁺, un acide en donne un.', 'A base takes an H⁺, an acid gives one.'], ['Cette amine est la triméthylamine. Des bactéries la fabriquent quand le poisson vieillit.', 'This amine is trimethylamine. Bacteria make it when the fish gets old.']],
+      question: { q: ['Avec quoi l’azote capte-t-il un H⁺?', 'What does nitrogen use to take an H⁺?'], choix: [['un de ses H', 'one of its H'], ['un carbone', 'a carbon'], ['son doublet libre', 'its lone pair']], bon: 2, oui: ['Oui! Le H⁺ arrive sans électrons, et le doublet en fournit deux.', 'Yes! The H⁺ arrives without electrons, and the lone pair provides two.'], non: [['Pas tout à fait. Le H⁺ a besoin d’électrons, pas d’un autre H.', 'Not quite. The H⁺ needs electrons, not another H.'], ['Pas tout à fait. Les électrons des carbones sont déjà pris dans des liaisons.', 'Not quite. The electrons of the carbons are already used in bonds.'], 0] } },
+    { id: 3, titre: ['Entre l’alcane et l’alcool', 'Between the alkane and the alcohol'], tag: ['ébullition', 'boiling point'], phrases: [
+      ['Les amines font des liaisons hydrogène entre {nh}N–H et N. L’azote attire moins les électrons que l’oxygène : elles sont plus faibles.', 'Amines make hydrogen bonds between {nh}N–H and N. Nitrogen attracts electrons less than oxygen: they are weaker.'],
+      ['La propan-1-amine bout à {t48}48 °C, entre le {butane}butane et le {alcool}propan-1-ol.', 'Propan-1-amine boils at {t48}48 °C, between {butane}butane and {alcool}propan-1-ol.'],
+      ['Son isomère, la triméthylamine, n’a aucun N–H : elle bout à {t3}3 °C.', 'Its isomer, trimethylamine, has no N–H: it boils at {t3}3 °C.']
+    ],
+      ligne: [['Les petites amines se dissolvent bien dans l’eau.', 'Small amines dissolve well in water.'], ['Une amine tertiaire peut accepter une liaison hydrogène de l’eau, mais pas en offrir une.', 'A tertiary amine can accept a hydrogen bond from water, but not offer one.']],
+      predis: { avant: 2, vu: [2, 't3'], q: ['La triméthylamine a la même formule que la propan-1-amine, mais aucun N–H. Où va-t-elle bouillir?', 'Trimethylamine has the same formula as propan-1-amine, but no N–H. Where will it boil?'], choix: [['plus bas', 'lower'], ['au même endroit', 'at the same place'], ['plus haut', 'higher']], bon: 0 },
+      question: { q: ['Pourquoi une amine bout-elle plus bas que l’alcool de même longueur?', 'Why does an amine boil lower than the alcohol of the same length?'], choix: [['l’azote est plus léger que l’hydrogène', 'nitrogen is lighter than hydrogen'], ['ses liaisons hydrogène sont plus faibles', 'its hydrogen bonds are weaker'], ['elle n’a pas de H sur l’azote', 'it has no H on the nitrogen']], bon: 1, oui: ['Oui! N–H est moins polaire que O–H.', 'Yes! N–H is less polar than O–H.'], non: [['Pas tout à fait. L’hydrogène est le plus léger de tous.', 'Not quite. Hydrogen is the lightest of all.'], 0, ['Pas tout à fait. Une amine primaire a deux N–H.', 'Not quite. A primary amine has two N–H.']] } },
+    { id: 4, titre: ['L’amide', 'The amide'], tag: ['C=O et N', 'C=O and N'], phrases: [
+      ['Un [p:{amide}amide], c’est un {co}C=O attaché directement à un {n}azote.', 'An [p:{amide}amide] is a {co}C=O attached directly to a {n}nitrogen.'],
+      ['Il se forme quand un {acide}acide carboxylique et une amine s’unissent, et qu’une molécule d’{eau}eau s’en va.', 'It forms when a carboxylic {acide}acid and an amine join, and a molecule of {eau}water leaves.'],
+      ['Son nom finit par {nom}-amide. Le carbone du C=O compte : propanamide. Une chaîne sur l’azote prend encore la lettre {nn}N.', 'Its name ends in {nom}-amide. The carbon of the C=O counts: propanamide. A chain on the nitrogen again takes the letter {nn}N.']
+    ],
+      ligne: [['Acide + amine donnent un amide et de l’eau.', 'Acid + amine give an amide and water.'], ['Dans un laboratoire, il faut chauffer fort ou activer l’acide.', 'In a laboratory, you must heat strongly or activate the acid.']],
+      question: { q: ['Quelle molécule est un amide?', 'Which molecule is an amide?'], choix: [['CH₃CONH₂', 'CH₃CONH₂'], ['CH₃CH₂NH₂', 'CH₃CH₂NH₂'], ['CH₃COOCH₃', 'CH₃COOCH₃']], bon: 0, oui: ['Oui! Le C=O touche l’azote.', 'Yes! The C=O touches the nitrogen.'], non: [0, ['Pas tout à fait. Il n’y a pas de C=O : c’est une amine.', 'Not quite. There is no C=O: it is an amine.'], ['Pas tout à fait. Il n’y a pas d’azote : c’est un ester.', 'Not quite. There is no nitrogen: it is an ester.']] } },
+    { id: 5, titre: ['Un azote très occupé', 'A very busy nitrogen'], tag: ['ni base, ni gaz', 'no base, no gas'], phrases: [
+      ['Dans un amide, le doublet de l’azote est {partage}partagé avec le C=O. Il n’est plus libre : l’amide n’est {pas}pas une base.', 'In an amide, the lone pair of the nitrogen is {partage}shared with the C=O. It is no longer free: the amide is {pas}not a base.'],
+      ['Mais il fait beaucoup de liaisons hydrogène : ses {deux}deux N–H et son C=O tiennent ses voisines.', 'But it makes many hydrogen bonds: its {deux}two N–H and its C=O hold its neighbours.'],
+      ['L’éthanamide est un {solide}solide à la température de la pièce, et bout à {t222}222 °C.', 'Ethanamide is a {solide}solid at room temperature, and boils at {t222}222 °C.']
+    ],
+      ligne: [['La liaison C–N d’un amide ne tourne presque pas.', 'The C–N bond of an amide hardly turns.'], ['L’éthanamide a presque la même masse que l’acide éthanoïque, qui bout à 118 °C.', 'Ethanamide has almost the same mass as ethanoic acid, which boils at 118 °C.']],
+      question: { q: ['Pourquoi un amide n’est-il pas une base comme une amine?', 'Why is an amide not a base like an amine?'], choix: [['il n’a pas d’azote', 'it has no nitrogen'], ['il est trop lourd', 'it is too heavy'], ['son doublet est partagé avec le C=O', 'its lone pair is shared with the C=O']], bon: 2, oui: ['Oui! Un doublet déjà occupé ne capte pas de H⁺.', 'Yes! A lone pair that is already busy does not take an H⁺.'], non: [['Pas tout à fait. Il a bien un azote, à côté du C=O.', 'Not quite. It does have a nitrogen, next to the C=O.'], ['Pas tout à fait. Regarde ce que fait le doublet de l’azote.', 'Not quite. Look at what the lone pair of the nitrogen does.'], 0] } },
+    { id: 6, titre: ['L’azote dans ta vie', 'Nitrogen in your life'], tag: ['vivant, remèdes', 'life, medicine'], phrases: [
+      ['Tes {proteines}protéines sont des centaines d’acides aminés reliés par des groupements amide.', 'Your {proteines}proteins are hundreds of amino acids linked by amide groups.'],
+      ['Dans ton cerveau, la {dopamine}dopamine est une amine. Elle porte des messages entre les neurones.', 'In your brain, {dopamine}dopamine is an amine. It carries messages between neurons.'],
+      ['Le {paracetamol}paracétamol, qui calme la fièvre, est un amide. Le {nylon}nylon aussi, avec un groupement amide à chaque maillon.', '{paracetamol}Acetaminophen, which relieves fever, is an amide. So is {nylon}nylon, with an amide group at every link.']
+    ],
+      ligne: [['Au Canada, on dit aussi « acétaminophène » pour le paracétamol.', 'In Canada, paracetamol is usually called acetaminophen.'], ['Le lien amide des protéines s’appelle le lien peptidique.', 'The amide bond of proteins is called the peptide bond.']],
+      question: { q: ['Comment s’appelle le groupement qui relie les acides aminés d’une protéine?', 'What is the group that links the amino acids of a protein?'], choix: [['un ester', 'an ester'], ['un amide', 'an amide'], ['un éther', 'an ether']], bon: 1, oui: ['Oui! Le lien peptidique est un groupement amide.', 'Yes! The peptide bond is an amide group.'], non: [['Pas tout à fait. Les esters relient les graisses.', 'Not quite. Esters link fats.'], 0, ['Pas tout à fait. Il y a un C=O et un azote dans ce lien.', 'Not quite. There is a C=O and a nitrogen in this bond.']] } },
+    { id: 'bilan', titre: ['Bilan', 'The big picture'], phrases: [
+      ['Une {amine}amine a un azote attaché à des carbones simples. Son doublet capte un H⁺ : c’est une base.', 'An {amine}amine has a nitrogen attached to plain carbons. Its lone pair takes an H⁺: it is a base.'],
+      ['Un {amide}amide a un C=O à côté de l’azote. Il n’est pas basique, et il bout très haut.', 'An {amide}amide has a C=O next to the nitrogen. It is not basic, and it boils very high.'],
+      ['Une seule lettre change dans le nom, mais tout change dans la {molecule}molécule.', 'A single letter changes in the name, but everything changes in the {molecule}molecule.']
+    ] }
+  ],
+  buts: [
+    ['nommer une amine, même avec une chaîne sur l’azote', 'name an amine, even with a chain on the nitrogen', 1],
+    ['expliquer pourquoi une amine est une base', 'explain why an amine is a base', 2],
+    ['comparer le point d’ébullition d’une amine à celui d’un alcool', 'compare the boiling point of an amine with that of an alcohol', 3],
+    ['reconnaître un amide et dire de quoi il est fait', 'recognize an amide and say what it is made from', 4],
+    ['expliquer pourquoi un amide bout si haut', 'explain why an amide boils so high', 5],
+    ['donner des exemples d’amines et d’amides', 'give examples of amines and amides', 6]
+  ],
+  comprendre: [
+    { id: 'tableau', titre: ['Amine ou amide?', 'Amine or amide?'], html: [
+      '<div class="defile"><table><thead><tr><th></th><th>Amine</th><th>Amide</th></tr></thead><tbody><tr><th>L’azote touche</th><td>des carbones sans C=O</td><td>le carbone d’un C=O</td></tr><tr><th>Exemple</th><td>éthanamine, CH₃CH₂NH₂</td><td>éthanamide, CH₃CONH₂</td></tr><tr><th>Avec un acide</th><td>capte un H⁺</td><td>ne réagit presque pas</td></tr><tr><th>Ébullition</th><td>17 °C</td><td>222 °C</td></tr><tr><th>Odeur</th><td>forte, de poisson ou d’ammoniac</td><td>faible ou nulle</td></tr></tbody></table></div>',
+      '<div class="defile"><table><thead><tr><th></th><th>Amine</th><th>Amide</th></tr></thead><tbody><tr><th>The nitrogen touches</th><td>carbons without C=O</td><td>the carbon of a C=O</td></tr><tr><th>Example</th><td>ethanamine, CH₃CH₂NH₂</td><td>ethanamide, CH₃CONH₂</td></tr><tr><th>With an acid</th><td>takes an H⁺</td><td>hardly reacts</td></tr><tr><th>Boiling point</th><td>17 °C</td><td>222 °C</td></tr><tr><th>Smell</th><td>strong, of fish or ammonia</td><td>weak or none</td></tr></tbody></table></div>'] },
+    { id: 'classes', titre: ['Primaire, secondaire, tertiaire : attention', 'Primary, secondary, tertiary: careful'], html: [
+      '<p>Pour un alcool, on compte les carbones attachés au <b>carbone</b> qui porte le OH. Pour une amine, on compte les carbones attachés à <b>l’azote</b> lui-même. La propan-2-amine est donc une amine primaire, même si son azote est au milieu de la chaîne : cet azote ne touche qu’un seul carbone. Le propan-2-ol, lui, est un alcool secondaire.</p>',
+      '<p>For an alcohol, we count the carbons attached to the <b>carbon</b> that carries the OH. For an amine, we count the carbons attached to the <b>nitrogen</b> itself. Propan-2-amine is therefore a primary amine, even though its nitrogen is in the middle of the chain: this nitrogen touches only one carbon. Propan-2-ol, on the other hand, is a secondary alcohol.</p>'] },
+    { id: 'pieges', titre: ['Les pièges', 'Common mistakes'], html: [
+      '<ul><li><b>Confondre amine et amide.</b> Cherche le C=O : s’il touche l’azote, c’est un amide.</li><li><b>Oublier le N.</b> Dans N-méthyléthanamide, le méthyle est sur l’azote, pas sur la chaîne.</li><li><b>Croire que toute molécule avec un azote est une base.</b> Le doublet d’un amide n’est pas libre.</li><li><b>Oublier l’eau.</b> Acide + amine donnent un amide <b>et</b> de l’eau.</li></ul>',
+      '<ul><li><b>Mixing up amine and amide.</b> Look for the C=O: if it touches the nitrogen, it is an amide.</li><li><b>Forgetting the N.</b> In N-methylethanamide, the methyl is on the nitrogen, not on the chain.</li><li><b>Believing that every molecule with a nitrogen is a base.</b> The lone pair of an amide is not free.</li><li><b>Forgetting the water.</b> Acid + amine give an amide <b>and</b> water.</li></ul>'] }
+  ],
+  exercices: [
+    { type: 'perso', id: 'citron', titre: ['Du citron sur le poisson', 'Lemon on the fish'], texte: ['Ajoute du jus de citron, puis essaie le bicarbonate.', 'Add lemon juice, then try the baking soda.'] },
+    { type: 'perso', id: 'classer', titre: ['Quelle sorte d’azote?', 'What kind of nitrogen?'], texte: ['Regarde ce qui touche l’azote. Les molécules sont toutes réelles.', 'Look at what touches the nitrogen. The molecules are all real.'] },
+    { type: 'perso', id: 'nommer', titre: ['Donne le nom', 'Give the name'], texte: ['Cherche le C=O, compte la chaîne, puis regarde l’azote.', 'Look for the C=O, count the chain, then look at the nitrogen.'] },
+    { type: 'vraifaux', titre: ['Vrai ou faux?', 'True or false?'], items: [
+      [['La propan-2-amine est une amine secondaire.', 'Propan-2-amine is a secondary amine.'], false, ['Son azote ne touche qu’un carbone : elle est primaire.', 'Its nitrogen touches only one carbon: it is primary.']],
+      [['Le citron change l’amine du poisson en un ion.', 'Lemon turns the amine of fish into an ion.'], true, ['L’acide citrique donne un H⁺ à la triméthylamine.', 'Citric acid gives an H⁺ to trimethylamine.']],
+      [['Un amide se forme avec un acide et un alcool.', 'An amide forms from an acid and an alcohol.'], false, ['Un acide et un alcool donnent un ester. Il faut une amine.', 'An acid and an alcohol give an ester. You need an amine.']],
+      [['L’éthanamide bout plus haut que l’acide éthanoïque.', 'Ethanamide boils higher than ethanoic acid.'], true, ['222 °C contre 118 °C.', '222 °C against 118 °C.']]] },
+    { type: 'ecrit', titre: ['Explique avec tes mots', 'Explain in your own words'], items: [
+      [['Après avoir coupé du poisson, on conseille de se laver les mains avec du jus de citron ou du vinaigre. Explique pourquoi l’eau seule ne suffit pas et ce que l’acide change.', 'After cutting fish, people advise washing your hands with lemon juice or vinegar. Explain why water alone is not enough and what the acid changes.'], ['L’odeur vient surtout de la triméthylamine, une petite amine qui s’évapore facilement. L’acide lui donne un H⁺, que son doublet libre capte. Elle devient un ion, attiré par les molécules d’eau, qui ne s’évapore plus. On ne le sent donc plus, et l’eau peut l’emporter.', 'The smell comes mostly from trimethylamine, a small amine that evaporates easily. The acid gives it an H⁺, which its lone pair takes. It becomes an ion, attracted by water molecules, which no longer evaporates. So we no longer smell it, and water can carry it away.']]] }
+  ],
+  quiz: [
+    { q: ['Combien de H reste-t-il sur l’azote d’une amine tertiaire?', 'How many H are left on the nitrogen of a tertiary amine?'], choix: [['aucun', 'none'], ['un', 'one'], ['deux', 'two']], bon: 0, oui: ['Oui. Trois chaînes ont pris leur place.', 'Yes. Three chains took their place.'], non: ['Aucun : trois chaînes ont pris leur place.', 'None: three chains took their place.'], voir: 0 },
+    { q: ['Dans « N-éthylbutan-1-amine », où est l’éthyle?', 'In “N-ethylbutan-1-amine”, where is the ethyl?'], choix: [['sur le carbone 1', 'on carbon 1'], ['sur le carbone 2', 'on carbon 2'], ['sur l’azote', 'on the nitrogen']], bon: 2, oui: ['Oui. C’est ce que dit la lettre N.', 'Yes. This is what the letter N says.'], non: ['Sur l’azote : c’est ce que dit la lettre N.', 'On the nitrogen: this is what the letter N says.'], voir: 1 },
+    { q: ['Une amine dans l’eau donne une solution…', 'An amine in water gives a solution that is…'], choix: [['acide', 'acidic'], ['basique', 'basic'], ['neutre', 'neutral']], bon: 1, oui: ['Oui. Elle prend un H⁺ à l’eau et laisse des OH⁻.', 'Yes. It takes an H⁺ from water and leaves OH⁻.'], non: ['Basique : elle prend un H⁺ à l’eau et laisse des OH⁻.', 'Basic: it takes an H⁺ from water and leaves OH⁻.'], voir: 2 },
+    { q: ['Laquelle bout le plus haut?', 'Which one boils highest?'], choix: [['le butane', 'butane'], ['la triméthylamine', 'trimethylamine'], ['la propan-1-amine', 'propan-1-amine']], bon: 2, oui: ['Oui. Elle a deux N–H.', 'Yes. It has two N–H.'], non: ['La propan-1-amine : elle seule a des N–H.', 'Propan-1-amine: only it has N–H bonds.'], voir: 3 },
+    { q: ['Un acide carboxylique et une amine s’unissent. Que perdent-ils?', 'A carboxylic acid and an amine join. What do they lose?'], choix: [['une molécule d’eau', 'a molecule of water'], ['du dioxygène', 'oxygen'], ['de l’ammoniac', 'ammonia']], bon: 0, oui: ['Oui. Le OH de l’acide et un H de l’amine.', 'Yes. The OH of the acid and an H of the amine.'], non: ['Une molécule d’eau : le OH de l’acide et un H de l’amine.', 'A molecule of water: the OH of the acid and an H of the amine.'], voir: 4 },
+    { q: ['Quel est le nom de CH₃CH₂CONH₂?', 'What is the name of CH₃CH₂CONH₂?'], choix: [['éthanamide', 'ethanamide'], ['propanamide', 'propanamide'], ['propan-1-amine', 'propan-1-amine']], bon: 1, oui: ['Oui. Trois carbones, celui du C=O aussi.', 'Yes. Three carbons, including that of the C=O.'], non: ['Propanamide : trois carbones, celui du C=O aussi.', 'Propanamide: three carbons, including that of the C=O.'], voir: 4 },
+    { q: ['L’éthanamide est un solide parce que…', 'Ethanamide is a solid because…'], choix: [['ses molécules sont très lourdes', 'its molecules are very heavy'], ['c’est un sel', 'it is a salt'], ['chaque molécule fait plusieurs liaisons hydrogène', 'each molecule makes several hydrogen bonds']], bon: 2, oui: ['Oui. Deux N–H et un C=O par molécule.', 'Yes. Two N–H and one C=O per molecule.'], non: ['Chaque molécule fait plusieurs liaisons hydrogène, avec deux N–H et un C=O.', 'Each molecule makes several hydrogen bonds, with two N–H and one C=O.'], voir: 5 },
+    { q: ['Lequel contient des groupements amide?', 'Which one contains amide groups?'], choix: [['une protéine', 'a protein'], ['une huile', 'an oil'], ['l’essence', 'gasoline']], bon: 0, oui: ['Oui. Un entre chaque acide aminé et le suivant.', 'Yes. One between each amino acid and the next.'], non: ['Une protéine : il y en a un entre chaque acide aminé et le suivant.', 'A protein: there is one between each amino acid and the next.'], voir: 6 }
+  ],
+  loin: [
+    { id: 'noms', titre: ['Putrescine et cadavérine', 'Putrescine and cadaverine'], html: [
+      '<p>Quand un animal meurt, des bactéries défont ses protéines. Les acides aminés perdent leur groupement COOH, qui s’en va en CO₂, et il reste des amines. La lysine donne la pentane-1,5-diamine, surnommée cadavérine, et l’ornithine donne la butane-1,4-diamine, la putrescine. Leurs noms disent tout de leur odeur. Notre nez les détecte très bien : c’est un avertissement utile avant de manger de la viande gâtée.</p>',
+      '<p>When an animal dies, bacteria break down its proteins. The amino acids lose their COOH group, which leaves as CO₂, and amines remain. Lysine gives pentane-1,5-diamine, nicknamed cadaverine, and ornithine gives butane-1,4-diamine, putrescine. Their names say it all about their smell. Our nose detects them very well: it is a useful warning before eating spoiled meat.</p>'] },
+    { id: 'medicaments', titre: ['Pourquoi tant de médicaments finissent par « chlorhydrate »', 'Why so many medicines end in “hydrochloride”'], html: [
+      '<p>Beaucoup de médicaments sont des amines à longue structure de carbones, qui se dissolvent mal dans l’eau. Les fabricants leur font donc capter un H⁺ avec de l’acide chlorhydrique. L’amine devient un ion, et on obtient un sel : un chlorhydrate. Ce solide se conserve bien et se dissout vite dans l’estomac. Regarde la liste des ingrédients d’une boîte contre le rhume ou les allergies : tu y trouveras souvent ce mot.</p>',
+      '<p>Many medicines are amines with a large carbon structure, which dissolve poorly in water. Manufacturers therefore make them take an H⁺ from hydrochloric acid. The amine becomes an ion, and a salt is obtained: a hydrochloride. This solid keeps well and dissolves quickly in the stomach. Look at the ingredient list on a box of cold or allergy medicine: you will often find this word.</p>'] }
+  ],
+  sources: [
+    ['OpenStax, Chemistry 2e, 20.4 Amines and Amides', 'https://openstax.org/books/chemistry-2e/pages/20-4-amines-and-amides'],
+    ['LibreTexts Chemistry, Basic Properties of Amines', 'https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Supplemental_Modules_(Organic_Chemistry)/Amines/Properties_of_Amines/Basic_Properties_of_Amines'],
+    ['LibreTexts Chemistry, Physical Properties of Carboxylic Acid Derivatives', 'https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Supplemental_Modules_(Organic_Chemistry)/Amides/Properties_of_Amides/Physical_Properties_of_Carboxylic_Acid_Derivatives'],
+    ['LibreTexts Chemistry, Neutrality of Amides', 'https://chem.libretexts.org/Courses/Brevard_College/CHE_202%3A_Organic_Chemistry_II/03%3A_Amines_and_Amides/3.08%3A_Neutrality_of_Amides'],
+    ['Wikipedia, Hydrochloride', 'https://en.wikipedia.org/wiki/Hydrochloride'],
+    ['Discover Magazine, The Chemistry of Fish', 'https://www.discovermagazine.com/the-chemistry-of-fish-15241'],
+    ['University of Bristol, Molecule of the Month, Trimethylamine', 'https://www.chm.bris.ac.uk/motm/trimethylamine/trimethylamine%20-%20Molecule%20of%20the%20Month%20-%20August%202004.pdf']
+  ],
+  dire: { fr: {}, en: {} }
+};
