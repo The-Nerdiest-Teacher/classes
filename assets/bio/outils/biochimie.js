@@ -1,7 +1,7 @@
 /* Drawings shared by the biochemistry lessons (strand B): loaded after dessin.js and before film.js (outils: 'biochimie' in lecon.js).
    The pictures come from bio/images/images.py. BOITES gives their frame in units: the point (0,0) of a picture
    is the point where B.img puts it, so that the open and the closed enzyme stay in place. */
-const BOITES = /*BOITES*/{"suc0":[-4.7,-3.4,4.7,2.6],"suc1":[-4.7,-3.4,4.7,2.6],"suc2":[-4.7,-3.4,4.7,2.6],"suc3":[-4.7,-3.4,4.7,2.6],"recept":[-2.2,-3.4,2.2,3.6],"integ":[-1.9,-2.8,1.9,3.1],"enzm":[-2.2,-2.8,2.2,3.1],"periph":[-1.9,-1.3,1.9,1.3],"glob":[-2,-2,2,2],"canal":[-2.6,-2.8,2.6,2.8],"aqua":[-2.3,-2.8,2.3,2.8],"porte":[-1,-0.8,1,0.8],"port0":[-3,-2.9,3,2.9],"sym0":[-3,-2.9,3,2.9],"port1":[-3,-2.9,3,2.9],"sym1":[-3,-2.9,3,2.9],"pompe0":[-3.4,-4.2,4.3,2.9],"pompe1":[-3.4,-4.2,4.3,2.9],"allo0":[-3.4,-2.9,3.4,2.5],"allo1":[-3.4,-2.9,3.4,2.5],"allo2":[-3.4,-2.9,3.4,2.5],"allo3":[-3.4,-2.9,3.4,2.5],"e1":[-1.9,-1.9,1.9,1.2],"e2":[-1.9,-1.9,1.9,1.2],"e3":[-1.9,-1.9,1.9,1.2],"e4":[-1.9,-1.9,1.9,1.2],"gr_iso":[-1.8,-1.8,1.8,1.8],"gr_hypo":[-2.1,-2.1,2.1,2.1],"gr_hyper":[-1.7,-1.7,1.7,1.7],"patate":[-2.3,-1.7,2.3,1.7],"buche":[-2.5,-1.3,2.7,1.3],"beurre":[-2.7,-1.5,2.7,1.3],"cube":[-1.5,-1.4,1.5,1.4],"pomme":[-1.6,-1.4,1.6,1.9],"huile":[-1.1,-2,1.1,2.4],"oeuf":[-1.3,-1.5,1.3,1.5],"comprime":[-1.5,-1.3,1.5,1.3],"glc":[-1.1,-1.1,1.1,1.1],"gal":[-1.1,-1.1,1.1,1.1],"fru":[-1.1,-1.1,1.1,1.1],"rib":[-1.1,-1.1,1.1,1.1],"dex":[-1.1,-1.1,1.1,1.1],"man":[-1.1,-1.1,1.1,1.1],"suc4":[-4.7,-3.4,4.7,2.6],"suc5":[-4.7,-3.4,4.7,2.6],"suc6":[-4.7,-3.4,4.7,2.6],"gelee":[-2.6,-2.8,2.6,1.7],"flaque":[-2.6,-2.8,2.6,1.7],"ananas":[-1.7,-1.7,1.7,1.7],"conserve":[-1.6,-1.9,1.6,2.0],"carotte0":[-3.6,-2.2,2.5,1.5],"carotte1":[-3.6,-2.2,2.5,1.5],"oeufcuit":[-2.5,-1.5,2.5,1.5],"estomac":[-2.6,-2.4,1.9,2.7],"intestin":[-2.4,-2.1,2.4,2.0]}/*FIN*/;
+const BOITES = /*BOITES*/{"suc0":[-4.7,-3.4,4.7,2.6],"suc1":[-4.7,-3.4,4.7,2.6],"suc2":[-4.7,-3.4,4.7,2.6],"suc3":[-4.7,-3.4,4.7,2.6],"recept":[-2.2,-3.4,2.2,3.6],"integ":[-1.9,-2.8,1.9,3.1],"enzm":[-2.2,-2.8,2.2,3.1],"periph":[-1.9,-1.3,1.9,1.3],"glob":[-2,-2,2,2],"canal":[-2.6,-2.8,2.6,2.8],"aqua":[-2.3,-2.8,2.3,2.8],"porte":[-1,-0.8,1,0.8],"port0":[-3,-2.9,3,2.9],"sym0":[-3,-2.9,3,2.9],"port1":[-3,-2.9,3,2.9],"sym1":[-3,-2.9,3,2.9],"pompe0":[-3.4,-4.2,4.3,2.9],"pompe1":[-3.4,-4.2,4.3,2.9],"allo0":[-3.4,-2.9,3.4,2.5],"allo1":[-3.4,-2.9,3.4,2.5],"allo2":[-3.4,-2.9,3.4,2.5],"allo3":[-3.4,-2.9,3.4,2.5],"e1":[-1.9,-1.9,1.9,1.2],"e2":[-1.9,-1.9,1.9,1.2],"e3":[-1.9,-1.9,1.9,1.2],"e4":[-1.9,-1.9,1.9,1.2],"gr_iso":[-1.8,-1.8,1.8,1.8],"gr_hypo":[-2.1,-2.1,2.1,2.1],"gr_hyper":[-1.7,-1.7,1.7,1.7],"patate":[-2.3,-1.7,2.3,1.7],"buche":[-2.5,-1.3,2.7,1.3],"beurre":[-2.7,-1.5,2.7,1.3],"cube":[-1.5,-1.4,1.5,1.4],"pomme":[-1.6,-1.4,1.6,1.9],"huile":[-1.1,-2,1.1,2.4],"oeuf":[-1.3,-1.5,1.3,1.5],"comprime":[-1.5,-1.3,1.5,1.3],"glc":[-1.1,-1.1,1.1,1.1],"gal":[-1.1,-1.1,1.1,1.1],"fru":[-1.1,-1.1,1.1,1.1],"rib":[-1.1,-1.1,1.1,1.1],"dex":[-1.1,-1.1,1.1,1.1],"man":[-1.1,-1.1,1.1,1.1],"suc4":[-4.7,-3.4,4.7,2.6],"suc5":[-4.7,-3.4,4.7,2.6],"suc6":[-4.7,-3.4,4.7,2.6],"gelee":[-2.6,-2.8,2.6,1.7],"flaque":[-2.6,-2.8,2.6,1.7],"ananas":[-1.7,-1.7,1.7,1.7],"conserve":[-1.6,-1.9,1.6,2.0],"carotte0":[-3.6,-2.2,2.5,1.5],"carotte1":[-3.6,-2.2,2.5,1.5],"oeufcuit":[-2.5,-1.5,2.5,1.5],"estomac":[-2.6,-2.4,1.9,2.7],"intestin":[-2.4,-2.1,2.4,2.0],"amy0":[-4.7,-3.4,4.7,2.6],"amy1":[-4.7,-3.4,4.7,2.6],"amy2":[-4.7,-3.4,4.7,2.6],"amy3":[-4.7,-3.4,4.7,2.6],"amy4":[-4.7,-3.4,4.7,2.6],"amy5":[-4.7,-3.4,4.7,2.6],"amy6":[-4.7,-3.4,4.7,2.6]}/*FIN*/;
 const B = {
   C: { C: '#3a4152', O: '#e2332b', H: '#f3f4fa', N: '#3c5be0', S: '#dcbf16', P: '#f5a81c', Na: '#8a5cf0', K: '#149a86', Cl: '#5cb547', R: '#a06bf0' },
   R: { C: .42, O: .38, H: .27, N: .39, S: .46, P: .47, R: .5 },
@@ -66,6 +66,34 @@ const B = {
     const e = 1.22 * r + (o.e || 0), k = o.tord || 0, dy = -.28 * k * r;
     if (!o.coupe) this.pont(x - e + r * .8, y + dy, x + e - r * .8, y + dy, .23 * r, al);
     this.sucre(a, x - e, y, r, al, .16 * k); this.sucre(b, x + e, y, r, al, -.16 * k);
+  },
+  /* two sugars that join: p from 0 (apart, with OH and HO) to 1 (joined, the water has left). d = how far the water goes away */
+  joindre(p, x, y, r, al, o = {}) {
+    const bille = (n, p, r, al, txt) => this.bille(n, p[0], p[1], r, al, txt);
+    const e = seg(p, .35, .75), l = r * 1.5, xa = x - L(l + r * 1.35, l, e), xb = x + L(l + r * 1.35, l, e), w = seg(p, .12, .45), f = seg(p, .72, 1), z = r * .62, oB = [xb - l, y], oA0 = [xa + l, y], W = [x + (o.dx || 0) * f, y + r * 1.75 + (o.dy === undefined ? 1.2 : o.dy) * f], a = -Math.PI / 2;
+    const hA0 = [oA0[0] + .52 * z, oA0[1] + .56 * z], hB0 = [oB[0] - .52 * z, oB[1] + .56 * z], OW = mix(oA0, W, w), h1 = mix(hA0, [W[0] + Math.cos(a + .91) * .72 * z, W[1] + Math.sin(a + .91) * .72 * z], w), h2 = mix(hB0, [W[0] + Math.cos(a - .91) * .72 * z, W[1] + Math.sin(a - .91) * .72 * z], w), av = al * (o.eau === undefined ? 1 : o.eau);
+    if (w < .5) D.bond([xa + r * .7, y], oA0, 1, al * (1 - seg(w, .1, .4)), .22 * r); else if (e > .85) D.bond([xa + r * .7, y], oB, 1, al * seg(e, .85, 1), .22 * r); D.bond([xb - r * .7, y], oB, 1, al, .22 * r);
+    this.sucre(o.a || 'glc', xa, y, r, al); this.sucre(o.b || 'glc', xb, y, r, al);
+    D.bond(OW, h1, 1, av, .2 * z); if (w < .4) D.bond(oB, hB0, 1, al * (1 - seg(w, .1, .3)), .2 * z); if (w > .7) D.bond(OW, h2, 1, av * seg(w, .7, 1), .2 * z);
+    bille('O', oB, .44 * z, al, 'O'); bille('O', OW, .44 * z, av, 'O'); bille('H', h1, .32 * z, av, 'H'); bille('H', h2, .32 * z, av, 'H'); return { xa, xb, oB, oA: OW, hA: h1, hB: h2, W };
+  },
+  /* a glucose tile with its carbon 6 on a short arm: h = 1 above, -1 under (between the two while it turns over). (x, y) = middle */
+  tuile(x, y, r, al = 1, h = 1, o = {}) {
+    if (al < .01) return; const a = [x - .5 * r, y + .72 * r * h], b = [x - .62 * r, y + 1.42 * r * h];
+    D.bond(a, b, 1, al, .17 * r); this.sucre(o.n || 'glc', x, y, r, al, 0, o.txt); D.ball(o.c || '#3a4152', b[0], b[1], .25 * r, al, r * D.u > 44 ? 'CH₂OH' : '', { tc: '#fff', ts: .5 });
+  },
+  /* places of the atoms of a ring of glucose: carbon 1 on the right, carbon 4 on the left, carbon 6 above carbon 5 */
+  ANNEAU: { c1: [1.75, 0], o5: [.85, .74], c5: [-.85, .74], c4: [-1.75, 0], c3: [-.85, -.74], c2: [.85, -.74], c6: [-.85, 1.78], o6: [.05, 2.28] },
+  /* that ring with its atoms. o.a = -1 alpha, 1 beta, or between; o.c4 = 1 for galactose; o.num = opacity of the numbers of the carbons; o.or = [name of an OH, opacity] lit; o.oh(name) = opacity of an OH */
+  cycle(x, y, z, al = 1, o = {}) {
+    if (al < .01) return {}; const A = this.ANNEAU, P = Object.fromEntries(Object.entries(A).map(([k, q]) => [k, [x + q[0] * z, y + q[1] * z]])), l = 1.02, sens = { 1: o.a === undefined ? -1 : o.a, 2: -1, 3: 1, 4: o.c4 || -1 }, w = .2 * z;
+    const F = [['c4', 'c3', 1.5], ['c3', 'c2', 2.1], ['c2', 'c1', 1.5], ['c1', 'o5', .9], ['o5', 'c5', .9], ['c5', 'c4', .9], ['c5', 'c6', .9], ['c6', 'o6', .9]]; const OH = {};
+    for (const k of [1, 4, 3, 2]) { const s = sens[k], c = P['c' + k], q = k === 1 || k === 4 ? (k === 1 ? .42 : -.42) * (1 - Math.abs(s)) : 0; OH[k] = [c[0] + q * z * 2, c[1] + s * l * z]; }
+    for (const [a, b, e] of F.slice(3)) D.bond(P[a], P[b], 1, al, w * e); for (const [a, b, e] of F.slice(0, 3)) D.bond(P[a], P[b], 1, al, w * e);
+    const hy = (p, dx, dy, a) => { const h = [p[0] + dx * z, p[1] + dy * z]; D.bond(p, h, 1, a, w * .8); this.bille('H', h[0], h[1], .24 * z, a, z > .9 ? 'H' : ''); };
+    hy(P.o6, .5, -.12, al); this.bille('O', P.o6[0], P.o6[1], .33 * z, al, 'O');
+    for (const k of [4, 3, 2, 1]) { const a = al * (o.oh ? o.oh(k) : 1), p = OH[k]; if (a < .01) continue; D.bond(P['c' + k], p, 1, a, w * .9); if (o.or && +o.or[0] === k) D.ring((p[0] * 2 + p[0] + .5 * z) / 3, p[1], .72 * z, a * o.or[1], GOLD, .12); hy(p, k === 4 ? -.5 : .5, .12 * sens[k], a); this.bille('O', p[0], p[1], .33 * z, a, 'O'); }
+    for (const k of ['c5', 'c6', 'c4', 'c3', 'c2', 'c1']) this.bille('C', P[k][0], P[k][1], .38 * z, al, o.num > .5 ? k[1] : 'C'); this.bille('O', P.o5[0], P.o5[1], .36 * z, al, 'O'); return { ...P, OH };
   },
   /* the oxygen between two sugars */
   pont(x0, y0, x1, y1, r = .2, al = 1) { D.bond([x0, y0], [(x0 + x1) / 2, (y0 + y1) / 2], 1, al, r * .55); D.bond([(x0 + x1) / 2, (y0 + y1) / 2], [x1, y1], 1, al, r * .55); this.bille('O', (x0 + x1) / 2, (y0 + y1) / 2, r, al); },
