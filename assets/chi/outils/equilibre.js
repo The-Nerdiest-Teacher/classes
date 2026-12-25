@@ -152,6 +152,19 @@ const Eq = {
   /* a bracket that joins two words of an equation (P = what Ch.eq gives back), above (dy > 0) or below */
   pont(P, a, b, dy, c, al, s, bg, size = .46) { if (al < .01 || !P[a] || !P[b]) return; const y = P[a][1], g = Math.sign(dy); D.ligne([[P[a][0], y + g * .55], [P[a][0], y + dy], [P[b][0], y + dy], [P[b][0], y + g * .55]], c, .09, al); if (s) this.lab(s, (P[a][0] + P[b][0]) / 2, y + dy, al, bg || '#ffffff', size); },
 
+  /* ---- the setup of a titration ----
+     (x, y) = middle of the foot, h = height of the stand. o = { V: volume poured, max: 50, V0: volume at the start in the flask (mL), couleur and opaque of the flask, titrant: colour in the burette, al, chiffres: false hides the numbers, dans(P): drawn in the flask }.
+     Gives back { bout: [x, y] tip of the burette, surface: [x, y] of the liquid, lire(V) → y of a volume on the burette, h: height of the burette } */
+  montage(x, y, h, o = {}) {
+    const al = o.al ?? 1, V = o.V || 0, m = o.max || 50, he = .34 * h, ye = y + .075 * h, yb = ye + he * .97, H = h * 1.0 - (yb - y) + .06 * h, w = .042 * H, b = yb + .2 * H, top = yb + H * .97, xs = x - .30 * h, lire = v => L(b + w * .4, top, 1 - v / m), nv = o.niv ?? cl(.24 + .30 * (V / m), 0, .7); if (al < .01) return { bout: [x, yb], surface: [x, ye], lire, h: H };
+    D.pic('ombre', x - .05 * h, y - .01 * h, h * .95, al * .35, 0, .16); D.plaque(x - .06 * h, y + .015 * h, .66 * h, .045 * h, '#5f6d8a', al, .012 * h); D.ligne([[xs, y + .03 * h], [xs, y + h * 1.02]], '#8895b2', .024 * h, al); D.ligne([[xs, y + .03 * h], [xs, y + h * 1.02]], '#c8d1e2', .010 * h, al); D.plaque(x, y + .055 * h, .3 * h, .035 * h, '#eef1f7', al, .008 * h); D.ligne([[xs, lire(.7 * m)], [x, lire(.7 * m)]], '#5f6d8a', .018 * h, al); D.plaque(xs, lire(.7 * m), .045 * h, .05 * h, '#3d465c', al, .008 * h);
+    const S = Ch.verre('erlen', x, ye, he, { al, niveau: nv, couleur: o.couleur || '#cfe6ff', opaque: o.opaque ?? .5, dans: o.dans }); Ch.burette(x, yb, H, 1 - V / m, { al, couleur: o.titrant || '#8fb4f2', ouvert: o.ouvert }); D.plaque(x, lire(.7 * m), w * 2.9, w * .9, '#3d465c', al, w * .2);
+    if (o.chiffres !== false) for (let i = 0; i <= 5; i++) { const v = i * m / 5; if (w * D.u < 3) break; D.big(String(v), x - w * 2.0, lire(v), Math.max(.24, .024 * h), al, { w: 600, min: 8, al: 'right', note: false }); }
+    return { bout: [x, yb], surface: [x, S ? S.y : ye + he * nv], lire, h: H };
+  },
+  /* the colour of the flask with an indicator at a pH: [colour, how opaque] */
+  teinte(n, p) { const c = this.indic(n, p), pale = n === 'phph' ? ez((p - 8.2) / 1.8) : 1; return [n === 'phph' ? melange('#dcecff', '#ee3f97', pale) : c, .42 + .3 * pale]; },
+
   /* a still canvas of w x h units, tel = [w, h] on a phone: its height follows. f draws with D and Ch */
   toile(c, w, h, f, tel) { const T = tel && matchMedia('(max-width:640px)').matches ? tel : [w, h]; c.style.aspectRatio = T[0] + ' / ' + T[1]; const d = toile(c, w, h, d => Ch.sur(d, () => f(d)), tel); quandLangue(d.peindre); return d; },
 

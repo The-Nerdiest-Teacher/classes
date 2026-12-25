@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le titrage acide-base | SCH4U</title>
+<meta name="description" content="Goutte après goutte, on neutralise un acide pour trouver sa concentration.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<meta property="og:title" content="Le titrage acide-base | SCH4U">
+<meta property="og:description" content="Goutte après goutte, on neutralise un acide pour trouver sa concentration.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sch4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/chi/titrage/lecon.js" defer></script>
+<script src="../assets/chi/titrage/voix.js" defer></script>
+<script src="../assets/chi/outils/molecules.js" defer></script>
+<script src="../assets/chi/outils/chimie.js" defer></script>
+<script src="../assets/chi/outils/equilibre.js" defer></script>
+<script src="../assets/chi/titrage/film.js" defer></script>
+<script src="../assets/chi/titrage/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sch4u" data-lesson="titrage" data-media="../chi/titrage/" data-world="chimieE">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Organique</a>
+<a href="index.html#C">Structures</a>
+<a href="index.html#D">Énergie et vitesse</a>
+<a href="index.html#E">Équilibre</a>
+<a href="index.html#F">Électrochimie</a>
+</nav>
+<a class="lang" href="../en/sch4u/titrage.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#E"><l-fr>Systèmes chimiques et équilibre</l-fr><l-en>Chemical systems and equilibrium</l-en></a></p>
+<h1><l-fr>Le titrage acide-base</l-fr><l-en>Acid-base titration</l-en></h1>
+<p class="intro"><l-fr>Goutte après goutte, on neutralise un acide pour trouver sa concentration.</l-fr><l-en>Drop by drop, we neutralize an acid to find its concentration.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Le titrage acide-base" data-en="Animated lesson: Acid-base titration">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Le titrage acide-base</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Le titrage acide-base"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#ph"><l-fr>Le pH à chaque moment</l-fr><l-en>The pH at each moment</l-en></a></li><li><a href="#mots"><l-fr>Le vocabulaire</l-fr><l-en>The vocabulary</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>nommer les parties du montage et leur rôle</l-fr><l-en>name the parts of the setup and what they do</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>expliquer le point d’équivalence</l-fr><l-en>explain the equivalence point</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>calculer une concentration à partir d’un titrage</l-fr><l-en>calculate a concentration from a titration</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>lire une courbe de titrage</l-fr><l-en>read a titration curve</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>choisir un indicateur</l-fr><l-en>choose an indicator</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Le montage</l-fr><l-en>The setup</l-en></td><td><l-fr>Burette : solution titrante, de concentration connue.</l-fr><l-en>Burette: the titrant, whose concentration is known.</l-en></td><td><l-fr>Erlenmeyer : volume exact de l’acide, et un indicateur.</l-fr><l-en>Flask: an exact volume of acid, and an indicator.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Ce qui se passe dans l’erlenmeyer</l-fr><l-en>What happens in the flask</l-en></td><td>H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup> → 2 H<sub>2</sub>O</td><td><l-fr>Na<sup>+</sup> et Cl<sup>−</sup> ne réagissent pas.</l-fr><l-en>Na<sup>+</sup> and Cl<sup>−</sup> do not react.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Le point d’équivalence</l-fr><l-en>The equivalence point</l-en></td><td><l-fr>Équivalence : n(OH<sup>−</sup>) versé = n(H<sub>3</sub>O<sup>+</sup>) de départ.</l-fr><l-en>Equivalence: n(OH<sup>−</sup>) poured = n(H<sub>3</sub>O<sup>+</sup>) at the start.</l-en></td><td><l-fr>Le changement de couleur s’appelle le point de virage.</l-fr><l-en>The colour change is called the end point.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe6b8">4</button></td><td><l-fr>Le calcul</l-fr><l-en>The calculation</l-en></td><td><l-fr>0,100 mol/L × 0,0250 L = 2,50 × 10<sup>−3</sup> mol</l-fr><l-en>0.100 mol/L × 0.0250 L = 2.50 × 10<sup>−3</sup> mol</l-en></td><td><l-fr>2,50 × 10<sup>−3</sup> mol ÷ 0,0200 L = 0,125 mol/L</l-fr><l-en>2.50 × 10<sup>−3</sup> mol ÷ 0.0200 L = 0.125 mol/L</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe6b8">5</button></td><td><l-fr>La courbe de titrage</l-fr><l-en>The titration curve</l-en></td><td><l-fr>Le point d’équivalence est au milieu du saut.</l-fr><l-en>The equivalence point is in the middle of the jump.</l-en></td><td><l-fr>Acide fort et base forte : pH 7 à l’équivalence.</l-fr><l-en>Strong acid and strong base: pH 7 at equivalence.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Choisir l’indicateur</l-fr><l-en>Choosing the indicator</l-en></td><td><l-fr>Méthylorange 3,1 à 4,4. Bleu de bromothymol 6,0 à 7,6. Phénolphtaléine 8,2 à 10.</l-fr><l-en>Methyl orange 3.1 to 4.4. Bromothymol blue 6.0 to 7.6. Phenolphthalein 8.2 to 10.</l-en></td><td><l-fr>Avec un acide faible, il faudra choisir avec plus de soin.</l-fr><l-en>With a weak acid, we will have to choose more carefully.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Un titrage précis</l-fr><l-en>A precise titration</l-en></td><td><l-fr>Volume versé = lecture finale − lecture initiale.</l-fr><l-en>Volume poured = final reading − initial reading.</l-en></td><td><l-fr>Le premier essai, rapide, donne seulement une idée.</l-fr><l-en>The first, quick trial only gives an idea.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="ph">
+  <h2><l-fr>Le pH à chaque moment</l-fr><l-en>The pH at each moment</l-en></h2>
+  <div class="fr"><p>20,0 mL de HCl à 0,125 mol/L, soit 2,50 mmol. Le NaOH est à 0,100 mol/L. À chaque fois : combien reste-t-il, et dans quel volume total?</p><div class="defile"><table><thead><tr><th>NaOH versé</th><th>En excès</th><th>Volume total</th><th>pH</th></tr></thead><tbody><tr><td>0 mL</td><td>2,50 mmol de H<sub>3</sub>O<sup>+</sup></td><td>20,0 mL</td><td>0,90</td></tr><tr><td>10,0 mL</td><td>1,50 mmol de H<sub>3</sub>O<sup>+</sup></td><td>30,0 mL</td><td>1,30</td></tr><tr><td>24,5 mL</td><td>0,05 mmol de H<sub>3</sub>O<sup>+</sup></td><td>44,5 mL</td><td>2,95</td></tr><tr><td>25,0 mL</td><td>rien</td><td>45,0 mL</td><td>7,00</td></tr><tr><td>25,5 mL</td><td>0,05 mmol de OH<sup>−</sup></td><td>45,5 mL</td><td>11,04</td></tr></tbody></table></div></div>
+  <div class="en"><p>20.0 mL of 0.125 mol/L HCl, which is 2.50 mmol. The NaOH is 0.100 mol/L. Each time: how much is left, and in what total volume?</p><div class="defile"><table><thead><tr><th>NaOH poured</th><th>In excess</th><th>Total volume</th><th>pH</th></tr></thead><tbody><tr><td>0 mL</td><td>2.50 mmol of H<sub>3</sub>O<sup>+</sup></td><td>20.0 mL</td><td>0.90</td></tr><tr><td>10.0 mL</td><td>1.50 mmol of H<sub>3</sub>O<sup>+</sup></td><td>30.0 mL</td><td>1.30</td></tr><tr><td>24.5 mL</td><td>0.05 mmol of H<sub>3</sub>O<sup>+</sup></td><td>44.5 mL</td><td>2.95</td></tr><tr><td>25.0 mL</td><td>nothing</td><td>45.0 mL</td><td>7.00</td></tr><tr><td>25.5 mL</td><td>0.05 mmol of OH<sup>−</sup></td><td>45.5 mL</td><td>11.04</td></tr></tbody></table></div></div>
+</section>
+<section class="notes" id="mots">
+  <h2><l-fr>Le vocabulaire</l-fr><l-en>The vocabulary</l-en></h2>
+  <div class="fr"><ul><li><b>Solution titrante</b> : la solution de concentration connue, dans la burette.</li><li><b>Point d’équivalence</b> : le moment où les deux quantités sont exactement celles de l’équation.</li><li><b>Point de virage</b> : le moment où l’indicateur change de couleur. On choisit l’indicateur pour que les deux tombent presque au même volume.</li></ul></div>
+  <div class="en"><ul><li><b>Titrant</b>: the solution of known concentration, in the burette.</li><li><b>Equivalence point</b>: the moment when both amounts are exactly those of the equation.</li><li><b>End point</b>: the moment when the indicator changes colour. We choose the indicator so that both fall at almost the same volume.</li></ul></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Oublier l’équation.</b> H<sub>2</sub>SO<sub>4</sub> donne deux protons : il faut deux NaOH pour un H<sub>2</sub>SO<sub>4</sub>.</li><li><b>Laisser les volumes en mL dans n = C × V.</b> Mets-les en litres, ou compte en millimoles.</li><li><b>Dépasser le virage.</b> Un rose foncé veut dire trop de base : le premier rose pâle qui reste suffit.</li><li><b>S’inquiéter de l’eau de rinçage.</b> Ajouter de l’eau dans l’erlenmeyer ne change pas la quantité d’acide.</li></ul></div>
+  <div class="en"><ul><li><b>Forgetting the equation.</b> H<sub>2</sub>SO<sub>4</sub> gives two protons: it takes two NaOH for one H<sub>2</sub>SO<sub>4</sub>.</li><li><b>Leaving volumes in mL in n = C × V.</b> Put them in litres, or count in millimoles.</li><li><b>Going past the end point.</b> A dark pink means too much base: the first pale pink that stays is enough.</li><li><b>Worrying about rinse water.</b> Adding water to the flask does not change the amount of acid.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Fais ton titrage</l-fr><l-en>1. Do your own titration</l-en></a></li><li><a href="#ex2"><l-fr>2. Quel indicateur?</l-fr><l-en>2. Which indicator?</l-en></a></li><li><a href="#ex3"><l-fr>3. Le montage de titrage</l-fr><l-en>3. The titration setup</l-en></a></li><li><a href="#ex4"><l-fr>4. Les étapes d’un titrage</l-fr><l-en>4. The steps of a titration</l-en></a></li><li><a href="#ex5"><l-fr>5. Tes calculs</l-fr><l-en>5. Your calculations</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Fais ton titrage</l-fr><l-en>1. Do your own titration</l-en></h2>
+  <p><l-fr>Verse le NaOH, trouve le point de virage, puis calcule la concentration de l’acide.</l-fr><l-en>Pour the NaOH, find the end point, then calculate the acid concentration.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Quel indicateur?</l-fr><l-en>2. Which indicator?</l-en></h2>
+  <p><l-fr>Regarde à quel volume chaque indicateur vire, avec des solutions concentrées ou diluées.</l-fr><l-en>See at what volume each indicator changes, with concentrated or dilute solutions.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Le montage de titrage</l-fr><l-en>3. The titration setup</l-en></h2>
+  <p><l-fr>Place chaque nom sur le bon numéro.</l-fr><l-en>Place each name on the right number.</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Les étapes d’un titrage</l-fr><l-en>4. The steps of a titration</l-en></h2>
+  <p><l-fr>Du début à la fin.</l-fr><l-en>From start to finish.</l-en></p>
+  <div class="ordre" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Tes calculs</l-fr><l-en>5. Your calculations</l-en></h2>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#vinaigre"><l-fr>Mesurer un vinaigre au 18<sup>e</sup> siècle</l-fr><l-en>Measuring vinegar in the 18th century</l-en></a></li><li><a href="#chou"><l-fr>Un indicateur dans la cuisine</l-fr><l-en>An indicator in the kitchen</l-en></a></li></ul>
+
+<section class="notes" id="vinaigre">
+  <h2><l-fr>Mesurer un vinaigre au 18<sup>e</sup> siècle</l-fr><l-en>Measuring vinegar in the 18th century</l-en></h2>
+  <div class="fr"><p>Bien avant les burettes modernes, on mesurait la force d’un vinaigre en y ajoutant du carbonate de potassium, un peu à la fois. Tant qu’il restait de l’acide, le mélange faisait des bulles de CO<sub>2</sub>. Quand les bulles s’arrêtaient, tout l’acide avait réagi. Plus il avait fallu de carbonate, plus le vinaigre était fort. C’était déjà un titrage : la fin des bulles jouait le rôle de l’indicateur.</p></div>
+  <div class="en"><p>Long before modern burettes, the strength of a vinegar was measured by adding potassium carbonate a little at a time. As long as acid was left, the mixture made bubbles of CO<sub>2</sub>. When the bubbling stopped, all the acid had reacted. The more carbonate it took, the stronger the vinegar. It was already a titration: the end of the bubbles played the part of the indicator.</p></div>
+</section>
+<section class="notes" id="chou">
+  <h2><l-fr>Un indicateur dans la cuisine</l-fr><l-en>An indicator in the kitchen</l-en></h2>
+  <div class="fr"><p>Beaucoup de pigments de fruits, de feuilles et de pétales changent de couleur avec le pH. Le plus connu est celui du chou rouge : son jus devient rouge ou rose dans un acide, reste violet en milieu neutre et passe au bleu puis au vert dans une base. Un indicateur de laboratoire fait la même chose : sa molécule est elle-même un acide faible, et les formes HA et A<sup>−</sup> n’ont pas la même couleur.</p></div>
+  <div class="en"><p>Many pigments in fruits, leaves and petals change colour with pH. The best known is in red cabbage: its juice turns red or pink in an acid, stays purple when neutral, and goes blue then green in a base. A laboratory indicator does the same: its molecule is itself a weak acid, and the HA and A<sup>−</sup> forms do not have the same colour.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/chemistry-2e/pages/4-5-quantitative-chemical-analysis">OpenStax, Chemistry 2<sup>e</sup>, 4.5 Quantitative Chemical Analysis</a></li><li><a href="https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations">OpenStax, Chemistry 2<sup>e</sup>, 14.7 Acid-Base Titrations</a></li><li><a href="https://www.rhs.org.uk/education-learning/school-gardening/resources/curriculum-linked/red-cabbage-indicator">Royal Horticultural Society, Red cabbage indicator</a></li><li><a href="https://edu.rsc.org/experiments/making-a-ph-indicator-using-red-cabbage/422.article">Royal Society of Chemistry, Making a pH indicator using red cabbage</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH4U : E2.2, E2.4, E2.5</l-fr><l-en>SCH4U curriculum (codes of the French document): E2.2, E2.4, E2.5</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="tampon.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les solutions tampons</l-fr><l-en>Buffer solutions</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chimie, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sch4u/titrage.html" data-title="Acid-base titration | SCH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Organic</a>
+<a data-to="index.html#C">Structure</a>
+<a data-to="index.html#D">Energy and rates</a>
+<a data-to="index.html#E">Equilibrium</a>
+<a data-to="index.html#F">Electrochemistry</a>
+</nav>
+<a class="lang" data-to="../../sch4u/titrage.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chemistry, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+</template>
+</body>
+</html>
