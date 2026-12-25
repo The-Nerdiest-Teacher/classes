@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le tableau IVÉ | SCH4U</title>
+<meta name="description" content="On connaît le départ et K~c~. Trois lignes et une inconnue donnent les concentrations à l’équilibre.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<meta property="og:title" content="Le tableau IVÉ | SCH4U">
+<meta property="og:description" content="On connaît le départ et K~c~. Trois lignes et une inconnue donnent les concentrations à l’équilibre.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sch4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/chi/tableauive/lecon.js" defer></script>
+<script src="../assets/chi/tableauive/voix.js" defer></script>
+<script src="../assets/chi/outils/molecules.js" defer></script>
+<script src="../assets/chi/outils/chimie.js" defer></script>
+<script src="../assets/chi/outils/equilibre.js" defer></script>
+<script src="../assets/chi/tableauive/film.js" defer></script>
+<script src="../assets/chi/tableauive/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sch4u" data-lesson="tableauive" data-media="../chi/tableauive/" data-world="chimieE">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Organique</a>
+<a href="index.html#C">Structures</a>
+<a href="index.html#D">Énergie et vitesse</a>
+<a href="index.html#E">Équilibre</a>
+<a href="index.html#F">Électrochimie</a>
+</nav>
+<a class="lang" href="../en/sch4u/tableauive.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#E"><l-fr>Systèmes chimiques et équilibre</l-fr><l-en>Chemical systems and equilibrium</l-en></a></p>
+<h1><l-fr>Le tableau IVÉ</l-fr><l-en>The ICE table</l-en></h1>
+<p class="intro"><l-fr>On connaît le départ et K<sub>c</sub>. Trois lignes et une inconnue donnent les concentrations à l’équilibre.</l-fr><l-en>We know the start and K<sub>c</sub>. Three rows and one unknown give the equilibrium concentrations.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Le tableau IVÉ" data-en="Animated lesson: The ICE table">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Le tableau IVÉ</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Le tableau IVÉ"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#quadratique"><l-fr>Le calcul complet pour PCl<sub>5</sub></l-fr><l-en>The full calculation for PCl<sub>5</sub></l-en></a></li><li><a href="#choisir"><l-fr>Quelle méthode choisir?</l-fr><l-en>Which method to choose?</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>remplir les trois lignes d’un tableau IVÉ</l-fr><l-en>fill in the three rows of an ICE table</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>écrire la variation avec les coefficients et les bons signes</l-fr><l-en>write the change with the coefficients and the right signs</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>trouver x et les concentrations à l’équilibre</l-fr><l-en>find x and the equilibrium concentrations</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>choisir la bonne réponse d’une équation du second degré</l-fr><l-en>choose the right answer of a quadratic equation</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>utiliser et vérifier la règle du 5 %</l-fr><l-en>use and check the 5% rule</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>I : le départ</l-fr><l-en>I: the start</l-en></td><td><l-fr>On écrit les concentrations du départ, en mol/L.</l-fr><l-en>We write the starting concentrations, in mol/L.</l-en></td><td><l-fr>On part de ce qu’on a vraiment mis dans le ballon.</l-fr><l-en>We start from what we really put in the flask.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>V : la variation</l-fr><l-en>C: the change</l-en></td><td><l-fr>Ce qui disparaît a un signe −, ce qui se forme a un signe +.</l-fr><l-en>What disappears gets a − sign, what forms gets a + sign.</l-en></td><td><l-fr>Une seule inconnue suffit pour toutes les colonnes.</l-fr><l-en>A single unknown is enough for every column.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>É : l’équilibre</l-fr><l-en>E: equilibrium</l-en></td><td><l-fr>Équilibre = initiale + variation.</l-fr><l-en>Equilibrium = initial + change.</l-en></td><td><l-fr>Cette ligne ira dans l’expression de K<sub>c</sub>.</l-fr><l-en>This row goes into the K<sub>c</sub> expression.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffd9b8">4</button></td><td><l-fr>Trouver x avec K<sub>c</sub></l-fr><l-en>Finding x with K<sub>c</sub></l-en></td><td><l-fr>K<sub>c</sub> transforme la ligne É en une équation.</l-fr><l-en>K<sub>c</sub> turns row E into an equation.</l-en></td><td><l-fr>Une fois x trouvé, tout le tableau est connu.</l-fr><l-en>Once x is found, the whole table is known.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#c9efd9">5</button></td><td><l-fr>Partir d’un mélange</l-fr><l-en>Starting from a mixture</l-en></td><td><l-fr>Q donne le sens, et le sens donne les signes.</l-fr><l-en>Q gives the direction, and the direction gives the signs.</l-en></td><td><l-fr>On évite une réponse impossible.</l-fr><l-en>We avoid an impossible answer.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Quand ce n’est pas un carré</l-fr><l-en>When it is not a square</l-en></td><td><l-fr>On utilise la formule quadratique, puis on garde la réponse possible.</l-fr><l-en>We use the quadratic formula, then keep the possible answer.</l-en></td><td><l-fr>La chimie choisit entre les deux réponses.</l-fr><l-en>Chemistry chooses between the two answers.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Quand x est minuscule</l-fr><l-en>When x is tiny</l-en></td><td><l-fr>Si K est très petite, 0,15 − x ≈ 0,15.</l-fr><l-en>If K is very small, 0.15 − x ≈ 0.15.</l-en></td><td><l-fr>On évite l’équation du second degré.</l-fr><l-en>We avoid the quadratic equation.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="quadratique">
+  <h2><l-fr>Le calcul complet pour PCl<sub>5</sub></l-fr><l-en>The full calculation for PCl<sub>5</sub></l-en></h2>
+  <div class="fr"><p>PCl<sub>5</sub> ⇌ PCl<sub>3</sub> + Cl<sub>2</sub>, avec K<sub>c</sub> = 0,0211 et 1,00 mol/L de PCl<sub>5</sub> au départ.</p><ol><li>x<sup>2</sup> ÷ (1,00 − x) = 0,0211</li><li>x<sup>2</sup> + 0,0211 x − 0,0211 = 0</li><li>La formule quadratique, x = (−b ± √(b<sup>2</sup> − 4ac)) ÷ 2a, donne 0,135 ou −0,156.</li><li>x est ici une quantité formée : elle ne peut pas être négative. On garde 0,135.</li><li>[PCl<sub>5</sub>] = 0,87 mol/L et [PCl<sub>3</sub>] = [Cl<sub>2</sub>] = 0,135 mol/L.</li><li>On vérifie : 0,135<sup>2</sup> ÷ 0,865 = 0,0211.</li></ol></div>
+  <div class="en"><p>PCl<sub>5</sub> ⇌ PCl<sub>3</sub> + Cl<sub>2</sub>, with K<sub>c</sub> = 0.0211 and 1.00 mol/L of PCl<sub>5</sub> at the start.</p><ol><li>x<sup>2</sup> ÷ (1.00 − x) = 0.0211</li><li>x<sup>2</sup> + 0.0211 x − 0.0211 = 0</li><li>The quadratic formula, x = (−b ± √(b<sup>2</sup> − 4ac)) ÷ 2a, gives 0.135 or −0.156.</li><li>Here, x is an amount that forms: it cannot be negative. We keep 0.135.</li><li>[PCl<sub>5</sub>] = 0.87 mol/L and [PCl<sub>3</sub>] = [Cl<sub>2</sub>] = 0.135 mol/L.</li><li>We check: 0.135<sup>2</sup> ÷ 0.865 = 0.0211.</li></ol></div>
+</section>
+<section class="notes" id="choisir">
+  <h2><l-fr>Quelle méthode choisir?</l-fr><l-en>Which method to choose?</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>Ce que tu vois</th><th>Ce que tu fais</th></tr></thead><tbody><tr><td>tout est au carré, en haut et en bas</td><td>la racine carrée des deux côtés</td></tr><tr><td>concentration de départ ÷ K plus grande que 400</td><td>l’approximation, puis la vérification du 5 %</td></tr><tr><td>rien de cela</td><td>la formule quadratique</td></tr></tbody></table></div></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>What you see</th><th>What you do</th></tr></thead><tbody><tr><td>everything is squared, top and bottom</td><td>the square root of both sides</td></tr><tr><td>starting concentration ÷ K larger than 400</td><td>the approximation, then the 5% check</td></tr><tr><td>none of these</td><td>the quadratic formula</td></tr></tbody></table></div></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Oublier le coefficient dans la variation.</b> Pour 2 HI, c’est 2x, pas x.</li><li><b>Mettre au carré seulement le x.</b> (2x)<sup>2</sup> = 4x<sup>2</sup>, pas 2x<sup>2</sup>.</li><li><b>S’arrêter à x.</b> La question demande souvent une concentration, comme 2x ou 0,100 − x.</li><li><b>Mettre des moles dans le tableau.</b> Il faut des mol/L.</li></ul></div>
+  <div class="en"><ul><li><b>Forgetting the coefficient in the change.</b> For 2 HI, it is 2x, not x.</li><li><b>Squaring only the x.</b> (2x)<sup>2</sup> = 4x<sup>2</sup>, not 2x<sup>2</sup>.</li><li><b>Stopping at x.</b> The question often asks for a concentration, such as 2x or 0.100 − x.</li><li><b>Putting moles in the table.</b> We need mol/L.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Cherche x</l-fr><l-en>1. Look for x</l-en></a></li><li><a href="#ex2"><l-fr>2. Écris la ligne V</l-fr><l-en>2. Write row C</l-en></a></li><li><a href="#ex3"><l-fr>3. Remets la méthode en ordre</l-fr><l-en>3. Put the method in order</l-en></a></li><li><a href="#ex4"><l-fr>4. À toi de calculer</l-fr><l-en>4. Your turn to calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Explique avec tes mots</l-fr><l-en>5. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Cherche x</l-fr><l-en>1. Look for x</l-en></h2>
+  <p><l-fr>Déplace x jusqu’à ce que la fraction soit égale à K<sub>c</sub>. Le tableau et les barres suivent.</l-fr><l-en>Move x until the fraction equals K<sub>c</sub>. The table and the bars follow.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Écris la ligne V</l-fr><l-en>2. Write row C</l-en></h2>
+  <p><l-fr>Regarde l’équation et ce qu’il y a au départ. Choisis le signe et le nombre de x pour chaque substance.</l-fr><l-en>Look at the equation and at what is there at the start. Choose the sign and the number of x for each substance.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Remets la méthode en ordre</l-fr><l-en>3. Put the method in order</l-en></h2>
+  <div class="ordre" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. À toi de calculer</l-fr><l-en>4. Your turn to calculate</l-en></h2>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Explique avec tes mots</l-fr><l-en>5. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="4"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#algebre"><l-fr>Un nom vieux de douze siècles</l-fr><l-en>A name twelve centuries old</l-en></a></li><li><a href="#eaux"><l-fr>Des centaines d’équilibres à la fois</l-fr><l-en>Hundreds of equilibria at once</l-en></a></li></ul>
+
+<section class="notes" id="algebre">
+  <h2><l-fr>Un nom vieux de douze siècles</l-fr><l-en>A name twelve centuries old</l-en></h2>
+  <div class="fr"><p>Le mot « algèbre » vient du titre d’un livre écrit à Bagdad vers l’an 820 par Al-Khwarizmi. Il y résout des équations du second degré, sans aucun symbole : tout est écrit en mots. Il dessine un carré de côté x, lui ajoute des rectangles, puis complète la figure pour trouver la réponse. La formule que tu utilises pour x vient de cette idée.</p></div>
+  <div class="en"><p>The word “algebra” comes from the title of a book written in Baghdad around the year 820 by Al-Khwarizmi. In it, he solves quadratic equations without a single symbol: everything is written in words. He draws a square of side x, adds rectangles to it, then completes the figure to find the answer. The formula you use for x comes from this idea.</p></div>
+</section>
+<section class="notes" id="eaux">
+  <h2><l-fr>Des centaines d’équilibres à la fois</l-fr><l-en>Hundreds of equilibria at once</l-en></h2>
+  <div class="fr"><p>L’eau d’un puits ou d’une mine contient des dizaines d’ions qui réagissent entre eux. Personne ne remplit un tableau à la main pour chacun. Les hydrogéologues mesurent la composition de l’eau et la donnent à un logiciel, comme PHREEQC, un programme gratuit du service géologique des États-Unis. Il résout toutes les expressions d’équilibre ensemble et dit quels minéraux vont se dissoudre ou se déposer. On s’en sert pour étudier le drainage des mines et le traitement de l’eau.</p></div>
+  <div class="en"><p>Water from a well or a mine contains dozens of ions that react with one another. Nobody fills in a table by hand for each one. Hydrogeologists measure the composition of the water and give it to a program such as PHREEQC, free software from the United States Geological Survey. It solves all the equilibrium expressions together and tells which minerals will dissolve or settle out. It is used to study mine drainage and water treatment.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/chemistry-2e/pages/13-4-equilibrium-calculations">OpenStax, Chemistry 2<sup>e</sup>, 13.4 Equilibrium Calculations</a></li><li><a href="https://openstax.org/books/chemistry-2e/pages/h-ionization-constants-of-weak-acids">OpenStax, Chemistry 2<sup>e</sup>, Appendix H (HCN)</a></li><li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/">MacTutor, Al-Khwarizmi</a></li><li><a href="https://pubs.usgs.gov/fs/2002/0031/report.pdf">USGS, PHREEQC</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH4U : E2.3</l-fr><l-en>SCH4U curriculum (codes of the French document): E2.3</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="quotient.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Le quotient réactionnel</l-fr><l-en>The reaction quotient</l-en></a>
+<a rel="next" href="lechatelier.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Le principe de Le Chatelier : la concentration</l-fr><l-en>Le Chatelier’s principle: concentration</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chimie, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sch4u/tableauive.html" data-title="The ICE table | SCH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Organic</a>
+<a data-to="index.html#C">Structure</a>
+<a data-to="index.html#D">Energy and rates</a>
+<a data-to="index.html#E">Equilibrium</a>
+<a data-to="index.html#F">Electrochemistry</a>
+</nav>
+<a class="lang" data-to="../../sch4u/tableauive.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chemistry, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+</template>
+</body>
+</html>
