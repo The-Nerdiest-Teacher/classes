@@ -1,0 +1,102 @@
+B.images('rib', 'dex', 'glc', 'bA', 'bG', 'bC', 'bT', 'bU');
+
+/* one nucleotide. (x, y) = middle of the sugar, z = its radius, a = angle: 0 puts the base on the right, PI/2 on top.
+   o.s, o.p, o.b = how much of the sugar, phosphate and base is there; o.dp, o.db = [x, y] still to travel; o.arn; o.l2 = the base that replaces l, o.ch = how much;
+   o.num = numbers of the carbons; o.c2 = what carbon 2 carries; o.oh = the free OH of carbon 3; o.det = the small atoms. Gives the places of its parts */
+const PAS = 3.7, PUR = l => l === 'A' || l === 'G', NB = { A: 2, T: 2, U: 2, G: 3, C: 3 };
+const COIN = { c1: [1, 0], c2: [.31, -.95], c3: [-.81, -.59], c4: [-.81, .59], o4: [.31, .95], c5: [-1.35, 1.25], p: [-1.45, 2.15], om: [-2.15, 2.3], o2: [.45, -1.62], o3: [-1.16, -1.08], bas: [-1.45, 2.15 - PAS] };
+function nuc(x, y, z, l, a, al, o = {}) {
+  const c = Math.cos(a), s = Math.sin(a), T = (p, d = [0, 0]) => [x + (p[0] * c - p[1] * s) * z + d[0], y + (p[0] * s + p[1] * c) * z + d[1]], P = {}; for (const k in COIN) P[k] = T(COIN[k]);
+  const S = (o.s ?? 1) * al, Q = (o.p ?? 1) * al, V = (o.b ?? 1) * al, dp = o.dp || [0, 0], db = o.db || [0, 0], ph = T(COIN.p, dp), om = T(COIN.om, dp), c5 = P.c5; P.p = ph; P.om = om; P.b = T([PUR(l) ? 2.95 : 2.15, 0], db); P.bord = T([PUR(l) ? 3.68 : 2.88, 0], db);
+  if (al < .01) return P;
+  if (S > .01) { D.bond(P.c4, c5, 1, S, .2 * z); if (o.c2 && o.det) { const e = o.c2el ?? 1; D.bond(P.c2, P.o2, 1, S * e, .15 * z); o.c2 === 'H' ? B.bille('H', ...P.o2, .24 * z, S * e, 'H') : B.bille('O', ...P.o2, .36 * z, S * e, 'OH', { ts: .8 }); } if (o.oh) { D.bond(P.c3, P.o3, 1, S * o.oh, .15 * z); B.bille('O', ...P.o3, .33 * z, S * o.oh, 'OH', { ts: .8 }); } }
+  if (Q > .01) { D.bond(c5, ph, 1, Q * S, .2 * z); D.bond(ph, om, 1, Q, .15 * z); B.bille('O', ...om, .3 * z, Q, '−', { ts: 1.5 }); B.bille('P', ...ph, .5 * z, Q, 'P'); }
+  if (S > .01) B.bille('C', ...c5, .2 * z, S);
+  if (V > .01) { const u = o.ch || 0, tu = (m, v) => { if (v < .01) return; const w = PUR(m), q = T([w ? 2.6 : 2.05, 0], db); D.bond(T(COIN.c1), T([1.4, 0], db), 1, v * S, .2 * z); D.shade(q[0], q[1], .7 * z, v * .7); B.img('b' + m, q[0], q[1], .98 * z, v, a); const h = T([w ? 3.02 : 2.05, 0], db); B.mots(m, h[0], h[1], .8 * z, v, { c: m === 'G' ? INK : '#fff', w: 750, min: 8 }); }; tu(l, V * (1 - u)); if (o.l2) tu(o.l2, V * u); }
+  if (S > .01) { B.sucre(o.arn ? 'rib' : 'dex', x, y, 1.02 * z, S, a - Math.PI / 10); if (o.det && !o.num) B.bille('O', ...P.o4, .27 * z, S, 'O'); if (o.num) [['c1', 1], ['c2', 2], ['c3', 3], ['c4', 4]].forEach(([k, n]) => { const p = T([COIN[k][0] * .62, COIN[k][1] * .62]); B.mots(n + '′', p[0], p[1], .38 * z, S * o.num, { c: '#fff', w: 750, min: 9 }); }); if (o.num) { const p = T([-1.78, 1.2]); B.mots('5′', p[0], p[1], .38 * z, S * o.num, { w: 750, min: 9 }); B.bille('O', ...P.o4, .27 * z, S, 'O'); } }
+  return P;
+}
+/* the link between two neighbours: carbon 3, an oxygen, the phosphate of the next one */
+const lien = (A, z, al) => { D.bond(A.c3, A.o3, 1, al, .17 * z); D.bond(A.o3, A.bas, 1, al, .17 * z); B.bille('O', ...A.o3, .26 * z, al); };
+/* weak bonds between two facing bases: p and q are their edges */
+const paire = (p, q, n, z, al) => { if (al < .01) return; const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l; for (let i = 0; i < n; i++) { const e = (i - (n - 1) / 2) * .36 * z; B.faible([p[0] + nx * e, p[1] + ny * e], [q[0] + nx * e, q[1] + ny * e], al, '#1f55e0', .13 * z); } };
+
+function creerFilm({ at, SC, _, LG }) {
+  const T = {
+    gou: at(0, 0, 'goutte'), adn: at(0, 0, 'adn'), qua: at(0, 1, 'quatre'), nu0: at(0, 2, 'nuc'),
+    suc: at(1, 0, 'sucre'), pho: at(1, 0, 'phos'), bas: at(1, 0, 'base'), nuc: at(1, 0, 'nuc'), num: at(1, 1, 'num'), un: at(1, 1, 'un'), cinq: at(1, 1, 'cinq'), cha: at(1, 2, 'change'),
+    d2: at(2, 0, 'deux'), pur: at(2, 0, 'pur'), un2: at(2, 1, 'un'), pyr: at(2, 1, 'pyr'),
+    c2: at(3, 0, 'c2'), oh: at(3, 0, 'oh'), rib: at(3, 0, 'rib'), h: at(3, 1, 'h'), des: at(3, 1, 'des'), fra: at(3, 2, 'fragile'), vie: at(3, 2, 'vie'), t: at(3, 3, 't'), u: at(3, 3, 'u'),
+    tr: at(4, 0, 'trois'), eau: at(4, 0, 'eau'), dies: at(4, 1, 'phospho'), sque: at(4, 1, 'sque'), b5: at(4, 2, 'b5'), b3: at(4, 2, 'b3'),
+    inv: at(5, 0, 'inverse'), h2: at(5, 1, 'deux'), h3: at(5, 1, 'trois'), ouv: at(5, 2, 'ouvrir'),
+    ade: at(6, 0, 'adenine'), dp: at(6, 0, 'deux'), atp: at(6, 0, 'atp'), neg: at(6, 1, 'neg'), cou: at(6, 1, 'coupe')
+  };
+  const CN = '#ffe6b8', CS = '#dfe2ff', CP = '#ffe0b0', CB = '#c9efd9', CR = '#ffd6e6', CV = '#e6dcff', H = i => hasard(i), Q = Math.PI / 2;
+
+  return {
+    0(t) {
+      const v = D.v, s = SC[0].t0, a = seg(t, s, s + .5), k = seg(t, T.qua - 1, T.qua - .2), g = seg(t, T.adn - .8, T.adn), xg = v ? 0 : -9, fall = seg(t, s + .1, T.gou + .1);
+      const yg = v ? L(6, 3.4, fall) : L(6, .2, fall); B.goutte(xg, yg, v ? .95 : 1.25, '#9fd3f2', a * (1 - k), 0);
+      if (g > .012) { const x0 = v ? -5.2 : L(-6.2, -10.5, k), x1 = v ? 5.2 : L(11, 10.5, k), y = v ? L(-1.4, 4, k) : L(0, 2.4, k); D.helice(x0, L(x0 + .5, x1, g), y, { r: v ? L(1.7, 1.1, k) : L(1.75, 1.2, k), pas: v ? 5 : 6, phase: t * .7, al: g, w: .36 }); D.pill(_('ADN', 'DNA'), v ? 0 : 2.4, v ? -4.4 : -3, { al: g * (1 - k) * seg(t, T.adn - .1, T.adn + .3), size: .58, bg: CV }); }
+      if (k > .012) 'ATGC'.split('').forEach((l, i) => { const e = seg(t, T.qua - .6 + i * .22, T.qua - .1 + i * .22), x = v ? (i % 2 ? 2.2 : -3.4) : -8.6 + i * 5.4, y = v ? (i < 2 ? -.1 : -4.2) : -1.75, z = v ? .72 : .78, p = seg(t, T.nu0 - .3, T.nu0 + .2); nuc(x, y + (1 - pop(e)) * .8, z, l, 0, e * (i ? 1 - .75 * p : 1)); if (!i) D.pill(_('nucléotide', 'nucleotide'), x + .9 * z, y - 1.95 * z, { al: p, size: .56, bg: CN }); });
+    },
+
+    1(t) {
+      const v = D.v, s = SC[1].t0, b2 = SC[1].beats[2].t0, z = v ? 1.5 : 1.62, x = v ? -1.35 : -1.8, y = v ? -.2 : -.75, S = seg(t, T.suc - .4, T.suc), p = seg(t, T.pho - .6, T.pho), b = seg(t, T.bas - .6, T.bas), n = seg(t, T.num - .4, T.num + .1);
+      const u = Math.max(0, (t - T.cha + .5) / .9), l = 'ATGC', i = Math.min(3, Math.floor(u)), f = i > 2 ? 0 : seg(u - i, .5, .8), P = nuc(x, y, z, l[i], 0, seg(t, s, s + .3), { s: S, p, b, dp: [-3 * (1 - p), 2 * (1 - p)], db: [4 * (1 - b), 0], det: 1, num: n || undefined, l2: l[Math.min(3, i + 1)], ch: f });
+      const m = seg(t, SC[1].beats[1].t0 - .2, SC[1].beats[1].t0 + .2); D.pill(_('sucre', 'sugar'), x, y - 1.75 * z, { al: seg(t, T.suc, T.suc + .3) * (1 - m), size: .56, bg: CS }); D.pill('phosphate', v ? P.p[0] + 2.1 * z : P.p[0] - 2.5 * z, P.p[1] + (v ? .35 : 0) * z, { al: seg(t, T.pho, T.pho + .3), size: .56, bg: CP }); D.pill(_('base azotée', 'nitrogenous base'), x + 2.6 * z, y + (v ? -1.4 : 1.35) * z, { al: seg(t, T.bas, T.bas + .3), size: .56, bg: CB }); D.pill(_('nucléotide', 'nucleotide'), v ? 0 : 7.8, v ? 4.9 : 3.4, { al: seg(t, T.nuc - .1, T.nuc + .3), size: .62, bg: CN });
+      D.ring(x + .78 * z, y, .5 * z, vu(t, T.un - .3, T.cinq - .4), GOLD, .13); D.ring(x - 1.58 * z, y + 1.23 * z, .62 * z, vu(t, T.cinq - .3, b2), GOLD, .13);
+    },
+
+    2(t) {
+      const v = D.v, s = SC[2].t0, b1 = SC[2].beats[1].t0, G = [[['A', 'G'], [_('adénine', 'adenine'), _('guanine', 'guanine')], CB, _('purines', 'purines'), T.pur, s + .2, T.d2], [['C', 'T', 'U'], [_('cytosine', 'cytosine'), _('thymine', 'thymine'), _('uracile', 'uracil')], CS, _('pyrimidines', 'pyrimidines'), T.pyr, b1, T.un2]];
+      G.forEach(([L_, N, c, nom, m, d, r], i) => { const X = v ? 0 : (i ? 5.7 : -6), Y = v ? (i ? -2.9 : 2.9) : 0, w = v ? 11.3 : i ? 11.6 : 11, h = v ? 5.4 : 7.8, al = Math.max(.22 * seg(t, s, s + .4), seg(t, d, d + .4)), z = v ? 1.45 : 1.6; B.plaque(X, Y, w, h, al, c, .45);
+        L_.forEach((l, j) => { const x = X + (j - (L_.length - 1) / 2) * (i ? (v ? 3.5 : 3.65) : v ? 5.1 : 5.1), y = Y + (v ? .45 : .6), e = seg(t, d + .2 + j * .4, d + .6 + j * .4), q = pop(e); D.shade(x, y, .8 * z, al * e * .45); B.img('b' + l, x, y, z * (.7 + .3 * q), al * e); B.mots(l, x + (i ? 0 : .42 * z), y, 1.05 * z * .8, al * e, { c: l === 'G' ? INK : '#fff', w: 750 }); B.mots(N[j], x, y - (v ? 1.6 : 1.95), .56, al * e);
+          const rr = vu(t, r - .3, r + 1.8); if (i) D.ring(x, y, .92 * z, al * rr, GOLD, .13); else { D.ring(x + .42 * z, y, .84 * z, al * rr, GOLD, .13); D.ring(x - .638 * z, y, .70 * z, al * rr * seg(t, r, r + .3), GOLD, .13); } }); D.pill(nom, X, Y - h / 2 + (v ? .62 : .85), { al: al * seg(t, m - .1, m + .3), size: v ? .54 : .62, bg: '#ffffff' }); });
+    },
+
+    3(t) {
+      const v = D.v, s = SC[3].t0, b1 = SC[3].beats[1].t0, b2 = SC[3].beats[2].t0, b3 = SC[3].beats[3].t0, a = seg(t, s, s + .5) * (1 - seg(t, b2 - .2, b2 + .2)) + seg(t, b3 - .1, b3 + .4), g = seg(t, b2 + .1, b2 + .5) * (1 - seg(t, b3 - .4, b3)), z = v ? .98 : 1.28, y = v ? 0 : -.55, e1 = Math.max(seg(t, b1, b1 + .5), 0);
+      if (a > .012) { const A = [v ? -.6 : -7.4, v ? 2.35 : y], N = [v ? -.6 : 4.1, v ? -3.4 : y], P = nuc(...A, z, 'A', 0, a, { arn: 1, det: 1, c2: 'OH', c2el: seg(t, T.oh - .3, T.oh), l2: 'U', ch: seg(t, T.u - .4, T.u) }), R = nuc(...N, z, 'A', 0, a * L(.25, 1, e1), { det: 1, c2: 'H', c2el: seg(t, T.h - .3, T.h), l2: 'T', ch: seg(t, T.t - .4, T.t) });
+        D.pill(_('ARN', 'RNA'), A[0] + (v ? 1.6 : 1.9) * z, A[1] + 2.05 * z, { al: a, size: .6, bg: CR }); D.pill(_('ADN', 'DNA'), N[0] + (v ? 1.6 : 1.9) * z, N[1] + 2.05 * z, { al: a * L(.25, 1, e1), size: .6, bg: CS });
+        D.pill('ribose', A[0] + (v ? 2.6 : 2.7) * z, A[1] - 1.6 * z, { al: a * seg(t, T.rib - .1, T.rib + .3), size: .54, bg: '#ffffff' }); D.pill(_('désoxyribose', 'deoxyribose'), N[0] + (v ? 3.15 : 3.1) * z, N[1] - 1.6 * z, { al: a * seg(t, T.des - .1, T.des + .3), size: .54, bg: '#ffffff' });
+        D.ring(...P.c2, .42 * z, a * vu(t, T.c2 - .3, T.oh - .4), GOLD, .12); D.ring(...P.o2, .55 * z, a * vu(t, T.oh - .1, b1), GOLD, .12); D.ring(...R.o2, .5 * z, a * vu(t, T.h - .1, b2), GOLD, .12); D.ring(A[0] + 2.05 * z, A[1], 1.02 * z, a * seg(t, T.u - .1, T.u + .2), GOLD, .12); D.ring(N[0] + 2.05 * z, N[1], 1.02 * z, a * vu(t, T.t - .1, T.u - .3), GOLD, .12); }
+      if (g > .012) { const k = seg(t, T.fra - .1, T.fra + 1), n = v ? 8 : 12, q = 'AUGGCUACGUUA'.slice(0, n), z2 = v ? 1.15 : 1.35, w = .72 * z2, x0 = -(n - 1) / 2 * w, m = n / 2, y1 = v ? 2.4 : 1.6; D.brin(q.slice(0, m), x0 - k * 1.1, y1 - .5 * k, 1, { z: z2, c: '#c2367a', tout: g * (1 - .4 * seg(k, .5, 1)) }); D.brin(q.slice(m), x0 + m * w + k * 1.1, y1 - .9 * k, 1, { z: z2, c: '#c2367a', tout: g * (1 - .4 * seg(k, .5, 1)) }); D.land(0, y1, seg(t, T.fra - .1, T.fra + .9), RED, 1.6);
+        D.pill(_('ARN', 'RNA'), v ? 0 : -9.6, v ? 4.9 : 2.2, { al: g, size: .6, bg: CR }); const f = Math.max(.25, seg(t, T.vie - .9, T.vie - .3)); D.helice(v ? -5 : -7, v ? 5 : 8, v ? -2.3 : -2.2, { r: v ? 1.3 : 1.25, pas: v ? 4.6 : 5, phase: t * .7, al: g * f, w: .34 }); D.pill(_('ADN', 'DNA'), v ? 0 : -9.6, v ? -4.6 : -2.2, { al: g * f, size: .6, bg: CS }); }
+    },
+
+    4(t) {
+      const v = D.v, s = SC[4].t0, b1 = SC[4].beats[1].t0, b2 = SC[4].beats[2].t0, al = seg(t, s, s + .5), k = seg(t, b1 + .1, b1 + 1.4), n = v ? 3 : 5, z = v ? L(1.18, .92, k) : L(1.2, .92, k), c = L(.5, (n - 1) / 2, k), a = v ? 0 : Q, y0 = v ? 0 : L(-1.05, -.85, k), x0 = v ? -.9 : 0, seq = 'GATCA';
+      const j = seg(t, T.tr - 1.1, T.eau - .3), P = []; for (let i = 0; i < n; i++) { const e = i < 2 ? 1 : seg(t, b1 + .5 + (i - 2) * .5, b1 + 1.1 + (i - 2) * .5), dd = (i === 1 ? (1 - j) * 1.6 : i > 1 ? (1 - e) * 2 : 0) * z, u = (i - c) * PAS * z + dd, x = v ? x0 : x0 + u, y = v ? y0 + .1 - u - .25 * z : y0; P.push(nuc(x, y, z, seq[i], a, al * e)); if (i && e > .05) { const A = P[i - 1], q = i === 1 ? seg(j, .8, 1) : seg(e, .8, 1); if (q > 0) lien({ ...A, bas: P[i].p }, z, al * q); } if (i && i < n && P[i]) B.bille('P', ...P[i].p, .5 * z, al * e, 'P'); }
+      const A = P[0], N = P[1]; { const f = seg(t, T.eau - .7, T.eau + .3), q = seg(t, T.eau - 1.3, T.eau - .7), out = 1 - seg(t, b1 - .1, b1 + .3), dir = v ? [-1, -.1] : [0, -1]; if (out > .01) { const o3 = A.o3, h0 = v ? [o3[0] - .3 * z, o3[1] - .45 * z] : [o3[0] + .45 * z, o3[1] - .3 * z], oh = v ? [N.p[0] - .2 * z, N.p[1] + .72 * z] : [N.p[0] - .72 * z, N.p[1] - .2 * z], W = v ? [-4.6, o3[1] - .2] : [o3[0] - 1.75 * z, -3.1], O = mix(oh, W, f), hb = [O[0] - .3 * z, O[1] - .36 * z], ha = mix(h0, [O[0] + .3 * z, O[1] - .36 * z], q);
+          if (j < .8) { D.bond(A.c3, A.o3, 1, al, .17 * z); B.bille('O', ...A.o3, .3 * z, al, 'O'); } if (f < .3) D.bond(N.p, O, 1, al * (1 - f / .3), .15 * z); B.bille('H', ...ha, .24 * z, al * out, 'H'); B.bille('H', ...hb, .24 * z, al * out, 'H'); B.bille('O', ...O, .34 * z, al * out, 'O'); D.pill(_('eau', 'water'), O[0] + (v ? .1 : -1.6 * z), O[1] - (v ? 1.05 * z : .55), { al: al * out * seg(t, T.eau - .05, T.eau + .3), size: .52, bg: '#cfe0ff' }); } }
+      D.ring(...A.c3, .42 * z, al * vu(t, T.tr - .3, T.eau - .6), GOLD, .12); const e = vu(t, T.dies - .2, T.sque - .3), o = A.o3; D.ring(...o, .95 * z, al * e, GOLD, .13); D.pill('phosphodiester', v ? 1.9 : o[0], v ? o[1] - .1 : -3.65, { al: al * e, size: .54, bg: CN });
+      const w = vu(t, T.sque - .3, b2); if (w > .01) { const l = P.flatMap(p => [p.p, p.c5, p.c4, p.c3]); B.ligne(l, '#ffb000', .34, al * w * .55); D.pill(_('squelette', 'backbone'), v ? 1.5 : 0, v ? 5.2 : -3.7, { al: al * w, size: .56, bg: CN }); }
+      const E = P[n - 1], f5 = seg(t, T.b5 - .2, T.b5 + .2), f3 = seg(t, T.b3 - .2, T.b3 + .2), z3 = seg(t, b1 + 1.8, b1 + 2.2); D.bond(E.c3, E.o3, 1, al * z3, .15 * z); B.bille('O', ...E.o3, .36 * z, al * z3, 'OH', { ts: .8 }); D.ring(...A.p, .72 * z, al * f5, GOLD, .13); D.ring(...E.o3, .6 * z, al * f3, GOLD, .13); D.pill('5′', v ? A.p[0] + 1.5 : A.p[0] - .1, v ? A.p[1] + .1 : A.p[1] + 1.35, { al: al * f5, size: .66, bg: '#ffffff' }); D.pill('3′', v ? E.o3[0] + 1.6 : E.o3[0] + 1.35, v ? E.o3[1] - .35 : E.o3[1] + .1, { al: al * f3, size: .66, bg: '#ffffff' });
+    },
+
+    5(t) {
+      const v = D.v, s = SC[5].t0, b1 = SC[5].beats[1].t0, b2 = SC[5].beats[2].t0, al = seg(t, s, s + .5), seq = v ? 'TAGC' : 'TAGCATG', n = seq.length, z = v ? .68 : .6, k = seg(t, s + .3, s + 1.4), O = seg(t, T.ouv - .4, T.ouv + 1.2) * (1 - seg(t, SC.bilan.t0 - 2.2, SC.bilan.t0 - .6)), dm = 3.68 * z + 2.88 * z + .95 * z, HH = seg(t, b1 + .1, b1 + .8), A = [], C = [];
+      for (let i = 0; i < n; i++) { const u = (i - (n - 1) / 2) * PAS * z, w = O * i / (n - 1) * (v ? 1.05 : .46), d = dm / 2 + (1 - k) * 1.2 + w, l = seq[i], m = complement(l), dec = (PUR(l) ? 3.68 : 2.88) * z - (dm - .95 * z) / 2, r = dec; A.push(v ? nuc(-d, -u, z, l, 0, al) : nuc(u, -d, z, l, Q, al)); C.push(v ? nuc(d, -u, z, m, Math.PI, al) : nuc(u, d, z, m, -Q, al)); paire(A[i].bord, C[i].bord, NB[l], z * 1.1, al * HH * (1 - seg(O * i / (n - 1), .2, .45))); }
+      for (let i = 1; i < n; i++) { lien({ ...A[i - 1], bas: A[i].p }, z, al); B.bille('P', ...A[i].p, .5 * z, al, 'P'); lien({ ...C[i], bas: C[i - 1].p }, z, al); B.bille('P', ...C[i - 1].p, .5 * z, al, 'P'); }
+      const e = vu(t, T.inv - .4, b1), q = seg(t, T.inv - .4, T.inv + .6); if (e > .01) { if (v) { D.arrow(-5.5, 4.4, -5.5, 4.4 - 8.6 * q - .1, al * e, GREEN, .13); D.arrow(5.5, -4.4, 5.5, -4.4 + 8.6 * q + .1, al * e, GREEN, .13); } else { D.arrow(-8.6, -4, -8.6 + 17.2 * q + .1, -4, al * e, GREEN, .13); D.arrow(8.6, 4, 8.6 - 17.2 * q - .1, 4, al * e, GREEN, .13); } }
+      const f2 = vu(t, T.h2 - .3, T.h3 - .5), f3 = vu(t, T.h3 - .3, b2), mi = i => mix(A[i].bord, C[i].bord, .5); for (const [i, f, m] of [[1, f2, '2'], [2, f3, '3']]) if (f > .01) { const p = mi(i); D.ring(...p, v ? .72 : .62, al * f, GOLD, .12); D.pill(m, v ? p[0] : p[0] + 1.25, v ? p[1] + 1.15 : p[1], { al: al * f, size: .6, bg: CN }); }
+    },
+
+    6(t) {
+      const v = D.v, s = SC[6].t0, b1 = SC[6].beats[1].t0, al = seg(t, s, s + .5), z = v ? 1.16 : 1.36, x = v ? 1.2 : 1.6, y = v ? -1.2 : -1.05, P = nuc(x, y, z, 'A', 0, al, { arn: 1, det: 1, c2: 'OH' }), g = seg(t, T.neg - .3, T.neg + .1), re = g * (1 - seg(t, T.cou, T.cou + .4)), f = seg(t, T.cou - .1, T.cou + 1.3);
+      const q = [0, 1, 2].map(i => { const e = i ? seg(t, T.dp - .7 + i * .35, T.dp - .2 + i * .35) : 1, w = i === 2 ? f : 0; return [P.p[0] - i * 1.32 * z - (1 - e) * 2 - w * (v ? .7 : 2.2) - re * .06 * i * Math.sin(t * 14), P.p[1] + (i % 2 ? .22 : 0) * z + re * .05 * Math.sin(t * 17 + i * 2) - w * (v ? 1.9 : 1.2), e]; });
+      const W = seg(t, T.cou - 1, T.cou - .1); if (!v || 1) { const m = mix(q[1], q[2], .5); if (W > .01 && f < .25) B.eau(m[0], m[1] + 3 * (1 - W) + .5 * z, .62 * z, -Q, al * W * (1 - seg(f, 0, .25))); D.land(m[0], m[1], seg(t, T.cou - .05, T.cou + 1), GOLD, 1.9); }
+      for (let i = 2; i > 0; i--) { const e = q[i][2] * al; if (i < 2 || f < .02) D.bond(q[i - 1], q[i], 1, e, .2 * z); } for (let i = 0; i < 3; i++) { const e = q[i][2] * al, o = [q[i][0] - (i ? .05 : 0) * z, q[i][1] + .78 * z], b = [q[i][0], q[i][1] - .78 * z]; D.bond(q[i], o, 1, e, .15 * z); B.bille('O', ...o, .3 * z, e, '−', { ts: 1.5 }); if (i) { D.bond(q[i], b, 1, e, .15 * z); B.bille('O', ...b, .3 * z, e); } if (i === 2) { const c = [q[i][0] - .78 * z, q[i][1]]; D.bond(q[i], c, 1, e, .15 * z); B.bille('O', ...c, .3 * z, e, '−', { ts: 1.5 }); } B.bille('P', q[i][0], q[i][1], .5 * z, e, 'P'); D.ring(...o, .46 * z, e * g * (1 - f), RED, .1); }
+      D.ring(...P.b, 1.15 * z, al * vu(t, T.ade - .2, T.dp - .5), GOLD, .13); D.pill(_('adénine', 'adenine'), P.b[0] - .2 * z, P.b[1] - 1.35 * z, { al: al * seg(t, T.ade - .1, T.ade + .3), size: .54, bg: CB }); const X = v ? 0 : 8.4, Y = v ? 5 : 3.2; D.pill('ATP', X, Y, { al: al * vu(t, T.atp - .1, T.cou + .3), size: .72, bg: CN }); D.pill('ADP + P', X, Y, { al: al * seg(t, T.cou + .7, T.cou + 1.1), size: .72, bg: CN }); D.pill(_('énergie', 'energy'), v ? 3 : 8.4, v ? 3.2 : 1.7, { al: al * seg(t, T.cou + .3, T.cou + .7), size: .56, bg: '#ffd86b' });
+    },
+
+    bilan(t) {
+      const v = D.v, s = SC.bilan.t0, b1 = SC.bilan.beats[1].t0, a = seg(t, s, s + .4) * (1 - seg(t, b1 - .2, b1 + .2)), g = seg(t, b1, b1 + .5), M = (l, n) => l.map((q, i) => ({ q, x: v ? (n === 3 ? 0 : i % 2 ? 2.85 : -2.85) : (i - (n - 1) / 2) * (n === 3 ? 7.8 : 5.8), y: v ? (n === 3 ? (1 - i) * 3.75 : i < 2 ? 2.8 : -2.8) : 0, w: v ? (n === 3 ? 11.2 : 5.45) : n === 3 ? 7.5 : 5.5, h: v ? (n === 3 ? 3.6 : 5.3) : 7.4 }));
+      if (a > .012) M([[CN, 'un', _('nucléotide', 'nucleotide')], [CS, 'deux', _('information', 'information')], [CB, 'trois', _('énergie', 'energy')]], 3).forEach(({ q: [c, m, nom], x, y, w, h }, i) => { const tm = at('bilan', 0, m), al = a * Math.max(.22, seg(t, tm - .4, tm + .1)), z = v ? .68 : 1.05, X = v ? x + 1.4 : x, Y = v ? y : y + .5; B.plaque(x, y, w, h, al, c, .4); if (i === 0) nuc(X - .8 * z, Y - .3 * z, z, 'A', 0, al); if (i === 1) D.helice(X - (v ? 2.5 : 3.2), X + (v ? 3.6 : 3.2), Y, { r: v ? 1 : 1.3, pas: v ? 4 : 4.6, phase: t * .7, al, w: .3 }); if (i === 2) D.atp(X, Y, 0, 3, al, v ? 1 : 1.25); D.pill(nom, v ? x - 3.7 : x, v ? y : y - h / 2 + .75, { al, size: v ? .46 : .54, bg: '#ffffff' }); });
+      if (g > .012) { const tm = at('bilan', 1, 'quatre'); M([[CP, _('glucides', 'carbohydrates')], ['#fff3bf', _('lipides', 'lipids')], [CV, _('protéines', 'proteins')], [CS, _('acides nucléiques', 'nucleic acids')]], 4).forEach(({ q: [c, nom], x, y, w, h }, i) => { const al = g * Math.max(.22, seg(t, tm - .7 + i * .3, tm - .3 + i * .3)), Y = y + .5; B.plaque(x, y, w, h, al, c, .4);
+        if (i === 0) for (let j = 0; j < 3; j++) { if (j) B.pont(x + (j - 2) * 1.5, Y + (j % 2 ? .4 : -.4), x + (j - 1) * 1.5, Y + (j % 2 ? -.4 : .4), .16, al); } if (i === 0) for (let j = 0; j < 3; j++) B.sucre('glc', x + (j - 1) * 1.5, Y + (j % 2 ? -.4 : .4), .72, al); if (i === 1) for (const q of [-1, 0, 1]) B.lipide(x + q * 1.3, Y + 1.5, 1.9, 1, al, t); if (i === 2) { const p = [[-1, 1], [0, 1], [1, 1], [1.5, 0], [.5, 0], [-.5, 0], [-1.5, 0], [-1, -1], [0, -1], [1, -1]].map(q => [x + q[0] * 1.05, Y + q[1] * .95]); B.ligne(p, '#8b97ad', .16, al); p.forEach((r, j) => D.ball(['#45a8e0', '#f0b83e', '#5a63e0', '#f0b83e', '#e0503c'][j % 5], r[0], r[1], .5, al)); } if (i === 3) D.helice(x - 2.2, x + 2.2, Y, { r: 1, pas: 3.6, phase: t * .7, al, w: .26 }); D.pill(nom, x, y - h / 2 + .7, { al, size: v ? .4 : .48, bg: '#ffffff' }); }); }
+    }
+  };
+}
+const PLANCHES = { plan: d => B.sur(d, () => { nuc(-1.2, -.75, 1.6, 'A', 0, 1, { det: 1, c2: 'H', oh: 1 }); }) };
