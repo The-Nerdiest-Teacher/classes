@@ -164,7 +164,8 @@ const OUTILS = {
     if (al < .01 || P.length < 2) return; const g = this.g; let Q = P;
     if (o.k != null) { if (o.k <= 0) return; if (o.k < 1) { const l = [0]; for (let i = 1; i < P.length; i++) l.push(l[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const f = o.k * l[l.length - 1]; Q = [P[0]]; for (let i = 1; i < P.length; i++) { if (l[i] >= f) { Q.push(mix(P[i - 1], P[i], (f - l[i - 1]) / (l[i] - l[i - 1] || 1))); break; } Q.push(P[i]); } } }
     g.globalAlpha = al; g.strokeStyle = g.fillStyle = c; g.lineWidth = w * this.u; g.lineCap = g.lineJoin = 'round'; if (o.tirets) g.setLineDash([.18 * this.u, .20 * this.u]);
-    g.beginPath(); Q.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](this.X(x), this.Y(y))); if (o.ferme) g.closePath(); if (o.plein) { g.fillStyle = o.plein; g.fill(); g.fillStyle = c; } if (w) g.stroke(); g.setLineDash([]);
+    let D_ = Q; if (o.fleche && w > .14) { const n = Q.length - 1, e = Q[n], d = Q[Math.max(0, n - 1)], l = Math.hypot(e[0] - d[0], e[1] - d[1]) || 1, r = Math.min(l * .95, w * .9); D_ = [...Q.slice(0, n), mix(e, d, r / l)]; }      // a thick line stops inside its arrow head
+    g.beginPath(); D_.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](this.X(x), this.Y(y))); if (o.ferme) g.closePath(); if (o.plein) { g.fillStyle = o.plein; g.fill(); g.fillStyle = c; } if (w) g.stroke(); g.setLineDash([]);
     if (o.fleche) { const e = Q[Q.length - 1], d = Q[Math.max(0, Q.length - (Q.length > 8 ? 4 : 2))], a = Math.atan2(e[1] - d[1], e[0] - d[0]), s = o.tete || .22 + 1.6 * w; g.beginPath(); g.moveTo(this.X(e[0] + Math.cos(a) * s * .5), this.Y(e[1] + Math.sin(a) * s * .5)); for (const r of [-1, 1]) g.lineTo(this.X(e[0] - Math.cos(a + r * .5) * s), this.Y(e[1] - Math.sin(a + r * .5) * s)); g.fill(); }
     g.globalAlpha = 1;
   },

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy and ATP | SBI4U</title>
+<meta name="description" content="Where a cell’s energy comes from, why some is always lost, and how ATP carries it.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<meta property="og:title" content="Energy and ATP | SBI4U">
+<meta property="og:description" content="Where a cell’s energy comes from, why some is always lost, and how ATP carries it.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sbi4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/bio/atp/lecon.js" defer></script>
+<script src="../../assets/bio/atp/voix.js" defer></script>
+<script src="../../assets/bio/outils/metabolisme.js" defer></script>
+<script src="../../assets/bio/atp/film.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sbi4u" data-lesson="atp" data-world="voletC">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#C">Metabolic processes</a>
+<a href="index.html#E">Molecular genetics</a>
+</nav>
+<a class="lang" href="../../sbi4u/atp.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Processus métaboliques</l-fr><l-en>Metabolic processes</l-en></a></p>
+<h1><l-fr>L’énergie et l’ATP</l-fr><l-en>Energy and ATP</l-en></h1>
+<p class="intro"><l-fr>D’où vient l’énergie d’une cellule, pourquoi elle en perd toujours un peu, et comment l’ATP la transporte.</l-fr><l-en>Where a cell’s energy comes from, why some is always lost, and how ATP carries it.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : L’énergie et l’ATP" data-en="Animated lesson: Energy and ATP">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">L’énergie et l’ATP</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="L’énergie et l’ATP"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#rendement"><l-fr>Quel est le rendement d’une cellule?</l-fr><l-en>How efficient is a cell?</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>énoncer les deux lois de la thermodynamique et les appliquer à une cellule;</l-fr><l-en>state the two laws of thermodynamics and apply them to a cell;</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>distinguer une réaction exergonique d’une réaction endergonique;</l-fr><l-en>tell an exergonic reaction from an endergonic one;</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>expliquer comment l’ATP pousse une réaction par couplage;</l-fr><l-en>explain how ATP drives a reaction by coupling;</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>décrire le cycle de l’ATP et de l’ADP.</l-fr><l-en>describe the cycle of ATP and ADP.</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffd35c">1</button></td><td><l-fr>L’énergie change de forme</l-fr><l-en>Energy changes form</l-en></td><td><l-fr>L’énergie chimique devient du mouvement et de la chaleur.</l-fr><l-en>Chemical energy becomes movement and heat.</l-en></td><td><l-fr>1re loi : l’énergie ne se crée pas et ne disparaît pas.</l-fr><l-en>1st law: energy is neither created nor destroyed.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffd35c">2</button></td><td><l-fr>Un peu se perd toujours</l-fr><l-en>Some is always lost</l-en></td><td><l-fr>Chaque transformation disperse de la chaleur.</l-fr><l-en>Every change scatters some heat.</l-en></td><td><l-fr>2e loi : l’entropie augmente. La cellule doit recevoir de l’énergie sans arrêt.</l-fr><l-en>2nd law: entropy goes up. The cell must keep receiving energy.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffd35c">3</button></td><td><l-fr>Descendre ou monter</l-fr><l-en>Downhill or uphill</l-en></td><td><l-fr>Une réaction exergonique libère de l’énergie, une réaction endergonique en demande.</l-fr><l-en>An exergonic reaction releases energy, an endergonic one needs it.</l-en></td><td><l-fr>ΔG négatif : elle peut se faire seule. ΔG positif : il faut la pousser.</l-fr><l-en>Negative ΔG: it can happen alone. Positive ΔG: it needs a push.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#c6d4ff">4</button></td><td><l-fr>L’ATP</l-fr><l-en>ATP</l-en></td><td><l-fr>L’eau détache le dernier phosphate de l’ATP.</l-fr><l-en>Water takes off the last phosphate of ATP.</l-en></td><td><l-fr>ATP + H<sub>2</sub>O donne ADP + phosphate, et environ 30 kJ/mol.</l-fr><l-en>ATP + H<sub>2</sub>O gives ADP + phosphate, and about 30 kJ/mol.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#c6d4ff">5</button></td><td><l-fr>Le couplage</l-fr><l-en>Coupling</l-en></td><td><l-fr>L’ATP donne son phosphate à une autre molécule, dans la même enzyme.</l-fr><l-en>ATP gives its phosphate to another molecule, in the same enzyme.</l-en></td><td><l-fr>Une réaction qui descend en fait monter une autre.</l-fr><l-en>A downhill reaction drives an uphill one.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#a9e2bd">6</button></td><td><l-fr>Trois sortes de travail</l-fr><l-en>Three kinds of work</l-en></td><td><l-fr>L’ATP fait bouger des moteurs, tourner des pompes et avancer des réactions.</l-fr><l-en>ATP drives motors, pumps and reactions.</l-en></td><td><l-fr>Travail mécanique, transport et travail chimique.</l-fr><l-en>Mechanical work, transport and chemical work.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#a9e2bd">7</button></td><td><l-fr>Le cycle de l’ATP</l-fr><l-en>The ATP cycle</l-en></td><td><l-fr>La respiration refait l’ATP à partir de l’ADP et d’un phosphate.</l-fr><l-en>Respiration remakes ATP from ADP and a phosphate.</l-en></td><td><l-fr>Chaque ATP sert plus de mille fois par jour.</l-fr><l-en>Each ATP is used more than a thousand times a day.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="rendement">
+  <h2><l-fr>Quel est le rendement d’une cellule?</l-fr><l-en>How efficient is a cell?</l-en></h2>
+  <div class="fr"><p>L’oxydation complète d’une mole de glucose libère environ 2 870 kJ. La respiration en tire environ 32 moles d’ATP, à 30,5 kJ chacune : 32 × 30,5 = 976 kJ.</p><p>976 ÷ 2 870 = 34 %. Le reste, 66 %, devient de la chaleur. Un moteur d’auto à essence fait souvent moins bien. Et chez un mammifère, cette chaleur n’est pas entièrement perdue : elle garde le corps à 37 °C.</p><p>Dans une vraie cellule, l’hydrolyse d’une mole d’ATP libère plutôt autour de 50 kJ, parce que l’ATP y est beaucoup plus concentrée que l’ADP. Le rendement réel est donc meilleur.</p></div>
+  <div class="en"><p>The complete oxidation of one mole of glucose releases about 2,870 kJ. Respiration gets about 32 moles of ATP out of it, at 30.5 kJ each: 32 × 30.5 = 976 kJ.</p><p>976 ÷ 2,870 = 34%. The rest, 66%, becomes heat. A gasoline car engine often does worse. And in a mammal this heat is not entirely lost: it keeps the body at 37 °C.</p><p>In a real cell, splitting one mole of ATP releases closer to 50 kJ, because ATP is much more concentrated there than ADP. The real efficiency is therefore better.</p></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Monte ou descend?</l-fr><l-en>1. Uphill or downhill?</l-en></a></li><li><a href="#ex2"><l-fr>2. Vrai ou faux</l-fr><l-en>2. True or false</l-en></a></li><li><a href="#ex3"><l-fr>3. Calcule et explique</l-fr><l-en>3. Calculate and explain</l-en></a></li><li><a href="#ex4"><l-fr>4. Les mots de la leçon</l-fr><l-en>4. The words of the lesson</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Monte ou descend?</l-fr><l-en>1. Uphill or downhill?</l-en></h2>
+  <p><l-fr>La réaction libère-t-elle de l’énergie, ou en demande-t-elle?</l-fr><l-en>Does the reaction release energy, or need it?</l-en></p>
+  <div class="trier" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Vrai ou faux</l-fr><l-en>2. True or false</l-en></h2>
+  <div class="vraifaux" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Calcule et explique</l-fr><l-en>3. Calculate and explain</l-en></h2>
+  <div class="ecrit" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Les mots de la leçon</l-fr><l-en>4. The words of the lesson</l-en></h2>
+  <div class="cartes" data-exercice="3"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<section class="notes" id="graisse-brune">
+  <h2><l-fr>Des cellules faites pour chauffer</l-fr><l-en>Cells made to give heat</l-en></h2>
+  <div class="fr"><p>Les bébés et les animaux qui hibernent ont beaucoup de graisse brune. Ses mitochondries ont une protéine qui laisse passer les H<sup>+</sup> sans fabriquer d’ATP : toute l’énergie devient de la chaleur. Ici, la perte est justement le but.</p><p>Pendant les années 1930, un produit appelé DNP a été vendu pour maigrir, parce qu’il fait la même chose dans tout le corps. Il a été retiré après plusieurs décès : les gens mouraient de chaleur. Il est toujours interdit de le vendre pour cet usage.</p></div>
+  <div class="en"><p>Babies and hibernating animals have a lot of brown fat. Its mitochondria have a protein that lets H<sup>+</sup> through without making ATP: all the energy becomes heat. Here, the loss is the whole point.</p><p>In the 1930s, a product called DNP was sold for weight loss, because it does the same thing in the whole body. It was withdrawn after several deaths: people died of overheating. It is still illegal to sell it for this use.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/biology-2e/pages/6-4-atp-adenosine-triphosphate">OpenStax, Biology 2e, 6.2 à 6.4: Potential, Kinetic, Free, and Activation Energy; The Laws of Thermodynamics; ATP</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI4U : C1.3, C1.4, C2.3</l-fr><l-en>SBI4U curriculum (codes of the French document): C1.3, C1.4, C2.3</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="next" href="glycolyse.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>La glycolyse</l-fr><l-en>Glycolysis</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biology, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sbi4u/atp.html" data-title="L’énergie et l’ATP | SBI4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#C">Processus métaboliques</a>
+<a data-to="index.html#E">Génétique moléculaire</a>
+</nav>
+<a class="lang" data-to="../en/sbi4u/atp.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biologie, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+</template>
+</body>
+</html>
