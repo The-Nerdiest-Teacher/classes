@@ -89,3 +89,33 @@ Object.assign(OUTILS, {
   /* the Calvin cycle as three arrows that turn */
   calvin(x, y, r, t, al = 1, o = {}) { if (al < .01) return; for (let k = 0; k < 3; k++) { const a0 = -t * .9 * (o.v ?? 1) - k * 2 * Math.PI / 3; this.ligne(Array.from({ length: 18 }, (_, i) => { const a = a0 - i / 17 * 1.6; return [x + r * Math.cos(a), y + r * Math.sin(a)]; }), o.c || NEUF, r * .085, al, { fleche: 1 }); } if (o.nom !== false) this.big(LG === 'en' ? 'Calvin' : 'Calvin', x, y, o.size || r * .36, al, { w: 750 }); }
 });
+/* ---- measuring in the lab ---- */
+Object.assign(OUTILS, {
+  /* one seed of radius r. n = 'germes' (soaked, with a root), 'secs' (dry) or 'billes' (a glass bead) */
+  graine(n, x, y, r, al = 1, rot = 0) {
+    if (al < .01) return; if (n === 'billes') { this.ball('#a9cbe6', x, y, r * .92, al); this.ball_([x - r * .3, y + r * .34], r * .17, '#fff', al * .9); return; }
+    if (n === 'secs') { this.ball('#d9c27c', x, y, r * .80, al); this.ligne([[x - r * .26, y + r * .10], [x + r * .05, y - r * .06], [x + r * .28, y + r * .12]], '#a88d48', r * .10, al); return; }
+    const c = Math.cos(rot), s = Math.sin(rot), p = (a, b) => [x + (a * c - b * s) * r, y + (a * s + b * c) * r]; this.tube(this.lisse([p(.7, -.2), p(1.25, -.35), p(1.55, -.05), p(1.95, .05)], 6), r * .30, '#f3efda', al); this.ball('#9cc04a', x, y, r, al);
+  },
+  /* n seeds in a heap: rows of w units, the lowest row stands on the height y */
+  tas(n, nb, x, y, w, r, al = 1) { const k = Math.max(1, Math.floor(w / (2 * r))); for (let i = 0; i < nb; i++) { const j = Math.floor(i / k), u = i % k, d = (n === 'secs' ? .82 : .98); this.graine(n, x + (u - (k - 1) / 2) * 2 * r * d + (j % 2 ? r * .5 : -r * .2), y + r * d + j * r * 1.72 * d, r, al, hasard(i + 3) * 6.28); } },
+  /* cotton wool: c = colour. It fills w x h units around (x,y) */
+  coton(x, y, w, h, al = 1, c = '#f3f5fb') { if (al < .01) return; const a = Math.max(2, Math.round(h / .42)), b = Math.max(1, Math.round(w / .42)); for (let i = 0; i < a * b; i++) { const u = b > 1 ? (i % b) / (b - 1) - .5 : 0, v = Math.floor(i / b) / (a - 1) - .5; this.ball(c, x + u * (w - .5) + (hasard(i) - .5) * .12, y + v * (h - .5) + (hasard(i + 50) - .5) * .12, .32, al); } },
+  /* a respirometer lying down, 11 z long and 2.5 z high, its stopper near (x,y). o.n = seeds, o.v = mL of gas that has gone (0 to 1): place of the drop, o.koh = cotton with potassium hydroxide (0 to 1), o.chiffres = numbers on the scale */
+  respirometre(x, y, z = 1, al = 1, o = {}) {
+    if (al < .01) return; this.monde(x, y, z, () => this.groupe(al, () => {
+      this.pic('ombre', -2.6, -1.2, 7.4, .4, 0, .14); this.plaque(-3.0, 0, 5.0, 2.5, '#8fa6c4', 1, .55); this.plaque(-3.0, 0, 4.82, 2.32, o.fond || '#f2f7fd', 1, .48);
+      if ((o.koh ?? 1) > .01) this.coton(-4.85, 0, .95, 2.1, o.koh ?? 1, '#b9a5ec'); this.coton(-4.05, 0, .42, 2.1, 1); this.coupe(() => this.rr(this.X(-5.4), this.Y(1.14), 4.8 * this.u, 2.28 * this.u, .5 * this.u), () => this.tas(o.n || 'germes', 10, -2.34, -1.13, 2.9, .335));
+      this.ligne([[-.75, 1.20], [.10, .80], [.10, -.80], [-.75, -1.20]], '#8c4a3a', .06, 1, { ferme: 1, plein: '#a85c48' });
+      this.ligne([[.10, .19], [5.9, .19], [5.9, -.19], [.10, -.19]], '#8fa6c4', 0, 1, { ferme: 1, plein: '#f2f7fd' }); for (const s of [-1, 1]) this.ligne([[.10, s * .19], [5.9, s * .19]], '#7f93ad', .07);
+      const X = 5.4 - 4.6 * (o.v || 0); this.ligne([[X - .16, 0], [X + .16, 0]], '#e0245e', .30);
+      for (let i = 0; i <= 10; i++) { const u = 5.4 - .46 * i; this.ligne([[u, -.22], [u, i % 5 ? -.40 : -.56]], INK, .04); if (o.chiffres && i % (o.pas || 5) === 0) this.big(LG === 'en' ? (i / 10).toFixed(1) : (i / 10).toFixed(1).replace('.', ','), u, -.86, o.chiffres, 1, { w: 650, note: false }); }
+    }));
+  },
+  /* a glass jar seen from the side, open at the top or closed (o.bouchon). (x,y) = middle of its bottom. o.n = how full, o.c = colour of the liquid */
+  becher(x, y, w, h, al = 1, o = {}) { if (al < .01) return; this.pic('ombre', x + .08, y + .02, w * 1.5, al * .4, 0, .16); this.plaque(x, y + h / 2, w, h, '#f4f8fe', al * .85, .3); if (o.n > .01) this.plaque(x, y + .08 + h * o.n / 2, w - .16, h * o.n, o.c || '#cfe6f8', al, .25); if (o.bouchon) this.plaque(x, y + h + .12, w * .72, .5, '#a85c48', al, .14); this.ligne([[x - w / 2, y + h], [x - w / 2, y + .28], [x - w / 2 + .28, y], [x + w / 2 - .28, y], [x + w / 2, y + .28], [x + w / 2, y + h]], '#7f93ad', .10, al, { ferme: o.bouchon }); },
+  /* a round piece of leaf seen from the side in water. k = gas in it (0 to 1) */
+  disque(x, y, w, al = 1, k = 0, rot = 0) { if (al < .01) return; this.tourne(x, y, rot, () => { this.plaque(x, y - .03, w, w * .20, '#2d6b2a', al, .1); this.plaque(x, y, w, w * .15, '#5cb548', al, .1); }); for (let i = 0; i < Math.round(7 * k); i++) this.ball_([x + (i / 6 - .5) * w * .86, y - w * .13 - .04 * (i % 2)], .07, '#fff', al); },
+  /* a thermometer: its bulb is at (x,y), h high. k = how high the red goes (0 to 1) */
+  thermometre(x, y, h, k, al = 1) { if (al < .01) return; this.tube([[x, y], [x, y + h]], .42, '#eef3fb', al); this.tube([[x, y], [x, y + .3 + (h - .5) * k]], .18, '#e23a2e', al); this.ball('#e23a2e', x, y, .36, al); }
+});
