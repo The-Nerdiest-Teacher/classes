@@ -46,7 +46,7 @@ function creerFilm({ at, SC, _, LG }) {
     5(t) {
       const v = D.v, s = SC[5].t0, al = scene(t, s), b1 = dbt(5, 1), b2 = dbt(5, 2), k = seg(t, b1 - .2, b1 + .4), R = daniell(t, { al, appareil: 'ampoule', migre: 1, e: 1, use: .15 }), Y = v ? 3.75 : 3.15, e = a_(t, T.e5) * al, j = a_(t, T.jamais), io = a_(t, T.ions5), an = a_(t, T.an), ca = a_(t, T.cat);
       const yl = v ? 3.9 : R.yf + 1.15, x0 = v ? 3.6 : 5.0; D.arrow(-x0, yl, -(v ? 1.5 : 1.75), yl, e, '#d6a400', .2); D.arrow(v ? 1.5 : 1.75, yl, x0, yl, e, '#d6a400', .2); lab(_('électrons', 'electrons'), v ? 0 : -8.0, v ? 3.9 : yl, e, El.E, .52);
-      const yp = R.pont[1]; D.croix(0, yp, .01, 0); if (!v) { lab(_('dans le pont : des ions', 'in the bridge: ions'), 8.4, .6, al * io, '#ffffff', .5); }
+      const yp = R.pont[1]; D.croix(0, yp, .01, 0); if (!v) { lab(_('pont : des ions', 'bridge: ions'), 7.9, .6, al * io, '#ffffff', .5); }
       else lab(_('dans le pont : des ions', 'in the bridge: ions'), 0, 5.1, al * io, '#ffffff', .46);
       const ya = R.pont[1] - (v ? .95 : 1.0), xa = v ? .25 : .35, l = v ? 1.05 : 1.5; D.arrow(-xa, ya, -xa - l, ya, al * an, '#1f55e0', .17); D.arrow(xa, ya, xa + l, ya, al * ca, '#c2262e', .17); lab(_('anions', 'anions'), v ? -.98 : -1.4, ya - .75, al * an, El.RE, v ? .4 : .48); lab(_('cations', 'cations'), v ? .98 : 1.4, ya - (v ? 1.5 : .75), al * ca, El.OX, v ? .4 : .48);
       if (!v) { lab(_('davantage de Zn²⁺', 'more Zn²⁺'), -8.0, -1.6, al * an, '#ffffff', .5); lab(_('moins de Cu²⁺', 'less Cu²⁺'), 8.0, -1.6, al * ca, '#ffffff', .5); lab(_('anode', 'anode'), -8.0, -3.0, al, El.OX, .52); lab(_('cathode', 'cathode'), 8.0, -3.0, al, El.RE, .52); }
