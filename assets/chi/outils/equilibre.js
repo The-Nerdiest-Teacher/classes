@@ -137,6 +137,21 @@ const Eq = {
   /* a stream poured from the top, k = 0 to 1 while it runs */
   jet(x, y0, y1, c, al) { if (al < .02) return; D.ligne([[x, y0], [x, y1]], c, .15, al); Ch.goutte(x, y0 + .1, .16, c, al); },
 
+  /* ---- a proton that goes from one species to another ----
+     ESP: what is left of each species without its mobile proton: [atom, x, y, radius], seen from the side of the partner (it stands at the right). Eq.esp(k, x, y, r, dir, al): dir = 1 partner at the right, −1 at the left. o.p = 1: with its proton (gold) */
+  PROTON: '#ffb81c',
+  ESP: { cl: [['Cl', 0, 0, 1]], f: [['F', 0, 0, .88]], br: [['Br', 0, 0, 1.05]], eau: [['H', -.62, .85, .5], ['H', -.62, -.85, .5], ['O', 0, 0, .92]], oh: [['H', -.75, .72, .5], ['O', 0, 0, .92]], nh3: [['H', 0, 1.1, .5], ['H', 0, -1.1, .5], ['H', -1.1, 0, .5], ['N', 0, 0, .95]], ac: [['H', -2.5, -1.3, .5], ['H', -3.4, -.4, .5], ['H', -2.9, .6, .5], ['C', -2.45, -.3, .88], ['O', -1.35, 1.55, .88], ['C', -1.25, .4, .86], ['O', 0, 0, .9]], co3: [['O', -1.35, 1.55, .88], ['O', -2.3, -.3, .88], ['C', -1.25, .4, .82], ['O', 0, 0, .9]] },
+  esp(k, x, y, r, dir = 1, al = 1, o = {}) { if (al < .01) return; if (o.p) D.ball(this.PROTON, x + dir * 1.2 * r, y, r * .52, al * o.p, r * D.u > 15 ? 'H' : ''); for (const [e, a, b, z] of this.ESP[k]) D.ball(e, x + dir * a * r, y + b * r, z * r, al, r * z * D.u > 11 && e !== 'H' ? e : ''); },
+  /* A (left) gives its proton to B (right), k = 0 to 1: they come closer, the proton jumps, they leave. o.qa, o.qb = charges [before, after], o.na, o.nb = names [before, after] under them, o.loin = half distance at the start, in r. Gives back [xa, xb] */
+  transfert(x, y, A, B, k, r, al = 1, o = {}) {
+    if (al < .01) return [x, x]; const s = k < .5 ? ez(k / .4) : 1 - ez((k - .6) / .4), h = L(o.loin || 3.6, 1.72, s) * r, xa = x - h, xb = x + h, j = ez((k - .4) / .2), p = [L(xa + 1.2 * r, xb - 1.2 * r, j), y + .5 * r * Math.sin(Math.PI * j)];
+    this.esp(A, xa, y, r, 1, al); this.esp(B, xb, y, r, -1, al); D.ball(this.PROTON, p[0], p[1], r * .54, al, r * D.u > 15 ? 'H' : '');
+    const ch = (q, X, d) => { if (q) q.forEach((c, i) => { if (c) Ch.charge(c, X + d * .72 * r, y - .98 * r, al * (i ? j : 1 - j), r * .32); }); }; ch(o.qa, xa, 1); ch(o.qb, xb, -1);
+    const nom = (n, X, i0) => { if (n) n.forEach((m, i) => D.big(m, X, y - (o.bas || 2.15) * r, o.size || .54, al * (i ? cl(j * 2 - 1) : cl(1 - 2 * j)), { w: 750, c: o.c ? o.c[i0] : INK })); }; nom(o.na, xa - (A === 'ac' || A === 'co3' ? 1.2 * r : 0), 0); nom(o.nb, xb + (B === 'ac' || B === 'co3' ? 1.2 * r : 0), 1); return [xa, xb];
+  },
+  /* a bracket that joins two words of an equation (P = what Ch.eq gives back), above (dy > 0) or below */
+  pont(P, a, b, dy, c, al, s, bg, size = .46) { if (al < .01 || !P[a] || !P[b]) return; const y = P[a][1], g = Math.sign(dy); D.ligne([[P[a][0], y + g * .55], [P[a][0], y + dy], [P[b][0], y + dy], [P[b][0], y + g * .55]], c, .09, al); if (s) this.lab(s, (P[a][0] + P[b][0]) / 2, y + dy, al, bg || '#ffffff', size); },
+
   /* a still canvas of w x h units, tel = [w, h] on a phone: its height follows. f draws with D and Ch */
   toile(c, w, h, f, tel) { const T = tel && matchMedia('(max-width:640px)').matches ? tel : [w, h]; c.style.aspectRatio = T[0] + ' / ' + T[1]; const d = toile(c, w, h, d => Ch.sur(d, () => f(d)), tel); quandLangue(d.peindre); return d; },
 
