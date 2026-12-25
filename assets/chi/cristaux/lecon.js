@@ -143,5 +143,5 @@ const LECON = {
     ['ASME, Metal That Remembers Its Shape', 'https://www.asme.org/topics-resources/content/metal-that-remembers-its-shape'],
     ['University of Wisconsin MRSEC, Memory Metal', 'https://education.mrsec.wisc.edu/memory-metal/']
   ],
-  dire: { fr: { '2−': 'deux moins' }, en: { '2−': 'two minus' } }
+  dire: { fr: { '2−': 'deux moins' }, en: { 'conducts': 'condukts', 'separate': 'separrate', '2−': 'two minus' } }
 };

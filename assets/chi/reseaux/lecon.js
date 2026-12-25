@@ -137,5 +137,5 @@ const LECON = {
     ['Earle, Physical Geology, 20.4 Diamonds', 'https://opentextbc.ca/physicalgeology2ed/chapter/20-4-diamonds/'],
     ['Prix Nobel de physique 2010, communiqué', 'https://nobelprize.org/prizes/physics/2010/press-release']
   ],
-  dire: { fr: {}, en: {} }
+  dire: { fr: {}, en: { 'conduct': 'conduckt', 'conducts': 'condukts', 'separate': 'separrate', 'lead': 'led' } }
 };

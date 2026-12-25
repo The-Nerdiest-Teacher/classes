@@ -150,5 +150,5 @@ const LECON = {
     ['Wikipedia, LeRoy radius', 'https://en.wikipedia.org/wiki/LeRoy_radius'],
     ['RSC Advances, Why is sodium-intercalated graphite unstable?', 'https://doi.org/10.1039/c7ra06777a']
   ],
-  dire: { fr: { 'cachent': 'cache', '2p': 'deux-pé', '2s': 'deux-èsse', '7700': 'sète mille sète cent' }, en: { '2p': 'two P', '2s': 'two S' } }
+  dire: { fr: { 'cachent': 'cache', '2p': 'deux-pé', '2s': 'deux-èsse', '7700': 'sète mille sète cent' }, en: { 'decrease': 'decreese', '2p': 'two P', '2s': 'two S' } }
 };

@@ -131,5 +131,5 @@ const LECON = {
     ['Electrical Deflection of Polar Liquid Streams: A Misunderstood Demonstration', 'https://instructional-resources.physics.uiowa.edu/sites/instructional-resources.physics.uiowa.edu/files/field/demos/documents/Electrical%20Deflection%20of%20Polar%20Liquid%20Streams.pdf'],
     ['West Texas A&M University, Why are the microwaves in a microwave oven tuned to water?', 'https://www.wtamu.edu/~cbaird/sq/2014/10/15/why-are-the-microwaves-in-a-microwave-oven-tuned-to-water']
   ],
-  dire: { fr: {}, en: {} }
+  dire: { fr: {}, en: { 'separate': 'separrate' } }
 };

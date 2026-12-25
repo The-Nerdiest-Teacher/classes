@@ -139,5 +139,5 @@ const LECON = {
     ['LibreTexts, Boiling Points of Some Organic Compounds Whose Molecules Contain 32 or 34 Electrons', 'https://chem.libretexts.org/Bookshelves/General_Chemistry/ChemPRIME_(Moore_et_al.)/08%3A_Properties_of_Organic_Compounds/8.06%3A_Alkanes/8.6.02%3A_Boiling_Points_of_Some_Organic_Compounds_Whose_Molecules_Contain_32_or_34_Electrons'],
     ['LibreTexts, Physical Properties of Ether', 'https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Supplemental_Modules_(Organic_Chemistry)/Ethers/Properties_of_Ethers/Physical_Properties_of_Ether']
   ],
-  dire: { fr: {}, en: {} }
+  dire: { fr: {}, en: { 'separate': 'separrate' } }
 };
