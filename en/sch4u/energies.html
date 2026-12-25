@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three scales of energy | SCH4U</title>
+<meta name="description" content="Boiling water, burning gas, splitting a uranium nucleus: three changes, and amounts of energy that are worlds apart.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<meta property="og:title" content="Three scales of energy | SCH4U">
+<meta property="og:description" content="Boiling water, burning gas, splitting a uranium nucleus: three changes, and amounts of energy that are worlds apart.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sch4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/chi/energies/lecon.js" defer></script>
+<script src="../../assets/chi/energies/voix.js" defer></script>
+<script src="../../assets/chi/outils/molecules.js" defer></script>
+<script src="../../assets/chi/outils/chimie.js" defer></script>
+<script src="../../assets/chi/outils/thermo.js" defer></script>
+<script src="../../assets/chi/energies/film.js" defer></script>
+<script src="../../assets/chi/energies/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sch4u" data-lesson="energies" data-media="../chi/energies/" data-world="chimieD">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Organic</a>
+<a href="index.html#D">Energy and rates</a>
+</nav>
+<a class="lang" href="../../sch4u/energies.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Cinétique chimique et thermochimie</l-fr><l-en>Energy changes and rates of reaction</l-en></a></p>
+<h1><l-fr>Trois échelles d’énergie</l-fr><l-en>Three scales of energy</l-en></h1>
+<p class="intro"><l-fr>Faire bouillir de l’eau, brûler du gaz, casser un noyau d’uranium : trois changements, et des quantités d’énergie qui n’ont rien à voir.</l-fr><l-en>Boiling water, burning gas, splitting a uranium nucleus: three changes, and amounts of energy that are worlds apart.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Trois échelles d’énergie" data-en="Animated lesson: Three scales of energy">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Trois échelles d’énergie</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Trois échelles d’énergie"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#tableau"><l-fr>Les trois changements côte à côte</l-fr><l-en>The three changes side by side</l-en></a></li><li><a href="#emc"><l-fr>Calculer avec E = mc<sup>2</sup></l-fr><l-en>Calculating with E = mc<sup>2</sup></l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>décrire ce qui change quand un liquide bout</l-fr><l-en>describe what changes when a liquid boils</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>décrire ce qui change pendant une réaction chimique</l-fr><l-en>describe what changes during a chemical reaction</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>expliquer la fission et la réaction en chaîne</l-fr><l-en>explain fission and the chain reaction</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>relier l’énergie nucléaire à une perte de masse</l-fr><l-en>relate nuclear energy to a loss of mass</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>comparer l’énergie des trois changements, par mole et par gramme</l-fr><l-en>compare the energy of the three changes, per mole and per gram</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>dire si un changement absorbe ou dégage de l’énergie</l-fr><l-en>tell whether a change absorbs or releases energy</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Le changement physique</l-fr><l-en>Physical change</l-en></td><td><l-fr>Des molécules s’éloignent ou se rapprochent.</l-fr><l-en>Molecules move apart or come closer.</l-en></td><td><l-fr>Quelques kilojoules ou dizaines de kilojoules par mole.</l-fr><l-en>A few kilojoules or tens of kilojoules per mole.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Le changement chimique</l-fr><l-en>Chemical change</l-en></td><td><l-fr>Des liaisons se défont, d’autres se forment.</l-fr><l-en>Bonds come apart, others form.</l-en></td><td><l-fr>Des centaines ou des milliers de kilojoules par mole.</l-fr><l-en>Hundreds or thousands of kilojoules per mole.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Le changement nucléaire</l-fr><l-en>Nuclear change</l-en></td><td><l-fr>Des noyaux se cassent ou s’unissent.</l-fr><l-en>Nuclei split or join.</l-en></td><td><l-fr>Des milliards de kilojoules par mole.</l-fr><l-en>Billions of kilojoules per mole.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ddd2fb">4</button></td><td><l-fr>La masse qui manque</l-fr><l-en>The missing mass</l-en></td><td><l-fr>Les produits pèsent un peu moins que les réactifs.</l-fr><l-en>The products weigh a little less than the reactants.</l-en></td><td><l-fr>Un peu de masse donne énormément d’énergie.</l-fr><l-en>A little mass gives an enormous amount of energy.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ddd2fb">5</button></td><td><l-fr>Un gramme de chaque</l-fr><l-en>One gram of each</l-en></td><td><l-fr>2,3 kJ, 56 kJ et 77 millions de kilojoules.</l-fr><l-en>2.3 kJ, 56 kJ and 77 million kilojoules.</l-en></td><td><l-fr>Une petite masse d’uranium remplace des tonnes de gaz.</l-fr><l-en>A small mass of uranium replaces tonnes of gas.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffd9b8">6</button></td><td><l-fr>Absorber ou dégager</l-fr><l-en>Absorb or release</l-en></td><td><l-fr>Chaque changement a son contraire.</l-fr><l-en>Every change has its opposite.</l-en></td><td><l-fr>L’un absorbe exactement ce que l’autre dégage.</l-fr><l-en>One absorbs exactly what the other releases.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="tableau">
+  <h2><l-fr>Les trois changements côte à côte</l-fr><l-en>The three changes side by side</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th></th><th>Ce qui change</th><th>Ce qui ne change pas</th><th>Exemple</th><th>Énergie par mole</th></tr></thead><tbody><tr><th>Physique</th><td>la distance entre les molécules</td><td>les molécules</td><td>H<sub>2</sub>O(l) → H<sub>2</sub>O(g) à 100 °C</td><td>40,7 kJ absorbés</td></tr><tr><th>Chimique</th><td>les liaisons entre les atomes</td><td>les atomes</td><td>CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O</td><td>890 kJ dégagés</td></tr><tr><th>Nucléaire</th><td>les noyaux, donc les éléments</td><td>le nombre total de protons et de neutrons</td><td>uranium 235 + 1 neutron → baryum 141 + krypton 92 + 3 neutrons</td><td>environ 1,8 × 10<sup>10</sup> kJ dégagés</td></tr></tbody></table></div></div>
+  <div class="en"><div class="defile"><table><thead><tr><th></th><th>What changes</th><th>What does not change</th><th>Example</th><th>Energy per mole</th></tr></thead><tbody><tr><th>Physical</th><td>the distance between molecules</td><td>the molecules</td><td>H<sub>2</sub>O(l) → H<sub>2</sub>O(g) at 100 °C</td><td>40.7 kJ absorbed</td></tr><tr><th>Chemical</th><td>the bonds between atoms</td><td>the atoms</td><td>CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O</td><td>890 kJ released</td></tr><tr><th>Nuclear</th><td>the nuclei, so the elements</td><td>the total number of protons and neutrons</td><td>uranium-235 + 1 neutron → barium-141 + krypton-92 + 3 neutrons</td><td>about 1.8 × 10<sup>10</sup> kJ released</td></tr></tbody></table></div></div>
+</section>
+<section class="notes" id="emc">
+  <h2><l-fr>Calculer avec E = mc<sup>2</sup></l-fr><l-en>Calculating with E = mc<sup>2</sup></l-en></h2>
+  <div class="fr"><p>Quelle énergie correspond à une perte de 0,20 g?</p><ol><li>On change la masse en kilogrammes : 0,20 g = 2,0 × 10<sup>−4</sup> kg.</li><li>c = 3,00 × 10<sup>8</sup> m/s, donc c<sup>2</sup> = 9,00 × 10<sup>16</sup> m<sup>2</sup>/s<sup>2</sup>.</li><li>E = 2,0 × 10<sup>−4</sup> × 9,00 × 10<sup>16</sup> = 1,8 × 10<sup>13</sup> J, soit 1,8 × 10<sup>10</sup> kJ.</li></ol><p>Dans l’autre sens : 890 kJ font 8,9 × 10<sup>5</sup> J. On divise par c<sup>2</sup>, et on trouve 9,9 × 10<sup>−12</sup> kg. C’est un cent-millionième de gramme.</p></div>
+  <div class="en"><p>What energy corresponds to a loss of 0.20 g?</p><ol><li>Change the mass into kilograms: 0.20 g = 2.0 × 10<sup>−4</sup> kg.</li><li>c = 3.00 × 10<sup>8</sup> m/s, so c<sup>2</sup> = 9.00 × 10<sup>16</sup> m<sup>2</sup>/s<sup>2</sup>.</li><li>E = 2.0 × 10<sup>−4</sup> × 9.00 × 10<sup>16</sup> = 1.8 × 10<sup>13</sup> J, or 1.8 × 10<sup>10</sup> kJ.</li></ol><p>The other way: 890 kJ is 8.9 × 10<sup>5</sup> J. Divide by c<sup>2</sup> to find 9.9 × 10<sup>−12</sup> kg. That is one hundred-millionth of a gram.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Croire que bouillir casse les molécules d’eau.</b> Pour les casser, il faudrait bien plus d’énergie, et on obtiendrait du dihydrogène et du dioxygène.</li><li><b>Confondre « fusion » et « fusion ».</b> La glace qui fond, c’est la fusion d’un solide, un changement physique. L’union de deux noyaux, c’est la fusion nucléaire.</li><li><b>Comparer sans dire « par mole » ou « par gramme ».</b> Une mole d’uranium 235 pèse 235 g, une mole de méthane 16 g.</li><li><b>Dire qu’une réaction « crée » de l’énergie.</b> Elle change une énergie déjà là, dans les liaisons ou dans les noyaux.</li></ul></div>
+  <div class="en"><ul><li><b>Thinking that boiling breaks water molecules.</b> Breaking them would take far more energy, and would give hydrogen and oxygen gas.</li><li><b>Mixing up “heat of fusion” and nuclear fusion.</b> Ice melting is the fusion of a solid, a physical change. Joining two nuclei is nuclear fusion.</li><li><b>Comparing without saying “per mole” or “per gram”.</b> One mole of uranium-235 weighs 235 g, one mole of methane 16 g.</li><li><b>Saying that a reaction “creates” energy.</b> It changes energy that is already there, in the bonds or in the nuclei.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Pilote une réaction en chaîne</l-fr><l-en>1. Control a chain reaction</l-en></a></li><li><a href="#ex2"><l-fr>2. L’énergie d’une maison</l-fr><l-en>2. The energy of a house</l-en></a></li><li><a href="#ex3"><l-fr>3. Quel genre de changement?</l-fr><l-en>3. What kind of change?</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule et compare</l-fr><l-en>4. Calculate and compare</l-en></a></li><li><a href="#ex5"><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></a></li><li><a href="#ex6"><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Pilote une réaction en chaîne</l-fr><l-en>1. Control a chain reaction</l-en></h2>
+  <p><l-fr>Les barres absorbent des neutrons. Lance des neutrons, puis trouve la position des barres qui garde une puissance stable.</l-fr><l-en>The rods absorb neutrons. Send in some neutrons, then find the rod position that keeps the power steady.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. L’énergie d’une maison</l-fr><l-en>2. The energy of a house</l-en></h2>
+  <p><l-fr>Une maison utilise ici 25 kWh d’électricité par jour, soit 90 000 kJ. Combien de matière faut-il, si rien ne se perd?</l-fr><l-en>Here, a house uses 25 kWh of electricity per day, or 90,000 kJ. How much material does it take, if nothing is wasted?</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Quel genre de changement?</l-fr><l-en>3. What kind of change?</l-en></h2>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule et compare</l-fr><l-en>4. Calculate and compare</l-en></h2>
+  <p><l-fr>Eau : 40,7 kJ/mol pour bouillir, 18,02 g/mol. Méthane : 890 kJ/mol, 16,04 g/mol. c = 3,00 × 10<sup>8</sup> m/s.</l-fr><l-en>Water: 40.7 kJ/mol to boil, 18.02 g/mol. Methane: 890 kJ/mol, 16.04 g/mol. c = 3.00 × 10<sup>8</sup> m/s.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#candu"><l-fr>Le réacteur CANDU</l-fr><l-en>The CANDU reactor</l-en></a></li><li><a href="#fusion"><l-fr>Refaire le Soleil sur Terre</l-fr><l-en>Making a Sun on Earth</l-en></a></li><li><a href="#sueur"><l-fr>La sueur, un climatiseur</l-fr><l-en>Sweat, an air conditioner</l-en></a></li></ul>
+
+<section class="notes" id="candu">
+  <h2><l-fr>Le réacteur CANDU</l-fr><l-en>The CANDU reactor</l-en></h2>
+  <div class="fr"><p>En 2025, le nucléaire a fourni 46 % de l’électricité de l’Ontario. Ses réacteurs sont de type CANDU, conçus au Canada. Leur combustible est de l’uranium naturel, qui contient seulement 0,7 % d’uranium 235. Pour qu’une réaction en chaîne tienne avec si peu, il faut ralentir les neutrons sans les perdre. C’est le rôle de l’eau lourde, D<sub>2</sub>O, où chaque atome d’hydrogène a un neutron de plus. La chaleur de la fission change de l’eau en vapeur, et la vapeur fait tourner une turbine : un changement nucléaire, puis un changement physique.</p></div>
+  <div class="en"><p>In 2025, nuclear power supplied 46% of Ontario’s electricity. Its reactors are of the CANDU type, designed in Canada. Their fuel is natural uranium, which contains only 0.7% uranium-235. To keep a chain reaction going with so little, the neutrons must be slowed down without being lost. This is the job of heavy water, D<sub>2</sub>O, in which each hydrogen atom has one extra neutron. The heat of fission turns water into steam, and the steam spins a turbine: a nuclear change, then a physical change.</p></div>
+</section>
+<section class="notes" id="fusion">
+  <h2><l-fr>Refaire le Soleil sur Terre</l-fr><l-en>Making a Sun on Earth</l-en></h2>
+  <div class="fr"><p>Unir du deutérium et du tritium donne de l’hélium et un neutron, avec 1,7 milliard de kilojoules par mole. Mais les noyaux sont positifs et se repoussent. Pour qu’ils se touchent, il faut les chauffer à des millions de degrés, et aucun récipient n’y résiste. On retient donc ce gaz chaud avec des aimants, ou on le comprime avec des lasers. Aucune centrale à fusion ne vend encore d’électricité.</p></div>
+  <div class="en"><p>Joining deuterium and tritium gives helium and a neutron, with 1.7 billion kilojoules per mole. But nuclei are positive and repel each other. To make them touch, they must be heated to millions of degrees, and no container can survive that. So this hot gas is held with magnets, or squeezed with lasers. No fusion power plant sells electricity yet.</p></div>
+</section>
+<section class="notes" id="sueur">
+  <h2><l-fr>La sueur, un climatiseur</l-fr><l-en>Sweat, an air conditioner</l-en></h2>
+  <div class="fr"><p>Quand un gramme de sueur s’évapore, il prend environ 2,4 kJ à ta peau. Un litre évaporé pendant une partie de hockey enlève donc près de 2 400 kJ. Par temps humide, la sueur coule sans s’évaporer : elle ne refroidit presque plus.</p></div>
+  <div class="en"><p>When one gram of sweat evaporates, it takes about 2.4 kJ from your skin. One litre evaporated during a hockey game therefore removes close to 2,400 kJ. In humid weather, sweat drips off without evaporating: it hardly cools you at all.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/chemistry-2e/pages/21-4-transmutation-and-nuclear-energy">OpenStax, Chemistry 2e, 21.4 Transmutation and Nuclear Energy</a></li><li><a href="https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions">OpenStax, Chemistry 2e, 10.3 Phase Transitions</a></li><li><a href="https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy">OpenStax, Chemistry 2e, 5.3 Enthalpy</a></li><li><a href="https://www.oeb.ca/sites/default/files/2025-supply-mix-data-update.pdf">Commission de l’énergie de l’Ontario, 2025 Supply Mix Data</a></li><li><a href="https://energyeducation.ca/encyclopedia/CANDU">University of Calgary, Energy Education, CANDU</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH4U : D1.1, D2.8</l-fr><l-en>SCH4U curriculum (codes of the French document): D1.1, D2.8</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chemistry, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sch4u/energies.html" data-title="Trois échelles d’énergie | SCH4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Organique</a>
+<a data-to="index.html#D">Énergie et vitesse</a>
+</nav>
+<a class="lang" data-to="../en/sch4u/energies.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chimie, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+</template>
+</body>
+</html>
