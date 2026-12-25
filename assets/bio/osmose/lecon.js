@@ -19,7 +19,7 @@ const LECON = {
     { id: 1, titre: ['La diffusion', 'Diffusion'], tag: ['diffusion', 'diffusion'], phrases: [
       ['Les molécules bougent sans arrêt, au {hasard}hasard.', 'Molecules never stop moving, at {hasard}random.'],
       ['Ici, il y en a beaucoup à gauche et peu à droite : c’est un [w:{grad}gradient de concentration].', 'Here, there are many on the left and few on the right: this is a [w:{grad}concentration gradient].'],
-      ['Il en passe donc plus vers la droite. C’est la [w:{diff}diffusion].', 'So more of them move to the right. This is [w:{diff}diffusion].'],
+      ['Il en passe donc davantage vers la droite. C’est la [w:{diff}diffusion].', 'So more of them move to the right. This is [w:{diff}diffusion].'],
       ['Quand il y en a {autant}autant partout, elles bougent encore, mais autant dans les {deux}deux sens : c’est l’[w:équilibre dynamique].', 'When there are as {autant}many everywhere, they still move, but equally in {deux}both directions: this is [w:dynamic equilibrium].']
     ],
       ligne: [['Les molécules vont du plus concentré vers le moins concentré.', 'Molecules go from more concentrated to less concentrated.'], ['Aucune énergie de la cellule n’est nécessaire.', 'No energy from the cell is needed.']],

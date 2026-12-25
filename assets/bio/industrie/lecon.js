@@ -3,7 +3,7 @@ const LECON = {
   titre: ['Les enzymes dans l’industrie', 'Enzymes in industry'], court: ['Enzymes dans l’industrie', 'Enzymes in industry'],
   intro: ['Fromage, pain, jus clair, lait sans lactose, médicament contre les caillots : suis l’enzyme qui fait le travail dans chacun.', 'Cheese, bread, clear juice, lactose-free milk, a medicine against clots: follow the enzyme that does the work in each one.'],
   codes: 'B3.1, B1.4, B2.5',
-  vignette: [4, 1, 'coupe'],
+  vignette: [4, 2, 'reste'],
   couleurs: { e: '#12794a', s: '#1f55e0', p: '#c9187a' },
   blocs: [
     [['Les aliments', 'Food'], '#ffe08a', [1, 2, 3, 4]],

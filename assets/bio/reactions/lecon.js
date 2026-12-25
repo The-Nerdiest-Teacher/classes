@@ -119,5 +119,6 @@ const LECON = {
     ['OpenStax, Biology 2e, 2.2 Water', 'https://openstax.org/books/biology-2e/pages/2-2-water'],
     ['OpenStax, Biology 2e, 3.1 Synthesis of Biological Macromolecules', 'https://openstax.org/books/biology-2e/pages/3-1-synthesis-of-biological-macromolecules'],
     ['OpenStax, Biology 2e, 7.1 Energy in Living Systems', 'https://openstax.org/books/biology-2e/pages/7-1-energy-in-living-systems']
-  ]
+  ],
+  dire: { fr: { 'pancréas': 'pancréasse' } }
 };

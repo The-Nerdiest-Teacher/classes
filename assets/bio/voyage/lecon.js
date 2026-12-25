@@ -3,7 +3,7 @@ const LECON = {
   titre: ['Le voyage d’une protéine', 'A protein’s journey'], court: ['Voyage d’une protéine', 'A protein’s journey'],
   intro: ['Une protéine naît sur un ribosome et finit hors de la cellule. Suis-la d’un organite à l’autre et découvre le travail de chacun.', 'A protein is made on a ribosome and ends up outside the cell. Follow it from one organelle to the next and see what each one does.'],
   codes: 'B1.2, B2.5, B3.2',
-  vignette: [3, 1, 'fus'],
+  vignette: [0, 2, 'sortie'],
   couleurs: { e: '#1f55e0', s: '#c65a00', p: '#c9187a' },
   blocs: [
     [['Fabriquer', 'Make'], '#ffe08a', [1, 2]],
@@ -142,5 +142,5 @@ const LECON = {
     ['Prix Nobel 1974, communiqué de presse', 'https://nobelprize.org/prizes/medicine/1974/press-release'],
     ['Prix Nobel 2013, communiqué de presse', 'https://www.nobelprize.org/prizes/medicine/2013/press-release/']
   ],
-  dire: { fr: { 'lipide': 'lippide', 'lipides': 'lippides', 'James': 'djémz', 'Jamieson': 'djémissone' }, en: { 'Palade': 'pallahdee' } }
+  dire: { fr: { 'pancréas': 'pancréasse', 'Golgi': 'golgui', 'lipide': 'lippide', 'lipides': 'lippides', 'James': 'djémz', 'Jamieson': 'djémissone' }, en: { 'Palade': 'pallahdee' } }
 };

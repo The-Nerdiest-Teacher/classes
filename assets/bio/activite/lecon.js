@@ -125,5 +125,5 @@ const LECON = {
   sources: [
     ['OpenStax, Biology 2e, 6.5 Enzymes', 'https://openstax.org/books/biology-2e/pages/6-5-enzymes']
   ],
-  dire: { fr: { 'pH': 'pé-hache' }, en: { 'pH': 'P H' } }
+  dire: { fr: { 'peroxyde': 'péroxyde', 'pH': 'pé-hache' }, en: { 'pH': 'P H' } }
 };
