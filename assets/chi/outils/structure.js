@@ -68,11 +68,11 @@ const St = {
   e(x, y, al = 1, r = .17) { D.ball('E', x, y, r, al, '−', { ts: 1.7 }); },
 
   /* ================= orbitals in space =================
-     Each one is made of lobes: [direction, length, sign]. Sizes in units for z = 1 */
+     Each one is made of lobes: [direction, length, sign]. Sizes in units for z = 1. The axis z goes up, x to the right, y away from the reader */
   LOBES: (() => { const a = .7071, b = .5774; return {
-    s: [], px: [[[1, 0, 0], 1, 1], [[-1, 0, 0], 1, -1]], py: [[[0, 1, 0], 1, 1], [[0, -1, 0], 1, -1]], pz: [[[0, 0, 1], 1, 1], [[0, 0, -1], 1, -1]],
-    dxy: [[[a, a, 0], 1, 1], [[-a, -a, 0], 1, 1], [[a, -a, 0], 1, -1], [[-a, a, 0], 1, -1]], dxz: [[[a, 0, a], 1, 1], [[-a, 0, -a], 1, 1], [[a, 0, -a], 1, -1], [[-a, 0, a], 1, -1]], dyz: [[[0, a, a], 1, 1], [[0, -a, -a], 1, 1], [[0, a, -a], 1, -1], [[0, -a, a], 1, -1]],
-    dx2: [[[1, 0, 0], 1, 1], [[-1, 0, 0], 1, 1], [[0, 1, 0], 1, -1], [[0, -1, 0], 1, -1]], dz2: [[[0, 1, 0], 1.1, 1], [[0, -1, 0], 1.1, 1]],
+    s: [], px: [[[1, 0, 0], 1, 1], [[-1, 0, 0], 1, -1]], pz: [[[0, 1, 0], 1, 1], [[0, -1, 0], 1, -1]], py: [[[0, 0, -1], 1, 1], [[0, 0, 1], 1, -1]],
+    dxz: [[[a, a, 0], 1, 1], [[-a, -a, 0], 1, 1], [[a, -a, 0], 1, -1], [[-a, a, 0], 1, -1]], dxy: [[[a, 0, -a], 1, 1], [[-a, 0, a], 1, 1], [[a, 0, a], 1, -1], [[-a, 0, -a], 1, -1]], dyz: [[[0, a, -a], 1, 1], [[0, -a, a], 1, 1], [[0, a, a], 1, -1], [[0, -a, -a], 1, -1]],
+    dx2: [[[1, 0, 0], 1, 1], [[-1, 0, 0], 1, 1], [[0, 0, 1], 1, -1], [[0, 0, -1], 1, -1]], dz2: [[[0, 1, 0], 1.1, 1], [[0, -1, 0], 1.1, 1]],
     f: [[b, b, b, 1], [-b, -b, b, 1], [b, -b, -b, 1], [-b, b, -b, 1], [-b, -b, -b, -1], [b, b, -b, -1], [-b, b, b, -1], [b, -b, b, -1]].map(q => [q.slice(0, 3), 1, q[3]]),
     sp3: [[0, 1, 0], [.943, -.333, 0], [-.4715, -.333, .8165], [-.4715, -.333, -.8165]].map(v => [v, 1, 1]), sp2: [[0, 1, 0], [.866, -.5, 0], [-.866, -.5, 0]].map(v => [v, 1, 1]), sp: [[[1, 0, 0], 1, 1], [[-1, 0, 0], 1, 1]] }; })(),
   tourner([a, b, c], o = {}) { const cy = Math.cos(o.ry || 0), sy = Math.sin(o.ry || 0), cx = Math.cos(o.rx || 0), sx = Math.sin(o.rx || 0), cz = Math.cos(o.rz || 0), sz = Math.sin(o.rz || 0), X = a * cy + c * sy, Z = -a * sy + c * cy, Y = b * cx - Z * sx; return [X * cz - Y * sz, X * sz + Y * cz, b * sx + Z * cx]; },   // the same turn as Ch.mol3
@@ -81,7 +81,7 @@ const St = {
   /* St.orbitale('dxy', x, y, 2, { ry, rx, al, c: [plus, minus], axes: 1, quel: i => opacity of a lobe }) */
   orbitale(n, x, y, z = 1, o = {}) {
     const al = o.al ?? 1; if (al < .01) return; const C = o.c || ['#4a7df0', '#f0932b'], op = al * (o.op ?? .82), T = v => this.tourner(v, o);
-    const axe = arriere => { if (!o.axes) return; for (const [v, s] of [[[1, 0, 0], 'x'], [[0, 1, 0], 'y'], [[0, 0, 1], 'z']]) for (const k of [1, -1]) { const q = T(v).map(a => a * k); if ((q[2] < 0) !== arriere) continue; const l = z * 1.45; D.ligne([[x, y], [x + q[0] * l, y + q[1] * l]], '#7683a0', .045, al * o.axes * .85); if (k > 0) D.big(s, x + q[0] * (l + .3), y + q[1] * (l + .3), .40, al * o.axes * (Math.hypot(q[0], q[1]) > .25 ? 1 : 0), { c: '#5d6883', note: false }); } };
+    const axe = arriere => { if (!o.axes) return; for (const [v, s] of [[[1, 0, 0], 'x'], [[0, 1, 0], 'z'], [[0, 0, -1], 'y']]) for (const k of [1, -1]) { const q = T(v).map(a => a * k); if ((q[2] < 0) !== arriere) continue; const l = z * 1.45; D.ligne([[x, y], [x + q[0] * l, y + q[1] * l]], '#7683a0', .045, al * o.axes * .85); if (k > 0) D.big(s, x + q[0] * (l + .3), y + q[1] * (l + .3), .40, al * o.axes * (Math.hypot(q[0], q[1]) > .25 ? 1 : 0), { c: '#5d6883', note: false }); } };
     axe(true);
     if (n === 's') { const r = z * (o.rs || .72), g = D.g; g.globalAlpha = op; const q = g.createRadialGradient(D.X(x - r * .35), D.Y(y + r * .4), 0, D.X(x), D.Y(y), r * D.u); q.addColorStop(0, clair(C[0], .72)); q.addColorStop(.5, clair(C[0], .12)); q.addColorStop(1, sombre(C[0], .22)); g.fillStyle = q; g.beginPath(); g.arc(D.X(x), D.Y(y), r * D.u, 0, 7); g.fill(); g.globalAlpha = 1; axe(false); return; }
     const Q = this.LOBES[n].map(([v, l, s], i) => [T(v), l, s, i]).sort((a, b) => a[0][2] - b[0][2]), w = o.w || { p: .42, d: .33, f: .25 }[n[0]] || .36, anneau = avant => { if (n !== 'dz2') return; const N = 26, R = .52 * z; for (let i = 0; i < N; i++) { const a = i / N * 2 * Math.PI, q = T([Math.cos(a), 0, Math.sin(a)]); if ((q[2] >= 0) !== avant) continue; D.ball(C[1], x + q[0] * R, y + q[1] * R, .15 * z, op, ''); } };
@@ -107,7 +107,7 @@ const St = {
   /* a wave that travels: from (x0, y0) to (x1, y1), length of one wave lo, height h. It moves with t */
   onde(x0, y0, x1, y1, lo, h, t, c, al = 1, w = .09) { if (al < .01) return; const l = Math.hypot(x1 - x0, y1 - y0) || 1, dx = (x1 - x0) / l, dy = (y1 - y0) / l, n = Math.ceil(l / lo * 16); D.ligne(Array.from({ length: n + 1 }, (_, i) => { const s = l * i / n, k = h * Math.sin((s / lo - t) * 6.2832) * Math.min(1, s / .4, (l - s) / .4); return [x0 + dx * s - dy * k, y0 + dy * s + dx * k]; }), c, w, al); },
   /* a photon: a short packet of waves going along a. (x, y) = its middle, lo = wavelength in units */
-  photon(x, y, a, c, al = 1, o = {}) { if (al < .01) return; const l = o.l || 1.7, lo = o.lo || .42, h = o.h || .24; const Q = Array.from({ length: 61 }, (_, i) => { const s = (i / 60 - .5) * l, k = h * Math.cos(Math.PI * s / l) ** 2 * Math.sin(s / lo * 6.2832); return [x + Math.cos(a) * s - Math.sin(a) * k, y + Math.sin(a) * s + Math.cos(a) * k]; }); D.ligne(Q, '#ffffff', .19, al * .8); D.ligne(Q, c, .09, al); const e = [x + Math.cos(a) * (l / 2 + .12), y + Math.sin(a) * (l / 2 + .12)]; D.ligne([Q[60], e], c, .09, al, { fleche: 1, tete: .34 }); },
+  photon(x, y, a, c, al = 1, o = {}) { if (al < .01) return; const l = o.l || 1.7, lo = o.lo || .42, h = o.h || .24, n = Math.max(60, Math.ceil(l / lo * 18)), Q = Array.from({ length: n + 1 }, (_, i) => { const s = (i / n - .5) * l, k = h * Math.cos(Math.PI * s / l) ** 2 * Math.sin(s / lo * 6.2832); return [x + Math.cos(a) * s - Math.sin(a) * k, y + Math.sin(a) * s + Math.cos(a) * k]; }); D.ligne(Q, '#ffffff', .19, al * .8); D.ligne(Q, c, .09, al); const e = [x + Math.cos(a) * (l / 2 + .12), y + Math.sin(a) * (l / 2 + .12)]; D.ligne([Q[n], e], c, .09, al, { fleche: 1, tete: .34 }); },
 
   /* ================= Lewis structures =================
      A shape: { a: [[symbol, x, y, [angles of the free pairs in degrees], charge], ...], b: [[0, 1, 2], ...] }. Ready ones in LEWIS.
