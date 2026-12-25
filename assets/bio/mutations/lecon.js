@@ -3,7 +3,7 @@ const LECON = {
   volet: 'E', rang: 40, outils: 'genetique',
   titre: ['Les mutations', 'Mutations'], court: ['Les mutations', 'Mutations'],
   intro: ['Changer une seule lettre de l’ADN peut ne rien faire, ou tout changer. Tout dépend de la lettre, et de l’endroit.', 'Changing a single letter of DNA can do nothing, or change everything. It all depends on the letter, and on the place.'],
-  codes: 'E1.4, E2.1, E2.4', vignette: [2, 2, 'decale'],
+  codes: 'E1.4, E2.1, E2.4', vignette: [0, 1, 'changement'],
   couleurs: { a: '#1f55e0', p: '#c2571a', r: '#c22b1c', v: '#12733f' },
   blocs: [ [['Une lettre', 'One letter'], '#cfe0ff', [1, 2]], [['Les causes', 'The causes'], '#ffe08a', [3]], [['Les effets', 'The effects'], '#ffd0ca', [4, 5, 6]] ],
   scenes: [

@@ -115,11 +115,11 @@
 .volets{margin-top:36px;border-top:2px solid var(--ink)}
 .volets ul{list-style:none;margin:0;padding:0}
 .volets li{margin:0;display:flex;align-items:baseline;gap:16px;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 0}
-.volets a{color:inherit;font-size:19px;font-weight:700;text-decoration:none}
-.volets a::before{content:"";display:inline-block;width:12px;height:12px;margin-right:12px;background:var(--spot)}
+.volets a{position:relative;padding-left:24px;color:inherit;font-size:19px;font-weight:700;text-decoration:none}
+.volets a::before{content:"";position:absolute;left:0;top:.36em;width:12px;height:12px;background:var(--spot)}
 .volets a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
 .volets span{color:var(--soft);white-space:nowrap}
-.strand{margin-top:72px;padding-top:20px;border-top:4px solid var(--spot);scroll-margin-top:72px}
+.strand{margin-top:72px;padding-top:20px;border-top:4px solid var(--spot);scroll-margin-top:0}
 .strand>h2{margin:0;font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
 .strand>p{margin:8px 0 0;max-width:40em}
 .lessons{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
@@ -135,6 +135,8 @@
 
 /* 6 small screens ------------------------------------------------------------ */
 
+/* the six links of the header still fit on a small tablet */
+@media(min-width:901px) and (max-width:1000px){.bar nav{gap:16px}}
 @media(max-width:900px){.lessons{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}}
 @media(max-width:640px){
   .bio .title{padding-top:24px}
@@ -142,7 +144,13 @@
   .bio .notes h2{font-size:24px}
   .onglets{gap:4px 22px;font-size:17px}
   .bio .buts li{flex-wrap:wrap}
-  .lessons{grid-template-columns:minmax(0,1fr);gap:32px}
+  /* sixty lessons on a phone: one short row for each, with the picture on the left */
+  .lessons{grid-template-columns:minmax(0,1fr);gap:0;margin-top:20px;border-top:1px solid var(--line)}
+  .lessons li{border-bottom:1px solid var(--line)}
+  .lessons a{display:grid;grid-template-columns:116px minmax(0,1fr);gap:0 14px;align-items:center;padding:12px 0}
+  .lessons h3{margin:0;font-size:18px}
+  .lessons li>p{display:none}
+  .strand{margin-top:56px}
   .volets a{font-size:18px}
 }
 @media(max-width:340px){

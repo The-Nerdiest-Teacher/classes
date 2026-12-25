@@ -3,7 +3,7 @@ const LECON = {
   volet: 'C', rang: 30, outils: 'metabolisme',
   titre: ['Le cycle de Krebs', 'The Krebs cycle'], court: ['Krebs', 'Krebs'],
   intro: ['Suis les carbones du glucose dans la mitochondrie, jusqu’au CO₂ que tu expires.', 'Follow the carbons of glucose inside the mitochondrion, all the way to the CO₂ you breathe out.'],
-  codes: 'C1.1, C1.4, C2.3', vignette: [3, 3, 'entrer'],
+  codes: 'C1.1, C1.4, C2.3', vignette: [2, 3, 'cit'],
   couleurs: { n: '#c86400', c: '#6b2fd0', a: '#1f55e0', e: '#0f7a46' },
   blocs: [ [['Entrer', 'Get in'], '#ffd35c', [1, 2]], [['Récolter les électrons', 'Harvest the electrons'], '#a9e2bd', [3, 4, 5]], [['Faire le compte', 'Add it up'], '#c6d4ff', [6, 7]] ],
   scenes: [

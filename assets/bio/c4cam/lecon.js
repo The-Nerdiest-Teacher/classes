@@ -3,7 +3,7 @@ const LECON = {
   volet: 'C', rang: 90, outils: 'metabolisme',
   titre: ['Les plantes des pays chauds', 'Plants of hot places'], court: ['Plantes C₄ et CAM', 'C₄ and CAM plants'],
   intro: ['Quand il fait chaud et sec, la photosynthèse se dérègle. Le maïs et le cactus ont chacun leur façon de s’en sortir.', 'When it is hot and dry, photosynthesis goes wrong. Corn and cactus each have their own way around it.'],
-  codes: 'C1.2, C1.3, C3.2', vignette: [5, 0, 'cactus'],
+  codes: 'C1.2, C1.3, C3.2', vignette: [5, 1, 'ouvrent'],
   couleurs: { n: '#b85c00', o: '#c22b1c', v: '#12733f', p: '#0a6d7a' },
   blocs: [ [['Le problème', 'The problem'], '#ffd0ca', [1, 2]], [['Le maïs', 'Corn'], '#ffe08a', [3, 4]], [['Le cactus', 'Cactus'], '#c9efd9', [5, 6]] ],
   scenes: [
