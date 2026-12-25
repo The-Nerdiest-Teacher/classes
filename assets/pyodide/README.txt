@@ -10,4 +10,4 @@ Python itself is under the Python Software Foundation License.
 
 To update: replace the five Pyodide files in this folder with the same five from
 a newer release, and change the version in the PYODIDE address near the top of
-site.js.
+python.js.
