@@ -68,4 +68,9 @@ for (const c of document.querySelectorAll(".course")) {
   link.append(last);
   link.hidden = false;
 }
+
+/* A table or a program wider than the screen can be scrolled with the keyboard too. After python.js has built its boxes. */
+addEventListener("load", () => {
+  for (const e of document.querySelectorAll(".scroll, main pre, .code")) if (e.scrollWidth > e.clientWidth) e.tabIndex = 0;
+});
 }
