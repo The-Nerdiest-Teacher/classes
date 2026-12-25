@@ -68,4 +68,22 @@ Object.assign(OUTILS, {
   },
   /* a chromosome lying flat, made of named pieces: q = [[name, colour, place along x, height, how visible, turned 0 to 1], ...]. w = width of a piece */
   morceaux(q, x, y, w, h, al = 1) { for (const [n, c, u, v = 0, k = 1, r = 0] of q) { if (k * al < .01) continue; const X = x + u, Y = y + v; this.tourne(X, Y, r * Math.PI, () => { this.plaque(X, Y - .05, w * .97, h, sombre(c, .25), al * k, h * .28); this.plaque(X, Y + .03, w * .95, h * .92, c, al * k, h * .26); this.plaque(X, Y + h * .26, w * .74, h * .16, clair(c, .5), al * k * .8, h * .08); }); this.big(n, X, Y - h * .02, h * .52, al * k, { w: 800, c: '#fff', note: false }); } },
+  /* a stretch of DNA with coloured pieces: q = [[x0, x1, colour, letter, how visible, glow], ...]. o.x0, o.x1 = ends of the DNA, o.h = height of the pieces */
+  bande(q, y, al = 1, o = {}) {
+    if (al < .01) return; const h = o.h || .95, X0 = o.x0 ?? q[0][0] - .6, X1 = o.x1 ?? q[q.length - 1][1] + .6; this.helice(X0, X1, y, { r: h * .36, pas: h * 2.1, al, w: h * .13 });
+    for (const [a, b, c, l, k = 1, v = 0] of q) { if (k * al < .01) continue; const x = (a + b) / 2, w = b - a; if (v > .01) this.pic('halo', x, y, Math.max(w * 1.5, 3), al * v); this.plaque(x, y - h * .07, w, h, sombre(c, .28), al * k, h * .22); this.plaque(x, y, w, h * .94, c, al * k, h * .2); this.plaque(x, y + h * .28, w - h * .3, h * .13, '#fff', al * k * .35, h * .06); if (v > .01) this.cadreDe(x, y, w + .2, h + .2, al * v, GOLD); if (l) this.big(l, x, y - h * .04, h * .56, al * k, { w: 800, c: '#fff', note: false }); }
+  },
+  /* messenger RNA that hangs from a polymerase: from its free end (x0,y0) to (x1,y1) */
+  arnm(x0, y0, x1, y1, al = 1, o = {}) { if (al < .01) return; const l = Math.hypot(x1 - x0, y1 - y0), n = Math.max(8, Math.round(l * 6)), P = []; for (let i = 0; i <= n; i++) { const u = i / n, m = ez(cl((u - .55) / .45)); P.push([x0 + (x1 - x0) * u, y0 + (y1 - y0) * m + (o.a ?? .16) * Math.sin(u * l * 2.6 + (o.t || 0)) * (1 - m)]); } this.tube(P, o.w || .17, o.c || ARN, al); },
+  /* the lac repressor (repr) and its other shape with a sugar in it (repr2). forme = 0 to 1. Needs repr, repr2, lac from proteines/ */
+  represseur(x, y, z = 1, al = 1, forme = 0, allo = 0, rot = 0) { if (al < .01) return; this.tourne(x, y, rot, () => { this.pic('repr', x, y, 2 * z, al * (1 - forme)); this.pic('repr2', x, y + .1 * z, 3 * z, al * forme); this.pic('lac', x, y + (.70 + .22 * forme) * z, 1.15 * z, al * allo); }); },
+  /* CAP with its two places for cAMP */
+  cap_(x, y, z = 1, al = 1, n = 0) { if (al < .01) return; this.forme('cap', x, y, z * .75, al); for (const s of [-1, 1]) this.ball('#e9a21c', x + s * .42 * z, y + .40 * z, .24 * z, al * n); },
+  /* a small lac operon, about 14 z wide. e.rep = repressor on the operator (1) or off with its sugar (0; e.allo = 0: without sugar; e.bas = close to the DNA), e.cap = CAP on the DNA, e.pol = [place 0 to 1, ...] polymerases, 0 = waiting on the promoter */
+  petitLac(x, y, z = 1, al = 1, e = {}) {
+    if (al < .01) return; const X = u => x + u * z, w = 2.6 * z, pol = u => { const a = X(L(-3.0, 6.0, u)); this.pic('arnpol', a, y, w, al * (1 - seg(u, .93, 1))); return a; }; (e.pol || []).forEach(pol);
+    this.bande([[X(-6.6), X(-4.9), '#7f93ad', '', 1], [X(-4.6), X(-1.9), '#2f9e6b', 'P'], [X(-1.7), X(-.3), '#d99a14', 'O'], [X(-.1), X(6.6), '#3f78d8', 'Z  Y  A']], y, al, { h: 1.0 * z, x0: X(-7.2), x1: X(7.2) });
+    for (const u of e.pol || []) if (u > .12) { const a = X(L(-3.0, 6.0, u)); this.arnm(X(-1.6), y - 1.75 * z, a, y - .55 * z, al * (1 - seg(u, .93, 1)), { w: .20 * z, a: .14 * z }); }
+    if (e.cap > .01) this.cap_(X(-5.75), y + .78 * z, 1.05 * z, al * e.cap, 1); if (e.rep != null) { const r = 1 - e.rep, q = e.bas ? .72 : 1, m = e.allo ?? 1; this.represseur(X(-1.0) - r * .4 * z, y + (.62 + r * (e.bas ? .85 : 1.4)) * z, .95 * z * L(1, q, r), al, seg(r, .2, .7) * m, seg(r, 0, .3) * m, r * .15); }
+  },
 });
