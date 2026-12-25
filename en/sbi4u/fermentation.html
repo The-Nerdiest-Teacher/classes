@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fermentation | SBI4U</title>
+<meta name="description" content="What does a cell do when oxygen runs out? Lactate in your muscles, alcohol and CO₂ in yeast.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<meta property="og:title" content="Fermentation | SBI4U">
+<meta property="og:description" content="What does a cell do when oxygen runs out? Lactate in your muscles, alcohol and CO₂ in yeast.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sbi4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/bio/fermentation/lecon.js" defer></script>
+<script src="../../assets/bio/fermentation/voix.js" defer></script>
+<script src="../../assets/bio/outils/metabolisme.js" defer></script>
+<script src="../../assets/bio/fermentation/film.js" defer></script>
+<script src="../../assets/bio/fermentation/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sbi4u" data-lesson="fermentation" data-world="voletC">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Biochemistry</a>
+<a href="index.html#C">Metabolic processes</a>
+<a href="index.html#D">Homeostasis</a>
+<a href="index.html#E">Molecular genetics</a>
+</nav>
+<a class="lang" href="../../sbi4u/fermentation.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Processus métaboliques</l-fr><l-en>Metabolic processes</l-en></a></p>
+<h1><l-fr>La fermentation</l-fr><l-en>Fermentation</l-en></h1>
+<p class="intro"><l-fr>Que fait une cellule quand l’oxygène manque? Du lactate dans tes muscles, de l’alcool et du CO<sub>2</sub> dans la levure.</l-fr><l-en>What does a cell do when oxygen runs out? Lactate in your muscles, alcohol and CO<sub>2</sub> in yeast.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : La fermentation" data-en="Animated lesson: Fermentation">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">La fermentation</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="La fermentation"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#tableau"><l-fr>Les trois chemins du pyruvate</l-fr><l-en>The three paths of pyruvate</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer pourquoi une cellule sans oxygène doit refaire du NAD<sup>+</sup>;</l-fr><l-en>explain why a cell without oxygen must remake NAD<sup>+</sup>;</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>comparer la fermentation lactique et la fermentation alcoolique;</l-fr><l-en>compare lactic acid and alcoholic fermentation;</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>comparer le nombre d’ATP avec et sans oxygène, et dire où reste l’énergie;</l-fr><l-en>compare the number of ATP with and without oxygen, and say where the energy stays;</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>donner des exemples de fermentation utiles aux humains.</l-fr><l-en>give examples of fermentation that are useful to humans.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffd35c">1</button></td><td><l-fr>Le NAD<sup>+</sup> va manquer</l-fr><l-en>NAD<sup>+</sup> is running out</l-en></td><td><l-fr>Sans O<sub>2</sub>, le NADH ne peut plus donner ses électrons à la mitochondrie.</l-fr><l-en>Without O<sub>2</sub>, NADH can no longer give its electrons to the mitochondrion.</l-en></td><td><l-fr>Sans NAD<sup>+</sup>, la glycolyse s’arrête et il n’y a plus d’ATP.</l-fr><l-en>Without NAD<sup>+</sup>, glycolysis stops and there is no more ATP.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffb6d5">2</button></td><td><l-fr>La fermentation lactique</l-fr><l-en>Lactic acid fermentation</l-en></td><td><l-fr>Le pyruvate prend les électrons du NADH et devient du lactate.</l-fr><l-en>Pyruvate takes the electrons of NADH and becomes lactate.</l-en></td><td><l-fr>Le NAD<sup>+</sup> est refait. Aucun carbone n’est perdu.</l-fr><l-en>NAD<sup>+</sup> is remade. No carbon is lost.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffb6d5">3</button></td><td><l-fr>La fermentation alcoolique</l-fr><l-en>Alcoholic fermentation</l-en></td><td><l-fr>Le pyruvate perd un CO<sub>2</sub>, puis reçoit les électrons du NADH.</l-fr><l-en>Pyruvate loses one CO<sub>2</sub>, then receives the electrons of NADH.</l-en></td><td><l-fr>Éthanol, CO<sub>2</sub> et NAD<sup>+</sup> refait.</l-fr><l-en>Ethanol, CO<sub>2</sub>, and NAD<sup>+</sup> remade.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#c6d4ff">4</button></td><td><l-fr>2 ATP contre 32</l-fr><l-en>2 ATP against 32</l-en></td><td><l-fr>Le glucose n’est pas dégradé jusqu’au bout.</l-fr><l-en>Glucose is not broken down all the way.</l-en></td><td><l-fr>2 ATP au lieu d’environ 32. Le reste de l’énergie est dans les produits.</l-fr><l-en>2 ATP instead of about 32. The rest of the energy is in the products.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#c6d4ff">5</button></td><td><l-fr>Que devient le lactate?</l-fr><l-en>What happens to lactate?</l-en></td><td><l-fr>Le sang emporte le lactate vers le cœur et le foie.</l-fr><l-en>Blood carries lactate to the heart and the liver.</l-en></td><td><l-fr>Il sert de carburant ou redevient du glucose.</l-fr><l-en>It is used as fuel or becomes glucose again.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c6d4ff">6</button></td><td><l-fr>Des microbes au travail</l-fr><l-en>Microbes at work</l-en></td><td><l-fr>On enferme des microbes sans oxygène, avec de la nourriture.</l-fr><l-en>Microbes are shut in without oxygen, with food.</l-en></td><td><l-fr>Aliments, éthanol et biogaz.</l-fr><l-en>Food, ethanol and biogas.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="tableau">
+  <h2><l-fr>Les trois chemins du pyruvate</l-fr><l-en>The three paths of pyruvate</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th></th><th>Respiration aérobie</th><th>Fermentation lactique</th><th>Fermentation alcoolique</th></tr></thead><tbody><tr><td>Oxygène</td><td>nécessaire</td><td>non</td><td>non</td></tr><tr><td>Où?</td><td>cytosol et mitochondrie</td><td>cytosol</td><td>cytosol</td></tr><tr><td>Qui prend les électrons du NADH?</td><td>l’O<sub>2</sub>, au bout de la chaîne</td><td>le pyruvate</td><td>l’acétaldéhyde</td></tr><tr><td>Produits</td><td>6 CO<sub>2</sub> et 6 H<sub>2</sub>O</td><td>2 lactates</td><td>2 éthanols et 2 CO<sub>2</sub></td></tr><tr><td>ATP par glucose</td><td>environ 32</td><td>2</td><td>2</td></tr></tbody></table></div><p>Attention : « anaérobie » ne veut pas toujours dire fermentation. Certaines bactéries ont une vraie chaîne de transport, qui se termine par un nitrate ou un sulfate au lieu de l’O<sub>2</sub>. On parle alors de respiration anaérobie.</p></div>
+  <div class="en"><div class="defile"><table><thead><tr><th></th><th>Aerobic respiration</th><th>Lactic acid fermentation</th><th>Alcoholic fermentation</th></tr></thead><tbody><tr><td>Oxygen</td><td>needed</td><td>no</td><td>no</td></tr><tr><td>Where?</td><td>cytosol and mitochondrion</td><td>cytosol</td><td>cytosol</td></tr><tr><td>What takes the electrons of NADH?</td><td>O<sub>2</sub>, at the end of the chain</td><td>pyruvate</td><td>acetaldehyde</td></tr><tr><td>Products</td><td>6 CO<sub>2</sub> and 6 H<sub>2</sub>O</td><td>2 lactate</td><td>2 ethanol and 2 CO<sub>2</sub></td></tr><tr><td>ATP per glucose</td><td>about 32</td><td>2</td><td>2</td></tr></tbody></table></div><p>Careful: “anaerobic” does not always mean fermentation. Some bacteria have a real transport chain that ends with nitrate or sulfate instead of O<sub>2</sub>. That is called anaerobic respiration.</p></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Lactique, alcoolique ou les deux?</l-fr><l-en>1. Lactic, alcoholic or both?</l-en></a></li><li><a href="#ex2"><l-fr>2. La fermentation alcoolique en ordre</l-fr><l-en>2. Alcoholic fermentation in order</l-en></a></li><li><a href="#ex3"><l-fr>3. Fais lever la pâte</l-fr><l-en>3. Make the dough rise</l-en></a></li><li><a href="#ex4"><l-fr>4. Explique avec tes mots</l-fr><l-en>4. Explain in your own words</l-en></a></li><li><a href="#ex5"><l-fr>5. Les mots de la leçon</l-fr><l-en>5. The words of the lesson</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Lactique, alcoolique ou les deux?</l-fr><l-en>1. Lactic, alcoholic or both?</l-en></h2>
+  <div class="trier" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. La fermentation alcoolique en ordre</l-fr><l-en>2. Alcoholic fermentation in order</l-en></h2>
+  <div class="ordre" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Fais lever la pâte</l-fr><l-en>3. Make the dough rise</l-en></h2>
+  <p><l-fr>Change la température et le sucre, puis regarde combien de CO<sub>2</sub> la levure produit en une heure. Cherche la meilleure température, et ce qui arrive quand il fait trop chaud.</l-fr><l-en>Change the temperature and the sugar, then see how much CO<sub>2</sub> the yeast makes in one hour. Look for the best temperature, and for what happens when it is too hot.</l-en></p>
+  <div class="perso" data-exercice="2"><canvas style="aspect-ratio:2.2"></canvas><div class="reglages"></div><p class="effet" role="status"></p></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Explique avec tes mots</l-fr><l-en>4. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Les mots de la leçon</l-fr><l-en>5. The words of the lesson</l-en></h2>
+  <div class="cartes" data-exercice="4"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<section class="notes" id="cancer">
+  <h2><l-fr>Les cellules cancéreuses et le sucre</l-fr><l-en>Cancer cells and sugar</l-en></h2>
+  <div class="fr"><p>Beaucoup de cellules cancéreuses font de la fermentation lactique même quand elles ont assez d’oxygène. On appelle cela l’effet Warburg. Comme chaque glucose donne peu d’ATP, elles en avalent des quantités énormes.</p><p>Les hôpitaux s’en servent : on injecte un sucre un peu radioactif, et l’appareil de tomographie (TEP) montre les endroits du corps qui en prennent le plus. Une tumeur y brille comme une lampe.</p></div>
+  <div class="en"><p>Many cancer cells use lactic acid fermentation even when they have enough oxygen. This is called the Warburg effect. Since each glucose gives little ATP, they swallow huge amounts of it.</p><p>Hospitals make use of this: a slightly radioactive sugar is injected, and a PET scanner shows the parts of the body that take in the most. A tumour glows there like a lamp.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/biology-2e/pages/7-5-metabolism-without-oxygen">OpenStax, Biology 2e, 7.5: Metabolism without Oxygen</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI4U : C1.1, C1.6, C3.1, C3.2</l-fr><l-en>SBI4U curriculum (codes of the French document): C1.1, C1.6, C3.1, C3.2</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="chaine.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La chaîne de transport d’électrons</l-fr><l-en>The electron transport chain</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biology, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sbi4u/fermentation.html" data-title="La fermentation | SBI4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Biochimie cellulaire</a>
+<a data-to="index.html#C">Processus métaboliques</a>
+<a data-to="index.html#D">Homéostasie</a>
+<a data-to="index.html#E">Génétique moléculaire</a>
+</nav>
+<a class="lang" data-to="../en/sbi4u/fermentation.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biologie, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+</template>
+</body>
+</html>

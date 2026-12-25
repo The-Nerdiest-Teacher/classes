@@ -102,6 +102,8 @@ const OUTILS = {
     else g.drawImage(s, this.X(x) - pw / 2, this.Y(y) - ph / 2, pw, ph);
     g.globalAlpha = 1;
   },
+  /* a shape made by bio/formes.py: its own (0,0) lands on (x,y), z times larger */
+  forme(n, x, y, z = 1, al = 1, rot = 0, hs = 1, ws = 1) { const i = IMG[n]; if (i && i.naturalWidth) this.pic(n, x, y, i.naturalWidth / 150 * z, al, rot, hs, ws); },
   haut(n, w) { const i = IMG[n]; return i ? w * i.naturalHeight / i.naturalWidth : 0; },          // its height, in units
   shade(x, y, r, al = 1) { if (al > .01) this.pic('ombre', x + .10 + r * .10, y - .16 - r * .22, r * 3.3, al * .42); },   // soft round shadow
   /* a ball: colour ('#1f55e0' or a name of ATOMES: 'C', 'O'...), place, radius, opacity, letter on it */
