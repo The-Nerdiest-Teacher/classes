@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La membrane, une mosaïque fluide | SBI4U</title>
+<meta name="description" content="Deux couches de lipides, des protéines et des sucres : voilà la frontière de chacune de tes cellules.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<meta property="og:title" content="La membrane, une mosaïque fluide | SBI4U">
+<meta property="og:description" content="Deux couches de lipides, des protéines et des sucres : voilà la frontière de chacune de tes cellules.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sbi4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/bio/mosaique/lecon.js" defer></script>
+<script src="../assets/bio/mosaique/voix.js" defer></script>
+<script src="../assets/bio/outils/biochimie.js" defer></script>
+<script src="../assets/bio/mosaique/film.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sbi4u" data-lesson="mosaique" data-world="voletB">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Biochimie cellulaire</a>
+<a href="index.html#C">Processus métaboliques</a>
+<a href="index.html#E">Génétique moléculaire</a>
+</nav>
+<a class="lang" href="../en/sbi4u/mosaique.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Biochimie cellulaire</l-fr><l-en>Biochemistry</l-en></a></p>
+<h1><l-fr>La membrane, une mosaïque fluide</l-fr><l-en>The membrane, a fluid mosaic</l-en></h1>
+<p class="intro"><l-fr>Deux couches de lipides, des protéines et des sucres : voilà la frontière de chacune de tes cellules.</l-fr><l-en>Two layers of lipids, some proteins and some sugars: this is the border of each of your cells.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : La membrane, une mosaïque fluide" data-en="Animated lesson: The membrane, a fluid mosaic">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">La membrane, une mosaïque fluide</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="La membrane, une mosaïque fluide"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#parties"><l-fr>Les parties de la membrane</l-fr><l-en>The parts of the membrane</l-en></a></li><li><a href="#passer"><l-fr>Qui passe entre les lipides?</l-fr><l-en>What passes between the lipids?</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer pourquoi les phospholipides forment deux couches</l-fr><l-en>explain why phospholipids form two layers</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>décrire le rôle du cholestérol</l-fr><l-en>describe the role of cholesterol</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>distinguer protéines intégrées et périphériques</l-fr><l-en>tell integral from peripheral proteins</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>donner quatre rôles des protéines de la membrane</l-fr><l-en>give four roles of membrane proteins</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>prédire si une molécule traverse la membrane</l-fr><l-en>predict whether a molecule crosses the membrane</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffe08a">1</button></td><td><l-fr>Deux couches de lipides</l-fr><l-en>Two layers of lipids</l-en></td><td><l-fr>Les têtes touchent l’eau, les queues se cachent au milieu.</l-fr><l-en>The heads touch the water, the tails hide in the middle.</l-en></td><td><l-fr>La membrane se forme et se répare toute seule.</l-fr><l-en>The membrane forms and repairs itself.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffe08a">2</button></td><td><l-fr>Une membrane fluide</l-fr><l-en>A fluid membrane</l-en></td><td><l-fr>Les lipides glissent de côté dans leur couche.</l-fr><l-en>The lipids slide sideways within their layer.</l-en></td><td><l-fr>Le cholestérol garde la fluidité stable.</l-fr><l-en>Cholesterol keeps the fluidity steady.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#c9efd9">3</button></td><td><l-fr>Des protéines dans les lipides</l-fr><l-en>Proteins among the lipids</l-en></td><td><l-fr>Des protéines traversent la membrane ou s’y posent.</l-fr><l-en>Proteins go through the membrane or rest on it.</l-en></td><td><l-fr>Elles font le travail que les lipides ne font pas.</l-fr><l-en>They do the work that lipids do not do.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#c9efd9">4</button></td><td><l-fr>Chaque protéine a son rôle</l-fr><l-en>Each protein has its job</l-en></td><td><l-fr>Transporter, recevoir, attacher, transformer.</l-fr><l-en>Transport, receive, attach, transform.</l-en></td><td><l-fr>Une cellule choisit ses protéines selon son travail.</l-fr><l-en>A cell chooses its proteins to suit its job.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#cfe0ff">5</button></td><td><l-fr>Des sucres pour se reconnaître</l-fr><l-en>Sugars for recognition</l-en></td><td><l-fr>Des chaînes de sucres dépassent à l’extérieur.</l-fr><l-en>Chains of sugars stick out on the outside.</l-en></td><td><l-fr>Le corps reconnaît ses cellules.</l-fr><l-en>The body recognizes its cells.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#cfe0ff">6</button></td><td><l-fr>Qui peut passer?</l-fr><l-en>What can get through?</l-en></td><td><l-fr>Petit et sans charge : ça passe. Gros ou chargé : ça bloque.</l-fr><l-en>Small and uncharged: it passes. Big or charged: it is stopped.</l-en></td><td><l-fr>La cellule contrôle ce qui entre par ses protéines.</l-fr><l-en>The cell controls what comes in through its proteins.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="parties">
+  <h2><l-fr>Les parties de la membrane</l-fr><l-en>The parts of the membrane</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>Partie</th><th>Place</th><th>Rôle</th></tr></thead><tbody><tr><th>Phospholipides</th><td>les deux couches</td><td>arrêter ce qui est gros ou chargé</td></tr><tr><th>Cholestérol</th><td>entre les queues</td><td>garder la fluidité stable (cellules animales)</td></tr><tr><th>Protéines intégrées</th><td>à travers les deux couches</td><td>transporter, recevoir, attacher, transformer</td></tr><tr><th>Protéines périphériques</th><td>posées sur une face</td><td>soutenir la membrane, transmettre un message</td></tr><tr><th>Glycoprotéines et glycolipides</th><td>face extérieure</td><td>reconnaître les cellules</td></tr></tbody></table></div></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>Part</th><th>Place</th><th>Role</th></tr></thead><tbody><tr><th>Phospholipids</th><td>the two layers</td><td>stop what is big or charged</td></tr><tr><th>Cholesterol</th><td>between the tails</td><td>keep the fluidity steady (animal cells)</td></tr><tr><th>Integral proteins</th><td>through both layers</td><td>transport, receive, attach, transform</td></tr><tr><th>Peripheral proteins</th><td>resting on one face</td><td>support the membrane, pass on a message</td></tr><tr><th>Glycoproteins and glycolipids</th><td>outer face</td><td>recognize cells</td></tr></tbody></table></div></div>
+</section>
+<section class="notes" id="passer">
+  <h2><l-fr>Qui passe entre les lipides?</l-fr><l-en>What passes between the lipids?</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>Type</th><th>Exemples</th><th>Passage</th></tr></thead><tbody><tr><th>Petites molécules non polaires</th><td>O<sub>2</sub>, CO<sub>2</sub>, N<sub>2</sub></td><td>facile</td></tr><tr><th>Molécules qui aiment les lipides</th><td>hormones stéroïdes</td><td>facile</td></tr><tr><th>Petites molécules polaires</th><td>eau</td><td>lent; plus rapide par les aquaporines</td></tr><tr><th>Grosses molécules polaires</th><td>glucose, acides aminés</td><td>presque impossible sans protéine</td></tr><tr><th>Ions</th><td>Na<sup>+</sup>, K<sup>+</sup>, Cl<sup>−</sup>, Ca<sup>2+</sup></td><td>presque impossible sans protéine</td></tr></tbody></table></div></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>Type</th><th>Examples</th><th>Crossing</th></tr></thead><tbody><tr><th>Small nonpolar molecules</th><td>O<sub>2</sub>, CO<sub>2</sub>, N<sub>2</sub></td><td>easy</td></tr><tr><th>Molecules that like lipids</th><td>steroid hormones</td><td>easy</td></tr><tr><th>Small polar molecules</th><td>water</td><td>slow; faster through aquaporins</td></tr><tr><th>Big polar molecules</th><td>glucose, amino acids</td><td>almost impossible without a protein</td></tr><tr><th>Ions</th><td>Na<sup>+</sup>, K<sup>+</sup>, Cl<sup>−</sup>, Ca<sup>2+</sup></td><td>almost impossible without a protein</td></tr></tbody></table></div></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>« La membrane est un sac solide. »</b> Non. Elle est fluide : ses molécules changent de place sans arrêt.</li><li><b>« Les lipides passent d’une couche à l’autre. »</b> Très rarement. Ils glissent de côté, dans leur couche.</li><li><b>« Le cholestérol est toujours mauvais. »</b> Non. Tes membranes en ont besoin. C’est un excès dans le sang qui pose problème.</li><li><b>« L’image est à l’échelle. »</b> Non. Une vraie membrane a beaucoup plus de lipides autour de chaque protéine.</li></ul></div>
+  <div class="en"><ul><li><b>“The membrane is a solid bag.”</b> No. It is fluid: its molecules never stop trading places.</li><li><b>“Lipids move from one layer to the other.”</b> Very rarely. They slide sideways, within their layer.</li><li><b>“Cholesterol is always bad.”</b> No. Your membranes need it. Too much in the blood is the problem.</li><li><b>“The picture is to scale.”</b> No. A real membrane has many more lipids around each protein.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Nomme les parties de la membrane</l-fr><l-en>1. Name the parts of the membrane</l-en></a></li><li><a href="#ex2"><l-fr>2. Passe ou ne passe pas?</l-fr><l-en>2. Does it get through?</l-en></a></li><li><a href="#ex3"><l-fr>3. Vrai ou faux?</l-fr><l-en>3. True or false?</l-en></a></li><li><a href="#ex4"><l-fr>4. Explique avec tes mots</l-fr><l-en>4. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Nomme les parties de la membrane</l-fr><l-en>1. Name the parts of the membrane</l-en></h2>
+  <p><l-fr>Choisis le nom qui va avec chaque numéro.</l-fr><l-en>Choose the name that goes with each number.</l-en></p>
+  <div class="nommer" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Passe ou ne passe pas?</l-fr><l-en>2. Does it get through?</l-en></h2>
+  <p><l-fr>Ces particules arrivent devant une bicouche sans aucune protéine.</l-fr><l-en>These particles reach a bilayer without any protein.</l-en></p>
+  <div class="trier" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Vrai ou faux?</l-fr><l-en>3. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Explique avec tes mots</l-fr><l-en>4. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="3"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#liposomes"><l-fr>Des bulles pour livrer un médicament</l-fr><l-en>Bubbles that deliver a medicine</l-en></a></li><li><a href="#savon"><l-fr>Pourquoi le savon tue des virus</l-fr><l-en>Why soap destroys viruses</l-en></a></li></ul>
+
+<section class="notes" id="liposomes">
+  <h2><l-fr>Des bulles pour livrer un médicament</l-fr><l-en>Bubbles that deliver a medicine</l-en></h2>
+  <div class="fr"><p>Des phospholipides mis dans l’eau forment tout seuls de petites bulles, les <b>liposomes</b>. On peut y enfermer un médicament. La bulle fusionne avec la membrane d’une cellule et libère son contenu à l’intérieur.</p><p>Certains traitements contre le cancer utilisent cette méthode, qui limite les effets sur le reste du corps. Les vaccins à ARN messager contre la COVID-19 utilisent des particules de lipides du même genre pour faire entrer l’ARN dans les cellules. Une partie de cette recherche a été faite à Vancouver, à l’Université de la Colombie-Britannique.</p></div>
+  <div class="en"><p>Phospholipids placed in water form small bubbles by themselves, called <b>liposomes</b>. A medicine can be locked inside. The bubble fuses with the membrane of a cell and releases its contents inside.</p><p>Some cancer treatments use this method, which limits the effects on the rest of the body. The messenger RNA vaccines against COVID-19 use similar lipid particles to bring RNA into cells. Part of this research was done in Vancouver, at the University of British Columbia.</p></div>
+</section>
+<section class="notes" id="savon">
+  <h2><l-fr>Pourquoi le savon tue des virus</l-fr><l-en>Why soap destroys viruses</l-en></h2>
+  <div class="fr"><p>Le virus de la grippe et les coronavirus sont entourés d’une membrane de phospholipides. Une molécule de savon a, elle aussi, une tête qui aime l’eau et une queue qui la fuit. Ses queues se glissent entre celles de la membrane, qui se défait. Le virus est détruit, et l’eau emporte les morceaux.</p></div>
+  <div class="en"><p>The flu virus and coronaviruses are wrapped in a membrane of phospholipids. A soap molecule also has a head that likes water and a tail that avoids it. Its tails slip between those of the membrane, which comes apart. The virus is destroyed, and the water carries away the pieces.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/biology-2e/pages/5-1-components-and-structure">OpenStax, Biology 2<sup>e</sup>, 5.1 Components and Structure</a></li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK26871/">Alberts et al., Molecular Biology of the Cell, The Lipid Bilayer</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI4U : B1.1, B1.2, B2.5</l-fr><l-en>SBI4U curriculum (codes of the French document): B1.1, B1.2, B2.5</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="inhibition.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La régulation des enzymes</l-fr><l-en>Enzyme regulation</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biologie, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sbi4u/mosaique.html" data-title="The membrane, a fluid mosaic | SBI4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Biochemistry</a>
+<a data-to="index.html#C">Metabolic processes</a>
+<a data-to="index.html#E">Molecular genetics</a>
+</nav>
+<a class="lang" data-to="../../sbi4u/mosaique.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biology, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+</template>
+</body>
+</html>

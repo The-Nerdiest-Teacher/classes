@@ -116,6 +116,23 @@ const B = {
     forme(0, 0); g.strokeStyle = '#8b97ad'; g.lineWidth = Math.max(1.5, W * .05); g.stroke(); g.beginPath(); g.ellipse(X + r, Y, r * 1.1, r * .28, 0, 0, 7); g.stroke();
     g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = W * .06; g.lineCap = 'round'; g.beginPath(); g.moveTo(X + W * .24, Y + H * .12); g.lineTo(X + W * .24, Y + H * .72); g.stroke(); g.restore();
   },
+  /* a beaker: (x, y) = middle of its bottom, w wide, h high, filled up to n (0 to 1) with the colour c */
+  verre(x, y, w, h, n, c = 'rgba(150,200,245,.55)', al = 1, f) {
+    if (al < .01) return; const r = Math.min(.4, w * .12); this.ligne([[x - w / 2, y + h], [x - w / 2, y], [x + w / 2, y], [x + w / 2, y + h]], '#fff', 0, al * .45, { fond: '#fff', ferme: 1 });
+    if (n > 0) { this.ligne([[x - w / 2, y + h * n], [x - w / 2, y + r], [x - w / 2 + r, y], [x + w / 2 - r, y], [x + w / 2, y + r], [x + w / 2, y + h * n]], c, 0, al, { fond: c, ferme: 1 }); this.ligne([[x - w / 2, y + h * n], [x + w / 2, y + h * n]], 'rgba(90,140,200,.6)', .05, al); }
+    if (f) f(); this.ligne([[x - w / 2 - .12, y + h + .08], [x - w / 2, y + h - .1], [x - w / 2, y + r], [x - w / 2 + r * .3, y + r * .3], [x - w / 2 + r, y], [x + w / 2 - r, y], [x + w / 2 - r * .3, y + r * .3], [x + w / 2, y + r], [x + w / 2, y + h - .1], [x + w / 2 + .12, y + h + .08]], '#8b97ad', .12, al);
+  },
+  /* plant cell: k = 1 full of water (the membrane presses on the wall), 0 = shrunken inside its wall */
+  vegetale(x, y, w, h, k, al = 1, t = 0) {
+    if (al < .01) return; const e = .09 * k - .02, arr = (W, H, n = 40, p = 5) => Array.from({ length: n }, (_, i) => { const a = i / n * 2 * Math.PI, c = Math.cos(a), q = Math.sin(a); return [x + W / 2 * Math.sign(c) * Math.abs(c) ** (2 / p), y + H / 2 * Math.sign(q) * Math.abs(q) ** (2 / p)]; });
+    const mur = arr(w * (1 + e * .5), h * (1 + e * .5), 48, 7); this.ligne(mur, '#5f8f2c', .34, al, { ferme: 1, fond: '#f3f8e6' }); this.ligne(mur, '#9ccb5e', .16, al, { ferme: 1 });
+    const f = L(.56, .955, k), W = w * (1 + e * .5) * f, H = h * (1 + e * .5) * L(.62, .93, k), dedans = arr(W, H, 48, L(2.6, 7, k)).map((q, i) => [q[0] + (1 - k) * .10 * Math.sin(i * 1.3), q[1] + (1 - k) * .10 * Math.cos(i * 1.7)]);
+    this.ligne(dedans, '#4a9a3a', .10, al, { ferme: 1, fond: '#cfe9ae' }); const v = arr(W * L(.38, .74, k), H * L(.45, .72, k), 40, 3).map(q => [q[0] + W * .06, q[1]]); this.ligne(v, '#5aa0dc', .08, al, { ferme: 1, fond: '#bfe0fb' });
+    for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283 + .5, X = x + W * .43 * Math.cos(a), Y = y + H * .42 * Math.sin(a); if (Math.cos(a) < -.8) continue; const g = D.g; g.globalAlpha = al; g.fillStyle = '#3f8f35'; g.beginPath(); g.ellipse(D.X(X), D.Y(Y), .3 * D.u, .17 * D.u, -a + 1.57, 0, 7); g.fill(); g.globalAlpha = 1; }
+    D.ball('#7a5be0', x - W * .38, y, Math.min(.5, H * .12), al);
+  },
+  /* a particle that flies straight and bounces between a and b: place at the time t, starting from x with the speed v */
+  rebond(x, v, t, a, b) { const l = b - a, q = (((x - a + v * t) % (2 * l)) + 2 * l) % (2 * l); return a + (q > l ? 2 * l - q : q); },
   couleur(a, b, k) { const h = c => typeof c === 'string' ? [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)) : c; const p = h(a), q = h(b); return p.map((v, i) => L(v, q[i], cl(k))); },
   goutte(x, y, r, c, al = 1) { if (al < .01) return; const g = D.g; g.globalAlpha = al; g.fillStyle = typeof c === 'string' ? c : `rgb(${c.map(Math.round)})`; g.beginPath(); g.moveTo(D.X(x), D.Y(y + r * 1.9)); g.bezierCurveTo(D.X(x + r * .4), D.Y(y + r * .9), D.X(x + r), D.Y(y + r * .5), D.X(x + r), D.Y(y)); g.arc(D.X(x), D.Y(y), r * D.u, 0, Math.PI); g.bezierCurveTo(D.X(x - r), D.Y(y + r * .5), D.X(x - r * .4), D.Y(y + r * .9), D.X(x), D.Y(y + r * 1.9)); g.fill(); g.fillStyle = 'rgba(255,255,255,.6)'; g.beginPath(); g.arc(D.X(x - r * .35), D.Y(y - r * .1), r * .2 * D.u, 0, 7); g.fill(); g.globalAlpha = 1; },
 
