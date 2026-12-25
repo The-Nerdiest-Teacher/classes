@@ -157,8 +157,8 @@ function lueur(x, y, r, al, c = '#ff7a2e') { H.halo(x, y, r * 2.4, c, .9 * al); 
 
 /* ---- hormones, receptors, cells and vessels ---- */
 /* two shapes of hormones: 0 = a ball, 1 = a steroid (three rings of six and one of five) */
-function stero(x, y, s, al = 1, rot = 0) {
-  if (al < .02) return; const g = D.g, u = D.u, poly = (cx, cy, n, r, a0) => { g.beginPath(); for (let i = 0; i < n; i++) g.lineTo((cx + r * Math.cos(a0 + i * 2 * Math.PI / n)) * s * u, -(cy + r * Math.sin(a0 + i * 2 * Math.PI / n)) * s * u); g.closePath(); g.fill(); g.stroke(); }; g.save(); g.globalAlpha = al; g.translate(D.X(x), D.Y(y)); g.rotate(-rot); g.fillStyle = '#8a4fe0'; g.strokeStyle = '#efe6ff'; g.lineWidth = .07 * s * u; g.lineJoin = 'round'; const r = .34, h = r * .866; for (const [a, b] of [[-.88, -.26], [-.88 + 2 * h, -.26], [-.88 + 3 * h, -.26 + 1.5 * r]]) poly(a, b, 6, r, Math.PI / 6); poly(-.88 + 5 * h - .035, -.26 + 1.5 * r - .06, 5, r * .87, Math.PI / 2 + .3); g.restore();
+function stero(x, y, s, al = 1, rot = 0, c = '#8a4fe0') {
+  if (al < .02) return; const g = D.g, u = D.u, poly = (cx, cy, n, r, a0) => { g.beginPath(); for (let i = 0; i < n; i++) g.lineTo((cx + r * Math.cos(a0 + i * 2 * Math.PI / n)) * s * u, -(cy + r * Math.sin(a0 + i * 2 * Math.PI / n)) * s * u); g.closePath(); g.fill(); g.stroke(); }; g.save(); g.globalAlpha = al; g.translate(D.X(x), D.Y(y)); g.rotate(-rot); g.fillStyle = c; g.strokeStyle = '#ffffffcc'; g.lineWidth = .07 * s * u; g.lineJoin = 'round'; const r = .34, h = r * .866; for (const [a, b] of [[-.88, -.26], [-.88 + 2 * h, -.26], [-.88 + 3 * h, -.26 + 1.5 * r]]) poly(a, b, 6, r, Math.PI / 6); poly(-.88 + 5 * h - .035, -.26 + 1.5 * r - .06, 5, r * .87, Math.PI / 2 + .3); g.restore();
 }
 function horm(x, y, al = 1, r = .17, k = 0) { if (al < .02) return; if (k) stero(x, y, r * 2.4, al); else { D.shade(x, y, r, al * .5); D.ball('#f0642c', x, y, r, al, ''); } }
 /* a receptor that opens toward the angle a. k = 0 for the ball, 1 for the other shape */

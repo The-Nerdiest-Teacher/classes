@@ -1,0 +1,20 @@
+/* two sliders: the day and the situation. JOURS(), ovaire(), paroiU() and courbes() are in film.js */
+const ACTIVITES = {
+  cycle: r => H.simu(r, {
+    nom: ['Simulation : le cycle jour après jour', 'Simulation: the cycle day by day'], taille: [22, 11.4], tel: [11.4, 17.4], avance: .5, etat: { d: 1 },
+    reglages: [{ id: 'j', nom: ['Jour du cycle', 'Day of the cycle'], min: 1, max: 28, pas: 1, v: 9, lu: v => ['jour ' + v, 'day ' + v] }, { id: 's', nom: ['Situation', 'Situation'], min: 0, max: 2, pas: 1, v: 0, lu: v => [['cycle ordinaire', 'début de grossesse', 'pilule'][v], ['ordinary cycle', 'start of a pregnancy', 'the pill'][v]] }],
+    pas(dt, V, E) { const c = V.j + .45, k = Math.min(1, dt * 5); E.d += (c - E.d) * k; },
+    dessin(t, V, E) {
+      const v = D.v, d = E.d, m = V.s, J = JOURS(d, m); courbes(t, d, 1, 1, 1, m, v ? { x: .3, w: 10, y: [6.4, 3.1, .35], h: [2.3, 2.3, 1.3], curseur: 1, size: .38 } : { x: -3.4, w: 13.6, y: [3.55, .1, -3.6], h: [2.7, 2.7, 1.9], curseur: 1, ov: 0 });
+      const ox = v ? -2.7 : 7.2, oy = v ? -3.7 : 2.9, os = v ? .92 : 1.15, p = ovaire(ox, oy, os, d, 1, t, m); if (d > 14.2 && d < 17.5 && m !== 2) { const k = seg(d, 14.2, 17), x = p[0] + L(.4, 1.6, k) * os, y = p[1] + (.3 + .9 * Math.sin(k * 2.4)) * os; H.halo(x, y, .8, '#ffe08a', 1); D.pic('ovule', x, y, .62, 1); }
+      const ux = v ? 2.9 : 7.2, uy = v ? -3.7 : -2.6, bb = m === 1 ? seg(d, 19, 23) : 0; paroiU(ux, uy, v ? 5.0 : 6.6, v ? 4.2 : 4.6, J, 1, t, bb); D.pill(_('ovaire', 'ovary'), ox, oy - 2.0 * os - (v ? .45 : .5), { size: .4 }); D.pill(_('endomètre', 'endometrium'), ux, uy - (v ? 2.55 : 2.75), { size: .4 });
+      const N = [['FSH', J.F, TF], ['LH', J.L, TL], [_('œstrogène', 'estrogen'), J.O, TO], [_('progestérone', 'progesterone'), J.P, TP]]; if (v) N.forEach(([n, q, c], i) => { const x = i % 2 ? 2.9 : -2.7, y = i < 2 ? -7.1 : -8.0; D.big(n, x - 2.45, y, .36, 1, { al: 'left', w: 650 }); H.niveau(x + 1.35, y, 2.0, .3, cl(q), 1, { zone: [0, 0], c }); });
+    },
+    dit(V, E) {
+      const d = V.j, m = V.s; if (m === 2) return d < 22 ? ['<b>Avec la pilule</b>, les hormones restent stables. L’hypophyse est freinée : pas de pic de LH, aucun follicule ne mûrit.', '<b>With the pill</b>, hormone levels stay steady. The pituitary gland is slowed: no LH surge, and no follicle matures.'] : ['Pendant la semaine sans hormones, le taux baisse et l’endomètre, resté mince, tombe un peu.', 'During the week without hormones, the level drops and the endometrium, which has stayed thin, is partly lost.'];
+      if (d <= 5) return ['<b>Règles.</b> L’endomètre tombe. La FSH fait démarrer quelques follicules.', '<b>Menstruation.</b> The endometrium is lost. FSH starts a few follicles.']; if (d <= 11) return ['L’œstrogène du follicule fait épaissir l’endomètre et freine la FSH.', 'Estrogen from the follicle makes the endometrium thicken and slows FSH.']; if (d <= 13) return ['L’œstrogène est très haut depuis deux jours : il stimule maintenant l’hypophyse. La LH monte d’un coup.', 'Estrogen has been very high for two days: it now stimulates the pituitary gland. LH rises suddenly.']; if (d === 14) return ['<b>Ovulation.</b> Le follicule se rompt et libère l’ovule.', '<b>Ovulation.</b> The follicle bursts and releases the egg.'];
+      if (m === 1) return d < 21 ? ['L’ovule fécondé voyage vers l’utérus. Le corps jaune fabrique de la progestérone.', 'The fertilized egg travels to the uterus. The corpus luteum makes progesterone.'] : ['L’embryon libère de la <b>hCG</b>. Le corps jaune reste en vie, la progestérone reste haute et l’endomètre tient.', 'The embryo releases <b>hCG</b>. The corpus luteum stays alive, progesterone stays high and the endometrium holds.'];
+      return d <= 23 ? ['Le corps jaune fabrique de la progestérone. L’endomètre fait des réserves, et l’hypophyse est freinée.', 'The corpus luteum makes progesterone. The endometrium builds reserves, and the pituitary gland is slowed.'] : ['Le corps jaune disparaît. La progestérone et l’œstrogène chutent : les règles approchent.', 'The corpus luteum disappears. Progesterone and estrogen drop: menstruation is near.'];
+    }
+  })
+};
