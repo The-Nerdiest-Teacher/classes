@@ -42,10 +42,11 @@ Object.assign(OUTILS, {
   },
   /* an X-shaped chromosome */
   chromosome(x, y, z = 1, al = 1, c = BRIN1, rot = 0) { if (al < .01) return; this.shade(x, y, .9 * z, al * .6); this.tourne(x, y, rot, () => { for (const s of [-1, 1]) this.tube(this.lisse([[x + s * .62 * z, y + 1.25 * z], [x + s * .44 * z, y + .55 * z], [x + s * .15 * z, y + .08 * z], [x + s * .42 * z, y - .6 * z], [x + s * .66 * z, y - 1.45 * z]], 8), .50 * z, c, al); this.ball(sombre(c, .25), x, y + .06 * z, .24 * z, al); }); },
-  /* a lab tube that stands on (x,y): w wide, h high. n = how full (0 to 1), c = colour of the liquid, culot = colour of what lies at the bottom */
+  /* a lab tube that stands on (x,y): w wide, h high. n = how full (0 to 1), c = colour of the liquid, culot = colour of what lies at the bottom, n2 and c2 = a second liquid below the first, milieu(y) = drawn between the two */
   eprouvette(x, y, w, h, al = 1, o = {}) {
     if (al < .01) return; const r = w / 2, F = (k, i = 0) => { const P = [], R = r - i; P.push([x - R, y + r + (h - r) * k]); for (let q = 0; q <= 16; q++) { const a = Math.PI + q / 16 * Math.PI; P.push([x + R * Math.cos(a), y + r + (r - i) * (o.pointe ? 1.0 : 1) * Math.sin(a)]); } P.push([x + R, y + r + (h - r) * k]); return P; };
     this.pic('ombre', x + .08, y + .02, w * 1.7, al * .35, 0, .22); this.ligne(F(1), '#9fb0c8', .05, al * .55, { ferme: 1, plein: '#f6faff' }); if (o.n > .01) this.ligne(F(o.n, .07), o.c || '#cfe3f7', 0, al, { ferme: 1, plein: o.c || '#cfe3f7' });
+    if (o.n2 > .01) { this.ligne(F(o.n2, .07), o.c2, 0, al, { ferme: 1, plein: o.c2 }); if (o.milieu) o.milieu(y + r + (h - r) * o.n2); }
     if (o.culot) this.ligne(F(-.0, .07).map(([a, b]) => [a, Math.min(b, y + r * .62)]), o.culot, 0, al * (o.alc ?? 1), { ferme: 1, plein: o.culot }); this.ligne(F(1), '#7f93ad', .07, al); this.ligne([[x - r * 1.22, y + h], [x + r * 1.22, y + h]], '#7f93ad', .13, al); this.ligne([[x - r * .62, y + h * .88], [x - r * .62, y + r * 1.1]], '#fff', w * .07, al * .8);
   },
   /* a circle of DNA. o.genes = [[from, to, colour, name], ...] in turns (0 = top, clockwise). o.ouvert = 0 to 1: it opens at o.en */
@@ -131,4 +132,10 @@ Object.assign(OUTILS, {
     const G = (o.guide ?? 0) * al; if (G > .01) this.brin(seq.slice(a, a + n).replace(/T/g, 'U'), X(a), y + z + (o.haut || 0), -1, { z, c: ARN, tout: G, al: i => .25 + .75 * cl((o.gui ?? n) - i) });
     if (o.trait > .01) this.ligne([[x0 + (c - .5) * p, y - 1.7 * z], [x0 + (c - .5) * p, y + (1.7 + 1.1 * ouv) * z]], RED, .11 * z, al * o.trait, { tirets: 1 });
   },
+  /* half a kiwi seen from the cut side */
+  kiwi(x, y, r, al = 1) { if (al < .01) return; this.shade(x, y, r, al); this.groupe(al, () => { this.ball_([x, y], r, '#7a5a34', 1); this.ball_([x, y], r * .94, '#9a7a4a', 1); this.ball_([x, y], r * .90, '#86b93c', 1); this.ball_([x, y], r * .80, '#a3d052', 1); for (let i = 0; i < 30; i++) { const a = i / 30 * 2 * Math.PI; this.ligne([[x + r * .30 * Math.cos(a), y + r * .26 * Math.sin(a)], [x + r * .78 * Math.cos(a), y + r * .78 * Math.sin(a)]], '#c5e37f', r * .03, .8); } this.ball_([x, y], r * .34, '#e6efb4', 1); this.ball_([x, y], r * .26, '#f6f6dc', 1); for (let i = 0; i < 34; i++) { const a = i / 34 * 2 * Math.PI + .09, q = r * (.43 + .10 * hasard(i)); this.ball_([x + q * Math.cos(a), y + q * Math.sin(a)], r * .036, '#2a1d16', 1); } }); },
+  /* white threads of DNA around (x,y), w wide. k = how much, 0 to 1 */
+  filaments(x, y, w, k = 1, al = 1, t = 0) { if (al < .01 || k < .02) return; const n = Math.round(4 + 12 * k); for (let i = 0; i < n; i++) { const a = cl(k * n - i), l = w * (.55 + .35 * hasard(i + 2)), cx = x + (hasard(i + 11) - .5) * w * .35, cy = y + (hasard(i + 23) - .35) * w * .75 * Math.min(1, k + .3); this.tube(this.lisse([0, 1, 2, 3, 4].map(j => [cx + (j / 4 - .5) * l, cy + (hasard(i * 5 + j) - .5) * w * .34 + .03 * Math.sin(t * 1.4 + i + j)]), 6), w * .045, '#f1f4fb', al * a); } },
+  /* a wooden stick */
+  batonnet(x0, y0, x1, y1, al = 1, w = .2) { this.tube([[x0, y0], [x1, y1]], w, '#d9ae72', al); },
 });
