@@ -115,6 +115,18 @@ const Th = {
   neutron(x, y, al = 1, r = .26) { D.ball('#8fa0c4', x, y, r, al, 'n', { tc: '#1b1633' }); },
 
   /* ================= apparatus ================= */
+  /* a bomb calorimeter, cut open: (x, y) = middle of its foot, h = height of the tank. o.T, o.Tmin, o.Tmax, o.feu = 0 to 1 (the sample burns), o.t = the stirrer turns, o.oxy = 0 to 1 of the dots of oxygen, o.ecran = 0 hides the number */
+  bombe(x, y, h, o = {}) {
+    const al = o.al ?? 1, T = o.T ?? 24, a = o.Tmin ?? 15, b = o.Tmax ?? 45, w = 1.24 * h, bx = x - .06 * h, by = y + .40 * h, bw = .50 * h, bh = .54 * h, e = .055 * h, k = (T - a) / (b - a), S = { bombe: [bx, by], coupelle: [bx, by - .06 * h], eau: [x - .5 * h, y + .3 * h], haut: y + h }; if (al < .01) return S;
+    D.pic('ombre', x + .04 * h, y - .02 * h, w * 1.35, al * .42, 0, .2); D.plaque(x, y + h * .48, w, h * .96, '#f4f6fb', al, .115 * h); D.cadreFin(x, y + h * .48, w, h * .96, al, '#aab3c6'); D.plaque(x, y + .45 * h, w * .9, h * .80, '#edf2fb', al, .04 * h); D.plaque(x, y + .42 * h, w * .9, h * .74, this.teinte(k), al * .75, .04 * h);
+    D.plaque(bx, by, bw, bh, '#6f7b92', al, .07 * h); D.plaque(bx - bw * .06, by, bw * .86, bh * .97, '#8995ac', al, .06 * h); D.plaque(bx, by - e * .15, bw - 2 * e, bh - 2.2 * e, '#eef2fa', al, .04 * h); D.plaque(bx, by + bh / 2 + .02 * h, bw * 1.10, .085 * h, '#56617a', al, .02 * h);
+    if (o.oxy > .01) for (let i = 0; i < 12; i++) { const q = Ch.errer(i, (o.t || 0) * 2.2, .035 * h), A = hasard(i) * 6 + (o.t || 0) * (i % 2 ? 1 : -1), X_ = bx + (i % 4 - 1.5) * .088 * h + (Math.floor(i / 4) % 2 ? .02 : -.02) * h + q[0], Y_ = by + (Math.floor(i / 4) - .35) * .085 * h + q[1]; for (const s of [-1, 1]) D.ball('O', X_ + s * Math.cos(A) * .017 * h, Y_ + s * Math.sin(A) * .017 * h, .020 * h, al * o.oxy, ''); }
+    for (const s of [-1, 1]) { D.ligne([[bx + s * .10 * h, y + 1.14 * h], [bx + s * .10 * h, by - .04 * h], [bx + s * .035 * h, by - .06 * h]], s < 0 ? '#c2420e' : '#3e4660', .018 * h, al); }
+    D.ligne([[bx - .11 * h, by - .10 * h], [bx - .08 * h, by - .15 * h], [bx + .08 * h, by - .15 * h], [bx + .11 * h, by - .10 * h]], '#3e4660', .025 * h, al); const f = o.feu || 0; if (f < .98) for (let i = 0; i < 9; i++) D.plaque(bx + (hasard(i + 3) - .5) * .12 * h, by - .125 * h + hasard(i + 20) * .035 * h, .032 * h, .032 * h, o.c || '#ffffff', al * (1 - f), .008 * h);
+    if (o.flamme > .01) { D.pic('halo', bx, by - .02 * h, bw * 1.7, al * o.flamme); Ch.flamme(bx, by - .13 * h, .25 * h, o.t || 0, al * o.flamme); }
+    const sx = x + .44 * h, v = .05 * h * Math.sin((o.t || 0) * 3); D.ligne([[sx, y + .22 * h + v], [sx, y + 1.10 * h + v]], '#7f8aa3', .028 * h, al); D.ligne([[sx - .07 * h, y + .22 * h + v], [sx + .07 * h, y + .22 * h + v]], '#7f8aa3', .035 * h, al); D.plaque(x, y + .985 * h, w * 1.04, .06 * h, '#dfe5f0', al, .02 * h); D.cadreFin(x, y + .985 * h, w * 1.04, .06 * h, al, '#aab3c6', .03);
+    Ch.thermometre(x - .46 * h, y + .20 * h, 1.06 * h, k, { al, w: .04 }); if (o.ecran !== 0) this.ecran(this.deg(T, 1), x - .46 * h + (o.ex || 0), y + 1.38 * h + (o.ey || 0), al, o.taille || .12 * h); return S;
+  },
   /* a gas syringe lying down: (x, y) = its mouth on the left, l = length of the barrel, k = 0 to 1 of the piston, max = its volume in mL */
   seringue(x, y, l, k, al = 1, o = {}) {
     if (al < .01) return; const w = o.w || .2 * l, p = x + .06 * l + k * l * .86; D.plaque(x - .05 * l, y, .12 * l, w * .26, '#c4ccdb', al, .03); D.plaque(x + l / 2, y, l, w, 'rgba(255,255,255,.6)', al, .08 * l); if (k > .004) D.plaque((x + .03 * l + p) / 2, y, p - x - .03 * l, w * .84, o.c || 'rgba(190,220,255,.75)', al, .05 * l);
@@ -128,6 +140,13 @@ const Th = {
 
   /* ================= for activites.js =================
      const S = Th.labo(root): S.z = sliders (Ch.curseur(S.z, ...)), S.rang = buttons, S.c = canvas, S.dit(fr, en) = the sentence under it, S.bouton(fr, en, f), S.titre(fr, en), S.vide = everything in order */
+  /* a number to find: Th.reponse(zone, ['ΔH', 'ΔH'], ['kJ/mol', 'kJ/mol'], () => 25.5, .05, () => [fr, en] = the working). Gives back { vide() } */
+  reponse(zone, nom, unite, vrai, tol, explique, aide) {
+    const f = el('form', 'compte'), z = el('input'), ok = bouton('', bi('Vérifier', 'Check')), p = el('p', 'dit'); let n = 0; z.type = 'text'; z.inputMode = 'decimal'; z.autocomplete = 'off'; nommer(z, nom[0], nom[1], ['aria-label']); ok.type = 'submit'; p.setAttribute('role', 'status'); f.append(el('span', '', deux(nom)), z, el('span', '', deux(unite)), ok); zone.append(f, p);
+    f.onsubmit = e => { e.preventDefault(); const v = parseFloat(z.value.replace(/[\s\u00a0\u202f+]/g, '').replace(',', '.').replace('−', '-')), r = vrai(); if (!isFinite(v)) { p.className = 'dit grave'; p.innerHTML = bi('Écris un nombre.', 'Write a number.'); return; } if (Math.abs(v - r) <= Math.abs(r) * tol) { p.className = 'dit rien'; p.innerHTML = bi('Oui. ', 'Yes. ') + deux(explique()); return; }
+      n++; p.className = 'dit grave'; p.innerHTML = Math.abs(v + r) <= Math.abs(r) * tol ? bi('La valeur est bonne, mais regarde le signe. ', 'The value is right, but look at the sign. ') : bi('Pas encore. ', 'Not yet. ') + (aide && n === 1 ? deux(aide()) : ''); if (n > 1) p.append(bouton('revoir clair', bi('Voir le calcul', 'See the working'), () => { p.className = 'dit'; p.innerHTML = deux(explique()); })); };
+    return { vide() { n = 0; z.value = ''; p.innerHTML = ''; p.className = 'dit'; }, montre(b) { f.style.display = p.style.display = b ? '' : 'none'; } };
+  },
   labo(root, o = {}) {
     root.innerHTML = ''; const z = el('div', 'reglages'), rang = el('div', 'rang'), c = el('canvas'), p = el('p', 'effet'), but = el('p', 'commandes'); p.setAttribute('role', 'status'); c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Simulation'); let dernier = '';
     root.append(...(o.but ? [but] : []), ...(o.bas ? [c, z, rang, p] : [z, rang, c, p])); if (o.but) but.innerHTML = deux(o.but);
