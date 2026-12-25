@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electron configurations | SCH4U</title>
+<meta name="description" content="Three rules are enough to know where the electrons of an atom go, and the periodic table already follows them.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<meta property="og:title" content="Electron configurations | SCH4U">
+<meta property="og:description" content="Three rules are enough to know where the electrons of an atom go, and the periodic table already follows them.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sch4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/chi/configurations/lecon.js" defer></script>
+<script src="../../assets/chi/configurations/voix.js" defer></script>
+<script src="../../assets/chi/outils/molecules.js" defer></script>
+<script src="../../assets/chi/outils/chimie.js" defer></script>
+<script src="../../assets/chi/outils/structure.js" defer></script>
+<script src="../../assets/chi/configurations/film.js" defer></script>
+<script src="../../assets/chi/configurations/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sch4u" data-lesson="configurations" data-media="../chi/configurations/" data-world="chimieC">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Organic</a>
+<a href="index.html#C">Structure</a>
+<a href="index.html#D">Energy and rates</a>
+<a href="index.html#E">Equilibrium</a>
+<a href="index.html#F">Electrochemistry</a>
+</nav>
+<a class="lang" href="../../sch4u/configurations.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Structures et propriétés</l-fr><l-en>Structure and properties of matter</l-en></a></p>
+<h1><l-fr>Les configurations électroniques</l-fr><l-en>Electron configurations</l-en></h1>
+<p class="intro"><l-fr>Trois règles suffisent pour savoir où se placent les électrons d’un atome, et le tableau périodique les suit déjà.</l-fr><l-en>Three rules are enough to know where the electrons of an atom go, and the periodic table already follows them.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Les configurations électroniques" data-en="Animated lesson: Electron configurations">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Les configurations électroniques</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Les configurations électroniques"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#methode"><l-fr>La méthode, sur un exemple</l-fr><l-en>The method, on an example</l-en></a></li><li><a href="#pourquoi"><l-fr>Pourquoi 4s part-il avant 3d?</l-fr><l-en>Why does 4s leave before 3d?</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>placer les sous-couches dans l’ordre de leur énergie</l-fr><l-en>put the subshells in order of energy</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>appliquer le principe de Pauli et la règle de Hund</l-fr><l-en>apply the Pauli principle and Hund’s rule</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>écrire et lire une configuration électronique</l-fr><l-en>write and read an electron configuration</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>trouver une configuration avec le tableau périodique</l-fr><l-en>find a configuration with the periodic table</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>donner la forme abrégée et les électrons de valence</l-fr><l-en>give the short form and the valence electrons</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>écrire la configuration d’un ion</l-fr><l-en>write the configuration of an ion</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>reconnaître les exceptions du chrome et du cuivre</l-fr><l-en>recognize the exceptions of chromium and copper</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffe6b8">1</button></td><td><l-fr>Les étages d’énergie</l-fr><l-en>The levels of energy</l-en></td><td><l-fr>Les électrons vont d’abord vers l’énergie la plus basse.</l-fr><l-en>Electrons first go to the lowest energy.</l-en></td><td><l-fr>4s se remplit avant 3d.</l-fr><l-en>4s fills before 3d.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffe6b8">2</button></td><td><l-fr>Une case, puis une autre</l-fr><l-en>One box, then another</l-en></td><td><l-fr>Deux électrons par case, de spins opposés.</l-fr><l-en>Two electrons per box, with opposite spins.</l-en></td><td><l-fr>Dans des cases de même énergie, on place d’abord un électron partout.</l-fr><l-en>In boxes of equal energy, one electron goes in each box first.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#c6d4ff">3</button></td><td><l-fr>La notation</l-fr><l-en>The notation</l-en></td><td><l-fr>Couche, forme, nombre d’électrons.</l-fr><l-en>Shell, shape, number of electrons.</l-en></td><td><l-fr>La somme des exposants doit donner Z.</l-fr><l-en>The superscripts must add up to Z.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#c6d4ff">4</button></td><td><l-fr>Le tableau périodique est une carte</l-fr><l-en>The periodic table is a map</l-en></td><td><l-fr>La place dans le tableau donne la dernière sous-couche.</l-fr><l-en>The position in the table gives the last subshell.</l-en></td><td><l-fr>On lit la configuration comme un texte.</l-fr><l-en>We read the configuration like a text.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#c6d4ff">5</button></td><td><l-fr>La forme abrégée</l-fr><l-en>The short form</l-en></td><td><l-fr>Le cœur s’écrit avec un gaz noble.</l-fr><l-en>The core is written with a noble gas.</l-en></td><td><l-fr>Les électrons de valence décident de la chimie.</l-fr><l-en>The valence electrons decide the chemistry.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ddd2fb">6</button></td><td><l-fr>Les ions</l-fr><l-en>Ions</l-en></td><td><l-fr>Beaucoup d’ions ont la configuration d’un gaz noble.</l-fr><l-en>Many ions have the configuration of a noble gas.</l-en></td><td><l-fr>Les métaux de transition perdent d’abord leurs électrons s.</l-fr><l-en>Transition metals lose their s electrons first.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ddd2fb">7</button></td><td><l-fr>Le chrome et le cuivre</l-fr><l-en>Chromium and copper</l-en></td><td><l-fr>Cr : [Ar] 4s<sup>1</sup> 3d<sup>5</sup>. Cu : [Ar] 4s<sup>1</sup> 3d<sup>10</sup>.</l-fr><l-en>Cr: [Ar] 4s<sup>1</sup> 3d<sup>5</sup>. Cu: [Ar] 4s<sup>1</sup> 3d<sup>10</sup>.</l-en></td><td><l-fr>Une sous-couche d à moitié pleine ou pleine est favorable.</l-fr><l-en>A half-full or full d subshell is favourable.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>La méthode, sur un exemple</l-fr><l-en>The method, on an example</l-en></h2>
+  <div class="fr"><p>Le fer a Z = 26.</p><ol><li>On lit le tableau ligne par ligne : 1s, puis 2s 2p, puis 3s 3p, puis 4s 3d.</li><li>On remplit jusqu’à 26 : 2 + 2 + 6 + 2 + 6 + 2 = 20, il en reste 6 pour 3d.</li><li>Fe : 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> 4s<sup>2</sup> 3d<sup>6</sup>.</li><li>L’argon a 18 électrons : [Ar] 4s<sup>2</sup> 3d<sup>6</sup>.</li><li>Vérification : 18 + 2 + 6 = 26.</li></ol><p>Certains livres écrivent [Ar] 3d<sup>6</sup> 4s<sup>2</sup>, dans l’ordre des couches. Les deux écritures sont acceptées.</p></div>
+  <div class="en"><p>Iron has Z = 26.</p><ol><li>Read the table row by row: 1s, then 2s 2p, then 3s 3p, then 4s 3d.</li><li>Fill up to 26: 2 + 2 + 6 + 2 + 6 + 2 = 20, so 6 are left for 3d.</li><li>Fe: 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> 4s<sup>2</sup> 3d<sup>6</sup>.</li><li>Argon has 18 electrons: [Ar] 4s<sup>2</sup> 3d<sup>6</sup>.</li><li>Check: 18 + 2 + 6 = 26.</li></ol><p>Some books write [Ar] 3d<sup>6</sup> 4s<sup>2</sup>, in the order of the shells. Both are accepted.</p></div>
+</section>
+<section class="notes" id="pourquoi">
+  <h2><l-fr>Pourquoi 4s part-il avant 3d?</l-fr><l-en>Why does 4s leave before 3d?</l-en></h2>
+  <div class="fr"><p>Dans un atome de potassium ou de calcium, 4s a une énergie plus basse que 3d, donc elle se remplit d’abord. Quand le noyau gagne des protons et que des électrons entrent en 3d, ceux-ci sont attirés plus près du noyau. L’électron 4s est alors le plus loin et le moins retenu : c’est lui qui part. La règle à retenir : dans un ion, on enlève d’abord les électrons de la couche dont le numéro est le plus grand.</p></div>
+  <div class="en"><p>In an atom of potassium or calcium, 4s has a lower energy than 3d, so it fills first. When the nucleus gains protons and electrons enter 3d, these are pulled closer to the nucleus. The 4s electron is then the farthest and the least strongly held: it is the one that leaves. The rule to remember: in an ion, first remove the electrons of the shell with the largest number.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Écrire 4d pour le fer.</b> La rangée 4 du bloc d est 3d.</li><li><b>Faire des paires trop tôt.</b> Un électron dans chaque case d’abord.</li><li><b>Oublier 3d après 4s.</b> Le gallium est [Ar] 4s<sup>2</sup> 3d<sup>10</sup> 4p<sup>1</sup>.</li><li><b>Compter les électrons 3d complets comme de la valence.</b> Pour les éléments du bloc p, on compte seulement s et p de la dernière couche.</li><li><b>Garder 4s<sup>2</sup> dans Fe<sup>2+</sup>.</b></li></ul></div>
+  <div class="en"><ul><li><b>Writing 4d for iron.</b> Row 4 of the d block is 3d.</li><li><b>Making pairs too soon.</b> One electron in each box first.</li><li><b>Forgetting 3d after 4s.</b> Gallium is [Ar] 4s<sup>2</sup> 3d<sup>10</sup> 4p<sup>1</sup>.</li><li><b>Counting full 3d electrons as valence electrons.</b> For the elements of the p block, count only s and p of the last shell.</li><li><b>Keeping 4s<sup>2</sup> in Fe<sup>2+</sup>.</b></li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Place les électrons</l-fr><l-en>1. Place the electrons</l-en></a></li><li><a href="#ex2"><l-fr>2. Lis le tableau périodique</l-fr><l-en>2. Read the periodic table</l-en></a></li><li><a href="#ex3"><l-fr>3. Par ordre d’énergie</l-fr><l-en>3. In order of energy</l-en></a></li><li><a href="#ex4"><l-fr>4. Quel bloc?</l-fr><l-en>4. Which block?</l-en></a></li><li><a href="#ex5"><l-fr>5. Compte les électrons</l-fr><l-en>5. Count the electrons</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Écris la configuration</l-fr><l-en>7. Write the configuration</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Place les électrons</l-fr><l-en>1. Place the electrons</l-en></h2>
+  <p><l-fr>Clique sur une case pour y mettre un électron, puis un deuxième. Un troisième clic la vide.</l-fr><l-en>Click on a box to put one electron in it, then a second one. A third click empties it.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Lis le tableau périodique</l-fr><l-en>2. Read the periodic table</l-en></h2>
+  <p><l-fr>Clique sur un élément, ou avance avec le curseur. Observe l’ordre dans lequel les blocs se remplissent.</l-fr><l-en>Click on an element, or move with the slider. Watch the order in which the blocks fill.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Par ordre d’énergie</l-fr><l-en>3. In order of energy</l-en></h2>
+  <p><l-fr>Du plus bas au plus haut.</l-fr><l-en>From the lowest to the highest.</l-en></p>
+  <div class="ordre" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Quel bloc?</l-fr><l-en>4. Which block?</l-en></h2>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Compte les électrons</l-fr><l-en>5. Count the electrons</l-en></h2>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Écris la configuration</l-fr><l-en>7. Write the configuration</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#aimant"><l-fr>Pourquoi le fer attire l’aimant</l-fr><l-en>Why iron is attracted to magnets</l-en></a></li><li><a href="#rubis"><l-fr>Le rubis et l’émeraude, un même ion</l-fr><l-en>Ruby and emerald, the same ion</l-en></a></li></ul>
+
+<section class="notes" id="aimant">
+  <h2><l-fr>Pourquoi le fer attire l’aimant</l-fr><l-en>Why iron is attracted to magnets</l-en></h2>
+  <div class="fr"><p>Un électron se comporte comme un tout petit aimant. Dans une paire, les deux spins opposés s’annulent. Un atome de fer garde quatre électrons seuls en 3d : il reste donc magnétique. Dans le fer, le nickel et le cobalt, ces petits aimants s’alignent en plus d’un atome à l’autre. C’est rare : le cuivre et l’aluminium ne collent pas à un aimant.</p><p>Les aimants des casques d’écoute contiennent du néodyme, un élément du bloc f, qui a lui aussi des électrons seuls.</p></div>
+  <div class="en"><p>An electron behaves like a very small magnet. In a pair, the two opposite spins cancel out. An iron atom keeps four single electrons in 3d: so it stays magnetic. In iron, nickel and cobalt, these small magnets also line up from one atom to the next. This is rare: copper and aluminum do not stick to a magnet.</p><p>The magnets in headphones contain neodymium, an element of the f block, which also has single electrons.</p></div>
+</section>
+<section class="notes" id="rubis">
+  <h2><l-fr>Le rubis et l’émeraude, un même ion</l-fr><l-en>Ruby and emerald, the same ion</l-en></h2>
+  <div class="fr"><p>Le rubis est de l’oxyde d’aluminium, un solide incolore. Environ un ion aluminium sur cent y est remplacé par un ion chrome, Cr<sup>3+</sup>. Al<sup>3+</sup> a des sous-couches pleines, mais Cr<sup>3+</sup> a trois électrons 3d, qui peuvent absorber de la lumière visible. Il absorbe le violet et le vert jaune : il reste du rouge. Dans l’émeraude, le même ion est entouré autrement. Ses niveaux d’énergie sont un peu décalés, et la pierre est verte.</p></div>
+  <div class="en"><p>Ruby is aluminum oxide, a colourless solid. About one aluminum ion in a hundred is replaced by a chromium ion, Cr<sup>3+</sup>. Al<sup>3+</sup> has full subshells, but Cr<sup>3+</sup> has three 3d electrons, which can absorb visible light. It absorbs violet and yellow-green: red is left. In emerald, the same ion has different surroundings. Its energy levels are slightly shifted, and the stone is green.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations">OpenStax, Chemistry 2e, 6.4 Electronic Structure of Atoms</a></li><li><a href="https://www.webexhibits.org/causesofcolor/6AA.html">Causes of Color, Ruby</a></li><li><a href="https://webexhibits.org/causesofcolor/6AB.html">Causes of Color, Emerald</a></li><li><a href="https://www.uu.nl/en/news/why-is-iron-magnetic-unlike-other-metals">Utrecht University, Why is iron magnetic, unlike other metals?</a></li><li><a href="https://doitpoms.ac.uk/tlplib/ferromagnetic/why_magnetic.php">DoITPoMS, Why are some materials magnetic?</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH4U : C1.3, C2.1, C2.6</l-fr><l-en>SCH4U curriculum (codes of the French document): C1.3, C2.1, C2.6</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="orbitales.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les orbitales s, p, d et f</l-fr><l-en>The s, p, d and f orbitals</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chemistry, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sch4u/configurations.html" data-title="Les configurations électroniques | SCH4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Organique</a>
+<a data-to="index.html#C">Structures</a>
+<a data-to="index.html#D">Énergie et vitesse</a>
+<a data-to="index.html#E">Équilibre</a>
+<a data-to="index.html#F">Électrochimie</a>
+</nav>
+<a class="lang" data-to="../en/sch4u/configurations.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chimie, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+</template>
+</body>
+</html>
