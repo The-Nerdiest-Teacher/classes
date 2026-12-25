@@ -1,0 +1,13 @@
+/* Births that drop and deaths that rise with density: K is where the two lines cross */
+const ACTIVITES = {
+  croise(root) {
+    let d; const mots = el('p', 'effet'); mots.setAttribute('role', 'status');
+    const n = x => Math.max(0, V.nat - V.comp * x / 100), m = x => V.mor + V.pred * x / 100, croix = () => V.comp + V.pred ? (V.nat - V.mor) / (V.comp + V.pred) * 100 : Infinity;
+    const dire = () => { const K = croix(), k = CHIF(Math.round(K)); mots.innerHTML = V.nat <= V.mor ? bi('Il meurt toujours plus d’individus qu’il n’en naît : la population disparaît, même sans compétition.', 'More individuals always die than are born: the population disappears, even with no competition.') : K > 200 ? bi('Les droites ne se croisent pas : rien ne freine la population. Il manque un facteur dépendant de la densité.', 'The lines do not cross: nothing slows the population. A density-dependent factor is missing.') : bi(`Les droites se croisent à K ≈ ${Math.round(K)} individus par km². En dessous, la population monte. Au-dessus, elle descend.`, `The lines cross at K ≈ ${Math.round(K)} individuals per km². Below it, the population rises. Above it, it falls.`); };
+    const V = curseurs(root, [['nat', ['Natalité dans un milieu vide :', 'Birth rate in an empty habitat:'], 1, 8, .5, 6.5], ['mor', ['Mortalité dans un milieu vide :', 'Death rate in an empty habitat:'], .5, 6, .5, 1.5], ['comp', ['Effet de la compétition sur la natalité :', 'Effect of competition on births:'], 0, 8, .5, 3], ['pred', ['Effet des prédateurs et des maladies :', 'Effect of predators and disease:'], 0, 8, .5, 2]], () => { d.peindre(); dire(); });
+    d = tableau(root, d => { const v = d.v, G = graphe({ x: v ? -3.9 : -8, y: v ? -3.2 : -2.9, w: v ? 8.9 : 17, h: v ? 6.2 : 6, x1: 200, y1: 10, tx: [0, 50, 100, 150, 200], lx: LG === 'en' ? 'density (per km²)' : 'densité (par km²)', ly: LG === 'en' ? 'rate per individual' : 'taux par individu', t: v ? .34 : .38, fond: 0 }), K = croix(); courbe(G, n, 0, 200, '#17733d', { w: .12 }); courbe(G, m, 0, 200, '#b3261e', { w: .12 });
+      if (V.nat > V.mor && K <= 200) { const g = D.g; g.save(); g.setLineDash([5, 5]); g.strokeStyle = '#b9560a'; g.lineWidth = 2; g.beginPath(); g.moveTo(D.X(G.X(K)), D.Y(G.Y(n(K)))); g.lineTo(D.X(G.X(K)), D.Y(G.y)); g.stroke(); g.restore(); point(G, K, n(K), '#b9560a', { r: .18 }); mot('K', G.X(K) + .2, G.y + .45, { a: 'left', c: '#b9560a', w: 750, t: .55, halo: '#eaf0fb' }); }
+      mot(LG === 'en' ? 'births' : 'natalité', G.x + G.w - (v ? 2.6 : 3.4), G.y + G.h, { c: '#17733d', w: 700, t: .42 }); mot(LG === 'en' ? 'deaths' : 'mortalité', G.x + G.w - .8, G.y + G.h, { c: '#b3261e', w: 700, t: .42 }); });
+    root.append(mots); dire();
+  }
+};
