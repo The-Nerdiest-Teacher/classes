@@ -121,6 +121,31 @@ const St = {
     return P;
   },
 
+  /* ================= shapes in space =================
+     St.libres(M, c, n) = the directions of n free pairs around the atom number c: they run away from the bonds and from each other */
+  LIBRES: new Map,
+  libres(M, c, n) {
+    if (!n) return []; let m = this.LIBRES.get(M); if (!m) this.LIBRES.set(M, m = {}); if (m[c + '/' + n]) return m[c + '/' + n]; const O = M.a[c], u = (a, b, d) => { const l = Math.hypot(a, b, d) || 1; return [a / l, b / l, d / l]; }, B = M.b.filter(q => q[0] === c || q[1] === c).map(([i, j]) => { const q = M.a[i === c ? j : i]; return u(q[1] - O[1], q[2] - O[2], q[3] - O[3]); }); const F = [...B.map(b => [b, 1])]; let bon = null, bas = 1e9;
+    /* several starts, the one with the least repulsion is kept */
+    for (let e = 0; e < 14; e++) { let V = Array.from({ length: n }, (_, i) => { const s = B.reduce((a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], [0, 0, 0]), w = i * 2.4 + .5 + e * 1.1; return u(s[0] + .9 * Math.cos(w), s[1] + .9 * Math.sin(w), s[2] + .9 * Math.cos(w * 1.7 + 1)); });
+      const voisins = i => [...F, ...V.flatMap((q, j) => j === i ? [] : [[q, 1.15]])];
+      for (let k = 0; k < 300; k++) V = V.map((v, i) => { let f = [0, 0, 0]; for (const [w, p] of voisins(i)) { const d = [0, 1, 2].map(a => v[a] - w[a]), l = Math.hypot(...d) + .05; f = f.map((q, a) => q + p * d[a] / l ** 4); } const l = Math.hypot(...f) || 1, e = Math.min(.12, l * .05) * (1 - k / 320); return u(...v.map((q, a) => q + f[a] / l * e)); });
+      const E = V.reduce((a, v, i) => a + voisins(i).reduce((b, [w, p]) => b + p / (Math.hypot(v[0] - w[0], v[1] - w[1], v[2] - w[2]) + .05) ** 3, 0), 0); if (E < bas - 1e-6) { bas = E; bon = V; } }
+    return m[c + '/' + n] = bon;
+  },
+  /* a model with its free pairs seen as lobes. St.espace('eau', x, y, { z, ry, rx, libres: [[0, 2]] }): two pairs on the atom 0. o.l = length of a lobe in ångströms, o.lob = opacity of the lobes, o.gros = their width. The rest as in Ch.mol3 */
+  espace(M, x, y, o = {}) {
+    if (typeof M === 'string') M = MOL[M]; const z = o.z || .9, al = typeof o.al === 'function' ? 1 : o.al ?? 1, l = (o.l || 1.15) * z, Q = (o.libres || []).flatMap(([c, n]) => { const p = this.tourner(M.a[c].slice(1), o); return this.libres(M, c, n).map(v => [this.tourner(v, o), x + p[0] * z, y + p[1] * z]); }), lob = avant => { for (const [v, a, b] of Q) { if ((v[2] >= .5) !== avant) continue; const k = al * (o.lob ?? 1); this.lobe(a, b, v, l, o.cl || '#a884f2', k * .72, o.gros || .40); for (const s of [-1, 1]) { const h = Math.hypot(v[0], v[1]) || 1; D.ball('E', a + v[0] * l * .68 - v[1] / h * s * .13 * z, b + v[1] * l * .68 + v[0] / h * s * .13 * z, .085 * z, k * (v[2] < -.6 ? .5 : 1), ''); } } };
+    lob(false); const P = Ch.mol3(M, x, y, o); lob(true); return P;
+  },
+  /* the angle i-c-j of a model drawn with the same options o: an arc, and its value */
+  angle(M, i, c, j, x, y, o, txt, al = 1, q = {}) {
+    if (al < .01) return; if (typeof M === 'string') M = MOL[M]; const z = o.z || .9, O = M.a[c].slice(1), u = k => { const d = M.a[k].slice(1).map((a, n) => a - O[n]), l = Math.hypot(...d); return d.map(a => a / l); }, a = u(i), b = u(j), w = Math.acos(cl(a[0] * b[0] + a[1] * b[1] + a[2] * b[2], -1, 1)), r = q.r || .85, m = q.par, P = Array.from({ length: 25 }, (_, n) => { const k = n / 24, v = w > 3.1 ? a.map((g, e) => g * Math.cos(k * w) + (m || [0, 1, 0])[e] * Math.sin(k * w)) : a.map((g, e) => (g * Math.sin((1 - k) * w) + b[e] * Math.sin(k * w)) / Math.sin(w)), t = this.tourner(v.map((g, e) => g * r + O[e]), o); return [x + t[0] * z, y + t[1] * z]; });
+    const e = this.tourner(O, o), X = x + e[0] * z, Y = y + e[1] * z; D.ligne(P, '#ffffff', .15, al * .8); D.ligne(P, q.col || '#d8481a', .075, al); if (txt) { const [px, py] = P[12], d = Math.hypot(px - X, py - Y) || 1, g = q.d || .75; D.big(txt, px + (px - X) / d * g * 1.25 + (q.dx || 0), py + (py - Y) / d * g * .8 + (q.dy || 0), q.size || .54, al, { c: q.col || '#b8360d', note: false }); }
+  },
+  /* a wedge between two points: sorte = 1 full (towards the reader), -1 hashed (away), 0 a line */
+  coin(p, q, sorte, al = 1, w = .30, c = INK) { if (al < .01) return; if (!sorte) return D.ligne([p, q], c, .10, al); const l = Math.hypot(q[0] - p[0], q[1] - p[1]), nx = -(q[1] - p[1]) / l, ny = (q[0] - p[0]) / l; if (sorte > 0) D.ligne([p, [q[0] + nx * w / 2, q[1] + ny * w / 2], [q[0] - nx * w / 2, q[1] - ny * w / 2]], c, .02, al, { ferme: 1, plein: c }); else { const n = Math.max(5, Math.round(l / .22)); for (let i = 1; i <= n; i++) { const k = i / n, a = p[0] + (q[0] - p[0]) * k, b = p[1] + (q[1] - p[1]) * k, h = w * k / 2 + .02; D.ligne([[a + nx * h, b + ny * h], [a - nx * h, b - ny * h]], c, .065, al); } } },
+
   /* ================= polarity ================= */
   /* the arrow of a dipole: a cross at the δ+ end, the head at the δ− end */
   dipole(p, q, al = 1, c = '#7a2fb8', w = .10) { if (al < .01) return; const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, ux = (q[0] - p[0]) / l, uy = (q[1] - p[1]) / l, m = [p[0] + ux * .18, p[1] + uy * .18]; for (const [k, e] of [['#ffffff', .10], [c, 0]]) { D.ligne([p, q], k, w + e, al, { fleche: 1, tete: .42 + e }); D.ligne([[m[0] - uy * .2, m[1] + ux * .2], [m[0] + uy * .2, m[1] - ux * .2]], k, w + e, al); } },
