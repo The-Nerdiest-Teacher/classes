@@ -1,0 +1,12 @@
+/* Cut a fatty acid: from 4 to 20 carbons, how many cuts, acetyl-CoA, NADH, FADH₂ and ATP */
+const ACTIVITES = {
+  coupures(r) {
+    const c = $('canvas', r), re = $('.reglages', r), dit = $('.effet', r); let n = 10, montre = 0;
+    const d = toile(c, 20, 8.6, d => { const a = n / 2, k = montre, z = Math.min(1.25, 17 / (n * .62)), pas = .58 * z, e = k ? .55 * Math.min(1, 9 / n) : 0, tot = (n - 1) * pas + (a - 1) * e, y = 2.0;
+      const P = Array.from({ length: n }, (_, i) => [tot / 2 - i * pas - Math.floor(i / 2) * e, y + (i % 2 ? .15 : -.15) * z]); P.forEach((p, i) => { if (i && !(k && i % 2 === 0)) d.bond(P[i - 1], p, 1, 1, .16 * z); }); if (!k) for (const [u, v] of [[.52, .27], [.56, -.55]]) { const q = [P[0][0] + u * z, y + v * z]; d.bond(P[0], q, 1, 1, .13 * z); d.ball('O', ...q, .29 * z, 1); }
+      P.forEach((p, i) => d.ball(k ? '#e8830c' : '#2b2f3f', ...p, .33 * z, 1, n < 15 ? 'C' : '')); if (k) for (let i = 1; i < a; i++) { const x = (P[2 * i - 1][0] + P[2 * i][0]) / 2; d.ligne([[x, y + 1.1], [x, y - 1.1]], RED, .08, 1, { tirets: 1 }); }
+      const v = q => k ? q : '?', en = LG === 'en', B = [[en ? 'cuts' : 'coupures', v(a - 1), '#fff'], ['acétyl-CoA'.replace(en ? 'é' : '_', 'e'), v(a), '#ffd9bd'], ['NADH', v(a - 1), '#c9efd9'], ['FADH₂', v(a - 1), '#bdeaf0'], ['ATP', v(10 * a + 4 * (a - 1) - 2), '#ffe7ad']]; B.forEach(([s, q, bg], i) => { const x = (i - 2) * 3.85; d.carte(x, -2.1, 3.5, 2.9, 1, bg); d.big(String(q), x, -1.65, 1.15, 1, { w: 800 }); d.big(s, x, -2.95, .52, 1, { w: 650 }); }); });
+    const dire = () => { const a = n / 2; dit.innerHTML = montre ? bi(`${a} acétyl-CoA × 10 + ${a - 1} NADH × 2,5 + ${a - 1} FADH₂ × 1,5 − 2 = ${10 * a + 4 * (a - 1) - 2} ATP. ${n === 6 ? 'Un glucose, qui a aussi 6 carbones, en donne environ 32.' : 'Un glucose en donne environ 32.'}`, `${a} acetyl-CoA × 10 + ${a - 1} NADH × 2.5 + ${a - 1} FADH₂ × 1.5 − 2 = ${10 * a + 4 * (a - 1) - 2} ATP. ${n === 6 ? 'One glucose, which also has 6 carbons, gives about 32.' : 'One glucose gives about 32.'}`) : bi('Combien de coupures vois-tu à faire?', 'How many cuts will there be?'); d.peindre(); };
+    const l = el('label', '', `<span>${bi('Carbones', 'Carbons')} <output></output></span><input type="range" min="4" max="20" step="2" value="${n}">`), i = $('input', l), o = $('output', l); i.oninput = () => { n = +i.value; o.textContent = n; montre = 0; dire(); }; o.textContent = n; re.append(l, bouton('fort', bi('Couper', 'Cut'), () => { montre = 1; dire(); })); dire(); quandLangue(dire);
+  }
+};
