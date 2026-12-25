@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Chatelier : volume, pression et température | SCH4U</title>
+<meta name="description" content="On pousse un piston, on chauffe, on ajoute un catalyseur. Un seul de ces gestes change K~c~.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<meta property="og:title" content="Le Chatelier : volume, pression et température | SCH4U">
+<meta property="og:description" content="On pousse un piston, on chauffe, on ajoute un catalyseur. Un seul de ces gestes change K~c~.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sch4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/chi/pression/lecon.js" defer></script>
+<script src="../assets/chi/pression/voix.js" defer></script>
+<script src="../assets/chi/outils/molecules.js" defer></script>
+<script src="../assets/chi/outils/chimie.js" defer></script>
+<script src="../assets/chi/outils/equilibre.js" defer></script>
+<script src="../assets/chi/pression/film.js" defer></script>
+<script src="../assets/chi/pression/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sch4u" data-lesson="pression" data-media="../chi/pression/" data-world="chimieE">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Organique</a>
+<a href="index.html#C">Structures</a>
+<a href="index.html#D">Énergie et vitesse</a>
+<a href="index.html#E">Équilibre</a>
+<a href="index.html#F">Électrochimie</a>
+</nav>
+<a class="lang" href="../en/sch4u/pression.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#E"><l-fr>Systèmes chimiques et équilibre</l-fr><l-en>Chemical systems and equilibrium</l-en></a></p>
+<h1><l-fr>Le Chatelier : volume, pression et température</l-fr><l-en>Le Chatelier: volume, pressure and temperature</l-en></h1>
+<p class="intro"><l-fr>On pousse un piston, on chauffe, on ajoute un catalyseur. Un seul de ces gestes change K<sub>c</sub>.</l-fr><l-en>We push a piston, we heat, we add a catalyst. Only one of these actions changes K<sub>c</sub>.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Le Chatelier : volume, pression et température" data-en="Animated lesson: Le Chatelier: volume, pressure and temperature">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Le Chatelier : volume, pression et température</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Le Chatelier : volume, pression et température"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#tableau"><l-fr>Tous les facteurs en un tableau</l-fr><l-en>All the factors in one table</l-en></a></li><li><a href="#gaz"><l-fr>Seuls les gaz comptent</l-fr><l-en>Only gases count</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>prédire l’effet d’un changement de volume ou de pression</l-fr><l-en>predict the effect of a change in volume or pressure</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>reconnaître les cas où la pression n’a pas d’effet</l-fr><l-en>recognize the cases where pressure has no effect</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>prédire l’effet de la température à partir de ΔH</l-fr><l-en>predict the effect of temperature from ΔH</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>dire comment K<sub>c</sub> varie avec la température</l-fr><l-en>say how K<sub>c</sub> varies with temperature</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>expliquer le rôle d’un catalyseur</l-fr><l-en>explain the role of a catalyst</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Réduire le volume</l-fr><l-en>Reducing the volume</l-en></td><td><l-fr>Q double et dépasse K<sub>c</sub>.</l-fr><l-en>Q doubles and rises above K<sub>c</sub>.</l-en></td><td><l-fr>On comprend pourquoi la pression déplace un équilibre.</l-fr><l-en>We see why pressure shifts an equilibrium.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Compter les molécules</l-fr><l-en>Counting the molecules</l-en></td><td><l-fr>Plus de pression : vers le côté qui a le moins de molécules de gaz.</l-fr><l-en>More pressure: toward the side with fewer gas molecules.</l-en></td><td><l-fr>On prédit le sens en comptant les coefficients.</l-fr><l-en>We predict the direction by counting coefficients.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Augmenter le volume</l-fr><l-en>Increasing the volume</l-en></td><td><l-fr>Moins de pression : vers le côté qui a le plus de molécules de gaz.</l-fr><l-en>Less pressure: toward the side with more gas molecules.</l-en></td><td><l-fr>C’est l’effet contraire de la compression.</l-fr><l-en>This is the opposite effect of compression.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#e4e6ee">4</button></td><td><l-fr>Quand rien ne bouge</l-fr><l-en>When nothing shifts</l-en></td><td><l-fr>Même nombre de molécules de gaz : pas de déplacement.</l-fr><l-en>Same number of gas molecules: no shift.</l-en></td><td><l-fr>On évite d’inventer un effet.</l-fr><l-en>We avoid inventing an effect.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffc9c2">5</button></td><td><l-fr>Chauffer et refroidir</l-fr><l-en>Heating and cooling</l-en></td><td><l-fr>Chauffer favorise le sens endothermique.</l-fr><l-en>Heating favours the endothermic direction.</l-en></td><td><l-fr>On traite la chaleur comme une substance de l’équation.</l-fr><l-en>We treat heat like a substance in the equation.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffc9c2">6</button></td><td><l-fr>Cette fois, K<sub>c</sub> change</l-fr><l-en>This time, K<sub>c</sub> changes</l-en></td><td><l-fr>La température est le seul facteur qui change K<sub>c</sub>.</l-fr><l-en>Temperature is the only factor that changes K<sub>c</sub>.</l-en></td><td><l-fr>On choisit la température selon le signe de ΔH.</l-fr><l-en>We choose the temperature according to the sign of ΔH.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Le catalyseur</l-fr><l-en>The catalyst</l-en></td><td><l-fr>Il accélère les deux sens. K<sub>c</sub> ne change pas.</l-fr><l-en>It speeds up both directions. K<sub>c</sub> does not change.</l-en></td><td><l-fr>On gagne du temps, pas du produit.</l-fr><l-en>We gain time, not product.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="tableau">
+  <h2><l-fr>Tous les facteurs en un tableau</l-fr><l-en>All the factors in one table</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>Ce qu’on fait</th><th>L’équilibre va</th><th>K<sub>c</sub></th></tr></thead><tbody><tr><th>ajouter une substance</th><td>vers l’autre côté</td><td>reste la même</td></tr><tr><th>retirer une substance</th><td>vers le côté de cette substance</td><td>reste la même</td></tr><tr><th>réduire le volume</th><td>vers le côté qui a le moins de molécules de gaz</td><td>reste la même</td></tr><tr><th>augmenter le volume</th><td>vers le côté qui a le plus de molécules de gaz</td><td>reste la même</td></tr><tr><th>chauffer</th><td>dans le sens endothermique</td><td>change</td></tr><tr><th>refroidir</th><td>dans le sens exothermique</td><td>change</td></tr><tr><th>ajouter un catalyseur</th><td>nulle part</td><td>reste la même</td></tr></tbody></table></div></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>What we do</th><th>The equilibrium goes</th><th>K<sub>c</sub></th></tr></thead><tbody><tr><th>add a substance</th><td>to the other side</td><td>stays the same</td></tr><tr><th>remove a substance</th><td>to the side of that substance</td><td>stays the same</td></tr><tr><th>reduce the volume</th><td>to the side with fewer gas molecules</td><td>stays the same</td></tr><tr><th>increase the volume</th><td>to the side with more gas molecules</td><td>stays the same</td></tr><tr><th>heat</th><td>in the endothermic direction</td><td>changes</td></tr><tr><th>cool</th><td>in the exothermic direction</td><td>changes</td></tr><tr><th>add a catalyst</th><td>nowhere</td><td>stays the same</td></tr></tbody></table></div></div>
+</section>
+<section class="notes" id="gaz">
+  <h2><l-fr>Seuls les gaz comptent</l-fr><l-en>Only gases count</l-en></h2>
+  <div class="fr"><p>Un solide ou un liquide ne se comprime presque pas. Quand tu comptes les molécules, laisse-les de côté. Pour CaCO<sub>3</sub>(s) ⇌ CaO(s) + CO<sub>2</sub>(g), il y a zéro molécule de gaz à gauche et une à droite. La pression ramène donc vers le calcaire.</p><p>En solution, le raisonnement est le même avec l’eau : diluer revient à augmenter le volume. L’équilibre va alors vers le côté qui a le plus de particules dissoutes.</p></div>
+  <div class="en"><p>A solid or a liquid can hardly be compressed. When you count molecules, leave them out. For CaCO<sub>3</sub>(s) ⇌ CaO(s) + CO<sub>2</sub>(g), there are zero gas molecules on the left and one on the right. So pressure sends it back toward limestone.</p><p>In solution, the reasoning is the same with water: diluting amounts to increasing the volume. The equilibrium then goes to the side with more dissolved particles.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Compter les solides et les liquides.</b> On compte seulement les gaz.</li><li><b>Croire que la chaleur donne toujours plus de produits.</b> Tout dépend du signe de ΔH.</li><li><b>Mélanger vitesse et équilibre.</b> Le catalyseur touche la vitesse. La température touche les deux.</li></ul></div>
+  <div class="en"><ul><li><b>Counting solids and liquids.</b> We count only gases.</li><li><b>Thinking that heat always gives more products.</b> It all depends on the sign of ΔH.</li><li><b>Mixing up rate and equilibrium.</b> The catalyst affects the rate. Temperature affects both.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Le cylindre de NO<sub>2</sub></l-fr><l-en>1. The NO<sub>2</sub> cylinder</l-en></a></li><li><a href="#ex2"><l-fr>2. Règle le réacteur</l-fr><l-en>2. Set the reactor</l-en></a></li><li><a href="#ex3"><l-fr>3. On comprime le gaz</l-fr><l-en>3. The gas is compressed</l-en></a></li><li><a href="#ex4"><l-fr>4. Vrai ou faux?</l-fr><l-en>4. True or false?</l-en></a></li><li><a href="#ex5"><l-fr>5. Explique avec tes mots</l-fr><l-en>5. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Le cylindre de NO<sub>2</sub></l-fr><l-en>1. The NO<sub>2</sub> cylinder</l-en></h2>
+  <p><l-fr>Change le volume et la température. Trouve deux façons d’obtenir plus de N<sub>2</sub>O<sub>4</sub>.</l-fr><l-en>Change the volume and the temperature. Find two ways to get more N<sub>2</sub>O<sub>4</sub>.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Règle le réacteur</l-fr><l-en>2. Set the reactor</l-en></h2>
+  <p><l-fr>Pour chaque réaction, choisis la pression et la température qui donnent le plus de produits à l’équilibre.</l-fr><l-en>For each reaction, choose the pressure and the temperature that give the most products at equilibrium.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. On comprime le gaz</l-fr><l-en>3. The gas is compressed</l-en></h2>
+  <p><l-fr>Compte seulement les molécules de gaz.</l-fr><l-en>Count only the gas molecules.</l-en></p>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Vrai ou faux?</l-fr><l-en>4. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Explique avec tes mots</l-fr><l-en>5. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="4"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#altitude"><l-fr>Respirer en altitude</l-fr><l-en>Breathing at high altitude</l-en></a></li><li><a href="#sulfurique"><l-fr>Un compromis à 450 °C</l-fr><l-en>A compromise at 450 °C</l-en></a></li></ul>
+
+<section class="notes" id="altitude">
+  <h2><l-fr>Respirer en altitude</l-fr><l-en>Breathing at high altitude</l-en></h2>
+  <div class="fr"><p>Dans tes poumons, l’hémoglobine (Hb) capture le dioxygène : Hb + O<sub>2</sub> ⇌ HbO<sub>2</sub>. En haute montagne, la pression du dioxygène est plus basse. L’équilibre va vers la gauche, et le sang en transporte moins : on s’essouffle vite. Avec le temps, le corps s’adapte. Les reins libèrent une hormone, l’érythropoïétine, qui fait fabriquer plus de globules rouges. Il y a alors plus d’hémoglobine, un réactif, et l’équilibre revient vers la droite.</p></div>
+  <div class="en"><p>In your lungs, hemoglobin (Hb) captures oxygen: Hb + O<sub>2</sub> ⇌ HbO<sub>2</sub>. High in the mountains, the pressure of oxygen is lower. The equilibrium goes to the left, and the blood carries less of it: we get out of breath quickly. Over time, the body adapts. The kidneys release a hormone, erythropoietin, which makes the body produce more red blood cells. There is then more hemoglobin, a reactant, and the equilibrium shifts back to the right.</p></div>
+</section>
+<section class="notes" id="sulfurique">
+  <h2><l-fr>Un compromis à 450 °C</l-fr><l-en>A compromise at 450 °C</l-en></h2>
+  <div class="fr"><p>Pour fabriquer l’acide sulfurique, on transforme SO<sub>2</sub> et O<sub>2</sub> en SO<sub>3</sub>. La réaction est exothermique : le froid donnerait plus de SO<sub>3</sub>, mais elle serait trop lente. Les usines travaillent vers 400 à 450 °C, avec un catalyseur d’oxyde de vanadium. La pression aiderait aussi, mais elle coûte cher, et on obtient déjà environ 99,5 % de conversion presque sans elle. L’équilibre idéal n’est donc pas toujours celui qu’on choisit.</p></div>
+  <div class="en"><p>To make sulfuric acid, SO<sub>2</sub> and O<sub>2</sub> are turned into SO<sub>3</sub>. The reaction is exothermic: cold conditions would give more SO<sub>3</sub>, but it would be too slow. Plants run at about 400 to 450 °C, with a vanadium oxide catalyst. Pressure would help too, but it is expensive, and about 99.5% conversion is already reached almost without it. So the ideal equilibrium is not always the one we choose.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle">OpenStax, Chemistry 2<sup>e</sup>, 13.3 Shifting Equilibria</a></li><li><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/22-6-modifications-in-respiratory-functions">OpenStax, Anatomy and Physiology 2<sup>e</sup>, 22.6 Modifications in Respiratory Functions</a></li><li><a href="https://chemguide.co.uk/physical/equilibria/contact.html">Chemguide, The Contact Process</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH4U : E1.3, E2.1</l-fr><l-en>SCH4U curriculum (codes of the French document): E1.3, E2.1</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="lechatelier.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Le principe de Le Chatelier : la concentration</l-fr><l-en>Le Chatelier’s principle: concentration</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chimie, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sch4u/pression.html" data-title="Le Chatelier: volume, pressure and temperature | SCH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Organic</a>
+<a data-to="index.html#C">Structure</a>
+<a data-to="index.html#D">Energy and rates</a>
+<a data-to="index.html#E">Equilibrium</a>
+<a data-to="index.html#F">Electrochemistry</a>
+</nav>
+<a class="lang" data-to="../../sch4u/pression.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chemistry, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+</template>
+</body>
+</html>
