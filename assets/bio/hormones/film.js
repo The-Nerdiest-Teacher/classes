@@ -1,29 +1,7 @@
 H.charge('goitre corps cerveau cerveau_coupe hypophyse thyroide surrenale pancreas uterus testicule coeur foie_org muscle neurone_m rcpg prot_g cyclase kinase enzyme rec_noyau rein_coupe globule');
 const CH = '#f0642c', CR = '#1391b3', CS = '#8a4fe0', CAMP = '#e8a200';
 
-/* two shapes of hormones: 0 = a ball, 1 = a steroid (three rings of six and one of five) */
-function stero(x, y, s, al = 1, rot = 0) {
-  if (al < .02) return; const g = D.g, u = D.u, poly = (cx, cy, n, r, a0) => { g.beginPath(); for (let i = 0; i < n; i++) g.lineTo((cx + r * Math.cos(a0 + i * 2 * Math.PI / n)) * s * u, -(cy + r * Math.sin(a0 + i * 2 * Math.PI / n)) * s * u); g.closePath(); g.fill(); g.stroke(); }; g.save(); g.globalAlpha = al; g.translate(D.X(x), D.Y(y)); g.rotate(-rot); g.fillStyle = CS; g.strokeStyle = '#efe6ff'; g.lineWidth = .07 * s * u; g.lineJoin = 'round'; const r = .34, h = r * .866; for (const [a, b] of [[-.88, -.26], [-.88 + 2 * h, -.26], [-.88 + 3 * h, -.26 + 1.5 * r]]) poly(a, b, 6, r, Math.PI / 6); poly(-.88 + 5 * h - .035, -.26 + 1.5 * r - .06, 5, r * .87, Math.PI / 2 + .3); g.restore();
-}
-const horm = (x, y, al = 1, r = .17, k = 0) => { if (al < .02) return; if (k) stero(x, y, r * 2.4, al); else { D.shade(x, y, r, al * .5); D.ball(CH, x, y, r, al, ''); } };
-/* a receptor that opens toward the angle a. k = 0 for the ball, 1 for the other shape */
-function recep(x, y, a, s, k, al = 1, c) {
-  if (al < .02) return; const g = D.g, u = D.u * s; g.save(); g.globalAlpha = al; g.translate(D.X(x), D.Y(y)); g.rotate(-(a - Math.PI / 2)); g.fillStyle = c || (k ? '#9aa3b8' : CR); g.strokeStyle = k ? '#646d85' : '#0a566c'; g.lineWidth = .05 * u; g.lineJoin = 'round'; g.beginPath(); g.moveTo(-.2 * u, .3 * u); g.lineTo(-.34 * u, -.42 * u); if (k) { g.lineTo(-.2 * u, -.42 * u); g.lineTo(-.2 * u, -.16 * u); g.lineTo(0, 0); g.lineTo(.2 * u, -.16 * u); g.lineTo(.2 * u, -.42 * u); } else { g.lineTo(-.22 * u, -.42 * u); g.arc(0, -.36 * u, .22 * u, Math.PI, 0, true); } g.lineTo(.34 * u, -.42 * u); g.lineTo(.2 * u, .3 * u); g.closePath(); g.fill(); g.stroke(); g.restore();
-}
-/* a cell with its receptors all around. o = { k, n, vif, c, pris } */
-function cellule(x, y, r, al, o = {}) {
-  if (al < .02) return; const n = o.n || 7, v = o.vif || 0; H.halo(x, y, r * 1.75, '#ffb52e', .85 * v * al); if (o.k != null) for (let i = 0; i < n; i++) { const a = (o.a0 || .4) + i * 2 * Math.PI / n, q = r + .1; recep(x + q * Math.cos(a), y + q * Math.sin(a), a, o.s || .8, o.k, al); if (o.pris && i < o.pris * n) horm(x + (q + .36 * (o.s || .8)) * Math.cos(a), y + (q + .36 * (o.s || .8)) * Math.sin(a), al, .2 * (o.s || .8)); }
-  const g = D.g, u = D.u, C = o.c || ['#fff3d9', '#e4b567']; H.disque(x + .04, y - .1, r * 1.02, 'rgba(27,22,51,.12)', al); H.disque(x, y, r, C[1], al); H.disque(x, y, r - .1, H.col(C[0], '#ffe08a', v * .7), al); D.ball('#8f6be8', x - .12 * r, y + .08 * r, .36 * r, al, '');
-}
 const PH = { bg: '#ffdccb', fg: '#8a2c0a' }, PR = { bg: '#d3eef6', fg: '#07505f' }, PS = { bg: '#e9defc', fg: '#4e1fa6' }, NO = { bg: INK, fg: '#fff' }, OK = { bg: '#d5f2e1', fg: '#0a5a33' }, OR = { bg: '#fff1c4', fg: '#6a4d00' };
-/* hormones carried by a vessel */
-const portees = (F, t, al, o = {}) => { const n = o.n || 6; for (let i = 0; i < n; i++) { const k = ((i + .5) / n + t * (o.v || .06)) % 1, q = H.sur(F, k); if (o.max && k > o.max) continue; horm(q[0], q[1] + Math.sin(i * 2.7 + t * .8) * (o.e || .4), al * Math.min(1, k * 9, (1 - k) * 9), o.r || .17, o.k); } };
-/* the organs in the body: P = place of a point of the body on the screen */
-function organes(P, s, al, o = {}) {
-  if (al < .02) return; H.mod('cerveau', ...P(0, 5.35), .5 * s, al * .55); H.mod('hypophyse', ...P(0, 5.0), .3 * s, al); H.mod('thyroide', ...P(0, 3.95), .34 * s, al); for (const m of [1, -1]) { H.mod('rein_coupe', ...P(m * .95, -.05), .42 * s, al * .9, 0, m); H.mod('surrenale', ...P(m * .8, 1.05), .3 * s, al); } H.mod('pancreas', ...P(.1, .5), .42 * s, al);
-}
-function flammes(x, y, s, t, al) { if (al < .02) return; H.halo(x, y + .2 * s, 1.3 * s, '#ffb52e', .5 * al); const g = D.g; g.save(); g.globalAlpha = al; for (const [c, k] of [['#ff7a1e', 1], ['#ffb52e', .68], ['#fff0a8', .36]]) { const h = s * k * (1 + .06 * Math.sin(t * 11 + k * 5)), w = .42 * s * k, d = .06 * s * Math.sin(t * 7 + k * 3), X = q => D.X(x + q), Y = q => D.Y(y - .45 * s + q); g.fillStyle = c; g.beginPath(); g.moveTo(X(d), Y(h * 1.25)); g.bezierCurveTo(X(w * .5 + d), Y(h * .8), X(w * 1.25), Y(h * .5), X(w * .9), Y(h * .18)); g.bezierCurveTo(X(w * .6), Y(-h * .06), X(-w * .6), Y(-h * .06), X(-w * .9), Y(h * .18)); g.bezierCurveTo(X(-w * 1.25), Y(h * .5), X(-w * .5 + d), Y(h * .8), X(d), Y(h * 1.25)); g.fill(); } g.restore(); }
-
 function creerFilm({ at, SC, _, LG }) {
   const T = {
     ho: at(0, 0, 'hormones'), sa: at(0, 1, 'sang'), pt: at(0, 1, 'partout'), rp: at(0, 2, 'repond'),
@@ -36,7 +14,6 @@ function creerFilm({ at, SC, _, LG }) {
     b1: at('bilan', 0, 'glande'), b2: at('bilan', 0, 'sang'), b3: at('bilan', 0, 'cible'), b4: at('bilan', 1, 'surface'), b5: at('bilan', 1, 'adn'), b6: at('bilan', 2, 'retro')
   };
   const pil = (s, x, y, al, o = {}) => D.pill(s, x, y, { al, size: .42, ...o });
-  const vaisseau = (P, w, t, al, o = {}) => { H.tube(P, w, H.SANG, al, { mat: 1, bout: 'butt', plat: 1 }); const F = H.fil(P); H.globules(F, t, { n: o.g || 12, v: o.v || .05, r: w * .15, ecart: w * .24, al: al * .9 }); return F; };
 
   return {
     0(t) {

@@ -154,3 +154,33 @@ function voltmetre(x, y, val, al, a, b) { if (al < .02) return; if (a) { D.ligne
 /* the glow of an impulse on the pictures neurone_m and neurone_n. k = place on the axon, 0 to 1 */
 const axe = (k, x, y, s) => [x + L(-4.4, 4.9, k) * s, y];
 function lueur(x, y, r, al, c = '#ff7a2e') { H.halo(x, y, r * 2.4, c, .9 * al); H.disque(x, y, r * .55, '#fff6d8', al); }
+
+/* ---- hormones, receptors, cells and vessels ---- */
+/* two shapes of hormones: 0 = a ball, 1 = a steroid (three rings of six and one of five) */
+function stero(x, y, s, al = 1, rot = 0) {
+  if (al < .02) return; const g = D.g, u = D.u, poly = (cx, cy, n, r, a0) => { g.beginPath(); for (let i = 0; i < n; i++) g.lineTo((cx + r * Math.cos(a0 + i * 2 * Math.PI / n)) * s * u, -(cy + r * Math.sin(a0 + i * 2 * Math.PI / n)) * s * u); g.closePath(); g.fill(); g.stroke(); }; g.save(); g.globalAlpha = al; g.translate(D.X(x), D.Y(y)); g.rotate(-rot); g.fillStyle = '#8a4fe0'; g.strokeStyle = '#efe6ff'; g.lineWidth = .07 * s * u; g.lineJoin = 'round'; const r = .34, h = r * .866; for (const [a, b] of [[-.88, -.26], [-.88 + 2 * h, -.26], [-.88 + 3 * h, -.26 + 1.5 * r]]) poly(a, b, 6, r, Math.PI / 6); poly(-.88 + 5 * h - .035, -.26 + 1.5 * r - .06, 5, r * .87, Math.PI / 2 + .3); g.restore();
+}
+function horm(x, y, al = 1, r = .17, k = 0) { if (al < .02) return; if (k) stero(x, y, r * 2.4, al); else { D.shade(x, y, r, al * .5); D.ball('#f0642c', x, y, r, al, ''); } }
+/* a receptor that opens toward the angle a. k = 0 for the ball, 1 for the other shape */
+function recep(x, y, a, s, k, al = 1, c) {
+  if (al < .02) return; const g = D.g, u = D.u * s; g.save(); g.globalAlpha = al; g.translate(D.X(x), D.Y(y)); g.rotate(-(a - Math.PI / 2)); g.fillStyle = c || (k ? '#9aa3b8' : '#1391b3'); g.strokeStyle = k ? '#646d85' : '#0a566c'; g.lineWidth = .05 * u; g.lineJoin = 'round'; g.beginPath(); g.moveTo(-.2 * u, .3 * u); g.lineTo(-.34 * u, -.42 * u); if (k) { g.lineTo(-.2 * u, -.42 * u); g.lineTo(-.2 * u, -.16 * u); g.lineTo(0, 0); g.lineTo(.2 * u, -.16 * u); g.lineTo(.2 * u, -.42 * u); } else { g.lineTo(-.22 * u, -.42 * u); g.arc(0, -.36 * u, .22 * u, Math.PI, 0, true); } g.lineTo(.34 * u, -.42 * u); g.lineTo(.2 * u, .3 * u); g.closePath(); g.fill(); g.stroke(); g.restore();
+}
+/* a cell with its receptors all around. o = { k, n, vif, c, pris } */
+function cellule(x, y, r, al, o = {}) {
+  if (al < .02) return; const n = o.n || 7, v = o.vif || 0; H.halo(x, y, r * 1.75, '#ffb52e', .85 * v * al); if (o.k != null) for (let i = 0; i < n; i++) { const a = (o.a0 || .4) + i * 2 * Math.PI / n, q = r + .1; recep(x + q * Math.cos(a), y + q * Math.sin(a), a, o.s || .8, o.k, al); if (o.pris && i < o.pris * n) horm(x + (q + .36 * (o.s || .8)) * Math.cos(a), y + (q + .36 * (o.s || .8)) * Math.sin(a), al, .2 * (o.s || .8)); }
+  const g = D.g, u = D.u, C = o.c || ['#fff3d9', '#e4b567']; H.disque(x + .04, y - .1, r * 1.02, 'rgba(27,22,51,.12)', al); H.disque(x, y, r, C[1], al); H.disque(x, y, r - .1, H.col(C[0], '#ffe08a', v * .7), al); D.ball('#8f6be8', x - .12 * r, y + .08 * r, .36 * r, al, '');
+}
+/* hormones carried by a vessel */
+function portees(F, t, al, o = {}) { const n = o.n || 6; for (let i = 0; i < n; i++) { const k = ((i + .5) / n + t * (o.v || .06)) % 1, q = H.sur(F, k); if (o.max && k > o.max) continue; horm(q[0], q[1] + Math.sin(i * 2.7 + t * .8) * (o.e || .4), al * Math.min(1, k * 9, (1 - k) * 9), o.r || .17, o.k); } }
+/* the organs in the body: P = place of a point of the body on the screen */
+function organes(P, s, al, o = {}) {
+  if (al < .02) return; H.mod('cerveau', ...P(0, 5.35), .5 * s, al * .55); H.mod('hypophyse', ...P(0, 5.0), .3 * s, al); H.mod('thyroide', ...P(0, 3.95), .34 * s, al); for (const m of [1, -1]) { H.mod('rein_coupe', ...P(m * .95, -.05), .42 * s, al * .9, 0, m); H.mod('surrenale', ...P(m * .8, 1.05), .3 * s, al); } H.mod('pancreas', ...P(.1, .5), .42 * s, al);
+}
+function flammes(x, y, s, t, al) { if (al < .02) return; H.halo(x, y + .2 * s, 1.3 * s, '#ffb52e', .5 * al); const g = D.g; g.save(); g.globalAlpha = al; for (const [c, k] of [['#ff7a1e', 1], ['#ffb52e', .68], ['#fff0a8', .36]]) { const h = s * k * (1 + .06 * Math.sin(t * 11 + k * 5)), w = .42 * s * k, d = .06 * s * Math.sin(t * 7 + k * 3), X = q => D.X(x + q), Y = q => D.Y(y - .45 * s + q); g.fillStyle = c; g.beginPath(); g.moveTo(X(d), Y(h * 1.25)); g.bezierCurveTo(X(w * .5 + d), Y(h * .8), X(w * 1.25), Y(h * .5), X(w * .9), Y(h * .18)); g.bezierCurveTo(X(w * .6), Y(-h * .06), X(-w * .6), Y(-h * .06), X(-w * .9), Y(h * .18)); g.bezierCurveTo(X(-w * 1.25), Y(h * .5), X(-w * .5 + d), Y(h * .8), X(d), Y(h * 1.25)); g.fill(); } g.restore(); }
+
+/* a blood vessel with its red blood cells; returns the line to place things on it */
+function vaisseau(P, w, t, al, o = {}) { H.tube(P, w, o.veine ? H.VEINE : H.SANG, al, { mat: 1, bout: 'butt', plat: 1 }); const F = H.fil(P); H.globules(F, t, { n: o.g || 12, v: o.v || .05, r: w * .15, ecart: w * .24, al: al * .9 }); return F; }
+/* glucose carried by a vessel, n of them (n may grow little by little) */
+function sucre(F, t, al, n, o = {}) { const N = o.max || 40, M = [7, 5, 3, 11].find(m => N % m); for (let i = 0; i < N; i++) { const q = cl(n - i); if (q < .02) continue; const k = (((i * M) % N + .5) / N + t * (o.v || .05)) % 1, z = H.sur(F, k); grain('glu', z[0], z[1] + Math.sin(i * 2.7 + t * .7) * (o.e || .5), al * q * Math.min(1, k * 12, (1 - k) * 12), o.z || 1.7); } }
+/* a stomach with food; v = how fast it moves */
+function estomac(x, y, s, t, v, al) { if (al < .02) return; const P = [[-.35, 1.25], [-.3, .75], [.1, .1], [.15, -.45], [-.35, -.75], [-.95, -.55]].map(([a, b]) => [x + a * s, y + b * s]); H.tube([P[0], P[1]], .3 * s, ['#b34b5b', '#f08d97', '#fbc3c8'], al, { mat: 1 }); H.tube(P.slice(1), (1.02 + .06 * Math.sin(t * v)) * s, ['#b34b5b', '#f08d97', '#fbc3c8'], al, { mat: 1 }); const F = H.fil(P.slice(1)); for (let i = 0; i < 5; i++) { const k = ((t * .08 * v / 3 + i / 5) % 1), q = H.sur(F, k); H.disque(q[0] + .12 * s * Math.sin(i * 3 + t * v), q[1], .1 * s, '#8a5a2b', al * Math.min(1, k * 6, (1 - k) * 6)); } }

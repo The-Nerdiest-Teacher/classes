@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La glycémie | SBI4U</title>
+<meta name="description" content="Tu manges trois fois par jour, mais ton cerveau a besoin de sucre à chaque seconde. Suis les deux hormones qui remplissent et vident tes réserves.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<meta property="og:title" content="La glycémie | SBI4U">
+<meta property="og:description" content="Tu manges trois fois par jour, mais ton cerveau a besoin de sucre à chaque seconde. Suis les deux hormones qui remplissent et vident tes réserves.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sbi4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/bio/glycemie/lecon.js" defer></script>
+<script src="../assets/bio/glycemie/voix.js" defer></script>
+<script src="../assets/bio/outils/homeostasie.js" defer></script>
+<script src="../assets/bio/glycemie/film.js" defer></script>
+<script src="../assets/bio/glycemie/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sbi4u" data-lesson="glycemie" data-world="voletD">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Biochimie cellulaire</a>
+<a href="index.html#C">Processus métaboliques</a>
+<a href="index.html#D">Homéostasie</a>
+<a href="index.html#E">Génétique moléculaire</a>
+<a href="index.html#F">Populations et écosystèmes</a>
+</nav>
+<a class="lang" href="../en/sbi4u/glycemie.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Homéostasie</l-fr><l-en>Homeostasis</l-en></a></p>
+<h1><l-fr>La glycémie</l-fr><l-en>Blood sugar</l-en></h1>
+<p class="intro"><l-fr>Tu manges trois fois par jour, mais ton cerveau a besoin de sucre à chaque seconde. Suis les deux hormones qui remplissent et vident tes réserves.</l-fr><l-en>You eat three times a day, but your brain needs sugar every second. Follow the two hormones that fill and empty your reserves.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : La glycémie" data-en="Animated lesson: Blood sugar">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">La glycémie</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="La glycémie"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#deux"><l-fr>Insuline et glucagon</l-fr><l-en>Insulin and glucagon</l-en></a></li><li><a href="#types"><l-fr>Deux diabètes</l-fr><l-en>Two kinds of diabetes</l-en></a></li><li><a href="#pieges"><l-fr>Les erreurs à éviter</l-fr><l-en>Mistakes to avoid</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>nommer les cellules du pancréas et leurs hormones</l-fr><l-en>name the cells of the pancreas and their hormones</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>expliquer comment l’insuline fait baisser la glycémie</l-fr><l-en>explain how insulin lowers blood sugar</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>expliquer le rôle du glycogène</l-fr><l-en>explain the role of glycogen</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>expliquer pourquoi l’insuline et le glucagon sont antagonistes</l-fr><l-en>explain why insulin and glucagon are antagonistic</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>lire la courbe de la glycémie d’une journée</l-fr><l-en>read the blood sugar curve of a day</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>comparer les diabètes de type 1 et de type 2</l-fr><l-en>compare type 1 and type 2 diabetes</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe3ff">1</button></td><td><l-fr>Les îlots du pancréas</l-fr><l-en>The islets of the pancreas</l-en></td><td><l-fr>Cellules bêta : insuline. Cellules alpha : glucagon.</l-fr><l-en>Beta cells: insulin. Alpha cells: glucagon.</l-en></td><td><l-fr>Le pancréas mesure et répond sans attendre un ordre du cerveau.</l-fr><l-en>The pancreas measures and responds without waiting for an order from the brain.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#fff1c4">2</button></td><td><l-fr>Après un repas : l’insuline</l-fr><l-en>After a meal: insulin</l-en></td><td><l-fr>L’insuline ouvre la porte : elle fait venir des transporteurs de glucose à la surface.</l-fr><l-en>Insulin opens the door: it brings glucose transporters to the surface.</l-en></td><td><l-fr>Muscles, foie et graisse prennent le glucose. Le cerveau en prend sans insuline.</l-fr><l-en>Muscles, liver and fat take up the glucose. The brain takes it up without insulin.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#fff1c4">3</button></td><td><l-fr>La réserve du foie</l-fr><l-en>The reserve in the liver</l-en></td><td><l-fr>Glucose en trop : glycogène d’abord, gras ensuite.</l-fr><l-en>Extra glucose: glycogen first, then fat.</l-en></td><td><l-fr>Seul le foie peut remettre son glucose dans le sang pour les autres organes.</l-fr><l-en>Only the liver can put its glucose back into the blood for the other organs.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#fff1c4">4</button></td><td><l-fr>Entre les repas : le glucagon</l-fr><l-en>Between meals: glucagon</l-en></td><td><l-fr>Glycémie basse : glucagon, découpe du glycogène, glucose dans le sang.</l-fr><l-en>Low blood sugar: glucagon, glycogen cut up, glucose in the blood.</l-en></td><td><l-fr>Après une nuit de jeûne, le foie peut aussi fabriquer du glucose à partir d’acides aminés.</l-fr><l-en>After a night without food, the liver can also make glucose from amino acids.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffd0ca">5</button></td><td><l-fr>Une journée dans ton sang</l-fr><l-en>A day in your blood</l-en></td><td><l-fr>L’insuline suit les repas. Le glucagon tient la nuit.</l-fr><l-en>Insulin follows the meals. Glucagon holds the night.</l-en></td><td><l-fr>Deux rétroactions négatives opposées gardent la glycémie dans une zone étroite.</l-fr><l-en>Two opposite negative feedbacks keep blood sugar within a narrow zone.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffd0ca">6</button></td><td><l-fr>Le diabète</l-fr><l-en>Diabetes</l-en></td><td><l-fr>Type 1 : pas d’insuline. Type 2 : une insuline mal entendue.</l-fr><l-en>Type 1: no insulin. Type 2: insulin that is poorly heard.</l-en></td><td><l-fr>À long terme, trop de glucose abîme les petits vaisseaux des yeux, des reins et des nerfs.</l-fr><l-en>Over time, too much glucose damages the small vessels of the eyes, kidneys and nerves.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="deux">
+  <h2><l-fr>Insuline et glucagon</l-fr><l-en>Insulin and glucagon</l-en></h2>
+  <div class="fr"><div class="defile"><table><tr><th></th><th>Insuline</th><th>Glucagon</th></tr><tr><td>Cellules</td><td>bêta</td><td>alpha</td></tr><tr><td>Libérée quand</td><td>la glycémie est haute</td><td>la glycémie est basse</td></tr><tr><td>Cibles</td><td>muscles, foie, graisse</td><td>foie surtout</td></tr><tr><td>Glycogène</td><td>elle le fait fabriquer</td><td>il le fait découper</td></tr><tr><td>Effet</td><td>la glycémie baisse</td><td>la glycémie monte</td></tr></table></div><p>Tout ton sang contient environ 5 grammes de glucose, soit une cuillère à thé. Ton cerveau en brûle environ 120 grammes par jour. Il faut donc en remettre sans arrêt.</p></div>
+  <div class="en"><div class="defile"><table><tr><th></th><th>Insulin</th><th>Glucagon</th></tr><tr><td>Cells</td><td>beta</td><td>alpha</td></tr><tr><td>Released when</td><td>blood sugar is high</td><td>blood sugar is low</td></tr><tr><td>Targets</td><td>muscles, liver, fat</td><td>mainly the liver</td></tr><tr><td>Glycogen</td><td>it has it made</td><td>it has it cut up</td></tr><tr><td>Effect</td><td>blood sugar goes down</td><td>blood sugar goes up</td></tr></table></div><p>All of your blood contains about 5 grams of glucose, which is one teaspoon. Your brain burns about 120 grams a day. So glucose must be added all the time.</p></div>
+</section>
+<section class="notes" id="types">
+  <h2><l-fr>Deux diabètes</l-fr><l-en>Two kinds of diabetes</l-en></h2>
+  <div class="fr"><div class="defile"><table><tr><th></th><th>Type 1</th><th>Type 2</th></tr><tr><td>Cause</td><td>les cellules bêta sont détruites par le système immunitaire</td><td>les cellules cibles répondent mal, puis le pancréas s’épuise</td></tr><tr><td>Début</td><td>souvent chez les jeunes, en quelques semaines</td><td>souvent chez les adultes, en plusieurs années</td></tr><tr><td>Part des cas</td><td>environ 1 sur 10</td><td>environ 9 sur 10</td></tr><tr><td>Traitement</td><td>insuline, tous les jours</td><td>alimentation, activité, comprimés, parfois insuline</td></tr></table></div><p>Le type 1 n’est pas causé par le sucre ni par les habitudes. Le type 2 dépend des gènes, de l’âge, du milieu et des habitudes.</p></div>
+  <div class="en"><div class="defile"><table><tr><th></th><th>Type 1</th><th>Type 2</th></tr><tr><td>Cause</td><td>the beta cells are destroyed by the immune system</td><td>the target cells respond poorly, then the pancreas wears out</td></tr><tr><td>Start</td><td>often in young people, within a few weeks</td><td>often in adults, over several years</td></tr><tr><td>Share of cases</td><td>about 1 in 10</td><td>about 9 in 10</td></tr><tr><td>Treatment</td><td>insulin, every day</td><td>food, activity, tablets, sometimes insulin</td></tr></table></div><p>Type 1 is not caused by sugar or by habits. Type 2 depends on genes, age, surroundings and habits.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les erreurs à éviter</l-fr><l-en>Mistakes to avoid</l-en></h2>
+  <div class="fr"><ul><li><b>Glucagon et glycogène.</b> Le glucagon est une hormone. Le glycogène est une réserve de glucose. Le glucagon fait découper le glycogène.</li><li><b>« L’insuline détruit le sucre. »</b> Elle le fait entrer dans les cellules, qui le brûlent ou le rangent.</li><li><b>« Le diabète, c’est avoir mangé trop de sucre. »</b> C’est faux pour le type 1, et trop simple pour le type 2.</li></ul></div>
+  <div class="en"><ul><li><b>Glucagon and glycogen.</b> Glucagon is a hormone. Glycogen is a reserve of glucose. Glucagon has the glycogen cut up.</li><li><b>“Insulin destroys sugar.”</b> It makes it enter the cells, which burn it or store it.</li><li><b>“Diabetes comes from eating too much sugar.”</b> This is false for type 1, and too simple for type 2.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Règle une glycémie</l-fr><l-en>1. Control a blood sugar level</l-en></a></li><li><a href="#ex2"><l-fr>2. Du repas au retour à la normale</l-fr><l-en>2. From the meal back to normal</l-en></a></li><li><a href="#ex3"><l-fr>3. Insuline ou glucagon?</l-fr><l-en>3. Insulin or glucagon?</l-en></a></li><li><a href="#ex4"><l-fr>4. Explique avec tes mots</l-fr><l-en>4. Explain in your own words</l-en></a></li><li><a href="#ex5"><l-fr>5. Les mots de la leçon</l-fr><l-en>5. The words of the lesson</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Règle une glycémie</l-fr><l-en>1. Control a blood sugar level</l-en></h2>
+  <p><l-fr>Donne un repas ou fais courir la personne, puis regarde la courbe. Change ensuite de personne. Avec le type 1, essaie de garder la glycémie dans la zone verte à l’aide de l’insuline.</l-fr><l-en>Give a meal or make the person run, then watch the curve. Then change the person. With type 1, try to keep blood sugar in the green zone with the help of insulin.</l-en></p>
+  <div class="perso" data-exercice="0"><canvas></canvas></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Du repas au retour à la normale</l-fr><l-en>2. From the meal back to normal</l-en></h2>
+  <div class="ordre" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Insuline ou glucagon?</l-fr><l-en>3. Insulin or glucagon?</l-en></h2>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Explique avec tes mots</l-fr><l-en>4. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Les mots de la leçon</l-fr><l-en>5. The words of the lesson</l-en></h2>
+  <div class="cartes" data-exercice="4"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#toronto"><l-fr>Une découverte de Toronto</l-fr><l-en>A discovery made in Toronto</l-en></a></li><li><a href="#pancreas-artificiel"><l-fr>Une boucle dans un téléphone</l-fr><l-en>A feedback loop in a phone</l-en></a></li></ul>
+
+<section class="notes" id="toronto">
+  <h2><l-fr>Une découverte de Toronto</l-fr><l-en>A discovery made in Toronto</l-en></h2>
+  <div class="fr"><p>Avant 1922, un diabète de type 1 tuait en quelques mois. En mai 1921, Frederick Banting et Charles Best commencent leurs expériences à l’Université de Toronto, dans le laboratoire de John Macleod. Le biochimiste James Collip purifie ensuite l’extrait de pancréas.</p><p>En janvier 1922, Leonard Thompson, 13 ans, reçoit une première injection. Elle échoue. Le 23 janvier, un extrait plus pur ramène sa glycémie à la normale. Le prix Nobel de 1923 va à Banting et à Macleod, qui partagent l’argent avec Best et Collip.</p></div>
+  <div class="en"><p>Before 1922, type 1 diabetes killed within a few months. In May 1921, Frederick Banting and Charles Best started their experiments at the University of Toronto, in the laboratory of John Macleod. The biochemist James Collip then purified the pancreas extract.</p><p>In January 1922, Leonard Thompson, aged 13, received a first injection. It failed. On January 23, a purer extract brought his blood sugar back to normal. The 1923 Nobel Prize went to Banting and Macleod, who shared the money with Best and Collip.</p></div>
+</section>
+<section class="notes" id="pancreas-artificiel">
+  <h2><l-fr>Une boucle dans un téléphone</l-fr><l-en>A feedback loop in a phone</l-en></h2>
+  <div class="fr"><p>Aujourd’hui, un petit capteur collé sur le bras mesure le glucose sous la peau toutes les quelques minutes. Il envoie le résultat à un téléphone ou à une pompe à insuline. Certains systèmes règlent la dose tout seuls.</p><p>Nomme les parties de la boucle : le capteur est le récepteur, le programme est l’intégrateur, et la pompe est l’effecteur. La personne doit encore annoncer ses repas, car l’insuline injectée agit plus lentement que celle du pancréas.</p></div>
+  <div class="en"><p>Today, a small sensor stuck to the arm measures the glucose under the skin every few minutes. It sends the result to a phone or an insulin pump. Some systems adjust the dose on their own.</p><p>Name the parts of the loop: the sensor is the receptor, the program is the integrator, and the pump is the effector. The person still has to announce meals, because injected insulin acts more slowly than insulin from the pancreas.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/17-9-the-endocrine-pancreas">OpenStax, Anatomy and Physiology 2<sup>e</sup>, 17.9 The Endocrine Pancreas</a></li><li><a href="https://openstax.org/books/biology-2e/pages/37-3-regulation-of-body-processes">OpenStax, Biology 2<sup>e</sup>, 37.3 Regulation of Body Processes</a></li><li><a href="https://www.thecanadianencyclopedia.ca/en/article/the-discovery-of-insulin">L’Encyclopédie canadienne, The Discovery of Insulin</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI4U : D1.1, D1.2, D2.1, D2.4</l-fr><l-en>SBI4U curriculum (codes of the French document): D1.1, D1.2, D2.1, D2.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="hormones.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les hormones</l-fr><l-en>Hormones</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biologie, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sbi4u/glycemie.html" data-title="Blood sugar | SBI4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Biochemistry</a>
+<a data-to="index.html#C">Metabolic processes</a>
+<a data-to="index.html#D">Homeostasis</a>
+<a data-to="index.html#E">Molecular genetics</a>
+<a data-to="index.html#F">Population dynamics</a>
+</nav>
+<a class="lang" data-to="../../sbi4u/glycemie.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biology, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+</template>
+</body>
+</html>
