@@ -4,6 +4,10 @@ const forme_ = (...n) => Object.fromEntries(n.map(q => [q, `outils/formes/${q}.w
 const passe = (u, k = 6) => cl(Math.min(u * k, (1 - u) * k));                                   // appears at u = 0, goes away at u = 1
 /* the point at the part u of a road of points */
 const surRoute = (P, u) => { const l = [0]; for (let i = 1; i < P.length; i++) l.push(l[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const f = cl(u) * l[l.length - 1]; let i = 1; while (i < P.length - 1 && l[i] < f) i++; return mix(P[i - 1], P[i], cl((f - l[i - 1]) / (l[i] - l[i - 1] || 1))); };
+/* the genetic code: acide('GAG') = 'Glu', acide('TAA') = '' (stop). Works with T or U */
+const AA3 = { F: 'Phe', L: 'Leu', S: 'Ser', Y: 'Tyr', C: 'Cys', W: 'Trp', P: 'Pro', H: 'His', Q: 'Gln', R: 'Arg', I: 'Ile', M: 'Met', T: 'Thr', N: 'Asn', K: 'Lys', V: 'Val', A: 'Ala', D: 'Asp', E: 'Glu', G: 'Gly' };
+const acide = c => { const n = [...c].map(l => 'TCAG'.indexOf(l === 'U' ? 'T' : l)); if (n.length < 3 || n.some(i => i < 0)) return null; const q = 'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG'[n[0] * 16 + n[1] * 4 + n[2]]; return q === '*' ? '' : AA3[q]; };
+const COULEUR_AA = { Met: '#ec6a24', Glu: '#d93a3f', Val: '#2b6fd6', Tyr: '#2f9e6b', Cys: '#e0ac1c', Ser: '#9457d8', Ile: '#1f9fae', Ala: '#7a8797', Gly: '#b9793a', Leu: '#5468c8', Pro: '#c2559a', His: '#58a53c', Thr: '#b8662e', Lys: '#3c86a8', Arg: '#6b4fc0', Asp: '#c8504c', Asn: '#c98a2c', Gln: '#a9497a', Phe: '#4d7d3a', Trp: '#5b5f9e' };
 Object.assign(OUTILS, {
   /* a mouse that stands on the height y (needs forme_('souris')). s = 1 looks to the right. mort: on its back */
   souris(x, y, z = 1, s = 1, al = 1, mort = 0) {
@@ -50,5 +54,18 @@ Object.assign(OUTILS, {
     if (o.barreaux !== false) for (let i = 0; i < 40; i++) { const u = i / 40, d = mod(u - e + .5, 1) - .5; if (Math.abs(d) < g0 + .012 && g0 > 0) continue; this.ligne([arc(u, u, r - w * .27, 1)[0], arc(u, u, r + w * .27, 1)[0]], '#fff', w * .11, al * .45); }
   },
   /* a small round loop of DNA or RNA seen from far: a wavy line */
-  ruban(x, y, l, al = 1, c = BRIN1, o = {}) { if (al < .01) return; const z = o.z || 1, t = o.t || 0, P = Array.from({ length: 41 }, (_, i) => { const u = i / 40; return [x + (u - .5) * l, y + .16 * z * Math.sin(u * (o.n || 4) * 2 * Math.PI + t * 2)]; }); this.tourne(x, y, o.rot || 0, () => { this.ligne(P.map(([a, b]) => [a + .03, b - .06]), 'rgba(27,22,51,.18)', .17 * z, al); this.ligne(P, sombre(c, .2), .16 * z, al); this.ligne(P.map(([a, b]) => [a, b + .02 * z]), clair(c, .15), .09 * z, al); }); }
+  ruban(x, y, l, al = 1, c = BRIN1, o = {}) { if (al < .01) return; const z = o.z || 1, t = o.t || 0, P = Array.from({ length: 41 }, (_, i) => { const u = i / 40; return [x + (u - .5) * l, y + .16 * z * Math.sin(u * (o.n || 4) * 2 * Math.PI + t * 2)]; }); this.tourne(x, y, o.rot || 0, () => { this.ligne(P.map(([a, b]) => [a + .03, b - .06]), 'rgba(27,22,51,.18)', .17 * z, al); this.ligne(P, sombre(c, .2), .16 * z, al); this.ligne(P.map(([a, b]) => [a, b + .02 * z]), clair(c, .15), .09 * z, al); }); },
+  /* one letter on a square. o.c = colour, o.vif = 0 to 1: a red frame around it */
+  tuile(l, x, y, w, al = 1, o = {}) { if (al < .01) return; this.plaque(x, y - .05 * w, w * .92, w * .92, 'rgba(27,22,51,.16)', al, w * .14); this.plaque(x, y, w * .92, w * .92, o.c || BASES[l] || '#dfe5f1', al, w * .14); this.big(l, x, y, w * .60, al, { w: 750, note: false }); if (o.vif > .01) this.cadreDe(x, y, w * 1.02, w * 1.02, al * o.vif, RED); },
+  /* where the letter i of a gene stands: w = width of a letter, e = space between two codons */
+  placeGene(i, x, w, e = w * .38) { return x + (i + .5) * w + Math.floor(i / 3) * e; }, largeurGene(n, w, e = w * .38) { return n * w + (Math.ceil(n / 3) - 1) * e; },
+  /* a gene (coding strand) with its protein below, centred on x. o.al(i) letters, o.vif = { i: strength }, o.prot = 0 to 1 how much of the protein is there, o.dy = distance to the protein, o.aa(j) = 0 to 1 */
+  gene(seq, x, y, w, al = 1, o = {}) {
+    if (al < .01) return; const e = w * .38, x0 = x - this.largeurGene(o.n || seq.length, w, e) / 2, N = Math.floor(seq.length / 3), dy = o.dy || w * 1.75, r = o.r || w * .62, X = i => this.placeGene(i, x0, w, e), V = j => X(j * 3 + 1);
+    [...seq].forEach((l, i) => l !== ' ' && this.tuile(l, X(i), y, w, al * (o.al ? o.al(i) : 1), { vif: o.vif && o.vif[i] })); if (!o.prot) return; let fin = N; for (let j = 0; j < N; j++) if (acide(seq.slice(j * 3, j * 3 + 3)) === '') { fin = j; break; }
+    const K = j => cl(o.prot * N * 1.15 - j) * al; for (let j = 1; j < fin; j++) this.ligne([[V(j - 1), y - dy], [V(j), y - dy]], '#6d7688', w * .16, K(j));
+    for (let j = 0; j < N; j++) { if (j > fin) { if (o.perdu !== false) this.place(V(j), y - dy, r * .9, K(j) * .5); continue; } this.ligne([[V(j) - w * 1.3, y - w * .56], [V(j) - w * 1.3, y - w * .66], [V(j) + w * 1.3, y - w * .66], [V(j) + w * 1.3, y - w * .56]], '#6d7688', w * .05, K(j)); if (j === fin) { this.hexagone(V(j), y - dy, r * 1.05, RED, K(j), '', 8, Math.PI / 8); this.big(LG === 'en' ? 'STOP' : 'ARRÊT', V(j), y - dy, r * (LG === 'en' ? .62 : .52), K(j), { w: 800, c: '#fff', note: false }); } else { const a = acide(seq.slice(j * 3, j * 3 + 3)); this.ball(COULEUR_AA[a], V(j), y - dy, r, K(j)); this.big(a, V(j), y - dy, r * .74, K(j), { w: 750, c: '#fff', note: false }); } }
+  },
+  /* a chromosome lying flat, made of named pieces: q = [[name, colour, place along x, height, how visible, turned 0 to 1], ...]. w = width of a piece */
+  morceaux(q, x, y, w, h, al = 1) { for (const [n, c, u, v = 0, k = 1, r = 0] of q) { if (k * al < .01) continue; const X = x + u, Y = y + v; this.tourne(X, Y, r * Math.PI, () => { this.plaque(X, Y - .05, w * .97, h, sombre(c, .25), al * k, h * .28); this.plaque(X, Y + .03, w * .95, h * .92, c, al * k, h * .26); this.plaque(X, Y + h * .26, w * .74, h * .16, clair(c, .5), al * k * .8, h * .08); }); this.big(n, X, Y - h * .02, h * .52, al * k, { w: 800, c: '#fff', note: false }); } },
 });

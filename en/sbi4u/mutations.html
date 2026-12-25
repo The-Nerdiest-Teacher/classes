@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mutations | SBI4U</title>
+<meta name="description" content="Changing a single letter of DNA can do nothing, or change everything. It all depends on the letter, and on the place.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<meta property="og:title" content="Mutations | SBI4U">
+<meta property="og:description" content="Changing a single letter of DNA can do nothing, or change everything. It all depends on the letter, and on the place.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sbi4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/bio/mutations/lecon.js" defer></script>
+<script src="../../assets/bio/mutations/voix.js" defer></script>
+<script src="../../assets/bio/outils/genetique.js" defer></script>
+<script src="../../assets/bio/mutations/film.js" defer></script>
+<script src="../../assets/bio/mutations/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sbi4u" data-lesson="mutations" data-world="voletE">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Biochemistry</a>
+<a href="index.html#C">Metabolic processes</a>
+<a href="index.html#D">Homeostasis</a>
+<a href="index.html#E">Molecular genetics</a>
+<a href="index.html#F">Population dynamics</a>
+</nav>
+<a class="lang" href="../../sbi4u/mutations.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#E"><l-fr>Génétique moléculaire</l-fr><l-en>Molecular genetics</l-en></a></p>
+<h1><l-fr>Les mutations</l-fr><l-en>Mutations</l-en></h1>
+<p class="intro"><l-fr>Changer une seule lettre de l’ADN peut ne rien faire, ou tout changer. Tout dépend de la lettre, et de l’endroit.</l-fr><l-en>Changing a single letter of DNA can do nothing, or change everything. It all depends on the letter, and on the place.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Les mutations" data-en="Animated lesson: Mutations">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Les mutations</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Les mutations"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#types"><l-fr>Les mutations ponctuelles</l-fr><l-en>Point mutations</l-en></a></li><li><a href="#agents"><l-fr>Les principaux mutagènes</l-fr><l-en>The main mutagens</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>distinguer les mutations silencieuse, faux-sens et non-sens;</l-fr><l-en>tell silent, missense and nonsense mutations apart;</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>expliquer pourquoi un déphasage est souvent grave;</l-fr><l-en>explain why a frameshift is often serious;</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>décrire l’effet des UV, des rayons X et du benzopyrène;</l-fr><l-en>describe the effect of UV, X-rays and benzopyrene;</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>relier une mutation à une maladie, de la base jusqu’à la cellule;</l-fr><l-en>connect a mutation to a disease, from the base to the cell;</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>distinguer une mutation somatique d’une mutation germinale.</l-fr><l-en>tell a somatic mutation from a germ-line mutation.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Changer une base</l-fr><l-en>Changing one base</l-en></td><td><l-fr>Une base en remplace une autre.</l-fr><l-en>One base replaces another.</l-en></td><td><l-fr>Silencieuse, faux-sens ou non-sens : tout dépend du nouveau codon.</l-fr><l-en>Silent, missense or nonsense: it depends on the new codon.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Le déphasage</l-fr><l-en>Frameshift</l-en></td><td><l-fr>Une base est perdue ou ajoutée.</l-fr><l-en>One base is lost or added.</l-en></td><td><l-fr>Le cadre de lecture se décale : presque toute la suite change.</l-fr><l-en>The reading frame shifts: almost everything after it changes.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffe08a">3</button></td><td><l-fr>Les agents mutagènes</l-fr><l-en>Mutagens</l-en></td><td><l-fr>Un rayonnement ou un produit chimique abîme l’ADN.</l-fr><l-en>Radiation or a chemical damages DNA.</l-en></td><td><l-fr>S’il est mal réparé avant la copie, le dégât devient une mutation.</l-fr><l-en>If it is not repaired properly before copying, the damage becomes a mutation.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffd0ca">4</button></td><td><l-fr>Des morceaux de chromosome</l-fr><l-en>Pieces of chromosome</l-en></td><td><l-fr>Un segment entier est perdu, copié, retourné ou déplacé.</l-fr><l-en>A whole segment is lost, copied, turned around or moved.</l-en></td><td><l-fr>Plusieurs gènes sont touchés à la fois.</l-fr><l-en>Several genes are affected at once.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffd0ca">5</button></td><td><l-fr>Une seule base : l’anémie falciforme</l-fr><l-en>A single base: sickle cell disease</l-en></td><td><l-fr>GAG devient GTG : un seul acide aminé change.</l-fr><l-en>GAG becomes GTG: a single amino acid changes.</l-en></td><td><l-fr>L’hémoglobine colle, le globule se déforme. Une copie protège du paludisme.</l-fr><l-en>Hemoglobin sticks, the cell bends. One copy protects from malaria.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffd0ca">6</button></td><td><l-fr>Le corps ou les enfants</l-fr><l-en>The body or the children</l-en></td><td><l-fr>L’effet dépend de la cellule touchée.</l-fr><l-en>The effect depends on which cell is hit.</l-en></td><td><l-fr>Somatique : elle reste dans le corps. Germinale : elle passe aux descendants.</l-fr><l-en>Somatic: it stays in the body. Germ-line: it passes to descendants.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="types">
+  <h2><l-fr>Les mutations ponctuelles</l-fr><l-en>Point mutations</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>Type</th><th>Brin codant</th><th>Protéine</th><th>Gravité habituelle</th></tr></thead><tbody><tr><td>Normal</td><td>ATG GAG TAT TGC</td><td>Met, Glu, Tyr, Cys</td><td></td></tr><tr><td>Silencieuse</td><td>ATG GA<b>A</b> TAT TGC</td><td>Met, Glu, Tyr, Cys</td><td>aucun effet</td></tr><tr><td>Faux-sens</td><td>ATG G<b>T</b>G TAT TGC</td><td>Met, <b>Val</b>, Tyr, Cys</td><td>de nulle à grave</td></tr><tr><td>Non-sens</td><td>ATG GAG TA<b>A</b> TGC</td><td>Met, Glu, <b>arrêt</b></td><td>souvent grave</td></tr><tr><td>Déphasage (un G perdu)</td><td>ATG AGT ATT GC…</td><td>Met, <b>Ser, Ile</b>…</td><td>souvent grave</td></tr></tbody></table></div></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>Type</th><th>Coding strand</th><th>Protein</th><th>Usual severity</th></tr></thead><tbody><tr><td>Normal</td><td>ATG GAG TAT TGC</td><td>Met, Glu, Tyr, Cys</td><td></td></tr><tr><td>Silent</td><td>ATG GA<b>A</b> TAT TGC</td><td>Met, Glu, Tyr, Cys</td><td>no effect</td></tr><tr><td>Missense</td><td>ATG G<b>T</b>G TAT TGC</td><td>Met, <b>Val</b>, Tyr, Cys</td><td>from none to serious</td></tr><tr><td>Nonsense</td><td>ATG GAG TA<b>A</b> TGC</td><td>Met, Glu, <b>stop</b></td><td>often serious</td></tr><tr><td>Frameshift (one G lost)</td><td>ATG AGT ATT GC…</td><td>Met, <b>Ser, Ile</b>…</td><td>often serious</td></tr></tbody></table></div></div>
+</section>
+<section class="notes" id="agents">
+  <h2><l-fr>Les principaux mutagènes</l-fr><l-en>The main mutagens</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>Agent</th><th>Où en trouve-t-on?</th><th>Effet sur l’ADN</th><th>Protection</th></tr></thead><tbody><tr><td>Rayons UV</td><td>soleil, lits de bronzage</td><td>deux T voisins soudés</td><td>ombre, vêtements, crème solaire</td></tr><tr><td>Rayons X et gamma</td><td>radiographies, matières radioactives</td><td>brins cassés, délétions</td><td>tablier de plomb, doses limitées</td></tr><tr><td>Benzopyrène</td><td>fumée de tabac, viande carbonisée</td><td>s’attache à G, qui est lu comme T</td><td>éviter la fumée</td></tr><tr><td>Dichlorométhane</td><td>solvant, décapant à peinture</td><td>le foie le change en molécules qui s’attachent à l’ADN</td><td>hotte, gants</td></tr></tbody></table></div></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>Agent</th><th>Where is it found?</th><th>Effect on DNA</th><th>Protection</th></tr></thead><tbody><tr><td>UV rays</td><td>the sun, tanning beds</td><td>two neighbouring Ts welded together</td><td>shade, clothing, sunscreen</td></tr><tr><td>X-rays and gamma rays</td><td>X-ray images, radioactive materials</td><td>broken strands, deletions</td><td>lead apron, limited doses</td></tr><tr><td>Benzopyrene</td><td>tobacco smoke, charred meat</td><td>sticks to G, which is read as T</td><td>avoid smoke</td></tr><tr><td>Dichloromethane</td><td>solvent, paint stripper</td><td>the liver turns it into molecules that stick to DNA</td><td>fume hood, gloves</td></tr></tbody></table></div></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Mute un gène</l-fr><l-en>1. Mutate a gene</l-en></a></li><li><a href="#ex2"><l-fr>2. Quelle mutation?</l-fr><l-en>2. Which mutation?</l-en></a></li><li><a href="#ex3"><l-fr>3. Vrai ou faux?</l-fr><l-en>3. True or false?</l-en></a></li><li><a href="#ex4"><l-fr>4. Explique avec tes mots</l-fr><l-en>4. Explain in your own words</l-en></a></li><li><a href="#ex5"><l-fr>5. Les mots de la leçon</l-fr><l-en>5. The words of the lesson</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Mute un gène</l-fr><l-en>1. Mutate a gene</l-en></h2>
+  <p><l-fr>Voici le brin codant d’un petit gène. Touche une base, puis change-la, enlève-la ou ajoute-en une. La protéine se refait tout de suite.</l-fr><l-en>Here is the coding strand of a small gene. Tap a base, then change it, remove it or add one. The protein is rebuilt at once.</l-en></p>
+  <div class="perso" data-exercice="0"><div class="gene"></div><div class="choixs"></div><p class="effet" role="status"></p><p class="defi"></p></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Quelle mutation?</l-fr><l-en>2. Which mutation?</l-en></h2>
+  <p><l-fr>Le codon normal est GAG, qui désigne l’acide glutamique.</l-fr><l-en>The normal codon is GAG, which stands for glutamic acid.</l-en></p>
+  <div class="trier" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Vrai ou faux?</l-fr><l-en>3. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Explique avec tes mots</l-fr><l-en>4. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Les mots de la leçon</l-fr><l-en>5. The words of the lesson</l-en></h2>
+  <div class="cartes" data-exercice="4"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#tabac"><l-fr>La signature du tabac</l-fr><l-en>The signature of tobacco</l-en></a></li><li><a href="#depistage"><l-fr>Le dépistage à la naissance</l-fr><l-en>Newborn screening</l-en></a></li></ul>
+
+<section class="notes" id="tabac">
+  <h2><l-fr>La signature du tabac</l-fr><l-en>The signature of tobacco</l-en></h2>
+  <div class="fr"><p>En lisant tout l’ADN d’une tumeur, on peut parfois deviner sa cause. Le soleil laisse surtout des C changés en T. La fumée de tabac laisse des G changés en T, partout dans le génome. On estime que fumer un paquet par jour pendant un an ajoute environ 150 mutations dans chaque cellule du poumon.</p></div>
+  <div class="en"><p>By reading all the DNA of a tumour, its cause can sometimes be guessed. The sun mostly leaves Cs changed into Ts. Tobacco smoke leaves Gs changed into Ts, all over the genome. It is estimated that smoking a pack a day for a year adds about 150 mutations to every cell in the lungs.</p></div>
+</section>
+<section class="notes" id="depistage">
+  <h2><l-fr>Le dépistage à la naissance</l-fr><l-en>Newborn screening</l-en></h2>
+  <div class="fr"><p>En Ontario, une goutte de sang prise au talon de chaque nouveau-né sert à chercher plus de vingt-cinq maladies, dont l’anémie falciforme et la fibrose kystique. Les trouver tôt permet de commencer un traitement avant les premiers symptômes.</p></div>
+  <div class="en"><p>In Ontario, a drop of blood taken from the heel of every newborn is used to look for more than twenty-five diseases, including sickle cell disease and cystic fibrosis. Finding them early means treatment can start before the first symptoms.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/biology-2e/pages/14-6-dna-repair">OpenStax, Biology 2e, 14.6: DNA Repair</a></li><li><a href="https://www.science.org/doi/10.1126/science.aag0299">Alexandrov et collègues, Science, 2016</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI4U : E1.4, E2.1, E2.4</l-fr><l-en>SBI4U curriculum (codes of the French document): E1.4, E2.1, E2.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="proteines.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La synthèse des protéines</l-fr><l-en>Protein synthesis</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biology, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sbi4u/mutations.html" data-title="Les mutations | SBI4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Biochimie cellulaire</a>
+<a data-to="index.html#C">Processus métaboliques</a>
+<a data-to="index.html#D">Homéostasie</a>
+<a data-to="index.html#E">Génétique moléculaire</a>
+<a data-to="index.html#F">Populations et écosystèmes</a>
+</nav>
+<a class="lang" data-to="../en/sbi4u/mutations.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biologie, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+</template>
+</body>
+</html>
