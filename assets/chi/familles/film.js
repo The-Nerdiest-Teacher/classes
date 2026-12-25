@@ -1,0 +1,72 @@
+function creerFilm({ at, SC, _, LG }) {
+  const m = (s, i, ...n) => Object.fromEntries(n.map(q => [q, at(s, i, q)])), T = {
+    0: { ...m(0, 0, 'chaine'), ...m(0, 1, 'oh', 'nh2', 'cooh'), ...m(0, 2, 'groupe', 'R') }, 1: { ...m(1, 0, 'halo'), ...m(1, 1, 'alcool'), ...m(1, 2, 'entre', 'ether') }, 2: { ...m(2, 0, 'carbonyle'), ...m(2, 1, 'bout', 'aldehyde'), ...m(2, 2, 'milieu', 'cetone') },
+    3: { ...m(3, 0, 'acide', 'vinaigre'), ...m(3, 1, 'ensemble'), ...m(3, 2, 'h', 'ester') }, 4: { ...m(4, 0, 'amine', 'poisson'), ...m(4, 1, 'co', 'amide'), ...m(4, 2, 'nylon') }, 5: { ...m(5, 0, 'vanilline'), ...m(5, 1, 'arom', 'al', 'ether', 'ol'), ...m(5, 2, 'aspirine', 'ester', 'acide', 'tous') },
+    6: { ...m(6, 0, 'fin', 'propane', 'propanol'), ...m(6, 1, 'al', 'one', 'oique'), ...m(6, 2, 'amine', 'amide') }, b: { ...m('bilan', 0, 'simple'), ...m('bilan', 1, 'co'), ...m('bilan', 2, 'nom') }
+  };
+  const { vu, scene, lab, FAMILLE: F } = Org, dbt = (n, i = 0) => SC[n].beats[i].t0, op = (t, a) => seg(t, a - .3, a + .15), nf = k => _(...F[k][0]), cf = k => F[k][1], fort = c => Org.lueur(Object.keys(F).find(k => F[k][1] === c));
+  const CH = { h: Org.chaine(4), oh: Org.chaine(4, { fin: 'OH' }), nh2: Org.chaine(4, { fin: 'NH2' }), cooh: Org.chaine(5, { fin: 'COOH' }) };
+  /* the atoms of the group of a molecule in space */
+  const G3 = (n, k) => { const g = Org.groupes(n).filter(q => !k || q.t === k); return g.flatMap(q => q.h); };
+  /* a molecule in space with its group lit, its family and its general formula under it */
+  const fiche = (n, fam, gen, x, y, z, al, o = {}) => { if (al < .02) return; Ch.mol3(n, x, y, { z, ry: o.ry || 0, rx: .12, rz: o.rz || 0, al, marque: [G3(n, fam), fort(cf(fam)), .95 * (o.k ?? 1)] }); const b = o.b ?? 2.9; lab(nf(fam), x, y - b, al * (o.k ?? 1), cf(fam), .56); if (gen) D.big(gen, x + (o.nom ? -1.7 : 0), y - b - (o.g ?? 1.05), .6, al * (o.k ?? 1)); if (o.nom) lab(o.nom, x + (gen ? 1.55 : 0), y - b - 1.0, al, '#ffffff', .42); };
+  /* a flat molecule with coloured groups: vus = { type: opacity } */
+  const lumiere = (n, x, y, z, al, vus) => { const G = Org.groupes(n), fond = G.filter(g => (vus[g.t] || 0) > .02).map(g => [g.a, melange('#eef3fb', cf(g.t), vus[g.t])]); return [Ch.topo(n, x, y, { z, al, w: .1, fond }), G]; };
+
+  return {
+    0(t) {
+      const v = D.v, s = SC[0].t0, a = scene(t, s), z = v ? 1.15 : 1.6, x = v ? .2 : -2.4, y = v ? 1.2 : .3, E = [['h', T[0].oh], ['oh', T[0].nh2], ['nh2', T[0].cooh], ['cooh', 1e9]]; let deb = s;
+      E.forEach(([k, fin], i) => { const q = a * (i ? seg(t, deb - .25, deb + .1) : 1) * (1 - seg(t, fin - .25, fin + .1)); deb = fin; if (q < .02) return; const M = CH[k], n0 = k === 'cooh' ? 5 : 4, g = k === 'h' ? [] : k === 'cooh' ? [4, ...M.b.flatMap(([a_, b_]) => a_ === 4 && M.a[b_][0] === 'O' ? [b_, ...Org.hde(M, b_)] : b_ === 4 && M.a[a_][0] === 'O' ? [a_] : [])] : [4, ...Org.hde(M, 4)]; Ch.mol3(M, x, y, { z: k === 'cooh' ? z * .88 : z, ry: .12 * Math.sin(t * .8), rx: .1, al: q, marque: [g, k === 'h' ? GOLD : k === 'nh2' ? '#8fb0ff' : '#ff9d8f', .9] }); });
+      const X = v ? 0 : 7.2, Y = v ? -2.6 : 1.2, noms = [[_('peu réactive', 'hardly reacts'), T[0].chaine, T[0].oh, '#e4e7ef'], ['OH', T[0].oh, T[0].nh2, '#ffc9c2'], ['NH₂', T[0].nh2, T[0].cooh, '#c9d8ff'], ['COOH', T[0].cooh, 1e9, '#ffb3ad']]; noms.forEach(([n, d, f, bg]) => lab(n, X, Y, a * op(t, d) * (1 - seg(t, f - .3, f)), bg, .7));
+      lab(v ? _('groupement fonctionnel', 'functional group') : _('groupement|fonctionnel', 'functional|group'), X + (v ? 0 : .6), Y - (v ? 1.35 : 1.9), a * op(t, T[0].groupe), '#ffe6b8', .5); const r = a * op(t, T[0].R); if (r > .02) { const X0 = v ? 0 : -2.8, Y0 = v ? -4.9 : -3.3; D.big(_('R–COOH', 'R–COOH'), X0, Y0, .9, r); }
+    },
+
+    1(t) {
+      const v = D.v, a = scene(t, SC[1].t0), N = [['bromoethane', 'halogène', 'R–X', T[1].halo, _('bromoéthane', 'bromoethane')], ['ethanol', 'ol', 'R–OH', T[1].alcool, _('éthanol', 'ethanol')], ['methoxymethane', 'éther', 'R–O–R′', T[1].ether, _('méthoxyméthane', 'methoxymethane')]];
+      N.forEach(([n, f, g, mk, nom], i) => { const k = op(t, i === 2 ? T[1].entre : mk), q = op(t, mk), x = v ? -2.5 : (i - 1) * 7.0, y = v ? 3.8 - i * 3.75 : .9, r = .25 * Math.sin(t * .7 + i); if (!v) fiche(n, f, g, x, y, 1.3, a * k, { ry: r, k: q, nom }); else { Ch.mol3(n, x, y, { z: .95, ry: r, rx: .12, al: a * k, marque: [G3(n, f), fort(cf(f)), .95 * q] }); lab(nf(f), 2.9, y + .65, a * q, cf(f), .5); D.big(g, 2.9, y - .6, .72, a * q); } });
+    },
+
+    2(t) {
+      const v = D.v, s = SC[2].t0, b1 = dbt(2, 1), a = scene(t, s, b1), c = scene(t, b1);
+      if (a > 0) { const x = v ? 0 : -3, y = v ? 1.4 : .2, z = v ? 2.1 : 2.4, k = op(t, T[2].carbonyle), P = [[x, y - .9 * z * .4], [x, y + 1.15 * z * .75]]; D.ball_([x, (P[0][1] + P[1][1]) / 2], 2.1 * z / 2, fort('#ffe08a'), a * k * .5); for (const w of [Math.PI * 1.17, Math.PI * 1.83]) D.ligne([P[0], [x + z * .95 * Math.cos(w), P[0][1] + z * .95 * Math.sin(w)]], '#8a93a8', .16, a); D.bond(P[0], P[1], 2, a, .3); D.ball('C', P[0][0], P[0][1], .82, a, 'C'); D.ball('O', P[1][0], P[1][1], .78, a, 'O'); lab(_('groupement|carbonyle', 'carbonyl|group'), v ? 0 : 5.0, v ? -3.6 : .4, a * k, '#ffe08a', .66); }
+      if (c > 0) [['propanal', 'al', 'R–CHO', T[2].bout, T[2].aldehyde, _('propanal', 'propanal')], ['propanone', 'one', 'R–CO–R′', T[2].milieu, T[2].cetone, _('propanone', 'propanone')]].forEach(([n, f, g, m1, m2, nom], i) => { const k = op(t, m1), q = op(t, m2), x = v ? 0 : (i ? 5.2 : -5.2), y = v ? (i ? -2.0 : 3.2) : .7, r = .22 * Math.sin(t * .7 + i); fiche(n, f, v ? '' : g, x, y, v ? 1.0 : 1.45, c * (i ? k : 1), { ry: r, k: i ? q : Math.max(q, 0), b: v ? 2.35 : 3.0, nom: v ? '' : nom }); if (v) D.big(g, x + 3.6, y + 1.7, .62, c * q); });
+    },
+
+    3(t) {
+      const v = D.v, a = scene(t, SC[3].t0), z = v ? 1.05 : 1.45, x1 = v ? 0 : -5.2, y1 = v ? 3.1 : .7, x2 = v ? 0 : 5.0, y2 = v ? -2.1 : .7, r = .18 * Math.sin(t * .7), M = 'ethanoique', E = 'ethanoate_ethyle', H = MOL[M].a.length - 1;
+      const k = op(t, T[3].acide), ens = bump(t, T[3].ensemble - .5, T[3].ensemble + 1.8), q = Ch.mol3(M, x1, y1, { z: z * (1 + .05 * ens), ry: r, rx: .1, al: a, marque: [G3(M, 'oïque'), fort(cf('oïque')), .95 * k] }); lab(nf('oïque'), x1, y1 - (v ? 2.35 : 3.0), a * k, cf('oïque'), .56); D.big('R–COOH', v ? 3.7 : x1 - 1.5, v ? y1 + 1.9 : y1 - 4.05, .62, a * k); lab(_('vinaigre', 'vinegar'), v ? -3.9 : x1 + 1.9, v ? y1 + 1.9 : y1 - 4.0, a * op(t, T[3].vinaigre), '#ffffff', .42);
+      const hO = Org.hde(M, MOL[M].f.findIndex((w, i) => w[0] === 'O' && w[3])); hO.forEach(i => D.ring(q[i].x, q[i].y, q[i].r + .22, a * vu(t, T[3].h - .2, T[3].ester + .6), GOLD, .13));
+      const e = op(t, T[3].ester); Ch.mol3(E, x2, y2, { z: z * .86, ry: -r, rx: .1, al: a * op(t, T[3].h + .3), marque: [G3(E, 'ester'), fort(cf('ester')), .95 * e] }); lab(nf('ester'), x2, y2 - (v ? 2.15 : 3.0), a * e, cf('ester'), .56); D.big('R–COO–R′', v ? 3.5 : x2 - 1.9, v ? y2 + 1.9 : y2 - 4.05, .62, a * e); if (!v) lab(_('éthanoate d’éthyle', 'ethyl ethanoate'), x2 + 1.9, y2 - 4.0, a * e, '#ffffff', .42);
+    },
+
+    4(t) {
+      const v = D.v, s = SC[4].t0, b2 = dbt(4, 2), a = scene(t, s, b2), c = scene(t, b2), r = .2 * Math.sin(t * .7);
+      if (a > 0) { const k1 = op(t, T[4].amine), k2 = op(t, T[4].co), k3 = op(t, T[4].amide), z = v ? 1.05 : 1.4; [['methanamine', 'amine', 'R–NH₂', k1, 1, _('méthanamine', 'methanamine')], ['ethanamide', 'amide', 'R–CO–NH₂', k3, k2, _('éthanamide', 'ethanamide')]].forEach(([n, f, g, q, k, nom], i) => { const x = v ? 0 : (i ? 5.0 : -5.0), y = v ? (i ? -2.0 : 3.2) : .7; fiche(n, f, v ? '' : g, x, y, z, a * k, { ry: i ? -r : r, k: q, b: v ? 2.3 : 3.0, nom: v ? '' : nom }); if (v) D.big(g, x + 3.5, y + 1.7, .62, a * q); }); lab(_('odeur de poisson', 'smell of fish'), v ? -3.0 : -5.0, v ? 5.1 : 3.5, a * op(t, T[4].poisson), '#ffffff', .42); }
+      if (c > 0) { const n = v ? 5 : 9, p = v ? 2.05 : 2.2, dx = (t - b2) * .25; for (let i = -1; i <= n; i++) { const x = (i - (n - 1) / 2) * p - dx % p, y = v ? 1.0 : .4, w = i + Math.floor(dx / p), e = cl(1 - Math.max(0, Math.abs(x) - (v ? 4.3 : 8.6))), al = c * e; if (al < .02) continue; const Z = [[x - .75, y - .3], [x, y + .3], [x + .72, y - .3], [x + 1.3, y + .1]]; D.ball_([x + .35, y + .3], 1.05, '#cfe0ff', al * .9); D.ligne([[x - p + 1.3, y + .1], [x - .75, y - .3], [x, y + .3], [x + .72, y - .3], [x + p - .75, y - .3]], INK, .11, al * .0); D.ligne([[x - .72, y - .30], [x, y + .25], [x + .72, y - .20], [x + p - .72, y - .30]], INK, .12, al); D.bond([x, y + .25], [x, y + 1.25], 2, al, .16); D.ball('O', x, y + 1.35, .36, al, 'O'); D.ball('C', x, y + .25, .34, al, 'C'); D.ball('N', x + .74, y - .22, .36, al, 'N'); D.ball('C', x - .72, y - .30, .24, al, ''); } lab(_('une longue chaîne d’amides', 'a long chain of amides'), 0, v ? -2.0 : -2.2, c * op(t, T[4].nylon), cf('amide'), .56); }
+    },
+
+    5(t) {
+      const v = D.v, s = SC[5].t0, b2 = dbt(5, 2), a = scene(t, s, b2), c = scene(t, b2);
+      const autour = (P, G, f, dx, dy, k, nom) => { const g = G.find(q => q.t === f), x = g.a.reduce((q, i) => q + P[i][0], 0) / g.a.length, y = g.a.reduce((q, i) => q + P[i][1], 0) / g.a.length; lab(nom || nf(f), x + dx, y + dy, k, cf(f), .48); };
+      if (a > 0) { const k = { aromatique: op(t, T[5].arom), al: op(t, T[5].al), 'éther': op(t, T[5].ether), ol: op(t, T[5].ol) }, [P, G] = lumiere('vanilline', 0, v ? .4 : .1, v ? 1.45 : 1.6, a, k); lab(_('vanilline', 'vanillin'), v ? 0 : -8.4, v ? 5.0 : 3.3, a * op(t, T[5].vanilline), '#ffffff', .56); const L_ = v ? { aromatique: [0, 0], al: [0, 1.35], 'éther': [0, -1.3], ol: [0, -1.3] } : { aromatique: [0, 0], al: [0, 0], 'éther': [0, 0], ol: [0, 0] }; const cx = P.reduce((q, p) => q + p[0], 0) / P.length, cy = P.reduce((q, p) => q + p[1], 0) / P.length; for (const f of ['aromatique', 'al', 'éther', 'ol']) { const g = G.find(q => q.t === f), x = g.a.reduce((q, i) => q + P[i][0], 0) / g.a.length, y = g.a.reduce((q, i) => q + P[i][1], 0) / g.a.length; if (f === 'aromatique') lab(_('anneau|aromatique', 'aromatic|ring'), v ? 0 : 7.2, v ? -4.7 : -2.8, a * k[f], cf(f), .46); else { const ux = Math.sign(x - cx) || 1; lab(nf(f), v ? cl(x + ux * .6, -3.6, 3.6) : x + ux * 2.9, v ? y + (y > cy ? 1.25 : -1.25) : y, a * k[f], cf(f), .48); } } }
+      if (c > 0) { const k = { ester: op(t, T[5].ester), 'oïque': op(t, T[5].acide), aromatique: op(t, T[5].tous) }, [P, G] = lumiere('aspirine', 0, v ? .5 : .0, v ? 1.45 : 1.6, c, k), cx = P.reduce((q, p) => q + p[0], 0) / P.length, cy = P.reduce((q, p) => q + p[1], 0) / P.length; lab(_('aspirine', 'aspirin'), v ? -3.7 : -8.4, v ? 5.2 : 3.3, c, '#ffffff', .56); for (const f of ['ester', 'oïque']) { const g = G.find(q => q.t === f), x = g.a.reduce((q, i) => q + P[i][0], 0) / 3, y = g.a.reduce((q, i) => q + P[i][1], 0) / 3, ux = Math.sign(x - cx) || 1; lab(f === 'oïque' ? _('acide|carboxylique', 'carboxylic|acid') : nf(f), v ? cl(x + ux * .5, -3.4, 3.4) : x + ux * (f === 'ester' ? 3.4 : 4.9), v ? y + (y > cy ? 1.9 : -1.9) : y, c * k[f], cf(f), .48); } lab(_('anneau|aromatique', 'aromatic|ring'), v ? 0 : 7.2, v ? -4.7 : -3.0, c * k.aromatique, cf('aromatique'), .46); }
+    },
+
+    6(t) {
+      const v = D.v, a = scene(t, SC[6].t0), C_ = ['#1f55e0', '#c2262e'], N = [['propane', [['prop', 0], ['ane', 1]], [['prop', 0], ['ane', 1]], T[6].propane, null], [{ n: 3, G: 'ol', p: 1 }, [['propan-1-', 0], ['ol', 1]], [['propan-1-', 0], ['ol', 1]], T[6].propanol, 'ol'], ['propanal', [['propan', 0], ['al', 1]], [['propan', 0], ['al', 1]], T[6].al, 'al'], ['propanone', [['propan', 0], ['one', 1]], [['propan', 0], ['one', 1]], T[6].one, 'one'], [{ n: 3, G: 'oïque' }, [['acide propan', 0], ['oïque', 1]], [['propan', 0], ['oic acid', 1]], T[6].oique, 'oïque'], [{ n: 3, G: 'amine', p: 1 }, [['propan-1-', 0], ['amine', 1]], [['propan-1-', 0], ['amine', 1]], T[6].amine, 'amine'], ['PA', [['propan', 0], ['amide', 1]], [['propan', 0], ['amide', 1]], T[6].amide, 'amide']];
+      N.forEach(([M, fr, en, mk, f], i) => {
+        const k = a * op(t, mk), c = v ? 0 : i < 4 ? i : i - 4, l = v ? i : i < 4 ? 0 : 1, x = v ? -2.9 : l ? (c - 1) * 6.4 : (c - 1.5) * 5.2, y = v ? 4.9 - i * 1.62 : l ? -1.7 : 2.0, z = v ? .72 : 1.05; if (k < .02) return; let S = typeof M === 'string' && M !== 'PA' ? MOL[M] : M === 'PA' ? { f: [['C', -1.73, 0, 3, 0], ['C', -.87, .5, 2, 0], ['C', 0, 0, 0, 0], ['O', 0, -1, 0, 0], ['N', .87, .5, 2, 0]], b: [[0, 1, 1], [1, 2, 1], [2, 3, 2], [2, 4, 1]] } : Org.plat(M);
+        const g = Org.groupes(S), xs = S.f.map(q => q[1]), ys = S.f.map(q => q[2]), mx = (Math.max(...xs) + Math.min(...xs)) / 2, my = (Math.max(...ys) + Math.min(...ys)) / 2; Ch.topo(S, x - mx * z, y - my * z + (v ? 0 : .3), { z, al: k, w: .1, fond: f ? [[g[0].a, cf(f)]] : [] }); const mots = (LG === 'en' ? en : fr).map(([w, j]) => [w, C_[j]]); D.mots(mots, v ? 2.3 : x, v ? y : y - 1.75, v ? .60 : .66, k, { w: 750 });
+      });
+      lab(_('début : combien de carbones', 'start: how many carbons'), v ? 0 : -4.6, v ? 0 : 3.75, v ? 0 : a * op(t, T[6].fin), '#d6e2ff', .42); lab(_('fin : la famille', 'end: the family'), v ? 0 : 4.6, v ? 0 : 3.75, v ? 0 : a * op(t, T[6].fin), '#ffd6d3', .42);
+    },
+
+    bilan(t) {
+      const v = D.v, a = scene(t, SC.bilan.t0), z = v ? .60 : .72, ks = op(t, T.b.simple), kc = op(t, T.b.co), kn = op(t, T.b.nom), haut = [['ethanol', 'ol'], ['methoxymethane', 'éther'], ['ethanamine', 'amine']], bas = [['ethanal', 'al'], ['propanone', 'one'], ['ethanoique', 'oïque'], ['ethanoate_methyle', 'ester'], ['ethanamide', 'amide']];
+      haut.forEach(([n, f], i) => { const x = v ? (i - 1) * 3.6 : (i - 1) * 5.4, y = v ? 3.8 : 2.0; Ch.mol3(n, x, y, { z: z * (v ? .82 : 1), al: a * L(.25, 1, ks), ry: .2 * Math.sin(t * .7 + i), marque: [G3(n, f), fort(cf(f)), .95 * ks] }); lab(nf(f), x, y - (v ? 1.5 : 1.6), a * ks, cf(f), v ? .42 : .48); });
+      bas.forEach(([n, f], i) => { const x = v ? (i < 3 ? (i - 1) * 3.6 : (i - 3.5) * 4.6) : (i - 2) * 4.25, y = v ? (i < 3 ? .15 : -3.2) : -1.75; Ch.mol3(n, x, y, { z: z * (v ? .78 : .88), al: a * L(.25, 1, kc), ry: .2 * Math.sin(t * .7 + i), marque: [G3(n, f), fort(cf(f)), .95 * kc] }); lab(f === 'oïque' ? _('acide', 'acid') : nf(f), x, y - (v ? 1.55 : 1.75), a * kc, cf(f), v ? .42 : .48); });
+      lab(_('nom, odeur, solubilité, réactions', 'name, smell, solubility, reactions'), 0, v ? 5.4 : 3.85, a * kn, '#ffe6b8', v ? .4 : .44);
+    }
+  };
+}
+const PLANCHES = {};
