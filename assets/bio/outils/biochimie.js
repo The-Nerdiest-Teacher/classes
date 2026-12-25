@@ -70,6 +70,34 @@ const B = {
   /* the oxygen between two sugars */
   pont(x0, y0, x1, y1, r = .2, al = 1) { D.bond([x0, y0], [(x0 + x1) / 2, (y0 + y1) / 2], 1, al, r * .55); D.bond([(x0 + x1) / 2, (y0 + y1) / 2], [x1, y1], 1, al, r * .55); this.bille('O', (x0 + x1) / 2, (y0 + y1) / 2, r, al); },
 
+  /* small molecules and functional groups for B.mol. R = the rest of the molecule */
+  M: {
+    ethane: { a: { c1: ['C', -.6, 0], c2: ['C', .6, 0], h1: ['H', -1.42, 0], h2: ['H', -.88, .78], h3: ['H', -.88, -.78], h4: ['H', .88, .78], h5: ['H', .88, -.78], x: ['H', 1.42, 0] }, b: [['c1', 'c2'], ['c1', 'h1'], ['c1', 'h2'], ['c1', 'h3'], ['c2', 'h4'], ['c2', 'h5'], ['c2', 'x']] },
+    ethanol: { a: { c1: ['C', -.6, 0], c2: ['C', .6, 0], h1: ['H', -1.42, 0], h2: ['H', -.88, .78], h3: ['H', -.88, -.78], h4: ['H', .88, .78], h5: ['H', .88, -.78], o: ['O', 1.7, 0], x: ['H', 2.2, .56] }, b: [['c1', 'c2'], ['c1', 'h1'], ['c1', 'h2'], ['c1', 'h3'], ['c2', 'h4'], ['c2', 'h5'], ['c2', 'o'], ['o', 'x']] },
+    acide: { a: { c1: ['C', -.6, 0], c2: ['C', .6, 0], h1: ['H', -1.42, 0], h2: ['H', -.88, .78], h3: ['H', -.88, -.78], o: ['O', 1.15, .95], o2: ['O', 1.15, -.95], x: ['H', 1.9, -.95] }, b: [['c1', 'c2'], ['c1', 'h1'], ['c1', 'h2'], ['c1', 'h3'], ['c2', 'o', 2], ['c2', 'o2'], ['o2', 'x']] },
+    oh: { a: { r: ['R', -.7, 0], o: ['O', .5, 0], x: ['H', 1.02, .56] }, b: [['r', 'o'], ['o', 'x']] },
+    co: { a: { r: ['R', -1.08, -.62], c: ['C', 0, 0], o: ['O', 0, 1.1], r2: ['R', 1.08, -.62] }, b: [['r', 'c'], ['c', 'o', 2], ['c', 'r2']] },
+    cooh: { a: { r: ['R', -1.25, 0], c: ['C', 0, 0], o: ['O', .55, .95], o2: ['O', .55, -.95], x: ['H', 1.3, -.95] }, b: [['r', 'c'], ['c', 'o', 2], ['c', 'o2'], ['o2', 'x']] },
+    nh2: { a: { r: ['R', -.7, 0], n: ['N', .5, 0], h1: ['H', .92, .68], h2: ['H', .92, -.68] }, b: [['r', 'n'], ['n', 'h1'], ['n', 'h2']] },
+    nh3: { a: { r: ['R', -.7, 0], n: ['N', .5, 0], h1: ['H', .78, .74], h2: ['H', .78, -.74], x: ['H', 1.32, 0] }, b: [['r', 'n'], ['n', 'h1'], ['n', 'h2'], ['n', 'x']] },
+    po4: { a: { r: ['R', -1.75, 0], o: ['O', -.62, 0], p: ['P', .5, 0], o1: ['O', .5, 1.1], o2: ['O', 1.62, 0], o3: ['O', .5, -1.1] }, b: [['r', 'o'], ['o', 'p'], ['p', 'o1', 2], ['p', 'o2'], ['p', 'o3']] },
+    sh: { a: { r: ['R', -.75, 0], s: ['S', .55, 0], x: ['H', 1.12, .64] }, b: [['r', 's'], ['s', 'x']] },
+    propanal: { a: { c1: ['C', -1.2, -.2], c2: ['C', 0, .25], c3: ['C', 1.2, -.2], o: ['O', 2.15, .4], x: ['H', 1.35, -1.05], h1: ['H', -2, .15], h2: ['H', -1.35, -1.05], h3: ['H', -.3, 1.05], h4: ['H', .3, 1.05] }, b: [['c1', 'c2'], ['c2', 'c3'], ['c3', 'o', 2], ['c3', 'x'], ['c1', 'h1'], ['c1', 'h2'], ['c2', 'h3'], ['c2', 'h4']] },
+    propanone: { a: { c1: ['C', -1.2, -.35], c2: ['C', 0, .1], c3: ['C', 1.2, -.35], o: ['O', 0, 1.25], h1: ['H', -2, 0], h2: ['H', -1.35, -1.2], h3: ['H', 2, 0], h4: ['H', 1.35, -1.2] }, b: [['c1', 'c2'], ['c2', 'c3'], ['c2', 'o', 2], ['c1', 'h1'], ['c1', 'h2'], ['c3', 'h3'], ['c3', 'h4']] }
+  },
+  /* glucose or fructose as an open chain of six carbons, lying down: c1 to c6, o1 to o6 and the H of each OH */
+  chaine6(n) {
+    const a = {}, b = [], k = n === 'fru' ? 1 : 0, S = [1, 1, -1, 1, 1, 1];
+    for (let i = 0; i < 6; i++) { const x = (i - 2.5) * 1.15; a['c' + (i + 1)] = ['C', x, 0]; if (i) b.push(['c' + i, 'c' + (i + 1)]); const o = 'o' + (i + 1), s = S[i]; if (i === k) { a[o] = k ? ['O', x, 1.05] : ['O', x - .85, .72]; b.push(['c' + (i + 1), o, 2]); if (!k) { a.x = ['H', x - .7, -.62]; b.push(['c1', 'x']); } } else { const e = i === 0 ? -1 : i === 5 ? 1 : 0; a[o] = e ? ['O', x + e * 1.05, 0] : ['O', x, s * 1.05]; a['h' + (i + 1)] = e ? ['H', x + e * 1.05 + e * .45, .5] : ['H', x + .48, s * 1.5]; b.push(['c' + (i + 1), o], [o, 'h' + (i + 1)]); } }
+    return { a, b };
+  },
+  /* waters in a net: every dashed line is a hydrogen bond. z = size of a molecule, f(i) = opacity of each */
+  filet(x, y, col, lig, z, al, t, f = () => 1) {
+    if (al < .01) return; const d = 2.05 * z, P = []; for (let j = 0; j < lig; j++) for (let i = 0; i < col; i++) for (const s of [0, 1]) { const X = x + (i - (col - 1) / 2 + (j % 2) / 2 - .25) * d * 1.732, Y = y + ((lig - 1) / 2 - j) * d * 1.5 + (s ? -d / 2 : d / 2); P.push([X + .04 * Math.sin(t * 1.7 + i * 3 + j + s), Y + .04 * Math.cos(t * 1.5 + i + j * 2 + s), s]); }
+    P.forEach((p, i) => { P.forEach((q, j) => { if (j <= i) return; const l = Math.hypot(p[0] - q[0], p[1] - q[1]); if (l < d * 1.12) this.faible(mix(p, q, .28), mix(p, q, .72), al * Math.min(f(i), f(j)), '#4a72d8', .09 * z + .02); }); });
+    P.forEach((p, i) => this.eau(p[0], p[1], z, p[2] ? -Math.PI / 2 : -Math.PI / 2 + (i % 4 < 2 ? .91 : -.91), al * f(i), { nu: z * D.u < 24 }));
+  },
+
   /* ---- membrane ---- 3 units thick at size 1: heads at y = 1.35 and -1.35 */
   lipide(x, y, s = 1, haut = 1, al = 1, t = 0, o = {}) { /* (x, y) = head; the tails go toward the middle */
     if (al < .01) return; const d = -haut, w = .1 * s, ph = x * 1.7 + (o.ph || 0);
@@ -105,6 +133,39 @@ const B = {
     const s = o.s || .5, al = o.al === undefined ? 1 : o.al, n = Math.round(2 * Math.PI * r / (.5 * s)), g = D.g; if (al < .01) return;
     if (o.fond) { g.globalAlpha = al; g.fillStyle = o.fond; g.beginPath(); g.arc(D.X(x), D.Y(y), (r - .6 * s) * D.u, 0, 7); g.fill(); g.globalAlpha = 1; }
     for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI, c = Math.cos(a), q = Math.sin(a); if (o.ouvert && Math.abs(((a - o.ouvert[0] + 9.42478) % 6.28319) - 3.14159) < o.ouvert[1]) continue; const R = r + .04 * s * Math.sin(t + i); this.ligne([[x + c * R, y + q * R], [x + c * (R - 2.1 * s * .62), y + q * (R - 2.1 * s * .62)]], '#efb970', .16 * s, al); D.ball('#f2745c', x + c * R, y + q * R, .22 * s, al); D.ball('#f2745c', x + c * (R - 1.4 * s), y + q * (R - 1.4 * s), .2 * s, al); }
+  },
+
+  /* the middle line of a membrane that goes from x0 to x1 at the height Y, with pockets [middle, half of its opening, depth, how much its edges rise] */
+  poche(x0, x1, Y, l = []) {
+    let p = []; const haut = x => Y + l.reduce((q, [c, w, , e = 0]) => q + e * Math.exp(-(((Math.abs(x - c) - w) / .9) ** 2)), 0); let x = x0;
+    for (const [c, w, h, e = 0] of l) {
+      if (h < .04) continue; for (; x < c - w; x += .12) p.push([x, haut(x)]); const R = (w * w + h * h) / (2 * h), y = Y + e, cy = y - h + R, T = 2 * Math.PI; let a = Math.atan2(y - cy, -w), b = Math.atan2(y - cy, w); if (a < 0) a += T; while (b < a) b += T;
+      const n = Math.max(6, Math.ceil(R * (b - a) / .1)); for (let i = 0; i <= n; i++) { const q = a + (b - a) * i / n; p.push([c + R * Math.cos(q), cy + R * Math.sin(q)]); } x = c + w + .12;
+    }
+    for (; x <= x1; x += .12) p.push([x, haut(x)]);
+    for (let k = 0; k < 5; k++) p = p.map((v, i) => i && i < p.length - 1 ? [0, 1].map(j => (p[i - 1][j] + 2 * v[j] + p[i + 1][j]) / 4) : v);
+    return p;
+  },
+  /* a circle to give to peau */
+  rond: (x, y, r) => Array.from({ length: Math.ceil(r * 40) }, (_, i, n = Math.ceil(r * 40)) => [x + r * Math.cos(i / n * 6.28319), y + r * Math.sin(i / n * 6.28319)]),
+  /* two layers of lipids along any line p. o: s = size, ferme = closed, fond = colour of the inside of a closed line, milieu = where the count starts (0 to 1) */
+  peau(p, t, o = {}) {
+    const s = o.s || .5, al = o.al === undefined ? 1 : o.al, e = .92 * s, n = p.length, g = D.g; if (al < .01 || n < 3) return;
+    if (o.ferme && o.fond) this.ligne(p, '#fff', 0, al, { ferme: 1, fond: o.fond });
+    const tetes = []; g.globalAlpha = al; g.strokeStyle = '#efb970'; g.lineWidth = .10 * s * D.u; g.lineCap = 'round'; g.beginPath();
+    for (const q of [-1, 1]) {
+      const c = p.map((v, i) => { const a = o.ferme ? p[(i + n - 1) % n] : p[Math.max(0, i - 1)], b = o.ferme ? p[(i + 1) % n] : p[Math.min(n - 1, i + 1)], X = b[0] - a[0], Y = b[1] - a[1], l = Math.hypot(X, Y) || 1; return [v[0] - q * Y / l * e, v[1] + q * X / l * e, -q * Y / l, q * X / l]; }); if (o.ferme) c.push(c[0]);
+      const l = [0]; for (let i = 1; i < c.length; i++) l.push(l[i - 1] + Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1])); const tot = l[l.length - 1], N = Math.round(tot / (.5 * s)), pasL = o.ferme ? tot / N : .5 * s, m = o.ferme ? 0 : ((o.milieu === undefined ? .5 : o.milieu) * tot) % pasL;
+      let j = 0; for (let i = 0; i < N; i++) {
+        const d = m + i * pasL; if (d > tot) break; while (j < l.length - 2 && l[j + 1] < d) j++; const f = (d - l[j]) / (l[j + 1] - l[j] || 1), a = c[j], b = c[j + 1], x = L(a[0], b[0], f), y = L(a[1], b[1], f), u = a[2], v = a[3]; tetes.push([x, y]);
+        for (const r of [-.11, .11]) { const w = .05 * s * Math.sin(t * 2 + i * 1.7 + r * 9); g.moveTo(D.X(x + r * s * v), D.Y(y - r * s * u)); g.lineTo(D.X(x + (r * s + w) * v - u * e * .86), D.Y(y - (r * s + w) * u - v * e * .86)); }
+      }
+    }
+    g.stroke(); g.globalAlpha = 1; for (const [x, y] of tetes) D.ball(o.c || '#f2745c', x, y, .235 * s, al);
+  },
+  /* the two sides of a membrane that is not flat: p = its middle line */
+  cotes(p, al = 1) {
+    if (al < .01) return; const g = D.g; g.globalAlpha = al; for (const [c, y] of [['rgba(120,180,255,.20)', 0], ['rgba(255,190,120,.20)', D.H]]) { g.fillStyle = c; g.beginPath(); g.moveTo(-5, y); for (const q of p) g.lineTo(D.X(q[0]), D.Y(q[1])); g.lineTo(D.W + 5, D.Y(p[p.length - 1][1])); g.lineTo(D.W + 5, y); g.closePath(); g.fill(); } g.globalAlpha = 1;
   },
 
   /* ---- laboratory ---- */
