@@ -46,6 +46,17 @@ const El = {
     return Ch.verre('becher', x, y, h, { al, niveau: .70, couleur: melange(o.c0, o.c1 || o.c0, k), opaque: o.op ?? .55, larg: 1.05, dans: (P, r) => { this.plaque(o.m, x, Y, w, H, { ...Q, al: al * .62, nom: '' }); if (o.gaz) for (let i = 0; i < 34; i++) { const f = mod((o.t || 0) * (.25 + .5 * o.gaz) + hasard(i + 3), 1), a = i % 2 ? 1 : -1; if (hasard(i + 50) > .25 + .9 * o.gaz) continue; Ch.bulle(x + a * (w / 2 + .06 + .22 * hasard(i) * (h / 4) + .05 * Math.sin(f * 9 + i)), L(Y + .1 + .5 * H * hasard(i + 9), y + h * .70, f), (.05 + .055 * hasard(i + 2)) * h / 4.6, al * bump(f, -.02, 1.02)); } o.dans && o.dans(P, r); } });
   },
 
+  /* a metal tank cut open, seen from the side: (x, y) = middle of the foot. o.m = metal of the walls, o.e = their thickness, o.c = colour of the liquid, o.niveau, o.ronge = 0 to 1: the walls wear away from the inside, o.depot + o.cd: grains on the walls, o.fuite = 0 to 1: a leak, with o.t. o.dans() draws in the liquid */
+  cuve(x, y, w, h, o = {}) {
+    const al = o.al ?? 1; if (al < .01) return; const g = D.g, e = o.e || .45, c = this.METAUX[o.m] || o.m || '#8a94aa', r = o.ronge || 0, n = o.niveau ?? .8, S = y + e + (h - e) * n, X0 = x - w / 2, X1 = x + w / 2, u = (q, s, Y) => Y > S ? 0 : r * e * (.12 + .74 * this.bruit(q, s)) * Math.min(1, (S - Y) / .3), I = [];
+    for (let i = 0; i <= 30; i++) { const Y = L(y + h, y + e, i / 30); I.push([X0 + e - u(i / 30, 1, Y), Y]); } for (let i = 0; i <= 40; i++) { const q = i / 40; I.push([L(X0 + e, X1 - e, q), y + e - (q > .03 && q < .97 ? u(q * 1.6, 4, y) : 0)]); } for (let i = 30; i >= 0; i--) { const Y = L(y + h, y + e, i / 30); I.push([X1 - e + u(i / 30, 2, Y), Y]); }
+    D.pic('ombre', x, y - .05, w * 1.25, al * .45, 0, .12); g.globalAlpha = al * (o.op ?? .7); const q = g.createLinearGradient(0, D.Y(S), 0, D.Y(y)); q.addColorStop(0, clair(o.c || '#d5e4f4', .22)); q.addColorStop(1, o.c || '#d5e4f4'); g.fillStyle = q; g.fillRect(D.X(X0 + e * .2), D.Y(S), (w - e * .4) * D.u, (S - y - e * .2) * D.u); g.globalAlpha = al; g.fillStyle = clair(o.c || '#d5e4f4', .5); g.fillRect(D.X(X0 + e), D.Y(S), (w - 2 * e) * D.u, Math.max(1.5, .06 * D.u)); g.globalAlpha = 1; if (o.dans) o.dans(S);
+    const f = g.createLinearGradient(D.X(X0), 0, D.X(X1), 0); f.addColorStop(0, sombre(c, .22)); f.addColorStop(.03, clair(c, .4)); f.addColorStop(.5, c); f.addColorStop(.97, clair(c, .28)); f.addColorStop(1, sombre(c, .25)); g.globalAlpha = al; g.fillStyle = f; g.beginPath(); [[X0, y + h], ...I.map(p => p), [X1, y + h], [X1, y], [X0, y]].forEach(([a, b], i) => g[i ? 'lineTo' : 'moveTo'](D.X(a), D.Y(b))); g.closePath(); g.fill(); g.strokeStyle = sombre(c, .45); g.lineWidth = Math.max(.8, .03 * D.u); g.stroke(); g.globalAlpha = 1;
+    const d = o.depot || 0; if (d > .01) { const k = this.METAUX[o.cd] || o.cd, P = I.filter(p => p[1] < S); for (let i = 0; i < 70; i++) { const a = cl(d * 1.6 - hasard(i + 3) * .6), p = P[Math.floor(hasard(i + 11) * P.length)]; if (a > 0) D.ball(i % 2 ? k : clair(k, .15), p[0] + (hasard(i + 40) - .5) * .10, p[1] + (hasard(i + 60) - .5) * .10, (.06 + .11 * hasard(i + 71)) * a, al); } }
+    if (o.fuite > .01) for (let i = 0; i < 3; i++) { const k = mod((o.t || 0) * .9 + i / 3, 1); Ch.goutte(x + w * .18, y - .1 - k * k * 1.5, .16, o.c, al * o.fuite * bump(k, -.05, 1.05)); }
+    return S;
+  },
+
   /* ================= wires and electrons ================= */
   /* a broken line with round corners */
   coude(P, r = .5) { const o = [P[0]]; for (let i = 1; i < P.length - 1; i++) { const [a, b, c] = [P[i - 1], P[i], P[i + 1]], d1 = Math.hypot(b[0] - a[0], b[1] - a[1]), d2 = Math.hypot(c[0] - b[0], c[1] - b[1]), k = Math.min(r, d1 / 2, d2 / 2), p = mix(b, a, k / (d1 || 1)), q = mix(b, c, k / (d2 || 1)); for (let j = 0; j <= 6; j++) { const u = j / 6; o.push([0, 1].map(n => (1 - u) ** 2 * p[n] + 2 * u * (1 - u) * b[n] + u * u * q[n])); } } o.push(P[P.length - 1]); return o; },
@@ -104,7 +115,7 @@ const El = {
     for (const k of ['g', 'd']) { const q = o[k] || {}, p = S[k], anode = (k === 'g') === (sens > 0), io = o.ions ?? 1;
       Ch.verre('becher', p.x, y, h, { al, larg: lg, niveau: nv, couleur: q.c || '#d5e4f4', opaque: q.op ?? .5, dans: () => { this.plaque(q.m || 'Zn', p.xe, p.pied, p.w, he, { al: al * (q.al ?? 1) * .62, niveau: (nv - .1) * h / he, ronge: q.ronge, depot: q.depot, cd: q.cd });
         if (q.gaz) for (let i = 0; i < 16; i++) { const f = mod(t * .45 + hasard(i + 4), 1), a = i % 2 ? 1 : -1; Ch.bulle(p.xe + a * (p.w / 2 + .10 + .16 * hasard(i) + .05 * Math.sin(f * 11 + i)), L(p.pied + .1 + .4 * hasard(i + 9), p.surf, f), .05 + .06 * hasard(i + 2), al * q.gaz * bump(f, -.02, 1.02)); }
-        if (io > .01) [[.64, .15, 0], [.14, .13, 1], [.20, .47, 0], [.18, .80, 1], [.72, .38, 1], [-.80, .30, 0]].slice(0, o.nb || 4).forEach(([u, v, an], i) => { if ((q.sans || []).includes(i)) return; const a = Ch.errer(i + (k === 'd' ? 20 : 0), t, .13); Ch.ion(an ? q.an || 'SO₄²⁻' : q.ion || 'Zn²⁺', p.x - p.s * u * rb + a[0], y + h * nv * v + a[1], (o.ri || .30) * (an ? 1.08 : 1), al * io, an ? '#c9a21f' : q.ci); });
+        if (io > .01) [[.64, .15, 0], [.14, .13, 1], [.20, .47, 0], [.18, .80, 1], [.72, .38, 1], [-.80, .30, 0]].slice(0, o.nb || 4).forEach(([u, v, an], i) => { if ((q.sans || []).includes(i)) return; const a = Ch.errer(i + (k === 'd' ? 20 : 0), t, .13); Ch.ion(an ? q.an || 'SO₄²⁻' : q.ion || 'Zn²⁺', p.x - p.s * u * rb + a[0], y + h * nv * v + a[1], (o.ri || .30) * (an ? 1.08 : 1), al * io, an ? q.ca || '#c9a21f' : q.ci); });
         if (o.evt !== false && ma > .02 && io > .01) for (let i = 0; i < 2; i++) this.echange(q, p, t + i * 1.7, anode, al * ma * io, o.ri || .30);
       } }); }
     if (ma > .01 && (o.e ?? 1) > .01) for (const q of [G, R]) this.courant(q, t * sens, { al: al * ma * (o.e ?? 1) * (o.fil ?? 1), v: 1.25, pas: 1.05 });
@@ -119,6 +130,13 @@ const El = {
     else { const k = seg(f, 0, .55), P = mix(loin, [xs + side * r * .5, ye], k), fini = f > .66; for (const s of [0, 1]) this.saut([p.xe + (s - .5) * .3, p.surf + 1.1], [xs, ye], cl((f - .30 - s * .05) / .34), al, -.1 * side, .85); Ch.ion(fini ? q.m0 || q.m || 'Cu' : q.ion || 'Cu²⁺', P[0], P[1], r, al * seg(f, 0, .12) * (1 - seg(f, .9, 1)), fini ? undefined : q.ci); }
   },
 
+  /* the glass sleeve of a hydrogen electrode, around the plate of a half-cell p given back by cellule: hydrogen comes in by the side */
+  cloche(p, al = 1, t = 0, o = {}) {
+    if (al < .01) return; const g = D.g, w = p.w + .62, y0 = p.pied + .42, y1 = p.haut + .30, x = p.xe, s = o.s || p.s, l = o.l || 1.3, yi = p.haut - .42, h = .17, P = [[x - s * w / 2, y0], [x - s * w / 2, y1], [x + s * w / 2, y1], [x + s * w / 2, yi + h], [x + s * (w / 2 + l), yi + h]], Q = [[x + s * (w / 2 + l), yi - h], [x + s * w / 2, yi - h], [x + s * w / 2, y0]];
+    g.globalAlpha = al * .30; g.fillStyle = '#dceaff'; g.beginPath(); [...P, ...Q].forEach(([a, b], i) => g[i ? 'lineTo' : 'moveTo'](D.X(a), D.Y(b))); g.closePath(); g.fill(); g.globalAlpha = 1; for (const L_ of [P, Q]) D.ligne(L_, '#6d7fa3', .055, al * .9); D.ligne([[x - s * (w / 2 - .12), y0 + .3], [x - s * (w / 2 - .12), y1 - .3]], '#ffffff', .07, al * .8);
+    for (let i = 0; i < 4; i++) { const f = mod(t * .22 + i / 4, 1), X = x + s * L(w / 2 + l, w * .36, Math.min(1, f * 1.5)), Y = f < .667 ? yi : L(yi, p.surf + .2, (f - .667) * 3), k = al * bump(f, -.06, 1.06); D.ball('H', X - .10, Y, .13, k, ''); D.ball('H', X + .10, Y, .13, k, ''); }
+    if (o.nom !== false) this.label(o.nom || 'H₂', x + s * (w / 2 + l + .55), yi, al, '#ffffff', o.size || .42);
+  },
   /* ================= atoms of a metal, close up =================
      El.reseau('Zn', x, y, nx, ny, r, { al, op(i, j), nom }): rows of atoms, (x, y) = lower left atom. El.place(...) = place of the atom (i, j). o.mer = t: free electrons between the atoms */
   place(x, y, r, i, j) { return [x + (i + (j % 2 ? .5 : 0)) * r * 2.04, y + j * r * 1.78]; },
