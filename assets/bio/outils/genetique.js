@@ -139,3 +139,42 @@ Object.assign(OUTILS, {
   /* a wooden stick */
   batonnet(x0, y0, x1, y1, al = 1, w = .2) { this.tube([[x0, y0], [x1, y1]], w, '#d9ae72', al); },
 });
+/* ---- how DNA is packed ---- */
+const HISTONES = ['#e0a52c', '#d9655b', '#3fa57c', '#8f74d4'], H1 = '#0a7d8c';
+Object.assign(OUTILS, {
+  /* a double helix that follows the road P (many points). w = its width, o.vue = how much of the road is drawn (0 to 1), o.phase */
+  duplex(P, w, al = 1, o = {}) {
+    if (al < .01 || P.length < 2) return; const s = [0]; for (let i = 1; i < P.length; i++) s.push(s[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const T = s[s.length - 1] * (o.vue ?? 1), d = w * .16, n = Math.floor(T / d); if (n < 2) return; const S = []; let j = 1;
+    for (let i = 0; i <= n; i++) { const q = i * d; while (j < P.length - 1 && s[j] < q) j++; const a = P[j - 1], b = P[j], l = s[j] - s[j - 1] || 1, u = cl((q - s[j - 1]) / l), v = [-(b[1] - a[1]) / l, (b[0] - a[0]) / l], f = q / w * 2.3 + (o.phase || 0); S.push([L(a[0], b[0], u), L(a[1], b[1], u), v, f]); }
+    const c = [o.c || BRIN1, o.c2 || BRIN2], pt = (q, k) => { const h = w * .42 * Math.sin(q[3] + k * 2.5); return [q[0] + q[2][0] * h, q[1] + q[2][1] * h]; }, trace = av => { for (const k of [0, 1]) { let Q = []; const fin = () => { if (Q.length > 1) this.tube(Q, w * .24, av ? c[k] : sombre(c[k], .25), al); Q = []; }; for (const q of S) { if ((Math.cos(q[3] + k * 2.5) >= -.05) === av) Q.push(pt(q, k)); else fin(); } fin(); } };
+    trace(false); for (let i = 1; i < S.length; i += 2) { const a = pt(S[i], 0), b = pt(S[i], 1); if (Math.hypot(a[0] - b[0], a[1] - b[1]) > w * .25) this.ligne([a, b], '#c9d2e6', w * .10, al); } trace(true);
+  },
+  /* the road of the DNA around one spool: from its left side (u = 0) to its right side (u = 1), one turn and a half. [x, y, in front?] */
+  tour(x, y, z, u) { const a = u * 3 * Math.PI, f = Math.sin(a); return [x - 1.25 * z * Math.cos(a), y + .92 * z * (.5 - u) - .26 * z * f, f >= -.02]; },
+  /* the eight histones of one spool. o.k = 0 to 1: they come together, o.plus = their charge */
+  histones(x, y, z = 1, al = 1, o = {}) { if (al < .01) return; const k = o.k ?? 1; [[-.42, .40, 0], [.42, .40, 1], [-.42, -.38, 1], [.42, -.38, 0], [-.52, .36, 2], [.52, .34, 3], [-.50, -.44, 3], [.50, -.42, 2]].forEach(([a, b, c], i) => { const e = 1 + (1 - ez(cl(k * 1.4 - i * .05))) * 3.4; this.ball(HISTONES[c], x + a * z * (e * 1.25 - .25), y + b * z * e, .56 * z, al, o.plus ? '+' : ''); }); },
+  /* spools in a row: P = their centres, z = size. o.h1 = 0 to 1, o.bouts = [left end, right end], o.fin = true: plain DNA (small pictures) */
+  collier(P, z = 1, al = 1, o = {}) {
+    if (al < .01) return; const w = (o.w || .40) * z, N = 26, tr = P.map(([x, y]) => Array.from({ length: N + 1 }, (_, i) => this.tour(x, y, z, i / N))), n = P.length, trait = Q => o.fin ? this.tube(Q, w * .8, BRIN1, al) : this.duplex(Q, w, al), lien = (a, b) => trait(this.lisse([a, mix(a, b, .33).map((v, i) => i ? v - .14 * z : v), mix(a, b, .67).map((v, i) => i ? v + .14 * z : v), b], 7));
+    const e = o.bouts || [[P[0][0] - 3 * z, P[0][1] + .46 * z], [P[n - 1][0] + 3 * z, P[n - 1][1] - .46 * z]]; lien(e[0], tr[0][0]); for (let i = 1; i < n; i++) lien(tr[i - 1][N], tr[i][0]); lien(tr[n - 1][N], e[1]);
+    tr.forEach((T, i) => { const b = []; let Q = []; for (const q of T) { if (!q[2]) Q.push(q); else { if (Q.length) b.push(Q); Q = []; } } b.forEach(trait); this.histones(...P[i], z, al); let F = []; const f = []; for (const q of T) { if (q[2]) F.push(q); else { if (F.length) f.push(F); F = []; } } if (F.length) f.push(F); f.forEach(trait); });
+    if (o.h1 > .01) P.forEach(([x, y], i) => { const k = cl(o.h1 * (1 + n * .08) - i * .08); this.ball(H1, x + 1.28 * z, y - .46 * z - (1 - ez(k)) * 1.6 * z, .33 * z, al * k); });
+  },
+  /* a small spool seen from far */
+  perle(x, y, r, al = 1, c = '#8f74d4') { if (al < .01) return; this.ball(c, x, y, r, al); this.ligne(this.lisse([[x - r * .95, y + r * .25], [x, y - r * .12], [x + r * .95, y + r * .22]], 6), BRIN1, r * .42, al); },
+  /* a loop of small spools held by a ring on the line y. h = height (turned down if negative), dx = the fibre goes on this far on each side, r = size of a spool, o.anneau = how visible the ring is, o.d = space between spools */
+  boucle(x, y, h, dx, r = .3, al = 1, o = {}) {
+    if (al < .01) return; const H = Math.abs(h), s = h < 0 ? -1 : 1, d = o.d || r * 2.5, Q = []; if (H > .05) for (let i = 0; i <= 40; i++) { const v = i / 40; Q.push([.10 * r + (o.large || .30) * H * Math.sin(Math.PI * Math.pow(v, .85)), H * (1 - v)]); } else Q.push([0, 0]); Q.push([dx, 0]);
+    const l = [0]; for (let i = 1; i < Q.length; i++) l.push(l[i - 1] + Math.hypot(Q[i][0] - Q[i - 1][0], Q[i][1] - Q[i - 1][1])); const T = l[l.length - 1], at_ = q => { let i = 1; while (i < Q.length - 1 && l[i] < q) i++; const u = (q - l[i - 1]) / (l[i] - l[i - 1] || 1); return [L(Q[i - 1][0], Q[i][0], u), L(Q[i - 1][1], Q[i][1], u)]; };
+    for (const m of [-1, 1]) this.tube(Q.map(([a, b]) => [x + m * a, y + s * b]), r * .30, BRIN1, al); for (let q = d / 2; q < T; q += d) for (const m of [-1, 1]) { const [a, b] = at_(q); this.perle(x + m * a, y + s * b, r, al, o.c); }
+    if (o.anneau > .01) this.anneauP(x, y, r * 1.9, al * o.anneau);
+  },
+  /* a ring-shaped protein that holds the bottom of a loop */
+  anneauP(x, y, r, al = 1) { if (al < .01) return; const Q = Array.from({ length: 41 }, (_, i) => [x + r * Math.cos(i / 40 * 6.2832), y + r * .62 * Math.sin(i / 40 * 6.2832)]); this.tube(Q, r * .30, '#e8830c', al); this.ball('#c96a00', x, y - r * .62, r * .26, al); },
+  /* a chromatid made of loops along the road f(u), u from 0 to 1. n = loops, h = their length, c = colour */
+  brosse(f, n, h, al = 1, c = BRIN1, o = {}) { if (al < .01) return; const R = Array.from({ length: 61 }, (_, i) => f(i / 60)); if (o.axe !== 0) this.tube(R, o.w || .16, '#c77b34', al * (o.axe ?? 1)); for (let i = 0; i < n; i++) { const u = (i + .5) / n, a = f(Math.max(0, u - .01)), b = f(Math.min(1, u + .01)), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, v = [-(b[1] - a[1]) / l, (b[0] - a[0]) / l], T = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], p = f(u), H = h * (o.bout ? .55 + .45 * Math.sin(Math.PI * cl(u * 5 > 1 ? ((1 - u) * 5 > 1 ? .5 : (1 - u) * 2.5) : u * 2.5)) : 1); for (const s of [-1, 1]) this.tube(this.lisse([[0, 0], [.55, .18 * H + .05], [1, .10 * H], [1, -.10 * H], [.55, -.18 * H - .05], [0, 0]].map(([q, r]) => [p[0] + v[0] * s * q * H + T[0] * r, p[1] + v[1] * s * q * H + T[1] * r]), 4), Math.min(.13, h * .28 + .02), (i + (s > 0 ? 1 : 0)) % 2 ? c : clair(c, .18), al); } },
+  /* the road of one arm of an X: s = -1 left, 1 right */
+  brasX(x, y, z, s) { const Q = [[.95, 2.6], [.72, 1.35], [.40, .35], [.62, -.9], [1.0, -2.9]].map(([a, b]) => [x + s * a * z, y + b * z]), R = this.lisse(Q, 12); return u => { const i = cl(u) * (R.length - 1), j = Math.min(R.length - 2, Math.floor(i)); return mix(R[j], R[j + 1], i - j); }; },
+  /* a circle of DNA (k = 0) that twists on itself (k = 1), R = radius */
+  torsade(x, y, R, k, w, al = 1, rot = 0) { if (al < .01) return; const n = 5, f = a => { const c = [R * Math.cos(a), R * Math.sin(a)], q = [1.55 * R * Math.cos(a), .30 * R * Math.sin(n * a) * (1 + .25 * Math.abs(Math.cos(a)))]; const p = mix(c, q, k), s = Math.sin(rot), o = Math.cos(rot); return [x + p[0] * o - p[1] * s, y + p[0] * s + p[1] * o]; }, seg_ = (a, b) => Array.from({ length: 31 }, (_, i) => f(a + (b - a) * i / 30)); this.tube(seg_(Math.PI, 2 * Math.PI), w, BRIN1, al); this.tube(seg_(0, Math.PI), w, '#4a6cf0', al); }
+});
