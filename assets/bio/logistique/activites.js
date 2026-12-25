@@ -1,0 +1,12 @@
+/* Logistic growth with a delay: births answer to the food there was some time ago */
+const ACTIVITES = {
+  simu(root) {
+    let P, d; const mots = el('p', 'effet'); mots.setAttribute('role', 'status');
+    const calcul = () => { const dt = .02, H = []; let n = V.n0; P = []; for (let i = 0; i <= 40 / dt; i++) { H.push(n); if (i % 5 === 0) P.push([i * dt, n]); const v = H[Math.max(0, i - Math.round(V.tau / dt))]; n = Math.max(0, n + dt * V.r * n * (1 - v / V.k)); if (n < 1) n = 0; } };
+    const dire = () => { const F = P.filter(p => p[0] > 28).map(p => p[1]), M = Math.max(...P.map(p => p[1])), am = (Math.max(...F) - Math.min(...F)) / V.k, mort = P[P.length - 1][1] <= 0; mots.innerHTML = mort ? bi('La population s’est effondrée : il ne reste plus personne.', 'The population has crashed: nobody is left.') : am > .5 ? bi('De grandes vagues autour de K, qui ne s’arrêtent pas.', 'Large waves around K that do not stop.') : M > V.k * 1.03 ? bi('La population dépasse K, puis s’en rapproche en oscillant.', 'The population goes past K, then gets closer to it as it wavers.') : bi(`Une courbe en S, sans dépassement. Croissance maximale : ${CHIF(Math.round(V.r * V.k / 4))} individus par an, quand N = ${CHIF(V.k / 2)}.`, `An S-shaped curve that does not go past K. Highest growth: ${Math.round(V.r * V.k / 4).toLocaleString('en-CA')} individuals per year, when N = ${(V.k / 2).toLocaleString('en-CA')}.`); };
+    const change = () => { calcul(); d.peindre(); dire(); };
+    const V = curseurs(root, [['n0', ['Taille de départ :', 'Starting size:'], 10, 1500, 10, 20], ['r', ['Taux de croissance, r :', 'Growth rate, r:'], .1, 1.5, .1, .5], ['k', ['Capacité de charge, K :', 'Carrying capacity, K:'], 200, 1500, 50, 1000], ['tau', ['Retard (années) :', 'Delay (years):'], 0, 4, .1, 0]], change); V.tau = 0; calcul();
+    d = tableau(root, d => { const v = d.v, y1 = Math.max(V.k * 1.35, ...P.map(p => p[1])) * 1.05, pas = [100, 200, 500, 1000, 2000, 5000].find(s => y1 / s <= 6) || 10000, G = graphe({ x: v ? -3.9 : -8, y: v ? -3.2 : -2.9, w: v ? 8.9 : 17, h: v ? 6.2 : 6, x1: 40, y1, tx: [0, 10, 20, 30, 40], ty: Array.from({ length: Math.floor(y1 / pas) + 1 }, (_, i) => i * pas), lx: LG === 'en' ? 'years' : 'années', ly: LG === 'en' ? 'number of individuals, N' : 'nombre d’individus, N', t: v ? .34 : .38, fond: 0 }); niveau(G, V.k, 'K', '#b9560a', { t: .5 }); courbe(G, P, 0, 40, '#1f55e0', { w: .11, plein: .08 }); });
+    root.append(mots); dire();
+  }
+};
