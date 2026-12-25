@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Krebs cycle | SBI4U</title>
+<meta name="description" content="Follow the carbons of glucose inside the mitochondrion, all the way to the CO₂ you breathe out.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<meta property="og:title" content="The Krebs cycle | SBI4U">
+<meta property="og:description" content="Follow the carbons of glucose inside the mitochondrion, all the way to the CO₂ you breathe out.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sbi4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/bio/krebs/lecon.js" defer></script>
+<script src="../../assets/bio/krebs/voix.js" defer></script>
+<script src="../../assets/bio/outils/metabolisme.js" defer></script>
+<script src="../../assets/bio/krebs/film.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sbi4u" data-lesson="krebs" data-world="voletC">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#C">Metabolic processes</a>
+<a href="index.html#E">Molecular genetics</a>
+</nav>
+<a class="lang" href="../../sbi4u/krebs.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Processus métaboliques</l-fr><l-en>Metabolic processes</l-en></a></p>
+<h1><l-fr>Le cycle de Krebs</l-fr><l-en>The Krebs cycle</l-en></h1>
+<p class="intro"><l-fr>Suis les carbones du glucose dans la mitochondrie, jusqu’au CO<sub>2</sub> que tu expires.</l-fr><l-en>Follow the carbons of glucose inside the mitochondrion, all the way to the CO<sub>2</sub> you breathe out.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Le cycle de Krebs" data-en="Animated lesson: The Krebs cycle">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Le cycle de Krebs</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Le cycle de Krebs"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#compte"><l-fr>Le compte, étape par étape</l-fr><l-en>The count, step by step</l-en></a></li><li><a href="#pieges"><l-fr>Trois erreurs fréquentes</l-fr><l-en>Three common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer comment le pyruvate devient de l’acétyl-CoA;</l-fr><l-en>explain how pyruvate becomes acetyl-CoA;</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>suivre les carbones de l’entrée dans le cycle jusqu’au CO<sub>2</sub>;</l-fr><l-en>follow the carbons from the entry into the cycle to CO<sub>2</sub>;</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>faire le compte des NADH, FADH<sub>2</sub>, ATP et CO<sub>2</sub> pour un glucose;</l-fr><l-en>count the NADH, FADH<sub>2</sub>, ATP and CO<sub>2</sub> for one glucose;</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>expliquer pourquoi le cycle s’arrête sans oxygène.</l-fr><l-en>explain why the cycle stops without oxygen.</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffd35c">1</button></td><td><l-fr>L’oxydation du pyruvate</l-fr><l-en>Pyruvate oxidation</l-en></td><td><l-fr>Le pyruvate (3 C) perd un CO<sub>2</sub> et 2 électrons, puis se lie à la coenzyme A.</l-fr><l-en>Pyruvate (3 C) loses one CO<sub>2</sub> and 2 electrons, then binds to coenzyme A.</l-en></td><td><l-fr>L’acétyl-CoA (2 C) peut entrer dans le cycle.</l-fr><l-en>Acetyl-CoA (2 C) can enter the cycle.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffd35c">2</button></td><td><l-fr>L’entrée dans le cycle</l-fr><l-en>Entering the cycle</l-en></td><td><l-fr>L’acétyl (2 C) s’ajoute à l’oxaloacétate (4 C).</l-fr><l-en>The acetyl group (2 C) joins oxaloacetate (4 C).</l-en></td><td><l-fr>Le citrate a 6 carbones. La coenzyme A est libre.</l-fr><l-en>Citrate has 6 carbons. Coenzyme A is free.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#a9e2bd">3</button></td><td><l-fr>Deux CO<sub>2</sub> s’en vont</l-fr><l-en>Two CO<sub>2</sub> leave</l-en></td><td><l-fr>Deux carbones sortent en CO<sub>2</sub>. Deux NAD<sup>+</sup> prennent des électrons.</l-fr><l-en>Two carbons leave as CO<sub>2</sub>. Two NAD<sup>+</sup> take electrons.</l-en></td><td><l-fr>6 C, puis 5 C, puis 4 C, et 2 NADH.</l-fr><l-en>6 C, then 5 C, then 4 C, and 2 NADH.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#a9e2bd">4</button></td><td><l-fr>Un ATP fabriqué sur place</l-fr><l-en>One ATP made on the spot</l-en></td><td><l-fr>La coenzyme A se détache et l’ADP reçoit un phosphate.</l-fr><l-en>Coenzyme A comes off and ADP receives a phosphate.</l-en></td><td><l-fr>1 ATP par tour, sans chaîne ni gradient.</l-fr><l-en>1 ATP per turn, with no chain and no gradient.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#a9e2bd">5</button></td><td><l-fr>Le retour au départ</l-fr><l-en>Back to the start</l-en></td><td><l-fr>Le FAD et un dernier NAD<sup>+</sup> prennent des électrons.</l-fr><l-en>FAD and one last NAD<sup>+</sup> take electrons.</l-en></td><td><l-fr>L’oxaloacétate est refait. Le cycle peut recommencer.</l-fr><l-en>Oxaloacetate is made again. The cycle can start over.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c6d4ff">6</button></td><td><l-fr>Le compte pour un glucose</l-fr><l-en>The count for one glucose</l-en></td><td><l-fr>Deux pyruvates sont oxydés et le cycle fait 2 tours.</l-fr><l-en>Two pyruvates are oxidized and the cycle turns twice.</l-en></td><td><l-fr>6 CO<sub>2</sub>, 8 NADH, 2 FADH<sub>2</sub> et 2 ATP par glucose.</l-fr><l-en>6 CO<sub>2</sub>, 8 NADH, 2 FADH<sub>2</sub> and 2 ATP per glucose.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c6d4ff">7</button></td><td><l-fr>Et l’oxygène?</l-fr><l-en>What about oxygen?</l-en></td><td><l-fr>Sans O<sub>2</sub>, le NADH ne peut plus redonner ses électrons.</l-fr><l-en>Without O<sub>2</sub>, NADH can no longer give up its electrons.</l-en></td><td><l-fr>Il n’y a plus de NAD<sup>+</sup>, donc plus de cycle.</l-fr><l-en>There is no NAD<sup>+</sup> left, so no more cycle.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="compte">
+  <h2><l-fr>Le compte, étape par étape</l-fr><l-en>The count, step by step</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>Pour 1 glucose</th><th>CO<sub>2</sub></th><th>NADH</th><th>FADH<sub>2</sub></th><th>ATP</th></tr></thead><tbody><tr><td>Glycolyse</td><td>0</td><td>2</td><td>0</td><td>2 (net)</td></tr><tr><td>Oxydation de 2 pyruvates</td><td>2</td><td>2</td><td>0</td><td>0</td></tr><tr><td>2 tours du cycle de Krebs</td><td>4</td><td>6</td><td>2</td><td>2</td></tr><tr><th>Total</th><th>6</th><th>10</th><th>2</th><th>4</th></tr></tbody></table></div><p>Dans certaines cellules, l’enzyme de l’étape 4 fabrique du GTP au lieu de l’ATP. Le GTP donne ensuite son phosphate à l’ADP : le compte est le même.</p></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>For 1 glucose</th><th>CO<sub>2</sub></th><th>NADH</th><th>FADH<sub>2</sub></th><th>ATP</th></tr></thead><tbody><tr><td>Glycolysis</td><td>0</td><td>2</td><td>0</td><td>2 (net)</td></tr><tr><td>Oxidation of 2 pyruvates</td><td>2</td><td>2</td><td>0</td><td>0</td></tr><tr><td>2 turns of the Krebs cycle</td><td>4</td><td>6</td><td>2</td><td>2</td></tr><tr><th>Total</th><th>6</th><th>10</th><th>2</th><th>4</th></tr></tbody></table></div><p>In some cells, the enzyme of step 4 makes GTP instead of ATP. GTP then gives its phosphate to ADP: the count is the same.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Trois erreurs fréquentes</l-fr><l-en>Three common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>« L’O<sub>2</sub> inspiré devient le CO<sub>2</sub> expiré. »</b> Non. L’O<sub>2</sub> inspiré finit dans l’eau, au bout de la chaîne de transport. Le carbone du CO<sub>2</sub> vient de la nourriture.</li><li><b>« Le cycle de Krebs fait beaucoup d’ATP. »</b> Non, 2 par glucose. Son travail est de remplir des transporteurs d’électrons.</li><li><b>« Les carbones qui entrent sortent au même tour. »</b> Non. Les 2 CO<sub>2</sub> d’un tour viennent de l’oxaloacétate. Les carbones de l’acétyle sortent plus tard.</li></ul></div>
+  <div class="en"><ul><li><b>“The O<sub>2</sub> we breathe in becomes the CO<sub>2</sub> we breathe out.”</b> No. The O<sub>2</sub> ends up in water, at the end of the transport chain. The carbon in CO<sub>2</sub> comes from food.</li><li><b>“The Krebs cycle makes a lot of ATP.”</b> No, 2 per glucose. Its job is to fill electron carriers.</li><li><b>“The carbons that come in leave on the same turn.”</b> No. The 2 CO<sub>2</sub> of a turn come from oxaloacetate. The acetyl carbons leave later.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Remets le parcours en ordre</l-fr><l-en>1. Put the journey in order</l-en></a></li><li><a href="#ex2"><l-fr>2. Entre ou sort?</l-fr><l-en>2. In or out?</l-en></a></li><li><a href="#ex3"><l-fr>3. Vrai ou faux</l-fr><l-en>3. True or false</l-en></a></li><li><a href="#ex4"><l-fr>4. Explique avec tes mots</l-fr><l-en>4. Explain in your own words</l-en></a></li><li><a href="#ex5"><l-fr>5. Les mots de la leçon</l-fr><l-en>5. The words of the lesson</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Remets le parcours en ordre</l-fr><l-en>1. Put the journey in order</l-en></h2>
+  <p><l-fr>Suis un carbone, du glucose jusqu’à l’air que tu expires.</l-fr><l-en>Follow a carbon from glucose to the air you breathe out.</l-en></p>
+  <div class="ordre" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Entre ou sort?</l-fr><l-en>2. In or out?</l-en></h2>
+  <p><l-fr>Pour chaque molécule, dis si elle entre dans un tour du cycle ou si elle en sort.</l-fr><l-en>For each molecule, say whether it goes into one turn of the cycle or comes out of it.</l-en></p>
+  <div class="trier" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Vrai ou faux</l-fr><l-en>3. True or false</l-en></h2>
+  <div class="vraifaux" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Explique avec tes mots</l-fr><l-en>4. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Les mots de la leçon</l-fr><l-en>5. The words of the lesson</l-en></h2>
+  <div class="cartes" data-exercice="4"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#graisses"><l-fr>Un carrefour pour toute ta nourriture</l-fr><l-en>A crossroads for all your food</l-en></a></li><li><a href="#krebs"><l-fr>Hans Krebs et une réponse refusée</l-fr><l-en>Hans Krebs and a rejected paper</l-en></a></li></ul>
+
+<section class="notes" id="graisses">
+  <h2><l-fr>Un carrefour pour toute ta nourriture</l-fr><l-en>A crossroads for all your food</l-en></h2>
+  <div class="fr"><p>Le cycle ne sert pas qu’au glucose. Les acides gras sont coupés en morceaux de 2 carbones qui deviennent de l’acétyl-CoA. Des acides aminés entrent aussi, à plusieurs endroits du cycle. C’est pourquoi un repas de poisson, de riz ou d’avocat finit par alimenter les mêmes mitochondries.</p><p>Le trafic va aussi dans l’autre sens : quand l’ATP abonde, le citrate sort de la mitochondrie et ses carbones servent à fabriquer des graisses.</p></div>
+  <div class="en"><p>The cycle is not only for glucose. Fatty acids are cut into pieces of 2 carbons that become acetyl-CoA. Amino acids also come in, at several places in the cycle. That is why a meal of fish, rice or avocado ends up feeding the same mitochondria.</p><p>Traffic goes the other way too: when ATP is plentiful, citrate leaves the mitochondrion and its carbons are used to make fats.</p></div>
+</section>
+<section class="notes" id="krebs">
+  <h2><l-fr>Hans Krebs et une réponse refusée</l-fr><l-en>Hans Krebs and a rejected paper</l-en></h2>
+  <div class="fr"><p>En 1937, Hans Krebs et William Johnson comprennent que ces réactions forment un cercle, grâce à des expériences sur du muscle de pigeon. La revue Nature leur répond qu’elle a déjà trop de lettres à publier et renvoie l’article. Ils le publient ailleurs. En 1953, Krebs partage le prix Nobel avec Fritz Lipmann, qui a découvert la coenzyme A.</p></div>
+  <div class="en"><p>In 1937, Hans Krebs and William Johnson work out that these reactions form a circle, using experiments on pigeon muscle. The journal Nature replies that it already has too many letters to publish and sends the paper back. They publish it elsewhere. In 1953, Krebs shares the Nobel Prize with Fritz Lipmann, who discovered coenzyme A.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/biology-2e/pages/7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle">OpenStax, Biology 2e, 7.3: Oxidation of Pyruvate and the Citric Acid Cycle</a></li><li><a href="https://www.nobelprize.org/prizes/medicine/1953/summary/">The Nobel Prize in Physiology or Medicine 1953</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI4U : C1.1, C1.4, C2.3</l-fr><l-en>SBI4U curriculum (codes of the French document): C1.1, C1.4, C2.3</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="glycolyse.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La glycolyse</l-fr><l-en>Glycolysis</l-en></a>
+<a rel="next" href="chaine.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>La chaîne de transport d’électrons</l-fr><l-en>The electron transport chain</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biology, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sbi4u/krebs.html" data-title="Le cycle de Krebs | SBI4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#C">Processus métaboliques</a>
+<a data-to="index.html#E">Génétique moléculaire</a>
+</nav>
+<a class="lang" data-to="../en/sbi4u/krebs.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biologie, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+</template>
+</body>
+</html>
