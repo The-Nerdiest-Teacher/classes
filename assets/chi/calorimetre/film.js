@@ -1,4 +1,4 @@
-const PLANCHES = { gobelet(d) { Th.tasse(0, -3.5, 5.2, { T: 23, Tmin: 10, Tmax: 40, remue: 0, ecran: 0 }); } };
+const PLANCHES = { gobelet(d) { Ch.sur(d, () => Th.tasse(0, -3.5, 5.2, { T: 23, Tmin: 10, Tmax: 40, remue: 0, ecran: 0 })); } };
 
 function creerFilm({ at, SC, _, LG }) {
   const dbt = (n, i = 0) => SC[n].beats[i].t0, nb = Th.nb, NH = '#4f7df0', NO = '#d1478c';

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La théorie des collisions | SCH4U</title>
+<meta name="description" content="Pourquoi une allumette attend-elle qu’on la frotte, alors que l’air est plein d’oxygène? Parce que presque tous les chocs entre molécules ne servent à rien.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<meta property="og:title" content="La théorie des collisions | SCH4U">
+<meta property="og:description" content="Pourquoi une allumette attend-elle qu’on la frotte, alors que l’air est plein d’oxygène? Parce que presque tous les chocs entre molécules ne servent à rien.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sch4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/chi/collisions/lecon.js" defer></script>
+<script src="../assets/chi/collisions/voix.js" defer></script>
+<script src="../assets/chi/outils/molecules.js" defer></script>
+<script src="../assets/chi/outils/chimie.js" defer></script>
+<script src="../assets/chi/outils/thermo.js" defer></script>
+<script src="../assets/chi/collisions/film.js" defer></script>
+<script src="../assets/chi/collisions/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sch4u" data-lesson="collisions" data-media="../chi/collisions/" data-world="chimieD">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Organique</a>
+<a href="index.html#C">Structures</a>
+<a href="index.html#D">Énergie et vitesse</a>
+<a href="index.html#E">Équilibre</a>
+<a href="index.html#F">Électrochimie</a>
+</nav>
+<a class="lang" href="../en/sch4u/collisions.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Cinétique chimique et thermochimie</l-fr><l-en>Energy changes and rates of reaction</l-en></a></p>
+<h1><l-fr>La théorie des collisions</l-fr><l-en>Collision theory</l-en></h1>
+<p class="intro"><l-fr>Pourquoi une allumette attend-elle qu’on la frotte, alors que l’air est plein d’oxygène? Parce que presque tous les chocs entre molécules ne servent à rien.</l-fr><l-en>Why does a match wait to be struck, when the air is full of oxygen? Because almost all collisions between molecules lead to nothing.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : La théorie des collisions" data-en="Animated lesson: Collision theory">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">La théorie des collisions</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="La théorie des collisions"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#trois"><l-fr>Les trois idées de la théorie</l-fr><l-en>The three ideas of the theory</l-en></a></li><li><a href="#energie"><l-fr>Quelle énergie compte?</l-fr><l-en>Which energy counts?</l-en></a></li><li><a href="#modele"><l-fr>Ce que le dessin simplifie</l-fr><l-en>What the drawing simplifies</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer pourquoi une réaction demande un choc</l-fr><l-en>explain why a reaction needs a collision</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>distinguer un choc efficace d’un choc ordinaire</l-fr><l-en>tell an effective collision from an ordinary one</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>décrire la condition d’orientation</l-fr><l-en>describe the orientation condition</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>définir l’énergie d’activation</l-fr><l-en>define the activation energy</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>décrire le complexe activé</l-fr><l-en>describe the activated complex</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>relier la vitesse au nombre de chocs efficaces</l-fr><l-en>link the rate to the number of effective collisions</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>classer les façons d’accélérer une réaction</l-fr><l-en>classify the ways to speed up a reaction</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Se rencontrer</l-fr><l-en>Meeting</l-en></td><td><l-fr>Première idée : une réaction demande une collision.</l-fr><l-en>First idea: a reaction needs a collision.</l-en></td><td><l-fr>Dans un solide, seules les particules de la surface peuvent être touchées.</l-fr><l-en>In a solid, only the particles at the surface can be hit.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>La plupart ne servent à rien</l-fr><l-en>Most of them lead to nothing</l-en></td><td><l-fr>Choc efficace : un choc qui donne des produits.</l-fr><l-en>Effective collision: a collision that gives products.</l-en></td><td><l-fr>Il faut remplir deux conditions à la fois.</l-fr><l-en>Two conditions must be met at the same time.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffe08a">3</button></td><td><l-fr>Première condition : l’orientation</l-fr><l-en>First condition: orientation</l-en></td><td><l-fr>Les atomes qui vont se lier doivent se toucher.</l-fr><l-en>The atoms that will bond must touch.</l-en></td><td><l-fr>Plus les molécules sont compliquées, plus cette condition est difficile.</l-fr><l-en>The more complicated the molecules, the harder this condition is.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe08a">4</button></td><td><l-fr>Deuxième condition : l’énergie</l-fr><l-en>Second condition: energy</l-en></td><td><l-fr>Eₐ : l’énergie minimale d’un choc efficace.</l-fr><l-en>Eₐ: the minimum energy of an effective collision.</l-en></td><td><l-fr>Frotter l’allumette donne cette énergie aux premières molécules.</l-fr><l-en>Striking the match gives this energy to the first molecules.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe08a">5</button></td><td><l-fr>Le complexe activé</l-fr><l-en>The activated complex</l-en></td><td><l-fr>On le note avec le signe ‡.</l-fr><l-en>It is marked with the sign ‡.</l-en></td><td><l-fr>Ce n’est ni un réactif, ni un produit.</l-fr><l-en>It is neither a reactant nor a product.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Compter pour trouver la vitesse</l-fr><l-en>Counting to find the rate</l-en></td><td><l-fr>Vitesse = nombre de chocs × part des chocs efficaces.</l-fr><l-en>Rate = number of collisions × share that are effective.</l-en></td><td><l-fr>On peut donc agir sur l’un ou sur l’autre.</l-fr><l-en>So we can act on either one.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Trois façons d’accélérer</l-fr><l-en>Three ways to speed up</l-en></td><td><l-fr>Tout ce qui change la vitesse passe par l’une de ces trois façons.</l-fr><l-en>Everything that changes the rate works in one of these three ways.</l-en></td><td><l-fr>On les verra une par une dans les prochaines leçons.</l-fr><l-en>We will see them one by one in the next lessons.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="trois">
+  <h2><l-fr>Les trois idées de la théorie</l-fr><l-en>The three ideas of the theory</l-en></h2>
+  <div class="fr"><ol><li>La vitesse d’une réaction est proportionnelle au nombre de chocs entre les réactifs.</li><li>Les particules doivent se toucher dans une orientation qui met en contact les atomes qui vont se lier.</li><li>Le choc doit être assez énergique pour que les électrons des couches externes se réarrangent.</li></ol><p>Cette énergie minimale est l’énergie d’activation, Eₐ. Chaque réaction a la sienne.</p></div>
+  <div class="en"><ol><li>The rate of a reaction is proportional to the number of collisions between the reactants.</li><li>The particles must touch in an orientation that puts the atoms that will bond in contact.</li><li>The collision must be energetic enough for the outer electrons to rearrange.</li></ol><p>This minimum energy is the activation energy, Eₐ. Each reaction has its own.</p></div>
+</section>
+<section class="notes" id="energie">
+  <h2><l-fr>Quelle énergie compte?</l-fr><l-en>Which energy counts?</l-en></h2>
+  <div class="fr"><p>C’est l’énergie cinétique avec laquelle les deux particules s’approchent l’une de l’autre. Deux molécules rapides qui vont dans le même sens se touchent doucement. Un choc de face compte bien plus qu’un choc de côté, comme pour deux autos.</p></div>
+  <div class="en"><p>It is the kinetic energy with which the two particles approach each other. Two fast molecules moving in the same direction touch gently. A head-on collision counts far more than a glancing one, as for two cars.</p></div>
+</section>
+<section class="notes" id="modele">
+  <h2><l-fr>Ce que le dessin simplifie</l-fr><l-en>What the drawing simplifies</l-en></h2>
+  <div class="fr"><p>Dans la boîte, on voit une dizaine de molécules, à plat, et très ralenties. Dans un vrai litre d’air, il y en a environ 2,5 × 10<sup>22</sup>, dans les trois dimensions, à près de 500 m/s. Et la part des chocs efficaces y est beaucoup plus petite que dans l’animation, sinon tu ne verrais jamais rien se passer.</p></div>
+  <div class="en"><p>In the box, we see about ten molecules, flat, and greatly slowed down. In a real litre of air, there are about 2.5 × 10<sup>22</sup> of them, in three dimensions, at close to 500 m/s. And the share of effective collisions is much smaller than in the animation, otherwise you would never see anything happen.</p></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Réussis un choc</l-fr><l-en>1. Make a collision work</l-en></a></li><li><a href="#ex2"><l-fr>2. La boîte à réactions</l-fr><l-en>2. The reaction box</l-en></a></li><li><a href="#ex3"><l-fr>3. Pourquoi ce choc échoue-t-il?</l-fr><l-en>3. Why does this collision fail?</l-en></a></li><li><a href="#ex4"><l-fr>4. Vrai ou faux?</l-fr><l-en>4. True or false?</l-en></a></li><li><a href="#ex5"><l-fr>5. Quelques ordres de grandeur</l-fr><l-en>5. Some orders of magnitude</l-en></a></li><li><a href="#ex6"><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Réussis un choc</l-fr><l-en>1. Make a collision work</l-en></h2>
+  <p><l-fr>Choisis l’orientation et la vitesse, puis lance les deux molécules.</l-fr><l-en>Choose the orientation and the speed, then launch the two molecules.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. La boîte à réactions</l-fr><l-en>2. The reaction box</l-en></h2>
+  <p><l-fr>Change la température et le nombre de molécules. Compare le nombre de chocs et le nombre de chocs efficaces.</l-fr><l-en>Change the temperature and the number of molecules. Compare the number of collisions and the number of effective ones.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Pourquoi ce choc échoue-t-il?</l-fr><l-en>3. Why does this collision fail?</l-en></h2>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Vrai ou faux?</l-fr><l-en>4. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Quelques ordres de grandeur</l-fr><l-en>5. Some orders of magnitude</l-en></h2>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#nobel"><l-fr>Filmer une réaction</l-fr><l-en>Filming a reaction</l-en></a></li><li><a href="#air"><l-fr>7 milliards de chocs</l-fr><l-en>7 billion collisions</l-en></a></li></ul>
+
+<section class="notes" id="nobel">
+  <h2><l-fr>Filmer une réaction</l-fr><l-en>Filming a reaction</l-en></h2>
+  <div class="fr"><p>Un complexe activé vit quelques dizaines ou centaines de femtosecondes. Une femtoseconde, c’est 10<sup>−15</sup> s : elle est à une seconde ce qu’une seconde est à 32 millions d’années.</p><p>Ahmed Zewail a pourtant réussi à l’observer, avec deux éclairs de laser très courts. Le premier lance la réaction, le deuxième prend la mesure un tout petit peu plus tard. En changeant le délai, on obtient la réaction image par image. Pour ICN → I + CN, tout se passe en 200 femtosecondes. Il a reçu le prix Nobel de chimie en 1999.</p></div>
+  <div class="en"><p>An activated complex lives for tens or hundreds of femtoseconds. One femtosecond is 10<sup>−15</sup> s: it is to one second what one second is to 32 million years.</p><p>Ahmed Zewail still managed to observe it, with two very short laser flashes. The first starts the reaction, the second takes the measurement a tiny bit later. By changing the delay, you get the reaction frame by frame. For ICN → I + CN, everything happens in 200 femtoseconds. He received the Nobel Prize in Chemistry in 1999.</p></div>
+</section>
+<section class="notes" id="air">
+  <h2><l-fr>7 milliards de chocs</l-fr><l-en>7 billion collisions</l-en></h2>
+  <div class="fr"><p>À 25 °C et 1 atm, une molécule de N<sub>2</sub> subit 7,1 × 10<sup>9</sup> chocs par seconde. Entre deux chocs, elle parcourt environ 67 nm, soit environ 200 fois sa propre taille. C’est pourquoi une odeur met du temps à traverser une classe, même si les molécules filent à 500 m/s : elles changent sans cesse de direction.</p></div>
+  <div class="en"><p>At 25 °C and 1 atm, an N<sub>2</sub> molecule has 7.1 × 10<sup>9</sup> collisions per second. Between two collisions, it travels about 67 nm, roughly 200 times its own size. This is why a smell takes time to cross a classroom, even though the molecules fly at 500 m/s: they change direction all the time.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory">OpenStax, Chemistry 2<sup>e</sup>, 12.5 Collision Theory</a></li><li><a href="https://chemistry.csueastbay.edu/~pfleming/chem/351/chap02/mean_free_path.htm">P. Fleming, California State University East Bay, Mean free path</a></li><li><a href="https://vrchemistry.chem.ox.ac.uk/rates/newhtml/molcol5.htm">University of Oxford, Virtual Chemistry: NO₂ + CO</a></li><li><a href="https://www.nobelprize.org/prizes/chemistry/1999/press-release/">Prix Nobel de chimie 1999, communiqué de presse</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH4U : D1.6, D2.8</l-fr><l-en>SCH4U curriculum (codes of the French document): D1.6, D2.8</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="formation.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les enthalpies de formation</l-fr><l-en>Enthalpies of formation</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chimie, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sch4u/collisions.html" data-title="Collision theory | SCH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Organic</a>
+<a data-to="index.html#C">Structure</a>
+<a data-to="index.html#D">Energy and rates</a>
+<a data-to="index.html#E">Equilibrium</a>
+<a data-to="index.html#F">Electrochemistry</a>
+</nav>
+<a class="lang" data-to="../../sch4u/collisions.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chemistry, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+</template>
+</body>
+</html>

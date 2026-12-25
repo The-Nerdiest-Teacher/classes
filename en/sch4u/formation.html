@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enthalpies of formation | SCH4U</title>
+<meta name="description" content="There are millions of reactions. With a single table, we can calculate the ΔH of almost all of them without doing them.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<meta property="og:title" content="Enthalpies of formation | SCH4U">
+<meta property="og:description" content="There are millions of reactions. With a single table, we can calculate the ΔH of almost all of them without doing them.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sch4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/chi/formation/lecon.js" defer></script>
+<script src="../../assets/chi/formation/voix.js" defer></script>
+<script src="../../assets/chi/outils/molecules.js" defer></script>
+<script src="../../assets/chi/outils/chimie.js" defer></script>
+<script src="../../assets/chi/outils/thermo.js" defer></script>
+<script src="../../assets/chi/formation/film.js" defer></script>
+<script src="../../assets/chi/formation/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sch4u" data-lesson="formation" data-media="../chi/formation/" data-world="chimieD">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Organic</a>
+<a href="index.html#C">Structure</a>
+<a href="index.html#D">Energy and rates</a>
+<a href="index.html#E">Equilibrium</a>
+<a href="index.html#F">Electrochemistry</a>
+</nav>
+<a class="lang" href="../../sch4u/formation.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Cinétique chimique et thermochimie</l-fr><l-en>Energy changes and rates of reaction</l-en></a></p>
+<h1><l-fr>Les enthalpies de formation</l-fr><l-en>Enthalpies of formation</l-en></h1>
+<p class="intro"><l-fr>Il existe des millions de réactions. Avec une seule table, on peut calculer le ΔH de presque toutes, sans les faire.</l-fr><l-en>There are millions of reactions. With a single table, we can calculate the ΔH of almost all of them without doing them.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Les enthalpies de formation" data-en="Animated lesson: Enthalpies of formation">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Les enthalpies de formation</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Les enthalpies de formation"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#table"><l-fr>La table</l-fr><l-en>The table</l-en></a></li><li><a href="#deux"><l-fr>Deux formules à ne pas mélanger</l-fr><l-en>Two formulas not to mix up</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>The traps</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>écrire l’équation de formation d’un composé</l-fr><l-en>write the formation equation of a compound</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>dire quels corps ont un ΔH°f de zéro</l-fr><l-en>tell which substances have a ΔH°f of zero</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>lire une table d’enthalpies de formation</l-fr><l-en>read a table of enthalpies of formation</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>expliquer la formule avec la loi de Hess</l-fr><l-en>explain the formula with Hess’s law</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>calculer ΔH avec des enthalpies de formation</l-fr><l-en>calculate ΔH with enthalpies of formation</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>trouver un ΔH°f à partir d’une combustion</l-fr><l-en>find a ΔH°f from a combustion</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>comparer des carburants par gramme et par CO<sub>2</sub> rejeté</l-fr><l-en>compare fuels per gram and by CO<sub>2</sub> released</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffe08a">1</button></td><td><l-fr>Former une mole</l-fr><l-en>Forming one mole</l-en></td><td><l-fr>ΔH°f : former 1 mole du composé, à partir de ses éléments.</l-fr><l-en>ΔH°f: forming 1 mole of the compound from its elements.</l-en></td><td><l-fr>Le petit rond veut dire « conditions standard ».</l-fr><l-en>The small circle means “standard conditions”.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffe08a">2</button></td><td><l-fr>Le niveau zéro</l-fr><l-en>The zero level</l-en></td><td><l-fr>O<sub>2</sub>(g), Fe(s), Br<sub>2</sub>(l), C (graphite) : ΔH°f = 0.</l-fr><l-en>O<sub>2</sub>(g), Fe(s), Br<sub>2</sub>(l), C (graphite): ΔH°f = 0.</l-en></td><td><l-fr>On ne les trouve donc pas toujours dans la table.</l-fr><l-en>So they are not always listed in the table.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffe08a">3</button></td><td><l-fr>Au-dessus et au-dessous</l-fr><l-en>Above and below</l-en></td><td><l-fr>ΔH°f très négatif : composé stable par rapport à ses éléments.</l-fr><l-en>Very negative ΔH°f: compound stable compared with its elements.</l-en></td><td><l-fr>ΔH°f positif : il a fallu fournir de l’énergie.</l-fr><l-en>Positive ΔH°f: energy had to be supplied.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>Le détour par les éléments</l-fr><l-en>The detour through the elements</l-en></td><td><l-fr>Défaire, c’est l’inverse de former : d’où le signe moins.</l-fr><l-en>Taking apart is the reverse of forming: hence the minus sign.</l-en></td><td><l-fr>Chaque ΔH°f est multiplié par son coefficient.</l-fr><l-en>Each ΔH°f is multiplied by its coefficient.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#cfe0ff">5</button></td><td><l-fr>Un exemple : le gaz naturel</l-fr><l-en>An example: natural gas</l-en></td><td><l-fr>Produits : −965,1. Réactifs : −74,6. Différence : −890,5 kJ.</l-fr><l-en>Products: −965.1. Reactants: −74.6. Difference: −890.5 kJ.</l-en></td><td><l-fr>Choisis bien l’état de l’eau : (l) −285,8, (g) −241,8.</l-fr><l-en>Choose the state of water carefully: (l) −285.8, (g) −241.8.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#cfe0ff">6</button></td><td><l-fr>Trouver une valeur de la table</l-fr><l-en>Finding a value of the table</l-en></td><td><l-fr>La même formule sert dans les deux sens.</l-fr><l-en>The same formula works both ways.</l-en></td><td><l-fr>x = −1 644,4 + 1 366,8 = −277,6.</l-fr><l-en>x = −1,644.4 + 1,366.8 = −277.6.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Comparer des carburants</l-fr><l-en>Comparing fuels</l-en></td><td><l-fr>Pour passer aux grammes, on divise par la masse molaire.</l-fr><l-en>To switch to grams, divide by the molar mass.</l-en></td><td><l-fr>Il faut aussi compter comment le carburant est produit.</l-fr><l-en>How the fuel is produced must be counted too.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="table">
+  <h2><l-fr>La table</l-fr><l-en>The table</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>Composé</th><th>ΔH°f (kJ/mol)</th><th>Composé</th><th>ΔH°f (kJ/mol)</th></tr></thead><tbody><tr><td>H<sub>2</sub>O(l)</td><td>−285,8</td><td>CH<sub>4</sub>(g)</td><td>−74,6</td></tr><tr><td>H<sub>2</sub>O(g)</td><td>−241,8</td><td>C<sub>2</sub>H<sub>6</sub>(g)</td><td>−84,0</td></tr><tr><td>H<sub>2</sub>O<sub>2</sub>(l)</td><td>−187,8</td><td>C<sub>3</sub>H<sub>8</sub>(g)</td><td>−103,8</td></tr><tr><td>CO<sub>2</sub>(g)</td><td>−393,5</td><td>C<sub>2</sub>H<sub>4</sub>(g)</td><td>+52,4</td></tr><tr><td>CO(g)</td><td>−110,5</td><td>C<sub>2</sub>H<sub>2</sub>(g)</td><td>+227,4</td></tr><tr><td>NH<sub>3</sub>(g)</td><td>−45,9</td><td>CH<sub>3</sub>OH(l)</td><td>−239,2</td></tr><tr><td>NO(g)</td><td>+90,3</td><td>C<sub>2</sub>H<sub>5</sub>OH(l)</td><td>−277,6</td></tr><tr><td>HCl(g)</td><td>−92,3</td><td>Al<sub>2</sub>O<sub>3</sub>(s)</td><td>−1 676</td></tr><tr><td>NH<sub>4</sub>Cl(s)</td><td>−314,6</td><td>Fe<sub>2</sub>O<sub>3</sub>(s)</td><td>−824,2</td></tr></tbody></table></div></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>Compound</th><th>ΔH°f (kJ/mol)</th><th>Compound</th><th>ΔH°f (kJ/mol)</th></tr></thead><tbody><tr><td>H<sub>2</sub>O(l)</td><td>−285.8</td><td>CH<sub>4</sub>(g)</td><td>−74.6</td></tr><tr><td>H<sub>2</sub>O(g)</td><td>−241.8</td><td>C<sub>2</sub>H<sub>6</sub>(g)</td><td>−84.0</td></tr><tr><td>H<sub>2</sub>O<sub>2</sub>(l)</td><td>−187.8</td><td>C<sub>3</sub>H<sub>8</sub>(g)</td><td>−103.8</td></tr><tr><td>CO<sub>2</sub>(g)</td><td>−393.5</td><td>C<sub>2</sub>H<sub>4</sub>(g)</td><td>+52.4</td></tr><tr><td>CO(g)</td><td>−110.5</td><td>C<sub>2</sub>H<sub>2</sub>(g)</td><td>+227.4</td></tr><tr><td>NH<sub>3</sub>(g)</td><td>−45.9</td><td>CH<sub>3</sub>OH(l)</td><td>−239.2</td></tr><tr><td>NO(g)</td><td>+90.3</td><td>C<sub>2</sub>H<sub>5</sub>OH(l)</td><td>−277.6</td></tr><tr><td>HCl(g)</td><td>−92.3</td><td>Al<sub>2</sub>O<sub>3</sub>(s)</td><td>−1,676</td></tr><tr><td>NH<sub>4</sub>Cl(s)</td><td>−314.6</td><td>Fe<sub>2</sub>O<sub>3</sub>(s)</td><td>−824.2</td></tr></tbody></table></div></div>
+</section>
+<section class="notes" id="deux">
+  <h2><l-fr>Deux formules à ne pas mélanger</l-fr><l-en>Two formulas not to mix up</l-en></h2>
+  <div class="fr"><p>Avec les enthalpies de formation : <strong>produits moins réactifs</strong>. Avec les énergies de liaison : <strong>cassées moins formées</strong>, donc réactifs moins produits. Pour t’en souvenir, pense au niveau zéro. Pour les formations, le zéro est celui des éléments. Pour les liaisons, le zéro est celui des atomes séparés, et les molécules sont dans des creux.</p><p>Les enthalpies de formation sont plus précises, et elles marchent aussi pour les solides et les liquides.</p></div>
+  <div class="en"><p>With enthalpies of formation: <strong>products minus reactants</strong>. With bond energies: <strong>broken minus formed</strong>, so reactants minus products. To remember, think of the zero level. For formations, zero is the elements. For bonds, zero is the separate atoms, and molecules sit in dips.</p><p>Enthalpies of formation are more precise, and they also work for solids and liquids.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>The traps</l-en></h2>
+  <div class="fr"><ul><li>Oublier un coefficient : 2 H<sub>2</sub>O, c’est 2 × (−285,8).</li><li>Prendre la mauvaise ligne : H<sub>2</sub>O(l) ou H<sub>2</sub>O(g)?</li><li>Perdre un signe : − (−74,6) devient + 74,6. Garde les parenthèses.</li><li>Chercher O<sub>2</sub> dans la table : c’est zéro.</li></ul></div>
+  <div class="en"><ul><li>Forgetting a coefficient: 2 H<sub>2</sub>O means 2 × (−285.8).</li><li>Taking the wrong line: H<sub>2</sub>O(l) or H<sub>2</sub>O(g)?</li><li>Losing a sign: − (−74.6) becomes + 74.6. Keep the brackets.</li><li>Looking for O<sub>2</sub> in the table: it is zero.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Calcule par le détour</l-fr><l-en>1. Calculate through the detour</l-en></a></li><li><a href="#ex2"><l-fr>2. Quel carburant pour chauffer l’eau?</l-fr><l-en>2. Which fuel to heat the water?</l-en></a></li><li><a href="#ex3"><l-fr>3. Zéro ou pas zéro?</l-fr><l-en>3. Zero or not zero?</l-en></a></li><li><a href="#ex4"><l-fr>4. À toi de calculer</l-fr><l-en>4. Your turn to calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></a></li><li><a href="#ex6"><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Calcule par le détour</l-fr><l-en>1. Calculate through the detour</l-en></h2>
+  <p><l-fr>Choisis une réaction. Le diagramme montre le chemin par les éléments. À toi de trouver ΔH.</l-fr><l-en>Choose a reaction. The diagram shows the path through the elements. Your turn to find ΔH.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Quel carburant pour chauffer l’eau?</l-fr><l-en>2. Which fuel to heat the water?</l-en></h2>
+  <p><l-fr>Choisis la quantité d’eau et l’écart de température. On suppose que toute la chaleur va dans l’eau.</l-fr><l-en>Choose the amount of water and the temperature change. We assume that all the heat goes into the water.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Zéro ou pas zéro?</l-fr><l-en>3. Zero or not zero?</l-en></h2>
+  <p><l-fr>ΔH°f à 25 °C et 100 kPa.</l-fr><l-en>ΔH°f at 25 °C and 100 kPa.</l-en></p>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. À toi de calculer</l-fr><l-en>4. Your turn to calculate</l-en></h2>
+  <p><l-fr>Utilise la table de la section « La table ». Mets le signe.</l-fr><l-en>Use the table in the section “The table”. Include the sign.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#thermite"><l-fr>La thermite : souder des rails</l-fr><l-en>Thermite: welding rails</l-en></a></li><li><a href="#hydrogene"><l-fr>L’hydrogène, champion par gramme seulement</l-fr><l-en>Hydrogen, champion per gram only</l-en></a></li></ul>
+
+<section class="notes" id="thermite">
+  <h2><l-fr>La thermite : souder des rails</l-fr><l-en>Thermite: welding rails</l-en></h2>
+  <div class="fr"><p>L’aluminium enlève son oxygène à la rouille : 2 Al + Fe<sub>2</sub>O<sub>3</sub> → Al<sub>2</sub>O<sub>3</sub> + 2 Fe. Avec la table, ΔH = −1 676 − (−824,2) = −852 kJ. C’est assez pour que le fer sorte liquide. On s’en sert depuis plus d’un siècle pour souder des rails sur place, sans électricité. Le calcul explique tout : l’oxyde d’aluminium est deux fois plus bas dans la table que la rouille.</p></div>
+  <div class="en"><p>Aluminum takes the oxygen away from rust: 2 Al + Fe<sub>2</sub>O<sub>3</sub> → Al<sub>2</sub>O<sub>3</sub> + 2 Fe. With the table, ΔH = −1,676 − (−824.2) = −852 kJ. This is enough for the iron to come out as a liquid. It has been used for more than a century to weld rails on site, without electricity. The calculation explains it all: aluminum oxide is twice as low in the table as rust.</p></div>
+</section>
+<section class="notes" id="hydrogene">
+  <h2><l-fr>L’hydrogène, champion par gramme seulement</l-fr><l-en>Hydrogen, champion per gram only</l-en></h2>
+  <div class="fr"><p>Un gramme d’hydrogène dégage 141,8 kJ, contre 55,5 pour le méthane. Mais l’hydrogène est un gaz très léger : à la même pression, un litre en contient huit fois moins de masse qu’un litre de méthane. Par litre, le méthane gagne : 890 kJ par mole contre 286, et une mole de gaz occupe le même volume. De plus, l’hydrogène n’existe presque pas à l’état libre sur Terre. Il faut dépenser de l’énergie pour le fabriquer.</p></div>
+  <div class="en"><p>One gram of hydrogen gives off 141.8 kJ, against 55.5 for methane. But hydrogen is a very light gas: at the same pressure, one litre contains eight times less mass than one litre of methane. Per litre, methane wins: 890 kJ per mole against 286, and one mole of gas takes up the same volume. Besides, hydrogen hardly exists on its own on Earth. Energy has to be spent to make it.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/chemistry-2e/pages/g-standard-thermodynamic-properties-for-selected-substances">OpenStax, Chemistry 2e, Appendix G</a></li><li><a href="https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy">OpenStax, Chemistry 2e, 5.3 Enthalpy</a></li><li><a href="https://sistemas.eel.usp.br/docentes/arquivos/5817712/TDQ%20I/enthalpy-qr.pdf">Alan D. Earhart, Standard enthalpies of formation (NIST, CRC)</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH4U : D2.6, D2.4, D2.8, D3.1</l-fr><l-en>SCH4U curriculum (codes of the French document): D2.6, D2.4, D2.8, D3.1</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="magnesium.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La chaleur du magnésium qui brûle</l-fr><l-en>The heat of burning magnesium</l-en></a>
+<a rel="next" href="collisions.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>La théorie des collisions</l-fr><l-en>Collision theory</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chemistry, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sch4u/formation.html" data-title="Les enthalpies de formation | SCH4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Organique</a>
+<a data-to="index.html#C">Structures</a>
+<a data-to="index.html#D">Énergie et vitesse</a>
+<a data-to="index.html#E">Équilibre</a>
+<a data-to="index.html#F">Électrochimie</a>
+</nav>
+<a class="lang" data-to="../en/sch4u/formation.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chimie, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+</template>
+</body>
+</html>

@@ -99,6 +99,22 @@ const Th = {
   },
   feu: k => { k = cl(k); return k < .5 ? melange('#3f8fe8', '#ffc94d', k * 2) : melange('#ffc94d', '#e2341d', k * 2 - 1); },
 
+  /* NO₂ + CO → NO + CO₂ seen up close, flat, one collision. tau = seconds from the contact. o.v = speed, o.sens = 1 (C towards the O) or -1 (CO turned the wrong way), o.ok = it works, o.pause = seconds spent together, o.loin = how far apart they wait,
+     o.x, o.y, o.z = place and scale, o.al, o.lettres. Gives back { c: place of the shock, k: 0 to 1, how much the atom has changed partner } */
+  rencontre(tau, o) {
+    const al = o.al ?? 1, z = o.z || 1, p = o.pause ?? .5, x = o.x || 0, y = o.y || 0, S = { c: [x, y] }, ap = tau > 0, u = Math.max(0, Math.abs(tau) - p / 2), lo = o.loin || (D.v ? 4.2 : 7), s = lo * Math.tanh(o.v * u / lo), k = o.ok ? cl(.5 + tau / Math.max(.01, p)) : 0; S.k = k; if (al < .01) return S;
+    const sens = o.sens ?? 1, tr = o.ok ? 0 : ap ? 2.6 * Math.tanh(u * (o.tour ?? 1.4) / 2.6) : 0, r = .52 * z, A = [], serre = Math.exp(-s * 2.2) * (o.v > 0 ? 1 : 0), W = q => [x + q[0] * z, y + q[1] * z], rot = (P, c, a) => P.map(([n, X, Y, i]) => { const X_ = X - c[0], Y_ = Y - c[1]; return [n, c[0] + X_ * Math.cos(a) - Y_ * Math.sin(a), c[1] + X_ * Math.sin(a) + Y_ * Math.cos(a), i]; });
+    /* before the contact: Oa–C on the left, O1–N–O2 on the right */
+    const g = -1.32 - s / 2, d = .02 + s / 2; let CO = sens > 0 ? [['C', g, 0, 1], ['O', g - 1.12, 0, 0]] : [['O', g, 0, 0], ['C', g - 1.12, 0, 1]], NO2 = [['O', d, 0, 2], ['N', d + 1.16, .28, 3], ['O', d + 2.2, -.24, 4]];
+    if (o.ok && k > 0) { const e = -s / 2, f = s / 2; CO = [['O', -2.44 + .02 * k + e, 0, 0], ['C', -1.32 + .02 * k + e, 0, 1]]; const O1 = ['O', L(.02, -.18, k) + (ap ? e : f), 0, 2]; NO2 = [O1, ['N', 1.18 + .16 * k + f, .28, 3], ['O', 2.22 + .16 * k + f, -.24, 4]]; }
+    if (tr) { const q = CO.reduce((a, b) => [a[0] + b[1] / 2, a[1] + b[2] / 2], [0, 0]), w = [NO2[1][1], 0]; CO = rot(CO, q, tr * .8); NO2 = rot(NO2, w, -tr * .6); }
+    const at = {}; for (const a of [...CO, ...NO2]) at[a[3]] = W([a[1], a[2]]); const li = (i, j, n, a, tir) => { if (a < .02) return; const P = at[i], Q = at[j], l = Math.hypot(Q[0] - P[0], Q[1] - P[1]) || 1, e = [(Q[0] - P[0]) / l, (Q[1] - P[1]) / l], b = [P[0] + e[0] * r * .8, P[1] + e[1] * r * .8], c = [Q[0] - e[0] * r * .8, Q[1] - e[1] * r * .8]; if (tir) D.ligne([b, c], '#b98900', .12 * z, al * a, { tirets: 1 }); else Ch.liaison(b, c, n, al * a, .2 * z); };
+    for (const i of [0, 1, 2, 3, 4]) D.shade(at[i][0], at[i][1], r, al); li(0, 1, k > .5 ? 2 : 3, 1); li(3, 4, 2, 1); const pont = o.ok ? cl(1 - Math.abs(k - .5) * 2.4) : 0; li(2, 3, 1, o.ok ? cl(1 - k * 2.4) : 1); li(1, 2, 2, o.ok ? cl(k * 2.4 - 1.4) : 0); li(2, 3, 1, pont, 1); li(1, 2, 1, pont, 1);
+    for (const i of [0, 1, 2, 3, 4]) { const n = i === 1 ? 'C' : i === 3 ? 'N' : 'O'; D.ball(n, at[i][0], at[i][1], r * (n === 'O' ? .94 : 1), al, o.lettres === false ? '' : n, { ts: 1.0, tc: lisible(ATOMES[n]) }); } S.at = at; return S;
+  },
+  /* the same molecules, small, for Th.gaz: 0 CO, 1 NO₂, 2 CO₂, 3 NO. z = scale */
+  COURANT: z => [{ r: .40 * z, m: 1, d: [['C', -.19 * z, 0, .25 * z], ['O', .19 * z, 0, .24 * z]] }, { r: .50 * z, m: 1.6, d: [['O', -.33 * z, -.10 * z, .23 * z], ['O', .33 * z, -.10 * z, .23 * z], ['N', 0, .08 * z, .25 * z]] }, { r: .52 * z, m: 1.6, d: [['O', -.38 * z, 0, .23 * z], ['O', .38 * z, 0, .23 * z], ['C', 0, 0, .25 * z]] }, { r: .40 * z, m: 1.05, d: [['N', -.19 * z, 0, .25 * z], ['O', .19 * z, 0, .24 * z]] }],
+
   /* ================= energies of the molecules =================
      share of the molecules around the energy E (kJ/mol) at T (kelvins), and share above Ea */
   mb(E, T) { const k = this.R * T; return E <= 0 ? 0 : 2 / Math.sqrt(Math.PI) * k ** -1.5 * Math.sqrt(E) * Math.exp(-E / k); },
