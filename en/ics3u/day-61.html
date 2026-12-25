@@ -67,6 +67,7 @@
 <li><a href="#collect-class-data">Collect class data</a></li>
 <li><a href="#with-the-csv-module">With the csv module</a></li>
 <li><a href="#with-pandas">With pandas</a></li>
+<li><a href="#if-your-class-file-gives-an-error">If your class file gives an error</a></li>
 <li><a href="#practice">Practice</a></li>
 <li><a href="#exit-ticket">Exit ticket</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
@@ -139,13 +140,27 @@ plant_eaters.to_csv("plant_eaters.csv", index=False)    # save a new file
 <p><strong>Cannot install packages at school?</strong></p>
 <p>Do every question with the csv module. The thinking is the same, and you write the loops yourself.</p>
 </div>
+<h2 id="if-your-class-file-gives-an-error">If your class file gives an error</h2>
+<p>A spreadsheet that is set to French, such as Excel on most computers in a French school, writes its CSV files in another way. Open yours in PyCharm and look at it.</p>
+<p><strong>Semicolons</strong> between the columns, as in <code>Chen;plant-eater;50;2,5</code>: name the separator, which is called the delimiter.</p>
+<pre class="py">rows = list(csv.DictReader(file, delimiter=";"))
+</pre>
+<p>A <strong>ValueError about <code>2,5</code></strong>: the number has a decimal comma. Replace it with a point before you convert.</p>
+<pre class="py">days = float(row["days"].replace(",", "."))
+</pre>
+<p>A <strong>first key such as <code>\ufeffname</code></strong>: there is a hidden mark at the start of the file. This encoding skips it.</p>
+<pre class="py">with open("visitors.csv", newline="", encoding="utf-8-sig") as file:
+</pre>
+<p>With pandas, one line does it all.</p>
+<pre class="py">data = pandas.read_csv("visitors.csv", sep=";", decimal=",")
+</pre>
 <h2 id="practice">Practice</h2>
 <p>Use your class file.</p>
 <ol>
 <li>Who would stand the farthest from the Tyrannosaurus, and how far?</li>
 <li>What is the average stay of the people who would stand more than 100 metres away? And of the others?</li>
 <li>How many people chose each kind of animal? Use a dictionary to count.</li>
-<li>Write a new CSV file with only the people who would stay less than 7 days.</li>
+<li>Write a new CSV file with only the people who would stay less than 7 days. Write the line of column names first, then one line for each person: <code>file.write(f"{row['name']},{row['animal']},{row['distance']},{row['days']}\n")</code>.</li>
 <li>Convert the stays to hours, and add them as a new column.</li>
 <li><strong>Open data.</strong> The park’s scientists work from data all day. Read some real data: find a CSV about the environment or health on <a href="https://data.ontario.ca/">Ontario’s Data Catalogue</a> or your city’s open data site. Ask it one interesting question.</li>
 </ol>

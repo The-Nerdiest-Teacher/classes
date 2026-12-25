@@ -67,6 +67,7 @@
 <li><a href="#collecte-des-donnees-de-la-classe">Collecte des données de la classe</a></li>
 <li><a href="#avec-le-module-csv">Avec le module csv</a></li>
 <li><a href="#avec-pandas">Avec pandas</a></li>
+<li><a href="#si-le-fichier-de-ta-classe-cause-une-erreur">Si le fichier de ta classe cause une erreur</a></li>
 <li><a href="#exercices">Exercices</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
@@ -139,13 +140,27 @@ herbivores.to_csv("herbivores.csv", index=False)    # enregistre un nouveau fich
 <p><strong>Impossible d’installer des paquets à l’école?</strong></p>
 <p>Réponds à toutes les questions avec le module csv. Le raisonnement est le même, et tu écris les boucles toi-même.</p>
 </div>
+<h2 id="si-le-fichier-de-ta-classe-cause-une-erreur">Si le fichier de ta classe cause une erreur</h2>
+<p>Un tableur réglé en français, comme Excel sur la plupart des ordinateurs de l’école, enregistre ses fichiers CSV autrement. Ouvre le tien dans PyCharm et regarde-le.</p>
+<p>Des <strong>points-virgules</strong> entre les colonnes, comme dans <code>Chen;herbivore;50;2,5</code> : nomme le séparateur (<em>delimiter</em>).</p>
+<pre class="py">lignes = list(csv.DictReader(fichier, delimiter=";"))
+</pre>
+<p>Une <strong>ValueError à propos de <code>2,5</code></strong> : le nombre a une virgule décimale. Remplace-la par un point avant de convertir.</p>
+<pre class="py">jours = float(ligne["jours"].replace(",", "."))
+</pre>
+<p>Une <strong>première clé comme <code>\ufeffnom</code></strong> : il y a une marque cachée au début du fichier. Cet encodage la saute.</p>
+<pre class="py">with open("visiteurs.csv", newline="", encoding="utf-8-sig") as fichier:
+</pre>
+<p>Avec pandas, une seule ligne règle le tout.</p>
+<pre class="py">donnees = pandas.read_csv("visiteurs.csv", sep=";", decimal=",")
+</pre>
 <h2 id="exercices">Exercices</h2>
 <p>Utilise le fichier de ta classe.</p>
 <ol>
 <li>Qui resterait le plus loin du tyrannosaure, et à quelle distance?</li>
 <li>Quel est le séjour moyen des personnes qui resteraient à plus de 100 mètres? Et celui des autres?</li>
 <li>Combien de personnes ont choisi chaque genre d’animal? Compte avec un dictionnaire.</li>
-<li>Écris un nouveau fichier CSV qui contient seulement les personnes qui resteraient moins de 7 jours.</li>
+<li>Écris un nouveau fichier CSV qui contient seulement les personnes qui resteraient moins de 7 jours. Écris d’abord la ligne des noms de colonnes, puis une ligne par personne : <code>fichier.write(f"{ligne['nom']},{ligne['animal']},{ligne['distance']},{ligne['jours']}\n")</code>.</li>
 <li>Convertis les séjours en heures, et ajoute-les dans une nouvelle colonne.</li>
 <li><strong>Les données ouvertes.</strong> Les scientifiques du parc travaillent avec des données toute la journée. Lis de vraies données : trouve un fichier CSV sur l’environnement ou la santé dans le <a href="https://data.ontario.ca/fr/">Catalogue de données de l’Ontario</a> ou sur le site de données ouvertes de ta ville. Pose-lui une question intéressante.</li>
 </ol>
