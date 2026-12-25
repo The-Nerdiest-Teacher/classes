@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Décrire une population | SBI4U</title>
+<meta name="description" content="Comment compter des animaux que personne ne peut voir tous à la fois, et décrire où ils vivent.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<meta property="og:title" content="Décrire une population | SBI4U">
+<meta property="og:description" content="Comment compter des animaux que personne ne peut voir tous à la fois, et décrire où ils vivent.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sbi4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/bio/population/lecon.js" defer></script>
+<script src="../assets/bio/population/voix.js" defer></script>
+<script src="../assets/bio/outils/populations.js" defer></script>
+<script src="../assets/bio/population/film.js" defer></script>
+<script src="../assets/bio/population/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sbi4u" data-lesson="population" data-world="voletF">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Biochimie cellulaire</a>
+<a href="index.html#C">Processus métaboliques</a>
+<a href="index.html#D">Homéostasie</a>
+<a href="index.html#E">Génétique moléculaire</a>
+<a href="index.html#F">Populations et écosystèmes</a>
+</nav>
+<a class="lang" href="../en/sbi4u/population.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#F"><l-fr>Populations et écosystèmes</l-fr><l-en>Population dynamics</l-en></a></p>
+<h1><l-fr>Décrire une population</l-fr><l-en>Describing a population</l-en></h1>
+<p class="intro"><l-fr>Comment compter des animaux que personne ne peut voir tous à la fois, et décrire où ils vivent.</l-fr><l-en>How to count animals that nobody can see all at once, and describe where they live.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Décrire une population" data-en="Animated lesson: Describing a population">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Décrire une population</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Décrire une population"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#formules"><l-fr>Les trois formules</l-fr><l-en>The three formulas</l-en></a></li><li><a href="#conditions"><l-fr>Quand la capture et la recapture se trompent</l-fr><l-en>When capture and recapture go wrong</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>définir une population et sa taille</l-fr><l-en>define a population and its size</l-en></span><button type="button" data-voir="0"><l-fr>Revoir</l-fr><l-en>Watch</l-en></button></li><li><span><l-fr>calculer une densité et une densité écologique</l-fr><l-en>calculate a density and an ecological density</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>estimer une population avec des quadrats</l-fr><l-en>estimate a population with quadrats</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>estimer une population par capture et recapture</l-fr><l-en>estimate a population by capture and recapture</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>reconnaître et expliquer les trois répartitions</l-fr><l-en>recognize and explain the three distributions</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>La densité</l-fr><l-en>Density</l-en></td><td><l-fr>Densité = nombre d’individus ÷ aire.</l-fr><l-en>Density = number of individuals ÷ area.</l-en></td><td><l-fr>Elle permet de comparer des milieux de tailles différentes.</l-fr><l-en>It lets us compare habitats of different sizes.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Les quadrats</l-fr><l-en>Quadrats</l-en></td><td><l-fr>On compte quelques carrés choisis au hasard, puis on multiplie la moyenne par l’aire.</l-fr><l-en>We count a few squares chosen at random, then multiply the average by the area.</l-en></td><td><l-fr>Estimer une population de plantes ou d’animaux qui bougent peu.</l-fr><l-en>Estimate a population of plants or of animals that move little.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Capturer, marquer, recapturer</l-fr><l-en>Capture, mark, recapture</l-en></td><td><l-fr>On marque des animaux, on les relâche, puis on regarde combien sont marqués dans une nouvelle capture.</l-fr><l-en>We mark animals, release them, then see how many are marked in a new capture.</l-en></td><td><l-fr>Estimer une population d’animaux qui se déplacent.</l-fr><l-en>Estimate a population of animals that move around.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>Le calcul</l-fr><l-en>The calculation</l-en></td><td>N = M × n ÷ m</td><td><l-fr>Passer de la proportion d’animaux marqués à la taille de la population.</l-fr><l-en>Go from the proportion of marked animals to the size of the population.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe0a8">5</button></td><td><l-fr>Trois répartitions</l-fr><l-en>Three distributions</l-en></td><td><l-fr>Les individus vivent en groupes, à distance égale, ou sans ordre.</l-fr><l-en>Individuals live in groups, evenly spaced, or in no order.</l-en></td><td><l-fr>La répartition révèle les ressources et les relations entre les individus.</l-fr><l-en>The distribution reveals resources and relations between individuals.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffe0a8">6</button></td><td><l-fr>Lire la répartition</l-fr><l-en>Reading a distribution</l-en></td><td><l-fr>Groupée : ressources ou vie sociale. Uniforme : compétition. Aléatoire : ni l’une ni l’autre.</l-fr><l-en>Clumped: resources or social life. Uniform: competition. Random: neither.</l-en></td><td><l-fr>Remonter de ce qu’on voit à la cause.</l-fr><l-en>Go from what we see back to the cause.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="formules">
+  <h2><l-fr>Les trois formules</l-fr><l-en>The three formulas</l-en></h2>
+  <div class="fr"><ul><li><b>Densité :</b> D = N ÷ A, où N est le nombre d’individus et A l’aire (ou le volume, dans l’eau).</li><li><b>Quadrats :</b> N = nombre moyen par quadrat × (aire totale ÷ aire d’un quadrat).</li><li><b>Capture et recapture :</b> N = M × n ÷ m, où M est le nombre d’animaux marqués au départ, n la taille de la deuxième capture et m le nombre de marqués dans cette capture.</li></ul><p><b>Truc :</b> vérifie que N est plus grand que M et que n. Sinon, tu as inversé deux nombres.</p></div>
+  <div class="en"><ul><li><b>Density:</b> D = N ÷ A, where N is the number of individuals and A the area (or the volume, in water).</li><li><b>Quadrats:</b> N = average number per quadrat × (total area ÷ area of one quadrat).</li><li><b>Capture and recapture:</b> N = M × n ÷ m, where M is the number of animals marked at first, n the size of the second capture and m the number of marked ones in it.</li></ul><p><b>Tip:</b> check that N is larger than M and larger than n. If not, you have swapped two numbers.</p></div>
+</section>
+<section class="notes" id="conditions">
+  <h2><l-fr>Quand la capture et la recapture se trompent</l-fr><l-en>When capture and recapture go wrong</l-en></h2>
+  <div class="fr"><div class="defile"><table class="compare"><thead><tr><th>Ce qui arrive</th><th>Effet sur m</th><th>Estimation</th></tr></thead><tbody><tr><td>Des marques tombent</td><td>m trop petit</td><td>trop haute</td></tr><tr><td>Les animaux marqués évitent les pièges</td><td>m trop petit</td><td>trop haute</td></tr><tr><td>Les animaux marqués aiment l’appât et reviennent</td><td>m trop grand</td><td>trop basse</td></tr><tr><td>Beaucoup de jeunes naissent entre les deux captures</td><td>m trop petit</td><td>trop haute pour le premier jour</td></tr></tbody></table></div></div>
+  <div class="en"><div class="defile"><table class="compare"><thead><tr><th>What happens</th><th>Effect on m</th><th>Estimate</th></tr></thead><tbody><tr><td>Marks fall off</td><td>m too small</td><td>too high</td></tr><tr><td>Marked animals avoid the traps</td><td>m too small</td><td>too high</td></tr><tr><td>Marked animals like the bait and come back</td><td>m too large</td><td>too low</td></tr><tr><td>Many young are born between the two captures</td><td>m too small</td><td>too high for the first day</td></tr></tbody></table></div></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Estime la population de l’étang</l-fr><l-en>1. Estimate the pond’s population</l-en></a></li><li><a href="#ex2"><l-fr>2. Quadrats ou recapture?</l-fr><l-en>2. Quadrats or recapture?</l-en></a></li><li><a href="#ex3"><l-fr>3. Calculs</l-fr><l-en>3. Calculations</l-en></a></li><li><a href="#ex4"><l-fr>4. Les mots à savoir</l-fr><l-en>4. Words to know</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Estime la population de l’étang</l-fr><l-en>1. Estimate the pond’s population</l-en></h2>
+  <p><l-fr>Marque des tortues, relâche-les, puis capture-en d’autres. Ton estimation est-elle proche du vrai nombre?</l-fr><l-en>Mark some turtles, release them, then capture more. Is your estimate close to the real number?</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Quadrats ou recapture?</l-fr><l-en>2. Quadrats or recapture?</l-en></h2>
+  <p><l-fr>Choisis la meilleure méthode pour chaque espèce.</l-fr><l-en>Choose the best method for each species.</l-en></p>
+  <div class="trier" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Calculs</l-fr><l-en>3. Calculations</l-en></h2>
+  <div class="ecrit" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Les mots à savoir</l-fr><l-en>4. Words to know</l-en></h2>
+  <div class="cartes" data-exercice="3"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#terrain"><l-fr>Compter sans toucher</l-fr><l-en>Counting without touching</l-en></a></li><li><a href="#attention"><l-fr>Participer : Attention Nature</l-fr><l-en>Take part: NatureWatch</l-en></a></li></ul>
+
+<section class="notes" id="terrain">
+  <h2><l-fr>Compter sans toucher</l-fr><l-en>Counting without touching</l-en></h2>
+  <div class="fr"><p>Attraper un animal le stresse. Les biologistes préfèrent maintenant des marques naturelles :</p><ul><li>les <b>taches</b> d’une baleine ou d’un léopard, photographiées puis reconnues par ordinateur;</li><li>les <b>poils</b> qu’un ours laisse sur un fil, dont on lit l’ADN;</li><li>les <b>chants</b> d’oiseaux et de grenouilles, enregistrés la nuit;</li><li>l’<b>ADN</b> qui reste dans l’eau d’un lac, et qui montre quelles espèces y vivent.</li></ul><p>Le calcul reste le même : une photo compte comme une capture.</p></div>
+  <div class="en"><p>Catching an animal stresses it. Biologists now prefer natural marks:</p><ul><li>the <b>spots</b> of a whale or a leopard, photographed and then recognized by computer;</li><li>the <b>hair</b> a bear leaves on a wire, whose DNA can be read;</li><li>the <b>songs</b> of birds and frogs, recorded at night;</li><li>the <b>DNA</b> left in the water of a lake, which shows which species live there.</li></ul><p>The calculation stays the same: a photo counts as a capture.</p></div>
+</section>
+<section class="notes" id="attention">
+  <h2><l-fr>Participer : Attention Nature</l-fr><l-en>Take part: NatureWatch</l-en></h2>
+  <div class="fr"><p>Au Canada, tout le monde peut aider à suivre des populations. Avec les programmes <i>Attention Nature</i>, on note les chants de grenouilles, la floraison des plantes ou la date où la glace se forme sur les lacs. Ces milliers de petites observations montrent des changements qu’une seule équipe ne pourrait pas voir.</p></div>
+  <div class="en"><p>In Canada, anyone can help follow populations. With the <i>NatureWatch</i> programs, people record frog calls, the flowering of plants or the date when lakes freeze. These thousands of small observations show changes that a single team could not see.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.naturewatch.ca/francais/">Attention Nature</a></li><li><a href="https://www.edu.gov.on.ca/fre/curriculum/secondary/2009science11_12Fr.pdf">Le curriculum de l’Ontario, Sciences, 11<sup>e</sup> et 12<sup>e</sup> année, SBI4U, volet F</a></li><li><a href="https://www.inaturalist.org/"><l-fr>Photos dans le domaine public (CC0), iNaturalist : Conway Hawn, Craig Martin, David H. Cox, mattnewnham, memoosborne, peter-f, robinlanark, Roman A. Lagazyuk (Роман А. Лагазюк), Russ Namitz, wilderbombyx, Zygy</l-fr><l-en>Photos in the public domain (CC0), iNaturalist: Conway Hawn, Craig Martin, David H. Cox, mattnewnham, memoosborne, peter-f, robinlanark, Roman A. Lagazyuk (Роман А. Лагазюк), Russ Namitz, wilderbombyx, Zygy</l-en></a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI4U : F1.2, F2.4</l-fr><l-en>SBI4U curriculum (codes of the French document): F1.2, F2.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="next" href="exponentielle.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>La croissance exponentielle</l-fr><l-en>Exponential growth</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biologie, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sbi4u/population.html" data-title="Describing a population | SBI4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Biochemistry</a>
+<a data-to="index.html#C">Metabolic processes</a>
+<a data-to="index.html#D">Homeostasis</a>
+<a data-to="index.html#E">Molecular genetics</a>
+<a data-to="index.html#F">Population dynamics</a>
+</nav>
+<a class="lang" data-to="../../sbi4u/population.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biology, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+</template>
+</body>
+</html>
