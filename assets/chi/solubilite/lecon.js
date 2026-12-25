@@ -47,14 +47,14 @@ const LECON = {
     { id: 5, titre: ['Un sel qui donne trois ions', 'A salt that gives three ions'], tag: ['K~ps~ = 4s³', 'K~sp~ = 4s³'], phrases: [
       ['L’iodure de plomb, {pbi}PbI₂, donne un ion Pb²⁺ et {deux}deux ions I⁻.', 'Lead(II) iodide, {pbi}PbI₂, gives one Pb²⁺ ion and {deux}two I⁻ ions.'],
       ['Donc [Pb²⁺] vaut {s}s, mais [I⁻] vaut {ds}2s.', 'So [Pb²⁺] equals {s}s, but [I⁻] equals {ds}2s.'],
-      ['Et [I⁻] est au carré : K~ps~ = s × (2s)² = {quatre}4s³.', 'And [I⁻] is squared: K~sp~ = s × (2s)² = {quatre}4s³.']
+      ['Et [I⁻] est au carré. On obtient K~ps~ = {quatre}4s³.', 'And [I⁻] is squared. We get K~sp~ = {quatre}4s³.']
     ],
       ligne: [['K~ps~ = 4s³, donc s = 1,5 × 10⁻³ mol/L', 'K~sp~ = 4s³, so s = 1.5 × 10⁻³ mol/L'], ['Le 2 sert deux fois : dans 2s et en exposant.', 'The 2 is used twice: in 2s and as an exponent.']],
       question: { q: ['Pour CaF₂(s) ⇌ Ca²⁺ + 2 F⁻, s = 1,0 × 10⁻⁴ mol/L. Que vaut [F⁻]?', 'For CaF₂(s) ⇌ Ca²⁺ + 2 F⁻, s = 1.0 × 10⁻⁴ mol/L. What is [F⁻]?'], choix: [['1,0 × 10⁻⁴ mol/L', '1.0 × 10⁻⁴ mol/L'], ['2,0 × 10⁻⁴ mol/L', '2.0 × 10⁻⁴ mol/L'], ['1,0 × 10⁻⁸ mol/L', '1.0 × 10⁻⁸ mol/L']], bon: 1, oui: ['Oui! Deux F⁻ pour chaque CaF₂.', 'Yes! Two F⁻ for each CaF₂.'], non: [['Pas tout à fait. C’est [Ca²⁺].', 'Not quite. That is [Ca²⁺].'], 0, ['Pas tout à fait. L’exposant sert dans K~ps~, pas ici.', 'Not quite. The exponent is used in K~sp~, not here.']] } },
     { id: 6, titre: ['Comparer deux sels', 'Comparing two salts'], tag: ['attention au nombre d’ions', 'mind the number of ions'], phrases: [
       ['Le K~ps~ d’{agcl}AgCl est plus grand que celui d’{chrom}Ag₂CrO₄.', 'The K~sp~ of {agcl}AgCl is larger than that of {chrom}Ag₂CrO₄.'],
       ['Est-il plus soluble? On calcule les deux {sol}solubilités.', 'Is it more soluble? We calculate both {sol}solubilities.'],
-      ['Surprise : c’est {chromate}Ag₂CrO₄ qui se dissout le plus, environ {dix}dix fois plus.', 'Surprise: it is {chromate}Ag₂CrO₄ that dissolves the most, about {dix}ten times more.'],
+      ['Surprise : c’est {chromate}Ag₂CrO₄, et sa solubilité est environ {dix}dix fois plus grande.', 'Surprise: it is {chromate}Ag₂CrO₄ that dissolves the most, about {dix}ten times more.'],
       ['On compare les K~ps~ {seulement}seulement si les sels donnent le même nombre d’ions.', 'We compare K~sp~ values {seulement}only if the salts give the same number of ions.']
     ],
       ligne: [['Même nombre d’ions : on compare K~ps~. Sinon : on calcule s.', 'Same number of ions: compare K~sp~. Otherwise: calculate s.'], ['On évite un piège classique.', 'We avoid a classic trap.']],
@@ -136,5 +136,5 @@ const LECON = {
     ['Penn State Extension, Water Softening', 'https://extension.psu.edu/water-softening'],
     ['National Park Service, How Stalactites and Stalagmites Form', 'https://www.nps.gov/ozar/learn/education/speleothems.htm']
   ],
-  dire: { fr: { 'IVÉ': 'i-vé-hé', 'mol/L': 'mole par litre', 'AgCl': 'a-gé-cé-elle', 'd’AgCl': 'd’a-gé-cé-elle', '4s³': 'quatre esse au cube', '(2s)²': 'deux esse au carré', 's²': 'esse au carré', '2s': 'deux esse' }, en: { '4s³': 'four s cubed', '(2s)²': 'two s squared', 's²': 's squared', '[I⁻]': 'I minus', 'I⁻': 'I minus', '[Pb²⁺]': 'P B two plus', 'Pb²⁺': 'P B two plus', 'Ag₂CrO₄': 'silver chromate' } }
+  dire: { fr: { 'IVÉ': 'i-vé-hé', 'mol/L': 'mole par litre', 'AgCl': 'a-gé-cé-elle', 'd’AgCl': 'd’a-gé-cé-elle', '4s³': 'quatre esse au cube', '(2s)²': 'deux esse au carré', 's²': 'esse au carré', '2s': 'deux esse' }, en: { 'Lead(II)': 'led two', 'Lead(II': 'led two', 's)²': 's, squared', '4s³': 'four s cubed', '(2s)²': 'two s squared', 's²': 's squared', '[I⁻]': 'I minus', 'I⁻': 'I minus', '[Pb²⁺]': 'P B two plus', 'Pb²⁺': 'P B two plus', 'Ag₂CrO₄': 'silver chromate' } }
 };
