@@ -23,7 +23,7 @@ const ATOMES = { C: '#2b2f3f', H: '#f2f3f7', O: '#e0241c', N: '#3f62e8', P: '#f5
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const melange = (a, b, k) => { const p = rgb(a), q = rgb(b); return '#' + p.map((v, i) => Math.round(L(v, q[i], k)).toString(16).padStart(2, '0')).join(''); };
 const sombre = (c, k = .3) => melange(c, '#14102a', k), clair = (c, k = .4) => melange(c, '#ffffff', k);
-const lisible = c => { const [r, g, b] = rgb(c); return .3 * r + .59 * g + .11 * b > 150 ? INK : '#fff'; };   // a dark or a white letter on this colour
+const lisible = c => { if (c.length === 4) c = '#' + [...c.slice(1)].map(q => q + q).join(''); const [r, g, b] = rgb(c); return .3 * r + .59 * g + .11 * b > 150 ? INK : '#fff'; };   // a dark or a white letter on this colour
 
 /* ---- text: CO₂, H⁺, 5′. In film.js _('français', 'English') gives the words of the right language ---- */
 /* no line break inside "10 H⁺", thin or fixed spaces in French */

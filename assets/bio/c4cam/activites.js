@@ -1,0 +1,15 @@
+/* Wheat against corn: how fast each one makes sugar, for a temperature and an amount of CO₂. A simple model */
+const ACTIVITES = {
+  climat(r) {
+    const c = $('canvas', r), g = $('.reglages', r), dit = $('.effet', r); let T = 20, C = 420;
+    const ble = (T, C) => { const o = 21 + 9 * Math.min(1, (C - 150) / 850), chaud = 1 / (1 + Math.exp((T - o - 17) / 3)); return 62 * (C / (C + 330)) * Math.exp(-(((T - o) / 14) ** 2)) * chaud * 1.06; }, mais = (T, C) => 42 * Math.min(1, C / (C + 28) * 1.06) * Math.exp(-(((T - 35) / 12.5) ** 2)) / (1 + Math.exp((T - 47) / 1.6));
+    const regle = (fr, en, a, b, p, v, f, m) => { const l = el('label', '', `<span>${bi(fr, en)} <output></output></span><input type="range" min="${a}" max="${b}" step="${p}" value="${v}">`), i = $('input', l), u = () => { f(+i.value); $('output', l).textContent = m(+i.value); dire(); }; i.oninput = u; g.append(l); return u; };
+    const d = toile(c, 20, 10, d => {
+      const G = d.graphe({ x: 2.6, y: .55, w: 13.4, h: 6.6, xmax: 50, ymax: 50, xs: [0, 10, 20, 30, 40, 50], ys: [0, 25, 50], xt: LG === 'en' ? 'Temperature (°C)' : 'Température (°C)', yt: LG === 'en' ? 'Sugar made (relative)' : 'Sucre fabriqué (valeur relative)', size: .44 }), a = ble(T, C), b = mais(T, C); d.plaque(-7.2, -4.35, 5.4, .5, '#c9a56a', 1, .1); d.ble(-8.4, -4.1, 1.6 + a / 50 * 6.2, 1); d.mais(-5.9, -4.1, 1.6 + b / 50 * 6.2, 1);
+      G.axes(1); const p = G.P(T, 0), q = G.P(T, 50); d.ligne([p, q], INK, .06, 1, { tirets: 1 }); G.trace(x => ble(x, C), '#c98a12', 50, 1, { w: .13 }); G.trace(x => mais(x, C), '#12733f', 50, 1, { w: .13 }); G.point(T, a, '#e8a81c', 1, .24); G.point(T, b, '#2f9e56', 1, .24);
+      d.pill(LG === 'en' ? 'wheat' : 'blé', -.9, 3.4, { size: .42, bg: '#ffe7ad', w: 700, min: 11 }); d.pill(LG === 'en' ? 'corn' : 'maïs', 1.6, 3.4, { size: .42, bg: '#c9efd9', w: 700, min: 11 });
+    });
+    const dire = () => { const a = ble(T, C), b = mais(T, C); let x = null; for (let i = 5; i < 45; i += .5) if (mais(i, C) > ble(i, C)) { x = i; break; } const n = Math.round(x); dit.innerHTML = (Math.max(a, b) < 4 ? bi('Il fait trop froid ou trop chaud pour les deux. ', 'It is too cold or too hot for both. ') : Math.abs(a - b) < 1.5 ? bi('Les deux sont presque à égalité. ', 'They are almost equal. ') : a > b ? bi('Le blé gagne : au frais, sa rubisco se trompe peu. ', 'Wheat wins: when it is cool, its rubisco makes few mistakes. ') : bi('Le maïs gagne : à la chaleur, sa pompe à CO₂ vaut son prix. ', 'Corn wins: in the heat, its CO₂ pump is worth the price. ')) + (x && n < 44 ? bi(`Avec ${C} ppm de CO₂, le maïs dépasse le blé à partir de ${n}\u00a0°C environ.`, `With ${C} ppm of CO₂, corn overtakes wheat from about ${n}\u00a0°C.`) : bi('Avec autant de CO₂, le blé garde l’avantage presque partout.', 'With this much CO₂, wheat keeps the lead almost everywhere.')); d.peindre(); };
+    const U = [regle('Température', 'Temperature', 5, 50, 1, T, v => T = v, v => v + '\u00a0°C'), regle('CO₂ de l’air', 'CO₂ in the air', 200, 900, 20, C, v => C = v, v => v + '\u00a0ppm')]; U.forEach(u => u()); quandLangue(d.peindre);
+  }
+};
