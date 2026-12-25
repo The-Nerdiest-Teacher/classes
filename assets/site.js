@@ -16,10 +16,10 @@ const spot = /^#h(\d+)$/.exec(location.hash);
 if (spot) addEventListener("load", () => heads[spot[1] - 1]?.scrollIntoView());
 
 /* A lesson leaves its number behind, and the schedule offers to reopen it. */
-const day = document.body.dataset.day;
-if (day) store.set("ics3u-last", day);
+const day = document.body.dataset.day, course = document.body.dataset.course || "ics3u";
+if (day) store.set(course + "-last", day);
 const resume = document.querySelector("#resume");
-const row = resume && document.querySelector("#day-" + Number(store.get("ics3u-last")));
+const row = resume && document.querySelector("#day-" + Number(store.get(course + "-last")));
 if (row) {
   const link = resume.querySelector("a");
   link.href = row.querySelector("a").href;
