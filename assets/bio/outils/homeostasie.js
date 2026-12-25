@@ -124,3 +124,33 @@ function paroi(x, y, w, h, t, o) {
 }
 /* grains that cross from y0 to y1 */
 function traverse(ty, t, xs, y0, y1, o = {}) { const al = o.al ?? 1, v = o.v || .28; xs.forEach((x, i) => { const k = (t * v + i * .37 + (o.d || 0)) % 1, f = o.f ? o.f(k) : ez(k); grain(ty, x + Math.sin(k * 9 + i) * .06, L(y0, y1, f), al * Math.min(1, k * 7, (1 - k) * 7), o.z || 1.6); }); }
+
+/* ---- nerve cells and membranes seen from very close ---- */
+const CNA = '#8a4fe0', CK = '#12884f', CEAU = '#e3efff', CDED = '#fff0dc', COR = '#f0642c';
+/* the action potential: voltage in mV, ms after the start of the stimulus */
+const COURBE = [[-9, -70], [0, -70], [.55, -55], [.8, -10], [1.05, 41], [1.4, 0], [1.95, -66], [2.35, -79], [2.9, -76], [3.8, -70.5], [5, -70], [99, -70]];
+function PA(x) { let s = 0; for (let j = -3; j <= 3; j++) { const q = x + j * .045; let i = 1; while (COURBE[i][0] < q) i++; const [a, b] = [COURBE[i - 1], COURBE[i]]; s += L(a[1], b[1], (q - a[0]) / (b[0] - a[0])); } return s / 7; }
+const mv = x => (x < 0 ? '−' : x > 0 ? '+' : '') + Math.abs(Math.round(x));
+const coulV = x => x < -60 ? H.col('#2f63d6', '#7a55c8', (x + 70) / 14) : H.col('#c4508f', COR, (x + 56) / 60);
+
+/* a piece of membrane: G = { x, y, w, h } with the membrane in the middle. Outside above, inside below */
+function fenetre(G, t, al, canaux, o = {}) {
+  if (al < .02) return; const { x, y, w, h } = G, z = G.z || 1, S = (G.s || .84);
+  H.carte(x, y, w, h, al, CEAU); H.dans(x, y, w, h, .35, () => {
+    const g = D.g, u = D.u; g.globalAlpha = al; g.fillStyle = o.fond ? H.col(CDED, '#ffd3bd', o.fond) : CDED; g.fillRect(D.X(x - w / 2), D.Y(y), w * u, h / 2 * u); g.globalAlpha = 1;
+    D.membrane(x - w / 2 - .5, x + w / 2 + .5, y, { al, t, z, trous: canaux.map(([n, q]) => [x + q - .92 * S, x + q + .92 * S]) });
+    for (const [n, q, k = 1] of canaux) { if (typeof n === 'function') n(x + q, y, S, al * k); else H.mod(n, x + q, y, S, al * k); }
+    o.ions && o.ions(G, S); });
+  if (o.noms !== 0) { D.pill(_('extérieur', 'outside'), x - w / 2 + .3, y + h / 2 - .42, { al, left: 1, size: .36, bg: '#ffffff' }); D.pill(_('intérieur', 'inside'), x - w / 2 + .3, y - h / 2 + .42, { al, left: 1, size: .36, bg: '#ffffff' }); }
+}
+/* ions spread on one side; n of them. cote = 1 outside, -1 inside */
+function foule(G, t, al, s, n, cote, d = 0, z = 1) { const hh = G.h / 2 - 1.5, m = Math.ceil(n / 2); for (let i = 0; i < n; i++) { const r = i % 2, c = (i - r) / 2; if (r && !c && G.w > 9) continue; const px = G.x - G.w / 2 + (c + .5 + (r ? .25 : -.22)) / m * G.w * .97 + d, py = 1.42 + (r ? .82 : .22) * hh * .92; H.ion(s, px + .09 * Math.sin(t * 1.3 + i * 2.1 + d), G.y + cote * (py + .1 * Math.cos(t * 1.1 + i * 1.7 + d)), typeof al === 'function' ? al(i) : al, z); } }
+/* four ions that have come through, between the others */
+function passes(G, t, al, s, cote, z = .9) { const hh = G.h / 2 - 1.5, m = D.v ? 4 : 5; for (let i = 0; i < 3; i++) { const pr = i % 2, px = G.x - G.w / 2 + (i + 1 + (pr ? .28 : .78)) / m * G.w * .97; H.ion(s, px + .08 * Math.sin(t + i * 3), G.y + cote * (1.42 + (pr ? .82 : .22) * hh * .92 + .08 * Math.cos(t * 1.2 + i)), al, z); } }
+/* ions that go through a channel at q, from one side to the other */
+function flux(G, q, s, sens, t, al, o = {}) { if (al < .02) return; const n = o.n || 4, v = o.v || .55, H0 = G.h / 2 - .5; for (let i = 0; i < n; i++) { const k = (t * v + i / n) % 1, y = L(H0, -H0, k) * -sens, l = Math.sin(i * 2.6 + 1) * cl((Math.abs(y) - 1.1) / 1.2) * 1.05; H.ion(s, G.x + q + l, G.y + y, al * Math.min(1, k * 8, (1 - k) * 8), o.z || 1); } }
+/* voltmeter: one wire outside, one inside */
+function voltmetre(x, y, val, al, a, b) { if (al < .02) return; if (a) { D.ligne([[x, y], a], '#5a6169', .08, al); H.disque(...a, .14, '#5a6169', al); } if (b) { D.ligne([[x, y], b], '#5a6169', .08, al); H.disque(...b, .14, '#5a6169', al); } H.carte(x, y, 3.1, 1.35, al, '#1b1633'); D.big(mv(val) + ' mV', x, y, .68, al, { c: H.col('#9fc0ff', '#ffb18f', (val + 70) / 100), w: 750, note: false }); }
+/* the glow of an impulse on the pictures neurone_m and neurone_n. k = place on the axon, 0 to 1 */
+const axe = (k, x, y, s) => [x + L(-4.4, 4.9, k) * s, y];
+function lueur(x, y, r, al, c = '#ff7a2e') { H.halo(x, y, r * 2.4, c, .9 * al); H.disque(x, y, r * .55, '#fff6d8', al); }
