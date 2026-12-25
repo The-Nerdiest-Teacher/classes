@@ -107,8 +107,8 @@ const LECON = {
       ['On refroidit : NH₃ devient liquide.', 'It is cooled: NH₃ turns liquid.'],
       ['N₂ et H₂ retournent au réacteur.', 'N₂ and H₂ go back to the reactor.']] },
     { type: 'calcul', titre: ['Combien d’ammoniac?', 'How much ammonia?'], items: [
-      { q: ['À 500 °C, K~c~ = 0,060. À l’équilibre, [N₂] = 0,50 mol/L et [H₂] = 1,50 mol/L. Calcule [NH₃].', 'At 500 °C, K~c~ = 0.060. At equilibrium, [N₂] = 0.50 mol/L and [H₂] = 1.50 mol/L. Calculate [NH₃].'], rep: .318, tol: .01, unite: 'mol/L', explique: ['[NH₃]² = 0,060 × 0,50 × 1,50³ = 0,101, donc [NH₃] = 0,32 mol/L.', '[NH₃]² = 0.060 × 0.50 × 1.50³ = 0.101, so [NH₃] = 0.32 mol/L.'] },
-      { q: ['Un passage transforme 15 % des gaz. Quel pourcentage des gaz de départ reste-t-il après deux passages?', 'One pass converts 15% of the gases. What percentage of the starting gases is left after two passes?'], rep: 72.25, tol: .6, unite: '%', explique: ['0,85 × 0,85 = 0,72. Il en reste environ 72 %.', '0.85 × 0.85 = 0.72. About 72% is left.'] }] }
+      { q: ['À 500 °C, K~c~ = 0,060. À l’équilibre, [N₂] = 0,50 mol/L et [H₂] = 1,50 mol/L. Calcule [NH₃].', 'At 500 °C, K~c~ = 0.060. At equilibrium, [N₂] = 0.50 mol/L and [H₂] = 1.50 mol/L. Calculate [NH₃].'], rep: .318, tol: .03, unite: ['mol/L', 'mol/L'], explique: ['[NH₃]² = 0,060 × 0,50 × 1,50³ = 0,101, donc [NH₃] = 0,32 mol/L.', '[NH₃]² = 0.060 × 0.50 × 1.50³ = 0.101, so [NH₃] = 0.32 mol/L.'] },
+      { q: ['Un passage transforme 15 % des gaz. Quel pourcentage des gaz de départ reste-t-il après deux passages?', 'One pass converts 15% of the gases. What percentage of the starting gases is left after two passes?'], rep: 72.25, tol: .008, unite: ['%', '%'], explique: ['0,85 × 0,85 = 0,72. Il en reste environ 72 %.', '0.85 × 0.85 = 0.72. About 72% is left.'] }] }
   ],
   quiz: [
     { q: ['D’où vient le diazote du procédé?', 'Where does the nitrogen in the process come from?'], choix: [['du sol', 'from the soil'], ['du gaz naturel', 'from natural gas'], ['de l’air', 'from the air']], bon: 2, oui: ['Oui. L’air en contient environ 78 %.', 'Yes. Air is about 78% nitrogen.'], non: ['De l’air.', 'From the air.'], voir: 0 },
