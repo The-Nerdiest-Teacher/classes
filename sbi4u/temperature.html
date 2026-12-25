@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’équilibre thermique | SBI4U</title>
+<meta name="description" content="Dehors, l’air passe de moins dix à trente degrés. Au centre de ton corps, la température bouge de moins d’un degré. Voici la boucle qui tient ce pari.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<meta property="og:title" content="L’équilibre thermique | SBI4U">
+<meta property="og:description" content="Dehors, l’air passe de moins dix à trente degrés. Au centre de ton corps, la température bouge de moins d’un degré. Voici la boucle qui tient ce pari.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sbi4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/bio/temperature/lecon.js" defer></script>
+<script src="../assets/bio/temperature/voix.js" defer></script>
+<script src="../assets/bio/outils/homeostasie.js" defer></script>
+<script src="../assets/bio/temperature/film.js" defer></script>
+<script src="../assets/bio/temperature/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sbi4u" data-lesson="temperature" data-world="voletD">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Biochimie</a>
+<a href="index.html#C">Métabolisme</a>
+<a href="index.html#D">Homéostasie</a>
+<a href="index.html#E">Génétique</a>
+<a href="index.html#F">Populations</a>
+</nav>
+<a class="lang" href="../en/sbi4u/temperature.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Homéostasie</l-fr><l-en>Homeostasis</l-en></a></p>
+<h1><l-fr>L’équilibre thermique</l-fr><l-en>Thermal balance</l-en></h1>
+<p class="intro"><l-fr>Dehors, l’air passe de moins dix à trente degrés. Au centre de ton corps, la température bouge de moins d’un degré. Voici la boucle qui tient ce pari.</l-fr><l-en>Outside, the air swings from minus ten to thirty degrees. Deep inside you, the temperature moves by less than one degree. Here is the loop that pulls that off.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : L’équilibre thermique" data-en="Animated lesson: Thermal balance">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">L’équilibre thermique</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="L’équilibre thermique"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#deux"><l-fr>Chaud et froid : les mêmes pièces, deux réponses</l-fr><l-en>Hot and cold: the same parts, two answers</l-en></a></li><li><a href="#reperes"><l-fr>Les températures à retenir</l-fr><l-en>The temperatures to remember</l-en></a></li><li><a href="#pieges"><l-fr>Les erreurs à éviter</l-fr><l-en>Mistakes to avoid</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>nommer le récepteur, l’intégrateur et les effecteurs de la boucle thermique</l-fr><l-en>name the receptor, the integrator and the effectors of the thermal loop</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>expliquer la vasodilatation, la sueur et l’évaporation</l-fr><l-en>explain vasodilation, sweating and evaporation</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>expliquer la vasoconstriction, les frissons et la graisse brune</l-fr><l-en>explain vasoconstriction, shivering and brown fat</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>expliquer pourquoi l’effort et la déshydratation font monter la température</l-fr><l-en>explain why effort and dehydration drive temperature up</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>reconnaître un coup de chaleur et une hypothermie, et savoir quoi faire</l-fr><l-en>recognize heat stroke and hypothermia, and know what to do</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>expliquer la fièvre comme un déplacement du point de consigne</l-fr><l-en>explain fever as a shift of the set point</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe3ff">1</button></td><td><l-fr>Qui mesure, qui décide, qui agit</l-fr><l-en>Who measures, who decides, who acts</l-en></td><td><l-fr>Récepteur, intégrateur, effecteur : les trois pièces de toute boucle de rétroaction.</l-fr><l-en>Receptor, integrator, effector: the three parts of every feedback loop.</l-en></td><td><l-fr>La peau sent l’air qui arrive, le sang porte la vraie température du centre.</l-fr><l-en>The skin feels the air that arrives, the blood carries the true temperature of the core.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe3ff">2</button></td><td><l-fr>Quand il fait chaud</l-fr><l-en>When it is hot</l-en></td><td><l-fr>C’est l’évaporation qui refroidit, pas la sueur elle-même.</l-fr><l-en>It is evaporation that cools you, not the sweat itself.</l-en></td><td><l-fr>Quand l’air est plus chaud que la peau, l’évaporation devient la seule sortie.</l-fr><l-en>When the air is warmer than the skin, evaporation becomes the only way out.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffe7bf">3</button></td><td><l-fr>Quand il fait froid</l-fr><l-en>When it is cold</l-en></td><td><l-fr>Serrer les vaisseaux garde la chaleur, frissonner en fabrique.</l-fr><l-en>Tightening the vessels keeps heat in, shivering makes more of it.</l-en></td><td><l-fr>Les doigts froids ne sont pas une panne : c’est le centre qui est protégé.</l-fr><l-en>Cold fingers are not a failure: it is the core that is being protected.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe7bf">4</button></td><td><l-fr>L’effort</l-fr><l-en>Effort</l-en></td><td><l-fr>Un muscle est un moteur peu efficace : il chauffe plus qu’il ne travaille.</l-fr><l-en>A muscle is an inefficient engine: it heats more than it works.</l-en></td><td><l-fr>Boire pendant l’effort fait partie du refroidissement.</l-fr><l-en>Drinking during exercise is part of cooling down.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#cdeee6">5</button></td><td><l-fr>Quand la boucle est dépassée</l-fr><l-en>When the loop is beaten</l-en></td><td><l-fr>Un ventilateur ne suffit plus quand l’air dépasse 35 °C : il souffle de l’air chaud.</l-fr><l-en>A fan is not enough once the air passes 35 °C: it blows hot air.</l-en></td><td><l-fr>Des frissons qui s’arrêtent dans le froid sont un très mauvais signe.</l-fr><l-en>Shivering that stops in the cold is a very bad sign.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#cdeee6">6</button></td><td><l-fr>La fièvre</l-fr><l-en>Fever</l-en></td><td><l-fr>La fièvre n’est pas une panne du thermostat : c’est un thermostat réglé plus haut.</l-fr><l-en>A fever is not a broken thermostat: it is a thermostat set higher.</l-en></td><td><l-fr>Le coup de chaleur, lui, se passe à consigne normale : la boucle est seulement débordée.</l-fr><l-en>Heat stroke happens at a normal set point: the loop is simply overwhelmed.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="deux">
+  <h2><l-fr>Chaud et froid : les mêmes pièces, deux réponses</l-fr><l-en>Hot and cold: the same parts, two answers</l-en></h2>
+  <div class="fr"><div class="defile"><table><tr><th>Effecteur</th><th>Il fait chaud</th><th>Il fait froid</th></tr><tr><td>Vaisseaux de la peau</td><td>ils se dilatent, la peau rougit</td><td>ils se serrent, la peau pâlit</td></tr><tr><td>Glandes sudoripares</td><td>elles envoient de la sueur</td><td>elles restent au repos</td></tr><tr><td>Muscles</td><td>rien de particulier</td><td>ils frissonnent</td></tr><tr><td>Poils</td><td>couchés</td><td>dressés, la chair de poule</td></tr><tr><td>Comportement</td><td>chercher l’ombre, boire</td><td>bouger, se couvrir</td></tr></table></div></div>
+  <div class="en"><div class="defile"><table><tr><th>Effector</th><th>When it is hot</th><th>When it is cold</th></tr><tr><td>Skin vessels</td><td>they widen, the skin reddens</td><td>they tighten, the skin pales</td></tr><tr><td>Sweat glands</td><td>they send out sweat</td><td>they stay at rest</td></tr><tr><td>Muscles</td><td>nothing special</td><td>they shiver</td></tr><tr><td>Hairs</td><td>lying flat</td><td>standing up, goose bumps</td></tr><tr><td>Behaviour</td><td>find shade, drink</td><td>move, cover up</td></tr></table></div></div>
+</section>
+<section class="notes" id="reperes">
+  <h2><l-fr>Les températures à retenir</l-fr><l-en>The temperatures to remember</l-en></h2>
+  <div class="fr"><div class="defile"><table><tr><th>Température au centre</th><th>Ce qui se passe</th></tr><tr><td>36,1 à 37,2 °C</td><td>la zone normale</td></tr><tr><td>au-dessus de 37 °C</td><td>la sueur commence</td></tr><tr><td>38 à 40 °C</td><td>fièvre, bien supportée chez une personne en santé</td></tr><tr><td>plus de 40 °C</td><td>coup de chaleur, urgence médicale</td></tr><tr><td>sous 35 °C</td><td>hypothermie</td></tr><tr><td>sous 32 °C</td><td>les frissons s’arrêtent, danger de mort</td></tr></table></div></div>
+  <div class="en"><div class="defile"><table><tr><th>Core temperature</th><th>What happens</th></tr><tr><td>36.1 to 37.2 °C</td><td>the normal range</td></tr><tr><td>above 37 °C</td><td>sweating starts</td></tr><tr><td>38 to 40 °C</td><td>fever, well tolerated by a healthy person</td></tr><tr><td>over 40 °C</td><td>heat stroke, a medical emergency</td></tr><tr><td>below 35 °C</td><td>hypothermia</td></tr><tr><td>below 32 °C</td><td>shivering stops, danger of death</td></tr></table></div></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les erreurs à éviter</l-fr><l-en>Mistakes to avoid</l-en></h2>
+  <div class="fr"><ul><li><b>« La sueur refroidit. »</b> Seule la sueur qui s’évapore refroidit. Celle qui coule sur le sol n’emporte rien.</li><li><b>« La fièvre, c’est le corps qui n’arrive plus à se refroidir. »</b> Non : il vise exprès une température plus haute.</li><li><b>« L’alcool réchauffe. »</b> Il dilate les vaisseaux de la peau. Tu te sens chaud pendant que tu perds de la chaleur.</li><li><b>« Les mains froides veulent dire que j’ai froid partout. »</b> C’est souvent le contraire : le corps garde la chaleur au centre.</li></ul></div>
+  <div class="en"><ul><li><b>"Sweat cools you."</b> Only sweat that evaporates cools you. Sweat that drips on the floor carries nothing away.</li><li><b>"A fever means the body can no longer cool itself."</b> No: it is aiming at a higher temperature on purpose.</li><li><b>"Alcohol warms you up."</b> It widens the vessels of the skin. You feel warm while you lose heat.</li><li><b>"Cold hands mean I am cold all over."</b> Often the opposite: the body is keeping the heat in the core.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Une heure dehors</l-fr><l-en>1. An hour outside</l-en></a></li><li><a href="#ex2"><l-fr>2. Nomme les pièces de la boucle thermique</l-fr><l-en>2. Name the parts of the thermal loop</l-en></a></li><li><a href="#ex3"><l-fr>3. Il fait 33 °C et tu cours</l-fr><l-en>3. It is 33 °C and you are running</l-en></a></li><li><a href="#ex4"><l-fr>4. Réponse au chaud ou au froid?</l-fr><l-en>4. An answer to heat or to cold?</l-en></a></li><li><a href="#ex5"><l-fr>5. Explique avec tes mots</l-fr><l-en>5. Explain in your own words</l-en></a></li><li><a href="#ex6"><l-fr>6. Les mots de la leçon</l-fr><l-en>6. The words of the lesson</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Une heure dehors</l-fr><l-en>1. An hour outside</l-en></h2>
+  <p><l-fr>Choisis la température de l’air et ce que fait la personne. Regarde la température au centre du corps, la peau, la sueur et les frissons. Tu peux aussi lui faire boire de l’eau ou lui donner une fièvre.</l-fr><l-en>Choose the air temperature and what the person is doing. Watch the core temperature, the skin, the sweat and the shivering. You can also give them water, or give them a fever.</l-en></p>
+  <div class="perso" data-exercice="0"><canvas></canvas></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Nomme les pièces de la boucle thermique</l-fr><l-en>2. Name the parts of the thermal loop</l-en></h2>
+  <div class="nommer" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Il fait 33 °C et tu cours</l-fr><l-en>3. It is 33 °C and you are running</l-en></h2>
+  <div class="ordre" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Réponse au chaud ou au froid?</l-fr><l-en>4. An answer to heat or to cold?</l-en></h2>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Explique avec tes mots</l-fr><l-en>5. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Les mots de la leçon</l-fr><l-en>6. The words of the lesson</l-en></h2>
+  <div class="cartes" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#ventilateur"><l-fr>Pourquoi un ventilateur ne suffit plus à 35 °C</l-fr><l-en>Why a fan is not enough at 35 °C</l-en></a></li><li><a href="#etapes"><l-fr>Les trois étapes de l’hypothermie</l-fr><l-en>The three stages of hypothermia</l-en></a></li><li><a href="#alcool"><l-fr>Pourquoi l’alcool est dangereux dans le froid</l-fr><l-en>Why alcohol is dangerous in the cold</l-en></a></li><li><a href="#brune"><l-fr>La graisse brune du nouveau-né</l-fr><l-en>The brown fat of a newborn</l-en></a></li></ul>
+
+<section class="notes" id="ventilateur">
+  <h2><l-fr>Pourquoi un ventilateur ne suffit plus à 35 °C</l-fr><l-en>Why a fan is not enough at 35 °C</l-en></h2>
+  <div class="fr"><p>Un ventilateur aide de deux façons : il remplace l’air chaud collé à ta peau par de l’air plus frais, et il emporte la vapeur, ce qui accélère l’évaporation de la sueur.</p><p>Quand l’air dépasse environ 35 °C, la première aide disparaît : l’air soufflé est plus chaud que ta peau, et il te réchauffe. Santé Canada écrit que les ventilateurs ne refroidissent plus le corps au-dessus de cette température. Il reste à mouiller la peau, à chercher un endroit climatisé ou à prendre une douche fraîche.</p></div>
+  <div class="en"><p>A fan helps in two ways: it replaces the hot air stuck to your skin with cooler air, and it carries the vapour away, which speeds up the evaporation of sweat.</p><p>Once the air passes about 35 °C, the first help disappears: the air being blown is hotter than your skin, and it warms you. Health Canada writes that fans no longer cool the body above that temperature. What is left is wetting the skin, finding an air-conditioned place or taking a cool shower.</p></div>
+</section>
+<section class="notes" id="etapes">
+  <h2><l-fr>Les trois étapes de l’hypothermie</l-fr><l-en>The three stages of hypothermia</l-en></h2>
+  <div class="fr"><p>Santé Canada décrit trois étapes. Au début, un ou deux degrés en moins : tu frissonnes, tu as la chair de poule et les mains engourdies. Ensuite, deux à quatre degrés en moins : les gestes deviennent lents et maladroits, les lèvres et les doigts bleuissent. Un test simple : si le pouce ne peut plus toucher l’auriculaire, l’hypothermie est déjà moyenne.</p><p>Sous 32 °C, les frissons s’arrêtent, la parole et la marche deviennent difficiles, la confusion s’installe. Aux étapes deux et trois, on appelle le 9-1-1. En attendant, on abrite la personne, on la réchauffe peu à peu avec des couvertures et on ne lutte pas contre ses frissons : ils produisent de la chaleur.</p></div>
+  <div class="en"><p>Health Canada describes three stages. At first, one or two degrees down: you shiver, you get goose bumps and numb hands. Then two to four degrees down: movements get slow and clumsy, lips and fingers turn blue. A simple test: if your thumb can no longer touch your little finger, hypothermia is already moderate.</p><p>Below 32 °C, shivering stops, speaking and walking get hard, confusion sets in. At stages two and three, call 9-1-1. While waiting, shelter the person, warm them gradually with blankets, and do not fight their shivering: it makes heat.</p></div>
+</section>
+<section class="notes" id="alcool">
+  <h2><l-fr>Pourquoi l’alcool est dangereux dans le froid</l-fr><l-en>Why alcohol is dangerous in the cold</l-en></h2>
+  <div class="fr"><p>L’alcool dilate les vaisseaux de la peau. Le sang chaud arrive à la surface, la peau rougit et la personne se sent réchauffée. C’est exactement la réponse que le corps garde pour les journées chaudes.</p><p>Dans le froid, cette chaleur part dans l’air au lieu de rester au centre. Santé Canada écrit que boire de l’alcool avant de sortir par temps froid augmente le risque d’hypothermie. Le thermomètre descend pendant que la personne se croit au chaud, et le jugement, déjà ralenti, repère mal les signaux d’alarme.</p></div>
+  <div class="en"><p>Alcohol widens the vessels of the skin. Warm blood reaches the surface, the skin reddens and the person feels warmed up. That is exactly the response the body keeps for hot days.</p><p>In the cold, that heat leaves into the air instead of staying in the core. Health Canada writes that drinking alcohol before going out in cold weather raises the risk of hypothermia. The thermometer falls while the person believes they are warm, and judgment, already slowed, reads the warning signs badly.</p></div>
+</section>
+<section class="notes" id="brune">
+  <h2><l-fr>La graisse brune du nouveau-né</l-fr><l-en>The brown fat of a newborn</l-en></h2>
+  <div class="fr"><p>Un bébé ne sait pas frissonner efficacement, et sa surface de peau est grande par rapport à sa masse : il perd sa chaleur vite. Il possède pourtant une réserve particulière, la graisse brune, riche en mitochondries.</p><p>Quand la noradrénaline arrive, une protéine de ces mitochondries, la thermogénine, laisse les protons revenir sans fabriquer d’ATP. Toute l’énergie part alors en chaleur. Chez le nouveau-né, cette production chimique peut doubler la chaleur produite. Chez l’adulte, il reste très peu de graisse brune, et ce chauffage ajoute rarement plus de dix à quinze pour cent.</p></div>
+  <div class="en"><p>A baby cannot shiver effectively, and its skin area is large compared with its mass: it loses heat fast. Yet it has a special reserve, brown fat, rich in mitochondria.</p><p>When norepinephrine arrives, a protein in those mitochondria, thermogenin, lets protons come back without making ATP. All the energy then becomes heat. In a newborn, this chemical production can double the heat made. In an adult, very little brown fat is left, and this heating rarely adds more than ten to fifteen per cent.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK499843/">StatPearls, Physiology, Thermal Regulation</a></li><li><a href="https://www.canada.ca/fr/sante-canada/services/changements-climatiques-sante/chaleur-accablante/comment-se-proteger.html">Santé Canada, chaleur extrême : comment se protéger</a></li><li><a href="https://www.canada.ca/fr/sante-canada/services/vie-saine/votre-sante-vous/environnement/froid-extreme.html">Santé Canada, froid extrême</a></li><li><a href="https://www.msdmanuals.com/fr/professional/maladies-infectieuses/biologie-des-maladies-infectieuses/fi%C3%A8vre">Manuel MSD, édition professionnelle, Fièvre</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3690695">Gagnon, Jay et Kenny, The Journal of Physiology, 2013 (chaleur emportée par la sueur)</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI4U : D1.1, D1.3, D2.4</l-fr><l-en>SBI4U curriculum (codes of the French document): D1.1, D1.3, D2.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="substances.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les substances et la synapse</l-fr><l-en>Substances and the synapse</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biologie, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sbi4u/temperature.html" data-title="Thermal balance | SBI4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Biochemistry</a>
+<a data-to="index.html#C">Metabolism</a>
+<a data-to="index.html#D">Homeostasis</a>
+<a data-to="index.html#E">Genetics</a>
+<a data-to="index.html#F">Populations</a>
+</nav>
+<a class="lang" data-to="../../sbi4u/temperature.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biology, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+</template>
+</body>
+</html>
