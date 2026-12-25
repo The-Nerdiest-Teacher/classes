@@ -22,6 +22,8 @@ const Th = {
   },
   /* heat that leaves (s = 1) or enters (s = -1) a round place of radius r: n arrows around it */
   rayons(x, y, r, l, s, t, al = 1, o = {}) { const n = o.n || 8; for (let i = 0; i < n; i++) { const a = (o.a0 || 0) + i * 6.2832 / n, p = [x + Math.cos(a) * r, y + Math.sin(a) * r * (o.e || 1)], q = [x + Math.cos(a) * (r + l), y + Math.sin(a) * (r * (o.e || 1) + l)]; this.onde(s > 0 ? p : q, s > 0 ? q : p, t + i * .3, al, { c: s > 0 ? this.EXO : this.ENDO, ...o }); } },
+  /* a white glare around a point, as burning magnesium */
+  eclat(x, y, r, al = 1) { if (al < .01) return; const g = D.g, X = D.X(x), Y = D.Y(y), R = r * D.u, q = g.createRadialGradient(X, Y, 0, X, Y, R); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(.18, 'rgba(255,255,240,.95)'); q.addColorStop(.5, 'rgba(255,240,170,.45)'); q.addColorStop(1, 'rgba(255,235,150,0)'); g.globalAlpha = al; g.fillStyle = q; g.fillRect(X - R, Y - R, 2 * R, 2 * R); g.globalAlpha = 1; },
   /* a closed box whose corners fit its outline */
   boite(x, y, w, h, al = 1, c = 'rgba(255,255,255,.6)', r = .32) { if (al < .01) return; const g = D.g; D.plaque(x, y, w, h, c, al, r); g.globalAlpha = al; g.strokeStyle = '#7f8dab'; g.lineWidth = Math.max(1, .045 * D.u); D.rr(D.X(x - w / 2), D.Y(y + h / 2), w * D.u, h * D.u, r * D.u); g.stroke(); g.globalAlpha = 1; },
   dansBoite(x, y, w, h, f, r = .32) { D.coupe(() => D.rr(D.X(x - w / 2), D.Y(y + h / 2), w * D.u, h * D.u, r * D.u), f); },
@@ -147,6 +149,8 @@ const Th = {
       n++; p.className = 'dit grave'; p.innerHTML = Math.abs(v + r) <= Math.abs(r) * tol ? bi('La valeur est bonne, mais regarde le signe. ', 'The value is right, but look at the sign. ') : bi('Pas encore. ', 'Not yet. ') + (aide && n === 1 ? deux(aide()) : ''); if (n > 1) p.append(bouton('revoir clair', bi('Voir le calcul', 'See the working'), () => { p.className = 'dit'; p.innerHTML = deux(explique()); })); };
     return { vide() { n = 0; z.value = ''; p.innerHTML = ''; p.className = 'dit'; }, montre(b) { f.style.display = p.style.display = b ? '' : 'none'; } };
   },
+  /* a line of a sum: s = equation, v = its value, written at o.vx (right side). o.barre = [[word, k], ...]: words crossed out, k = part of the line drawn. o.va = opacity of the value */
+  ligne(s, v, x, y, z, al, o = {}) { if (al < .01) return; const lu = Ch.eq(s, x, y, z, al, { larg: o.larg || 9.6, c: o.c }); if (o.barre) for (const [m, k] of o.barre) if (lu[m] && k > 0) { const [a, b, w] = lu[m]; D.ligne([[a - w - .08, b - z * .32], [L(a - w - .08, a + w + .08, k), L(b - z * .32, b + z * .32, k)]], RED, z * .11, al); } if (v) D.big(v, o.vx, y - (o.dy || 0), z * (o.vz || 1), al * (o.va ?? 1), { c: o.vc || INK, al: 'right', w: 750 }); },
   labo(root, o = {}) {
     root.innerHTML = ''; const z = el('div', 'reglages'), rang = el('div', 'rang'), c = el('canvas'), p = el('p', 'effet'), but = el('p', 'commandes'); p.setAttribute('role', 'status'); c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Simulation'); let dernier = '';
     root.append(...(o.but ? [but] : []), ...(o.bas ? [c, z, rang, p] : [z, rang, c, p])); if (o.but) but.innerHTML = deux(o.but);

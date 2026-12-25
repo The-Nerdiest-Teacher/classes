@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hess’s law | SCH4U</title>
+<meta name="description" content="Some reactions are impossible to measure. We can still find their ΔH, by taking another path.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<meta property="og:title" content="Hess’s law | SCH4U">
+<meta property="og:description" content="Some reactions are impossible to measure. We can still find their ΔH, by taking another path.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sch4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/chi/hess/lecon.js" defer></script>
+<script src="../../assets/chi/hess/voix.js" defer></script>
+<script src="../../assets/chi/outils/molecules.js" defer></script>
+<script src="../../assets/chi/outils/chimie.js" defer></script>
+<script src="../../assets/chi/outils/thermo.js" defer></script>
+<script src="../../assets/chi/hess/film.js" defer></script>
+<script src="../../assets/chi/hess/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sch4u" data-lesson="hess" data-media="../chi/hess/" data-world="chimieD">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Organic</a>
+<a href="index.html#C">Structure</a>
+<a href="index.html#D">Energy and rates</a>
+<a href="index.html#E">Equilibrium</a>
+<a href="index.html#F">Electrochemistry</a>
+</nav>
+<a class="lang" href="../../sch4u/hess.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Cinétique chimique et thermochimie</l-fr><l-en>Energy changes and rates of reaction</l-en></a></p>
+<h1><l-fr>La loi de Hess</l-fr><l-en>Hess’s law</l-en></h1>
+<p class="intro"><l-fr>Certaines réactions sont impossibles à mesurer. On trouve pourtant leur ΔH, en passant par un autre chemin.</l-fr><l-en>Some reactions are impossible to measure. We can still find their ΔH, by taking another path.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : La loi de Hess" data-en="Animated lesson: Hess’s law">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">La loi de Hess</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="La loi de Hess"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#methode"><l-fr>La méthode, étape par étape</l-fr><l-en>The method, step by step</l-en></a></li><li><a href="#etats"><l-fr>Attention aux états</l-fr><l-en>Watch the states</l-en></a></li><li><a href="#hess"><l-fr>Pourquoi est-ce toujours vrai?</l-fr><l-en>Why is it always true?</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer pourquoi le chemin ne change pas ΔH</l-fr><l-en>explain why the path does not change ΔH</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>trouver un ΔH qu’on ne peut pas mesurer</l-fr><l-en>find a ΔH that cannot be measured</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>renverser une équation et son ΔH</l-fr><l-en>reverse an equation and its ΔH</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>multiplier une équation et son ΔH</l-fr><l-en>multiply an equation and its ΔH</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>additionner des équations et annuler ce qui est des deux côtés</l-fr><l-en>add equations and cancel what is on both sides</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>résoudre un problème complet avec trois équations</l-fr><l-en>solve a complete problem with three equations</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>dire ce que la loi de Hess ne donne pas</l-fr><l-en>say what Hess’s law does not give</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Le chemin ne compte pas</l-fr><l-en>The path does not matter</l-en></td><td><l-fr>L’enthalpie est une fonction d’état : elle dépend de l’état, pas du trajet.</l-fr><l-en>Enthalpy is a state function: it depends on the state, not on the route.</l-en></td><td><l-fr>Même départ et même arrivée : même ΔH.</l-fr><l-en>Same start and same end: same ΔH.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>La ruse</l-fr><l-en>The trick</l-en></td><td><l-fr>Deux mesures faciles donnent une troisième valeur, impossible à mesurer.</l-fr><l-en>Two easy measurements give a third value that cannot be measured.</l-en></td><td><l-fr>Les marches s’additionnent : −111 + (−283) = −394.</l-fr><l-en>The steps add up: −111 + (−283) = −394.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffe08a">3</button></td><td><l-fr>Règle 1 : renverser</l-fr><l-en>Rule 1: reverse</l-en></td><td><l-fr>On renverse l’équation, on change le signe.</l-fr><l-en>Reverse the equation, change the sign.</l-en></td><td><l-fr>La valeur, elle, reste la même.</l-fr><l-en>The value itself stays the same.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe08a">4</button></td><td><l-fr>Règle 2 : multiplier</l-fr><l-en>Rule 2: multiply</l-en></td><td><l-fr>Tous les coefficients et ΔH : même facteur.</l-fr><l-en>All the coefficients and ΔH: same factor.</l-en></td><td><l-fr>On a le droit d’utiliser des fractions, comme ½ O<sub>2</sub>.</l-fr><l-en>Fractions, such as ½ O<sub>2</sub>, are allowed.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#c9efd9">5</button></td><td><l-fr>Additionner les équations</l-fr><l-en>Adding the equations</l-en></td><td><l-fr>Ce qui est des deux côtés s’annule.</l-fr><l-en>Whatever is on both sides cancels.</l-en></td><td><l-fr>On additionne les équations, et on additionne les ΔH.</l-fr><l-en>Add the equations, and add the ΔH values.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Un problème complet</l-fr><l-en>A complete problem</l-en></td><td><l-fr>Pars toujours de l’équation cherchée : quelle substance, de quel côté, combien?</l-fr><l-en>Always start from the target equation: which substance, on which side, how many?</l-en></td><td><l-fr>Les tables donnent −74,6 kJ/mol pour le méthane.</l-fr><l-en>Tables give −74.6 kJ/mol for methane.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Mesurer l’impossible</l-fr><l-en>Measuring the impossible</l-en></td><td><l-fr>Hess donne la différence d’énergie entre deux états.</l-fr><l-en>Hess gives the energy difference between two states.</l-en></td><td><l-fr>Il ne dit rien de la vitesse. Ce sera la suite de l’unité.</l-fr><l-en>It says nothing about the rate. That is the rest of this unit.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>La méthode, étape par étape</l-fr><l-en>The method, step by step</l-en></h2>
+  <div class="fr"><ol><li>Écris l’équation cherchée.</li><li>Prends une substance du but qui n’est que dans une seule équation donnée.</li><li>Si elle est du mauvais côté, renverse l’équation et change le signe de ΔH.</li><li>Si le coefficient n’est pas le bon, multiplie toute l’équation et ΔH.</li><li>Recommence avec les autres substances. Garde l’oxygène pour la fin : il est souvent partout.</li><li>Additionne, annule, et compare avec le but. Puis additionne les ΔH.</li></ol></div>
+  <div class="en"><ol><li>Write the target equation.</li><li>Pick a substance of the target that appears in only one of the given equations.</li><li>If it is on the wrong side, reverse the equation and change the sign of ΔH.</li><li>If its coefficient is not right, multiply the whole equation and ΔH.</li><li>Repeat with the other substances. Leave oxygen for last: it is often everywhere.</li><li>Add, cancel, and compare with the target. Then add the ΔH values.</li></ol></div>
+</section>
+<section class="notes" id="etats">
+  <h2><l-fr>Attention aux états</l-fr><l-en>Watch the states</l-en></h2>
+  <div class="fr"><p>H<sub>2</sub>O(l) et H<sub>2</sub>O(g) ne s’annulent pas : ce ne sont pas les mêmes états, et 44 kJ/mol les séparent. Avant d’annuler une substance, vérifie qu’elle a le même état des deux côtés. C’est l’erreur la plus fréquente.</p></div>
+  <div class="en"><p>H<sub>2</sub>O(l) and H<sub>2</sub>O(g) do not cancel: they are not the same state, and 44 kJ/mol separate them. Before you cancel a substance, check that it has the same state on both sides. This is the most common mistake.</p></div>
+</section>
+<section class="notes" id="hess">
+  <h2><l-fr>Pourquoi est-ce toujours vrai?</l-fr><l-en>Why is it always true?</l-en></h2>
+  <div class="fr"><p>Imagine que deux chemins donnent des ΔH différents. On pourrait alors aller par l’un et revenir par l’autre, retrouver exactement les substances du départ, et garder un peu d’énergie en plus. En recommençant, on créerait de l’énergie à partir de rien. La loi de Hess est donc une façon de dire que l’énergie se conserve.</p></div>
+  <div class="en"><p>Suppose two paths gave different ΔH values. We could then go by one and come back by the other, get exactly the starting substances back, and keep a little extra energy. By repeating this, we would create energy from nothing. So Hess’s law is one way of saying that energy is conserved.</p></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Le casse-tête des équations</l-fr><l-en>1. The equation puzzle</l-en></a></li><li><a href="#ex2"><l-fr>2. La marche qui manque</l-fr><l-en>2. The missing step</l-en></a></li><li><a href="#ex3"><l-fr>3. Que devient ΔH?</l-fr><l-en>3. What happens to ΔH?</l-en></a></li><li><a href="#ex4"><l-fr>4. Quelques calculs</l-fr><l-en>4. Some calculations</l-en></a></li><li><a href="#ex5"><l-fr>5. Remets la méthode dans l’ordre</l-fr><l-en>5. Put the method in order</l-en></a></li><li><a href="#ex6"><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Le casse-tête des équations</l-fr><l-en>1. The equation puzzle</l-en></h2>
+  <p><l-fr>Renverse et multiplie les équations données jusqu’à ce que leur somme soit l’équation cherchée.</l-fr><l-en>Reverse and multiply the given equations until their sum is the target equation.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. La marche qui manque</l-fr><l-en>2. The missing step</l-en></h2>
+  <p><l-fr>Deux flèches sont connues. Trouve la troisième.</l-fr><l-en>Two arrows are known. Find the third.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Que devient ΔH?</l-fr><l-en>3. What happens to ΔH?</l-en></h2>
+  <p><l-fr>On part de N<sub>2</sub>(g) + 2 O<sub>2</sub>(g) → 2 NO<sub>2</sub>(g), +66,4 kJ.</l-fr><l-en>Start from N<sub>2</sub>(g) + 2 O<sub>2</sub>(g) → 2 NO<sub>2</sub>(g), +66.4 kJ.</l-en></p>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Quelques calculs</l-fr><l-en>4. Some calculations</l-en></h2>
+  <p><l-fr>Mets le signe.</l-fr><l-en>Include the sign.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Remets la méthode dans l’ordre</l-fr><l-en>5. Put the method in order</l-en></h2>
+  <div class="ordre" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#germain"><l-fr>Germain Hess, un médecin devenu chimiste</l-fr><l-en>Germain Hess, a doctor turned chemist</l-en></a></li><li><a href="#born"><l-fr>L’énergie d’un cristal de sel</l-fr><l-en>The energy of a salt crystal</l-en></a></li></ul>
+
+<section class="notes" id="germain">
+  <h2><l-fr>Germain Hess, un médecin devenu chimiste</l-fr><l-en>Germain Hess, a doctor turned chemist</l-en></h2>
+  <div class="fr"><p>Germain Hess est né à Genève en 1802 et a grandi en Russie. Il a étudié la médecine et l’a pratiquée en Sibérie, avant de devenir chimiste à Saint-Pétersbourg. À partir de 1838, il a mesuré la chaleur dégagée quand on dilue ou qu’on neutralise l’acide sulfurique, en une fois ou en plusieurs. Le total était toujours le même. Il a publié sa loi en 1840, deux ans avant que Mayer n’énonce la conservation de l’énergie.</p></div>
+  <div class="en"><p>Germain Hess was born in Geneva in 1802 and grew up in Russia. He studied medicine and practised it in Siberia before becoming a chemist in Saint Petersburg. From 1838, he measured the heat given off when sulfuric acid is diluted or neutralized, all at once or in several steps. The total was always the same. He published his law in 1840, two years before Mayer stated the conservation of energy.</p></div>
+</section>
+<section class="notes" id="born">
+  <h2><l-fr>L’énergie d’un cristal de sel</l-fr><l-en>The energy of a salt crystal</l-en></h2>
+  <div class="fr"><p>Combien d’énergie faut-il pour séparer tous les ions d’un cristal? On ne sait pas le mesurer directement. On fait donc le tour par un autre chemin : vaporiser le métal, lui enlever un électron, casser la molécule du non-métal, lui donner l’électron. Pour le fluorure de césium, CsF, ces étapes connues et la chaleur de formation donnent 756,9 kJ/mol. Ce tour s’appelle le cycle de Born-Haber. C’est la loi de Hess, encore une fois.</p></div>
+  <div class="en"><p>How much energy does it take to separate all the ions of a crystal? It cannot be measured directly. So we go round by another path: vaporize the metal, remove an electron, break the molecule of the non-metal, give it the electron. For cesium fluoride, CsF, these known steps and the heat of formation give 756.9 kJ/mol. This loop is called the Born-Haber cycle. It is Hess’s law once more.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy">OpenStax, Chemistry 2e, 5.3 Enthalpy</a></li><li><a href="https://openstax.org/books/chemistry-2e/pages/g-standard-thermodynamic-properties-for-selected-substances">OpenStax, Chemistry 2e, Appendix G</a></li><li><a href="https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds">OpenStax, Chemistry 2e, 7.5 Strengths of Ionic and Covalent Bonds</a></li><li><a href="https://www.encyclopedia.com/people/history/historians-miscellaneous-biographies/germain-henri-hess">Encyclopedia.com, Germain Henri Hess</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH4U : D1.2, D2.4, D2.8</l-fr><l-en>SCH4U curriculum (codes of the French document): D1.2, D2.4, D2.8</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="liaisons.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Casser et former des liaisons</l-fr><l-en>Breaking and forming bonds</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chemistry, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sch4u/hess.html" data-title="La loi de Hess | SCH4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Organique</a>
+<a data-to="index.html#C">Structures</a>
+<a data-to="index.html#D">Énergie et vitesse</a>
+<a data-to="index.html#E">Équilibre</a>
+<a data-to="index.html#F">Électrochimie</a>
+</nav>
+<a class="lang" data-to="../en/sch4u/hess.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chimie, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+</template>
+</body>
+</html>
