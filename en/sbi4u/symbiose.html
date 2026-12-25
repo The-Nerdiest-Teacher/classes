@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Living together | SBI4U</title>
+<meta name="description" content="Two species that live with each other: who gains, who loses, and what it changes for their populations.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<meta property="og:title" content="Living together | SBI4U">
+<meta property="og:description" content="Two species that live with each other: who gains, who loses, and what it changes for their populations.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sbi4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/bio/symbiose/lecon.js" defer></script>
+<script src="../../assets/bio/symbiose/voix.js" defer></script>
+<script src="../../assets/bio/outils/populations.js" defer></script>
+<script src="../../assets/bio/symbiose/film.js" defer></script>
+<script src="../../assets/bio/symbiose/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sbi4u" data-lesson="symbiose" data-world="voletF">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Biochemistry</a>
+<a href="index.html#C">Metabolic processes</a>
+<a href="index.html#D">Homeostasis</a>
+<a href="index.html#E">Molecular genetics</a>
+<a href="index.html#F">Population dynamics</a>
+</nav>
+<a class="lang" href="../../sbi4u/symbiose.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#F"><l-fr>Populations et écosystèmes</l-fr><l-en>Population dynamics</l-en></a></p>
+<h1><l-fr>Vivre ensemble</l-fr><l-en>Living together</l-en></h1>
+<p class="intro"><l-fr>Deux espèces qui vivent l’une avec l’autre : qui y gagne, qui y perd, et ce que cela change pour leurs populations.</l-fr><l-en>Two species that live with each other: who gains, who loses, and what it changes for their populations.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Vivre ensemble" data-en="Animated lesson: Living together">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Vivre ensemble</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Vivre ensemble"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#tableau"><l-fr>Le tableau des interactions</l-fr><l-en>The table of interactions</l-en></a></li><li><a href="#intestin"><l-fr>Et toi?</l-fr><l-en>And you?</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>définir la symbiose et ses trois formes</l-fr><l-en>define symbiosis and its three forms</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>donner un exemple de mutualisme au Canada</l-fr><l-en>give a Canadian example of mutualism</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>interpréter une expérience où on retire une espèce</l-fr><l-en>interpret an experiment where a species is removed</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>distinguer un parasite d’un prédateur</l-fr><l-en>tell a parasite from a predator</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>classer une interaction avec les signes +, − et 0</l-fr><l-en>sort an interaction with the signs +, − and 0</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#c9eccb">1</button></td><td><l-fr>Le mutualisme</l-fr><l-en>Mutualism</l-en></td><td><l-fr>Les deux espèces survivent ou se reproduisent mieux ensemble.</l-fr><l-en>Both species survive or reproduce better together.</l-en></td><td><l-fr>Utiliser les signes + et − pour décrire une relation.</l-fr><l-en>Use the signs + and − to describe a relationship.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#c9eccb">2</button></td><td><l-fr>Des partenaires partout</l-fr><l-en>Partners everywhere</l-en></td><td><l-fr>Chaque partenaire fournit ce que l’autre fait mal : du sucre, de l’eau, un abri, un transport.</l-fr><l-en>Each partner provides what the other does poorly: sugar, water, shelter, transport.</l-en></td><td><l-fr>Reconnaître des mutualismes autour de chez toi.</l-fr><l-en>Recognize cases of mutualism near your home.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#c9eccb">3</button></td><td><l-fr>Sans le partenaire</l-fr><l-en>Without the partner</l-en></td><td><l-fr>On retire une espèce, et on compte ce que deviennent les autres.</l-fr><l-en>One species is removed, and the others are counted.</l-en></td><td><l-fr>Lire une expérience avec un témoin : récifs avec labres, récifs sans labres.</l-fr><l-en>Read an experiment with a control: reefs with cleaners, reefs without.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe0a8">4</button></td><td><l-fr>Le commensalisme</l-fr><l-en>Commensalism</l-en></td><td><l-fr>Une espèce y gagne, et l’autre ne s’en rend pas compte.</l-fr><l-en>One species gains, and the other does not notice.</l-en></td><td><l-fr>Savoir pourquoi les vrais exemples sont rares et discutés.</l-fr><l-en>Know why true examples are rare and debated.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe0a8">5</button></td><td><l-fr>Le parasitisme</l-fr><l-en>Parasitism</l-en></td><td><l-fr>Le parasite vit aux dépens d’un hôte vivant, souvent longtemps.</l-fr><l-en>The parasite lives at the expense of a living host, often for a long time.</l-en></td><td><l-fr>Distinguer un parasite d’un prédateur.</l-fr><l-en>Tell a parasite from a predator.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffe0a8">6</button></td><td><l-fr>Le vacher, voleur de nids</l-fr><l-en>The cowbird, a nest thief</l-en></td><td><l-fr>Le parasite ne mange pas son hôte : il lui vole des soins.</l-fr><l-en>The parasite does not eat its host: it steals its care.</l-en></td><td><l-fr>Prévoir l’effet d’un parasite sur la natalité d’une autre espèce.</l-fr><l-en>Predict the effect of a parasite on the birth rate of another species.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#cfe0ff">7</button></td><td><l-fr>Tout en signes</l-fr><l-en>All in signs</l-en></td><td><l-fr>Chaque signe dit si la présence de l’autre augmente (+), diminue (−) ou ne change pas (0) la survie et la reproduction.</l-fr><l-en>Each sign tells whether the presence of the other raises (+), lowers (−) or does not change (0) survival and reproduction.</l-en></td><td><l-fr>Garder un seul tableau pour toutes les interactions du cours.</l-fr><l-en>Keep one single table for every interaction of the course.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="tableau">
+  <h2><l-fr>Le tableau des interactions</l-fr><l-en>The table of interactions</l-en></h2>
+  <div class="fr"><div class="defile"><table class="compare"><thead><tr><th>Interaction</th><th>Espèce A</th><th>Espèce B</th><th>Exemple</th></tr></thead><tbody><tr><td>Mutualisme</td><td>+</td><td>+</td><td>bourdon et trèfle</td></tr><tr><td>Commensalisme</td><td>+</td><td>0</td><td>héron garde-bœufs et vache</td></tr><tr><td>Parasitisme</td><td>+</td><td>−</td><td>tique et orignal</td></tr><tr><td>Prédation</td><td>+</td><td>−</td><td>lynx et lièvre</td></tr><tr><td>Herbivorie</td><td>+</td><td>−</td><td>chevreuil et trille</td></tr><tr><td>Compétition</td><td>−</td><td>−</td><td>écureuil roux et écureuil gris</td></tr></tbody></table></div><p>Les trois premières sont des symbioses, parce que les deux espèces vivent en contact étroit.</p></div>
+  <div class="en"><div class="defile"><table class="compare"><thead><tr><th>Interaction</th><th>Species A</th><th>Species B</th><th>Example</th></tr></thead><tbody><tr><td>Mutualism</td><td>+</td><td>+</td><td>bumblebee and clover</td></tr><tr><td>Commensalism</td><td>+</td><td>0</td><td>cattle egret and cow</td></tr><tr><td>Parasitism</td><td>+</td><td>−</td><td>tick and moose</td></tr><tr><td>Predation</td><td>+</td><td>−</td><td>lynx and hare</td></tr><tr><td>Herbivory</td><td>+</td><td>−</td><td>deer and trillium</td></tr><tr><td>Competition</td><td>−</td><td>−</td><td>red squirrel and grey squirrel</td></tr></tbody></table></div><p>The first three are symbioses, because the two species live in close contact.</p></div>
+</section>
+<section class="notes" id="intestin">
+  <h2><l-fr>Et toi?</l-fr><l-en>And you?</l-en></h2>
+  <div class="fr"><p>Ton intestin abrite des milliers de milliards de bactéries. Beaucoup digèrent des fibres que tu ne peux pas digérer, et certaines fabriquent des vitamines. En échange, elles sont au chaud et bien nourries. C’est un mutualisme que tu transportes partout.</p></div>
+  <div class="en"><p>Your gut is home to trillions of bacteria. Many of them digest fibre that you cannot digest, and some make vitamins. In return, they are warm and well fed. It is a mutualism that you carry everywhere.</p></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Deux populations liées</l-fr><l-en>1. Two linked populations</l-en></a></li><li><a href="#ex2"><l-fr>2. Quelle symbiose?</l-fr><l-en>2. Which symbiosis?</l-en></a></li><li><a href="#ex3"><l-fr>3. À toi d’expliquer</l-fr><l-en>3. Your turn to explain</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Deux populations liées</l-fr><l-en>1. Two linked populations</l-en></h2>
+  <p><l-fr>Choisis l’effet de chaque espèce sur l’autre. Que deviennent les deux populations?</l-fr><l-en>Choose the effect of each species on the other. What happens to the two populations?</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Quelle symbiose?</l-fr><l-en>2. Which symbiosis?</l-en></h2>
+  <p><l-fr>Range chaque paire.</l-fr><l-en>Sort each pair.</l-en></p>
+  <div class="trier" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. À toi d’expliquer</l-fr><l-en>3. Your turn to explain</l-en></h2>
+  <div class="ecrit" data-exercice="2"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<section class="notes" id="monotrope">
+  <h2><l-fr>La plante qui triche</l-fr><l-en>The plant that cheats</l-en></h2>
+  <div class="fr"><p>Dans les forêts de l’Ontario, une plante toute blanche pousse à l’ombre : le monotrope. Il n’a pas de chlorophylle, donc pas de photosynthèse. Ses racines se branchent sur les champignons des arbres voisins, et il prend leur sucre sans rien rendre. Un parasite s’est glissé dans un mutualisme.</p></div>
+  <div class="en"><p>In Ontario’s forests, an all-white plant grows in the shade: the ghost pipe. It has no chlorophyll, so no photosynthesis. Its roots connect to the fungi of the neighbouring trees, and it takes their sugar without giving anything back. A parasite has slipped into a mutualism.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3123342">Waldie et coll., « Long-term effects of the cleaner fish on coral reef fish communities », PLoS ONE, 2011</a></li><li><a href="https://allaboutbirds.org/guide/brown-headed_cowbird">Cornell Lab of Ornithology, le vacher à tête brune (en anglais)</a></li><li><a href="https://experts.umn.edu/en/publications/the-influence-of-foraging-benefits-on-association-of-cattle-egret/">« The influence of foraging benefits on association of cattle egrets with cattle » (résumé en anglais)</a></li><li><a href="https://link.springer.com/doi/10.1007/s00227-008-0948-5">L’anémone absorbe les déchets du poisson-clown, Marine Biology, 2008 (résumé en anglais)</a></li><li><a href="https://www.inaturalist.org/photos/321543223"><l-fr>Photo de portioid (Radianthus magnifica, CC BY 4.0), détourée, iNaturalist</l-fr><l-en>Photo by portioid (Radianthus magnifica, CC BY 4.0), cut out, iNaturalist</l-en></a></li><li><a href="https://www.inaturalist.org/photos/318758527"><l-fr>Photo de portioid (Radianthus magnifica, CC BY 4.0), détourée, iNaturalist</l-fr><l-en>Photo by portioid (Radianthus magnifica, CC BY 4.0), cut out, iNaturalist</l-en></a></li><li><a href="https://www.inaturalist.org/photos/180819403"><l-fr>Photo de Norma Malinowski (Lynx canadensis, CC BY 4.0), détourée, iNaturalist</l-fr><l-en>Photo by Norma Malinowski (Lynx canadensis, CC BY 4.0), cut out, iNaturalist</l-en></a></li><li><a href="https://www.inaturalist.org/photos/655483882"><l-fr>Photo de Alexis Godin (Dermacentor albipictus, CC BY 4.0), iNaturalist</l-fr><l-en>Photo by Alexis Godin (Dermacentor albipictus, CC BY 4.0), iNaturalist</l-en></a></li><li><a href="https://www.inaturalist.org/"><l-fr>Autres photos, dans le domaine public (CC0), iNaturalist : Adam Jackson, Bruce Cook, Calinsdad, Carter Dorscht, Chris Spain, dbugs, Edwin Wilke, Erik Schiff, izzykracken, Jason Leduc, Jean-Paul Boerekamps, Kim Selbee, Kirill Levchenko, Mcski, Paulo Caseirito, sarahcalgary, shel kahn</l-fr><l-en>Other photos, public domain (CC0), iNaturalist: Adam Jackson, Bruce Cook, Calinsdad, Carter Dorscht, Chris Spain, dbugs, Edwin Wilke, Erik Schiff, izzykracken, Jason Leduc, Jean-Paul Boerekamps, Kim Selbee, Kirill Levchenko, Mcski, Paulo Caseirito, sarahcalgary, shel kahn</l-en></a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI4U : F1.1, F1.3, F2.3, F2.4</l-fr><l-en>SBI4U curriculum (codes of the French document): F1.1, F1.3, F2.3, F2.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="defenses.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Ne pas être mangé</l-fr><l-en>Not getting eaten</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biology, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sbi4u/symbiose.html" data-title="Vivre ensemble | SBI4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Biochimie cellulaire</a>
+<a data-to="index.html#C">Processus métaboliques</a>
+<a data-to="index.html#D">Homéostasie</a>
+<a data-to="index.html#E">Génétique moléculaire</a>
+<a data-to="index.html#F">Populations et écosystèmes</a>
+</nav>
+<a class="lang" data-to="../en/sbi4u/symbiose.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biologie, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+</template>
+</body>
+</html>
