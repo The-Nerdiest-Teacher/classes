@@ -33,11 +33,11 @@ Object.assign(OUTILS, {
     if (o.ha) { this.pic('halo', ...p(0, 2.85), 2.8 * z, al * o.ha * k1); this.pic('halo', ...p(0, -1.15), 3.2 * z, al * o.ha * k2); }
     if (k1 > .02) this.ligne(enroule(0, 2.85, .54, 5).slice(Math.floor((1 - k1) * 50)), a, .12 * z, al); if (o.vide) return; if (adn > .03 && adn < .97) this.ligne([p(0, 2.3), p(0, .2)], a, .10 * z, al); if (k2 > .02) this.ligne(enroule(0, -1.15, .62, 5).slice(0, 1 + Math.floor(k2 * 50)), a, .12 * z, al);
   },
-  /* a rod-shaped bacterium seen from the outside or open (o.ouvert), with its chromosome (o.adn) */
+  /* a rod-shaped bacterium seen from the outside or open (o.ouvert), with its chromosome (o.adn, o.dx = moved to the side, o.ech = narrower) */
   bacille(x, y, w, al = 1, o = {}) {
     if (al < .01) return; const c = o.c || '#4fae7a', h = w * (o.h || .46), rot = o.rot || 0; this.pic('ombre', x + .1, y - h * .35, w * 1.15, al * .35, rot, h / w * 1.2);
     this.tourne(x, y, rot, () => this.groupe(al, () => { this.plaque(x, y, w, h, sombre(c, .22), 1, h / 2); this.plaque(x - w * .006, y + h * .02, w * .975, h * .93, c, 1, h / 2); if (o.ouvert === false) { this.plaque(x, y + h * .22, w * .80, h * .20, clair(c, .45), .75, h / 2); return; } this.plaque(x, y, w * .90, h * .78, o.dedans || '#eefaf2', 1, h / 2);
-      if (o.adn) this.ligne(Array.from({ length: 121 }, (_, i) => { const a = i / 120 * 2 * Math.PI, r = 1 + .34 * Math.sin(a * 9) + .10 * Math.sin(a * 5 + 1); return [x + (o.dx || 0) + Math.cos(a) * w * .19 * r, y + Math.sin(a) * h * .23 * r]; }), typeof o.adn === 'string' ? o.adn : '#7c8cc4', .06, 1, { ferme: 1 }); }));
+      if (o.adn) this.ligne(Array.from({ length: 121 }, (_, i) => { const a = i / 120 * 2 * Math.PI, r = 1 + .34 * Math.sin(a * 9) + .10 * Math.sin(a * 5 + 1); return [x + (o.dx || 0) + Math.cos(a) * w * .19 * r * (o.ech || 1), y + Math.sin(a) * h * .23 * r]; }), typeof o.adn === 'string' ? o.adn : '#7c8cc4', .06, 1, { ferme: 1 }); }));
   },
   /* an X-shaped chromosome */
   chromosome(x, y, z = 1, al = 1, c = BRIN1, rot = 0) { if (al < .01) return; this.shade(x, y, .9 * z, al * .6); this.tourne(x, y, rot, () => { for (const s of [-1, 1]) this.tube(this.lisse([[x + s * .62 * z, y + 1.25 * z], [x + s * .44 * z, y + .55 * z], [x + s * .15 * z, y + .08 * z], [x + s * .42 * z, y - .6 * z], [x + s * .66 * z, y - 1.45 * z]], 8), .50 * z, c, al); this.ball(sombre(c, .25), x, y + .06 * z, .24 * z, al); }); },
@@ -86,4 +86,15 @@ Object.assign(OUTILS, {
     for (const u of e.pol || []) if (u > .12) { const a = X(L(-3.0, 6.0, u)); this.arnm(X(-1.6), y - 1.75 * z, a, y - .55 * z, al * (1 - seg(u, .93, 1)), { w: .20 * z, a: .14 * z }); }
     if (e.cap > .01) this.cap_(X(-5.75), y + .78 * z, 1.05 * z, al * e.cap, 1); if (e.rep != null) { const r = 1 - e.rep, q = e.bas ? .72 : 1, m = e.allo ?? 1; this.represseur(X(-1.0) - r * .4 * z, y + (.62 + r * (e.bas ? .85 : 1.4)) * z, .95 * z * L(1, q, r), al, seg(r, .2, .7) * m, seg(r, 0, .3) * m, r * .15); }
   },
+  /* insulin: two short chains held by two bridges. o.c = false: grey (pig: o.autre = the last ball of the long chain in another colour) */
+  insuline(x, y, z = 1, al = 1, rot = 0, o = {}) {
+    if (al < .01) return; this.tourne(x, y, rot, () => { const A = Array.from({ length: 6 }, (_, i) => [x + (i - 2.5) * .40 * z, y + (.36 + .10 * Math.sin(i * 1.5)) * z]), B = Array.from({ length: 9 }, (_, i) => [x + (i - 4) * .40 * z, y + (-.36 - .14 * Math.cos(i * .9)) * z]);
+      this.shade(x, y, .8 * z, al * .6); for (const [i, j] of [[1, 2], [4, 6]]) this.ligne([A[i], B[j]], '#e0b31c', .13 * z, al); for (const Q of [A, B]) this.ligne(Q, '#6d7688', .12 * z, al); A.forEach(q => this.ball(o.ca || '#d94f86', ...q, .22 * z, al)); B.forEach((q, i) => this.ball(i === 8 && o.autre ? o.autre : o.cb || '#3f78d8', ...q, .22 * z, al)); });
+  },
+  /* a small glass bottle with a rubber cap that stands on (x,y). n = how full */
+  flacon(x, y, w, h, al = 1, o = {}) { if (al < .01) return; const c = y + h * .74, p = (a, b) => [x + a * w, y + b * h]; this.pic('ombre', x + .06, y + .02, w * 1.7, al * .4, 0, .22); this.groupe(al, () => { this.plaque(x, y + h * .36, w, h * .72, '#eaf3fb', 1, w * .16); if (o.n > .01) this.plaque(x, y + h * .03 + h * .60 * o.n / 2, w * .90, h * .60 * o.n, o.c || '#cfe6fb', 1, w * .12); this.plaque(x, c + h * .03, w * .52, h * .10, '#dfe8f2', 1, w * .05); this.plaque(x, c + h * .14, w * .66, h * .16, o.cap || '#c8475f', 1, w * .08); this.plaque(x, c + h * .10, w * .66, h * .05, '#c9d2e0', 1, .02); this.cadreDe(x, y + h * .36, w, h * .72, .55, '#9fb0c8'); this.plaque(x - w * .36, y + h * .40, w * .07, h * .44, '#fff', .9, w * .03); if (o.nom) { this.plaque(x, y + h * .34, w * .92, h * .30, '#fff', 1, .06); this.big(o.nom, x, y + h * .34, o.size || h * .13, 1, { w: 700, note: false }); } }); },
+  /* a dish of jelly seen from above, r = radius */
+  petri(x, y, r, al = 1, c = '#f6e3b0') { if (al < .01) return; this.pic('ombre', x + .1, y - r * .12, r * 2.5, al * .5); this.groupe(al, () => { this.ball_([x, y], r, '#a9b8cc', 1); this.ball_([x, y], r * .965, '#e9f0f7', 1); this.ball_([x, y], r * .90, sombre(c, .12), 1); this.ball_([x, y + r * .012], r * .88, c, 1); this.ligne(Array.from({ length: 21 }, (_, i) => { const a = 2.0 + i * .045; return [x + r * .78 * Math.cos(a), y + r * .78 * Math.sin(a)]; }), '#fff', r * .035, .7); }); },
+  /* a pig that stands on the height y (needs forme_('porc')) */
+  porc(x, y, z = 1, s = 1, al = 1) { if (al < .01) return; this.pic('ombre', x, y + .03, 4.6 * z, al * .4, 0, .2); this.forme('porc', x, y + 1.28 * z, z, al, 0, 1, s); this.ball_([x + s * 1.62 * z, y + 1.66 * z], .085 * z, INK, al); for (const d of [-.05, .06]) this.ball_([x + s * (2.40 + d) * z, y + 1.42 * z], .035 * z, '#8c3f4b', al); },
 });
