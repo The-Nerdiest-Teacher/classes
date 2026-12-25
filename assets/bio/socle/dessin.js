@@ -280,7 +280,7 @@ function dessinateur(canvas) { const d = Object.create(OUTILS); return Object.as
 function toile(canvas, w, h, f, tel) {
   const d = dessinateur(canvas);
   d.peindre = () => { const r = canvas.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1); if (r.width < 20) return; if (canvas.width !== Math.round(r.width * k) || canvas.height !== Math.round(r.height * k)) { canvas.width = Math.round(r.width * k); canvas.height = Math.round(r.height * k); d.cache.clear(); } d.regle(r.width, r.height, k); d.g.clearRect(0, 0, r.width, r.height); d.cadre(...(d.v && tel ? tel : [w, h])); d.boites.length = 0; f(d); };
-  new ResizeObserver(d.peindre).observe(canvas); return d;
+  new ResizeObserver(d.peindre).observe(canvas); addEventListener('pret', d.peindre); return d;                   // 'pret': the pictures have arrived
 }
 let D;                                                                                       // the picture of the player, made by socle.js
 
