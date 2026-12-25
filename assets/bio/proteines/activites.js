@@ -11,7 +11,7 @@ const BUTS=[
 ['expliquer le rôle de l’ARNt et du ribosome','explain the role of tRNA and of the ribosome',[7,8,9,10]],
 ['prévoir l’effet d’une mutation sur la protéine','predict the effect of a mutation on the protein',['mut']],
 ['expliquer comment une cellule allume ou éteint un gène','explain how a cell turns a gene on or off',['ctrl']]];
-for(const[f,e,l]of BUTS){const q=el('li','',`<span>${deux(f,e)}</span>`),d=el('div','pas');for(const i of l){const k=el('button',i==='arn'||DESSINS[i]?'mot':'',i==='arn'?bi('avant l’étape 1','before step 1'):DESSINS[i]?bi(TAGS[i],EN.tags[i]):i);k.type='button';k.style.setProperty('--c',i==='arn'?'#d9d4e6':i<4?'#ffb79d':i<6?'#cbb5ff':i<11?'#ffd35c':'#a9e6c6');nommer(k,`Voir : ${FILMS.fr.SC[i].titre}`,`Watch: ${FILMS.en.SC[i].titre}`);k.onclick=()=>versEtape(i);d.append(k)}q.append(d);$('#listeButs').append(q)}
+for(const[f,e,l]of BUTS){const q=el('li','',`<span>${deux(f,e)}</span>`),d=el('div','pas');for(const i of l){const k=el('button',i==='arn'||DESSINS[i]?'mot':'',i==='arn'?bi('avant l’étape 1','before step 1'):DESSINS[i]?bi(TAGS[i],EN.tags[i]):i);k.type='button';k.style.setProperty('--c',i==='arn'?'#d9d4e6':i<4?'#ffb79d':i<6?'#cbb5ff':i<11?'#ffd35c':'#a9e6c6');{const n=i==='arn'?['Avant l’étape 1','Before step 1']:DESSINS[i]?[TAGS[i],EN.tags[i]]:[`Étape ${i}`,`Step ${i}`];nommer(k,`${n[0]} : ${FILMS.fr.SC[i].titre}`,`${n[1]}: ${FILMS.en.SC[i].titre}`)}k.onclick=()=>versEtape(i);d.append(k)}q.append(d);$('#listeButs').append(q)}
 
 /* ---- replication, transcription, translation side by side: [row, replication, transcription, translation], each in French and in English.
    On a phone the heads of the columns are hidden, and the small names (class qui) take their place ---- */

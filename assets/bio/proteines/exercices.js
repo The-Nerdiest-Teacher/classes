@@ -204,7 +204,7 @@ const MOTS=[
 ['épissage alternatif','alternative splicing','selon la cellule, des exons différents sont gardés : un gène donne plusieurs protéines','depending on the cell, different exons are kept: one gene gives several proteins','ctrl'],
 ['histone','histone','protéine autour de laquelle l’ADN s’enroule','a protein that DNA winds around','ctrl']];
 const motA=m=>bi(m[0],m[1]),motB=m=>bi(`<span lang="en">${m[1]}</span>`,`<span lang="fr">${m[0]}</span>`),sensMot=m=>deux(m[2],m[3]);
-for(const m of MOTS){const li=el('li','',`<b>${motA(m)}</b><i>${motB(m)}</i><span>${sensMot(m)}</span>`),k=el('button','',m[4]===0?bi('début','start'):m[4]==='arn'?bi('ARN','RNA'):DESSINS[m[4]]||(m[4]===FIN?bi('bilan','recap'):m[4]));k.type='button';nommer(k,`Voir : ${FILMS.fr.SC[m[4]].titre}`,`Watch: ${FILMS.en.SC[m[4]].titre}`);k.onclick=()=>versEtape(m[4]);li.append(k);$('#listeMots').append(li)}
+for(const m of MOTS){const li=el('li','',`<b>${motA(m)}</b><i>${motB(m)}</i><span>${sensMot(m)}</span>`),k=el('button','',m[4]===0?bi('début','start'):m[4]==='arn'?bi('ARN','RNA'):DESSINS[m[4]]||(m[4]===FIN?bi('bilan','recap'):m[4]));k.type='button';{const i=m[4],n=i===0?['Début','Start']:i==='arn'?['ARN','RNA']:i===FIN?['Bilan','Recap']:DESSINS[i]?['Voir','Watch']:[`Étape ${i}`,`Step ${i}`];nommer(k,`${n[0]} : ${FILMS.fr.SC[i].titre}`,`${n[1]}: ${FILMS.en.SC[i].titre}`)}k.onclick=()=>versEtape(m[4]);li.append(k);$('#listeMots').append(li)}
 
 /* the same words on cards: turn the card, say if you knew it. A word to see again comes back a little later */
 const CARTES=(()=>{let pile=[],sens=0,face=0,vus=0;const z=$('#cartes'),b=(fr,en,f,c)=>{const k=el('button',c||'',deux(fr,en));k.type='button';k.onclick=f;return k};

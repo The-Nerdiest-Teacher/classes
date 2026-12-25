@@ -15,7 +15,7 @@ const TAGS={1:['−1','ATP','moins',()=>ACC[0][0]],3:['−1','ATP','moins',()=>A
 /* a step chosen on the map, in the table or in the quiz: the space bar must then pause the lesson, not press the same button again */
 function choisir(id){aller(id,true);$('#lire').focus({preventScroll:true})}
 for(const[n,n2,c,l]of BLOCS){const b=el('div','bloc '+c);b.style.flex=l.length;b.append(el('h2','',bi(n,n2)));const d=el('div','stops');for(const i of l){const g=TAGS[i],k=el('button','',`<b${numero(i)?'':' class="air"'}>${numero(i)?i:'O<sub>2</sub>'}</b><i class="${g?g[2]:''}">${g?g[0]+(g[0]?'<span class="u"> '+g[1]+'</span>':g[1]):''}</i>`);k.type='button';
-  if(numero(i))nommer(k,`Étape ${i} : ${FILMS.fr.SC[i].titre}`,`Step ${i}: ${FILMS.en.SC[i].titre}`);else i==='nad'?nommer(k,'Après la glycolyse, avec de l’oxygène','After glycolysis, with oxygen'):nommer(k,'Après la glycolyse, sans oxygène','After glycolysis, without oxygen');k.onclick=()=>choisir(i);STOP[i]=k;d.append(k)}b.append(d);$('#carte').append(b);b.liste=l;b.k=c}
+  if(numero(i))nommer(k,`Étape ${i} : ${FILMS.fr.SC[i].titre}`,`Step ${i}: ${FILMS.en.SC[i].titre}`);else i==='nad'?nommer(k,'O2 : après la glycolyse, avec de l’oxygène','O2: after glycolysis, with oxygen'):nommer(k,'O2 barré : après la glycolyse, sans oxygène','O2 crossed out: after glycolysis, without oxygen');k.onclick=()=>choisir(i);STOP[i]=k;d.append(k)}b.append(d);$('#carte').append(b);b.liste=l;b.k=c}
 
 /* ---- pictures drawn here: a soft shadow and a glow ---- */
 function rond(n,f){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),q=g.createRadialGradient(128,128,0,128,128,128);f(q);g.fillStyle=q;g.fillRect(0,0,256,256);c.naturalWidth=c.naturalHeight=256;D.IMG[n]=c}

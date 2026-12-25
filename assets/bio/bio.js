@@ -88,5 +88,10 @@ document.addEventListener('click', e => {
 addEventListener('popstate', suivreAdresse);
 addEventListener('load', suivreAdresse);
 
+/* a table wider than the screen can be scrolled with the keyboard */
+const defiler = () => { for (const e of document.querySelectorAll('.bio .defile')) e.scrollWidth > e.clientWidth ? e.tabIndex = 0 : e.removeAttribute('tabindex'); };
+addEventListener('load', defiler);
+addEventListener('resize', defiler);
+
 const visible = e => { const r = e.getBoundingClientRect(); return r.bottom > 160 && r.top < innerHeight - 100; };
 const entier = e => { const r = e.getBoundingClientRect(); return r.top >= 40 && r.bottom <= innerHeight + 2; };
