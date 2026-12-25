@@ -77,7 +77,7 @@ const LECON = {
     ] }
   ],
   buts: [
-    ['expliquer la dissolution de l’émail avec Le Châtelier', 'explain how enamel dissolves with Le Châtelier', 2],
+    ['expliquer la dissolution de l’émail avec Le Chatelier', 'explain how enamel dissolves with Le Chatelier', 2],
     ['utiliser Q et K~ps~ pour les calculs rénaux et le baryum', 'use Q and K~sp~ for kidney stones and barium', 3],
     ['expliquer le rôle du tampon CO₂ / HCO₃⁻ dans le sang', 'explain the role of the CO₂ / HCO₃⁻ buffer in blood', 5],
     ['relier la pression au mal des caissons', 'connect pressure to decompression sickness', 7]
@@ -119,7 +119,7 @@ const LECON = {
       [['Quand tu respires trop vite, ton sang devient plus acide.', 'When you breathe too fast, your blood becomes more acidic.'], false, ['Le CO₂ part, H₃O⁺ diminue et le pH monte.', 'CO₂ leaves, H₃O⁺ decreases and the pH rises.']]] }
   ],
   quiz: [
-    { q: ['Pourquoi l’acide dissout-il l’émail?', 'Why does acid dissolve enamel?'], choix: [['il augmente K~ps~', 'it raises K~sp~'], ['il enlève des ions, et l’équilibre les remplace', 'it removes ions, and the equilibrium replaces them'], ['il réchauffe la dent', 'it warms the tooth']], bon: 1, oui: ['Oui. C’est le principe de Le Châtelier.', 'Yes. It is Le Châtelier’s principle.'], non: ['Il enlève des ions, et l’équilibre les remplace.', 'It removes ions, and the equilibrium replaces them.'], voir: 2 },
+    { q: ['Pourquoi l’acide dissout-il l’émail?', 'Why does acid dissolve enamel?'], choix: [['il augmente K~ps~', 'it raises K~sp~'], ['il enlève des ions, et l’équilibre les remplace', 'it removes ions, and the equilibrium replaces them'], ['il réchauffe la dent', 'it warms the tooth']], bon: 1, oui: ['Oui. C’est le principe de Le Chatelier.', 'Yes. It is Le Chatelier’s principle.'], non: ['Il enlève des ions, et l’équilibre les remplace.', 'It removes ions, and the equilibrium replaces them.'], voir: 2 },
     { q: ['Que fait le fluorure?', 'What does fluoride do?'], choix: [['il forme un émail moins soluble', 'it forms less soluble enamel'], ['il ajoute du calcium à la salive', 'it adds calcium to saliva'], ['il tue toutes les bactéries', 'it kills all the bacteria']], bon: 0, oui: ['Oui. Il prend la place de OH⁻ dans le solide.', 'Yes. It takes the place of OH⁻ in the solid.'], non: ['Il forme un émail moins soluble.', 'It forms less soluble enamel.'], voir: 2 },
     { q: ['Un calcul d’oxalate de calcium grossit. Que sais-tu?', 'A calcium oxalate stone is growing. What do you know?'], choix: [['Q < K~ps~', 'Q < K~sp~'], ['Q = K~ps~', 'Q = K~sp~'], ['Q > K~ps~', 'Q > K~sp~']], bon: 2, oui: ['Oui. L’urine contient trop d’ions.', 'Yes. The urine holds too many ions.'], non: ['Q > K~ps~ : l’urine contient trop d’ions.', 'Q > K~sp~: the urine holds too many ions.'], voir: 3 },
     { q: ['Pourquoi le sulfate de baryum ne rend-il pas malade?', 'Why does barium sulfate not make people ill?'], choix: [['presque aucun Ba²⁺ ne se dissout', 'almost no Ba²⁺ dissolves'], ['le sulfate détruit Ba²⁺', 'sulfate destroys Ba²⁺'], ['on en boit très peu', 'very little is drunk']], bon: 0, oui: ['Oui. Son K~ps~ est de 1,1 × 10⁻¹⁰.', 'Yes. Its K~sp~ is 1.1 × 10⁻¹⁰.'], non: ['Presque aucun Ba²⁺ ne se dissout.', 'Almost no Ba²⁺ dissolves.'], voir: 4 },
