@@ -50,7 +50,7 @@ const demos = {
       const c = `rgb(${v})`; swatch.style.background = c;
       const [r, g, b] = v.map(x => x / 255), hi = Math.max(r, g, b), lo = Math.min(r, g, b), d = hi - lo;
       const h = !d ? 0 : hi === r ? ((g - b) / d + 6) % 6 : hi === g ? (b - r) / d + 2 : (r - g) / d + 4;
-      code.textContent = `#${v.map(x => x.toString(16).padStart(2, "0")).join("")}   ${t("T", "H")} ${Math.round(h * 60)}°  S ${Math.round(hi ? d / hi * 100 : 0)} %  ${t("L", "B")} ${Math.round(hi * 100)} %`;
+      code.textContent = `#${v.map(x => x.toString(16).padStart(2, "0")).join("")}   ${"H"} ${Math.round(h * 60)}°  S ${Math.round(hi ? d / hi * 100 : 0)} %  ${"B"} ${Math.round(hi * 100)} %`;
     };
     [t("Rouge", "Red"), t("Vert", "Green"), t("Bleu", "Blue")].forEach((n, i) => slider(box, n, 0, 255, v[i], 1, x => { v[i] = x; show(); }));
     show();
@@ -132,17 +132,17 @@ const demos = {
       c.globalCompositeOperation = "source-over"; c.globalAlpha = 1; c.drawImage(img, 0, 0, 720, 480); c.globalCompositeOperation = mode; c.globalAlpha = op / 100;
       const g = c.createRadialGradient(330, 215, 5, 330, 215, 250); g.addColorStop(0, "#fff3c4"); g.addColorStop(.25, "#f0a83a"); g.addColorStop(.7, "#5a2408"); g.addColorStop(1, "#000"); c.fillStyle = g; c.fillRect(0, 0, 720, 480);
     };
-    choices(box, [["Normal", "source-over"], [t("Produit", "Multiply"), "multiply"], [t("Superposition", "Screen"), "screen"], [t("Incrustation", "Overlay"), "overlay"], [t("Couleur", "Color"), "color"], [t("Différence", "Difference"), "difference"]], x => { mode = x; show(); });
+    choices(box, [["Normal", "source-over"], ["Multiply", "multiply"], ["Screen", "screen"], ["Overlay", "overlay"], ["Color", "color"], ["Difference", "difference"]], x => { mode = x; show(); });
     slider(box, t("Opacité", "Opacity"), 0, 100, 100, 1, x => { op = x; show(); }, x => x + " %"); show();
   },
 
   type(box) {
     const p = el("p", { className: "specimen", contentEditable: "plaintext-only", spellcheck: false, textContent: t("Retour vers\nle passé", "Back to\nthe past") }); p.setAttribute("aria-label", t("Texte à modifier", "Text to edit")); box.append(p);
     const s = { size: 64, track: 0, lead: 110, w: 800 }, show = () => { p.style.fontSize = `clamp(20px, ${s.size / 7.2}cqw, ${s.size}px)`; p.style.letterSpacing = s.track / 1000 + "em"; p.style.lineHeight = s.lead / 100; p.style.fontWeight = s.w; };
-    slider(box, t("Corps", "Size"), 24, 110, 64, 1, x => { s.size = x; show(); });
-    slider(box, t("Approche", "Tracking"), -120, 400, 0, 5, x => { s.track = x; show(); });
-    slider(box, t("Interligne", "Leading"), 70, 200, 110, 1, x => { s.lead = x; show(); }, x => x + " %");
-    slider(box, t("Graisse", "Weight"), 100, 900, 800, 10, x => { s.w = x; show(); }); show();
+    slider(box, t("Size (corps)", "Size"), 24, 110, 64, 1, x => { s.size = x; show(); });
+    slider(box, t("Tracking (approche)", "Tracking"), -120, 400, 0, 5, x => { s.track = x; show(); });
+    slider(box, t("Leading (interligne)", "Leading"), 70, 200, 110, 1, x => { s.lead = x; show(); }, x => x + " %");
+    slider(box, t("Weight (graisse)", "Weight"), 100, 900, 800, 10, x => { s.w = x; show(); }); show();
   },
 
   fps(box) {
@@ -172,7 +172,7 @@ const demos = {
     q.addEventListener("pointerdown", e => { const [x, y] = where(e); grab = [0, 2].find(i => Math.hypot((x - h[i]) * W, (y - h[i + 1]) * H) < 34) ?? -1; if (grab >= 0) { q.setPointerCapture(e.pointerId); e.preventDefault(); } });
     q.addEventListener("pointermove", e => { if (grab < 0) return; const [x, y] = where(e); h[grab] = Math.min(1, Math.max(0, x)); h[grab + 1] = Math.min(1.15, Math.max(-.15, y)); });
     for (const n of ["pointerup", "pointercancel"]) q.addEventListener(n, () => { grab = -1; }); q.addEventListener("touchstart", e => { if (grab >= 0) e.preventDefault(); }, { passive: false });
-    choices(box, [[t("Linéaire", "Linear"), [1 / 3, 1 / 3, 2 / 3, 2 / 3]], [t("Lissage de vitesse", "Easy Ease"), [.33, 0, .67, 1]], [t("Départ lent", "Ease Out"), [.42, 0, .9, .9]], [t("Arrivée lente", "Ease In"), [.1, .1, .58, 1]], [t("Très marqué", "Strong"), [.85, 0, .15, 1]]], x => { h = [...x]; });
+    choices(box, [["Linear", [1 / 3, 1 / 3, 2 / 3, 2 / 3]], ["Easy Ease", [.33, 0, .67, 1]], ["Ease Out", [.42, 0, .9, .9]], ["Ease In", [.1, .1, .58, 1]], [t("Très marqué", "Strong"), [.85, 0, .15, 1]]], x => { h = [...x]; });
   },
 
   trim(box) {
@@ -180,7 +180,7 @@ const demos = {
     const len = 170 + 150 + 190 + 100 + 170 + 120 + 130, mk = (w, c) => { const p = document.createElementNS(NS, "path"); p.setAttribute("d", D); p.setAttribute("fill", "none"); p.setAttribute("stroke-width", w); p.style.stroke = c; s.append(p); return p; };
     mk(2, "var(--line)"); const a = mk(14, "#0b6f9c"), b = mk(5, "#a9ecff"), v = { s: 0, e: 40, o: 0 }; box.append(s);
     const show = () => { const n = Math.max(0, v.e - v.s) / 100 * len, off = (v.s + v.o / 3.6) / 100 * len; for (const p of [a, b]) { p.setAttribute("stroke-dasharray", n >= len - .5 ? "none" : `${n} ${len - n}`); p.setAttribute("stroke-dashoffset", -off); p.style.display = n ? "" : "none"; } };
-    slider(box, t("Début", "Start"), 0, 100, 0, 1, x => { v.s = x; show(); }, x => x + " %"); slider(box, t("Fin", "End"), 0, 100, 40, 1, x => { v.e = x; show(); }, x => x + " %"); slider(box, t("Décalage", "Offset"), 0, 360, 0, 1, x => { v.o = x; show(); }, x => x + "°"); show();
+    slider(box, "Start", 0, 100, 0, 1, x => { v.s = x; show(); }, x => x + " %"); slider(box, "End", 0, 100, 40, 1, x => { v.e = x; show(); }, x => x + " %"); slider(box, "Offset", 0, 360, 0, 1, x => { v.o = x; show(); }, x => x + "°"); show();
   },
 
   async parallax(box) {
