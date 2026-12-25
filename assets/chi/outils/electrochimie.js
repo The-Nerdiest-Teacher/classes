@@ -40,6 +40,12 @@ const El = {
     if (o.haut !== false) { g.fillStyle = o.ch || clair(c, .30); g.beginPath(); g.ellipse(X, D.Y(y + h / 2), a, e * D.u, 0, 0, 7); g.fill(); g.globalAlpha = al * .5; g.strokeStyle = sombre(c, .4); g.lineWidth = Math.max(.6, .02 * D.u); g.stroke(); } g.globalAlpha = 1;
   },
 
+  /* a plate dipped in a beaker: El.bain(x, y, h, { m: 'Zn', c0: colour before, c1: colour after, k: 0 to 1 how far the reaction has gone, cd: colour of the deposit, e: 0 to 1 the plate goes down, w }). (x, y) = foot of the beaker. o.nom = letters on the plate, o.gaz = 0 to 1 bubbles, with t */
+  bain(x, y, h, o = {}) {
+    const al = o.al ?? 1, k = o.k || 0, e = o.e ?? 1, w = o.w || h * .24, Y = y + .12 * h + (1 - e) * h * .75, H = h * 1.12, Q = { al, niveau: e < 1 ? 0 : .60, ronge: (o.ronge ?? .5) * k, depot: o.cd ? k : 0, cd: o.cd, grains: o.grains || 90, nom: o.nom ?? o.m, nomY: .84 }; if (al < .01) return; this.plaque(o.m, x, Y, w, H, Q);
+    return Ch.verre('becher', x, y, h, { al, niveau: .70, couleur: melange(o.c0, o.c1 || o.c0, k), opaque: o.op ?? .55, larg: 1.05, dans: (P, r) => { this.plaque(o.m, x, Y, w, H, { ...Q, al: al * .62, nom: '' }); if (o.gaz) for (let i = 0; i < 34; i++) { const f = mod((o.t || 0) * (.25 + .5 * o.gaz) + hasard(i + 3), 1), a = i % 2 ? 1 : -1; if (hasard(i + 50) > .25 + .9 * o.gaz) continue; Ch.bulle(x + a * (w / 2 + .06 + .22 * hasard(i) * (h / 4) + .05 * Math.sin(f * 9 + i)), L(Y + .1 + .5 * H * hasard(i + 9), y + h * .70, f), (.05 + .055 * hasard(i + 2)) * h / 4.6, al * bump(f, -.02, 1.02)); } o.dans && o.dans(P, r); } });
+  },
+
   /* ================= wires and electrons ================= */
   /* a broken line with round corners */
   coude(P, r = .5) { const o = [P[0]]; for (let i = 1; i < P.length - 1; i++) { const [a, b, c] = [P[i - 1], P[i], P[i + 1]], d1 = Math.hypot(b[0] - a[0], b[1] - a[1]), d2 = Math.hypot(c[0] - b[0], c[1] - b[1]), k = Math.min(r, d1 / 2, d2 / 2), p = mix(b, a, k / (d1 || 1)), q = mix(b, c, k / (d2 || 1)); for (let j = 0; j <= 6; j++) { const u = j / 6; o.push([0, 1].map(n => (1 - u) ** 2 * p[n] + 2 * u * (1 - u) * b[n] + u * u * q[n])); } } o.push(P[P.length - 1]); return o; },
