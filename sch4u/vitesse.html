@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesurer une vitesse de réaction | SCH4U</title>
+<meta name="description" content="Un gaz pousse un piston, un chronomètre tourne, et une courbe apparaît. Sa pente dit à quelle vitesse va la réaction.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<meta property="og:title" content="Mesurer une vitesse de réaction | SCH4U">
+<meta property="og:description" content="Un gaz pousse un piston, un chronomètre tourne, et une courbe apparaît. Sa pente dit à quelle vitesse va la réaction.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sch4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/chi/vitesse/lecon.js" defer></script>
+<script src="../assets/chi/vitesse/voix.js" defer></script>
+<script src="../assets/chi/outils/molecules.js" defer></script>
+<script src="../assets/chi/outils/chimie.js" defer></script>
+<script src="../assets/chi/outils/thermo.js" defer></script>
+<script src="../assets/chi/vitesse/film.js" defer></script>
+<script src="../assets/chi/vitesse/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sch4u" data-lesson="vitesse" data-media="../chi/vitesse/" data-world="chimieD">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Organique</a>
+<a href="index.html#C">Structures</a>
+<a href="index.html#D">Énergie et vitesse</a>
+<a href="index.html#E">Équilibre</a>
+<a href="index.html#F">Électrochimie</a>
+</nav>
+<a class="lang" href="../en/sch4u/vitesse.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Cinétique chimique et thermochimie</l-fr><l-en>Energy changes and rates of reaction</l-en></a></p>
+<h1><l-fr>Mesurer une vitesse de réaction</l-fr><l-en>Measuring a reaction rate</l-en></h1>
+<p class="intro"><l-fr>Un gaz pousse un piston, un chronomètre tourne, et une courbe apparaît. Sa pente dit à quelle vitesse va la réaction.</l-fr><l-en>A gas pushes a piston, a stopwatch runs, and a curve appears. Its slope tells how fast the reaction goes.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Mesurer une vitesse de réaction" data-en="Animated lesson: Measuring a reaction rate">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Mesurer une vitesse de réaction</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Mesurer une vitesse de réaction"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#methode"><l-fr>Quelle méthode choisir?</l-fr><l-en>Which method to choose?</l-en></a></li><li><a href="#tracer"><l-fr>Tracer une tangente à la main</l-fr><l-en>Drawing a tangent by hand</l-en></a></li><li><a href="#plan"><l-fr>Préparer une expérience qui se compare</l-fr><l-en>Planning a fair experiment</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>choisir une quantité à suivre selon la réaction</l-fr><l-en>choose a quantity to follow for a given reaction</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>tracer une courbe à partir de mesures et l’interpréter</l-fr><l-en>draw a curve from measurements and interpret it</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>calculer une vitesse moyenne avec son unité</l-fr><l-en>calculate an average rate with its unit</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>trouver une vitesse instantanée avec une tangente</l-fr><l-en>find an instantaneous rate with a tangent</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>calculer la vitesse à partir d’un réactif</l-fr><l-en>calculate the rate from a reactant</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>passer de la vitesse d’une substance à celle d’une autre</l-fr><l-en>go from the rate of one substance to that of another</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>comparer deux courbes : pente et hauteur finale</l-fr><l-en>compare two curves: slope and final height</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Que peut-on mesurer?</l-fr><l-en>What can we measure?</l-en></td><td><l-fr>On choisit une quantité qui change et qu’on peut lire sans arrêter la réaction.</l-fr><l-en>We choose a quantity that changes and that can be read without stopping the reaction.</l-en></td><td><l-fr>Le pH et la conductivité servent aussi, quand des ions apparaissent ou disparaissent.</l-fr><l-en>pH and conductivity are used too, when ions appear or disappear.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Le volume, seconde après seconde</l-fr><l-en>The volume, second by second</l-en></td><td>Mg + 2 HCl → MgCl<sub>2</sub> + H<sub>2</sub></td><td><l-fr>La courbe devient plate quand il n’y a plus de magnésium.</l-fr><l-en>The curve becomes flat when no magnesium is left.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffe08a">3</button></td><td><l-fr>La vitesse moyenne</l-fr><l-en>The average rate</l-en></td><td><l-fr>Vitesse moyenne = ΔV ÷ Δt</l-fr><l-en>Average rate = ΔV ÷ Δt</l-en></td><td><l-fr>De 20 s à 40 s : 10 mL ÷ 20 s = 0,50 mL/s</l-fr><l-en>From 20 s to 40 s: 10 mL ÷ 20 s = 0.50 mL/s</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe08a">4</button></td><td><l-fr>La vitesse à un instant précis</l-fr><l-en>The rate at one precise instant</l-en></td><td><l-fr>La pente de la tangente se calcule avec deux points éloignés sur la droite.</l-fr><l-en>The slope of the tangent is calculated with two points far apart on the line.</l-en></td><td><l-fr>Au départ : 1,4 mL/s. À 20 s : 0,69 mL/s.</l-fr><l-en>At the start: 1.4 mL/s. At 20 s: 0.69 mL/s.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe08a">5</button></td><td><l-fr>Suivre un réactif</l-fr><l-en>Following a reactant</l-en></td><td><l-fr>Pour un produit : Δ[produit] ÷ Δt</l-fr><l-en>For a product: Δ[product] ÷ Δt</l-en></td><td><l-fr>Pour un réactif : −Δ[réactif] ÷ Δt</l-fr><l-en>For a reactant: −Δ[reactant] ÷ Δt</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffe08a">6</button></td><td><l-fr>Des vitesses liées par l’équation</l-fr><l-en>Rates linked by the equation</l-en></td><td>2 NH<sub>3</sub> → N<sub>2</sub> + 3 H<sub>2</sub></td><td><l-fr>Ce nombre commun est la vitesse de la réaction.</l-fr><l-en>This common number is the rate of the reaction.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#bff0d3">7</button></td><td><l-fr>Comparer deux expériences</l-fr><l-en>Comparing two experiments</l-en></td><td><l-fr>La pente du départ montre la vitesse.</l-fr><l-en>The slope at the start shows the rate.</l-en></td><td><l-fr>La hauteur de la fin montre la quantité du réactif limitant.</l-fr><l-en>The height at the end shows the amount of the limiting reactant.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Quelle méthode choisir?</l-fr><l-en>Which method to choose?</l-en></h2>
+  <div class="fr"><ul><li><b>Le volume de gaz</b> convient à tous les gaz peu solubles dans l’eau, comme H<sub>2</sub> et O<sub>2</sub>.</li><li><b>La masse</b> convient aux gaz lourds, comme CO<sub>2</sub>. Pour 40 mL de H<sub>2</sub>, la masse ne baisse que de 0,003 g : la balance ne le verrait pas.</li><li><b>La couleur</b> convient quand un réactif ou un produit est coloré. Un capteur mesure la lumière qui traverse.</li><li><b>Le pH ou la conductivité</b> conviennent quand des ions apparaissent ou disparaissent.</li></ul></div>
+  <div class="en"><ul><li><b>The volume of gas</b> suits any gas that hardly dissolves in water, such as H<sub>2</sub> and O<sub>2</sub>.</li><li><b>The mass</b> suits heavy gases, such as CO<sub>2</sub>. For 40 mL of H<sub>2</sub>, the mass drops by only 0.003 g: the balance would not see it.</li><li><b>The colour</b> suits a reaction with a coloured reactant or product. A sensor measures the light that goes through.</li><li><b>pH or conductivity</b> suit reactions where ions appear or disappear.</li></ul></div>
+</section>
+<section class="notes" id="tracer">
+  <h2><l-fr>Tracer une tangente à la main</l-fr><l-en>Drawing a tangent by hand</l-en></h2>
+  <div class="fr"><ol><li>Marque le point de la courbe où tu veux la vitesse.</li><li>Pose la règle sur ce point. Tourne-la jusqu’à ce que la courbe s’écarte autant de chaque côté.</li><li>Trace une longue droite.</li><li>Choisis deux points éloignés <b>sur la droite</b>, pas sur la courbe.</li><li>Divise la différence des hauteurs par la différence des temps. Écris l’unité.</li></ol></div>
+  <div class="en"><ol><li>Mark the point of the curve where you want the rate.</li><li>Place the ruler on this point. Turn it until the curve moves away equally on each side.</li><li>Draw a long line.</li><li>Choose two points far apart <b>on the line</b>, not on the curve.</li><li>Divide the difference in height by the difference in time. Write the unit.</li></ol></div>
+</section>
+<section class="notes" id="plan">
+  <h2><l-fr>Préparer une expérience qui se compare</l-fr><l-en>Planning a fair experiment</l-en></h2>
+  <div class="fr"><p>Change <b>une seule</b> chose à la fois. Pour étudier la concentration de l’acide, garde le même volume d’acide, la même longueur de ruban et la même température.</p><p>Attention à ce qui fausse les mesures :</p><ul><li>un bouchon posé trop tard : du gaz se perd;</li><li>un ruban terni : il faut le frotter au papier sablé;</li><li>l’acide qui se réchauffe de quelques degrés pendant la réaction;</li><li>un piston qui colle.</li></ul><p>Le dihydrogène s’enflamme facilement : aucune flamme près du montage, et des lunettes de protection.</p></div>
+  <div class="en"><p>Change only <b>one</b> thing at a time. To study the concentration of the acid, keep the same volume of acid, the same length of ribbon and the same temperature.</p><p>Watch for what spoils the measurements:</p><ul><li>a stopper put in too late: some gas is lost;</li><li>a dull ribbon: it must be rubbed with sandpaper;</li><li>the acid warming by a few degrees during the reaction;</li><li>a piston that sticks.</li></ul><p>Hydrogen catches fire easily: no flame near the setup, and safety glasses on.</p></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Mène l’expérience</l-fr><l-en>1. Run the experiment</l-en></a></li><li><a href="#ex2"><l-fr>2. De la moyenne à la tangente</l-fr><l-en>2. From average to tangent</l-en></a></li><li><a href="#ex3"><l-fr>3. Le montage</l-fr><l-en>3. The setup</l-en></a></li><li><a href="#ex4"><l-fr>4. Quelques calculs</l-fr><l-en>4. Some calculations</l-en></a></li><li><a href="#ex5"><l-fr>5. Que faut-il suivre?</l-fr><l-en>5. What should be followed?</l-en></a></li><li><a href="#ex6"><l-fr>6. Le vocabulaire</l-fr><l-en>6. Vocabulary</l-en></a></li><li><a href="#ex7"><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></a></li><li><a href="#ex8"><l-fr>8. Explique avec tes mots</l-fr><l-en>8. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Mène l’expérience</l-fr><l-en>1. Run the experiment</l-en></h2>
+  <p><l-fr>Règle les conditions, lance la réaction, puis change une seule chose et recommence. Les courbes restent pour comparer.</l-fr><l-en>Set the conditions, start the reaction, then change one thing and start again. The curves stay so you can compare.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. De la moyenne à la tangente</l-fr><l-en>2. From average to tangent</l-en></h2>
+  <p><l-fr>Choisis un instant, puis réduis l’écart entre les deux points. À zéro, la droite devient la tangente.</l-fr><l-en>Choose an instant, then reduce the gap between the two points. At zero, the line becomes the tangent.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Le montage</l-fr><l-en>3. The setup</l-en></h2>
+  <p><l-fr>Choisis le nom du numéro allumé.</l-fr><l-en>Choose the name of the lit number.</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Quelques calculs</l-fr><l-en>4. Some calculations</l-en></h2>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Que faut-il suivre?</l-fr><l-en>5. What should be followed?</l-en></h2>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Le vocabulaire</l-fr><l-en>6. Vocabulary</l-en></h2>
+  <div class="cartes" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Explique avec tes mots</l-fr><l-en>8. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="7"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#femto"><l-fr>Filmer une liaison qui casse</l-fr><l-en>Filming a bond as it breaks</l-en></a></li><li><a href="#eau"><l-fr>Sans seringue à gaz</l-fr><l-en>Without a gas syringe</l-en></a></li></ul>
+
+<section class="notes" id="femto">
+  <h2><l-fr>Filmer une liaison qui casse</l-fr><l-en>Filming a bond as it breaks</l-en></h2>
+  <div class="fr"><p>Certaines réactions sont finies avant qu’aucun chronomètre ne démarre. Ahmed Zewail a utilisé deux éclairs de laser : le premier lance la réaction, le second, un peu plus tard, regarde où en sont les atomes. En changeant l’écart entre les deux éclairs, on obtient une sorte de film. La molécule ICN met ainsi environ 200 femtosecondes à se séparer en I et CN. Une femtoseconde est à une seconde ce qu’une seconde est à 32 millions d’années. Ce travail lui a valu le prix Nobel de chimie en 1999.</p></div>
+  <div class="en"><p>Some reactions are over before any stopwatch can start. Ahmed Zewail used two laser flashes: the first starts the reaction, the second, a little later, looks at where the atoms are. By changing the gap between the two flashes, we get a kind of film. The ICN molecule takes about 200 femtoseconds to split into I and CN. A femtosecond is to a second what a second is to 32 million years. This work earned Zewail the Nobel Prize in Chemistry in 1999.</p></div>
+</section>
+<section class="notes" id="eau">
+  <h2><l-fr>Sans seringue à gaz</l-fr><l-en>Without a gas syringe</l-en></h2>
+  <div class="fr"><p>Une seringue à gaz coûte cher. La Royal Society of Chemistry propose un montage plus simple : un tube mène le gaz sous une éprouvette graduée pleine d’eau et retournée dans un bac. Le gaz chasse l’eau, et on lit son volume. Avec 3 cm de magnésium et 50 mL d’acide à 1 mol/L, on recueille environ 40 mL de dihydrogène.</p></div>
+  <div class="en"><p>A gas syringe is expensive. The Royal Society of Chemistry suggests a simpler setup: a tube leads the gas under a graduated cylinder full of water, turned upside down in a basin. The gas pushes the water out, and its volume is read. With 3 cm of magnesium and 50 mL of 1 mol/L acid, about 40 mL of hydrogen is collected.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/chemistry-2e/pages/12-1-chemical-reaction-rates">OpenStax, Chemistry 2<sup>e</sup>, 12.1 Chemical Reaction Rates</a></li><li><a href="https://edu.rsc.org/experiments/the-rate-of-reaction-of-magnesium-with-hydrochloric-acid/1916.article">Royal Society of Chemistry, The rate of reaction of magnesium with hydrochloric acid</a></li><li><a href="https://www.nobelprize.org/prizes/chemistry/1999/press-release/">Prix Nobel de chimie 1999</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH4U : D2.7, D1.6</l-fr><l-en>SCH4U curriculum (codes of the French document): D2.7, D1.6</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="mecanisme.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les mécanismes de réaction</l-fr><l-en>Reaction mechanisms</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chimie, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sch4u/vitesse.html" data-title="Measuring a reaction rate | SCH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Organic</a>
+<a data-to="index.html#C">Structure</a>
+<a data-to="index.html#D">Energy and rates</a>
+<a data-to="index.html#E">Equilibrium</a>
+<a data-to="index.html#F">Electrochemistry</a>
+</nav>
+<a class="lang" data-to="../../sch4u/vitesse.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chemistry, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+</template>
+</body>
+</html>

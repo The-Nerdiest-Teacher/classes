@@ -1,0 +1,21 @@
+const ACTIVITES = {
+  /* the gas syringe: three conditions, the curves stay to be compared */
+  mesure(root) {
+    const S = Th.labo(root), _ = (a, b) => LG === 'en' ? b : a, C = ['#1f6fc4', '#c2420e', '#12884f', '#7a4fd6'], M = VIT_, nb = (x, d = 1) => Ch.nombre(x, d); let c = 1, l = 3, T = 20, s = 0, marche = false, E = [], fini = false;
+    const max = () => 40 * l / 3, demi = () => 20 / c / 2 ** ((T - 20) / 10), nom = e => `${nb(e.c, 1)} mol/L, ${nb(e.l, 1)} cm, ${e.T} °C`;
+    const pret = () => { marche = false; s = 0; fini = false; S.dit('Lance la réaction.', 'Start the reaction.'); };
+    const a = Ch.anime(S.c, 18, 7.6, (d, t, dt) => { if (marche && dt) { s = Math.min(120, s + dt * 9); if (s >= 120) { marche = false; fini = true; const e = E[E.length - 1], v1 = M.V(20, e.m, e.d) / 20; S.dit(`Volume final : ${nb(M.V(120, e.m, e.d), 0)} mL. Vitesse moyenne de 0 à 20 s : ${nb(v1, 2)} mL/s.`, `Final volume: ${nb(M.V(120, e.m, e.d), 0)} mL. Average rate from 0 to 20 s: ${nb(v1, 2)} mL/s.`); } }
+      const v = d.v, e = E[E.length - 1], on = s > 0 && e, vol = on ? M.V(s, e.m, e.d) : 0, mg = (on ? 1 - vol / e.m : 1) * (on ? e.l : l) / 3; M.montage(v ? -3.7 : -7.4, v ? .75 : -3.2, v ? 2.6 : 3.4, vol, t, 1, { l: v ? 3.3 : 3.6, mg, act: on ? cl(mg * 40 / e.d * .5) : 0 }); Th.chrono(v ? 3.8 : -3.0, v ? 1.9 : -1.6, v ? .85 : 1.05, s, 1, { texte: 0 }); D.big(Math.floor(s) + '\u00a0s', v ? 2.0 : -3.0, v ? 1.9 : -3.1, .56, 1, { w: 750 });
+      const g = v ? M.graphe(.5, -2.35, 7.6, 3.4, .40) : M.graphe(4.8, .3, 7.0, 5.0, .42); g.axes(1); E.forEach((q, i) => { const actif = i === E.length - 1, f = actif && !fini ? s : 120; if (f > 0) g.trace(u => M.V(u, q.m, q.d), C[q.n % 4], f, actif ? 1 : .55, { w: actif ? .15 : .10 }); }); 
+    }, [10, 11]);
+    Ch.curseur(S.z, ['Concentration de l’acide', 'Acid concentration'], .5, 2, .5, 1, x => nb(x, 1) + ' mol/L', x => { c = x; pret(); }); Ch.curseur(S.z, ['Longueur du ruban', 'Length of the ribbon'], 1.5, 3, .5, 3, x => nb(x, 1) + ' cm', x => { l = x; pret(); }); Ch.curseur(S.z, ['Température', 'Temperature'], 10, 40, 10, 20, x => x + ' °C', x => { T = x; pret(); });
+    S.bouton('Lancer', 'Start', () => { if (marche) return; E.push({ c, l, T, m: max(), d: demi(), n: E.length ? E[E.length - 1].n + 1 : 0 }); if (E.length > 4) E.shift(); s = .01; fini = false; marche = true; S.dit('Regarde la pente au départ et la hauteur à la fin.', 'Watch the slope at the start and the height at the end.'); }); S.bouton('Effacer les courbes', 'Clear the curves', () => { E = []; pret(); }); pret();
+  },
+  /* secant, then tangent */
+  pente(root) {
+    const S = Th.labo(root), _ = (a, b) => LG === 'en' ? b : a, M = VIT_, V = M.V, nb = (x, d = 2) => Ch.nombre(x, d); let a = 20, e = 40; const pt = () => e ? (V(a + e) - V(a)) / e : M.pente(a);
+    const dire = () => { const p = pt(), dv = V(a + e) - V(a); e ? S.dit(`De ${a} s à ${a + e} s, le volume augmente de ${nb(dv, 1)} mL. Vitesse moyenne : ${nb(dv, 1)} ÷ ${e} = ${nb(p)} mL/s.`, `From ${a} s to ${a + e} s, the volume goes up by ${nb(dv, 1)} mL. Average rate: ${nb(dv, 1)} ÷ ${e} = ${nb(p)} mL/s.`) : a ? S.dit(`La droite touche la courbe en un seul point. Vitesse instantanée à ${a} s : ${nb(p)} mL/s.`, `The line touches the curve at a single point. Instantaneous rate at ${a} s: ${nb(p)} mL/s.`) : S.dit(`C’est la tangente au départ. Vitesse initiale : ${nb(p)} mL/s.`, `This is the tangent at the start. Initial rate: ${nb(p)} mL/s.`); };
+    const A = Ch.anime(S.c, 18, 7.6, d => { const v = d.v, g = v ? M.graphe(.5, .3, 7.6, 8.4, .42) : M.graphe(.4, .3, 14.6, 5.0, .44), p = pt(), c = e ? '#1f6fc4' : '#c2420e'; g.axes(1); g.trace(V, '#9fb4d6', 120, 1, { w: .14 }); if (e) M.marche(g, a, a + e, 1, c, v ? .42 : .48, [e + ' s', nb(V(a + e) - V(a), 1) + ' mL']); M.droite(g, a, V(a), p, 0, 120, 1, c, .13); D.ball_(g.P(a, V(a)), .20, INK, 1); if (e) D.ball_(g.P(a + e, V(a + e)), .20, c, 1); }, [10, 11]);
+    Ch.curseur(S.z, ['Instant', 'Instant'], 0, 60, 10, 20, x => x + ' s', x => { a = x; dire(); A && A.peindre(); }); Ch.curseur(S.z, ['Écart entre les points', 'Gap between the points'], 0, 40, 5, 40, x => x + ' s', x => { e = x; dire(); A && A.peindre(); }); dire();
+  }
+};
