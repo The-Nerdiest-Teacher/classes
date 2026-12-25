@@ -43,16 +43,18 @@ function fleche(x0, y0, x1, y1, o = {}) { const al = o.al ?? 1, k = o.k ?? 1; if
 /* ---- pictures kept ready: drawn once for each size ---- */
 const calque = (cle, w, h, f) => { const k = D.k, W = Math.max(2, Math.round(w * k)), H = Math.max(2, Math.round(h * k)), n = `${cle}|${W}|${H}`; let c = D.cache.get(n); if (!c) { c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.scale(k, k); f(g, w, h); D.cache.set(n, c); } return c; };
 
-/* ---- an animal: x = middle, y = where its feet are, w = width. o: al, flip, rot, saut (height), ombre (0 to 1), h (0 to 1: only the top part) ---- */
+/* ---- an animal: x = middle, y = where its feet are, w = width. o: al, flip, rot, saut (height), ombre (0 to 1), hm (greatest height) ---- */
 const forme = n => { const i = IMG[n]; return i && i.naturalWidth ? i.naturalHeight / i.naturalWidth : .8; };
 function bete(n, x, y, w, o = {}) {
-  const al = o.al ?? 1; if (al < .02 || w < .02) return; const s = D.spr(n, w * D.u); if (!s) return;
+  const al = o.al ?? 1; if (o.hm) w = Math.min(w, o.hm / forme(n)); if (al < .02 || w < .02) return; const s = D.spr(n, w * D.u); if (!s) return;
   const g = D.g, W = w * D.u, H = W * s.height / s.width, X = D.X(x), Y = D.Y(y), j = o.saut || 0;
   if (o.ombre !== 0) { g.save(); g.globalAlpha = al * .34 * (o.ombre ?? 1) * (1 - Math.min(.7, j * .5)); g.translate(X, Y - H * .02); g.scale(1, .2); const r = W * (o.lo || .5), q = g.createRadialGradient(0, 0, r * .2, 0, 0, r); q.addColorStop(0, 'rgba(20,22,30,1)'); q.addColorStop(.6, 'rgba(20,22,30,.55)'); q.addColorStop(1, 'rgba(20,22,30,0)'); g.fillStyle = q; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.restore(); }
   g.save(); g.globalAlpha = al; g.translate(X, Y - j * D.u); if (o.rot) g.rotate(-o.rot); if (o.flip) g.scale(-1, 1); if (o.sy || o.sx) g.scale(o.sx || 1, o.sy || 1); g.drawImage(s, -W / 2, -H, W, H); g.restore();
 }
 /* the same picture hung by its middle (a butterfly, a tick, a fish) */
-const image = (n, x, y, w, o = {}) => bete(n, x, y - w * forme(n) / 2, w, { ombre: 0, ...o });
+const image = (n, x, y, w, o = {}) => bete(n, x, y - Math.min(w * forme(n), o.hm || 99) / 2, w, { ombre: 0, ...o });
+/* a whole photo in a frame: x, y = its middle; w, h = the frame. o: zoom, cx, cy (0 to 1: what is in the middle), al, r */
+function photo(n, x, y, w, h, o = {}) { const al = o.al ?? 1, i = IMG[n]; if (al < .02 || !i || !i.naturalWidth) return; const g = D.g, W = w * D.u, H = h * D.u, X = D.X(x) - W / 2, Y = D.Y(y) - H / 2, e = Math.max(W / i.naturalWidth, H / i.naturalHeight) * (o.zoom || 1), iw = i.naturalWidth * e, ih = i.naturalHeight * e, ox = cl_((o.cx ?? .5) * iw - W / 2, 0, iw - W), oy = cl_((o.cy ?? .5) * ih - H / 2, 0, ih - H); g.save(); g.globalAlpha = al; g.fillStyle = 'rgba(27,22,51,.14)'; boiteR(X, Y + .09 * D.u, W, H, (o.r ?? .16) * D.u); g.fill(); boiteR(X, Y, W, H, (o.r ?? .16) * D.u); g.clip(); g.drawImage(i, X - ox, Y - oy, iw, ih); g.restore(); return (a, b) => [x + (a * iw - ox - W / 2) / D.u, y - (b * ih - oy - H / 2) / D.u]; }
 /* rain and snow over a rectangle: x, y = its middle */
 function pluie(t, x, y, w, h, al, n = 70) { if (al < .02) return; const g = D.g; g.save(); g.globalAlpha = al * .7; g.strokeStyle = '#7fa3c7'; g.lineWidth = Math.max(1, .035 * D.u); g.lineCap = 'round'; g.beginPath(); for (let i = 0; i < n; i++) { const a = x + (alea(i, 81) - .5) * w, b = y + h / 2 - ((alea(i, 82) * h + t * (5 + 2 * alea(i, 83))) % h); g.moveTo(D.X(a), D.Y(b)); g.lineTo(D.X(a - .07), D.Y(b - .38)); } g.stroke(); g.restore(); }
 function neiger(t, x, y, w, h, al, n = 90) { if (al < .02) return; const g = D.g; g.save(); g.fillStyle = '#fff'; g.strokeStyle = 'rgba(90,120,160,.35)'; g.lineWidth = .7; g.globalAlpha = al; for (let i = 0; i < n; i++) { const a = x + (alea(i, 71) - .5) * w + .25 * Math.sin(t + i), b = y + h / 2 - ((alea(i, 72) * h + t * (.8 + .7 * alea(i, 73))) % h); g.beginPath(); g.arc(D.X(a), D.Y(b), (.045 + .035 * alea(i, 74)) * D.u, 0, 7); g.fill(); g.stroke(); } g.restore(); }
