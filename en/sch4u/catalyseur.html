@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalysts | SCH4U</title>
+<meta name="description" content="A catalyst opens an easier path, then comes out unchanged. We follow it from a chlorine atom to the exhaust pipe of a car.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<meta property="og:title" content="Catalysts | SCH4U">
+<meta property="og:description" content="A catalyst opens an easier path, then comes out unchanged. We follow it from a chlorine atom to the exhaust pipe of a car.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sch4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/chi/catalyseur/lecon.js" defer></script>
+<script src="../../assets/chi/catalyseur/voix.js" defer></script>
+<script src="../../assets/chi/outils/molecules.js" defer></script>
+<script src="../../assets/chi/outils/chimie.js" defer></script>
+<script src="../../assets/chi/outils/thermo.js" defer></script>
+<script src="../../assets/chi/catalyseur/film.js" defer></script>
+<script src="../../assets/chi/catalyseur/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sch4u" data-lesson="catalyseur" data-media="../chi/catalyseur/" data-world="chimieD">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Organic</a>
+<a href="index.html#C">Structure</a>
+<a href="index.html#D">Energy and rates</a>
+<a href="index.html#E">Equilibrium</a>
+<a href="index.html#F">Electrochemistry</a>
+</nav>
+<a class="lang" href="../../sch4u/catalyseur.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Cinétique chimique et thermochimie</l-fr><l-en>Energy changes and rates of reaction</l-en></a></p>
+<h1><l-fr>Les catalyseurs</l-fr><l-en>Catalysts</l-en></h1>
+<p class="intro"><l-fr>Un catalyseur ouvre un chemin plus facile, puis il ressort intact. On le suit de l’atome de chlore jusqu’au pot d’échappement.</l-fr><l-en>A catalyst opens an easier path, then comes out unchanged. We follow it from a chlorine atom to the exhaust pipe of a car.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Les catalyseurs" data-en="Animated lesson: Catalysts">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Les catalyseurs</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Les catalyseurs"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#valeurs"><l-fr>Les énergies d’activation de H<sub>2</sub>O<sub>2</sub></l-fr><l-en>The activation energies of H<sub>2</sub>O<sub>2</sub></l-en></a></li><li><a href="#deuxsortes"><l-fr>Homogène ou hétérogène</l-fr><l-en>Homogeneous or heterogeneous</l-en></a></li><li><a href="#erreurs"><l-fr>Trois erreurs fréquentes</l-fr><l-en>Three common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>montrer l’effet d’un catalyseur sur un diagramme d’énergie</l-fr><l-en>show the effect of a catalyst on an energy diagram</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>expliquer cet effet avec l’énergie des molécules</l-fr><l-en>explain this effect with the energy of the molecules</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>reconnaître un catalyseur dans une suite d’étapes</l-fr><l-en>recognize a catalyst in a series of steps</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>décrire une catalyse à la surface d’un métal</l-fr><l-en>describe catalysis on the surface of a metal</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>expliquer le rôle d’un pot catalytique</l-fr><l-en>explain what a catalytic converter does</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>expliquer comment travaille une enzyme</l-fr><l-en>explain how an enzyme works</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>dire ce qu’un catalyseur ne change pas</l-fr><l-en>say what a catalyst does not change</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#bff0d3">1</button></td><td><l-fr>Un autre chemin</l-fr><l-en>Another path</l-en></td><td>H<sub>2</sub>O<sub>2</sub> → H<sub>2</sub>O + ½ O<sub>2</sub>, ΔH = −98 kJ</td><td><l-fr>Un catalyseur offre un chemin dont l’énergie d’activation est plus basse.</l-fr><l-en>A catalyst offers a path with a lower activation energy.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#bff0d3">2</button></td><td><l-fr>Le seuil recule</l-fr><l-en>The threshold moves back</l-en></td><td><l-fr>À la même température, la réaction est donc bien plus rapide.</l-fr><l-en>At the same temperature, the reaction is therefore much faster.</l-en></td><td><l-fr>Sans catalyseur, il faudrait chauffer à environ 124 °C pour aller aussi vite.</l-fr><l-en>Without a catalyst, we would have to heat to about 124 °C to go as fast.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#bff0d3">3</button></td><td><l-fr>Il participe, puis il ressort</l-fr><l-en>It takes part, then comes out</l-en></td><td><l-fr>Cl + O<sub>3</sub> → ClO + O<sub>2</sub>, puis ClO + O → Cl + O<sub>2</sub></l-fr><l-en>Cl + O<sub>3</sub> → ClO + O<sub>2</sub>, then ClO + O → Cl + O<sub>2</sub></l-en></td><td><l-fr>Au total : O<sub>3</sub> + O → 2 O<sub>2</sub>. Le chlore ne figure pas dans le bilan.</l-fr><l-en>Overall: O<sub>3</sub> + O → 2 O<sub>2</sub>. Chlorine is not in the overall equation.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe08a">4</button></td><td><l-fr>À la surface d’un métal</l-fr><l-en>On the surface of a metal</l-en></td><td><l-fr>C<sub>2</sub>H<sub>4</sub> + H<sub>2</sub> → C<sub>2</sub>H<sub>6</sub>, sur du nickel</l-fr><l-en>C<sub>2</sub>H<sub>4</sub> + H<sub>2</sub> → C<sub>2</sub>H<sub>6</sub>, on nickel</l-en></td><td><l-fr>Le catalyseur est solide, les réactifs sont des gaz : la catalyse est hétérogène.</l-fr><l-en>The catalyst is a solid, the reactants are gases: this is heterogeneous catalysis.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe08a">5</button></td><td><l-fr>Le pot catalytique</l-fr><l-en>The catalytic converter</l-en></td><td>2 CO + 2 NO → 2 CO<sub>2</sub> + N<sub>2</sub></td><td><l-fr>Le CO<sub>2</sub> reste un gaz à effet de serre : le pot ne l’enlève pas.</l-fr><l-en>CO<sub>2</sub> is still a greenhouse gas: the converter does not remove it.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffe08a">6</button></td><td><l-fr>Les enzymes</l-fr><l-en>Enzymes</l-en></td><td>2 H<sub>2</sub>O<sub>2</sub> → 2 H<sub>2</sub>O + O<sub>2</sub></td><td><l-fr>Chaque enzyme a une température et un pH qui lui conviennent.</l-fr><l-en>Each enzyme has a temperature and a pH that suit it.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#cfe0ff">7</button></td><td><l-fr>Ce qu’il ne change pas</l-fr><l-en>What it does not change</l-en></td><td><l-fr>Même vitesse pour H<sub>2</sub>O<sub>2</sub> : environ 124 °C sans catalyseur, 25 °C avec I<sup>−</sup>.</l-fr><l-en>Same rate for H<sub>2</sub>O<sub>2</sub>: about 124 °C without a catalyst, 25 °C with I<sup>−</sup>.</l-en></td><td><l-fr>On fabrique l’ammoniac, l’acide sulfurique et le méthanol avec des catalyseurs.</l-fr><l-en>Ammonia, sulfuric acid and methanol are made with catalysts.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="valeurs">
+  <h2><l-fr>Les énergies d’activation de H<sub>2</sub>O<sub>2</sub></l-fr><l-en>The activation energies of H<sub>2</sub>O<sub>2</sub></l-en></h2>
+  <div class="fr"><table><tr><th>Catalyseur</th><th>Eₐ (kJ/mol)</th></tr><tr><td>aucun</td><td>75,3</td></tr><tr><td>ions iodure I<sup>−</sup></td><td>56,5</td></tr><tr><td>catalase</td><td>8,4</td></tr></table><p>Ces valeurs sont mesurées près de 25 °C. ΔH = −98 kJ par mole de H<sub>2</sub>O<sub>2</sub> dans les trois cas.</p></div>
+  <div class="en"><table><tr><th>Catalyst</th><th>Eₐ (kJ/mol)</th></tr><tr><td>none</td><td>75.3</td></tr><tr><td>iodide ions I<sup>−</sup></td><td>56.5</td></tr><tr><td>catalase</td><td>8.4</td></tr></table><p>These values are measured near 25 °C. ΔH = −98 kJ per mole of H<sub>2</sub>O<sub>2</sub> in all three cases.</p></div>
+</section>
+<section class="notes" id="deuxsortes">
+  <h2><l-fr>Homogène ou hétérogène</l-fr><l-en>Homogeneous or heterogeneous</l-en></h2>
+  <div class="fr"><ul><li><b>Catalyse homogène.</b> Le catalyseur est dans la même phase que les réactifs. Exemples : Cl et O<sub>3</sub>, deux gaz; I<sup>−</sup> et H<sub>2</sub>O<sub>2</sub>, dans l’eau.</li><li><b>Catalyse hétérogène.</b> Le catalyseur est dans une autre phase, le plus souvent un solide. Exemples : le nickel, le platine. On le retire facilement à la fin, mais sa surface peut s’encrasser : on dit qu’il est empoisonné.</li></ul></div>
+  <div class="en"><ul><li><b>Homogeneous catalysis.</b> The catalyst is in the same phase as the reactants. Examples: Cl and O<sub>3</sub>, two gases; I<sup>−</sup> and H<sub>2</sub>O<sub>2</sub>, in water.</li><li><b>Heterogeneous catalysis.</b> The catalyst is in another phase, most often a solid. Examples: nickel, platinum. It is easy to remove at the end, but its surface can get covered: we say it is poisoned.</li></ul></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Trois erreurs fréquentes</l-fr><l-en>Three common mistakes</l-en></h2>
+  <div class="fr"><ul><li>« Le catalyseur abaisse l’énergie d’activation. » On le dit souvent, mais il vaut mieux dire qu’il offre un autre chemin. L’ancien chemin existe toujours, avec sa barrière haute.</li><li>« Le catalyseur ne participe pas. » Si, il participe : il se lie aux réactifs, puis il est libéré.</li><li>« Le catalyseur donne de l’énergie. » Non. L’énergie vient des chocs entre les molécules.</li></ul></div>
+  <div class="en"><ul><li>“The catalyst lowers the activation energy.” People often say so, but it is better to say that it offers another path. The old path is still there, with its high barrier.</li><li>“The catalyst does not take part.” It does: it binds to the reactants, then it is released.</li><li>“The catalyst supplies energy.” It does not. The energy comes from the collisions between the molecules.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Catalyser ou chauffer?</l-fr><l-en>1. Catalyse or heat?</l-en></a></li><li><a href="#ex2"><l-fr>2. Un atome de chlore dans l’ozone</l-fr><l-en>2. One chlorine atom in ozone</l-en></a></li><li><a href="#ex3"><l-fr>3. Sur le nickel, dans l’ordre</l-fr><l-en>3. On nickel, in order</l-en></a></li><li><a href="#ex4"><l-fr>4. Sur la surface du nickel</l-fr><l-en>4. On the nickel surface</l-en></a></li><li><a href="#ex5"><l-fr>5. Quel genre de catalyseur?</l-fr><l-en>5. What kind of catalyst?</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Des deux côtés de la barrière</l-fr><l-en>7. On both sides of the barrier</l-en></a></li><li><a href="#ex8"><l-fr>8. Explique avec tes mots</l-fr><l-en>8. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Catalyser ou chauffer?</l-fr><l-en>1. Catalyse or heat?</l-en></h2>
+  <p><l-fr>Choisis un catalyseur et une température. Compare la vitesse avec celle de l’eau oxygénée seule à 25 °C.</l-fr><l-en>Choose a catalyst and a temperature. Compare the rate with that of hydrogen peroxide alone at 25 °C.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Un atome de chlore dans l’ozone</l-fr><l-en>2. One chlorine atom in ozone</l-en></h2>
+  <p><l-fr>Ajoute un atome de chlore, puis compte les molécules d’ozone qui disparaissent.</l-fr><l-en>Add a chlorine atom, then count the ozone molecules that disappear.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Sur le nickel, dans l’ordre</l-fr><l-en>3. On nickel, in order</l-en></h2>
+  <div class="ordre" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Sur la surface du nickel</l-fr><l-en>4. On the nickel surface</l-en></h2>
+  <p><l-fr>Choisis le nom du numéro allumé.</l-fr><l-en>Choose the name of the lit number.</l-en></p>
+  <div class="nommer" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Quel genre de catalyseur?</l-fr><l-en>5. What kind of catalyst?</l-en></h2>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Des deux côtés de la barrière</l-fr><l-en>7. On both sides of the barrier</l-en></h2>
+  <div class="calcul" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Explique avec tes mots</l-fr><l-en>8. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="7"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#polanyi"><l-fr>Regarder une réaction de près, à Toronto</l-fr><l-en>Watching a reaction up close, in Toronto</l-en></a></li><li><a href="#demarrage"><l-fr>Pourquoi un moteur froid pollue plus</l-fr><l-en>Why a cold engine pollutes more</l-en></a></li></ul>
+
+<section class="notes" id="polanyi">
+  <h2><l-fr>Regarder une réaction de près, à Toronto</l-fr><l-en>Watching a reaction up close, in Toronto</l-en></h2>
+  <div class="fr"><p>John Polanyi, de l’Université de Toronto, a partagé le prix Nobel de chimie de 1986 avec Dudley Herschbach et Yuan T. Lee. Il mesurait la lumière infrarouge, très faible, que lance une molécule au moment où elle vient de se former. Cette lumière dit combien la nouvelle molécule vibre et tourne, donc où est passée l’énergie libérée. C’est une façon de voir comment les atomes franchissent la barrière.</p></div>
+  <div class="en"><p>John Polanyi, of the University of Toronto, shared the 1986 Nobel Prize in Chemistry with Dudley Herschbach and Yuan T. Lee. Polanyi’s method measures the very faint infrared light given off by a molecule that has just formed. This light tells how much the new molecule vibrates and rotates, and so where the released energy went. It is a way to see how the atoms get over the barrier.</p></div>
+</section>
+<section class="notes" id="demarrage">
+  <h2><l-fr>Pourquoi un moteur froid pollue plus</l-fr><l-en>Why a cold engine pollutes more</l-en></h2>
+  <div class="fr"><p>Le pot catalytique ne marche bien que lorsqu’il est chaud. Un catalyseur abaisse la barrière, mais il ne la supprime pas : il faut encore de l’énergie. Pendant les premières minutes d’un trajet d’hiver, une grande partie des gaz sort donc sans avoir réagi. Certaines voitures chauffent leur pot à l’électricité avant même que les gaz arrivent.</p></div>
+  <div class="en"><p>A catalytic converter only works well when it is hot. A catalyst lowers the barrier, but does not remove it: energy is still needed. During the first minutes of a winter trip, a large share of the gases therefore comes out without reacting. Some cars heat their converter with electricity before the gases even arrive.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/chemistry-2e/pages/12-7-catalysis">OpenStax, Chemistry 2e, 12.7 Catalysis</a></li><li><a href="https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_(Physical_and_Theoretical_Chemistry)/Kinetics/04%3A_Reaction_Mechanisms/4.04%3A_Ea_and_Catalysts">LibreTexts, Eₐ and Catalysts</a></li><li><a href="https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_(Physical_and_Theoretical_Chemistry)/Kinetics/07%3A_Case_Studies-_Kinetics/7.01%3A_Catalytic_Converters">LibreTexts, Catalytic Converters</a></li><li><a href="https://pdb101.rcsb.org/motm/57">RCSB PDB-101, Molecule of the Month: Catalase</a></li><li><a href="https://www.nobelprize.org/prizes/chemistry/1986/press-release/">Prix Nobel de chimie 1986</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH4U : D1.6, D1.7, D3.2</l-fr><l-en>SCH4U curriculum (codes of the French document): D1.6, D1.7, D3.2</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="maxwell.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>L’énergie des molécules et la température</l-fr><l-en>The energy of molecules and temperature</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chemistry, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sch4u/catalyseur.html" data-title="Les catalyseurs | SCH4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Organique</a>
+<a data-to="index.html#C">Structures</a>
+<a data-to="index.html#D">Énergie et vitesse</a>
+<a data-to="index.html#E">Équilibre</a>
+<a data-to="index.html#F">Électrochimie</a>
+</nav>
+<a class="lang" data-to="../en/sch4u/catalyseur.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chimie, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+</template>
+</body>
+</html>
