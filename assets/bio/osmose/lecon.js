@@ -123,5 +123,6 @@ const LECON = {
   ],
   sources: [
     ['OpenStax, Biology 2e, 5.2 Passive Transport', 'https://openstax.org/books/biology-2e/pages/5-2-passive-transport']
-  ]
+  ],
+  dire: { fr: { 'lipides': 'lippides' }, en: {  } }
 };
