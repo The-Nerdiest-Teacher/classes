@@ -25,7 +25,7 @@ const Ch = {
     if (!M.a.some((_, i) => al(i) > .01)) return P;
     const fond = Math.max(...Q.map(q => q[2])), creux = Math.min(...Q.map(q => q[2])), prof = Math.max(3, fond - creux), brume = o.brume ?? .34;
     const teinte = (c, p) => { const k = Math.round(cl((fond - p) / prof) * brume * 12) / 12; return k > .02 ? melange(ATOMES[c] || c, this.FOND, k) : ATOMES[c] || c; };
-    if (o.ombre !== false) { let a = 0; const vus = P.filter((_, i) => al(i) > .3); if (vus.length) { const l = Math.min(...vus.map(q => q.x - q.r)), r = Math.max(...vus.map(q => q.x + q.r)), b = Math.min(...vus.map(q => q.y - q.r)), h = Math.max(...vus.map(q => q.y + q.r)); a = Math.max(...P.map((_, i) => al(i))); D.g.save(); D.pic('ombre', (l + r) / 2 + .12 * z, (b + h) / 2 - .32 * z - (h - b) * .06, (r - l) * 1.35 + .5 * z, a * L(.26, .13, cl((r - l) / 6)), 0, cl(((h - b) * 1.3 + .5 * z) / ((r - l) * 1.35 + .5 * z), .2, 2)); D.g.restore(); } }
+    if (o.ombre !== false) { let a = 0; const vus = P.filter((_, i) => al(i) > .3); if (vus.length) { const l = Math.min(...vus.map(q => q.x - q.r)), r = Math.max(...vus.map(q => q.x + q.r)), b = Math.min(...vus.map(q => q.y - q.r)), h = Math.max(...vus.map(q => q.y + q.r)); a = Math.max(...P.map((_, i) => al(i))); D.g.save(); D.pic('ombre', (l + r) / 2 + .12 * z, (b + h) / 2 - .32 * z - (h - b) * .06, (r - l) * 1.35 + .5 * z, a * L(.26, .13, cl((r - l) / 6)) * (o.liens ? 1 - .85 * seg((h - b) / (r - l), 1.05, 1.7) : 1), 0, cl(((h - b) * 1.3 + .5 * z) / ((r - l) * 1.35 + .5 * z), .2, 2)); D.g.restore(); } }
     if (o.marque) for (const i of o.marque[0]) D.ball_([P[i].x, P[i].y], P[i].r + .20 * z, o.marque[1] || GOLD, al(i) * (o.marque[2] ?? .55));
     const L_ = []; P.forEach((q, i) => { if (al(i) > .01) L_.push([q.p, () => D.ball(teinte((o.c && o.c[i]) || q.e, q.p), q.x, q.y, q.r, al(i), o.lettres === false || (o.compact && !o.lettres) ? '' : (typeof o.lettres === 'object' && o.lettres[i] != null) ? o.lettres[i] : q.e, { ts: q.e.length > 1 ? .92 : 1.12, tc: lisible((o.c && o.c[i]) || ATOMES[q.e] || GREY) })]); });
     if (!o.compact) for (const [i, j, k = 1] of M.b) {
@@ -79,7 +79,7 @@ const Ch = {
       if (coin < 0) { for (let a = 0; a < 7; a++) { const m = mix(p, q, (a + .5) / 7), h = .15 * z * (a + 1) / 7; D.ligne([[m[0] + vx * h, m[1] + vy * h], [m[0] - vx * h, m[1] - vy * h]], c, w * .7, al); } return; }
       if (ordre === 1) return t(0); if (ordre === 3) { t(0); t(.15 * z, ra ? 0 : .14 * z, rb ? 0 : .14 * z); t(-.15 * z, ra ? 0 : .14 * z, rb ? 0 : .14 * z); return; }
       let cote = 0; for (const a of [i, j]) for (const e of vois(a)) if (e !== i && e !== j) cote += Math.sign(((P[e][0] - P[i][0]) * vx + (P[e][1] - P[i][1]) * vy) || 0); const seul = vois(i).length === 1 || vois(j).length === 1;
-      if (seul && (nom(i) || nom(j)) || !cote) { t(.08 * z); t(-.08 * z); } else { t(0); const s = Math.sign(cote); t(s * .17 * z, ra ? 0 : .15 * z, rb ? 0 : .15 * z); }
+      if (seul && (nom(i) || nom(j)) || !cote && !o.carbones) { t(.08 * z); t(-.08 * z); } else { t(0); const s = Math.sign(cote) || 1; t(s * .17 * z, ra ? 0 : .15 * z, rb ? 0 : .15 * z); }
     });
     const g = D.g; P.forEach((p, i) => {
       const s = nom(i), V = vois(i), f = V.length ? Math.max(...B.map(([a, b], q) => a === i || b === i ? part(q) : 0)) : 1; if (o.carbones && !s) D.ball_(p, .10 * z, o.cc || c, al * o.carbones * f); if (o.num) D.big(String(i), p[0] + .22 * z, p[1] + .26 * z, .26 * z, al, { c: PINK, note: false });
