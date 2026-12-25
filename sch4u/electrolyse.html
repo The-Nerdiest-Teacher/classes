@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’électrolyse | SCH4U</title>
+<meta name="description" content="Une pile donne du courant. Ici, on fait l’inverse : le courant force une réaction. Tu vas fondre du sel, briser de l’eau et tester les gaz obtenus.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<meta property="og:title" content="L’électrolyse | SCH4U">
+<meta property="og:description" content="Une pile donne du courant. Ici, on fait l’inverse : le courant force une réaction. Tu vas fondre du sel, briser de l’eau et tester les gaz obtenus.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sch4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/chi/electrolyse/lecon.js" defer></script>
+<script src="../assets/chi/electrolyse/voix.js" defer></script>
+<script src="../assets/chi/outils/molecules.js" defer></script>
+<script src="../assets/chi/outils/chimie.js" defer></script>
+<script src="../assets/chi/outils/electrochimie.js" defer></script>
+<script src="../assets/chi/electrolyse/film.js" defer></script>
+<script src="../assets/chi/electrolyse/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sch4u" data-lesson="electrolyse" data-media="../chi/electrolyse/" data-world="chimieF">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Organique</a>
+<a href="index.html#C">Structures</a>
+<a href="index.html#D">Énergie et vitesse</a>
+<a href="index.html#E">Équilibre</a>
+<a href="index.html#F">Électrochimie</a>
+</nav>
+<a class="lang" href="../en/sch4u/electrolyse.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#F"><l-fr>Électrochimie</l-fr><l-en>Electrochemistry</l-en></a></p>
+<h1><l-fr>L’électrolyse</l-fr><l-en>Electrolysis</l-en></h1>
+<p class="intro"><l-fr>Une pile donne du courant. Ici, on fait l’inverse : le courant force une réaction. Tu vas fondre du sel, briser de l’eau et tester les gaz obtenus.</l-fr><l-en>A battery gives a current. Here we do the opposite: the current forces a reaction. You will melt salt, split water and test the gases you get.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : L’électrolyse" data-en="Animated lesson: Electrolysis">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">L’électrolyse</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="L’électrolyse"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#comparer"><l-fr>Pile ou électrolyse?</l-fr><l-en>Battery or electrolysis?</l-en></a></li><li><a href="#methode"><l-fr>Prédire les produits</l-fr><l-en>Predicting the products</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>comparer une cellule électrolytique et une pile galvanique</l-fr><l-en>compare an electrolytic cell and a galvanic cell</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>trouver l’anode et la cathode à partir des bornes du générateur</l-fr><l-en>find the anode and the cathode from the terminals of the power supply</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>prédire les produits de l’électrolyse d’un sel fondu</l-fr><l-en>predict the products of the electrolysis of a molten salt</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>écrire les demi-réactions de l’électrolyse de l’eau</l-fr><l-en>write the half-reactions of the electrolysis of water</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>expliquer le rapport de deux volumes pour un</l-fr><l-en>explain the ratio of two volumes to one</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>trouver la tension minimale d’une électrolyse</l-fr><l-en>find the minimum voltage of an electrolysis</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>La pile à l’envers</l-fr><l-en>The battery in reverse</l-en></td><td><l-fr>La pile donne de l’énergie électrique, l’électrolyse en consomme.</l-fr><l-en>A battery gives electrical energy, electrolysis uses it up.</l-en></td><td><l-fr>C’est ce qui se passe quand on recharge une batterie.</l-fr><l-en>This is what happens when a battery is charged.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Une pompe à électrons</l-fr><l-en>An electron pump</l-en></td><td><l-fr>En électrolyse : anode positive, cathode négative.</l-fr><l-en>In electrolysis: positive anode, negative cathode.</l-en></td><td><l-fr>Dans une pile, c’est le contraire, car c’est la réaction qui pousse les électrons.</l-fr><l-en>In a battery it is the opposite, because the reaction pushes the electrons.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffd9b8">3</button></td><td><l-fr>Le sel fondu</l-fr><l-en>Molten salt</l-en></td><td>2 NaCl → 2 Na + Cl<sub>2</sub></td><td><l-fr>C’est ainsi qu’on prépare le sodium, un métal trop réactif pour exister seul dans la nature.</l-fr><l-en>This is how we make sodium, a metal too reactive to exist alone in nature.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffd9b8">4</button></td><td><l-fr>Briser l’eau</l-fr><l-en>Splitting water</l-en></td><td><l-fr>Cathode : 2 H<sub>2</sub>O + 2 e<sup>−</sup> → H<sub>2</sub> + 2 OH<sup>−</sup>|Anode : 2 H<sub>2</sub>O → O<sub>2</sub> + 4 H<sup>+</sup> + 4 e<sup>−</sup></l-fr><l-en>Cathode: 2 H<sub>2</sub>O + 2 e<sup>−</sup> → H<sub>2</sub> + 2 OH<sup>−</sup>|Anode: 2 H<sub>2</sub>O → O<sub>2</sub> + 4 H<sup>+</sup> + 4 e<sup>−</sup></l-en></td><td><l-fr>Un indicateur coloré le montre : l’eau devient basique à la cathode et acide à l’anode.</l-fr><l-en>A pH indicator shows it: the water turns basic at the cathode and acidic at the anode.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffd9b8">5</button></td><td><l-fr>Deux volumes pour un</l-fr><l-en>Two volumes for one</l-en></td><td>2 H<sub>2</sub>O → 2 H<sub>2</sub> + O<sub>2</sub></td><td><l-fr>À même température et même pression, les volumes suivent les coefficients.</l-fr><l-en>At the same temperature and pressure, the volumes follow the coefficients.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Combien de volts?</l-fr><l-en>How many volts?</l-en></td><td><l-fr>Sous 1,23 V, il ne se passe rien.</l-fr><l-en>Below 1.23 V, nothing happens.</l-en></td><td><l-fr>Au-dessus du seuil, plus la tension monte, plus le courant est fort.</l-fr><l-en>Above the threshold, the higher the voltage, the stronger the current.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Du dihydrogène au Québec</l-fr><l-en>Hydrogen in Québec</l-en></td><td><l-fr>L’électrolyse range de l’énergie électrique dans une molécule.</l-fr><l-en>Electrolysis stores electrical energy in a molecule.</l-en></td><td><l-fr>Son défaut : elle demande énormément d’électricité.</l-fr><l-en>Its drawback: it takes a huge amount of electricity.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="comparer">
+  <h2><l-fr>Pile ou électrolyse?</l-fr><l-en>Battery or electrolysis?</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th></th><th>Pile galvanique</th><th>Cellule électrolytique</th></tr></thead><tbody><tr><th>Réaction</th><td>spontanée, E° positif</td><td>non spontanée, E° négatif</td></tr><tr><th>Énergie</th><td>elle en fournit</td><td>elle en consomme</td></tr><tr><th>Anode</th><td>oxydation, signe −</td><td>oxydation, signe +</td></tr><tr><th>Cathode</th><td>réduction, signe +</td><td>réduction, signe −</td></tr><tr><th>Sens des électrons dans le fil</th><td>de l’anode vers la cathode</td><td>de l’anode vers la cathode</td></tr></tbody></table></div></div>
+  <div class="en"><div class="defile"><table><thead><tr><th></th><th>Galvanic cell</th><th>Electrolytic cell</th></tr></thead><tbody><tr><th>Reaction</th><td>spontaneous, E° positive</td><td>non-spontaneous, E° negative</td></tr><tr><th>Energy</th><td>it supplies some</td><td>it uses some</td></tr><tr><th>Anode</th><td>oxidation, − sign</td><td>oxidation, + sign</td></tr><tr><th>Cathode</th><td>reduction, + sign</td><td>reduction, − sign</td></tr><tr><th>Direction of electrons in the wire</th><td>from anode to cathode</td><td>from anode to cathode</td></tr></tbody></table></div></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Prédire les produits</l-fr><l-en>Predicting the products</l-en></h2>
+  <div class="fr"><p><b>Sel fondu.</b> Il n’y a que deux ions. Le cation est réduit à la cathode, l’anion est oxydé à l’anode. Avec CaBr<sub>2</sub> fondu : du calcium à la cathode, du dibrome à l’anode.</p><p><b>Solution dans l’eau.</b> L’eau peut réagir elle aussi. À la cathode, un métal très réactif comme Na<sup>+</sup> reste en solution, et c’est l’eau qui donne H<sub>2</sub>. Un métal moins réactif, comme Cu<sup>2+</sup> ou Ag<sup>+</sup>, se dépose. À l’anode, l’ion SO<sub>4</sub><sup>2−</sup> ne réagit pas, et c’est l’eau qui donne O<sub>2</sub>.</p></div>
+  <div class="en"><p><b>Molten salt.</b> There are only two ions. The cation is reduced at the cathode, the anion is oxidized at the anode. With molten CaBr<sub>2</sub>: calcium at the cathode, bromine at the anode.</p><p><b>Solution in water.</b> Water can react too. At the cathode, a very reactive metal such as Na<sup>+</sup> stays in solution, and water gives H<sub>2</sub> instead. A less reactive metal, such as Cu<sup>2+</sup> or Ag<sup>+</sup>, is deposited. At the anode, the SO<sub>4</sub><sup>2−</sup> ion does not react, and water gives O<sub>2</sub>.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Apprendre les signes par cœur.</b> Ils changent d’une cellule à l’autre. Retiens plutôt : oxydation à l’anode, réduction à la cathode, toujours.</li><li><b>Croire que l’électrolyte est consommé.</b> Le sulfate de sodium se retrouve intact. Seule l’eau disparaît.</li><li><b>Additionner les deux demi-réactions trop vite.</b> Multiplie celle de la cathode par 2 pour avoir quatre électrons de chaque côté. Les ions 4 H<sup>+</sup> et 4 OH<sup>−</sup> redonnent ensuite 4 H<sub>2</sub>O.</li></ul></div>
+  <div class="en"><ul><li><b>Learning the signs by heart.</b> They change from one cell to another. Remember this instead: oxidation at the anode, reduction at the cathode, always.</li><li><b>Thinking the electrolyte is used up.</b> The sodium sulfate is found intact. Only the water disappears.</li><li><b>Adding the two half-reactions too quickly.</b> Multiply the cathode one by 2 to get four electrons on each side. The 4 H<sup>+</sup> and 4 OH<sup>−</sup> ions then give back 4 H<sub>2</sub>O.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Brise de l’eau</l-fr><l-en>1. Split some water</l-en></a></li><li><a href="#ex2"><l-fr>2. Nomme les pièces</l-fr><l-en>2. Name the parts</l-en></a></li><li><a href="#ex3"><l-fr>3. Pile ou électrolyse?</l-fr><l-en>3. Battery or electrolysis?</l-en></a></li><li><a href="#ex4"><l-fr>4. Équilibre les demi-réactions</l-fr><l-en>4. Balance the half-reactions</l-en></a></li><li><a href="#ex5"><l-fr>5. Quelques calculs</l-fr><l-en>5. Some calculations</l-en></a></li><li><a href="#ex6"><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Brise de l’eau</l-fr><l-en>1. Split some water</l-en></h2>
+  <p><l-fr>Règle la tension, choisis le liquide et recueille au moins 10 mL de chaque gaz. Teste-les ensuite avec une allumette.</l-fr><l-en>Set the voltage, choose the liquid and collect at least 10 mL of each gas. Then test them with a match.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Nomme les pièces</l-fr><l-en>2. Name the parts</l-en></h2>
+  <p><l-fr>La borne + du générateur est à gauche.</l-fr><l-en>The + terminal of the power supply is on the left.</l-en></p>
+  <div class="nommer" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Pile ou électrolyse?</l-fr><l-en>3. Battery or electrolysis?</l-en></h2>
+  <p><l-fr>Classe chaque phrase.</l-fr><l-en>Sort each statement.</l-en></p>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Équilibre les demi-réactions</l-fr><l-en>4. Balance the half-reactions</l-en></h2>
+  <div class="equation" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Quelques calculs</l-fr><l-en>5. Some calculations</l-en></h2>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#respirer"><l-fr>Respirer dans l’espace</l-fr><l-en>Breathing in space</l-en></a></li><li><a href="#eaux"><l-fr>Nettoyer les eaux usées</l-fr><l-en>Cleaning wastewater</l-en></a></li></ul>
+
+<section class="notes" id="respirer">
+  <h2><l-fr>Respirer dans l’espace</l-fr><l-en>Breathing in space</l-en></h2>
+  <div class="fr"><p>Une station en orbite ne peut pas ouvrir une fenêtre. Une partie du dioxygène que respire l’équipage vient de l’électrolyse de l’eau, avec le courant des panneaux solaires. Le dihydrogène produit en même temps peut réagir avec le CO<sub>2</sub> rejeté par l’équipage. On récupère alors de l’eau, qui repart vers l’électrolyse.</p></div>
+  <div class="en"><p>A station in orbit cannot open a window. Part of the oxygen the crew breathes comes from the electrolysis of water, with current from the solar panels. The hydrogen made at the same time can react with the CO<sub>2</sub> the crew breathes out. This gives back water, which goes to electrolysis again.</p></div>
+</section>
+<section class="notes" id="eaux">
+  <h2><l-fr>Nettoyer les eaux usées</l-fr><l-en>Cleaning wastewater</l-en></h2>
+  <div class="fr"><p>Les eaux de rinçage de certaines usines contiennent des ions de métaux toxiques, comme le cuivre ou le cadmium. On peut y faire passer un courant : les ions se déposent sur la cathode sous forme de métal. L’eau est plus propre, et le métal est récupéré au lieu d’être perdu. C’est un domaine de travail pour les techniciennes et techniciens en traitement des eaux et pour les ingénieures et ingénieurs chimistes.</p></div>
+  <div class="en"><p>The rinse water of some plants contains ions of toxic metals, such as copper or cadmium. A current can be passed through it: the ions are deposited on the cathode as metal. The water is cleaner, and the metal is recovered instead of being lost. This is a field of work for water treatment technicians and chemical engineers.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis">OpenStax, Chemistry 2<sup>e</sup>, 17.7 Electrolysis</a></li><li><a href="https://www.airliquide.com/stories/industry/inauguration-worlds-largest-pem-electrolyzer-produce-decarbonized-hydrogen">Air Liquide, électrolyseur de Bécancour</a></li><li><a href="https://www.nasa.gov/reference/environmental-control-and-life-support-systems-eclss">NASA, Environmental Control and Life Support Systems</a></li><li><a href="https://19january2021snapshot.epa.gov/sites/static/files/documents/metal-ewin.pdf">U.S. EPA, Metal Recovery Technologies: Electrowinning</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH4U : F1.5, F2.4, F2.5</l-fr><l-en>SCH4U curriculum (codes of the French document): F1.5, F2.4, F2.5</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="combustible.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La pile à combustible</l-fr><l-en>The fuel cell</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chimie, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sch4u/electrolyse.html" data-title="Electrolysis | SCH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SCH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Organic</a>
+<a data-to="index.html#C">Structure</a>
+<a data-to="index.html#D">Energy and rates</a>
+<a data-to="index.html#E">Equilibrium</a>
+<a data-to="index.html#F">Electrochemistry</a>
+</nav>
+<a class="lang" data-to="../../sch4u/electrolyse.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH4U, Chemistry, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a></p>
+</div></footer>
+</template>
+</body>
+</html>
