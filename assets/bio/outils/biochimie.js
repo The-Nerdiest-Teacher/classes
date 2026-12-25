@@ -21,6 +21,8 @@ const B = {
   },
   /* draws f in a frame of its own: its (0,0) is at x, y, and one unit is z times as long */
   dans(x, y, z, f) { const { ox, oy, u } = D; D.ox = D.X(x); D.oy = D.Y(y); D.u = u * z; try { f(); } finally { D.ox = ox; D.oy = oy; D.u = u; } },
+  /* f draws around (x, y), turned by a */
+  tourne(x, y, a, f) { D.tourne(x, y, a, f); },
   alpha(al, f) { if (al < .01) return; const g = D.g; g.save(); f(); g.restore(); },
   bille(k, x, y, r, al = 1, txt, o) { D.ball(this.C[k] || k, x, y, r, al, txt === undefined ? '' : txt, { tc: 'HSP'.includes(k) || k === 'Cl' ? INK : '#fff', ...o }); },
   mots(s, x, y, size, al = 1, o = {}) { if (al < .01) return; D.big(s, x, y, size, al, { w: 650, min: 11, ...o }); },
@@ -58,7 +60,7 @@ const B = {
     return q;
   },
   /* a sugar as a flat tile: glc, gal, fru, rib, dex. (x, y) is its middle, r its radius */
-  sucre(n, x, y, r, al = 1, rot = 0, txt) { D.shade(x, y, r * .8, al * .8); this.img(n, x, y, r, al, rot); if (txt) this.mots(txt, x, y, r * .5, al, { c: '#fff', w: 700, min: 8 }); },
+  sucre(n, x, y, r, al = 1, rot = 0, txt) { r < .5 ? D.pic('ombre', x + .16 * r, y - .26 * r, r * 2.5, al * .3) : D.shade(x, y, r * .8, al * .8); this.img(n, x, y, r, al, rot); if (txt) this.mots(txt, x, y, r * .5, al, { c: '#fff', w: 700, min: 8 }); },
   /* two sugars joined by an oxygen, as seen by an enzyme: e = how far apart they are, tord = how much the bond is bent */
   duo(a, b, x, y, r = 1, al = 1, o = {}) {
     const e = 1.22 * r + (o.e || 0), k = o.tord || 0, dy = -.28 * k * r;
