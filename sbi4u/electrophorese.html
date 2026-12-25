@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’électrophorèse sur gel | SBI4U</title>
+<meta name="description" content="Un gel, du courant, et des morceaux d’ADN se rangent du plus grand au plus petit. C’est ainsi qu’on compare deux ADN.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<meta property="og:title" content="L’électrophorèse sur gel | SBI4U">
+<meta property="og:description" content="Un gel, du courant, et des morceaux d’ADN se rangent du plus grand au plus petit. C’est ainsi qu’on compare deux ADN.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sbi4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/bio/electrophorese/lecon.js" defer></script>
+<script src="../assets/bio/electrophorese/voix.js" defer></script>
+<script src="../assets/bio/outils/genetique.js" defer></script>
+<script src="../assets/bio/electrophorese/film.js" defer></script>
+<script src="../assets/bio/electrophorese/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sbi4u" data-lesson="electrophorese" data-world="voletE">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Biochimie cellulaire</a>
+<a href="index.html#C">Processus métaboliques</a>
+<a href="index.html#D">Homéostasie</a>
+<a href="index.html#E">Génétique moléculaire</a>
+<a href="index.html#F">Populations et écosystèmes</a>
+</nav>
+<a class="lang" href="../en/sbi4u/electrophorese.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#E"><l-fr>Génétique moléculaire</l-fr><l-en>Molecular genetics</l-en></a></p>
+<h1><l-fr>L’électrophorèse sur gel</l-fr><l-en>Gel electrophoresis</l-en></h1>
+<p class="intro"><l-fr>Un gel, du courant, et des morceaux d’ADN se rangent du plus grand au plus petit. C’est ainsi qu’on compare deux ADN.</l-fr><l-en>A gel, an electric current, and pieces of DNA line up from largest to smallest. This is how two DNA samples are compared.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : L’électrophorèse sur gel" data-en="Animated lesson: Gel electrophoresis">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">L’électrophorèse sur gel</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="L’électrophorèse sur gel"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#taille"><l-fr>Pourquoi la distance n’est pas une droite</l-fr><l-en>Why distance is not a straight line</l-en></a></li><li><a href="#morceaux"><l-fr>Compter les morceaux</l-fr><l-en>Counting the pieces</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer pourquoi l’ADN avance vers la borne positive;</l-fr><l-en>explain why DNA moves toward the positive end;</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>expliquer comment le gel trie les morceaux par taille;</l-fr><l-en>explain how the gel sorts pieces by size;</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>lire la taille d’une bande avec une échelle;</l-fr><l-en>read the size of a band with a ladder;</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>expliquer ce qu’est une empreinte génétique;</l-fr><l-en>explain what a DNA fingerprint is;</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>interpréter un gel et dire ce qu’il ne prouve pas.</l-fr><l-en>interpret a gel and say what it does not prove.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffe08a">1</button></td><td><l-fr>Préparer le gel</l-fr><l-en>Preparing the gel</l-en></td><td><l-fr>L’ADN est coupé en morceaux, puis déposé dans les puits.</l-fr><l-en>The DNA is cut into pieces, then loaded into the wells.</l-en></td><td><l-fr>Le gel est un filet plein de petits trous.</l-fr><l-en>The gel is a mesh full of tiny holes.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Le courant tire l’ADN</l-fr><l-en>The current pulls the DNA</l-en></td><td><l-fr>L’ADN est négatif à cause de ses phosphates.</l-fr><l-en>DNA is negative because of its phosphates.</l-en></td><td><l-fr>Il migre vers la borne positive.</l-fr><l-en>It moves toward the positive end.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Les petits vont plus loin</l-fr><l-en>Small pieces go farther</l-en></td><td><l-fr>Plus un morceau est petit, plus il va loin.</l-fr><l-en>The smaller a piece is, the farther it goes.</l-en></td><td><l-fr>Les morceaux de même taille forment une bande.</l-fr><l-en>Pieces of the same size form a band.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#c9efd9">4</button></td><td><l-fr>Lire le gel</l-fr><l-en>Reading the gel</l-en></td><td><l-fr>Une bande = beaucoup de morceaux de la même taille.</l-fr><l-en>One band = many pieces of the same size.</l-en></td><td><l-fr>L’échelle permet de lire les tailles.</l-fr><l-en>The ladder makes it possible to read the sizes.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ead9fb">5</button></td><td><l-fr>Ce qui te distingue</l-fr><l-en>What makes you different</l-en></td><td><l-fr>Le nombre de répétitions change d’une personne à l’autre.</l-fr><l-en>The number of repeats changes from one person to another.</l-en></td><td><l-fr>Une vingtaine d’endroits forment une empreinte génétique.</l-fr><l-en>About twenty places make up a DNA fingerprint.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ead9fb">6</button></td><td><l-fr>Comparer les empreintes</l-fr><l-en>Comparing fingerprints</l-en></td><td><l-fr>Une seule différence suffit pour exclure quelqu’un.</l-fr><l-en>A single difference is enough to rule someone out.</l-en></td><td><l-fr>Une correspondance montre d’où vient l’ADN, pas ce qui s’est passé.</l-fr><l-en>A match shows where the DNA comes from, not what happened.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="taille">
+  <h2><l-fr>Pourquoi la distance n’est pas une droite</l-fr><l-en>Why distance is not a straight line</l-en></h2>
+  <div class="fr"><p>Un morceau deux fois plus grand ne va pas deux fois moins loin. La distance dépend à peu près du logarithme de la taille : entre 250 et 500 paires de bases, l’écart sur le gel est le même qu’entre 2 000 et 4 000. Les petites tailles sont donc bien séparées, et les grandes sont serrées près des puits. C’est pourquoi on compare toujours avec une échelle.</p></div>
+  <div class="en"><p>A piece that is twice as large does not go half as far. The distance depends roughly on the logarithm of the size: between 250 and 500 base pairs, the gap on the gel is the same as between 2,000 and 4,000. Small sizes are therefore well separated, and large ones are crowded near the wells. This is why a ladder is always used for comparison.</p></div>
+</section>
+<section class="notes" id="morceaux">
+  <h2><l-fr>Compter les morceaux</l-fr><l-en>Counting the pieces</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>ADN</th><th>1 coupure</th><th>2 coupures</th><th>3 coupures</th></tr></thead><tbody><tr><td>Linéaire (chromosome)</td><td>2 morceaux</td><td>3 morceaux</td><td>4 morceaux</td></tr><tr><td>Circulaire (plasmide)</td><td>1 morceau</td><td>2 morceaux</td><td>3 morceaux</td></tr></tbody></table></div><p>La somme des tailles des morceaux est toujours égale à la taille de départ. C’est une bonne façon de vérifier un gel.</p></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>DNA</th><th>1 cut</th><th>2 cuts</th><th>3 cuts</th></tr></thead><tbody><tr><td>Linear (chromosome)</td><td>2 pieces</td><td>3 pieces</td><td>4 pieces</td></tr><tr><td>Circular (plasmid)</td><td>1 piece</td><td>2 pieces</td><td>3 pieces</td></tr></tbody></table></div><p>The sizes of the pieces always add up to the starting size. This is a good way to check a gel.</p></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Mène l’enquête</l-fr><l-en>1. Run the investigation</l-en></a></li><li><a href="#ex2"><l-fr>2. Le gel</l-fr><l-en>2. The gel</l-en></a></li><li><a href="#ex3"><l-fr>3. Coupe et compte</l-fr><l-en>3. Cut and count</l-en></a></li><li><a href="#ex4"><l-fr>4. Du sang à l’image</l-fr><l-en>4. From blood to picture</l-en></a></li><li><a href="#ex5"><l-fr>5. Explique avec tes mots</l-fr><l-en>5. Explain in your own words</l-en></a></li><li><a href="#ex6"><l-fr>6. Les mots de la leçon</l-fr><l-en>6. The words of the lesson</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Mène l’enquête</l-fr><l-en>1. Run the investigation</l-en></h2>
+  <p><l-fr>Règle la tension et la durée, lance le gel, puis trouve à qui appartient l’ADN de la trace.</l-fr><l-en>Set the voltage and the time, run the gel, then find out whose DNA is in the trace.</l-en></p>
+  <div class="perso" data-exercice="0"><div class="reglages"></div><canvas width="1000" height="520"></canvas><div class="choixs"></div><p class="effet" role="status"></p></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Le gel</l-fr><l-en>2. The gel</l-en></h2>
+  <p><l-fr>Nomme chaque partie.</l-fr><l-en>Name each part.</l-en></p>
+  <div class="nommer" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Coupe et compte</l-fr><l-en>3. Cut and count</l-en></h2>
+  <p><l-fr>Les tailles sont en paires de bases (pb).</l-fr><l-en>Sizes are in base pairs (bp).</l-en></p>
+  <div class="calcul" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Du sang à l’image</l-fr><l-en>4. From blood to picture</l-en></h2>
+  <p><l-fr>Remets les étapes dans l’ordre.</l-fr><l-en>Put the steps in order.</l-en></p>
+  <div class="ordre" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Explique avec tes mots</l-fr><l-en>5. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Les mots de la leçon</l-fr><l-en>6. The words of the lesson</l-en></h2>
+  <div class="cartes" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#banque"><l-fr>La banque de données génétiques du Canada</l-fr><l-en>Canada’s National DNA Data Bank</l-en></a></li><li><a href="#innocents"><l-fr>L’ADN libère aussi</l-fr><l-en>DNA also sets people free</l-en></a></li></ul>
+
+<section class="notes" id="banque">
+  <h2><l-fr>La banque de données génétiques du Canada</l-fr><l-en>Canada’s National DNA Data Bank</l-en></h2>
+  <div class="fr"><p>Depuis 2000, la GRC garde à Ottawa les empreintes génétiques des personnes condamnées pour des crimes graves et celles trouvées sur des lieux de crime. En octobre 2026, elle comptait plus de 507 000 profils de personnes condamnées et près de 270 000 profils venant de lieux de crime.</p><p>À part le sexe biologique, un profil ne révèle rien sur le corps ni sur la santé. Les noms sont gardés dans un autre registre que l’ADN. Des questions restent : qui doit y être, pour combien de temps, et que faire des profils des adolescents?</p></div>
+  <div class="en"><p>Since 2000, the RCMP has kept in Ottawa the DNA fingerprints of people convicted of serious crimes and those found at crime scenes. In October 2026, it held more than 507,000 profiles of convicted people and nearly 270,000 profiles from crime scenes.</p><p>Apart from biological sex, a profile reveals nothing about the body or health. Names are kept in a separate registry from the DNA. Questions remain: who should be in it, for how long, and what should happen to the profiles of teenagers?</p></div>
+</section>
+<section class="notes" id="innocents">
+  <h2><l-fr>L’ADN libère aussi</l-fr><l-en>DNA also sets people free</l-en></h2>
+  <div class="fr"><p>Guy Paul Morin, un jeune homme de Queensville en Ontario, a été condamné en 1992 pour un meurtre qu’il n’avait pas commis. En 1995, un test d’ADN l’a innocenté. En 2020, grâce à l’ADN et à la généalogie, la police a identifié un autre homme. L’affaire a changé la façon de traiter les preuves au Canada.</p></div>
+  <div class="en"><p>Guy Paul Morin, a young man from Queensville, Ontario, was convicted in 1992 of a murder he had not committed. In 1995, a DNA test cleared him. In 2020, using DNA and family trees, the police identified another man. The case changed how evidence is handled in Canada.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/biology-2e/pages/17-1-biotechnology">OpenStax, Biology 2<sup>e</sup>, 17.1: Biotechnology</a></li><li><a href="https://rcmp.ca/en/national-dna-data-bank/national-dna-data-bank-statistics"><l-fr>GRC : statistiques de la Banque nationale de données génétiques</l-fr><l-en>RCMP: National DNA Data Bank statistics</l-en></a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI4U : E1.6, E2.2, E2.4</l-fr><l-en>SBI4U curriculum (codes of the French document): E1.6, E2.2, E2.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="pcr.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La RPC (PCR)</l-fr><l-en>PCR</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biologie, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sbi4u/electrophorese.html" data-title="Gel electrophoresis | SBI4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Biochemistry</a>
+<a data-to="index.html#C">Metabolic processes</a>
+<a data-to="index.html#D">Homeostasis</a>
+<a data-to="index.html#E">Molecular genetics</a>
+<a data-to="index.html#F">Population dynamics</a>
+</nav>
+<a class="lang" data-to="../../sbi4u/electrophorese.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biology, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+</template>
+</body>
+</html>
