@@ -9,6 +9,11 @@ Object.assign(OUTILS, {
     P.forEach((p, i) => this.shade(...p, .34 * z, A(i) * .8)); P.forEach((p, i) => { if (i && Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) < .95 * z) this.bond(P[i - 1], p, 1, Math.min(A(i), A(i - 1)), .16 * z); });
     P.forEach((p, i) => this.ball(c[i], ...p, .34 * z, A(i), 'C')); return P;
   },
+  /* the same chain with its phosphates: p = [left, right], from 0 to 1 */
+  chaineP(c, x, y, z = 1, al = 1, p = [0, 0], o = {}) {
+    if (al < .01) return []; const Q = this.placesC(c.length, x, y, z), n = c.length - 1; for (const [k, i, s] of [[p[0], 0, -1], [p[1], n, 1]]) if (k > .01) { const w = [Q[i][0] + s * .66 * z * (2 - k), Q[i][1] + (Q[i][1] < y ? .2 : -.2) * z + (1 - k) * z]; this.shade(...w, .3 * z, al * k); if (k > .8) this.bond(Q[i], w, 1, al, .16 * z); this.ball('P', ...w, .31 * z, al * Math.min(1, k * 2), 'P'); }
+    return this.chaineC(c, x, y, z, al, o);
+  },
   co2(x, y, z = 1, al = 1, c = ANCIEN, rot = 0) { this.mol({ a: [['O', -.62, 0], ['C', 0, 0, ' '], ['O', .62, 0]], b: [[0, 1, 2], [1, 2, 2]] }, x, y, z, al, rot); if (al > .01) this.ball(c, x, y, .40 * z, al, 'C'); },
   eau(x, y, z = 1, al = 1, rot = 0) { this.mol({ a: [['H', -.42, -.28], ['O', 0, 0], ['H', .42, -.28]], b: [[0, 1], [1, 2]] }, x, y, z, al, rot); },
   dioxygene(x, y, z = 1, al = 1, rot = 0) { this.mol({ a: [['O', -.36, 0], ['O', .36, 0]], b: [[0, 1, 2]] }, x, y, z, al, rot); },

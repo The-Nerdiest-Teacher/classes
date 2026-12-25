@@ -213,6 +213,16 @@ const EXERCICES = {
     const u = el('ol', 'vf'); r.append(u);
     for (const [m, vrai, p] of X.items) { const li = el('li', '', `<p>${deux(m)}</p>`), c = el('div', 'choix'), dit = el('p', 'dit'); dit.setAttribute('role', 'status'); [[true, ['Vrai', 'True']], [false, ['Faux', 'False']]].forEach(([v, n]) => c.append(bouton('', deux(n), e => { $$('button', c).forEach(b => b.disabled = true); e.currentTarget.classList.add(v === vrai ? 'bon' : 'faux'); dit.innerHTML = `<b>${v === vrai ? bi('Oui.', 'Yes.') : vrai ? bi('C’est vrai.', 'It is true.') : bi('C’est faux.', 'It is false.')}</b> ${deux(p)}`; }))); li.append(c, dit); u.append(li); }
   },
+  /* a number to work out. rep = the answer, tol = part of it that is accepted (.02 = 2 %), unite, explique = how to get there */
+  calcul(X, r) {
+    const u = el('ol', 'calculs'), lire = s => { s = s.replace(/[\s\u00a0\u202f]/g, '').replace(',', '.').replace(/[×x*·]10\^?/i, 'e'); return s && isFinite(s) ? +s : NaN; }; r.append(u);
+    for (const Q of X.items) {
+      const li = el('li', '', `<p>${deux(Q.q)}</p>`), f = el('form', 'compte'), z = el('input'), dit = el('p', 'dit'), ok = bouton('', bi('Vérifier', 'Check')); let essais = 0; z.type = 'text'; z.inputMode = 'decimal'; z.autocomplete = 'off'; nommer(z, 'Ta réponse', 'Your answer', ['aria-label']); ok.type = 'submit'; dit.setAttribute('role', 'status');
+      const montre = () => { dit.className = 'dit'; dit.innerHTML = deux(Q.explique); }; f.append(z, el('span', '', Q.unite ? deux(Q.unite) : ''), ok); li.append(f, dit); u.append(li);
+      f.onsubmit = e => { e.preventDefault(); const v = lire(z.value); if (Number.isNaN(v)) { dit.className = 'dit grave'; dit.innerHTML = bi('Écris un nombre.', 'Write a number.'); return; }
+        if (Math.abs(v - Q.rep) <= Math.max(Math.abs(Q.rep) * (Q.tol ?? .02), 1e-9)) { dit.className = 'dit rien'; dit.innerHTML = bi('Oui. ', 'Yes. ') + deux(Q.explique); } else { essais++; dit.className = 'dit grave'; dit.innerHTML = bi('Pas encore. Recompte. ', 'Not yet. Try again. '); if (essais > 1) dit.append(bouton('revoir clair', bi('Voir le calcul', 'See the working'), montre)); } };
+    }
+  },
   /* a written answer, then a model to compare with */
   ecrit(X, r) {
     const d = el('div', 'ouvertes'); r.append(d);

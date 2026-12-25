@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le cycle de Calvin | SBI4U</title>
+<meta name="description" content="Deuxième moitié de la photosynthèse : comment une plante transforme un gaz, le CO₂, en sucre, puis en bois, en riz ou en pommes de terre.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<meta property="og:title" content="Le cycle de Calvin | SBI4U">
+<meta property="og:description" content="Deuxième moitié de la photosynthèse : comment une plante transforme un gaz, le CO₂, en sucre, puis en bois, en riz ou en pommes de terre.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sbi4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/bio/calvin/lecon.js" defer></script>
+<script src="../assets/bio/calvin/voix.js" defer></script>
+<script src="../assets/bio/outils/metabolisme.js" defer></script>
+<script src="../assets/bio/calvin/film.js" defer></script>
+<script src="../assets/bio/calvin/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sbi4u" data-lesson="calvin" data-world="voletC">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Biochimie cellulaire</a>
+<a href="index.html#C">Processus métaboliques</a>
+<a href="index.html#D">Homéostasie</a>
+<a href="index.html#E">Génétique moléculaire</a>
+<a href="index.html#F">Populations et écosystèmes</a>
+</nav>
+<a class="lang" href="../en/sbi4u/calvin.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Processus métaboliques</l-fr><l-en>Metabolic processes</l-en></a></p>
+<h1><l-fr>Le cycle de Calvin</l-fr><l-en>The Calvin cycle</l-en></h1>
+<p class="intro"><l-fr>Deuxième moitié de la photosynthèse : comment une plante transforme un gaz, le CO<sub>2</sub>, en sucre, puis en bois, en riz ou en pommes de terre.</l-fr><l-en>The second half of photosynthesis: how a plant turns a gas, CO<sub>2</sub>, into sugar, then into wood, rice or potatoes.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Le cycle de Calvin" data-en="Animated lesson: The Calvin cycle">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Le cycle de Calvin</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Le cycle de Calvin"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#etapes"><l-fr>Les trois étapes</l-fr><l-en>The three stages</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>nommer les trois étapes du cycle de Calvin;</l-fr><l-en>name the three stages of the Calvin cycle;</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>suivre les carbones, du CO<sub>2</sub> jusqu’au G3P;</l-fr><l-en>follow the carbons, from CO<sub>2</sub> to G3P;</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>calculer combien de CO<sub>2</sub>, d’ATP et de NADPH coûte un glucose;</l-fr><l-en>work out how many CO<sub>2</sub>, ATP and NADPH one glucose costs;</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>expliquer d’où vient la masse d’un arbre.</l-fr><l-en>explain where the mass of a tree comes from.</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffd9bd">1</button></td><td><l-fr>Dans le stroma</l-fr><l-en>In the stroma</l-en></td><td><l-fr>Le CO<sub>2</sub> arrive de l’air. L’ATP et le NADPH arrivent des thylacoïdes.</l-fr><l-en>CO<sub>2</sub> comes from the air. ATP and NADPH come from the thylakoids.</l-en></td><td><l-fr>Tout se rencontre dans le stroma.</l-fr><l-en>Everything meets in the stroma.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffd9bd">2</button></td><td><l-fr>Fixer le CO<sub>2</sub></l-fr><l-en>Fixing CO<sub>2</sub></l-en></td><td><l-fr>La rubisco colle 3 CO<sub>2</sub> sur 3 RuBP.</l-fr><l-en>Rubisco sticks 3 CO<sub>2</sub> onto 3 RuBP.</l-en></td><td><l-fr>6 PGA, à 3 carbones chacun.</l-fr><l-en>6 PGA, with 3 carbons each.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#c6d4ff">3</button></td><td><l-fr>Donner de l’énergie</l-fr><l-en>Adding energy</l-en></td><td><l-fr>L’ATP et le NADPH transforment chaque PGA en G3P.</l-fr><l-en>ATP and NADPH turn each PGA into G3P.</l-en></td><td><l-fr>6 G3P, un petit sucre à 3 carbones.</l-fr><l-en>6 G3P, a small sugar with 3 carbons.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#c6d4ff">4</button></td><td><l-fr>Un sucre sort</l-fr><l-en>One sugar leaves</l-en></td><td><l-fr>Sur 6 G3P, 1 quitte le cycle.</l-fr><l-en>Out of 6 G3P, 1 leaves the cycle.</l-en></td><td><l-fr>1 G3P pour la plante, 5 pour refaire le RuBP.</l-fr><l-en>1 G3P for the plant, 5 to remake RuBP.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#c9efd9">5</button></td><td><l-fr>Refaire le RuBP</l-fr><l-en>Remaking RuBP</l-en></td><td><l-fr>5 G3P et 3 ATP refont 3 RuBP.</l-fr><l-en>5 G3P and 3 ATP remake 3 RuBP.</l-en></td><td><l-fr>Le cycle est revenu à son point de départ.</l-fr><l-en>The cycle is back where it started.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Le prix d’un glucose</l-fr><l-en>The price of one glucose</l-en></td><td><l-fr>6 CO<sub>2</sub>, 18 ATP et 12 NADPH.</l-fr><l-en>6 CO<sub>2</sub>, 18 ATP and 12 NADPH.</l-en></td><td><l-fr>2 G3P, donc 1 glucose.</l-fr><l-en>2 G3P, so 1 glucose.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Que devient le sucre?</l-fr><l-en>What happens to the sugar?</l-en></td><td><l-fr>La plante assemble les petits sucres en grandes molécules.</l-fr><l-en>The plant joins small sugars into large molecules.</l-en></td><td><l-fr>Saccharose pour voyager, amidon pour garder, cellulose pour construire.</l-fr><l-en>Sucrose for travel, starch for storage, cellulose for building.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="etapes">
+  <h2><l-fr>Les trois étapes</l-fr><l-en>The three stages</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>Étape</th><th>Ce qui se passe</th><th>Carbones</th><th>Énergie</th></tr></thead><tbody><tr><td>1. Fixation</td><td>3 CO<sub>2</sub> + 3 RuBP → 6 PGA</td><td>3 + 15 = 18</td><td>aucune</td></tr><tr><td>2. Réduction</td><td>6 PGA → 6 G3P</td><td>18</td><td>6 ATP et 6 NADPH</td></tr><tr><td>Sortie</td><td>1 G3P quitte le cycle</td><td>3 sortent, 15 restent</td><td>aucune</td></tr><tr><td>3. Régénération</td><td>5 G3P → 3 RuBP</td><td>15</td><td>3 ATP</td></tr></tbody></table></div><p>RuBP veut dire ribulose-1,5-bisphosphate, PGA veut dire 3-phosphoglycérate et G3P veut dire glycéraldéhyde-3-phosphate. Le G3P est la même molécule que dans la glycolyse.</p></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>Stage</th><th>What happens</th><th>Carbons</th><th>Energy</th></tr></thead><tbody><tr><td>1. Fixation</td><td>3 CO<sub>2</sub> + 3 RuBP → 6 PGA</td><td>3 + 15 = 18</td><td>none</td></tr><tr><td>2. Reduction</td><td>6 PGA → 6 G3P</td><td>18</td><td>6 ATP and 6 NADPH</td></tr><tr><td>Exit</td><td>1 G3P leaves the cycle</td><td>3 leave, 15 stay</td><td>none</td></tr><tr><td>3. Regeneration</td><td>5 G3P → 3 RuBP</td><td>15</td><td>3 ATP</td></tr></tbody></table></div><p>RuBP stands for ribulose-1,5-bisphosphate, PGA for 3-phosphoglycerate and G3P for glyceraldehyde-3-phosphate. G3P is the same molecule as in glycolysis.</p></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Qu’est-ce qui limite la photosynthèse?</l-fr><l-en>1. What limits photosynthesis?</l-en></a></li><li><a href="#ex2"><l-fr>2. Le cycle en ordre</l-fr><l-en>2. The cycle in order</l-en></a></li><li><a href="#ex3"><l-fr>3. Les comptes de la plante</l-fr><l-en>3. The plant’s numbers</l-en></a></li><li><a href="#ex4"><l-fr>4. Explique avec tes mots</l-fr><l-en>4. Explain in your own words</l-en></a></li><li><a href="#ex5"><l-fr>5. Les mots de la leçon</l-fr><l-en>5. The words of the lesson</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Qu’est-ce qui limite la photosynthèse?</l-fr><l-en>1. What limits photosynthesis?</l-en></h2>
+  <p><l-fr>Cette plante d’eau libère des bulles d’O<sub>2</sub> : plus elle travaille, plus il y en a. Règle la lumière, le CO<sub>2</sub> et la température, et trouve ce qui la freine.</l-fr><l-en>This water plant releases bubbles of O<sub>2</sub>: the harder it works, the more there are. Set the light, the CO<sub>2</sub> and the temperature, and find what holds it back.</l-en></p>
+  <div class="perso" data-exercice="0"><canvas style="aspect-ratio:2"></canvas><div class="reglages"></div><p class="effet" role="status"></p></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Le cycle en ordre</l-fr><l-en>2. The cycle in order</l-en></h2>
+  <div class="ordre" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Les comptes de la plante</l-fr><l-en>3. The plant’s numbers</l-en></h2>
+  <p><l-fr>Pour 3 CO<sub>2</sub>, le cycle utilise 9 ATP et 6 NADPH, et il donne 1 G3P.</l-fr><l-en>For 3 CO<sub>2</sub>, the cycle uses 9 ATP and 6 NADPH, and gives 1 G3P.</l-en></p>
+  <div class="calcul" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Explique avec tes mots</l-fr><l-en>4. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Les mots de la leçon</l-fr><l-en>5. The words of the lesson</l-en></h2>
+  <div class="cartes" data-exercice="4"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<section class="notes" id="calvin">
+  <h2><l-fr>Comment on a découvert le cycle</l-fr><l-en>How the cycle was discovered</l-en></h2>
+  <div class="fr"><p>Vers 1950, à Berkeley, Andrew Benson, James Bassham et Melvin Calvin donnent à des algues du CO<sub>2</sub> dont le carbone est radioactif. Ils les plongent dans l’alcool bouillant après quelques secondes, puis séparent les molécules sur un papier. Après 5 secondes, presque toute la radioactivité est dans une seule molécule à 3 carbones : le PGA. En attendant un peu plus à chaque essai, ils ont retrouvé tout le chemin. Calvin a reçu le prix Nobel de chimie en 1961. On dit aussi « cycle de Calvin-Benson ».</p></div>
+  <div class="en"><p>Around 1950, in Berkeley, Andrew Benson, James Bassham and Melvin Calvin gave algae CO<sub>2</sub> with radioactive carbon. They dropped them into boiling alcohol after a few seconds, then separated the molecules on paper. After 5 seconds, almost all the radioactivity was in a single molecule with 3 carbons: PGA. By waiting a little longer each time, they worked out the whole path. Calvin received the Nobel Prize in Chemistry in 1961. It is also called the Calvin-Benson cycle.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/biology-2e/pages/8-3-using-light-energy-to-make-organic-molecules">OpenStax, Biology 2<sup>e</sup>, 8.3: Using Light Energy to Make Organic Molecules</a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI4U : C1.2, C1.4, C2.2, C2.3</l-fr><l-en>SBI4U curriculum (codes of the French document): C1.2, C1.4, C2.2, C2.3</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="lumiere.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les réactions lumineuses</l-fr><l-en>The light reactions</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biologie, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sbi4u/calvin.html" data-title="The Calvin cycle | SBI4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Biochemistry</a>
+<a data-to="index.html#C">Metabolic processes</a>
+<a data-to="index.html#D">Homeostasis</a>
+<a data-to="index.html#E">Molecular genetics</a>
+<a data-to="index.html#F">Population dynamics</a>
+</nav>
+<a class="lang" data-to="../../sbi4u/calvin.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biology, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a></p>
+</div></footer>
+</template>
+</body>
+</html>
