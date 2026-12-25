@@ -133,6 +133,8 @@ const El = {
       marque(E, txt, al = 1, m = {}) { if (al < .01) return; const c = m.cote || 1, x = o.x + c * (m.d || 1.0); D.ligne([[o.x, Y(E)], [x, Y(E) + (m.dy || 0)]], m.c || INK, .06, al); D.ball(m.c || INK, o.x, Y(E), .13, al); const px = Math.max(D.min, (m.size || s) * D.u), l = Math.max(...txt.split('|').map(q => D.width(q, px, 650))) / D.u + px * 1.44 / D.u; D.pill(txt, x + c * l / 2, Y(E) + (m.dy || 0), { al, size: m.size || s, bg: m.bg }); return x + c * l; },
       ecart(a, b, txt, al = 1, m = {}) { Ch.cote(m.x ?? o.x, Y(a), Y(b), txt, al, { double: 1, c: m.c || '#12884f', bg: m.bg || self.VERT, cote: m.cote, size: m.size || s, w: .1 }); } };
   },
+  /* voltage of a cell that runs down. E0 in volts, n electrons, x = part of the ions already used (0 to 1). Nernst (1 mol/L at the start) then the final fall */
+  tension(E0, n, x) { const q = Math.min(x, .975), e = E0 - .0296 * 2 / n * Math.log10((1 + q) / (1 - q)); return x <= .975 ? e : e * Math.max(0, 1 - ((x - .975) / .025) ** 1.6); },
   /* the word oxidation or reduction with its half-reaction under it */
   demi(sorte, eq, x, y, size, al = 1, o = {}) { if (al < .01) return; const ox = sorte === 'ox'; D.pill(ox ? (LG === 'en' ? 'oxidation' : 'oxydation') : (LG === 'en' ? 'reduction' : 'réduction'), x, y + size * 1.55, { al, size: size * .8, bg: ox ? this.OX : this.RE }); return Ch.eq(eq, x, y, size, al, o); },
   /* standard reduction potentials used in every lesson: [oxidized form, reduced form, electrons, E° in volts, half-reaction]. Values of OpenStax Chemistry 2e, appendix L, rounded to 0.01 V */
