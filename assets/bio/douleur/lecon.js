@@ -1,5 +1,5 @@
 const LECON = {
-  volet: 'D', rang: 250, outils: 'homeostasie',
+  volet: 'D', rang: 250, plus: 1, outils: 'homeostasie',
   titre: ['La douleur : un signal, pas une punition', 'Pain: a signal, not a punishment'], court: ['La douleur', 'Pain'],
   intro: ['La douleur ne vient pas de la blessure : elle vient d’un message. Des capteurs, deux vitesses de fibres, un relais dans la moelle, et un cerveau qui décide du volume. Chaque étage peut être réglé, et c’est pour ça que frotter, se distraire ou prendre un médicament changent ce que tu ressens.', 'Pain does not come from the wound: it comes from a message. Sensors, two speeds of fibre, a relay in the spinal cord, and a brain that sets the volume. Every floor can be adjusted, and that is why rubbing, distraction or a medicine change what you feel.'],
   codes: 'D1.1, D1.3, D2.4, D3.2', vignette: [1, 2, 'ensuite'],

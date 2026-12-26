@@ -1,5 +1,5 @@
 const LECON = {
-  volet: 'D', rang: 290, outils: 'homeostasie',
+  volet: 'D', rang: 290, plus: 1, outils: 'homeostasie',
   titre: ['Le cœur électrique : du nœud sinusal au choc', 'The electric heart: from the sinus node to the shock'], court: ['Le cœur électrique', 'The electric heart'],
   intro: ['Personne ne commande à ton cœur de battre. Un petit groupe de cellules se dépolarise tout seul, et l’onde suit un chemin fixe : oreillettes, pause, ventricules. L’électrocardiogramme lit ce trajet à travers la peau. Quand le chemin se coupe ou se casse en tourbillons, un stimulateur ou un choc peut remettre l’ordre.', 'Nobody orders your heart to beat. A small group of cells depolarizes on its own, and the wave follows a fixed path: atria, pause, ventricles. The electrocardiogram reads that path through the skin. When the path is cut, or breaks into whirlpools, a pacemaker or a shock can put the order back.'],
   codes: 'D1.1, D1.2, D1.3, D2.4', vignette: [2, 1, 'remettent'],

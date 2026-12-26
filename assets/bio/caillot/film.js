@@ -150,10 +150,10 @@ function creerFilm({ at, SC, _, LG }) {
       PLfuite(0, y0 + (v ? 1.4 : 1.6), t, a, cl(1 - tr * 1.4), v ? .7 : .9);
       PLbouchon(g * .25, y0 + (v ? 1.0 : 1.2), (v ? 1.1 : 1.3) * Math.min(1, .35 + tr), tr, a, { n: 16 });
       for (let i = 0; i < 5; i++) { const u = ((t * .3 + i / 5) % 1); PLplaq((i % 2 ? 1 : -1) * (v ? 3.4 : 5.4) * (1 - u) + g * .25 * u, y0 + (v ? 2.4 : 2.9) - u * (v ? 1.1 : 1.3), v ? .28 : .34, a * tr * Math.min(1, u * 4, (1 - u) * 5), u, i); }
-      const bx = v ? 0 : -7.6, by = v ? 4.6 : 2.4;
+      const bx = v ? 0 : -6.2, by = v ? 4.6 : 2.4;
       PLboucle(bx, by, v ? .9 : 1.1, a * po);
-      pil(_('plaquette collée', 'platelet stuck on'), bx - (v ? 2.0 : 2.6), by, a * po, { size: v ? .26 : .34, ...PM });
-      pil(_('elle en appelle d’autres', 'it calls in others'), bx + (v ? 2.1 : 2.8), by, a * po, { size: v ? .26 : .34, ...PM });
+      pil(_('plaquette collée', 'platelet stuck on'), bx - (v ? 2.9 : 3.2), by, a * po, { size: v ? .26 : .34, ...PM });
+      pil(_('elle en appelle d’autres', 'it calls in others'), bx + (v ? 2.9 : 3.4), by, a * po, { size: v ? .26 : .34, ...PM });
       pil(_('rétroaction positive', 'positive feedback'), bx, by + (v ? 1.6 : 1.9), a * po, { size: v ? .32 : .44, ...PC, w: 750 });
       pil(_('le bouchon grossit jusqu’à fermer le trou', 'the plug grows until the hole is closed'), v ? 0 : 6.2, v ? -1.8 : 3.3, a * app(t, T.tr, 1.0), { size: v ? .3 : .4, ...PJ });
       pil(_('la paroi saine repousse les plaquettes', 'healthy wall pushes platelets away'), v ? 0 : 6.2, v ? -3.2 : -3.3, a * pl, { size: v ? .3 : .4, ...PV });

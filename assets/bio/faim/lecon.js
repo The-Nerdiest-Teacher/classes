@@ -1,5 +1,5 @@
 const LECON = {
-  volet: 'D', rang: 240, outils: 'homeostasie',
+  volet: 'D', rang: 240, plus: 1, outils: 'homeostasie',
   titre: ['La faim : qui décide que tu as assez mangé', 'Hunger: who decides you have had enough'], court: ['La faim', 'Hunger'],
   intro: ['Tu manges environ mille fois par année, et pourtant ton poids bouge à peine. Entre l’estomac, l’intestin, le tissu gras et un centre du cerveau, une boucle hormonale compte pour toi, en minutes et en semaines.', 'You eat about a thousand meals a year, yet your weight barely moves. Between the stomach, the intestine, fat tissue and one centre of the brain, a hormonal loop keeps the count for you, in minutes and in weeks.'],
   codes: 'D1.1, D1.3, D2.4, D3.1', vignette: [1, 1, 'bouchees'],

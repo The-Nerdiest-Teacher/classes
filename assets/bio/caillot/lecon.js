@@ -1,5 +1,5 @@
 const LECON = {
-  volet: 'D', rang: 220, outils: 'homeostasie',
+  volet: 'D', rang: 220, plus: 1, outils: 'homeostasie',
   titre: ['Le caillot : quand le sang se répare', 'The clot: when blood repairs itself'], court: ['Caillot', 'Clot'],
   intro: ['Une coupure au doigt saigne une minute ou deux, puis s’arrête toute seule. Derrière ce petit miracle : un vaisseau qui se serre, des plaquettes qui s’appellent et un filet de fibrine.', 'A cut on your finger bleeds for a minute or two, then stops on its own. Behind that small miracle: a vessel that tightens, platelets that call each other and a net of fibrin.'],
   codes: 'D1.1, D1.3, D2.4, D3.1', vignette: [2, 0, 'positive'],

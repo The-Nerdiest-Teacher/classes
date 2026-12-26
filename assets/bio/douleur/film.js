@@ -117,7 +117,7 @@ function creerFilm({ at, SC, _, LG }) {
       pil(_(v ? 'fibre C|0,5 à 2,5 m/s' : 'fibre C : 0,5 à 2,5 m/s', v ? 'C fibre|0.5 to 2.5 m/s' : 'C fibre: 0.5 to 2.5 m/s'), v ? 0 : -2.4, v ? -.4 : -3.0, a * se, { size: v ? .28 : .4, ...PJ, w: 750 });
       pil(_('le coup sec d’abord', 'the sharp hit first'), v ? 0 : 6.0, v ? -2.3 : -2.2, a * en, { size: v ? .3 : .42, ...PC });
       pil(_('la brûlure sourde ensuite', 'the dull burn afterwards'), v ? 0 : 6.0, v ? -3.4 : -3.3, a * en, { size: v ? .3 : .42, ...PJ });
-      pil(_('la myéline fait toute la différence', 'myelin makes all the difference'), v ? 0 : -8.6, v ? -4.6 : -2.6, a * my, { size: v ? .28 : .38, ...PG });
+      pil(_('la myéline change tout', 'myelin changes everything'), v ? 0 : -8.8, v ? -4.6 : -2.6, a * my, { size: v ? .28 : .38, ...PG });
     },
     /* the relay, the crossing, the thalamus, the cortex */
     2(t) {

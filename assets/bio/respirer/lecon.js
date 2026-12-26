@@ -1,5 +1,5 @@
 const LECON = {
-  volet: 'D', rang: 230, outils: 'homeostasie',
+  volet: 'D', rang: 230, plus: 1, outils: 'homeostasie',
   titre: ['Respirer : qui commande ton souffle', 'Breathing: who gives the order'], court: ['Respirer', 'Breathing'],
   intro: ['Tu respires environ vingt mille fois par jour sans y penser. Un petit centre dans le tronc cérébral donne le rythme, et ce n’est pas le manque d’oxygène qui le réveille : c’est le gaz carbonique.', 'You breathe about twenty thousand times a day without thinking about it. A small centre in the brainstem sets the rhythm, and it is not a lack of oxygen that wakes it: it is carbon dioxide.'],
   codes: 'D1.1, D1.3, D2.4, D3.1', vignette: [2, 1, 'acide'],

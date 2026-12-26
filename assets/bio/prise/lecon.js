@@ -1,5 +1,5 @@
 const LECON = {
-  volet: 'D', rang: 300, outils: 'homeostasie',
+  volet: 'D', rang: 300, plus: 1, outils: 'homeostasie',
   titre: ['Lire une prise de sang', 'Reading a blood test'], court: ['Lire une prise de sang', 'Reading a blood test'],
   intro: ['Un tube de quelques millilitres, et des dizaines de nombres. Chacun suit une variable que ton corps règle sans arrêt : l’eau, le potassium, le sucre, les déchets, l’oxygène. À côté de chaque résultat, un intervalle, qui n’est pas une frontière entre santé et maladie. Apprends à lire le motif plutôt qu’un seul nombre.', 'A tube of a few millilitres, and dozens of numbers. Each one follows a variable your body keeps adjusting: water, potassium, sugar, waste, oxygen. Beside each result sits a range, which is not a border between health and illness. Learn to read the pattern rather than a single number.'],
   codes: 'D1.1, D1.3, D2.4, D3.2', vignette: [1, 1, 'dehors'],

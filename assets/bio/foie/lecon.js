@@ -1,5 +1,5 @@
 const LECON = {
-  volet: 'D', rang: 270, outils: 'homeostasie',
+  volet: 'D', rang: 270, plus: 1, outils: 'homeostasie',
   titre: ['Le foie : l’usine qui tient l’équilibre', 'The liver: the plant that holds the balance'], court: ['Le foie', 'The liver'],
   intro: ['Un kilo et demi, posé juste sous tes côtes, par où passe tout ce que tu avales. Le foie range le sucre, fabrique les protéines du sang, transforme l’ammoniac en urée, prépare la bile et démonte l’alcool et les médicaments. Il travaille pendant que tu dors, et on le remarque seulement quand il lâche.', 'A kilo and a half, tucked under your ribs, through which everything you swallow passes. The liver files sugar away, makes the proteins of the blood, turns ammonia into urea, prepares bile and takes apart alcohol and medicines. It works while you sleep, and gets noticed only when it fails.'],
   codes: 'D1.1, D1.3, D2.4, D3.1', vignette: [0, 1, 'intestin'],

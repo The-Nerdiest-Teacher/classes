@@ -1,5 +1,5 @@
 const LECON = {
-  volet: 'D', rang: 200, outils: 'homeostasie',
+  volet: 'D', rang: 200, plus: 1, outils: 'homeostasie',
   titre: ['Le sommeil et ton horloge', 'Sleep and your body clock'], court: ['Sommeil', 'Sleep'],
   intro: ['Tu n’arrives pas à t’endormir à 22 h, mais le réveil sonne à 6 h 30. Ce n’est pas de la paresse : à ton âge, ton horloge interne a vraiment reculé.', 'You cannot fall asleep at 10 p.m., but the alarm goes off at 6:30. This is not laziness: at your age, your internal clock really has moved back.'],
   codes: 'D1.1, D1.3, D2.4, D3.1', vignette: [2, 1, 'eteint'],

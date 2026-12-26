@@ -1,5 +1,5 @@
 const LECON = {
-  volet: 'D', rang: 210, outils: 'homeostasie',
+  volet: 'D', rang: 210, plus: 1, outils: 'homeostasie',
   titre: ['L’oxygène et l’hémoglobine', 'Oxygen and haemoglobin'], court: ['Oxygène', 'Oxygen'],
   intro: ['Tu montes un escalier en courant et tes jambes brûlent. L’oxygène est bien dans ton sang : toute la question est de savoir où il accepte de descendre.', 'You run up a flight of stairs and your legs burn. The oxygen is there in your blood: the whole question is where it agrees to get off.'],
   codes: 'D1.1, D1.3, D2.4, D3.1', vignette: [2, 1, 'repos'],
