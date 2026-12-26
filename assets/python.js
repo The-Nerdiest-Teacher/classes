@@ -354,6 +354,7 @@ function runner(pre, i) {
   area.setAttribute("autocomplete", "off"); area.setAttribute("autocorrect", "off");
   con.setAttribute("role", "log"); con.setAttribute("aria-live", "polite"); con.setAttribute("aria-label", T.output);
   con.tabIndex = 0; con.hidden = true;
+  area.defaultValue = original;                         // handin.js looks here to see what the student added
   area.value = store.get(key) ?? original;
   const save = () => { paint(); store.set(key, area.value === original ? null : area.value); };
   area.oninput = e => {
