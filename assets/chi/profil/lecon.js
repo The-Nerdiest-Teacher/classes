@@ -45,7 +45,7 @@ const LECON = {
       ligne: [['Eₐ : du palier des réactifs au sommet.', 'Eₐ: from the reactant level to the top.'], ['ΔH : du palier des réactifs au palier des produits.', 'ΔH: from the reactant level to the product level.']],
       question: { q: ['Une réaction a une très petite Eₐ. Que sait-on de ΔH?', 'A reaction has a very small Eₐ. What do we know about ΔH?'], choix: [['ΔH est très négatif', 'ΔH is very negative'], ['ΔH est très petit', 'ΔH is very small'], ['rien', 'nothing']], bon: 2, oui: ['Oui! La hauteur de la colline ne dit rien sur le palier d’arrivée.', 'Yes! The height of the hill says nothing about the final level.'], non: [['Pas tout à fait. Les deux ne sont pas liés.', 'Not quite. The two are not linked.'], ['Pas tout à fait. Les deux ne sont pas liés.', 'Not quite. The two are not linked.'], 0] } },
     { id: 5, titre: ['La réaction inverse', 'The reverse reaction'], tag: ['inverse', 'reverse'], phrases: [
-      ['Le même dessin se lit à l’{envers}envers : CO₂ et NO redonnent CO et NO₂.', 'The same drawing can be read {envers}backwards: CO₂ and NO give CO and NO₂ back.'],
+      ['Le même dessin se lit à l’{envers}envers : CO₂ et NO redonnent CO et NO₂.', 'The same drawing can be followed {envers}backwards: CO₂ and NO give CO and NO₂ back.'],
       ['Cette fois, on part du palier du bas. L’énergie d’activation {inverse}inverse est plus grande : 132 plus 226, soit {somme}358 kilojoules par mole.', 'This time, we start from the lower level. The {inverse}reverse activation energy is larger: 132 plus 226, which is {somme}358 kilojoules per mole.'],
       ['Et ΔH change de {signe}signe : plus 226.', 'And ΔH changes {signe}sign: plus 226.']
     ],
@@ -134,5 +134,5 @@ const LECON = {
     ['OpenStax, Chemistry 2e, 12.5 Collision Theory', 'https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory'],
     ['OpenStax, Chemistry 2e, Appendix G', 'https://openstax.org/books/chemistry-2e/pages/g-standard-thermodynamic-properties-for-selected-substances']
   ],
-  dire: { fr: { 'Eₐ': 'E a' }, en: { 'Eₐ': 'E A' } }
+  dire: { fr: { 'Eₐ': 'E a' }, en: { 'separate': 'separrate', 'Eₐ': 'E A' } }
 };

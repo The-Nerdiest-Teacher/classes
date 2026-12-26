@@ -138,5 +138,5 @@ const LECON = {
     ['University of Wisconsin, Removing tarnish from silver', 'https://demolab.chem.wisc.edu/electrochemistry-removing-tarnish-from-silver-using-an-electrochemical-cell/'],
     ['New Mexico Bureau of Geology, Circular 86', 'https://geoinfo.nmt.edu/publications/monographs/circulars/86']
   ],
-  dire: { fr: {}, en: {} }
+  dire: { fr: {}, en: { 'lead': 'led' } }
 };

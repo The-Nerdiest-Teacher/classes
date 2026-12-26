@@ -143,5 +143,5 @@ const LECON = {
     ['Saylor, General Chemistry, Superconductors', 'https://saylordotorg.github.io/text_general-chemistry-principles-patterns-and-applications-v1.0/s16-07-superconductors.html'],
     ['OpenStax, College Physics, 34.6 High-temperature Superconductors', 'https://openstax.org/books/college-physics/pages/34-6-high-temperature-superconductors']
   ],
-  dire: { fr: { 'kelvins': 'kelvine' }, en: {} }
+  dire: { fr: { 'kelvins': 'kelvine' }, en: { 'alternate': 'alternait' } }
 };

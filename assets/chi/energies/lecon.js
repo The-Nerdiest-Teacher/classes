@@ -137,5 +137,5 @@ const LECON = {
     ['Commission de l’énergie de l’Ontario, 2025 Supply Mix Data', 'https://www.oeb.ca/sites/default/files/2025-supply-mix-data-update.pdf'],
     ['University of Calgary, Energy Education, CANDU', 'https://energyeducation.ca/encyclopedia/CANDU']
   ],
-  dire: { fr: { 'mc²': 'emme cé deux' }, en: { 'mc²': 'M C squared' } }
+  dire: { fr: { 'mc²': 'emme cé deux' }, en: { 'separate': 'separrate', 'mc²': 'M C squared' } }
 };

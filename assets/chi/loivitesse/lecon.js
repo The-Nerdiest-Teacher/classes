@@ -143,5 +143,5 @@ const LECON = {
     ['OpenStax, Chemistry 2e, 12.4 Integrated Rate Laws', 'https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws'],
     ['OpenStax, Chemistry, 21.3 Radioactive Decay', 'https://openstax.org/books/chemistry/pages/21-3-radioactive-decay']
   ],
-  dire: { fr: { 'NOCl': 'enne o cé elle',}, en: {} }
+  dire: { fr: { 'NOCl': 'enne o cé elle',}, en: { 'read': 'red' } }
 };

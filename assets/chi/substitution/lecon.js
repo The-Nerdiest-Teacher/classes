@@ -121,5 +121,5 @@ const LECON = {
     ['US EPA, Frequently Asked Questions about the Ozone Layer', 'https://19january2025snapshot.epa.gov/ozone-layer-protection/frequently-asked-questions-about-ozone-layer/index.html'],
     ['Environnement Canada, Protocole de Montréal', 'https://www.canada.ca/fr/environnement-changement-climatique/organisation/affaires-internationales/partenariats-organisations/appauvrissement-ozone-protocole-montreal.html']
   ],
-  dire: { fr: {}, en: { 'Zaitsev’s': 'zite sefs' } }
+  dire: { fr: {}, en: { 'tears': 'tairs', 'tear': 'tair', 'Zaitsev’s': 'zite sefs' } }
 };

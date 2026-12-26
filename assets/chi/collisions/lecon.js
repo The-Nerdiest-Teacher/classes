@@ -128,5 +128,5 @@ const LECON = {
     ['University of Oxford, Virtual Chemistry: NO₂ + CO', 'https://vrchemistry.chem.ox.ac.uk/rates/newhtml/molcol5.htm'],
     ['Prix Nobel de chimie 1999, communiqué de presse', 'https://www.nobelprize.org/prizes/chemistry/1999/press-release/']
   ],
-  dire: { fr: { 'Eₐ': 'E a' }, en: { 'Eₐ': 'E A' } }
+  dire: { fr: { 'Eₐ': 'E a' }, en: { 'lives': 'livz', 'Eₐ': 'E A' } }
 };

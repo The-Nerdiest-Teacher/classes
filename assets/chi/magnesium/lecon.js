@@ -130,5 +130,5 @@ const LECON = {
     ['Moorpark College, Chem 1B, Experiment 2', 'https://www.moorparkcollege.edu/sites/moorparkcollege/files/media/pdf_document/2020/chem_1b_expt2.pdf'],
     ['OpenStax, Chemistry 2e, 5.3 Enthalpy', 'https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy']
   ],
-  dire: { fr: { 'Q': 'ku' }, en: {} }
+  dire: { fr: { 'Q': 'ku' }, en: { 'read': 'red', 'close': 'cloze' } }
 };

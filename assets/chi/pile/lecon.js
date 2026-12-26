@@ -139,5 +139,5 @@ const LECON = {
     ['IEEE Spectrum, The voltaic pile', 'https://spectrum.ieee.org/voltaic-pile-first-battery'],
     ['Princeton University, A History of Galvanic and Voltaic Cells', 'https://commons.princeton.edu/josephhenry/a-history-of-galvanic-voltaic-cells/']
   ],
-  dire: { fr: {}, en: {} }
+  dire: { fr: {}, en: { 'separates': 'separrates' } }
 };

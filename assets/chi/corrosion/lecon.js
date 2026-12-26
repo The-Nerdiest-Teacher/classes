@@ -134,5 +134,5 @@ const LECON = {
     ['Inspectioneering, coût mondial de la corrosion selon NACE (2016)', 'https://inspectioneering.com/news/2016-03-08/5202/nace-study-estimates-global-cost-of-corrosion-at-25-trillion-ann'],
     ['Université de Waterloo, corrosion de l’acier dans le béton des ponts', 'https://uwspace.uwaterloo.ca/handle/10012/9210']
   ],
-  dire: { fr: {}, en: {} }
+  dire: { fr: {}, en: { 'conducts': 'condukts' } }
 };

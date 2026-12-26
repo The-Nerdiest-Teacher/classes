@@ -117,5 +117,5 @@ const LECON = {
     ['OpenStax, Organic Chemistry, 3.1 Functional Groups', 'https://openstax.org/books/organic-chemistry/pages/3-1-functional-groups'],
     ['LibreTexts Chemistry, Functional Groups', 'https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_(OpenStax)/03%3A_Organic_Compounds-_Alkanes_and_Their_Stereochemistry/3.01%3A_Functional_Groups']
   ],
-  dire: { fr: {}, en: { '-oic': 'oh-ick', '-one': 'own' } }
+  dire: { fr: {}, en: { 'read': 'red', '-oic': 'oh-ick', '-one': 'own' } }
 };

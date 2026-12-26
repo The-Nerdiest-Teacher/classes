@@ -118,5 +118,5 @@ const LECON = {
     ['FAO, Codex Alimentarius, Vegetable Oils', 'https://www.fao.org/4/y2774E/y2774e04.htm'],
     ['Wikipedia, Markovnikov’s Rule', 'https://en.wikipedia.org/wiki/Markovnikov%27s_rule']
   ],
-  dire: { fr: {}, en: {} }
+  dire: { fr: {}, en: { 'separates': 'separrates' } }
 };

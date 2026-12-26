@@ -137,5 +137,5 @@ const LECON = {
     ['Chemguide, Crude oil and fractional distillation', 'https://chemguide.co.uk/14to16/organic/distilling.html'],
     ['Penn State, Refining of Petroleum into Fuels', 'https://courses.ems.psu.edu/egee439/book/export/html/7']
   ],
-  dire: { fr: {}, en: {} }
+  dire: { fr: {}, en: { 'separate': 'separrate', 'close': 'cloze' } }
 };

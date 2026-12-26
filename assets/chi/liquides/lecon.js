@@ -140,5 +140,5 @@ const LECON = {
     ['AMSOIL, The Cold War : Why Your Engine’s Winter Oil Grade Matters', 'https://blog.amsoil.com/the-cold-war-why-your-engines-winter-oil-grade-matters-more-than-you-think/'],
     ['Physics Today, Walking on water', 'https://physicstoday.aip.org/quick-study/walking-on-water']
   ],
-  dire: { fr: { '5W-30': 'cinq double vé trente', 'millinewtons': 'mili nioutonne' }, en: { '5W-30': 'five W thirty' } }
+  dire: { fr: { '5W-30': 'cinq double vé trente', 'millinewtons': 'mili nioutonne' }, en: { 'lives': 'livz', '5W-30': 'five W thirty' } }
 };

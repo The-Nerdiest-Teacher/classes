@@ -128,5 +128,5 @@ const LECON = {
     ['OpenStax, Chemistry 2e, 7.5 Strengths of Ionic and Covalent Bonds', 'https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds'],
     ['OpenStax, Biology 2e, 6.4 ATP: Adenosine Triphosphate', 'https://openstax.org/books/biology-2e/pages/6-4-atp-adenosine-triphosphate']
   ],
-  dire: { fr: {}, en: {} }
+  dire: { fr: {}, en: { 'separate': 'separrate', 'estimate': 'estimit' } }
 };

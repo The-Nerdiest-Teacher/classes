@@ -137,5 +137,5 @@ const LECON = {
     ['Gouvernement de l’Ontario, pollution par le mercure dans les rivières English et Wabigoon', 'https://www.ontario.ca/page/mercury-contamination-english-and-wabigoon-rivers-near-grassy-narrows-wabaseemoong-independent-nations'],
     ['Gazette du Canada, règlement sur les fabriques de chlore au mercure (2019)', 'https://gazette.gc.ca/rp-pr/p2/2019/2019-04-17/html/sor-dors88-eng.html']
   ],
-  dire: { fr: { 'NaOH': 'enne a o ache', 'Narrows': 'naroze', 'Grassy': 'grassi', 'Wabaseemoong': 'ouabassimoune' }, en: { 'Wabaseemoong': 'wahba see moong' } }
+  dire: { fr: { 'NaOH': 'enne a o ache', 'Narrows': 'naroze', 'Grassy': 'grassi', 'Wabaseemoong': 'ouabassimoune' }, en: { 'live': 'liv', 'Wabaseemoong': 'wahba see moong' } }
 };

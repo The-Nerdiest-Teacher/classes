@@ -139,5 +139,5 @@ const LECON = {
     ['NASA, Environmental Control and Life Support Systems', 'https://www.nasa.gov/reference/environmental-control-and-life-support-systems-eclss'],
     ['U.S. EPA, Metal Recovery Technologies: Electrowinning', 'https://19january2021snapshot.epa.gov/sites/static/files/documents/metal-ewin.pdf']
   ],
-  dire: { fr: {}, en: {} }
+  dire: { fr: {}, en: { 'conducts': 'condukts' } }
 };

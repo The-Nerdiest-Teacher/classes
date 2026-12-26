@@ -137,5 +137,5 @@ const LECON = {
     ['OpenStax, Chemistry 2e, 10.3 Phase Transitions', 'https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions'],
     ['New York City Global Partners, Toronto Deep Lake Water Cooling', 'https://www.nyc.gov/assets/globalpartners/downloads/pdf/Toronto_DLWC.pdf']
   ],
-  dire: { fr: { 'Q': 'ku' }, en: {} }
+  dire: { fr: { 'Q': 'ku' }, en: { 'separate': 'separrate' } }
 };

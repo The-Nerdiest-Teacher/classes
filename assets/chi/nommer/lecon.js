@@ -137,5 +137,5 @@ const LECON = {
     ['U.S. Energy Information Administration, Octane in depth', 'https://www.eia.gov/energyexplained/gasoline/octane-in-depth.php'],
     ['ChEBI, Isobutane', 'https://www.ebi.ac.uk/chebi/CHEBI:30363']
   ],
-  dire: { fr: {}, en: { '-yne': 'ein', Di: 'die', tri: 'try' } }
+  dire: { fr: {}, en: { 'read': 'red', '-yne': 'ein', Di: 'die', tri: 'try' } }
 };

@@ -132,5 +132,5 @@ const LECON = {
     ['Thomas Martin Lowry and Acid-Base Theory, ChemistryViews', 'https://chemistryviews.org/?p=88191'],
     ['Royal Society of Chemistry, Diffusion of ammonia and hydrogen chloride', 'https://edu.rsc.org/exhibition-chemistry/demonstrating-the-diffusion-of-ammonia-and-hydrogen-chloride/4013696.article']
   ],
-  dire: { fr: {}, en: {} }
+  dire: { fr: {}, en: { 'separates': 'separrates' } }
 };

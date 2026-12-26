@@ -122,5 +122,5 @@ const LECON = {
     ['Nature, Adhesive Force of a Single Gecko Foot-Hair', 'https://www.nature.com/articles/35015203'],
     ['PNAS, Evidence for van der Waals Adhesion in Gecko Setae', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC129431']
   ],
-  dire: { fr: {}, en: {} }
+  dire: { fr: {}, en: { 'separate': 'separrate' } }
 };

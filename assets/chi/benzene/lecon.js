@@ -120,5 +120,5 @@ const LECON = {
     ['UK Government, Toluene: toxicological overview', 'https://www.gov.uk/government/publications/toluene-information-for-the-public-toxicology-and-incident-management/toluene-toxicological-overview'],
     ['University of Bristol, Molecule of the Month, Benzene', 'https://www.chm.bris.ac.uk/motm/benzene/benzenev.htm']
   ],
-  dire: { fr: {}, en: {} }
+  dire: { fr: {}, en: { 'alternate': 'alternait' } }
 };

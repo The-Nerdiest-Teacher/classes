@@ -140,5 +140,5 @@ const LECON = {
     ['Gouvernement de la Colombie-Britannique, Lead-acid batteries', 'https://www2.gov.bc.ca/gov/content/environment/waste-management/recycling/extended-producer-responsibility/lead-acid-batteries'],
     ['Ville de Toronto, Lithium-ion batteries', 'https://www.toronto.ca/lithium-ion-batteries']
   ],
-  dire: { fr: { '6,8': 'sisse virgule huit' }, en: {} }
+  dire: { fr: { '6,8': 'sisse virgule huit' }, en: { 'lead': 'led' } }
 };
