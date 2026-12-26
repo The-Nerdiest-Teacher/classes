@@ -12,12 +12,14 @@ const T = fr ? {
   lost: "La connexion ne fonctionne pas. Vérifie le Wi-Fi : la page essaie de nouveau toute seule.",
   stopped: "Ce billet d'entrée est encore fermé. Appuie sur Commencer quand ton enseignant l'ouvrira.",
   typed: "Ta réponse",
-  blank: n => (n.length > 1 ? `Les questions ${n.slice(0, -1).join(", ")} et ${n.at(-1)} n'ont pas de réponse.` : `La question ${n[0]} n'a pas de réponse.`) + " Réponds, ou appuie encore sur le bouton pour envoyer quand même.",
+  choose: "Choisis…", line: "Choisis les lignes dans le bon ordre. Pour en retirer une, choisis-la encore.", mineis: "Ton ordre", bank: "Les lignes à placer",
+  blank: n => (n.length > 1 ? `Les questions ${n.slice(0, -1).join(", ")} et ${n.at(-1)} ne sont pas terminées. Termine-les` : `La question ${n[0]} n'est pas terminée. Termine-la`) + ", ou appuie encore sur le bouton pour envoyer quand même.",
   sending: "Envoi en cours…", send: "Envoyer mes réponses",
   score: (s, t) => `Ton résultat : ${s} sur ${t}`, saved: n => `C'est enregistré pour le numéro ${n}. Lis les explications avant de fermer la page.`,
   again: n => `Tu as déjà fait ce billet d'entrée avec le numéro ${n}. Voici tes réponses de la première fois, la seule qui compte.`,
   arrived: "Tes réponses sont arrivées", noscore: n => `Elles sont enregistrées pour le numéro ${n}, mais la connexion a coupé avant le résultat. Pour le voir, recharge la page et tape encore ton numéro.`,
   right: "Bonne réponse.", wrong: "Ce n'est pas la bonne réponse.", none: "Pas de réponse.", answer: "La bonne réponse : ", yours: "ta réponse", key: "bonne réponse",
+  partly: p => `En partie : ${p} point.`, spelt: "On écrit : ", expected: "Le bon ordre :",
   errors: {
     number: "Ce numéro n'est pas dans la liste du cours. Vérifie les 5 chiffres, puis essaie de nouveau.",
     closed: "Ce billet d'entrée vient de fermer, et tes réponses ne sont pas parties. Parles-en à ton enseignant.",
@@ -33,12 +35,14 @@ const T = fr ? {
   lost: "The connection is not working. Check the Wi-Fi: the page tries again by itself.",
   stopped: "This entry ticket is still closed. Press Start when your teacher opens it.",
   typed: "Your answer",
-  blank: n => (n.length > 1 ? `Questions ${n.slice(0, -1).join(", ")} and ${n.at(-1)} have no answer.` : `Question ${n[0]} has no answer.`) + " Answer, or press the button again to send anyway.",
+  choose: "Choose…", line: "Choose the lines in the right order. To take one out, choose it again.", mineis: "Your order", bank: "Lines to place",
+  blank: n => (n.length > 1 ? `Questions ${n.slice(0, -1).join(", ")} and ${n.at(-1)} are not finished. Finish them` : `Question ${n[0]} is not finished. Finish it`) + ", or press the button again to send anyway.",
   sending: "Sending…", send: "Send my answers",
   score: (s, t) => `Your result: ${s} out of ${t}`, saved: n => `It is saved for number ${n}. Read the explanations before you close the page.`,
   again: n => `You have already done this entry ticket with number ${n}. Here are your answers from the first time, the only one that counts.`,
   arrived: "Your answers have arrived", noscore: n => `They are saved for number ${n}, but the connection dropped before the result came back. To see it, reload the page and type your number again.`,
   right: "Right.", wrong: "That is not the right answer.", none: "No answer.", answer: "The right answer: ", yours: "your answer", key: "right answer",
+  partly: p => `Partly right: ${p} of a mark.`, spelt: "The spelling: ", expected: "The right order:",
   errors: {
     number: "This number is not on the course list. Check the 5 digits, then try again.",
     closed: "This entry ticket has just closed, and your answers were not sent. Talk to your teacher.",
@@ -75,55 +79,146 @@ function program(code) {                                     // the colours of p
 }
 
 let number = "", asked = [], orders = [], over = false;
-const typed = f => f.querySelector(".typed input");
-const dot = (f, value) => f.querySelector(`.pick [value="${value}"]`);
 const shuffled = n => {
   const o = [...Array(n).keys()];
   for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
   return o;
 };
+const bare = t => tidy(t.replaceAll("`", "").replaceAll("⏎", " / "));      // a menu cannot show code
+const num = n => n.toLocaleString(fr ? "fr-CA" : "en-CA", { maximumFractionDigits: 2 });
 
-/* Two neighbours do not see the choices in the same order. What is sent is the value, the place in the answer key. */
+/* Each kind of question: its choices (shuffled, so that two neighbours do not see the same order), how it is drawn, read, filled in again, and marked.
+   Lines to put in order are shown as the key gives them, because the key never gives them in the right order.
+   What is sent is always the place in the answer key: 2, [0, 2] or [2, 0, null, 1]. A typed answer is sent as it is, and a blank is null. */
+const KINDS = {
+  choice: {
+    of: q => q.options,
+    draw(f, q, order, name, type = "radio") {
+      const pick = make("div", "pick");
+      for (const k of order) {
+        const label = make("label"), box = make("input"), words = make("span");
+        box.type = type; box.name = name; box.value = k;
+        words.append(...rich(q.options[k]));
+        label.append(box, " ", words);
+        pick.append(label);
+      }
+      f.append(pick);
+    },
+    read: f => { const on = f.querySelector(":checked"); return on ? Number(on.value) : null; },
+    fill(f, a) { for (const k of [a].flat()) { const box = f.querySelector(`[value="${k}"]`); if (box) box.checked = true; } },
+    mark(f, q, key) {
+      for (const box of f.querySelectorAll("input")) {
+        const best = [key].flat().includes(Number(box.value)), label = box.closest("label");
+        if (best) label.classList.add("key");
+        if (best || box.checked) label.append(make("i", "", [box.checked && T.yours, best && T.key].filter(Boolean).join(", ")));
+      }
+    }
+  },
+  text: {
+    draw(f, q, order, name) {
+      const label = make("label", "typed", T.typed + " "), e = make("input");
+      e.name = name; e.maxLength = 40; e.autocapitalize = "off"; e.autocomplete = "off"; e.spellcheck = false; e.setAttribute("autocorrect", "off");
+      label.append(e);
+      f.append(label);
+    },
+    read: f => f.querySelector("input").value.trim() || null,
+    fill: (f, a) => { f.querySelector("input").value = a; },
+    mark(f, q, key, given, points, note) {
+      if (key == null) return;
+      key = String(key);
+      if (!points) note.append(tidy(T.answer), make("strong", "", key), ". ");
+      else if (/\p{L}{3}/u.test(key) && !String(given).toLowerCase().includes(key.toLowerCase())) note.append(tidy(T.spelt), make("strong", "", key), ". ");
+    }
+  },
+  match: {
+    of: q => q.right,
+    draw(f, q, order, name) {
+      const pairs = make("div", "pairs");
+      q.left.forEach((text, i) => {
+        const label = make("label"), words = make("span"), menu = make("select");
+        menu.name = `${name}-${i + 1}`;
+        words.append(...rich(text));
+        menu.append(new Option(T.choose, ""), ...order.map(k => new Option(bare(q.right[k]), k)));
+        label.append(words, " ", menu);
+        pairs.append(label);
+      });
+      f.append(pairs);
+    },
+    read: f => some([...f.querySelectorAll("select")].map(m => m.value === "" ? null : Number(m.value))),
+    fill: (f, a) => f.querySelectorAll("select").forEach((m, i) => { m.value = a[i] ?? ""; }),
+    mark(f, q, key) {
+      f.querySelectorAll("select").forEach((m, i) => {
+        const k = m.value === "" ? null : Number(m.value), out = make("span", "goes"), say = (cls, word, k) => { const p = make("span", cls); if (word) p.append(make("i", "", tidy(word) + (fr ? "\u00a0: " : ": "))); p.append(...rich(q.right[k])); out.append(p); };
+        if (k !== null) say(k === key[i] ? "same" : "other", k === key[i] ? "" : T.yours, k);
+        if (k !== key[i]) say("same", T.key, key[i]);
+        m.replaceWith(out);
+      });
+    }
+  },
+  order: {
+    draw(f, q, order) {
+      const mine = make("ol", "mine"), bank = make("ul", "bank"), seq = f.seq = Array(q.items.length).fill(null);
+      mine.setAttribute("aria-label", T.mineis); bank.setAttribute("aria-label", T.bank);
+      const line = (k, act) => { const b = make("button"); b.type = "button"; b.append(...rich(q.items[k])); b.addEventListener("click", act); return b; };
+      f.show = () => {
+        mine.replaceChildren(...seq.map((k, i) => {
+          const li = make("li");
+          if (k !== null) li.append(line(k, () => { seq[i] = null; f.show(); say.textContent = ""; bank.children[order.indexOf(k)].firstChild.focus(); }));
+          return li;
+        }));
+        bank.replaceChildren(...order.map(k => {
+          const li = make("li"), b = line(k, () => {
+            seq[seq.indexOf(null)] = k; f.show(); say.textContent = "";
+            (bank.querySelector("button:enabled") || mine.querySelector("li:last-child button")).focus();
+          });
+          b.disabled = seq.includes(k);
+          li.append(b);
+          return li;
+        }));
+      };
+      f.append(make("p", "small", tidy(T.line)), mine, bank);
+      f.show();
+    },
+    read: f => some([...f.seq]),
+    fill(f, a) { f.seq.forEach((_, i) => { f.seq[i] = a[i] ?? null; }); f.show(); },
+    mark(f, q, key, given, points) {
+      f.querySelector(".small").remove(); f.querySelector(".bank").remove();
+      if (given) f.querySelectorAll(".mine button").forEach(b => { const s = make("span"); s.append(...b.childNodes); b.replaceWith(s); }); else f.querySelector(".mine").remove();
+      if (points === 1) return;
+      const lines = key.map(k => q.items[k]), list = make("ol", "best");
+      f.append(make("p", "small", tidy(T.expected)));
+      if (lines.every(t => /^`[^`]*`$/.test(t))) return f.append(program(lines.map(t => t.slice(1, -1)).join("\n")));
+      list.append(...lines.map(t => { const li = make("li"); li.append(...rich(t)); return li; }));
+      f.append(list);
+    }
+  }
+};
+const some = list => list.some(k => k !== null) ? list : null;
+KINDS.multi = {
+  ...KINDS.choice,
+  draw: (f, q, order, name) => KINDS.choice.draw(f, q, order, name, "checkbox"),
+  read: f => { const on = [...f.querySelectorAll(":checked")].map(e => Number(e.value)).sort((a, b) => a - b); return on.length ? on : null; }
+};
+
+let sheet = [];
 function draw(questions, order) {
-  orders = questions.map((q, i) => q.type === "choice" ? order?.[i]?.length === q.options.length ? order[i] : shuffled(q.options.length) : null);
+  sheet = questions;
+  orders = questions.map((q, i) => { const n = KINDS[q.type].of?.(q).length; return q.type === "order" ? [...q.items.keys()] : !n ? null : order?.[i]?.length === n ? order[i] : shuffled(n); });
   asked = questions.map((q, i) => {
     const f = make("fieldset"), legend = make("legend"), words = make("span"), name = "q" + (i + 1);
     const [text, code] = q.question.split(/\n```\n([\s\S]*?)\n```/);
-    f.id = name;
+    f.id = name; f.className = q.type;
     words.append(...rich(text));
     legend.append(make("b", "", String(i + 1)), " ", words);
     f.append(legend);
     if (code !== undefined) f.append(program(code));
-    const box = k => { const e = make("input"); e.name = name; if (k !== undefined) { e.type = "radio"; e.value = k; } return e; };
-    if (orders[i]) {
-      const pick = make("div", "pick");
-      for (const k of orders[i]) {
-        const label = make("label"), words = make("span");
-        words.append(...rich(q.options[k]));
-        label.append(box(k), " ", words);
-        pick.append(label);
-      }
-      f.append(pick);
-    } else {
-      const label = make("label", "typed", T.typed + " "), e = box();
-      e.maxLength = 40; e.autocapitalize = "off"; e.spellcheck = false; e.setAttribute("autocorrect", "off");
-      label.append(e);
-      f.append(label);
-    }
+    KINDS[q.type].draw(f, q, orders[i], name);
     return f;
   });
   list.replaceChildren(...asked);
 }
-const answers = () => asked.map(f => {
-  if (typed(f)) return typed(f).value.trim() || null;
-  const on = f.querySelector(":checked");
-  return on ? Number(on.value) : null;
-});
-const fill = given => given?.forEach((a, i) => {
-  if (a === null || a === undefined || !asked[i]) return;
-  if (typed(asked[i])) typed(asked[i]).value = a;
-  else { const d = dot(asked[i], a); if (d) d.checked = true; }
-});
+const answers = () => asked.map((f, i) => KINDS[sheet[i].type].read(f));
+const fill = given => given?.forEach((a, i) => { if (a !== null && a !== undefined && asked[i]) KINDS[sheet[i].type].fill(asked[i], a); });
 
 
 /* ---------- opening ---------- */
@@ -163,7 +258,7 @@ function begin(until) {
 /* ---------- sending ---------- */
 let sure = false;
 async function send() {
-  const sent = answers(), blank = sent.flatMap((a, i) => a === null ? [i + 1] : []);
+  const sent = answers(), blank = sent.flatMap((a, i) => a === null || (sheet[i].type !== "multi" && Array.isArray(a) && a.includes(null)) ? [i + 1] : []);
   if (blank.length && !sure) { sure = true; return tell(T.blank(blank)); }
   button.disabled = true; button.textContent = T.sending; say.textContent = "";
   let r;
@@ -181,19 +276,13 @@ function show(r, sent, first) {
   for (const e of form.querySelectorAll("input")) e.disabled = true;
   who.remove(); button.parentNode.remove(); say.remove(); news.remove();
   if (r.right) asked.forEach((f, i) => {
-    const note = make("div", "why"), key = r.answers?.[i], good = r.right[i];
-    note.append(make("strong", good ? "good" : "bad", tidy(good ? T.right : (sent?.[i] ?? null) === null ? T.none : T.wrong)), " ");
-    if (typed(f)) { if (!good && key != null) note.append(tidy(T.answer), make("strong", "", String(key)), ". "); }
-    else {
-      const mine = f.querySelector(":checked")?.closest("label"), best = dot(f, key)?.closest("label");
-      best?.classList.add("key");
-      if (mine && mine !== best) mine.append(make("i", "", T.yours));
-      best?.append(make("i", "", mine === best ? `${T.yours}, ${T.key}` : T.key));
-    }
+    const note = make("div", "why"), points = Number(r.points?.[i] ?? r.right[i]), given = sent?.[i] ?? null, good = points === 1;
+    note.append(make("strong", good ? "good" : points ? "part" : "bad", tidy(good ? T.right : points ? T.partly(num(points)) : given === null ? T.none : T.wrong)), " ");
+    KINDS[sheet[i].type].mark(f, sheet[i], r.answers?.[i], given, points, note);
     if (r.why?.[i]) note.append(...rich(r.why[i]));
     f.append(note);
   });
-  const top = make("div", "score"), h = make("h2", "", tidy(r.right ? T.score(r.score, r.total) : T.arrived));
+  const top = make("div", "score"), h = make("h2", "", tidy(r.right ? T.score(num(r.score), r.total) : T.arrived));
   h.tabIndex = -1;
   top.append(h, make("p", "", tidy(!r.right ? T.noscore(number) : first ? T.saved(number) : T.again(number))));
   form.prepend(top);
@@ -209,7 +298,7 @@ form.addEventListener("submit", e => {
 form.addEventListener("input", () => { say.textContent = ""; });
 
 /* Enter starts the quiz from the number, but in an answer it would send everything by accident. */
-form.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("fieldset input")) e.preventDefault(); });
+form.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("fieldset input, fieldset select")) e.preventDefault(); });
 
 
 /* ---------- the language switch ---------- */

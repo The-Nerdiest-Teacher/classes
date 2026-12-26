@@ -290,7 +290,7 @@ details.result{border:0;margin:-14px 0 24px}
 .entry-now+*{margin-top:0}
 .entry-next{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)}
 .entry-next h2{margin-top:0}
-.entry input:not([type=radio]){font:600 18px/1.3 var(--mono);color:inherit;background:var(--paper);border:1px solid var(--soft);border-radius:4px;padding:9px 12px}
+.entry input:not([type=radio],[type=checkbox]){font:600 18px/1.3 var(--mono);color:inherit;background:var(--paper);border:1px solid var(--soft);border-radius:4px;padding:9px 12px}
 .entry .who{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:0}
 .entry .who label{font-weight:700}
 .entry .who input{width:7.2em;letter-spacing:.08em}
@@ -301,9 +301,30 @@ details.result{border:0;margin:-14px 0 24px}
 .entry .pick label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 14px;padding:11px 0;border-top:1px solid var(--line);cursor:pointer;line-height:1.45}
 .entry .pick label:last-child{border-bottom:1px solid var(--line)}
 @media(hover:hover){.entry:not(.over) .pick label:hover{background:var(--code)}}
-.entry .pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--spot)}
+.entry .pick input{width:20px;height:20px;margin:2px 0 0;padding:0;accent-color:var(--spot)}
 .entry .pick :checked~span{font-weight:600}
 :is(.entry,.letters) code.lines{display:inline-block;vertical-align:top;white-space:pre;padding:3px 8px}
+.entry .pairs label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 24px;align-items:center;padding:9px 0;border-top:1px solid var(--line);line-height:1.45}
+.entry .pairs label:last-child{border-bottom:1px solid var(--line)}
+.entry select{width:100%;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--soft);border-radius:4px;padding:9px 10px;text-overflow:ellipsis}
+.entry .goes span{display:block}
+.entry .goes .same{font-weight:600}
+.entry .goes i,.entry .part i{font-style:normal;font-weight:400;font-size:15px;color:var(--soft)}
+.entry .mine,.entry .bank{list-style:none;margin:0;padding:0}
+.entry .mine{counter-reset:line;border-top:1px solid var(--line)}
+.entry .mine li{counter-increment:line;display:grid;grid-template-columns:1.6em minmax(0,1fr);align-items:center;min-height:47px;border-bottom:1px solid var(--line)}
+.entry .mine li::before{content:counter(line);color:var(--soft)}
+.entry .bank{display:grid;gap:8px;margin-top:18px}
+.entry .bank li,.entry .mine li{margin:0;padding:0}
+.entry .mine button,.entry .bank button,.entry .mine li>span{width:100%;font:inherit;line-height:1.45;color:inherit;text-align:left;background:none;border:0;border-radius:0;padding:10px 0;cursor:pointer}
+.entry .bank button{border:1px solid var(--soft);border-radius:4px;padding:10px 14px}
+.entry .bank button:disabled{opacity:.35;cursor:default}
+.entry .mine li>span{cursor:default}
+@media(hover:hover){.entry .mine button:hover,.entry .bank button:enabled:hover{background:var(--code)}}
+.entry :is(.mine,.bank,.best) code,.ranked code{white-space:pre-wrap;background:none;border:0;padding:0}
+.entry .best{margin:0;padding-left:1.6em}
+.entry .order .small{margin:0 0 12px}
+.entry .order .mine~.small{margin-top:18px}
 .entry .typed{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .entry .typed input{width:12em;max-width:100%}
 .entry .say:not(:empty){margin:32px 0 0;padding-left:14px;border-left:3px solid var(--err);font-weight:600}
@@ -396,6 +417,7 @@ pre.out{background:none}
   .lore,.title .intro{font-size:18px}
   .entry pre{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}      /* a question must never hide the end of a line */
   .entry.over .pick i{grid-column:2}
+  .entry .pairs label{grid-template-columns:minmax(0,1fr)}
   table{font-size:15px}
   th,td{padding-right:14px}
 }
@@ -417,6 +439,8 @@ pre.out{background:none}
 
 /* 9 tests -------------------------------------------------------------- */
 
+.blanks{list-style:none;padding:0}
+.blanks li::before{content:"";display:inline-block;width:2.4em;margin-right:12px;border-bottom:1px solid}
 .lines{padding-bottom:26px}                    /* one <i> for each ruled line */
 .lines i{display:block;height:30px;border-bottom:1px solid var(--line)}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 18px;margin:-8px 0 18px}
