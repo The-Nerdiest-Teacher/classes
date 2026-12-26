@@ -285,6 +285,40 @@ details.result{border:0;margin:-14px 0 24px}
 .pager b{display:block;font-weight:400;font-size:15px;color:var(--soft)}
 .pager [rel=next]{grid-column:2;text-align:right}
 
+/* the entry ticket: a page of its own for each lesson, reached from the end of that lesson and the top of the next */
+.entry-now{padding-bottom:18px;border-bottom:1px solid var(--line);font-weight:600}
+.entry-now+*{margin-top:0}
+.entry-next{margin-top:64px;padding-top:18px;border-top:1px solid var(--line)}
+.entry-next h2{margin-top:0}
+.entry input:not([type=radio]){font:600 18px/1.3 var(--mono);color:inherit;background:var(--paper);border:1px solid var(--soft);border-radius:4px;padding:9px 12px}
+.entry .who{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:0}
+.entry .who label{font-weight:700}
+.entry .who input{width:7.2em;letter-spacing:.08em}
+.entry fieldset{min-width:0;margin:36px 0 0;padding:20px 0 0;border:0;border-top:1px solid var(--line)}
+.entry legend{float:left;width:100%;display:grid;grid-template-columns:1.5em minmax(0,1fr);padding:0;margin-bottom:14px;font-size:18px;font-weight:600;line-height:1.45}
+.entry legend+*{clear:both}
+.entry legend b{color:var(--spot);font-weight:750}
+.entry .pick label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 14px;padding:11px 0;border-top:1px solid var(--line);cursor:pointer;line-height:1.45}
+.entry .pick label:last-child{border-bottom:1px solid var(--line)}
+@media(hover:hover){.entry:not(.over) .pick label:hover{background:var(--code)}}
+.entry .pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--spot)}
+.entry .pick :checked~span{font-weight:600}
+:is(.entry,.letters) code.lines{display:inline-block;vertical-align:top;white-space:pre;padding:3px 8px}
+.entry .typed{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.entry .typed input{width:12em;max-width:100%}
+.entry .say:not(:empty){margin:32px 0 0;padding-left:14px;border-left:3px solid var(--err);font-weight:600}
+.entry .solid{margin-top:32px;padding:13px 22px;font-size:17px}
+.entry .solid:disabled{opacity:.6;cursor:default}
+.entry .score h2{margin:0 0 6px;font-size:32px;outline:0}
+.entry .score p{margin:0}
+.entry.over .pick label{cursor:default;grid-template-columns:20px minmax(0,1fr) auto}
+.entry .pick i{font-style:normal;font-weight:400;font-size:15px;color:var(--soft)}
+.entry.over .pick .key{font-weight:700;box-shadow:inset 4px 0 var(--spot);padding-left:14px}
+.entry .why{margin-top:14px}
+.entry .why .bad{color:var(--err)}
+.entry .why .good{color:var(--str)}
+.entry+.back{margin-top:40px}
+
 
 /* 7 code ------------------------------------------------------------- */
 
@@ -356,6 +390,8 @@ pre.out{background:none}
   .days .here a{box-shadow:-10px 0 var(--paper),-14px 0 var(--spot)}
   .new dl div{grid-template-columns:minmax(0,1fr)}
   .lore,.title .intro{font-size:18px}
+  .entry pre{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}      /* a question must never hide the end of a line */
+  .entry.over .pick i{grid-column:2}
   table{font-size:15px}
   th,td{padding-right:14px}
 }
@@ -381,7 +417,7 @@ pre.out{background:none}
 .lines i{display:block;height:30px;border-bottom:1px solid var(--line)}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 18px;margin:-8px 0 18px}
 .test h2{font-size:24px;margin-top:32px}
-.test li ol{list-style:upper-alpha}
+.test li ol,.letters{list-style:upper-alpha}
 
 
 /* 10 print --------------------------------------------------------------- */
@@ -400,6 +436,11 @@ pre.out{background:none}
   .test .q{break-inside:avoid}                 /* each question stays on one page */
   .test .lines{--line:#8a8a8a}
   .test .lines i{height:27px}
+  .quizzes-print{font-size:10pt;line-height:1.45}
+  .quizzes-print .ticket{break-before:page}
+  .quizzes-print pre{font-size:9pt;line-height:1.45;padding:6px 10px;margin-bottom:8px}
+  .quizzes-print :is(p,ol){margin-bottom:8px}
+  .quizzes-print li{margin-bottom:2px}
 }
 
 
