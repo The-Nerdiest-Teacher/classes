@@ -61,7 +61,21 @@ const Org = {
   fil(s, o = {}) {
     const c = Math.cos(Math.PI / 6), n = s.length, d = o.bas ? 1 : 0, f = [...s].map((e, i) => [e, i * c, (i + d) % 2 ? .5 : 0, 0]), b = Array.from({ length: n - 1 }, (_, i) => [i, i + 1, (o.double || []).includes(i) ? 2 : 1]), sur = (i, e, k) => { f.push([e, i * c, (i + d) % 2 ? 1.5 : -1, 0]); b.push([i, f.length - 1, k]); };
     (o.O || []).forEach(i => sur(i, 'O', 2)); for (const i in o.r || {}) sur(+i, o.r[i], 1); f.forEach((q, i) => { const v = { N: 3, O: 2, S: 2 }[q[0]]; if (v) q[3] = v - b.reduce((a, [p, r, k]) => a + (p === i || r === i ? k : 0), 0); });
-    const X = f.map(q => q[1]), Y = f.map(q => q[2]), mx = (Math.max(...X) + Math.min(...X)) / 2, my = (Math.max(...Y) + Math.min(...Y)) / 2; f.forEach(q => { q[1] -= mx; q[2] -= my; }); return { f, b, a: f, l: Math.max(...X) - Math.min(...X), h: Math.max(...Y) - Math.min(...Y) };
+    const X = f.map(q => q[1]), Y = f.map(q => q[2]), mx = o.brut ? 0 : (Math.max(...X) + Math.min(...X)) / 2, my = o.brut ? 0 : (Math.max(...Y) + Math.min(...Y)) / 2; f.forEach(q => { q[1] -= mx; q[2] -= my; }); return { f, b, a: f, l: Math.max(...X) - Math.min(...X), h: Math.max(...Y) - Math.min(...Y) };
+  },
+  /* a flat chain drawn step by step, with benzene rings lying along it: Org.trace([['O'], '|', [-60, 'C', 120], [0, 'R'], [0, 'C', 60], ...]). Each step = [direction in degrees, element, direction of a =O if there is one]; 'R' = a ring (used with the direction 0).
+     '|' starts a new piece: M.p[i] = piece of the atom i. M.s = the atoms of the chain, step by step (a ring gives its six atoms). The first atom is at (0, 0) unless o.centre */
+  trace(E, o = {}) {
+    const f = [], b = [], p = [], s = [], r = q => q * Math.PI / 180; let x = 0, y = 0, av = -1, n = 0; const met = (e, X, Y) => { f.push([e, X, Y, 0]); p.push(n); return f.length - 1; };
+    for (const q of E) { if (q === '|') { n++; continue; } const [d, e, oo] = q.length === 1 ? [0, q[0]] : q; if (av >= 0) { x += Math.cos(r(d)); y += Math.sin(r(d)); }
+      if (e === 'R') { const c = [0, 1, 2, 3, 4, 5].map(k => met('C', x + 1 - Math.cos(k * Math.PI / 3), y + Math.sin(k * Math.PI / 3))); c.forEach((a, k) => b.push([a, c[(k + 1) % 6], k % 2 ? 1 : 2])); if (av >= 0) b.push([av, c[0], 1]); av = c[3]; x += 2; s.push(c); continue; }
+      const i = met(e, x, y); if (av >= 0) b.push([av, i, 1]); av = i; s.push(i); if (oo != null) b.push([i, met('O', x + Math.cos(r(oo)), y + Math.sin(r(oo))), 2]); }
+    const M = { f, b, a: f, p, s }; if (o.centre) { const X = f.map(q => q[1]), Y = f.map(q => q[2]), mx = (Math.max(...X) + Math.min(...X)) / 2, my = (Math.max(...Y) + Math.min(...Y)) / 2; f.forEach(q => { q[1] -= mx; q[2] -= my; }); } return this.sous(M, f.map((_, i) => i), {}, M);
+  },
+  /* some atoms of a flat shape, at the same places: Org.sous(M, [0, 1, 2], { 5: 'O' }) also takes the atom 5, as an O. The H of the N, O and S are counted again, so the cut ends show OH or NH2 */
+  sous(M, I, plus = {}, garde) {
+    const J = [...I, ...Object.keys(plus).map(Number).filter(i => !I.includes(i))], n = new Map(J.map((q, i) => [q, i])), f = J.map(i => [plus[i] || M.f[i][0], M.f[i][1], M.f[i][2], 0]), b = M.b.filter(([i, j]) => n.has(i) && n.has(j)).map(([i, j, k]) => [n.get(i), n.get(j), k]);
+    f.forEach((q, i) => { const v = { N: 3, O: 2, S: 2 }[q[0]]; if (v) q[3] = Math.max(0, v - b.reduce((a, [g, h, k]) => a + (g === i || h === i ? k : 0), 0)); }); return { ...(garde || {}), f, b, a: f, de: J };
   },
   /* polymers on paper, for Ch.topo. Org.motif(u, sub, o): u links of a chain made of C=C molecules, sub = what hangs on one carbon out of two: '' (H), 'Cl', 'CH3', 'Ph', 'CN', 'OH', 'F4' (fluorine everywhere), 'CH3CH3' (on both carbons), '2CH3' (two on the same one).
      The chain goes on at both ends (atoms M.bouts); o.mono = 1 gives the small molecule with its double bond, drawn in the same way. M.C = the carbons of the chain. The middle of the chain is at (0, 0) */
