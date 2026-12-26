@@ -102,5 +102,6 @@ const LECON = {
       '<p>À l’hôpital ou dans un centre sportif, on respire dans un masque relié à un appareil. Il compare l’air qui entre et l’air qui sort. On connaît ainsi le dioxygène pris par minute. Au repos, une personne en utilise environ 250 mL par minute. Pendant un effort très dur, une personne bien entraînée peut dépasser 4 000 mL.</p>',
       '<p>In a hospital or sports centre, you breathe into a mask connected to a device. It compares the air going in and the air coming out. This gives the oxygen taken in per minute. At rest, a person uses about 250 mL per minute. During very hard exercise, a well-trained person can go above 4,000 mL.</p>'] }
   ],
-  sources: [ ['LOUIS Pressbooks, General Biology I Lab: Measurement of Respiration and Effect of Temperature', 'https://louis.pressbooks.pub/generalbiology1lab/chapter/measurement-of-respiration-and-effect-of-temperature/'], ['OpenStax, Biology 2e, chapter 7: Cellular Respiration', 'https://openstax.org/books/biology-2e/pages/7-introduction'] ]
+  sources: [ ['LOUIS Pressbooks, General Biology I Lab: Measurement of Respiration and Effect of Temperature', 'https://louis.pressbooks.pub/generalbiology1lab/chapter/measurement-of-respiration-and-effect-of-temperature/'], ['OpenStax, Biology 2e, chapter 7: Cellular Respiration', 'https://openstax.org/books/biology-2e/pages/7-introduction'] ],
+  dire: { en: { 'decreases': 'decreeses', 'read': 'red' } }
 };

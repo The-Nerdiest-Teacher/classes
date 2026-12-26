@@ -103,5 +103,6 @@ const LECON = {
       '<p>Guy Paul Morin, un jeune homme de Queensville en Ontario, a été condamné en 1992 pour un meurtre qu’il n’avait pas commis. En 1995, un test d’ADN l’a innocenté. En 2020, grâce à l’ADN et à la généalogie, la police a identifié un autre homme. L’affaire a changé la façon de traiter les preuves au Canada.</p>',
       '<p>Guy Paul Morin, a young man from Queensville, Ontario, was convicted in 1992 of a murder he had not committed. In 1995, a DNA test cleared him. In 2020, using DNA and family trees, the police identified another man. The case changed how evidence is handled in Canada.</p>'] }
   ],
-  sources: [ ['OpenStax, Biology 2e, 17.1: Biotechnology', 'https://openstax.org/books/biology-2e/pages/17-1-biotechnology'], [['GRC : statistiques de la Banque nationale de données génétiques', 'RCMP: National DNA Data Bank statistics'], 'https://rcmp.ca/en/national-dna-data-bank/national-dna-data-bank-statistics'] ]
+  sources: [ ['OpenStax, Biology 2e, 17.1: Biotechnology', 'https://openstax.org/books/biology-2e/pages/17-1-biotechnology'], [['GRC : statistiques de la Banque nationale de données génétiques', 'RCMP: National DNA Data Bank statistics'], 'https://rcmp.ca/en/national-dna-data-bank/national-dna-data-bank-statistics'] ],
+  dire: { en: { 'read': 'red' } }
 };

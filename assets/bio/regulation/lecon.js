@@ -14,7 +14,7 @@ const LECON = {
     { id: 1, titre: ['Ranger ou dérouler l’ADN', 'Packing or unrolling DNA'], tag: ['chromatine', 'chromatin'], phrases: [
       ['Ton ADN est enroulé autour de protéines, les [n:{histones}histones], comme du fil sur des {bobines}bobines.', 'Your DNA is wrapped around proteins, the [n:{histones}histones], like thread on {bobines}spools.'],
       ['Quand les bobines sont {serrees}serrées, la polymérase ne peut pas {entrer}entrer : les gènes sont éteints.', 'When the spools are {serrees}packed tight, the polymerase cannot get {entrer}in: the genes are off.'],
-      ['Des groupes {acetyle}acétyle posés sur les histones {ecartent}écartent les bobines. Les gènes deviennent lisibles.', '{acetyle}Acetyl groups placed on the histones {ecartent}spread the spools apart. The genes can be read.'],
+      ['Des groupes {acetyle}acétyle posés sur les histones {ecartent}écartent les bobines. Les gènes deviennent lisibles.', '{acetyle}Acetyl groups placed on the histones {ecartent}spread the spools apart. The cell can read the genes.'],
       ['Des groupes {methyle}méthyle posés sur l’ADN font l’inverse : ils {eteignent}éteignent le gène pour longtemps.', '{methyle}Methyl groups placed on the DNA do the opposite: they turn the gene {eteignent}off for a long time.'] ],
       ligne: [ ['L’acétyle desserre les histones, le méthyle éteint l’ADN.', 'Acetyl loosens the histones, methyl silences the DNA.'], ['Un gène bien emballé ne peut pas être lu.', 'A tightly packed gene cannot be read.'] ],
       question: { q: ['Les histones d’un gène perdent leurs groupes acétyle. Que se passe-t-il?', 'The histones of a gene lose their acetyl groups. What happens?'], choix: [['Le gène est lu plus souvent.', 'The gene is read more often.'], ['Le gène est effacé.', 'The gene is erased.'], ['Les bobines se resserrent et le gène s’éteint.', 'The spools pack together and the gene turns off.']], bon: 2,
@@ -107,5 +107,6 @@ const LECON = {
       '<p>Dans beaucoup de cancers, les gènes qui freinent la division ne sont pas mutés. Ils sont simplement éteints par la méthylation. Certains médicaments empêchent cette méthylation, et les gènes se rallument. C’est une différence importante : une mutation est très difficile à corriger, une marque peut s’enlever.</p>',
       '<p>In many cancers, the genes that slow down division are not mutated. They are simply turned off by methylation. Some drugs prevent this methylation, and the genes turn back on. This is an important difference: a mutation is very hard to correct, a mark can be removed.</p>'] }
   ],
-  sources: [ ['OpenStax, Biology 2e, 16.3 to 16.6: Eukaryotic Gene Regulation', 'https://openstax.org/books/biology-2e/pages/16-3-eukaryotic-epigenetic-gene-regulation'], [['Shin et collègues, Nature, 2002 : le premier chat cloné', 'Shin and colleagues, Nature, 2002: the first cloned cat'], 'https://www.nature.com/articles/nature723'] ]
+  sources: [ ['OpenStax, Biology 2e, 16.3 to 16.6: Eukaryotic Gene Regulation', 'https://openstax.org/books/biology-2e/pages/16-3-eukaryotic-epigenetic-gene-regulation'], [['Shin et collègues, Nature, 2002 : le premier chat cloné', 'Shin and colleagues, Nature, 2002: the first cloned cat'], 'https://www.nature.com/articles/nature723'] ],
+  dire: { en: { 'lives': 'livz' } }
 };

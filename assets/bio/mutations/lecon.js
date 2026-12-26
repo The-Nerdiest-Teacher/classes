@@ -112,5 +112,6 @@ const LECON = {
       '<p>En Ontario, une goutte de sang prise au talon de chaque nouveau-né sert à chercher plus de vingt-cinq maladies, dont l’anémie falciforme et la fibrose kystique. Les trouver tôt permet de commencer un traitement avant les premiers symptômes.</p>',
       '<p>In Ontario, a drop of blood taken from the heel of every newborn is used to look for more than twenty-five diseases, including sickle cell disease and cystic fibrosis. Finding them early means treatment can start before the first symptoms.</p>'] }
   ],
-  sources: [ ['OpenStax, Biology 2e, 14.6: DNA Repair', 'https://openstax.org/books/biology-2e/pages/14-6-dna-repair'], ['Alexandrov et collègues, Science, 2016', 'https://www.science.org/doi/10.1126/science.aag0299'] ]
+  sources: [ ['OpenStax, Biology 2e, 14.6: DNA Repair', 'https://openstax.org/books/biology-2e/pages/14-6-dna-repair'], ['Alexandrov et collègues, Science, 2016', 'https://www.science.org/doi/10.1126/science.aag0299'] ],
+  dire: { en: { 'read': 'red', 'bases': 'baces' } }
 };

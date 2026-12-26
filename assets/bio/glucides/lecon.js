@@ -129,5 +129,5 @@ const LECON = {
     ['OpenStax, Biology 2e, 3.2 Carbohydrates', 'https://openstax.org/books/biology-2e/pages/3-2-carbohydrates'],
     ['OpenStax, Biology 2e, 3.1 Synthesis of Biological Macromolecules', 'https://openstax.org/books/biology-2e/pages/3-1-synthesis-of-biological-macromolecules']
   ],
-  dire: { fr: { 'monosaccharide': 'monossacaride', 'disaccharide': 'dissacaride', 'disaccharides': 'dissacarides' }, en: {  } }
+  dire: { fr: { 'monosaccharide': 'monossacaride', 'disaccharide': 'dissacaride', 'disaccharides': 'dissacarides' }, en: { 'winds': 'wineds' } }
 };

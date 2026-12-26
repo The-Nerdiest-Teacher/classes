@@ -86,5 +86,6 @@ const LECON = {
   loin: [ { id: 'cancer', titre: ['Les cellules cancéreuses et le sucre', 'Cancer cells and sugar'], html: [
       '<p>Beaucoup de cellules cancéreuses font de la fermentation lactique même quand elles ont assez d’oxygène. On appelle cela l’effet Warburg. Comme chaque glucose donne peu d’ATP, elles en avalent des quantités énormes.</p><p>Les hôpitaux s’en servent : on injecte un sucre un peu radioactif, et l’appareil de tomographie (TEP) montre les endroits du corps qui en prennent le plus. Une tumeur y brille comme une lampe.</p>',
       '<p>Many cancer cells use lactic acid fermentation even when they have enough oxygen. This is called the Warburg effect. Since each glucose gives little ATP, they swallow huge amounts of it.</p><p>Hospitals make use of this: a slightly radioactive sugar is injected, and a PET scanner shows the parts of the body that take in the most. A tumour glows there like a lamp.</p>'] } ],
-  sources: [ ['OpenStax, Biology 2e, 7.5: Metabolism without Oxygen', 'https://openstax.org/books/biology-2e/pages/7-5-metabolism-without-oxygen'] ]
+  sources: [ ['OpenStax, Biology 2e, 7.5: Metabolism without Oxygen', 'https://openstax.org/books/biology-2e/pages/7-5-metabolism-without-oxygen'] ],
+  dire: { en: { 'tears': 'tairs' } }
 };

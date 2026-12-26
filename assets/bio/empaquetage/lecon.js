@@ -59,7 +59,7 @@ const LECON = {
       ['L’{adn}ADN s’enroule autour des histones et forme des {nucleosomes}nucléosomes.', '{adn}DNA winds around histones and forms {nucleosomes}nucleosomes.'],
       ['Ce collier de perles se plie en {boucles}boucles.', 'These beads on a string fold into {boucles}loops.'],
       ['Avant une division, les boucles se tassent en {chromosomes}chromosomes.', 'Before a division, the loops pack into {chromosomes}chromosomes.'],
-      ['Plus un gène est {serre}serré, moins il est lu.', 'The more {serre}tightly a gene is packed, the less it is read.'] ] }
+      ['Plus un gène est {serre}serré, moins il est lu.', 'The more {serre}tightly a gene is packed, the less the cell reads it.'] ] }
   ],
   buts: [ ['décrire un nucléosome;', 'describe a nucleosome;', 1], ['expliquer pourquoi l’ADN et les histones s’attirent;', 'explain why DNA and histones attract each other;', 1], ['mettre en ordre les niveaux de rangement de l’ADN;', 'put the levels of DNA packing in order;', 3], ['relier le rangement de l’ADN à la lecture des gènes;', 'connect DNA packing with the reading of genes;', 4], ['comparer l’ADN d’une bactérie et celui d’une cellule humaine.', 'compare the DNA of a bacterium with that of a human cell.', 6] ],
   comprendre: [
@@ -102,5 +102,6 @@ const LECON = {
       '<p>La tête d’un spermatozoïde est minuscule. Quand il se forme, la plupart de ses histones sont remplacées par des protéines plus petites et encore plus positives, les protamines. Son ADN est alors si serré qu’aucun gène n’est lu jusqu’à la fécondation.</p>',
       '<p>The head of a sperm cell is tiny. As it forms, most of its histones are replaced by smaller, even more positive proteins, protamines. Its DNA is then packed so tightly that no gene is read until fertilization.</p>'] }
   ],
-  sources: [ ['Annunziato, A. DNA Packaging: Nucleosomes and Chromatin, Nature Education', 'https://www.nature.com/scitable/topicpage/dna-packaging-nucleosomes-and-chromatin-310'], ['Ou, H. et al. ChromEMT, Science, 2017', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5646685'], ['OpenStax, Biology 2e, 14.2: DNA Structure and Sequencing', 'https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing'] ]
+  sources: [ ['Annunziato, A. DNA Packaging: Nucleosomes and Chromatin, Nature Education', 'https://www.nature.com/scitable/topicpage/dna-packaging-nucleosomes-and-chromatin-310'], ['Ou, H. et al. ChromEMT, Science, 2017', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5646685'], ['OpenStax, Biology 2e, 14.2: DNA Structure and Sequencing', 'https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing'] ],
+  dire: { en: { 'separates': 'separrates', 'winds': 'wineds' } }
 };

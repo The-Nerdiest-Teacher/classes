@@ -133,5 +133,5 @@ const LECON = {
     ['Biology LibreTexts, Carbohydrates, Lipids, Proteins', 'https://bio.libretexts.org/Learning_Objects/Laboratory_Experiments/General_Biology_Labs/General_Biology_Labs/Carbohydrates_Lipids_Proteins'],
     ['IBMS, History of diabetes mellitus: from tasting to testing', 'https://www.ibms.org/resources/documents/history-of-diabetes-mellitus/history-of-diabetes-mellitus-from-tasting-to-testing.pdf']
   ],
-  dire: { fr: { 'Benedict': 'bénédicte', 'biuret': 'biuré', 'IV': 'quatre', 'lipides': 'lippides' }, en: { 'IV': 'four' } }
+  dire: { fr: { 'Benedict': 'bénédicte', 'biuret': 'biuré', 'IV': 'quatre', 'lipides': 'lippides' }, en: { 'wound': 'wownd', 'IV': 'four' } }
 };

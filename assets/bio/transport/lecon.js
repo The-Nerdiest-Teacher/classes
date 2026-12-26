@@ -127,5 +127,5 @@ const LECON = {
     ['OpenStax, Biology 2e, 5.4 Bulk Transport', 'https://openstax.org/books/biology-2e/pages/5-4-bulk-transport'],
     ['Alberts et al., Molecular Biology of the Cell, Carrier Proteins and Active Membrane Transport', 'https://www.ncbi.nlm.nih.gov/books/NBK26896/']
   ],
-  dire: { fr: { 'cholestérol': 'kolestérol', 'pancréas': 'pancréasse' }, en: { 'Cotransport': 'Coh transport', 'cotransport': 'coh transport' } }
+  dire: { fr: { 'cholestérol': 'kolestérol', 'pancréas': 'pancréasse' }, en: { 'contents': 'kontents', 'Cotransport': 'Coh transport', 'cotransport': 'coh transport' } }
 };

@@ -107,5 +107,6 @@ const LECON = {
       '<p>Ce que Griffith a découvert par hasard sert tous les jours. Pour faire produire de l’insuline à des bactéries, on leur fait avaler un petit cercle d’ADN : c’est une transformation. Les bactéries le font aussi sans nous. C’est une des façons dont la résistance aux antibiotiques passe d’une bactérie à l’autre.</p>',
       '<p>What Griffith found by accident is used every day. To make bacteria produce insulin, they are made to take in a small circle of DNA: this is a transformation. Bacteria also do it without us. It is one of the ways antibiotic resistance passes from one bacterium to another.</p>'] }
   ],
-  sources: [ ['OpenStax, Biology 2e, 14.1: Historical Basis of Modern Understanding', 'https://openstax.org/books/biology-2e/pages/14-1-historical-basis-of-modern-understanding'] ]
+  sources: [ ['OpenStax, Biology 2e, 14.1: Historical Basis of Modern Understanding', 'https://openstax.org/books/biology-2e/pages/14-1-historical-basis-of-modern-understanding'] ],
+  dire: { en: { 'lives': 'livz', 'bases': 'baces', 'wind': 'wined' } }
 };

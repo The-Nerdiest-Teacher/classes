@@ -10,9 +10,9 @@ const LECON = {
     { id: 0, titre: ['Un texte de trois milliards de lettres', 'A text of three billion letters'], phrases: [
       ['Si on imprimait ton génome, il remplirait plus de {mille}mille gros livres.', 'If your genome were printed, it would fill more than a {mille}thousand thick books.'],
       ['Ces lettres sont trop {petites}petites pour les voir, même au microscope.', 'These letters are too {petites}small to see, even with a microscope.'],
-      ['Alors, pour les lire, on fait {copier}copier l’ADN et on arrête la copie au bon {moment}moment.', 'So, to read them, scientists {copier}copy the DNA and stop the copying at the right {moment}moment.'] ] },
+      ['Alors, pour les lire, on fait {copier}copier l’ADN et on arrête la copie au bon {moment}moment.', 'Reading them takes a trick: scientists {copier}copy the DNA and stop the copying at the right {moment}moment.'] ] },
     { id: 1, titre: ['Des lettres qui arrêtent tout', 'Letters that stop everything'], tag: ['terminateurs', 'terminators'], phrases: [
-      ['On met dans un tube l’ADN à lire, une {amorce}amorce, une polymérase et des nucléotides {normaux}normaux.', 'A tube gets the DNA to read, a {amorce}primer, a polymerase and {normaux}normal nucleotides.'],
+      ['On met dans un tube l’ADN à lire, une {amorce}amorce, une polymérase et des nucléotides {normaux}normaux.', 'A tube gets the DNA to be read, a {amorce}primer, a polymerase and {normaux}normal nucleotides.'],
       ['On ajoute quelques nucléotides {speciaux}spéciaux, les [r:{terminateurs}terminateurs]. Chacun porte une couleur.', 'A few {speciaux}special nucleotides are added, the [r:{terminateurs}terminators]. Each one carries a colour.'],
       ['Il leur manque un groupe {oh}OH au bout 3′. Rien ne peut s’accrocher {apres}après eux.', 'They are missing an {oh}OH group at the 3′ end. Nothing can attach {apres}after them.'] ],
       ligne: [ ['Un terminateur n’a pas de OH en 3′ : la copie s’arrête.', 'A terminator has no OH at 3′: the copying stops.'], ['Chacune des quatre lettres a sa couleur.', 'Each of the four letters has its own colour.'] ],
@@ -105,5 +105,6 @@ const LECON = {
       '<p>Depuis 2017, la <i>Loi sur la non-discrimination génétique</i> interdit d’obliger quelqu’un à passer un test génétique, ou à en montrer les résultats, pour obtenir un contrat, un emploi ou une assurance. En 2020, la Cour suprême du Canada a confirmé cette loi. Elle ne règle pas tout : que peut faire une entreprise de généalogie avec l’ADN que tu lui envoies? Il faut lire ce que l’on signe.</p>',
       '<p>Since 2017, the <i>Genetic Non-Discrimination Act</i> has made it illegal to force someone to take a genetic test, or to show the results, in order to get a contract, a job or insurance. In 2020, the Supreme Court of Canada upheld this law. It does not settle everything: what can a family tree company do with the DNA you send it? Read what you sign.</p>'] }
   ],
-  sources: [ ['OpenStax, Biology 2e, 17.3: Whole-Genome Sequencing', 'https://openstax.org/books/biology-2e/pages/17-3-whole-genome-sequencing'], [['National Human Genome Research Institute : le projet génome humain', 'National Human Genome Research Institute: The Human Genome Project'], 'https://www.genome.gov/human-genome-project'], [['Loi sur la non-discrimination génétique', 'Genetic Non-Discrimination Act'], 'https://laws-lois.justice.gc.ca/eng/acts/G-2.5/'] ]
+  sources: [ ['OpenStax, Biology 2e, 17.3: Whole-Genome Sequencing', 'https://openstax.org/books/biology-2e/pages/17-3-whole-genome-sequencing'], [['National Human Genome Research Institute : le projet génome humain', 'National Human Genome Research Institute: The Human Genome Project'], 'https://www.genome.gov/human-genome-project'], [['Loi sur la non-discrimination génétique', 'Genetic Non-Discrimination Act'], 'https://laws-lois.justice.gc.ca/eng/acts/G-2.5/'] ],
+  dire: { en: { 'read': 'red', 'records': 'recordz' } }
 };

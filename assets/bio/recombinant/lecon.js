@@ -107,5 +107,6 @@ const LECON = {
       '<p>Pour modifier une plante, on se sert souvent d’une bactérie du sol, <i>Agrobacterium</i>, qui insère naturellement un morceau de son plasmide dans l’ADN des plantes. On remplace ce morceau par le gène voulu. C’est ainsi qu’on a obtenu du maïs qui résiste à certains insectes, et du riz doré qui contient de la provitamine A.</p>',
       '<p>To modify a plant, scientists often use a soil bacterium, <i>Agrobacterium</i>, which naturally inserts a piece of its plasmid into the DNA of plants. That piece is replaced by the gene they want. This is how they made corn that resists some insects, and golden rice that contains provitamin A.</p>'] }
   ],
-  sources: [ ['OpenStax, Biology 2e, 17.1: Biotechnology', 'https://openstax.org/books/biology-2e/pages/17-1-biotechnology'], [['L’Encyclopédie canadienne : la découverte de l’insuline', 'The Canadian Encyclopedia: The Discovery of Insulin'], 'https://www.thecanadianencyclopedia.ca/en/article/the-discovery-of-insulin'] ]
+  sources: [ ['OpenStax, Biology 2e, 17.1: Biotechnology', 'https://openstax.org/books/biology-2e/pages/17-1-biotechnology'], [['L’Encyclopédie canadienne : la découverte de l’insuline', 'The Canadian Encyclopedia: The Discovery of Insulin'], 'https://www.thecanadianencyclopedia.ca/en/article/the-discovery-of-insulin'] ],
+  dire: { en: { 'bases': 'baces' } }
 };

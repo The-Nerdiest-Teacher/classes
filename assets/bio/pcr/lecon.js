@@ -102,5 +102,6 @@ const LECON = {
       '<p>Pour savoir combien d’ADN il y avait au départ, on ajoute une molécule qui brille quand l’ADN est copié. L’appareil mesure la lumière à chaque cycle. Plus il y avait de virus au départ, plus la lumière apparaît tôt. C’est le « nombre de cycles » dont on parlait pendant la pandémie de COVID-19.</p>',
       '<p>To know how much DNA there was at the start, a molecule that glows when DNA is copied is added. The machine measures the light at each cycle. The more virus there was at the start, the earlier the light appears. This is the « number of cycles » people talked about during the COVID-19 pandemic.</p>'] }
   ],
-  sources: [ ['OpenStax, Biology 2e, 17.1: Biotechnology', 'https://openstax.org/books/biology-2e/pages/17-1-biotechnology'], [['Prix Nobel de chimie de 1993 : Mullis et Smith', 'The 1993 Nobel Prize in Chemistry: Mullis and Smith'], 'https://www.nobelprize.org/prizes/chemistry/1993/summary/'] ]
+  sources: [ ['OpenStax, Biology 2e, 17.1: Biotechnology', 'https://openstax.org/books/biology-2e/pages/17-1-biotechnology'], [['Prix Nobel de chimie de 1993 : Mullis et Smith', 'The 1993 Nobel Prize in Chemistry: Mullis and Smith'], 'https://www.nobelprize.org/prizes/chemistry/1993/summary/'] ],
+  dire: { en: { 'separate': 'separrate', 'bases': 'baces', 'lives': 'livz' } }
 };

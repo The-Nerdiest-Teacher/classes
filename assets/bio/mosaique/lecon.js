@@ -127,5 +127,5 @@ const LECON = {
     ['OpenStax, Biology 2e, 5.1 Components and Structure', 'https://openstax.org/books/biology-2e/pages/5-1-components-and-structure'],
     ['Alberts et al., Molecular Biology of the Cell, The Lipid Bilayer', 'https://www.ncbi.nlm.nih.gov/books/NBK26871/']
   ],
-  dire: { fr: { 'cholestérol': 'kolestérol', 'lipides': 'lippides', 'lipidique': 'lippidique', 'phospholipide': 'fosfolippide', 'phospholipides': 'fosfolippides' }, en: {  } }
+  dire: { fr: { 'cholestérol': 'kolestérol', 'lipides': 'lippides', 'lipidique': 'lippidique', 'phospholipide': 'fosfolippide', 'phospholipides': 'fosfolippides' }, en: { 'use': 'yuce', 'close': 'cloze' } }
 };
