@@ -1,0 +1,54 @@
+/* A student's marks and the table of the class: on the students' page (notes.html) and in the gradebook. Made by carnet/build.mjs from carnet/notes.css */
+
+:is(td,th).n{text-align:right;font-variant-numeric:tabular-nums;color:inherit}
+:is(td,th).n.bad{color:var(--err)}
+
+/* tables: the first column stays in view when the rest scrolls sideways */
+.scroll table{width:auto;min-width:min(100%,560px)}
+.scroll :is(th:first-child){position:sticky;left:0;z-index:1;background:var(--paper);white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+tbody th,tfoot th{font-weight:400}
+td,tbody th{vertical-align:middle}
+tbody tr:hover>*{background:var(--code)}
+
+/* one student */
+.record{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:8px 64px;margin-top:24px}
+.record h3{margin:32px 0 4px}
+.record :is(td,th){vertical-align:baseline}
+.record td.n:not(.got){white-space:nowrap}
+.record small{display:block;font-size:14px;color:var(--soft)}
+.record .level{display:inline}
+.record :is(th,td):last-child{padding-right:0}
+.record .all th:first-child{white-space:normal}
+.theirs{color:var(--soft)!important}
+.record .sums .whole>*{font-size:22px;font-weight:750;line-height:1.25}
+.record .sums .whole .theirs{font-size:17px;font-weight:400}
+.group>*{border-top:2px solid var(--ink);padding-top:14px;font-weight:700}
+.all tbody+tbody .group>*{border-top-width:2px}
+.got{white-space:pre-wrap}
+.level{color:var(--soft);font-weight:600}
+
+/* the class, from the highest mark to the lowest */
+.board thead th{vertical-align:bottom;line-height:1.3;max-width:150px}
+.board thead small{display:block;font-weight:400;color:var(--soft)}
+.board td,.board th{white-space:nowrap}
+.board thead th{white-space:normal}
+.board .you>:is(th,td){background:var(--code);border-block:2px solid var(--ink);font-weight:700}
+
+/* the students' page */
+.mine{max-width:420px;margin-top:28px}
+.mine label{display:block;margin:0 0 16px;font-weight:600}
+.mine input:not([type=checkbox]){display:block;width:100%;margin-top:6px;font:600 28px/1.3 var(--sans);letter-spacing:.12em;font-variant-numeric:tabular-nums;color:inherit;background:var(--paper);border:1px solid var(--soft);border-radius:4px;padding:8px 14px}
+.mine .tick{display:flex;align-items:flex-start;gap:10px;font-weight:400;line-height:1.4}
+.mine input[type=checkbox]{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--link)}
+.mine .solid{padding:13px 22px;font-size:17px}
+.mine .solid:disabled{opacity:.6;cursor:default}
+.wrong{color:var(--err)}
+#notes{padding-block:56px 80px}
+#notes .when{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;margin:12px 0 0;color:var(--soft)}
+#notes .when button{border:0;padding:0;font-weight:400;font-size:17px;color:var(--link);text-decoration:underline;text-underline-offset:.18em}
+
+@media(max-width:900px){.record{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+  #notes{padding-top:32px}
+  .board :is(th,td),.record .all :is(th,td){padding-right:12px}
+}

@@ -1,0 +1,160 @@
+/* The gradebook. Type, colours and the header come from ../assets/site.css, the record of a student and the class table from ../assets/notes.css */
+
+main{padding-block:36px 96px}
+h1{font-size:clamp(30px,4.2vw,42px)}
+.bar button{display:block;font-weight:400;border-color:transparent;padding:8px 0}
+.bar button:hover{border-color:transparent;text-decoration:underline;text-underline-offset:.3em}
+#status{font-size:15px;color:var(--soft)}
+.bad{color:var(--err)}
+#status.bad{color:var(--err)}
+.wait{color:var(--soft)}
+.door{max-width:34em;padding-top:40px}
+.door h1{margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:20px}
+.button{display:inline-block;font:600 15px/1.2 var(--sans);color:inherit;border:1px solid var(--line);border-radius:4px;padding:8px 12px;text-decoration:none}
+.button:hover{border-color:currentColor}
+.quiet{border-color:transparent;font-weight:400;color:var(--link);padding-inline:4px}
+.quiet.bad{color:var(--err)}
+button.quiet:hover{border-color:transparent;text-decoration:underline}
+button:disabled{opacity:.5;cursor:default}
+.crumb{margin:0 0 4px;font-weight:600}
+.crumb::before{content:"← ";color:var(--soft)}
+.crumb a{color:inherit}
+#view h2:first-child,.crumb+h2{margin-top:0}
+
+/* class, other classes, views */
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 32px}
+.classes{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:16px}
+.tabs{display:flex;gap:28px;margin:20px 0 32px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs a{padding:10px 0;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap}
+.tabs a:hover{text-decoration:underline;text-underline-offset:.3em}
+.tabs [aria-current]{box-shadow:inset 0 -3px var(--ink)}
+
+/* forms */
+input:not([type=checkbox],[type=radio],[type=file]),select,textarea{font:16px/1.4 var(--sans);color:inherit;background:var(--paper);border:1px solid var(--soft);border-radius:4px;padding:8px 10px;max-width:100%}
+input[type=checkbox],input[type=radio]{width:18px;height:18px;margin:0;accent-color:var(--link);flex:none}
+.slab{max-width:560px;margin-top:40px;padding-top:20px;border-top:2px solid var(--ink)}
+.slab:first-child{margin-top:0}
+.slab h2{margin:0 0 12px}
+label{display:block;margin:0 0 16px;font-weight:600}
+label>:is(input,select):not([type=checkbox],[type=radio]){display:block;width:100%;margin-top:4px}
+label[hidden]{display:none}
+.tick{display:flex;align-items:flex-start;gap:10px;font-weight:400;line-height:1.4}
+.slab textarea{display:block;width:100%;resize:vertical}
+fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}
+legend{padding:0;margin-bottom:8px;font-weight:600}
+.side{display:grid;grid-template-columns:minmax(0,1fr) 96px;align-items:center;gap:12px;margin:0;padding:6px 0;border-top:1px solid var(--line);font-weight:400}
+.side>input{margin:0!important;text-align:right}
+[hidden]{display:none!important}
+
+/* the class, and one assessment */
+.v-marks th a,.tickets th a,.sheet th a{color:inherit;text-decoration-color:var(--line)}
+.grid thead th{vertical-align:bottom;line-height:1.3;font-size:15px;min-width:92px;max-width:150px}
+.grid thead small{display:block;font-weight:400;color:var(--soft)}
+.grid thead th a{text-decoration-color:var(--line)}
+tfoot :is(th,td){border-top:2px solid var(--ink);font-weight:600}
+
+.sheet td{padding-block:5px;text-align:right}
+.sheet input{width:76px;text-align:right;font-variant-numeric:tabular-nums}
+.sheet .wrong{border-color:var(--err);outline-color:var(--err);color:var(--err)}
+.sheet small{font-weight:400;color:var(--soft)}
+.sheet .sum{min-width:64px;font-weight:600}
+.how{max-width:44em;margin-top:16px}
+.fill{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:20px}
+.fill label{display:flex;align-items:center;gap:10px;margin:0;font-weight:400}
+.fill label>input{width:76px!important;margin:0!important;text-align:right}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px}
+.three small{font-weight:400;color:var(--soft)}
+
+/* the quiz of the day */
+.pick{display:flex;align-items:center;gap:8px;max-width:640px}
+.pick select{flex:1;min-width:0;font-weight:600}
+.step{flex:none;width:44px;height:42px;display:grid;place-items:center;font-size:20px;text-decoration:none}
+span.step{color:var(--line)}
+.state{margin:14px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.for{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.count{margin-top:32px;font-size:32px;font-weight:800;letter-spacing:-.02em}
+.count span{margin-left:18px;font-size:17px;font-weight:400;letter-spacing:0;color:var(--soft)}
+.who{color:inherit}
+.tickets td{padding-block:5px;white-space:nowrap}
+.asked{padding-left:28px;max-width:720px}
+.asked>li{margin-bottom:36px;padding-left:4px}
+.asked>li::marker{font-weight:700;color:var(--ink)}
+.stem{font-weight:600}
+.stem pre{font-weight:400;margin:10px 0}
+.text{white-space:pre-line}
+.asked code{white-space:pre-wrap}
+.asked .small{margin:4px 0 8px}
+.asked ul{list-style:none;margin:0 0 12px;padding:0}
+.asked ul li{display:grid;grid-template-columns:minmax(0,1fr) 120px 28px;align-items:center;gap:14px;margin:0;padding:7px 0;border-top:1px solid var(--line)}
+.asked ul b{text-align:right;font-weight:400;font-variant-numeric:tabular-nums}
+.asked .good>span:first-child{font-weight:700}
+.asked .good>span:first-child::before{content:"✓ "}
+.tally{height:10px;background:var(--code)}
+.tally i{display:block;height:100%;background:var(--soft);transition:width .3s}
+.good .tally i{background:var(--str)}
+.why{font-size:16px;color:var(--soft)}
+
+/* how many students at each level: the count, the bar, the level */
+.spread{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));max-width:640px;margin:20px 0 0;padding:0;list-style:none}
+.spread li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;margin:0;font-variant-numeric:tabular-nums}
+.spread b{font-size:15px;line-height:1.4}
+.spread i{width:min(24px,70%);background:var(--link);border-radius:4px 4px 0 0}
+.spread span{width:100%;padding-top:6px;border-top:1px solid var(--soft);text-align:center;font-size:15px;color:var(--soft)}
+
+/* one student */
+.name{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.name h2{margin:0;font-size:32px}
+
+/* students and settings */
+.people{min-width:min(100%,480px)}
+.num{font:17px var(--mono);letter-spacing:.06em}
+.people form{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.slips{display:none}
+.v-settings form{max-width:640px}
+.rules td:first-child input{width:100%}
+.rules .n input{width:80px;text-align:right}
+.rules td{padding-block:5px}
+
+dialog{max-width:440px;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:24px;box-shadow:0 24px 60px -20px #0008}
+dialog::backdrop{background:#0006}
+dialog p{margin:0}
+dialog .row{justify-content:flex-end;margin-top:20px}
+
+@media(max-width:640px){
+  main{padding-top:24px}
+  .bar .wrap{gap:14px}
+  #status:not(.bad),.bar .name a:first-child{display:none}
+  .bar .in::before{display:none}
+  .bar .name a{font-weight:750}
+  .tabs{gap:22px;margin-bottom:24px}
+  .asked ul li{grid-template-columns:minmax(0,1fr) 56px 24px}
+  .count span{display:block;margin:6px 0 0}
+  #names{display:none}
+  .sheet input{width:44px;padding-inline:5px}
+  .sheet :is(th,td){padding-right:5px}
+  .sheet th:first-child{max-width:27vw}
+  .sheet .sum{min-width:44px;padding-right:0}
+  .sheet :is(small,.level){display:block;line-height:1.2}
+  .rules:has([name=g-name]) thead{display:none}                            /* each group takes two lines */
+  .rules tr[data-id]{display:grid;grid-template-columns:80px 1fr auto;align-items:center;gap:6px 14px;padding:10px 0;border-top:1px solid var(--line)}
+  .rules tr[data-id] td{border:0!important;padding:0}
+  .rules tr[data-id] td:first-child{grid-column:1/-1}
+  .rules tr[data-id] select{width:100%}
+  .three{grid-template-columns:minmax(0,1fr)}
+  button,.solid{min-height:44px}
+  a.solid{padding-block:11px}
+}
+
+@media print{
+  .tabs,.classes,.crumb,button,.head{display:none}
+  main{padding:0;max-width:none}
+  .record{display:block}
+  .cut #view>:not(.slips){display:none}
+  .cut .slips{display:grid;grid-template-columns:1fr 1fr}
+  .slips div{padding:16px 18px;border:1px dashed #888;break-inside:avoid;font-size:10.5pt}
+  .slips p{margin:0 0 4px}
+  .slips p:first-child{font-weight:700;font-size:12pt}
+  .slips u{display:inline-block;width:70%;border-bottom:1px solid #888}
+  .slips b{display:block;font:700 22pt var(--mono);letter-spacing:.08em;margin:4px 0}
+}
