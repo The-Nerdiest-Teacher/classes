@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lire une prise de sang | SBI4U</title>
+<meta name="description" content="Un tube de quelques millilitres, et des dizaines de nombres. Chacun suit une variable que ton corps règle sans arrêt : l’eau, le potassium, le sucre, les déchets, l’oxygène. À côté de chaque résultat, un intervalle, qui n’est pas une frontière entre santé et maladie. Apprends à lire le motif plutôt qu’un seul nombre.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<meta property="og:title" content="Lire une prise de sang | SBI4U">
+<meta property="og:description" content="Un tube de quelques millilitres, et des dizaines de nombres. Chacun suit une variable que ton corps règle sans arrêt : l’eau, le potassium, le sucre, les déchets, l’oxygène. À côté de chaque résultat, un intervalle, qui n’est pas une frontière entre santé et maladie. Apprends à lire le motif plutôt qu’un seul nombre.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/sbi4u.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/bio/prise/lecon.js" defer></script>
+<script src="../assets/bio/prise/voix.js" defer></script>
+<script src="../assets/bio/outils/homeostasie.js" defer></script>
+<script src="../assets/bio/prise/film.js" defer></script>
+<script src="../assets/bio/prise/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sbi4u" data-lesson="prise" data-world="voletD">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Biochimie</a>
+<a href="index.html#C">Métabolisme</a>
+<a href="index.html#D">Homéostasie</a>
+<a href="index.html#E">Génétique</a>
+<a href="index.html#F">Populations</a>
+</nav>
+<a class="lang" href="../en/sbi4u/prise.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Homéostasie</l-fr><l-en>Homeostasis</l-en></a></p>
+<h1><l-fr>Lire une prise de sang</l-fr><l-en>Reading a blood test</l-en></h1>
+<p class="intro"><l-fr>Un tube de quelques millilitres, et des dizaines de nombres. Chacun suit une variable que ton corps règle sans arrêt : l’eau, le potassium, le sucre, les déchets, l’oxygène. À côté de chaque résultat, un intervalle, qui n’est pas une frontière entre santé et maladie. Apprends à lire le motif plutôt qu’un seul nombre.</l-fr><l-en>A tube of a few millilitres, and dozens of numbers. Each one follows a variable your body keeps adjusting: water, potassium, sugar, waste, oxygen. Beside each result sits a range, which is not a border between health and illness. Learn to read the pattern rather than a single number.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Lire une prise de sang" data-en="Animated lesson: Reading a blood test">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Lire une prise de sang</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Lire une prise de sang"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#valeurs"><l-fr>Les intervalles courants, chez l’adulte</l-fr><l-en>Common adult ranges</l-en></a></li><li><a href="#motifs"><l-fr>Quelques motifs à reconnaître</l-fr><l-en>A few patterns to recognize</l-en></a></li><li><a href="#pieges"><l-fr>Les erreurs à éviter</l-fr><l-en>Mistakes to avoid</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>dire ce que contient un tube de sang après la centrifugeuse</l-fr><l-en>say what a blood tube holds after the centrifuge</l-en></span><button type="button" data-voir="0"><l-fr>Revoir</l-fr><l-en>Watch</l-en></button></li><li><span><l-fr>expliquer d’où vient un intervalle de référence</l-fr><l-en>explain where a reference range comes from</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>lire un sodium et un potassium</l-fr><l-en>read a sodium and a potassium</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>expliquer ce que l’urée et la créatinine disent du rein</l-fr><l-en>explain what urea and creatinine say about the kidney</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>distinguer la glycémie à jeun et l’A1C</l-fr><l-en>tell fasting glucose from A1C</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>relier hémoglobine, ferritine et anémie</l-fr><l-en>link haemoglobin, ferritin and anaemia</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>lire un bilan complet comme un motif</l-fr><l-en>read a whole panel as a pattern</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffdcd5">1</button></td><td><l-fr>L’intervalle de référence</l-fr><l-en>The reference range</l-en></td><td><l-fr>Un intervalle large veut dire que la variable bouge beaucoup d’une personne à l’autre.</l-fr><l-en>A wide range means the variable differs a lot from one person to the next.</l-en></td><td><l-fr>Avec vingt tests, un résultat hors intervalle est presque attendu.</l-fr><l-en>With twenty tests, one result outside the range is almost expected.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#d6e4ff">2</button></td><td><l-fr>Le sodium et le potassium</l-fr><l-en>Sodium and potassium</l-en></td><td><l-fr>Boire beaucoup d’eau d’un coup fait baisser le sodium, pas monter.</l-fr><l-en>Drinking a lot of water at once lowers sodium, it does not raise it.</l-en></td><td><l-fr>Un potassium élevé se traite tout de suite, avant tout le reste.</l-fr><l-en>A high potassium is treated at once, before anything else.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffd35c">3</button></td><td><l-fr>L’urée et la créatinine</l-fr><l-en>Urea and creatinine</l-en></td><td><l-fr>Une journée sans boire fait monter l’urée avant la créatinine.</l-fr><l-en>A day without drinking raises urea before creatinine.</l-en></td><td><l-fr>Beaucoup de muscle donne une créatinine plus haute, sans aucune maladie.</l-fr><l-en>A lot of muscle gives a higher creatinine, with no illness at all.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffd35c">4</button></td><td><l-fr>Le sucre, maintenant et avant</l-fr><l-en>Sugar, now and before</l-en></td><td><l-fr>Une A1C de 6,5 % ou plus signe aussi un diabète.</l-fr><l-en>An A1C of 6.5 % or more also means diabetes.</l-en></td><td><l-fr>Un déjeuner avant la prise de sang fausse la glycémie, pas l’A1C.</l-fr><l-en>Breakfast before the test spoils the glucose, not the A1C.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#d6e4ff">5</button></td><td><l-fr>L’hémoglobine et le fer</l-fr><l-en>Haemoglobin and iron</l-en></td><td><l-fr>Les laboratoires publient deux intervalles d’hémoglobine, selon la personne.</l-fr><l-en>Labs publish two haemoglobin ranges, depending on the person.</l-en></td><td><l-fr>Un sang déshydraté donne une hémoglobine faussement haute.</l-fr><l-en>Dehydrated blood gives a falsely high haemoglobin.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#d5f2e1">6</button></td><td><l-fr>Lire le bilan en entier</l-fr><l-en>Reading the whole panel</l-en></td><td><l-fr>Deux prises de sang à deux semaines valent mieux qu’une seule, pour une valeur limite.</l-fr><l-en>Two tests two weeks apart beat a single one, for a borderline value.</l-en></td><td><l-fr>Le laboratoire marque les valeurs hors intervalle, mais ne pose pas le diagnostic.</l-fr><l-en>The lab flags values outside the range, but does not make the diagnosis.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="valeurs">
+  <h2><l-fr>Les intervalles courants, chez l’adulte</l-fr><l-en>Common adult ranges</l-en></h2>
+  <div class="fr"><div class="defile"><table><tr><th>Mesure</th><th>Intervalle</th><th>Ce qu’elle suit</th></tr><tr><td>Sodium</td><td>135 à 145 mmol/L</td><td>l’eau du corps</td></tr><tr><td>Potassium</td><td>3,5 à 5,1 mmol/L</td><td>l’excitabilité du cœur et des nerfs</td></tr><tr><td>Chlorure</td><td>96 à 106 mmol/L</td><td>l’équilibre des charges</td></tr><tr><td>Bicarbonate</td><td>23 à 29 mmol/L</td><td>le tampon du sang</td></tr><tr><td>Urée</td><td>2,9 à 8,2 mmol/L</td><td>les protéines et l’eau</td></tr><tr><td>Créatinine</td><td>50 à 110 µmol/L</td><td>le filtre du rein</td></tr><tr><td>Glycémie à jeun</td><td>3,9 à 6,1 mmol/L</td><td>le sucre, au moment de la piqûre</td></tr><tr><td>Calcium total</td><td>2,10 à 2,50 mmol/L</td><td>l’os, les nerfs, les muscles</td></tr><tr><td>Hémoglobine</td><td>120 à 160, ou 140 à 180 g/L</td><td>l’oxygène transporté</td></tr><tr><td>Ferritine</td><td>20 à 200 µg/L</td><td>la réserve de fer</td></tr><tr><td>pH artériel</td><td>7,35 à 7,45</td><td>l’équilibre acidobasique</td></tr><tr><td>TSH</td><td>0,4 à 4,8 mUI/L</td><td>la commande de la thyroïde</td></tr></table></div></div>
+  <div class="en"><div class="defile"><table><tr><th>Measure</th><th>Range</th><th>What it follows</th></tr><tr><td>Sodium</td><td>135 to 145 mmol/L</td><td>body water</td></tr><tr><td>Potassium</td><td>3.5 to 5.1 mmol/L</td><td>how excitable the heart and nerves are</td></tr><tr><td>Chloride</td><td>96 to 106 mmol/L</td><td>the balance of charges</td></tr><tr><td>Bicarbonate</td><td>23 to 29 mmol/L</td><td>the blood buffer</td></tr><tr><td>Urea</td><td>2.9 to 8.2 mmol/L</td><td>proteins and water</td></tr><tr><td>Creatinine</td><td>50 to 110 µmol/L</td><td>the kidney filter</td></tr><tr><td>Fasting glucose</td><td>3.9 to 6.1 mmol/L</td><td>sugar, at the moment of the needle</td></tr><tr><td>Total calcium</td><td>2.10 to 2.50 mmol/L</td><td>bone, nerves, muscles</td></tr><tr><td>Haemoglobin</td><td>120 to 160, or 140 to 180 g/L</td><td>the oxygen carried</td></tr><tr><td>Ferritin</td><td>20 to 200 µg/L</td><td>the iron store</td></tr><tr><td>Arterial pH</td><td>7.35 to 7.45</td><td>the acid-base balance</td></tr><tr><td>TSH</td><td>0.4 to 4.8 mIU/L</td><td>the order given to the thyroid</td></tr></table></div></div>
+</section>
+<section class="notes" id="motifs">
+  <h2><l-fr>Quelques motifs à reconnaître</l-fr><l-en>A few patterns to recognize</l-en></h2>
+  <div class="fr"><div class="defile"><table><tr><th>Ce qu’on voit</th><th>Ce qu’on soupçonne d’abord</th></tr><tr><td>Urée, créatinine et potassium hauts</td><td>le rein filtre moins</td></tr><tr><td>Sodium haut, urée haute, hémoglobine haute</td><td>un manque d’eau</td></tr><tr><td>Glycémie à jeun ≥ 7 et A1C ≥ 6,5 %</td><td>un diabète</td></tr><tr><td>Hémoglobine basse et ferritine basse</td><td>une anémie par manque de fer</td></tr><tr><td>Urée haute, créatinine normale</td><td>déshydratation ou repas très riche en protéines</td></tr><tr><td>Un seul résultat à peine hors intervalle</td><td>souvent rien : on reprend la mesure</td></tr></table></div></div>
+  <div class="en"><div class="defile"><table><tr><th>What you see</th><th>What you suspect first</th></tr><tr><td>Urea, creatinine and potassium high</td><td>the kidney is filtering less</td></tr><tr><td>High sodium, high urea, high haemoglobin</td><td>a lack of water</td></tr><tr><td>Fasting glucose ≥ 7 and A1C ≥ 6.5 %</td><td>diabetes</td></tr><tr><td>Low haemoglobin and low ferritin</td><td>anaemia from a lack of iron</td></tr><tr><td>High urea, normal creatinine</td><td>dehydration, or a meal very rich in protein</td></tr><tr><td>One single result barely outside the range</td><td>often nothing: the measure is repeated</td></tr></table></div></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les erreurs à éviter</l-fr><l-en>Mistakes to avoid</l-en></h2>
+  <div class="fr"><ul><li><b>« Hors de l’intervalle, donc malade. »</b> Non : une personne en santé sur vingt sort de l’intervalle pour un test donné.</li><li><b>« Le sodium mesure le sel que je mange. »</b> Il mesure une concentration, donc surtout l’eau du sang.</li><li><b>« Plus de tests, mieux c’est. »</b> Chaque test ajouté ajoute une chance de résultat limite, à expliquer et à reprendre.</li><li><b>« L’A1C et la glycémie disent la même chose. »</b> L’une est l’instant, l’autre la moyenne de trois mois.</li><li><b>« Une créatinine haute veut toujours dire un rein malade. »</b> Beaucoup de muscle, ou un entraînement intense la veille, la font monter aussi.</li></ul></div>
+  <div class="en"><ul><li><b>“Outside the range, so ill.”</b> No: one healthy person in twenty falls outside the range for a given test.</li><li><b>“Sodium measures the salt I eat.”</b> It measures a concentration, so mostly the water in the blood.</li><li><b>“More tests is better.”</b> Every added test adds a chance of a borderline result, to explain and to repeat.</li><li><b>“A1C and glucose say the same thing.”</b> One is the instant, the other the average of three months.</li><li><b>“A high creatinine always means a sick kidney.”</b> Plenty of muscle, or a hard workout the day before, raise it too.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Change la personne, lis le bilan</l-fr><l-en>1. Change the person, read the panel</l-en></a></li><li><a href="#ex2"><l-fr>2. Nomme les parties du rapport</l-fr><l-en>2. Name the parts of the report</l-en></a></li><li><a href="#ex3"><l-fr>3. Du bras au rapport</l-fr><l-en>3. From the arm to the report</l-en></a></li><li><a href="#ex4"><l-fr>4. Quand le rein filtre moins</l-fr><l-en>4. When the kidney filters less</l-en></a></li><li><a href="#ex5"><l-fr>5. Explique avec tes mots</l-fr><l-en>5. Explain in your own words</l-en></a></li><li><a href="#ex6"><l-fr>6. Les mots de la leçon</l-fr><l-en>6. The words of the lesson</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Change la personne, lis le bilan</l-fr><l-en>1. Change the person, read the panel</l-en></h2>
+  <p><l-fr>Règle l’eau, le rein, l’insuline et le fer, puis regarde les six lignes du bilan. Repère celles qui sortent de leur intervalle, et cherche la cause commune.</l-fr><l-en>Set the water, the kidney, the insulin and the iron, then watch the six lines of the panel. Spot the ones that leave their range, and look for the common cause.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Nomme les parties du rapport</l-fr><l-en>2. Name the parts of the report</l-en></h2>
+  <div class="nommer" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Du bras au rapport</l-fr><l-en>3. From the arm to the report</l-en></h2>
+  <div class="ordre" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Quand le rein filtre moins</l-fr><l-en>4. When the kidney filters less</l-en></h2>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Explique avec tes mots</l-fr><l-en>5. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Les mots de la leçon</l-fr><l-en>6. The words of the lesson</l-en></h2>
+  <div class="cartes" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#pourquoi95"><l-fr>Pourquoi 95 %</l-fr><l-en>Why 95 %</l-en></a></li><li><a href="#dfg"><l-fr>De la créatinine au débit de filtration</l-fr><l-en>From creatinine to the filtration rate</l-en></a></li><li><a href="#a1c"><l-fr>Le sucre collé</l-fr><l-en>The stuck sugar</l-en></a></li><li><a href="#tube"><l-fr>Ce que le tube change</l-fr><l-en>What the tube changes</l-en></a></li></ul>
+
+<section class="notes" id="pourquoi95">
+  <h2><l-fr>Pourquoi 95 %</l-fr><l-en>Why 95 %</l-en></h2>
+  <div class="fr"><p>Pour fixer un intervalle, le laboratoire mesure la substance chez un grand nombre de personnes en santé, puis garde les 95 % du milieu. Les 2,5 % du bas et les 2,5 % du haut sont écartés, même s’ils vont très bien. Le choix est pratique, pas biologique : il fallait une règle.</p><p>La conséquence se calcule. Pour un test, une personne en santé a environ une chance sur vingt de tomber dehors. Pour un bilan de vingt mesures indépendantes, la probabilité d’avoir au moins une valeur hors intervalle dépasse 60 %. C’est pourquoi les organismes comme Choosing Wisely Canada recommandent de ne pas commander des tests « juste pour voir » : chaque ligne ajoutée est une occasion de plus d’expliquer, de reprendre, et parfois d’inquiéter pour rien.</p></div>
+  <div class="en"><p>To set a range, the lab measures the substance in a large number of healthy people, then keeps the middle 95 %. The bottom 2.5 % and the top 2.5 % are left out, even though they are perfectly well. The choice is practical, not biological: a rule was needed.</p><p>The consequence can be computed. For one test, a healthy person has about one chance in twenty of landing outside. For a panel of twenty independent measures, the chance of at least one value outside the range is over 60 %. That is why groups such as Choosing Wisely Canada advise against ordering tests “just to see”: every added line is one more occasion to explain, to repeat, and sometimes to worry for nothing.</p></div>
+</section>
+<section class="notes" id="dfg">
+  <h2><l-fr>De la créatinine au débit de filtration</l-fr><l-en>From creatinine to the filtration rate</l-en></h2>
+  <div class="fr"><p>La créatinine seule est difficile à lire : 110 µmol/L n’a pas le même sens chez une personne très musclée et chez une personne âgée et menue. Le laboratoire la convertit donc en débit de filtration estimé, en millilitres par minute, à partir de la créatinine et de l’âge.</p><p>Au-dessus de 90, le filtre est considéré normal. Entre 60 et 89, la baisse est légère. Sous 60 pendant trois mois, on parle de maladie rénale chronique, et sous 15, la dialyse ou la greffe se préparent. Comme la créatinine ne monte franchement qu’à partir d’une perte importante de filtration, un rein peut être déjà bien abîmé avec une créatinine presque normale.</p></div>
+  <div class="en"><p>Creatinine alone is hard to read: 110 µmol/L does not mean the same thing in a very muscular person and in a small elderly one. So the lab converts it into an estimated filtration rate, in millilitres per minute, from creatinine and age.</p><p>Above 90, the filter counts as normal. Between 60 and 89, the drop is slight. Under 60 for three months, it is called chronic kidney disease, and under 15, dialysis or a transplant is prepared. Since creatinine only climbs clearly once a large share of filtration is gone, a kidney can already be badly damaged with an almost normal creatinine.</p></div>
+</section>
+<section class="notes" id="a1c">
+  <h2><l-fr>Le sucre collé</l-fr><l-en>The stuck sugar</l-en></h2>
+  <div class="fr"><p>Le glucose du plasma se fixe lentement sur l’hémoglobine, sans enzyme, simplement parce qu’il est là. Plus il y en a, plus il s’en colle. Comme un globule rouge vit environ 120 jours, le pourcentage d’hémoglobine portant du sucre, l’A1C, raconte les deux ou trois derniers mois.</p><p>Au Canada, 6,5 % ou plus signe un diabète, et de 6,0 à 6,4 % on parle de prédiabète. L’A1C ne demande pas d’être à jeun, ce qui la rend commode. Elle se trompe par contre quand les globules rouges ne vivent pas leur vie normale : après une hémorragie, dans une anémie, ou avec certaines variantes de l’hémoglobine.</p></div>
+  <div class="en"><p>Plasma glucose sticks slowly onto haemoglobin, with no enzyme, simply because it is there. The more there is, the more sticks. Since a red cell lives about 120 days, the percentage of haemoglobin carrying sugar, the A1C, tells the last two or three months.</p><p>In Canada, 6.5 % or more means diabetes, and 6.0 to 6.4 % is called prediabetes. A1C does not require fasting, which makes it convenient. It does mislead when red cells do not live their normal life: after a bleed, in anaemia, or with certain haemoglobin variants.</p></div>
+</section>
+<section class="notes" id="tube">
+  <h2><l-fr>Ce que le tube change</l-fr><l-en>What the tube changes</l-en></h2>
+  <div class="fr"><p>Les tubes ne sont pas interchangeables. Leur bouchon coloré dit ce qu’ils contiennent : rien, un anticoagulant au citrate, de l’héparine, ou de l’EDTA. La formule sanguine demande l’EDTA, les tests de coagulation le citrate, la plupart des dosages chimiques un tube sans anticoagulant ou avec de l’héparine. Un tube rempli dans le mauvais ordre fausse les résultats.</p><p>La manière de piquer compte aussi. Un garrot laissé trop longtemps concentre le sang et fait monter le potassium et les protéines. Un tube secoué casse des globules rouges, qui libèrent leur potassium : le laboratoire note alors « hémolysé » et redemande un prélèvement. Beaucoup de valeurs surprenantes viennent du trajet entre le bras et l’appareil, pas de la personne.</p></div>
+  <div class="en"><p>Tubes are not interchangeable. Their coloured cap says what is inside: nothing, citrate, heparin, or EDTA. The blood count needs EDTA, clotting tests need citrate, most chemistry needs a plain or heparin tube. A tube filled in the wrong order spoils the results.</p><p>How the blood is drawn matters too. A tourniquet left on too long concentrates the blood and raises potassium and proteins. A shaken tube breaks red cells, which release their potassium: the lab then writes “haemolysed” and asks for another sample. Many surprising values come from the trip between the arm and the machine, not from the person.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.royalcollege.ca/content/dam/documents/ibd/internal-medicine/internal-medicine-appendix-a-clinical-laboratory-tests-reference-values-e.pdf"><l-fr>Collège royal du Canada, valeurs de référence des analyses de laboratoire (unités SI)</l-fr><l-en>Royal College of Canada, clinical laboratory tests reference values (SI units)</l-en></a></li><li><a href="https://www.msdmanuals.com/professional/resources/normal-laboratory-values/laboratory-reference-ranges"><l-fr>Manuels MSD, ce qu’est un intervalle de référence</l-fr><l-en>MSD Manuals, what a reference range is</l-en></a></li><li><a href="https://www.diabetes.ca/for-professionals/full-guidelines/chapter-3"><l-fr>Diabète Canada, lignes directrices, chapitre 3 : seuils du diagnostic</l-fr><l-en>Diabetes Canada, guidelines, chapter 3: diagnostic thresholds</l-en></a></li><li><a href="https://choosingwiselycanada.org/toolkit/ordering-routine-blood-work/"><l-fr>Choosing Wisely Canada, commander des analyses de routine</l-fr><l-en>Choosing Wisely Canada, ordering routine blood work</l-en></a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kokoro).</l-fr><l-en>Both voices are synthetic (Kokoro).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI4U : D1.1, D1.3, D2.4, D3.2</l-fr><l-en>SBI4U curriculum (codes of the French document): D1.1, D1.3, D2.4, D3.2</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="coeur.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Le cœur électrique : du nœud sinusal au choc</l-fr><l-en>The electric heart: from the sinus node to the shock</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biologie, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sch4u/index.html">SCH4U</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sbi4u/prise.html" data-title="Reading a blood test | SBI4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SBI4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Biochemistry</a>
+<a data-to="index.html#C">Metabolism</a>
+<a data-to="index.html#D">Homeostasis</a>
+<a data-to="index.html#E">Genetics</a>
+<a data-to="index.html#F">Populations</a>
+</nav>
+<a class="lang" data-to="../../sbi4u/prise.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI4U, Biology, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sch4u/index.html">SCH4U</a></p>
+</div></footer>
+</template>
+</body>
+</html>
