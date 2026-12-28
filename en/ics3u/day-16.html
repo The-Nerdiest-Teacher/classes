@@ -79,7 +79,6 @@
 <li><a href="#practice">Practice</a></li>
 <li><a href="#plan-for-tomorrow">Plan for tomorrow</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#side-quest-the-lord-of-the-rings">Side quest</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
 </ol>
@@ -201,11 +200,71 @@ You can walk without a sound
 </div>
 <p><code>not</code> is done first, then <code>and</code>, then <code>or</code>. Use brackets to make your meaning clear.</p>
 <h2 id="practice">Practice</h2>
-<p><strong>1. Troll, wizard, hobbit, once.</strong> This is the Shire’s version of rock, paper, scissors. A troll catches a hobbit, a hobbit tricks a wizard, and a wizard turns a troll to stone. Ask two players for their moves. Print who wins, or "tie". Use <code>and</code> and <code>or</code>.</p>
-<p><strong>2. Tea time.</strong> Hobbits like their tea just right. Under 60 degrees is "too cold", 60 to 79.9 is "just right", 80 and up is "too hot". Print one answer.</p>
-<p><strong>3. A pie at the Green Dragon.</strong> A small pie is 15 pennies, a medium is 20 and a large is 25. Mushrooms add 2 on a small and 3 on the others. Extra gravy adds 1. Ask three questions and print the bill.</p>
-<p><strong>4. The map-maker’s triangle.</strong> Three straight roads are meant to join three towns. Ask for the three lengths. Three lengths only make a triangle if every two sides add up to more than the third. If it is one, say whether it is equilateral, isosceles or scalene.</p>
-<p><strong>5.</strong> Rewrite Day 15’s leap year program using a single <code>if</code> with <code>and</code> and <code>or</code>.</p>
+<p class="small">Start with the warm-up task, or go straight to the regular task if the lesson is clear to you. Everybody does the regular task. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> Tea time</h3>
+<p>Hobbits like their tea just right. Under 60 degrees is "too cold", 60 to 79.9 is "just right", 80 and up is "too hot". Print one answer.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>There are three possible answers, so three paths: <code>if</code>, <code>elif</code> and <code>else</code>. Remember that Python takes the first true path and skips the others.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>Start with the coldest. When Python reaches the <code>elif</code>, it already knows that the tea is not under 60 degrees.</p>
+<pre class="py">if temperature &lt; 60:
+    print("too cold")
+elif temperature &lt; ___:
+    print("just right")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> A pie at the Green Dragon</h3>
+<p>A small pie is 15 pennies, a medium is 20 and a large is 25. Mushrooms add 2 on a small and 3 on the others. Extra gravy adds 1. Ask three questions and print the bill.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>Add up a medium with mushrooms and gravy by hand: 20 + 3 + 1. Your program does the same thing, in the same order: first the price of the size, then the extras.</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p>Keep the amount in a single variable, <code>bill</code>. The size gives it its first value, with <code>if</code>, <code>elif</code> and <code>else</code>. Each extra makes it bigger with <code>+=</code>.</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>The price of mushrooms depends on the size: it is a decision inside a decision. Here is that part.</p>
+<pre class="py">if mushrooms == "y":
+    if size == "s":
+        bill += ___
+    else:
+        bill += ___
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> Troll, wizard, hobbit</h3>
+<p>This is the Shire’s version of rock, paper, scissors. A troll catches a hobbit, a hobbit tricks a wizard, and a wizard turns a troll to stone. Ask two players for their moves. Print who wins, or "tie". Use <code>and</code> and <code>or</code>.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>Write down the three ways for player 1 to win, in words: "they played troll <strong>and</strong> the other played hobbit, <strong>or</strong>...". Deal with a tie first.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>Each way to win is a pair of comparisons joined by <code>and</code>. Put brackets around each pair, and join the pairs with <code>or</code>. If it is not a tie and player 1 did not win, what is left?</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
+<ul>
+<li>Rewrite Day 15’s leap year program using a single <code>if</code>, with <code>and</code> and <code>or</code>.</li>
+<li><strong>The map-maker’s triangle.</strong> Three straight roads are meant to join three towns. Ask for the three lengths. They only make a triangle if every two sides add up to more than the third. If it is one, say whether it is equilateral, isosceles or scalene.</li>
+<li><strong>Who goes there?</strong> Ask for a traveller’s height in centimetres, and whether they have a beard. A hobbit is under 120. A dwarf is under 150 and has a beard. A wizard is 150 or more and has a beard. Anyone else is an elf.</li>
+</ul>
+</section>
 <h2 id="plan-for-tomorrow">Plan for tomorrow</h2>
 <p>Tomorrow is a work period for <a href="assignment-2.html">Assignment 2: Choose your path</a>, a text adventure set in Middle-earth. Spend the last ten minutes drawing a map of your story as a <strong>decision tree</strong>: a box for each scene and an arrow for each choice. You need the map to start coding.</p>
 <figure>
@@ -224,16 +283,11 @@ You can walk without a sound
 </details>
 <section class="handin" data-day="16" data-course="ics3u">
 <h2 id="hand-in-today">Hand in today</h2>
-<p>Your pie order for the Green Dragon (practice 3).</p>
+<p>Your pie order for the Green Dragon (the regular task).</p>
 <pre class="py run" data-name="My hand-in" data-save="day-16"># Day 16: elif, and, or, not
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
-</section>
-<section class="quest">
-<h2 id="side-quest-the-lord-of-the-rings">Side quest: The Lord of the Rings</h2>
-<p>Ask for a traveller’s height in centimetres, and whether they have a beard. Decide: a hobbit is under 120. A dwarf is under 150 and has a beard. A wizard is 150 or more and has a beard. Anyone else is an elf.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

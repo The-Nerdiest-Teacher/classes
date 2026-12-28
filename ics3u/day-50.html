@@ -75,7 +75,6 @@
 <li><a href="#le-plan">Le plan</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-arcade-retro">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -160,6 +159,10 @@ while quiz.reste_des_questions():
 print(f"Terminé. Ton pointage final est de {quiz.pointage}/{quiz.numero_question}.")
 </pre>
 <p>Ta tâche est d’écrire <code>moteur_quiz.py</code>. En lisant <code>main.py</code>, tu peux savoir exactement ce que la classe doit offrir.</p>
+<p class="small">L’échauffement est la première partie de ton programme, et la tâche du jour la continue : fais les deux. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Reste-t-il des questions?</h3>
 <pre class="py ide" data-name="moteur_quiz.py">class MoteurQuiz:
     def __init__(self, liste_questions):
         self.numero_question = 0
@@ -175,7 +178,25 @@ print(f"Terminé. Ton pointage final est de {quiz.pointage}/{quiz.numero_questio
     def verifier_reponse(self, reponse_donnee, bonne_reponse):
         """Dit si la réponse était bonne, et met le pointage à jour."""
 </pre>
-<p>Le résultat devrait ressembler à ceci :</p>
+<p>Place les quatre fichiers dans le même dossier. Écris ensuite <code>reste_des_questions()</code>, et teste-la seule, à la fin de <code>moteur_quiz.py</code> : <code>print(MoteurQuiz([]).reste_des_questions())</code> affiche <code>False</code>, et <code>print(MoteurQuiz(["a", "b"]).reste_des_questions())</code> affiche <code>True</code>. Enlève ces deux lignes après le test.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Deux attributs suffisent : le numéro de la question où l’on est rendu, et la liste des questions. Compare le premier avec la longueur de la seconde.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Une comparaison donne déjà <code>True</code> ou <code>False</code>, comme <code>peut_sauter()</code> au jour 32.</p>
+<pre class="py">    def reste_des_questions(self):
+        """Renvoie True s'il reste des questions."""
+        return self.numero_question &lt; ___
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Poser et vérifier</h3>
+<p>Écris <code>question_suivante()</code> et <code>verifier_reponse()</code>. Le résultat devrait ressembler à ceci :</p>
 <pre class="out">Q.1 : Un octet contient 8 bits. (Vrai/Faux) : vrai
 Bonne réponse!
 Ton pointage est de 1/1
@@ -184,12 +205,47 @@ Q.2 : La mémoire vive garde son contenu quand on coupe le courant. (Vrai/Faux) 
 Mauvaise réponse. La bonne réponse était Faux.
 Ton pointage est de 1/2
 </pre>
-<p><strong>Pour aller plus loin</strong></p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Écris les étapes de <code>question_suivante()</code> en mots : prendre la question actuelle dans la liste, passer au numéro suivant, demander la réponse, la faire vérifier.</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Chaque élément de la liste est un objet <code>Question</code>, alors tu lis son texte avec <code>.texte</code> et sa réponse avec <code>.reponse</code>. Une méthode en appelle une autre avec <code>self.</code> devant : <code>self.verifier_reponse(...)</code>.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Voici le début de <code>question_suivante()</code>. Dans <code>verifier_reponse()</code>, compare les deux réponses en minuscules, pour accepter « vrai » et « Vrai ».</p>
+<pre class="py">    def question_suivante(self):
+        """Pose la question actuelle, puis vérifie la réponse."""
+        actuelle = self.liste_questions[___]
+        self.numero_question += 1
+        reponse = input(f"Q.{self.numero_question} : {actuelle.texte} (Vrai/Faux) : ")
+        self.verifier_reponse(___, ___)
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Un quiz plus commode</h3>
+<p>Mélange les questions, pour que chaque partie soit différente. Accepte aussi <code>v</code> et <code>f</code> comme réponses.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Tu connais <code>random.shuffle()</code> depuis le jour 21. Quel est le bon moment pour mélanger la liste, une seule fois par partie?</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Pour les réponses courtes, compare seulement la première lettre de chaque réponse, en minuscules. Que se passe-t-il si la personne appuie sur Entrée sans rien taper? Une tranche, comme au jour 19, fonctionne aussi avec une chaîne : <code>reponse[:1]</code> ne plante pas quand la chaîne est vide.</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
 <ul>
+<li>Écris cinq questions de ton cru sur les jeux vidéo classiques, et ajoute-les aux données du quiz.</li>
 <li>Écris 12 questions sur l’unité 1, puis essaie le fichier <code>donnees.py</code> d’une ou d’un camarade avec tes propres classes. Comme les données et le code sont séparés, tout devrait fonctionner sans aucun changement.</li>
-<li>Mélange les questions.</li>
-<li>Accepte <code>v</code> et <code>f</code>.</li>
 </ul>
+</section>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>Si tu voulais des questions à choix multiples, quels fichiers changeraient, et lesquels ne changeraient pas?</p>
 <details>
@@ -202,12 +258,7 @@ Ton pointage est de 1/2
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-50"># Jour 50 : Une machine à quiz avec des classes
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-arcade-retro">Quête secondaire : Arcade rétro</h2>
-<p>Écris cinq questions de ton cru sur les jeux vidéo classiques, et ajoute-les aux données du quiz.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

@@ -78,7 +78,6 @@
 <li><a href="#practice">Practice</a></li>
 <li><a href="#exit-ticket">Exit ticket</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#side-quest-star-wars">Side quest</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
 </ol>
@@ -242,12 +241,74 @@ print(linear_steps(systems, 999), binary_steps(systems, 999))
 </table></div>
 <p>Neither is always the best. For a short list that is not sorted, linear search is the right choice.</p>
 <h2 id="practice">Practice</h2>
-<p><strong>1.</strong> Write <code>count_matches(items, target)</code>, which returns how many times the target appears. Test it with a flight log such as <code>["Hoth", "Endor", "Hoth", "Naboo"]</code>.</p>
-<p><strong>2.</strong> Write <code>find_all(items, target)</code>, which returns a list of <strong>every</strong> index where it appears.</p>
-<p><strong>3.</strong> Write <code>insertion_sort(items)</code>. Start with an empty list and insert each item with <code>insert_sorted</code>. You have built a sorting algorithm.</p>
-<p><strong>4. Better primes.</strong> Your prime checker tries every divisor up to n − 1. It is enough to stop at the square root of n. Explain why, using 36. Then write both versions, count the number of divisions, and compare them for 9973.</p>
-<p><strong>5. Reverse</strong> a list in place, by swapping the ends and moving toward the middle. Do not use <code>reverse()</code> or slicing.</p>
-<p><strong>6. Race.</strong> This program times linear search and binary search. Run it in PyCharm, then multiply the size by 10. What happens to each time?</p>
+<p class="small">Start with the warm-up task, or go straight to the regular task if the lesson is clear to you. Everybody does the regular task. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> Count the stops</h3>
+<p>Write <code>count_matches(items, target)</code>, which returns how many times the target appears. Test it with a flight log such as <code>["Hoth", "Endor", "Hoth", "Naboo"]</code>.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>This is linear search with one difference: you do not stop at the first match. You go on to the end, and you count.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>Take the counter from Day 20, and put it in a function.</p>
+<pre class="py">def count_matches(items, target):
+    count = 0
+    for item in items:
+        if ___:
+            count += 1
+    return ___
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> Find every index, then sort</h3>
+<p><strong>1.</strong> Write <code>find_all(items, target)</code>, which returns a list of <strong>every</strong> index where the target appears. With the flight log from the warm-up task and "Hoth", it gives <code>[0, 2]</code>.</p>
+<p><strong>2.</strong> Write <code>insertion_sort(items)</code>. Start with an empty list and insert each item with <code>insert_sorted()</code>, the function from the lesson. You have built a sorting algorithm.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>For <code>find_all</code>, you need the position of each item, so loop over the indexes with <code>range(len(items))</code>. What do you return if the target never appears?</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p>For the sort, first copy <code>insert_sorted()</code> from the section "Insert into a sorted list" to the top of your program. Take <code>[5, 2, 9]</code> and do the three insertions on paper.</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Both functions start with an empty list and finish with <code>return</code>. Here is the middle of each.</p>
+<pre class="py">    for i in range(len(items)):               # find_all
+        if items[i] == target:
+            found.append(___)
+
+    for item in items:                        # insertion_sort
+        insert_sorted(result, ___)
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> Better primes</h3>
+<p>To know whether n is prime, you try every divisor up to n − 1, as on Day 28. It is enough to stop at the square root of n. Explain why, using 36. Then write both versions, count the number of divisions, and compare them for 9973.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>Write down all the pairs that make 36: 2 × 18, 3 × 12, 4 × 9, 6 × 6. What do you notice about the smaller number in each pair?</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>One function can serve for both versions, if the limit is a parameter: <code>divisions(n, limit)</code>. The loop goes on while <code>d &lt;= limit</code>, and stops as soon as a division comes out even. The square root of n is <code>n ** 0.5</code>.</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
+<ul>
+<li><strong>Reverse</strong> a list in place, by swapping the ends and moving toward the middle. Do not use <code>reverse()</code> or slicing.</li>
+<li><strong>The archives.</strong> Write <code>search_archives(planets, name)</code>. It prints a sentence such as "Hoth is file number 2", counting from 1 as a person would, or "It is not in the archives". Test it with <code>["Tatooine", "Hoth", "Endor", "Naboo", "Dagobah"]</code> and with Kamino.</li>
+<li><strong>Race.</strong> The program below times linear search and binary search. Run it in PyCharm, then multiply the size by 10. What happens to each time?</li>
+</ul>
 <pre class="py run" data-name="Search race">import time
 
 def linear_search(items, target):
@@ -277,6 +338,7 @@ for search in [linear_search, binary_search]:
     print(search.__name__, f"{time.time() - start:.4f} seconds")
 </pre>
 <p><code>200_000</code> is the number 200000. Python ignores the underscore, which is only there to make a large number easier to read. <code>time.time()</code> gives the time now, in seconds. The program calls it before and after the searches, and subtracts. <code>search.__name__</code> gives the name of a function as a string, so the program can print which search it timed.</p>
+</section>
 <h2 id="exit-ticket">Exit ticket</h2>
 <p>The Jedi Archives list 1,000 star systems in alphabetical order. At most how many checks does linear search need? Binary search? Show how you know.</p>
 <details>
@@ -285,16 +347,11 @@ for search in [linear_search, binary_search]:
 </details>
 <section class="handin" data-day="37" data-course="ics3u">
 <h2 id="hand-in-today">Hand in today</h2>
-<p>Your functions for practice 1 to 4, with the two numbers of divisions for 9973 in a comment.</p>
+<p>Your functions <code>find_all()</code> and <code>insertion_sort()</code>, with one test for each.</p>
 <pre class="py run" data-name="My hand-in" data-save="day-37"># Day 37: Classic algorithms
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
-</section>
-<section class="quest">
-<h2 id="side-quest-star-wars">Side quest: Star Wars</h2>
-<p>Write <code>search_archives(planets, name)</code>. It prints a sentence such as "Hoth is file number 2", counting from 1 as a person would, or "It is not in the archives". Test it with <code>["Tatooine", "Hoth", "Endor", "Naboo", "Dagobah"]</code> and with Kamino.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

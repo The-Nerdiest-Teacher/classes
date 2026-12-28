@@ -77,10 +77,8 @@
 <li><a href="#flowcharts">Flowcharts</a></li>
 <li><a href="#pseudocode">Pseudocode</a></li>
 <li><a href="#start-hangman-in-steps">Start Hangman in steps</a></li>
-<li><a href="#practice">Practice</a></li>
 <li><a href="#exit-ticket">Exit ticket</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#side-quest-the-lord-of-the-rings">Side quest</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
 </ol>
@@ -159,7 +157,11 @@ otherwise
 </pre>
 <p>A flowchart is good for seeing loops and decisions. Pseudocode is quicker to write and closer to the final program. Use whichever helps you think.</p>
 <h2 id="start-hangman-in-steps">Start Hangman in steps</h2>
-<p><strong>Step 1.</strong> Choose a random word from a list and make a display of blanks.</p>
+<p class="small">The warm-up task is the first part of your program, and the regular task continues it: do both. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> A secret word and blanks</h3>
+<p>Choose a random word from a list, and make a display of blanks: one "_" for each letter of the word.</p>
 <pre class="py run" data-name="Step 1">import random
 words = ["hobbit", "wizard", "dragon"]
 secret = random.choice(words)
@@ -167,15 +169,54 @@ print(secret)          # a cheat line for testing. Remove it later
 
 # make a list called display with one "_" for each letter of secret
 </pre>
-<p><strong>Step 2.</strong> Ask for a letter. Loop over the word, and print "right" or "wrong" for each letter.</p>
-<p><strong>Step 3.</strong> Change step 2 so that a right letter replaces the blank in the same position.</p>
+<div class="hints">
 <details>
-<summary>Hint</summary>
-<p>You need the position, so use <code>for i in range(len(secret)):</code> and then compare <code>secret[i]</code> with the guess. If they match, set <code>display[i]</code>.</p>
+<summary>Hint 1 of 2</summary>
+<p>The program already chooses the word. What is left is to make an empty list, then add one blank to it for each letter of the word.</p>
 </details>
-<p>Stop there. Tomorrow you will add the loop, the lives and the drawing.</p>
-<h2 id="practice">Practice</h2>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>A <code>for</code> loop can go through a string, letter by letter: <code>for letter in secret:</code>. On each trip, add one blank to your list with <code>append()</code>. Print the list after the loop.</p>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> A letter in the right place</h3>
+<p><strong>First,</strong> ask for a letter. Loop over the word, and print "right" or "wrong" for each letter.</p>
+<p><strong>Then</strong> change that part so that a right letter replaces the blank in the same position. Stop there: tomorrow you will add the loop, the lives and the drawing.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>Try it on paper with the word "troll" and the letter <code>l</code>. At which indexes is it? Which blanks must change?</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p>To change a blank, you need its position, not only the letter. On Day 21, <code>range(5)</code> gave you the indexes of a list of five items. Here, it is <code>range(len(secret))</code>.</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Compare <code>secret[i]</code> with the guess. If they match, change item <code>i</code> of the display, the way you changed an item of a list on Day 19.</p>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> A flowchart</h3>
 <p>Draw a flowchart for one of these: Bilbo deciding whether to open his door to one more dwarf, the doors of Moria with three tries at the password, or the pie order checker from Day 22.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>Start with the question that the situation asks. It goes in a diamond, with two ways out: yes and no.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>If something repeats, an arrow goes back up to an earlier step. Follow your drawing with a finger: every path must reach the end at some point.</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
+<ul>
+<li>Draw a flowchart for the council’s big decision: who will carry the Ring? Include at least one diamond, and one arrow that loops back to "argue some more".</li>
+</ul>
+</section>
 <h2 id="exit-ticket">Exit ticket</h2>
 <p>Trace step 3 on paper with the word <code>dwarf</code> and the guess <code>r</code>. Write down <code>i</code>, <code>secret[i]</code> and <code>display</code> for each trip.</p>
 <details>
@@ -184,16 +225,11 @@ print(secret)          # a cheat line for testing. Remove it later
 </details>
 <section class="handin" data-day="24" data-course="ics3u">
 <h2 id="hand-in-today">Hand in today</h2>
-<p>Steps 1 to 3 of your Hangman, and your flowchart from the practice.</p>
+<p>Your Hangman, as far as you got: the secret word, the blanks and the right letter in the right place. Add a photo of your flowchart if you drew one.</p>
 <pre class="py run" data-name="My hand-in" data-save="day-24"># Day 24: Flowcharts, pseudocode and planning Hangman
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
-</section>
-<section class="quest">
-<h2 id="side-quest-the-lord-of-the-rings">Side quest: The Lord of the Rings</h2>
-<p>Draw a flowchart for the council’s big decision: who will carry the Ring? Include at least one diamond, and one arrow that loops back for "argue some more".</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

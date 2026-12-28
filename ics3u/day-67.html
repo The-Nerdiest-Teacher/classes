@@ -72,7 +72,6 @@
 <li><a href="#projet-du-jour-un-meilleur-coffre-a-mots-de-pass">Projet du jour</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-le-parc-jurassique">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -154,19 +153,78 @@ print(charger_donnees("rien.json"))
 <h2 id="projet-du-jour-un-meilleur-coffre-a-mots-de-pass">Projet du jour : un meilleur coffre à mots de passe</h2>
 <p>Modifie l’application pour qu’elle utilise JSON, et ajoute un bouton <strong>Trouver</strong>.</p>
 </div>
+<p class="small">L’échauffement est la première partie de ton programme, et la tâche du jour la continue : fais les deux. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Charger, modifier, enregistrer</h3>
+<p>Pars de ton coffre d’hier. Utilise maintenant cette forme : <code>{"site": {"utilisateur": "...", "mot_de_passe": "..."}}</code>. Dans <code>enregistrer()</code> : charger, modifier, enregistrer. Enregistrer de nouveau le même site <strong>remplace</strong> maintenant l’entrée.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Copie <code>charger_donnees()</code> de la leçon dans ton programme. Le reste de <code>enregistrer()</code> ne change pas : seule la partie qui écrit dans le fichier est remplacée.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Le site est la clé, et la valeur est un petit dictionnaire.</p>
+<pre class="py">donnees = charger_donnees("donnees.json")
+donnees[site] = {"utilisateur": utilisateur, "mot_de_passe": ___}
+with open("donnees.json", ___, encoding="utf-8") as fichier:
+    json.dump(___, fichier, indent=4, ensure_ascii=False)
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Le bouton Trouver</h3>
 <ol>
-<li>Utilise cette forme : <code>{"site": {"utilisateur": "...", "mot_de_passe": "..."}}</code>.</li>
-<li>Dans <code>enregistrer()</code> : charger, modifier, enregistrer. Enregistrer de nouveau le même site <strong>remplace</strong> maintenant l’entrée.</li>
 <li><strong>Trouver :</strong> cherche le site que la personne a tapé. Affiche le nom d’utilisateur et le mot de passe dans une boîte de message, ou dis « Aucune entrée pour ce site ».</li>
 <li>Fais en sorte que la recherche ne tienne pas compte des majuscules.</li>
 <li>Supprime le fichier et teste. Ensuite, ouvre-le, efface une accolade, et teste de nouveau.</li>
 </ol>
-<p><strong>Pour aller plus loin</strong></p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p><code>trouver()</code> a trois étapes : lire le champ du site, charger les données, et vérifier si le site est dans le dictionnaire. Rien n’est écrit dans le fichier.</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Pour les majuscules, transforme le site en minuscules à deux endroits : quand tu l’enregistres, et quand tu le cherches. Que se passe-t-il si tu oublies l’un des deux?</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Voici la forme de la fonction.</p>
+<pre class="py">def trouver():
+    site = champ_site.get().lower()
+    donnees = charger_donnees("donnees.json")
+    if site in ___:
+        entree = donnees[___]
+        messagebox.showinfo(title=site, message=f"{entree['utilisateur']}\n{entree['mot_de_passe']}")
+    else:
+        messagebox.showinfo(title="Introuvable", message="Aucune entrée pour ce site.")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> La liste de tes sites</h3>
+<p>Affiche une liste cliquable de tous les sites enregistrés. Un clic sur un site remplit le champ du site.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Le tableau du jour 62 contient un composant pour choisir dans une liste : <code>Listbox</code>. Une boucle sur les clés de ton dictionnaire le remplit, avec <code>liste.insert("end", site)</code>.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Relie l’événement <code>"&lt;&lt;ListboxSelect&gt;&gt;"</code> à une fonction avec <code>bind</code>, comme la touche Entrée au jour 63. Dans la fonction, <code>liste.curselection()</code> donne un tuple d’indices, qui peut être vide. N’oublie pas de mettre la liste à jour après chaque enregistrement.</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
 <ul>
 <li>Avertis avant de remplacer une entrée qui existe.</li>
 <li>Copie <code>donnees.json</code> dans <code>copie.json</code> avant chaque enregistrement.</li>
-<li>Une liste cliquable de tous les sites enregistrés.</li>
+<li><strong>Trois dinosaures.</strong> Enregistre dans un fichier JSON un dictionnaire sur trois dinosaures, avec pour chacun sa longueur, sa masse et sa période (Trias, Jurassique ou Crétacé). Cherche les faits. Ensuite, charge le fichier et affiche une entrée.</li>
 </ul>
+</section>
 <div class="note">
 <p><strong>À réutiliser dans le travail 7</strong></p>
 <p>Ta propre application peut utiliser la même fonction <code>charger_donnees</code>. Seule la forme du dictionnaire change.</p>
@@ -183,12 +241,7 @@ print(charger_donnees("rien.json"))
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-67"># Jour 67 : JSON : enregistrer de vraies données
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-le-parc-jurassique">Quête secondaire : Le Parc jurassique</h2>
-<p>Enregistre dans un fichier JSON un dictionnaire sur trois dinosaures, avec pour chacun sa longueur, sa masse et sa période (Trias, Jurassique ou Crétacé). Cherche les faits. Ensuite, charge le fichier et affiche une entrée.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

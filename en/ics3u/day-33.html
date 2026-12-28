@@ -75,7 +75,6 @@
 <li><a href="#today-s-project-the-navicomputer-s-calculator">Today’s project</a></li>
 <li><a href="#exit-ticket">Exit ticket</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#side-quest-star-wars">Side quest</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
 </ol>
@@ -139,21 +138,11 @@ What is the next number? 5
 24.0 / 5.0 = 4.8
 </pre>
 <p>Here the pilot worked out the fuel for a trip of 8 parsecs at 3 units for each parsec, then shared it among 5 ships.</p>
-<p>Steps:</p>
-<ol>
-<li>Write the four functions. Each <strong>returns</strong> its answer.</li>
-<li>Put them in the <code>operations</code> dictionary.</li>
-<li>Ask for the first number. Print the symbols with a <code>for</code> loop over the dictionary.</li>
-<li>Ask for the operation and the next number, then calculate and print.</li>
-<li>Use a loop, so that "y" makes the answer the new first number.</li>
-<li>On "n", start again from the beginning.</li>
-</ol>
-<p><strong>Must handle:</strong></p>
-<ul>
-<li>a symbol that is not in the dictionary: ask again</li>
-<li>division by zero: show a message, and keep the old number</li>
-</ul>
-<p><strong>Level up:</strong> add <code>**</code> and <code>%</code>, a square root that needs only one number, or a history list that prints when the user types "h".</p>
+<p class="small">The warm-up task is the first part of your program, and the regular task continues it: do both. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> Four functions in a dictionary</h3>
+<p>Write the four functions: <code>add</code>, <code>subtract</code>, <code>multiply</code> and <code>divide</code>. Each one <strong>returns</strong> its answer. Then put them in the <code>operations</code> dictionary, and check: <code>print(operations["*"](8, 3))</code> prints 24.</p>
 <pre class="py run" data-name="Calculator">def add(a, b):
     """Return the sum of a and b."""
     return a + b
@@ -164,6 +153,79 @@ operations = {
 
 first = float(input("What is the first number? "))
 </pre>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p><code>add</code> is already written. The three others have the same shape: only the name, the sentence and the sign change.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>In the dictionary, the name of the function is written without brackets. With brackets, you would call it right away.</p>
+<pre class="py">operations = {
+    "+": add,
+    "-": ___,
+}
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> A calculator that keeps going</h3>
+<p>Go on with your four functions from the warm-up task.</p>
+<ol>
+<li>Ask for the first number. Print the symbols with a <code>for</code> loop over the dictionary.</li>
+<li>Ask for the operation and the next number, then calculate and print.</li>
+<li>Use a loop, so that "y" makes the answer the new first number.</li>
+<li>On "n", start again from the beginning.</li>
+</ol>
+<p><strong>Must handle:</strong></p>
+<ul>
+<li>a symbol that is not in the dictionary: ask again</li>
+<li>division by zero: show a message, and keep the old number</li>
+</ul>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>Get a single calculation to work before you add the loop. Take the example above: 8, then <code>*</code>, then 3. The program must print <code>8.0 * 3.0 = 24.0</code>.</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p><code>operations[symbol]</code> gives you the right function, and you call it with the two numbers. To ask again for a missing symbol, use the checking loop from Day 22: <code>while symbol not in operations:</code>.</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Here is the heart of the program. The line that lets you continue is the last one: at the end of the trip, the answer becomes the first number.</p>
+<pre class="py">while going:
+    symbol = input("Pick an operation: ")
+    second = float(input("What is the next number? "))
+    answer = operations[___](___, ___)
+    print(f"{first} {symbol} {second} = {answer}")
+    going = input(f"Type y to continue with {answer}: ") == "y"
+    first = ___
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> A history</h3>
+<p>Add a history: a list that keeps each calculation, and that prints when the user types "h".</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>Where must you create the empty list so that it is not wiped on each trip? At what point do you have a complete calculation to add to it?</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>Add to the list the same f-string that you already print. When the user types "h", go through the list with a <code>for</code> loop, then ask the question again.</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
+<ul>
+<li>Add <code>**</code> and <code>%</code>. How many lines did you have to change?</li>
+<li>Add a square root, which needs only one number.</li>
+<li><strong>Hyperdrive.</strong> Add an operation that takes a distance in light years and a speed in light years per hour, and returns the travel time in hours.</li>
+</ul>
+</section>
 <h2 id="exit-ticket">Exit ticket</h2>
 <p>Your partner’s calculator prints <code>None</code> after each answer. What did they do?</p>
 <details>
@@ -176,12 +238,7 @@ first = float(input("What is the first number? "))
 <pre class="py run" data-name="My hand-in" data-save="day-33"># Day 33: Build a calculator
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
-</section>
-<section class="quest">
-<h2 id="side-quest-star-wars">Side quest: Star Wars</h2>
-<p>Add a "hyperdrive" operation to your calculator. Given a distance in light years and a speed in light years per hour, it returns the travel time in hours.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

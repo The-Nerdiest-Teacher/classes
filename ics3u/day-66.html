@@ -114,13 +114,78 @@ fenetre.destroy()
 <p><strong>Des données d’exercice seulement</strong></p>
 <p>Ce programme écrit les mots de passe en texte clair, et toute personne qui ouvre le fichier peut les lire. Les vrais gestionnaires de mots de passe <strong>chiffrent</strong> le fichier : ils le brouillent pour que seule une personne qui a le mot de passe principal puisse le lire. Ne tape jamais un mot de passe que tu utilises vraiment. Invente des comptes, comme <code>dr_grant</code> sur <code>parc.example</code>.</p>
 </div>
+<p class="small">L’échauffement est la première partie de ton programme, et la tâche du jour la continue : fais les deux. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Le formulaire</h3>
+<p>Dispose le formulaire avec <code>grid()</code> : trois étiquettes, trois champs et les boutons Générer et Enregistrer. Donne <code>columnspan=2</code> aux longs champs. Les boutons ne font encore rien.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Regarde l’image et compte les rangées et les colonnes. Dans quelle colonne vont les étiquettes? Où vont les champs?</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Garde les trois champs dans des variables, parce que les deux boutons en auront besoin.</p>
+<pre class="py">Label(fenetre, text="Site Web").grid(row=0, column=0)
+champ_site = Entry(fenetre, width=40)
+champ_site.grid(row=0, column=1, columnspan=___)
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Générer et enregistrer</h3>
 <ol>
-<li>Dispose le formulaire avec <code>grid()</code>. Donne <code>columnspan=2</code> aux longs champs.</li>
 <li><strong>Générer :</strong> reprends ton code du jour 21 sous la forme d’une fonction qui <strong>renvoie</strong> un mot de passe. Mets-le dans le champ avec <code>champ_mot_de_passe.insert(0, mot_de_passe)</code>. Vide d’abord le champ avec <code>delete(0, "end")</code>.</li>
 <li>Copie-le dans le presse-papiers : <code>fenetre.clipboard_clear()</code>, puis <code>fenetre.clipboard_append(mot_de_passe)</code>.</li>
 <li><strong>Enregistrer :</strong> si un champ est vide, affiche un avertissement. Sinon, demande une confirmation, puis ajoute <code>site | utilisateur | mot de passe</code> à la fin de <code>donnees.txt</code>.</li>
 <li>Après l’enregistrement, vide le site et le mot de passe, et place le curseur dans le premier champ avec <code>focus()</code>.</li>
 </ol>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Un bouton à la fois. Pour Générer, sépare le travail en deux fonctions : une qui fabrique le mot de passe, et une que le bouton appelle pour vider le champ et le remplir.</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Pour Enregistrer, lis d’abord les trois champs avec <code>.get()</code>. Une chaîne vide compte comme fausse, alors <code>if not site</code> veut dire « si le champ est vide ». Le mode <code>"a"</code> du jour 60 ajoute à la fin d’un fichier.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Voici la forme de <code>enregistrer()</code>. <code>askokcancel()</code> renvoie <code>True</code> ou <code>False</code>, comme dans la section « Les boîtes de message ».</p>
+<pre class="py">def enregistrer():
+    site = champ_site.get()
+    utilisateur = champ_utilisateur.get()
+    mot_de_passe = champ_mot_de_passe.get()
+    if not site or not utilisateur or not ___:
+        messagebox.showwarning(title="Oups", message="Remplis tous les champs, s'il te plaît.")
+    elif messagebox.askokcancel(title=site, message="Enregistrer cette entrée?"):
+        with open("donnees.txt", ___, encoding="utf-8") as fichier:
+            fichier.write(f"{site} | {utilisateur} | {___}\n")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Un mot de passe sur mesure</h3>
+<p>Certains sites limitent la longueur des mots de passe. Ajoute un composant pour choisir la longueur, de 8 à 24, et fais en sorte que Générer en tienne compte.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Relis le tableau des composants du jour 62. Lequel sert à choisir un nombre dans un intervalle? Comment le lit-on?</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Donne un paramètre <code>longueur</code> à la fonction qui fabrique le mot de passe. <code>Spinbox(fenetre, from_=8, to=24, width=5)</code> renvoie une chaîne avec <code>.get()</code>, alors convertis-la avant de t’en servir dans <code>range()</code>.</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
+<ul>
+<li>Affiche la force du mot de passe à côté du champ : faible sous 10 caractères, moyenne sous 14, forte à partir de 14.</li>
+<li>Refuse d’enregistrer un mot de passe qui contient <code>|</code>, et explique pourquoi dans un avertissement.</li>
+</ul>
+</section>
 <h2 id="mets-le-a-l-epreuve">Mets-le à l’épreuve</h2>
 <p>Que se passe-t-il si tu enregistres une entrée dont le mot de passe contient <code>|</code>? Si tu enregistres deux fois le même site? Note tes réponses. Ce sont les raisons du changement de demain.</p>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
@@ -135,7 +200,7 @@ fenetre.destroy()
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-66"># Jour 66 : Un coffre à mots de passe
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

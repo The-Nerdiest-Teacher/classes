@@ -76,7 +76,6 @@
 <li><a href="#exercices">Exercices</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-arcade-retro">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -161,15 +160,73 @@ Screen().exitonclick()
 </pre>
 <h2 id="exercices">Exercices</h2>
 <p>Garde la <a href="https://docs.python.org/fr/3/library/turtle.html">documentation de turtle</a> ouverte. Trouver la bonne méthode fait partie de l’exercice.</p>
-<p><strong>1.</strong> Dessine un carré avec une boucle.</p>
-<p><strong>2.</strong> Dessine une ligne pointillée, longue de 15 tirets. Cherche une méthode qui lève le crayon.</p>
-<p><strong>3.</strong> Dessine un triangle, un carré, un pentagone, et ainsi de suite jusqu’au décagone (10 côtés), chacun d’une couleur différente, avec un côté en commun.</p>
+<p class="small">Commence par l’échauffement, ou passe directement à la tâche du jour si la leçon est claire pour toi. Tout le monde fait la tâche du jour. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Un carré</h3>
+<p>Dessine un carré avec une boucle.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Combien de fois la tortue fait-elle la même chose? Que fait-elle chaque fois? Regarde <code>premiere_tortue.py</code> : la moitié du travail y est.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Voici la boucle. Le dernier virage remet la tortue dans sa direction de départ.</p>
+<pre class="py">for cote in range(4):
+    blip.forward(100)
+    blip.right(___)
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Du triangle au décagone</h3>
+<p>Dessine un triangle, un carré, un pentagone, et ainsi de suite jusqu’au décagone (10 côtés), chacun d’une couleur différente, avec un côté en commun.</p>
 <figure>
 <img src="../assets/img/polygons.png" alt="Huit polygones, du triangle au décagone, dessinés les uns sur les autres dans des couleurs différentes" width="420">
-<figcaption>Exercice 3. Pour une forme à n côtés, tourne de 360 ÷ n degrés chaque fois.</figcaption>
+<figcaption>Pour une forme à n côtés, tourne de 360 ÷ n degrés chaque fois.</figcaption>
 </figure>
-
-<p><strong>4.</strong> Un jeu de course a besoin de drapeaux pour ses points de contrôle. Écris une fonction <code>drapeau(tortue, x, y)</code> qui dessine un drapeau simple à un endroit donné. Appelle-la trois fois.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Dessine d’abord un triangle avec une boucle, puis un pentagone. Quels sont les deux nombres qui changent dans ton code?</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Une boucle extérieure choisit le nombre de côtés, de 3 à 10. Une boucle intérieure dessine la forme. Rappelle-toi la section « Des boucles dans des boucles » du jour 21.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Range huit couleurs dans une liste. Le premier tour a 3 côtés, et la première couleur a l’indice 0.</p>
+<pre class="py">for cotes in range(3, 11):
+    blip.color(couleurs[cotes - ___])
+    for cote in range(___):
+        blip.forward(100)
+        blip.right(360 / ___)
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Des drapeaux pour une course</h3>
+<p>Un jeu de course a besoin de drapeaux pour ses points de contrôle. Écris une fonction <code>drapeau(tortue, x, y)</code> qui dessine un drapeau simple à un endroit donné. Appelle-la trois fois.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Dessine le drapeau sur papier, avec un mât et un rectangle. La tortue doit d’abord se rendre à (x, y) sans laisser de trait. Quelle méthode lève le crayon?</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>À la fin d’un drapeau, la tortue pointe dans une drôle de direction. Commence donc chaque drapeau par <code>setheading(90)</code>, qui la fait pointer vers le haut. Pour remplir le rectangle, cherche <code>begin_fill()</code> et <code>end_fill()</code> dans la documentation.</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
+<ul>
+<li>Dessine une ligne pointillée, longue de 15 tirets.</li>
+<li><strong>Quatre fantômes.</strong> Crée quatre tortues fantômes pour un jeu de labyrinthe. Donne à chacune un nom et une couleur de ton choix, et envoie chacune dans une direction différente.</li>
+</ul>
+</section>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>Dans <code>blip.speed("fastest")</code>, quelle partie est l’objet, laquelle est la méthode et laquelle est l’argument?</p>
 <details>
@@ -178,16 +235,11 @@ Screen().exitonclick()
 </details>
 <section class="handin" data-day="47" data-course="ics3u">
 <h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
-<p>Ton programme des polygones (exercice 3), ou le dernier programme des exercices que tu as terminé.</p>
+<p>Ton programme des polygones (la tâche du jour).</p>
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-47"># Jour 47 : Les objets, et ta première tortue
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-arcade-retro">Quête secondaire : Arcade rétro</h2>
-<p>Crée quatre tortues fantômes pour un jeu de labyrinthe. Donne à chacune un nom et une couleur de ton choix, et envoie chacune dans une direction différente.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

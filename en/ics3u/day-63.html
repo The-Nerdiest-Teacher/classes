@@ -72,7 +72,6 @@
 <li><a href="#test">Test</a></li>
 <li><a href="#exit-ticket">Exit ticket</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#side-quest-jurassic-park">Side quest</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
 </ol>
@@ -144,22 +143,80 @@ window.mainloop()
 </div>
 <figure>
 <img src="../../assets/img/converter.png" alt="A small window with an entry box for miles, the answer in kilometres, a unit menu and a Convert button" width="340">
-<figcaption>A finished converter, with the first level-up</figcaption>
+<figcaption>A finished converter, with the menu from the challenge</figcaption>
 </figure>
 
+<p class="small">The warm-up task is the first part of your program, and the regular task continues it: do both. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> Everything in its place</h3>
+<p>Place the widgets from your sketch with <code>grid()</code>. The button does nothing yet.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>For each widget, write its row number and its column number on your sketch, counting from 0. Which one spans more than one column?</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>Start from the grid example in the lesson. Keep the entry box and the answer label in variables: you will need them to read and to change them.</p>
+<pre class="py">entry = Entry(window, width=10)
+entry.grid(row=0, column=___)
+answer = Label(window, text="0")
+answer.grid(row=___, column=___)
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> A converter that answers</h3>
 <ol>
-<li>Place the widgets from your sketch with <code>grid()</code>.</li>
 <li>Write <code>convert()</code>: read the entry, calculate, and show the answer to 2 decimals.</li>
 <li>If the entry is empty or has letters, show a friendly message in the window, not a crash in the Run panel.</li>
 <li>Pressing <strong>Enter</strong> should work as well as the button: <code>window.bind("&lt;Return&gt;", lambda event: convert())</code>.</li>
 </ol>
 <p><code>lambda</code> makes a small function with no name, in one line. <code>bind</code> sends information about the event to your function, and this lambda accepts it and ignores it.</p>
-<p><strong>Level up</strong></p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>Write <code>convert()</code> without thinking about errors, and try it with 1: you should see 1.61. Only after that, deal with the empty box.</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p>Which line crashes when the box holds "ten"? With which error? It is the pattern from Day 36: <code>try</code>, <code>except</code>, then <code>else</code> when all goes well.</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Here is the shape of the function.</p>
+<pre class="py">def convert():
+    try:
+        miles = float(entry.get())
+    except ___:
+        answer.config(text="Please type a number")
+    else:
+        answer.config(text=f"{miles * ___:.2f}")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> A menu of conversions</h3>
+<p>Let the user choose the conversion, with radio buttons or an <code>OptionMenu</code>: miles to km, pounds to kg, Fahrenheit to Celsius. Put the conversions in a dictionary, so that a new one needs one line.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>You have already put functions in a dictionary, on Day 33. What are the keys here, and what are the values?</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>An <code>OptionMenu</code> needs a Tkinter variable, a <code>StringVar</code>, which remembers the choice: <code>OptionMenu(window, choice, *CONVERSIONS)</code>. In <code>convert()</code>, <code>choice.get()</code> gives you the key. For Celsius, take away 32 first, then multiply by 5 ÷ 9.</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
 <ul>
-<li>Let the user choose the conversion, with radio buttons or an <code>OptionMenu</code>: miles to km, pounds to kg, Fahrenheit to Celsius.</li>
 <li>A second button swaps the direction.</li>
-<li>Put the conversions in a dictionary, so that a new one needs one line.</li>
+<li><strong>School buses.</strong> Add a second converter below the first, using the next rows of the grid. It changes the length of a dinosaur in metres into school buses, at about 11 metres for each bus.</li>
 </ul>
+</section>
 <h2 id="test">Test</h2>
 <div class="scroll"><table>
 <thead>
@@ -214,12 +271,7 @@ window.mainloop()
 <pre class="py run" data-name="My hand-in" data-save="day-63"># Day 63: Laying out a converter with grid
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
-</section>
-<section class="quest">
-<h2 id="side-quest-jurassic-park">Side quest: Jurassic Park</h2>
-<p>Add a second converter below the first, using the next rows of the grid. It changes the length of a dinosaur in metres into school buses, at about 11 metres for each bus.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

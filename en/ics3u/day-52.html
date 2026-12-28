@@ -162,15 +162,74 @@ class Snake:
     def up(self):
         """Turn up, unless the snake is going down."""
 </pre>
-<p>Write <code>add_segment</code> and test it: you should see three squares in a row. Then write <code>move</code>. Add the four turning methods last.</p>
+<p class="small">The warm-up task is the first part of your program, and the regular task continues it: do both. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> Three squares in a row</h3>
+<p>Write <code>add_segment()</code> and test it with the <code>main.py</code> from the lesson: you should see three squares in a row. For this test, turn the four <code>screen.onkey(...)</code> lines in <code>main.py</code> into comments, because the turning methods do not exist yet.</p>
+<div class="hints">
 <details>
-<summary>Hint</summary>
-<p>Count down with <code>range(len(self.segments) - 1, 0, -1)</code>. For each <code>i</code>, segment <code>i</code> goes to the position of segment <code>i - 1</code>. Read that with <code>.position()</code>, which returns a tuple.</p>
+<summary>Hint 1 of 2</summary>
+<p>A segment is a turtle. It needs a shape, a colour, a lifted pen and a position. You have done these four things since Day 47.</p>
 </details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>Do not forget the last step: the segment must go into the list for the body, or the snake loses it.</p>
+<pre class="py">    def add_segment(self, position):
+        segment = Turtle("square")
+        segment.color("lime green")
+        segment.penup()
+        segment.goto(___)
+        self.segments.append(___)
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> Move and turn</h3>
+<p>Write <code>move()</code>, then the four turning methods: <code>up()</code>, <code>down()</code>, <code>left()</code> and <code>right()</code>. Then put the four <code>screen.onkey(...)</code> lines back.</p>
 <div class="note">
 <p><strong>No U-turns</strong></p>
 <p>A snake cannot go straight from right to left, since it would run into its own neck. Each turning method first has to check <code>self.head.heading()</code>.</p>
 </div>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>Go back to the section "How does a snake turn a corner?". In which order do the segments move? Write down the three positions before and after one step.</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p>Count down with <code>range(len(self.segments) - 1, 0, -1)</code>. For each <code>i</code>, segment <code>i</code> goes to the position of segment <code>i - 1</code>. Read that with <code>.position()</code>, which returns a tuple. At the end, only the head moves forward.</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Here are the two kinds of methods. The three other directions follow the model of <code>up()</code>.</p>
+<pre class="py">    def move(self):
+        for i in range(len(self.segments) - 1, 0, -1):
+            self.segments[i].goto(self.segments[___].position())
+        self.head.forward(STEP)
+
+    def up(self):
+        if self.head.heading() != ___:
+            self.head.setheading(UP)
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> The hidden U-turn</h3>
+<p>While your snake is going right, press the up arrow and then the left arrow, very quickly. It makes a U-turn all the same. Find out why, and fix it.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>How many keys can you press between two frames? After the first one, <code>heading()</code> has already changed, but the snake has not moved yet.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>Keep in an attribute the direction that the head had at the last move. Which of the methods must update it, and which must check it?</p>
+</details>
+</div>
+</section>
 <h2 id="before-you-leave">Before you leave</h2>
 <p>Save everything in a folder called <code>unit5_games/snake</code>. Tomorrow you need a snake that turns.</p>
 <details>
@@ -183,7 +242,7 @@ class Snake:
 <pre class="py run" data-name="My hand-in" data-save="day-52"># Day 52: A snake game, part 1: a moving body
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

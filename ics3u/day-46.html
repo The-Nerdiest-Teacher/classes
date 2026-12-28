@@ -75,7 +75,6 @@
 <li><a href="#projet-du-jour-la-machine-du-casse-croute">Projet du jour</a></li>
 <li><a href="#garde-ce-programme">Garde ce programme</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-arcade-retro">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -121,13 +120,72 @@ ressources = {"soda": 900, "crème glacée": 300, "sirop": 150}
 <h2 id="projet-du-jour-la-machine-du-casse-croute">Projet du jour : la machine du casse-croûte</h2>
 <p>Construis la machine une exigence à la fois. Exécute-la après chacune.</p>
 </div>
-<p>Quelques fonctions qui pourraient t’être utiles : <code>assez(ingredients)</code>, <code>prendre_pieces()</code>, <code>fabriquer(commande)</code>.</p>
+<p class="small">L’échauffement est la première partie de ton programme, et la tâche du jour la continue : fais les deux. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Une machine qui écoute</h3>
+<p>Construis d’abord les exigences 1, 2 et 3 : la machine demande ce qu’on veut, encore et encore. « rapport » affiche ce qui reste, et « arrêt » termine le programme. Pour l’instant, une commande comme « cola » affiche seulement son prix.</p>
+<div class="hints">
 <details>
-<summary>Indice</summary>
-<p>Parcours les ingrédients de la commande : <code>for element in ingredients:</code>. Compare <code>ingredients[element]</code> avec <code>ressources[element]</code>. Un cola ne contient pas de crème glacée, et une boucle sur ses propres ingrédients ne pose jamais de question sur la crème glacée.</p>
+<summary>Indice 1 sur 2</summary>
+<p>C’est la boucle du jour 22 : elle continue tant que la réponse n’est pas « arrêt ». Copie les données du cahier des charges au début de ton programme, et ajoute <code>argent = 0</code>.</p>
 </details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Le prix se trouve deux dictionnaires plus loin : d’abord la commande, ensuite <code>"prix"</code>.</p>
+<pre class="py">commande = ""
+while commande != "arrêt":
+    commande = input("Que veux-tu? (cola/flotteur/lait frappé) : ")
+    if commande == "rapport":
+        print(f"Soda {ressources['soda']} mL")
+    elif commande in MENU:
+        print(MENU[___][___])
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Toute la machine</h3>
+<p>Ajoute les exigences 4 à 7. Voici des fonctions qui pourraient t’être utiles : <code>assez(ingredients)</code>, <code>prendre_pieces()</code> et <code>fabriquer(commande)</code>.</p>
 <p><strong>Vérifie avec cette séquence :</strong> commande un flotteur avec 2 pièces de 2 $. La machine te rend 0.50 $. Le rapport devrait maintenant indiquer soda 650, crème glacée 150, sirop 120, argent 3.50 $. Commande un lait frappé, et la machine devrait refuser.</p>
 <p>Python écrit les montants avec un point, comme <code>0.50</code>. En français, on écrirait 0,50 $.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Écris une fonction à la fois, et essaie-la seule avant de la placer dans la boucle. Dans quel ordre la machine doit-elle les appeler? Relis les exigences : on ne demande pas d’argent pour une commande qu’on ne peut pas préparer.</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p><code>assez()</code> parcourt les ingrédients de la commande et compare chaque quantité avec celle de <code>ressources</code>. Un cola ne contient pas de crème glacée, alors une boucle sur ses propres ingrédients ne pose jamais de question sur la crème glacée.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Voici le début de <code>assez()</code>. <code>prendre_pieces()</code> est un accumulateur : chaque nombre de pièces est multiplié par la valeur de la pièce. <code>fabriquer()</code> ressemble à <code>assez()</code>, mais elle soustrait au lieu de comparer.</p>
+<pre class="py">def assez(ingredients):
+    """Renvoie True s'il reste assez de chaque ingrédient."""
+    for element in ingredients:
+        if ingredients[element] &gt; ressources[___]:
+            print(f"Oups, il ne reste pas assez de {element}.")
+            return ___
+    return ___
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Des jetons de jeu</h3>
+<p>Apprends à ta machine à vendre aussi des jetons de jeu : 4 jetons pour une pièce de 1 $. Elle commence avec 200 jetons, et son rapport dit combien il en reste.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Les jetons peuvent-ils être un élément de <code>MENU</code>, comme un cola? Quels seraient leurs « ingrédients » et leur prix? Si tes fonctions sont bien faites, il y a peu de code à écrire.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Où la machine garde-t-elle ce qui lui reste? Ajoutes-y les 200 jetons, puis ajoute-les au rapport. Essaie aussi la limite : que se passe-t-il après 50 achats?</p>
+</details>
+</div>
+</section>
 <h2 id="garde-ce-programme">Garde ce programme</h2>
 <p>Enregistre-le sous le nom <code>casse_croute_fonctions.py</code>.</p>
 <details>
@@ -140,12 +198,7 @@ ressources = {"soda": 900, "crème glacée": 300, "sirop": 150}
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-46"># Jour 46 : Le passage à PyCharm : la machine du casse-croûte de l&#x27;arcade
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-arcade-retro">Quête secondaire : Arcade rétro</h2>
-<p>Apprends à ta machine à vendre aussi des jetons de jeu : 4 jetons pour une pièce de 1 $. Elle commence avec 200 jetons, et son rapport dit combien il en reste.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

@@ -79,7 +79,6 @@
 <li><a href="#exercices">Exercices</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-star-wars">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -191,11 +190,76 @@ print(charger_carburant(40, -15))
 </pre>
 <p>Sans le <code>raise</code>, la fonction répondrait tranquillement 25, et le vaisseau partirait avec moins de carburant que sa ou son pilote ne le croit.</p>
 <h2 id="exercices">Exercices</h2>
-<p><strong>1.</strong> Ajoute <code>try</code> et <code>except</code> au bogue 3 d’hier et à ton jeu du jour 34, pour qu’aucune entrée ne puisse les faire planter.</p>
-<p><strong>2.</strong> Écris <code>demander_reel(invite)</code>, qui redemande jusqu’à ce qu’on tape un nombre, et utilise-la dans ta calculatrice du jour 33.</p>
-<p><strong>3.</strong> Écris <code>racine_sure(n)</code>. Elle renvoie la racine carrée, ou bien elle affiche un message et renvoie <code>None</code> pour un nombre négatif. Cherche quelle exception <code>math.sqrt(-1)</code> lève.</p>
-<p><strong>4.</strong> <code>cargaison = ["blaster", "comlink", "trousse médicale"]</code>. Demande un indice et affiche l’objet. Gère un mot <strong>et</strong> un nombre hors de la liste, avec des messages différents.</p>
-<p><strong>5. L’ordinateur de visée.</strong> La trajectoire d’une torpille à protons est décrite par ax² + bx + c = 0. Demande a, b et c. Affiche les solutions réelles. Quelles entrées demandent une attention particulière?</p>
+<p class="small">Commence par l’échauffement, ou passe directement à la tâche du jour si la leçon est claire pour toi. Tout le monde fait la tâche du jour. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Combien de vaisseaux?</h3>
+<p>Demande combien de vaisseaux compte la flotte. Utilise <code>try</code> et <code>except</code> pour qu’une réponse comme « beaucoup » ne fasse pas planter le programme. Redemande jusqu’à ce que la réponse soit un nombre entier.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Commence sans la boucle. Quelle ligne peut planter, et quelle erreur donne-t-elle quand tu tapes « beaucoup »? C’est cette ligne qui va dans le <code>try</code>, et ce nom qui va après <code>except</code>.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Pour redemander, sers-toi d’un drapeau. Il change seulement si la conversion a fonctionné.</p>
+<pre class="py">valide = False
+while not valide:
+    try:
+        vaisseaux = int(input("Combien de vaisseaux? "))
+        valide = ___
+    except ___:
+        print("Tape un nombre entier.")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Un outil de plus</h3>
+<p>Écris <code>demander_reel(invite)</code>, qui redemande jusqu’à ce qu’on tape un nombre, avec ou sans décimales, et qui le renvoie. Enregistre-la dans <code>outils.py</code>, à côté de <code>demander_entier()</code>. Utilise-la ensuite dans ta calculatrice du jour 33.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Pars de <code>demander_entier()</code>, dans la section « Une fonction qui te servira tout le semestre ». Qu’est-ce qui change si la réponse peut avoir des décimales, et s’il n’y a ni minimum ni maximum?</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Un <code>return</code> dans une boucle <code>while True</code> termine la boucle et la fonction en même temps. Si la conversion fonctionne, renvoie tout de suite le nombre.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Voici la fonction, avec deux trous. Dans ta calculatrice, commence par <code>from outils import demander_reel</code>, puis remplace chaque <code>float(input(...))</code>.</p>
+<pre class="py">def demander_reel(invite):
+    """Redemande jusqu'à ce que la personne tape un nombre."""
+    while True:
+        try:
+            return ___(input(invite))
+        except ___:
+            print("Tape un nombre.")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> L’ordinateur de visée</h3>
+<p>La trajectoire d’une torpille à protons est décrite par ax² + bx + c = 0. Demande a, b et c. Affiche les solutions réelles. Quelles entrées demandent une attention particulière?</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>La formule des mathématiques est x = (−b ± √(b² − 4ac)) ÷ (2a). Calcule d’abord ce qui se trouve sous la racine, dans sa propre variable. Que se passe-t-il s’il est négatif? Et si a vaut 0?</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Pour ces deux cas, un <code>if</code> suffit, parce que tu peux vérifier d’avance. Ensuite, affiche deux solutions : une avec <code>+</code>, l’autre avec <code>-</code>. Attention aux parenthèses autour de <code>(2 * a)</code>. Teste avec 1, -3 et 2 : tu devrais obtenir 2 et 1.</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
+<ul>
+<li>Ajoute <code>try</code> et <code>except</code> au bogue 3 d’hier et à ton jeu du jour 34, pour qu’aucune entrée ne puisse les faire planter.</li>
+<li>Écris <code>racine_sure(n)</code>. Elle renvoie la racine carrée, ou bien elle affiche un message et renvoie <code>None</code> pour un nombre négatif. Cherche quelle exception <code>math.sqrt(-1)</code> lève.</li>
+<li><code>cargaison = ["blaster", "comlink", "trousse médicale"]</code>. Demande un indice et affiche l’objet. Gère un mot <strong>et</strong> un nombre hors de la liste, avec des messages différents.</li>
+</ul>
+</section>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>Quand utiliserais-tu <code>if</code>, et quand utiliserais-tu <code>try</code>? Donne un exemple de chacun.</p>
 <details>
@@ -204,16 +268,11 @@ print(charger_carburant(40, -15))
 </details>
 <section class="handin" data-day="36" data-course="ics3u">
 <h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
-<p>Ton fichier <code>outils.py</code> avec <code>demander_entier()</code> et <code>demander_reel()</code>, et un programme des exercices qui s’en sert.</p>
+<p>Ton fichier <code>outils.py</code> avec <code>demander_entier()</code> et <code>demander_reel()</code>.</p>
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-36"># Jour 36 : Gérer les erreurs avec try et except
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-star-wars">Quête secondaire : Star Wars</h2>
-<p>Demande combien de vaisseaux compte la flotte. Utilise <code>try</code> et <code>except</code> pour qu’une réponse comme « beaucoup » ne fasse pas planter le programme. Redemande jusqu’à ce que la réponse soit un nombre entier.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

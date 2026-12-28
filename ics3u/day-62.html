@@ -73,7 +73,6 @@
 <li><a href="#exercices">Exercices</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-le-parc-jurassique">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -193,14 +192,67 @@ width = 20
 </details>
 <p><code>*</code> te donne un tuple, et <code>**</code> te donne un dictionnaire. C’est ainsi que <code>Label(fenetre, text=..., font=...)</code> accepte les options que tu choisis de lui donner.</p>
 <h2 id="exercices">Exercices</h2>
-<p><strong>1. Le compteur de l’écloserie.</strong> L’écloserie est la salle où les œufs éclosent. Crée une étiquette qui affiche 0, un bouton <strong>Œuf éclos</strong> qui ajoute 1, et un bouton qui remet à zéro. Quelle variable doit vivre à l’extérieur de la fonction?</p>
+<p class="small">Commence par l’échauffement, ou passe directement à la tâche du jour si la leçon est claire pour toi. Tout le monde fait la tâche du jour. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Le panneau de la grande porte</h3>
+<p>Construis un panneau pour la grande porte, avec une étiquette et trois boutons : Ouvrir, Fermer et Verrouiller. Chaque bouton change l’étiquette pour dire ce que fait la porte.</p>
+<div class="hints">
 <details>
-<summary>Indice</summary>
+<summary>Indice 1 sur 2</summary>
+<p>Pars de <code>fenetre_bonjour.py</code>. Tu n’as pas besoin du champ de saisie, mais il te faut trois boutons et trois petites fonctions.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Chaque fonction a une seule ligne, qui modifie l’étiquette. Relie-la ensuite à son bouton, sans parenthèses.</p>
+<pre class="py">def ouvrir():
+    etat.config(text="___")
+
+Button(fenetre, text="Ouvrir", command=___).pack()
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Le compteur de l’écloserie</h3>
+<p>L’écloserie est la salle où les œufs éclosent. Crée une étiquette qui affiche 0, un bouton <strong>Œuf éclos</strong> qui ajoute 1, et un bouton qui remet à zéro. Quelle variable doit vivre à l’extérieur de la fonction?</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Fais d’abord la fenêtre avec l’étiquette et les deux boutons, sans aucune action. Ensuite, écris la fonction qui remet à zéro : c’est la plus facile.</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
 <p>Une fonction ne peut pas modifier une variable extérieure ordinaire sans <code>global</code>. Voici deux façons propres : lire le nombre dans l’étiquette elle-même avec <code>int(etiquette.cget("text"))</code>, ou faire de toute la fenêtre une classe avec <code>self.compte</code>.</p>
 </details>
-<p><strong>2. La visite surprise.</strong> Un bouton qui choisit au hasard un enclos dans une liste et un véhicule de visite de 1 à 12, et qui affiche les deux en gros caractères. (Un enclos est le terrain clôturé où vit un animal.)</p>
-<p><strong>3. Le mélangeur de couleurs.</strong> Trois composants <code>Scale</code> de 0 à 255 changent la couleur de fond de la fenêtre, pour choisir la couleur des feux d’avertissement des clôtures. Une couleur peut s’écrire en hexadécimal, comme au jour 6 : <code>f"#{r:02x}{v:02x}{b:02x}"</code>. Dans une chaîne f, <code>:02x</code> écrit un nombre en hexadécimal avec deux chiffres.</p>
-<p><strong>4. Répare un mauvais panneau.</strong> Celui-ci calcule la nourriture d’un enclos : un nombre d’animaux multiplié par les kilogrammes que chacun mange en une journée. Il fonctionne, mais il est désagréable à utiliser. Copie-le, exécute-le, et note cinq problèmes. Ensuite, corrige-les.</p>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Voici la première façon.</p>
+<pre class="py">def ajouter():
+    compte = int(etiquette.cget("text"))
+    etiquette.config(text=___)
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Les feux d’avertissement</h3>
+<p>Trois composants <code>Scale</code> de 0 à 255 changent la couleur de fond de la fenêtre, pour choisir la couleur des feux d’avertissement des clôtures. Une couleur peut s’écrire en hexadécimal, comme au jour 6 : <code>f"#{r:02x}{v:02x}{b:02x}"</code>. Dans une chaîne f, <code>:02x</code> écrit un nombre en hexadécimal avec deux chiffres.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Fais d’abord fonctionner un seul curseur : <code>Scale(fenetre, from_=0, to=255, orient="horizontal", command=mettre_a_jour)</code>. Tkinter envoie la valeur du curseur à la fonction, alors elle a besoin d’un paramètre.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Une seule fonction suffit pour les trois curseurs : elle lit les trois avec <code>.get()</code>, compose la couleur, et change le fond avec <code>fenetre.config(bg=...)</code>.</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
+<ul>
+<li><strong>La visite surprise.</strong> Un bouton qui choisit au hasard un enclos dans une liste et un véhicule de visite de 1 à 12, et qui affiche les deux en gros caractères. (Un enclos est le terrain clôturé où vit un animal.)</li>
+<li><strong>Répare un mauvais panneau.</strong> Celui-ci calcule la nourriture d’un enclos : un nombre d’animaux multiplié par les kilogrammes que chacun mange en une journée. Il fonctionne, mais il est désagréable à utiliser. Copie-le, exécute-le, et note cinq problèmes. Ensuite, corrige-les.</li>
+</ul>
 <pre class="py ide" data-name="mauvaise_interface.py">from tkinter import Tk, Label, Button, Entry
 
 def go():
@@ -216,6 +268,7 @@ resultat = Label(f, text="", font=("Arial", 6))
 resultat.pack()
 f.mainloop()
 </pre>
+</section>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>Donne une règle d’une bonne interface, avec un exemple tiré d’une application que tu aimes.</p>
 <details>
@@ -224,16 +277,11 @@ f.mainloop()
 </details>
 <section class="handin" data-day="62" data-course="ics3u">
 <h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
-<p>Une de tes fenêtres des exercices : le code et une capture d’écran.</p>
+<p>Ton compteur de l’écloserie (la tâche du jour) : le code et une capture d’écran.</p>
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-62"># Jour 62 : Ta première fenêtre avec Tkinter : un panneau de la salle de contrôle
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-le-parc-jurassique">Quête secondaire : Le Parc jurassique</h2>
-<p>Construis un panneau pour la grande porte, avec une étiquette et trois boutons : Ouvrir, Fermer et Verrouiller. Chaque bouton change l’étiquette pour dire ce que fait la porte.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

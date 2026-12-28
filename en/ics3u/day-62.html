@@ -73,7 +73,6 @@
 <li><a href="#practice">Practice</a></li>
 <li><a href="#exit-ticket">Exit ticket</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#side-quest-jurassic-park">Side quest</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
 </ol>
@@ -193,14 +192,67 @@ width = 20
 </details>
 <p><code>*</code> gives you a tuple, and <code>**</code> gives you a dictionary. This is how <code>Label(window, text=..., font=...)</code> accepts whichever options you choose to give.</p>
 <h2 id="practice">Practice</h2>
-<p><strong>1. Hatchery counter.</strong> The hatchery is the room where the eggs hatch. Make a label that shows 0, a button <strong>Egg hatched</strong> that adds 1, and one that resets. Which variable has to live outside of the function?</p>
+<p class="small">Start with the warm-up task, or go straight to the regular task if the lesson is clear to you. Everybody does the regular task. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> Main gate panel</h3>
+<p>Build a panel for the main gate, with one label and three buttons: Open, Close and Lock. Each button changes the label to say what the gate is doing.</p>
+<div class="hints">
 <details>
-<summary>Hint</summary>
+<summary>Hint 1 of 2</summary>
+<p>Start from the first window of the lesson. You do not need the entry box, but you need three buttons and three small functions.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>Each function has a single line, which changes the label. Then connect it to its button, without brackets.</p>
+<pre class="py">def open_gate():
+    status.config(text="___")
+
+Button(window, text="Open", command=___).pack()
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> Hatchery counter</h3>
+<p>The hatchery is the room where the eggs hatch. Make a label that shows 0, a button <strong>Egg hatched</strong> that adds 1, and one that resets. Which variable has to live outside of the function?</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>Make the window first, with the label and the two buttons, and no action. Then write the function that resets: it is the easiest one.</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
 <p>A function cannot change a normal outside variable without <code>global</code>. Here are two clean ways: read the number from the label itself with <code>int(label.cget("text"))</code>, or make the whole window a class with <code>self.count</code>.</p>
 </details>
-<p><strong>2. Surprise tour.</strong> A button that picks a paddock from a list and a tour vehicle from 1 to 12 at random, and shows both in large type. (A paddock is the fenced area where an animal lives.)</p>
-<p><strong>3. Warning light mixer.</strong> Three <code>Scale</code> widgets from 0 to 255 change the background colour of the window, to choose the colour of the warning lights on the fences. A colour can be written in hexadecimal, as on Day 6: <code>f"#{r:02x}{g:02x}{b:02x}"</code>. In an f-string, <code>:02x</code> writes a number in hexadecimal with two digits.</p>
-<p><strong>4. Fix a bad panel.</strong> This one works out the food for a paddock: a number of animals times the kilograms that each one eats in a day. It works, but it is unpleasant to use. Copy it, run it, and list five problems. Then fix them.</p>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Here is the first way.</p>
+<pre class="py">def add_one():
+    count = int(label.cget("text"))
+    label.config(text=___)
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> Warning light mixer</h3>
+<p>Three <code>Scale</code> widgets from 0 to 255 change the background colour of the window, to choose the colour of the warning lights on the fences. A colour can be written in hexadecimal, as on Day 6: <code>f"#{r:02x}{g:02x}{b:02x}"</code>. In an f-string, <code>:02x</code> writes a number in hexadecimal with two digits.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>Get a single slider to work first: <code>Scale(window, from_=0, to=255, orient="horizontal", command=update)</code>. Tkinter sends the value of the slider to the function, so it needs one parameter.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>One function is enough for the three sliders: it reads all three with <code>.get()</code>, builds the colour, and changes the background with <code>window.config(bg=...)</code>.</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
+<ul>
+<li><strong>Surprise tour.</strong> A button that picks a paddock from a list and a tour vehicle from 1 to 12 at random, and shows both in large type. (A paddock is the fenced area where an animal lives.)</li>
+<li><strong>Fix a bad panel.</strong> This one works out the food for a paddock: a number of animals times the kilograms that each one eats in a day. It works, but it is unpleasant to use. Copy it, run it, and list five problems. Then fix them.</li>
+</ul>
 <pre class="py ide" data-name="bad_interface.py">from tkinter import Tk, Label, Button, Entry
 
 def go():
@@ -216,6 +268,7 @@ result = Label(w, text="", font=("Arial", 6))
 result.pack()
 w.mainloop()
 </pre>
+</section>
 <h2 id="exit-ticket">Exit ticket</h2>
 <p>Give one rule for a good interface, with an example from an app you like.</p>
 <details>
@@ -224,16 +277,11 @@ w.mainloop()
 </details>
 <section class="handin" data-day="62" data-course="ics3u">
 <h2 id="hand-in-today">Hand in today</h2>
-<p>One of your practice windows: the code and a screenshot.</p>
+<p>Your hatchery counter (the regular task): the code and a screenshot.</p>
 <pre class="py run" data-name="My hand-in" data-save="day-62"># Day 62: Your first window with Tkinter: a control room panel
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
-</section>
-<section class="quest">
-<h2 id="side-quest-jurassic-park">Side quest: Jurassic Park</h2>
-<p>Build a panel for the main gate, with one label and three buttons: Open, Close and Lock. Each button changes the label to say what the gate is doing.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

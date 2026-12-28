@@ -79,7 +79,6 @@
 <li><a href="#les-etapes-d-aujourd-hui">Les étapes d’aujourd’hui</a></li>
 <li><a href="#avant-de-partir">Avant de partir</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-le-seigneur-des-anneaux">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -127,12 +126,6 @@ Cavalier&gt; . Hobbit
 <p>Transforme tes étapes en un jeu complet. Les exigences et la grille d’évaluation se trouvent dans le <a href="assignment-3.html">travail 3</a>. Demain, c’est une période de travail, et le travail est à remettre au jour 28.</p>
 </div>
 <h2 id="les-etapes-d-aujourd-hui">Les étapes d’aujourd’hui</h2>
-<ol start="4">
-<li>Place la partie où l’on propose des lettres dans une boucle <code>while</code> qui tourne jusqu’à ce que le mot soit complet.</li>
-<li>Ajoute <code>vies = 6</code>. Une mauvaise lettre coûte une vie. La boucle se termine aussi quand il reste 0 vie.</li>
-<li>Affiche le bon dessin et le nombre de vies qui restent après chaque essai.</li>
-<li>Affiche un message de victoire ou de défaite. Si la partie est perdue, montre le mot.</li>
-</ol>
 <pre class="py run" data-name="Le pendu">import random
 mots = ["hobbit", "magicien", "dragon"]
 secret = random.choice(mots)
@@ -149,6 +142,58 @@ while "_" in affichage and vies &gt; 0:
 <p><strong>Tu perds une vie pour une bonne lettre?</strong></p>
 <p>Si tu vérifies <code>if secret[i] != essai</code> à l’intérieur de la boucle <code>for</code>, tu perds une vie pour chaque lettre qui ne correspond pas. Vérifie <code>if essai not in secret</code> une seule fois, après la boucle.</p>
 </div>
+<p class="small">L’échauffement est la première partie de ton programme, et la tâche du jour la continue : fais les deux. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Une partie qui continue</h3>
+<p><strong>Étape 4.</strong> Reprends l’étape 3 d’hier, celle qui met une bonne lettre à sa place, et place-la dans la boucle <code>while</code> ci-dessus. La partie continue jusqu’à ce que le mot soit complet. Affiche les tirets à chaque tour.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>L’étape 3 est la boucle <code>for</code> d’hier. Elle va dans la boucle <code>while</code>, donc avec quatre espaces de plus devant chaque ligne.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Pour voir les tirets à chaque tour, affiche <code>" ".join(affichage)</code> au début de la boucle.</p>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Les vies et la fin de la partie</h3>
+<ol start="5">
+<li>Une mauvaise lettre coûte une vie. La boucle s’arrête aussi à 0 vie.</li>
+<li>Affiche le bon dessin et le nombre de vies qui restent après chaque essai.</li>
+<li>Affiche un message de victoire ou de défaite. Si la personne perd, montre le mot.</li>
+</ol>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Une vie se perd une seule fois par essai, pas une fois par lettre du mot. Est-ce que cette vérification va dans la boucle <code>for</code>, ou après elle?</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Pour le dessin, relis « Un dessin pour chaque nombre de vies » : l’indice dans la liste des dessins, c’est le nombre de vies. Combien de dessins te faut-il si tu commences avec 6 vies?</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Quand la boucle <code>while</code> se termine, tu ne sais pas encore pourquoi. Pose la question après la boucle : reste-t-il des tirets?</p>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Tes propres mots</h3>
+<p>Donne à ton jeu du pendu une liste de mots de la Terre du Milieu : des lieux, des créatures et des héros. Ajoute ensuite une deuxième liste d’indices, dans le même ordre, et montre l’indice du mot secret.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Si tu choisis le mot avec <code>random.choice()</code>, tu ne connais pas sa position. Choisis plutôt un nombre au hasard, et sers-t’en comme indice dans les deux listes.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Attention aux accents : <code>é</code> et <code>e</code> sont deux lettres différentes pour Python. Que devrait-il se passer si on tape <code>e</code> pour « épée »? À toi de décider.</p>
+</details>
+</div>
+</section>
 <h2 id="avant-de-partir">Avant de partir</h2>
 <p>Enregistre ton jeu sous le nom <code>pendu.py</code>. Écris en haut un commentaire qui dit ce qui fonctionne et ce qui vient ensuite.</p>
 <details>
@@ -157,16 +202,11 @@ while "_" in affichage and vies &gt; 0:
 </details>
 <section class="handin" data-day="25" data-course="ics3u">
 <h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
-<p>Ton jeu du pendu tel qu’il est en ce moment, avec en haut le commentaire qui dit ce qui fonctionne et ce qui vient ensuite.</p>
+<p>Ton pendu tel qu’il est en ce moment, avec le commentaire du haut qui dit ce qui fonctionne et ce qui vient ensuite.</p>
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-25"># Jour 25 : Construire le jeu du pendu
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-le-seigneur-des-anneaux">Quête secondaire : Le Seigneur des anneaux</h2>
-<p>Donne à ton jeu du pendu une liste de mots de la Terre du Milieu : des lieux, des créatures et des héros. Pour aller plus loin, ajoute une deuxième liste d’indices, dans le même ordre, et montre l’indice du mot secret.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

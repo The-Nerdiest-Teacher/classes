@@ -72,11 +72,10 @@
 <ol>
 <li><a href="#mise-en-train">Mise en train</a></li>
 <li><a href="#ecouter-les-evenements">Écouter les événements</a></li>
-<li><a href="#exercice-l-ardoise-a-dessin">Exercice : l’ardoise à dessin</a></li>
+<li><a href="#exercices">Exercices</a></li>
 <li><a href="#projet-du-jour-le-derby-des-tortues">Projet du jour</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-arcade-retro">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -115,12 +114,28 @@ ecran.exitonclick()
 <p><code>avancer()</code> exécute la fonction tout de suite et donne son résultat. <code>avancer</code> donne la fonction elle-même, pour que l’écran puisse l’exécuter plus tard. Une fonction qui reçoit une autre fonction en argument s’appelle une <strong>fonction d’ordre supérieur</strong> (<em>higher-order function</em>).</p>
 </div>
 <p><code>onkey</code> réagit une fois par touche enfoncée. <code>onkeypress</code> continue de réagir tant que la touche reste enfoncée.</p>
-<h2 id="exercice-l-ardoise-a-dessin">Exercice : l’ardoise à dessin</h2>
+<h2 id="exercices">Exercices</h2>
+<p class="small">Commence par l’échauffement, ou passe directement à la tâche du jour si la leçon est claire pour toi. Tout le monde fait la tâche du jour. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> L’ardoise à dessin</h3>
 <p>Fabrique une ardoise à dessin : <strong>W</strong> pour avancer, <strong>S</strong> pour reculer, <strong>A</strong> pour tourner à gauche, <strong>D</strong> pour tourner à droite, <strong>C</strong> pour effacer et revenir au centre. Utilise des lettres minuscules dans <code>onkeypress</code>.</p>
+<div class="hints">
 <details>
-<summary>Indice</summary>
-<p>Pour tourner de 10 degrés vers la gauche, utilise <code>blip.left(10)</code>. Pour effacer, cherche ce que font <code>clear()</code>, <code>penup()</code>, <code>home()</code> et <code>pendown()</code>.</p>
+<summary>Indice 1 sur 2</summary>
+<p>Pars du programme <code>une_touche.py</code> de la leçon. Il te faut une fonction pour chaque touche, et une ligne pour relier chaque fonction à sa touche.</p>
 </details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Pour tourner de 10 degrés vers la gauche, utilise <code>blip.left(10)</code>. Pour effacer, cherche ce que font <code>clear()</code>, <code>penup()</code>, <code>home()</code> et <code>pendown()</code>.</p>
+<pre class="py">def gauche():
+    blip.left(10)
+
+ecran.onkeypress(gauche, ___)
+</pre>
+</details>
+</div>
+</section>
 <div class="project">
 <h2 id="projet-du-jour-le-derby-des-tortues">Projet du jour : le derby des tortues</h2>
 <p>Les vieilles salles d’arcade avaient des machines de derby, où de petits chevaux mécaniques couraient sur une piste et où chaque personne choisissait un gagnant. Dans la tienne, six tortues de six couleurs traversent l’écran. La personne qui joue choisit d’abord une couleur.</p>
@@ -130,6 +145,9 @@ ecran.exitonclick()
 <figcaption>Six objets, une seule classe</figcaption>
 </figure>
 
+<section class="level">
+<h3><b>Tâche du jour</b> Une course de six tortues</h3>
+<p>Complète ce programme : place chaque tortue sur la ligne de départ, puis fais-les courir jusqu’à ce que l’une d’elles gagne.</p>
 <pre class="py ide" data-name="course.py">import random
 from turtle import Turtle, Screen
 
@@ -155,12 +173,48 @@ ecran.exitonclick()
 </pre>
 <p><code>textinput</code> ouvre une petite fenêtre qui pose une question et renvoie la réponse sous forme de chaîne. Les noms de couleurs de la tortue sont en anglais : <em>red</em> (rouge), <em>orange</em>, <em>gold</em> (or), <em>green</em> (vert), <em>blue</em> (bleu), <em>purple</em> (violet).</p>
 <p>Chaque coureuse a les mêmes méthodes, mais sa propre couleur et sa propre position. C’est l’<strong>état</strong> (<em>state</em>) de l’objet.</p>
-<p><strong>Pour aller plus loin</strong></p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Commence par la ligne de départ : exécute le programme quand chaque tortue est à sa place, avant d’écrire la course. Quel calcul donne six valeurs de y bien espacées à partir de <code>i</code>, qui va de 0 à 5?</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Les commentaires du programme sont déjà un plan. « Tant que personne n’a gagné » demande un drapeau. La méthode <code>xcor()</code> donne le x d’une tortue.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Voici la forme de la course. Il reste à annoncer qui a gagné, et à comparer avec <code>choix</code>.</p>
+<pre class="py">en_course = True
+while en_course:
+    for coureuse in coureuses:
+        coureuse.forward(random.randint(0, ___))
+        if coureuse.xcor() &gt; ___:
+            en_course = ___
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Une course juste?</h3>
+<p>Fais 100 courses sans fenêtre et compte les victoires de chaque tortue. La première tortue de la liste avance en premier. Est-ce que ça compte?</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Sans fenêtre, une tortue n’est plus qu’un nombre : sa distance. Une liste de six nombres remplace la liste des tortues.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Place la course dans une fonction qui renvoie l’indice de la gagnante, puis appelle-la 100 fois. Compte les victoires dans une liste de six zéros. Pour une course plus juste, termine le tour avant de regarder qui est le plus loin.</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
 <ul>
 <li>Dessine une ligne d’arrivée.</li>
 <li>Donne aux tortues des vitesses maximales différentes, mais garde-les secrètes.</li>
-<li>Fais 100 courses sans fenêtre et compte les victoires. La course est-elle juste? La première tortue de la liste avance en premier. Est-ce que ça compte?</li>
+<li>Ajoute une touche à ton ardoise à dessin. La barre d’espacement lève le crayon s’il est baissé, et le baisse s’il est levé. Il te faut une variable pour retenir l’état.</li>
 </ul>
+</section>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>Qu’est-ce qui ne va pas dans <code>ecran.onkey(avancer(), "space")</code>?</p>
 <details>
@@ -173,12 +227,7 @@ ecran.exitonclick()
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-51"># Jour 51 : Les événements : dessiner avec le clavier, et une course de tortues
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-arcade-retro">Quête secondaire : Arcade rétro</h2>
-<p>Ajoute une touche à ton ardoise à dessin. La barre d’espacement lève le crayon s’il est baissé, et le baisse s’il est levé. Il te faut une variable pour retenir l’état.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

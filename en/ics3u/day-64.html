@@ -73,7 +73,6 @@
 <li><a href="#today-s-project-the-control-room-timer">Today’s project</a></li>
 <li><a href="#exit-ticket">Exit ticket</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#side-quest-jurassic-park">Side quest</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
 </ol>
@@ -140,9 +139,28 @@ print(f"{seconds // 60:02}:{seconds % 60:02}")
 <figcaption>One possible design, in jungle green</figcaption>
 </figure>
 
+<p class="small">The warm-up task is the first part of your program, and the regular task continues it: do both. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> A window and its constants</h3>
 <ol>
 <li>Make constants: <code>WORK_MIN = 25</code>, <code>SHORT_BREAK_MIN = 5</code>, <code>LONG_BREAK_MIN = 20</code>. <strong>While you test, set them to tiny values</strong>, or you will wait all day.</li>
 <li>Lay out a title label, the time, two buttons and a label for check marks.</li>
+</ol>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>Make a sketch with rows and columns, as you did for your converter. Which widgets span two columns?</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>The timer will change the title, the time and the check marks. So keep each of these labels in a variable, or in an attribute if you write a class.</p>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> A timer that changes periods</h3>
+<ol>
 <li><code>start()</code> adds 1 to the round. An odd round is work. The eighth is a long break. Every other even one is a short break.</li>
 <li><code>count_down()</code> shows the time. At 0, it calls <code>start()</code> for the next period.</li>
 <li><code>reset()</code> cancels the timer and puts everything back.</li>
@@ -153,12 +171,57 @@ print(f"{seconds // 60:02}:{seconds % 60:02}")
 <p><strong>Pressing Start twice</strong></p>
 <p>Two timers now run at once, and the time goes down two seconds at a time. How will you prevent it? You can turn a button off with <code>button.config(state="disabled")</code>.</p>
 </div>
-<p><strong>Level up</strong></p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>Get a single period to work first. <code>count_down()</code> looks like the one in the lesson, and the section "Minutes and seconds" gives you the display.</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p>To choose the period, write the rounds from 1 to 8 on a sheet of paper, with the name of each period. Which test comes first in your <code>if</code>? The extra check mark also depends on the round: what does <code>round // 2</code> give?</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Here are the two main methods, in a class. Replace each <code>___</code>.</p>
+<pre class="py">    def start(self):
+        self.round += 1
+        if self.round % 2 == 1:
+            self.count_down(WORK_MIN * 60)
+        elif self.round == ___:
+            self.count_down(LONG_BREAK_MIN * 60)
+        else:
+            self.count_down(___)
+
+    def count_down(self, seconds):
+        self.time.config(text=f"{seconds // 60:02}:{seconds % 60:02}")
+        if seconds &gt; 0:
+            self.timer = self.window.after(1000, self.count_down, ___)
+        else:
+            self.start()
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> The Skip button</h3>
+<p>Add a Skip button that ends the current period and starts the next one at once.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>A timer is already running when the button is pressed. What happens if you start the next period without stopping it? Read the note "Pressing Start twice" again.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>Two of the lines you need are already in <code>reset()</code> and in <code>count_down()</code>. What does your button do if no period has started?</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
 <ul>
 <li>During each break, show a health tip chosen from a list: look far away, stretch, drink some water.</li>
 <li>Use a <code>Canvas</code> with a circle that shrinks as time passes.</li>
 <li>Let the user set the lengths, or make a sound with <code>window.bell()</code>.</li>
 </ul>
+</section>
 <h2 id="exit-ticket">Exit ticket</h2>
 <p>Why must a window program never use <code>time.sleep(1500)</code>? And name two things your body needs during a break from the screen.</p>
 <details>
@@ -171,12 +234,7 @@ print(f"{seconds // 60:02}:{seconds % 60:02}")
 <pre class="py run" data-name="My hand-in" data-save="day-64"># Day 64: A shift timer for the control room
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
-</section>
-<section class="quest">
-<h2 id="side-quest-jurassic-park">Side quest: Jurassic Park</h2>
-<p>Add a Skip button that ends the current period and starts the next one at once.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

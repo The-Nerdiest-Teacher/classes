@@ -114,13 +114,78 @@ window.destroy()
 <p><strong>Practice data only</strong></p>
 <p>This program writes passwords as plain text, and anyone who opens the file can read them. Real password managers <strong>encrypt</strong> the file: they scramble it so that only someone with the main password can read it. Never type a password that you really use. Invent accounts, such as the user <code>dr_grant</code> on <code>park.example</code>.</p>
 </div>
+<p class="small">The warm-up task is the first part of your program, and the regular task continues it: do both. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> The form</h3>
+<p>Lay out the form with <code>grid()</code>: three labels, three entry boxes and the Generate and Save buttons. Let the long boxes use <code>columnspan=2</code>. The buttons do nothing yet.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>Look at the picture and count the rows and the columns. Which column do the labels go in? Where do the boxes go?</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>Keep the three boxes in variables, because both buttons will need them.</p>
+<pre class="py">Label(window, text="Website").grid(row=0, column=0)
+website_entry = Entry(window, width=40)
+website_entry.grid(row=0, column=1, columnspan=___)
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> Generate and save</h3>
 <ol>
-<li>Lay out the form with <code>grid()</code>. Let the long boxes use <code>columnspan=2</code>.</li>
 <li><strong>Generate:</strong> use your code from Day 21 as a function that <strong>returns</strong> a password. Put it in the box with <code>password_entry.insert(0, password)</code>. Clear the box first with <code>delete(0, "end")</code>.</li>
 <li>Copy it to the clipboard: <code>window.clipboard_clear()</code> and then <code>window.clipboard_append(password)</code>.</li>
 <li><strong>Save:</strong> if a field is empty, show a warning. Otherwise, ask for confirmation, then append <code>website | username | password</code> to <code>data.txt</code>.</li>
 <li>After saving, clear the website and the password, and put the cursor in the first box with <code>focus()</code>.</li>
 </ol>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>One button at a time. For Generate, split the work into two functions: one that makes the password, and one that the button calls to clear the box and fill it.</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p>For Save, read the three boxes with <code>.get()</code> first. An empty string counts as false, so <code>if not website</code> means "if the box is empty". The mode <code>"a"</code> from Day 60 adds to the end of a file.</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Here is the shape of <code>save()</code>. <code>askokcancel()</code> returns <code>True</code> or <code>False</code>, as in the section "Pop-ups".</p>
+<pre class="py">def save():
+    website = website_entry.get()
+    username = username_entry.get()
+    password = password_entry.get()
+    if not website or not username or not ___:
+        messagebox.showwarning(title="Oops", message="Please fill in every box.")
+    elif messagebox.askokcancel(title=website, message="Save this entry?"):
+        with open("data.txt", ___, encoding="utf-8") as file:
+            file.write(f"{website} | {username} | {___}\n")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> A password made to measure</h3>
+<p>Some sites limit the length of passwords. Add a widget to choose the length, from 8 to 24, and make Generate use it.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>Go back to the table of widgets from Day 62. Which one is for choosing a number in a range? How do you read it?</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>Give a <code>length</code> parameter to the function that makes the password. <code>Spinbox(window, from_=8, to=24, width=5)</code> returns a string with <code>.get()</code>, so convert it before you use it in <code>range()</code>.</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
+<ul>
+<li>Show the strength of the password beside the box: weak under 10 characters, medium under 14, strong from 14 up.</li>
+<li>Refuse to save a password that contains <code>|</code>, and explain why in a warning.</li>
+</ul>
+</section>
 <h2 id="test-it">Test it</h2>
 <p>What happens if you save an entry with <code>|</code> in the password? If you save the same website twice? Write down the answers. They are the reasons for tomorrow’s change.</p>
 <h2 id="exit-ticket">Exit ticket</h2>
@@ -135,7 +200,7 @@ window.destroy()
 <pre class="py run" data-name="My hand-in" data-save="day-66"># Day 66: A password keeper
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

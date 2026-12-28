@@ -73,10 +73,8 @@
 <li><a href="#warm-up">Warm-up</a></li>
 <li><a href="#nesting">Nesting</a></li>
 <li><a href="#practice">Practice</a></li>
-<li><a href="#today-s-project-silent-auction-at-the-junk-shop">Today’s project</a></li>
 <li><a href="#exit-ticket">Exit ticket</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#side-quest-star-wars">Side quest</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
 </ol>
@@ -137,6 +135,10 @@ Wedge: 91.3
 <p>Biggs has no scores yet, so <code>len()</code> is 0 and the average would divide by zero. If you move the <code>append</code> above the loop, you will see a ZeroDivisionError. How would you prevent it?</p>
 </div>
 <h2 id="practice">Practice</h2>
+<p class="small">Start with the warm-up task, or go straight to the regular task if the lesson is clear to you. Everybody does the regular task. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> The missions</h3>
 <p>Use <code>missions</code>. Predict first, then run.</p>
 <ol>
 <li>Print "Obi-Wan".</li>
@@ -149,23 +151,77 @@ Wedge: 91.3
     "Hoth": {"crew": ["Han", "Leia", "Chewbacca"], "days": 14},
 }
 </pre>
-<div class="project">
-<h2 id="today-s-project-silent-auction-at-the-junk-shop">Today’s project: silent auction at the junk shop</h2>
-<p>A junk shop on Tatooine is selling a used hyperdrive. The buyers pass one computer around and bid in secret, in credits. When everybody has finished, the program announces the winner.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>For each question, move forward one pair of square brackets at a time, and print what you get. Start with <code>print(missions["Tatooine"])</code>.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>The crew is a list, so <code>.append()</code> works. A new mission is a new key, and its value is a small dictionary. For the total, loop over the missions with an accumulator.</p>
+<pre class="py">missions["Hoth"]["crew"].append(___)
+missions["Endor"] = {"crew": [___], "days": ___}
+total = 0
+for planet in missions:
+    total += missions[planet][___]
+</pre>
+</details>
 </div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> Silent auction at the junk shop</h3>
+<p>A junk shop on Tatooine is selling a used hyperdrive. The buyers pass one computer around and bid in secret, in credits. When everybody has finished, the program announces the winner.</p>
+<p><strong>Before coding,</strong> draw the flowchart with a partner. Compare it with another pair’s.</p>
 <ol>
 <li>Ask for a name and a bid, and save them in a dictionary.</li>
 <li>Ask, "Is there another bidder?" If yes, "clear the screen" by printing 40 empty lines, so that the next person cannot see. Then repeat.</li>
 <li>When there are no more bidders, call <code>find_winner(bids)</code>.</li>
 <li><code>find_winner</code> loops through the dictionary and prints the highest bidder and the amount.</li>
 </ol>
-<p><strong>Before coding,</strong> draw the flowchart with a partner. Compare it with another pair’s.</p>
-<p><strong>Level up</strong></p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>Do the last part first. Write <code>find_winner(bids)</code> and test it with a dictionary that you make up, such as <code>{"Han": 150, "Jabba": 210}</code>. Add the questions after that.</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p><code>find_winner</code> follows Day 20’s pattern for finding the maximum, but it remembers two things: the highest bid, and the name that goes with it. The loop for the questions is a <code>while</code> loop with a flag, as on Day 22.</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Here is the loop for the questions. The function is still yours to write.</p>
+<pre class="py">bids = {}
+more = True
+while more:
+    name = input("Name: ")
+    bids[___] = int(input("Bid in credits: "))
+    more = input("Is there another bidder? (yes/no) ") == ___
+    if more:
+        print("\n" * 40)
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> Second-price auction</h3>
+<p>In a <strong>second-price auction</strong>, the highest bidder wins but pays the second-highest bid. Many online ad auctions have worked this way. Add it to your auction as an option.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>You need three variables: the name, the best bid and the second bid. When a bid beats the record, what happens to the old record?</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>There are two cases: the bid beats the first, or it beats only the second. It is the same reasoning as for the second-oldest dwarf on Day 20. And if there is only one bid, how much does the buyer pay?</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
 <ul>
 <li>What if there is a tie? Decide on a fair rule, and code it.</li>
 <li>Refuse a bid of 0 or less.</li>
-<li>In a <strong>second-price auction</strong>, the highest bidder wins but pays the second-highest bid. Many online ad auctions have worked this way. Add it as an option.</li>
+<li><strong>The fastest ship.</strong> Make a list of three starships. Each one is a dictionary with a name, a crew size and a top speed that you make up. Loop through the list and print the name of the fastest ship.</li>
 </ul>
+</section>
 <h2 id="exit-ticket">Exit ticket</h2>
 <p><code>data = {"a": [10, 20, {"b": [30, 40]}]}</code>. Write the expression that gives 40.</p>
 <details>
@@ -178,12 +234,7 @@ Wedge: 91.3
 <pre class="py run" data-name="My hand-in" data-save="day-31"># Day 31: Nesting, and a silent auction
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
-</section>
-<section class="quest">
-<h2 id="side-quest-star-wars">Side quest: Star Wars</h2>
-<p>Make a list of three starships. Each one is a dictionary with a name, a crew size and a top speed that you make up. Loop through the list and print the name of the fastest ship.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

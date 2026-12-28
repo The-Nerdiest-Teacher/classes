@@ -72,7 +72,6 @@
 <li><a href="#today-s-project-a-better-password-keeper">Today’s project</a></li>
 <li><a href="#exit-ticket">Exit ticket</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#side-quest-jurassic-park">Side quest</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
 </ol>
@@ -149,19 +148,78 @@ print(load_data("nothing.json"))
 <h2 id="today-s-project-a-better-password-keeper">Today’s project: a better password keeper</h2>
 <p>Change the app to use JSON, and add a <strong>Find</strong> button.</p>
 </div>
+<p class="small">The warm-up task is the first part of your program, and the regular task continues it: do both. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> Load, change, save</h3>
+<p>Start from yesterday’s password keeper. Now use this shape: <code>{"website": {"username": "...", "password": "..."}}</code>. In <code>save()</code>: load, change, save. Saving the same website again now <strong>replaces</strong> the entry.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>Copy <code>load_data()</code> from the lesson into your program. The rest of <code>save()</code> does not change: only the part that writes to the file is replaced.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>The website is the key, and the value is a small dictionary.</p>
+<pre class="py">data = load_data("data.json")
+data[website] = {"username": username, "password": ___}
+with open("data.json", ___, encoding="utf-8") as file:
+    json.dump(___, file, indent=4)
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> The Find button</h3>
 <ol>
-<li>Use this shape: <code>{"website": {"username": "...", "password": "..."}}</code>.</li>
-<li>In <code>save()</code>: load, change, save. Saving the same website again now <strong>replaces</strong> the entry.</li>
 <li><strong>Find:</strong> look up the website that the user typed. Show the username and password in a message box, or say "No entry for that site".</li>
 <li>Make the search ignore capitals.</li>
 <li>Delete the file and test. Then open it, erase one bracket, and test again.</li>
 </ol>
-<p><strong>Level up</strong></p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p><code>find()</code> has three steps: read the website box, load the data, and check whether the website is in the dictionary. Nothing is written to the file.</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p>For the capitals, change the website to lower case in two places: when you save it, and when you look it up. What happens if you forget one of the two?</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Here is the shape of the function.</p>
+<pre class="py">def find():
+    website = website_entry.get().lower()
+    data = load_data("data.json")
+    if website in ___:
+        entry = data[___]
+        messagebox.showinfo(title=website, message=f"{entry['username']}\n{entry['password']}")
+    else:
+        messagebox.showinfo(title="Not found", message="No entry for that site.")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> A list of your sites</h3>
+<p>Show a list of all saved websites that you can click. A click on a website fills in the website box.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>The table from Day 62 has a widget for choosing from a list: <code>Listbox</code>. A loop over the keys of your dictionary fills it, with <code>site_list.insert("end", website)</code>.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>Connect the event <code>"&lt;&lt;ListboxSelect&gt;&gt;"</code> to a function with <code>bind</code>, like the Enter key on Day 63. In the function, <code>site_list.curselection()</code> gives a tuple of indexes, which can be empty. Do not forget to update the list after each save.</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
 <ul>
 <li>Warn before replacing an entry that exists.</li>
 <li>Copy <code>data.json</code> to <code>backup.json</code> before each save.</li>
-<li>A list of all saved websites that you can click.</li>
+<li><strong>Three dinosaurs.</strong> Save a dictionary about three dinosaurs to a JSON file, with each one’s length, mass and period (Triassic, Jurassic or Cretaceous). Look the facts up. Then load the file again and print one entry.</li>
 </ul>
+</section>
 <div class="note">
 <p><strong>Use this in Assignment 7</strong></p>
 <p>Your own app can use the same <code>load_data</code> function. Only the shape of the dictionary changes.</p>
@@ -178,12 +236,7 @@ print(load_data("nothing.json"))
 <pre class="py run" data-name="My hand-in" data-save="day-67"># Day 67: JSON: saving real data
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
-</section>
-<section class="quest">
-<h2 id="side-quest-jurassic-park">Side quest: Jurassic Park</h2>
-<p>Save a dictionary about three dinosaurs to a JSON file, with each one’s length, mass and period (Triassic, Jurassic or Cretaceous). Look the facts up. Then load the file again and print one entry.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

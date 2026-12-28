@@ -79,7 +79,6 @@
 <li><a href="#exercices">Exercices</a></li>
 <li><a href="#le-plan-pour-demain">Le plan pour demain</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-le-seigneur-des-anneaux">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -202,11 +201,71 @@ Tu sais marcher sans faire de bruit
 </div>
 <p><code>not</code> se fait en premier, puis <code>and</code>, puis <code>or</code>. Ajoute des parenthèses pour que ton intention soit claire.</p>
 <h2 id="exercices">Exercices</h2>
-<p><strong>1. Troll, magicien, hobbit, une seule fois.</strong> C’est la version de roche, papier, ciseaux qu’on joue dans la Comté. Le troll attrape le hobbit, le hobbit joue un tour au magicien, et le magicien change le troll en pierre. Demande à deux personnes leur coup. Affiche qui gagne, ou « égalité ». Utilise <code>and</code> et <code>or</code>.</p>
-<p><strong>2. L’heure du thé.</strong> Les hobbits aiment leur thé juste à point. À moins de 60 degrés, il est « trop froid ». De 60 à 79,9 degrés, il est « juste à point ». À 80 degrés et plus, il est « trop chaud ». Affiche une seule réponse.</p>
-<p><strong>3. Une tourte au Dragon Vert.</strong> Une petite tourte coûte 15 sous, une moyenne, 20 sous et une grande, 25 sous. Les champignons ajoutent 2 sous à une petite tourte et 3 sous aux autres. Un supplément de sauce ajoute 1 sou. Pose trois questions et affiche l’addition.</p>
-<p><strong>4. Le triangle du cartographe.</strong> Trois routes droites doivent relier trois villages. Demande les trois longueurs. Trois longueurs forment un triangle seulement si la somme de deux côtés, peu importe lesquels, est plus grande que le troisième. Si c’est un triangle, dis s’il est équilatéral, isocèle ou scalène.</p>
-<p><strong>5.</strong> Réécris le programme des années bissextiles du jour 15 avec un seul <code>if</code>, à l’aide de <code>and</code> et de <code>or</code>.</p>
+<p class="small">Commence par l’échauffement, ou passe directement à la tâche du jour si la leçon est claire pour toi. Tout le monde fait la tâche du jour. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> L’heure du thé</h3>
+<p>Les hobbits aiment leur thé juste à point. À moins de 60 degrés, il est « trop froid ». De 60 à 79,9 degrés, il est « juste à point ». À 80 degrés et plus, il est « trop chaud ». Affiche une seule réponse.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Il y a trois réponses possibles, donc trois chemins : <code>if</code>, <code>elif</code> et <code>else</code>. Rappelle-toi que Python prend le premier chemin vrai et saute les autres.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Commence par le plus froid. Quand Python arrive au <code>elif</code>, il sait déjà que le thé n’est pas sous 60 degrés.</p>
+<pre class="py">if temperature &lt; 60:
+    print("trop froid")
+elif temperature &lt; ___:
+    print("juste à point")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Une tourte au Dragon Vert</h3>
+<p>Une petite tourte coûte 15 sous, une moyenne, 20 sous et une grande, 25 sous. Les champignons ajoutent 2 sous à une petite tourte et 3 sous aux autres. Un supplément de sauce ajoute 1 sou. Pose trois questions et affiche l’addition.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Fais l’addition à la main pour une moyenne avec champignons et sauce : 20 + 3 + 1. Ton programme fait la même chose, dans le même ordre : d’abord le prix de la taille, ensuite les suppléments.</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Garde le montant dans une seule variable, <code>addition</code>. La taille lui donne sa première valeur, avec <code>if</code>, <code>elif</code> et <code>else</code>. Chaque supplément l’augmente avec <code>+=</code>.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Le prix des champignons dépend de la taille : c’est une décision à l’intérieur d’une décision. Voici cette partie.</p>
+<pre class="py">if champignons == "o":
+    if taille == "p":
+        addition += ___
+    else:
+        addition += ___
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Troll, magicien, hobbit</h3>
+<p>C’est la version de roche, papier, ciseaux qu’on joue dans la Comté. Le troll attrape le hobbit, le hobbit joue un tour au magicien, et le magicien change le troll en pierre. Demande à deux personnes leur coup. Affiche qui gagne, ou « égalité ». Utilise <code>and</code> et <code>or</code>.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Écris les trois façons de gagner pour la première personne, avec tes mots : « elle a joué troll <strong>et</strong> l’autre a joué hobbit, <strong>ou</strong>... ». Règle d’abord le cas de l’égalité.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Chaque façon de gagner est une paire de comparaisons reliées par <code>and</code>. Entoure chaque paire de parenthèses, et relie les paires avec <code>or</code>. Si ce n’est ni une égalité ni une victoire de la première personne, que reste-t-il?</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
+<ul>
+<li>Réécris le programme des années bissextiles du jour 15 avec un seul <code>if</code>, à l’aide de <code>and</code> et de <code>or</code>.</li>
+<li><strong>Le triangle du cartographe.</strong> Trois routes droites doivent relier trois villages. Demande les trois longueurs. Elles forment un triangle seulement si la somme de deux côtés, peu importe lesquels, est plus grande que le troisième. Si c’est un triangle, dis s’il est équilatéral, isocèle ou scalène.</li>
+<li><strong>Qui va là?</strong> Demande la taille en centimètres de quelqu’un qui voyage, et si cette personne porte la barbe. Un hobbit mesure moins de 120. Un nain mesure moins de 150 et porte la barbe. Un magicien mesure 150 ou plus et porte la barbe. Tous les autres sont des elfes.</li>
+</ul>
+</section>
 <h2 id="le-plan-pour-demain">Le plan pour demain</h2>
 <p>Demain, c’est une période de travail pour le <a href="assignment-2.html">travail 2 : Choisis ton chemin</a>, une aventure textuelle qui se déroule en Terre du Milieu. Prends les dix dernières minutes pour dessiner la carte de ton histoire sous la forme d’un <strong>arbre de décision</strong> : une boîte pour chaque scène et une flèche pour chaque choix. Tu as besoin de cette carte pour commencer à coder.</p>
 <figure>
@@ -225,16 +284,11 @@ Tu sais marcher sans faire de bruit
 </details>
 <section class="handin" data-day="16" data-course="ics3u">
 <h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
-<p>Ta commande de tourte au Dragon Vert (exercice 3).</p>
+<p>Ta commande de tourte au Dragon Vert (la tâche du jour).</p>
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-16"># Jour 16 : elif, and, or, not
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-le-seigneur-des-anneaux">Quête secondaire : Le Seigneur des anneaux</h2>
-<p>Demande la taille en centimètres de quelqu’un qui voyage, et si cette personne porte la barbe. Décide : un hobbit mesure moins de 120. Un nain mesure moins de 150 et porte la barbe. Un magicien mesure 150 ou plus et porte la barbe. Tous les autres sont des elfes.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

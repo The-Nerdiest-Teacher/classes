@@ -77,7 +77,6 @@
 <li><a href="#today-s-project-a-screen-of-pixels">Today’s project</a></li>
 <li><a href="#exit-ticket">Exit ticket</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#side-quest-retro-arcade">Side quest</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
 </ol>
@@ -172,12 +171,11 @@ turtle.Screen().exitonclick()
 <h2 id="today-s-project-a-screen-of-pixels">Today’s project: a screen of pixels</h2>
 <p>The screen of an old arcade machine was a grid of coloured dots, called <strong>pixels</strong>. Yours will have 10 rows of 10 dots, each with a diameter of 20 and 50 units apart, in colours from your own palette.</p>
 </div>
-<ol>
-<li>Choose a palette of at least eight colours as a list of RGB tuples. Old machines could show only a few colours at once, so pick yours with care. Search for "colour picker" in your browser: it gives the three numbers of any colour.</li>
-<li>Work out where the bottom-left dot must be to put the grid in the centre.</li>
-<li>Use a loop inside a loop: one for the rows, one for the dots in a row.</li>
-<li>Hide the turtle and lift the pen, so that only dots show.</li>
-</ol>
+<p class="small">The warm-up task is the first part of your program, and the regular task continues it: do both. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> One row of dots</h3>
+<p>Start with this program. The turtle is hidden and the pen is up, so that only dots show. Draw a single row of 10 dots, each in a random colour from the palette.</p>
 <pre class="py ide" data-name="dots.py">import random
 import turtle
 
@@ -195,18 +193,73 @@ pen.speed("fastest")
 
 turtle.Screen().exitonclick()
 </pre>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>One dot is <code>pen.goto(x, y)</code>, then <code>pen.dot(SIZE, colour)</code>. In a row, what changes from one dot to the next: x, y, or both?</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>The number of the dot gives you its distance from the start of the row.</p>
+<pre class="py">for column in range(10):
+    pen.goto(___ * SPACING, 0)
+    pen.dot(SIZE, random.choice(___))
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> The full screen</h3>
+<ol>
+<li>Choose a palette of at least eight colours as a list of RGB tuples. Old machines could show only a few colours at once, so pick yours with care. Search for "colour picker" in your browser: it gives the three numbers of any colour.</li>
+<li>Work out where the bottom-left dot must be to put the grid in the centre. Careful: 10 dots have only 9 gaps between them.</li>
+<li>Use a loop inside a loop: one for the rows, one for the dots in a row.</li>
+</ol>
 <figure>
 <img src="../../assets/img/dots.png" alt="A 10 by 10 grid of coloured dots" width="380">
 <figcaption>One possible screen</figcaption>
 </figure>
-
-<p><strong>Level up</strong></p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>Find the corner on paper. The grid is 9 × 50 wide. If it is centred on 0, where does it start?</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p>Your row from the warm-up task becomes the inner loop. The outer loop moves y up, in the same way that the inner loop moves x along.</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Here is the shape of the two loops.</p>
+<pre class="py">start = ___
+for row in range(10):
+    for column in range(10):
+        pen.goto(start + column * SPACING, start + ___ * SPACING)
+        pen.dot(SIZE, random.choice(PALETTE))
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> No matching neighbours</h3>
+<p>No two neighbours in a row may have the same colour.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>To choose a different colour, you must remember the one before. Which variable do you need, and when do you reset it?</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>You do not know how many times you will have to choose again, so this is a <code>while</code> loop. What is the "colour before" at the start of a row?</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
 <ul>
-<li>No two neighbours in a row may have the same colour.</li>
 <li>Make the dots grow toward the centre.</li>
 <li><strong>Starfield.</strong> Every space shooter needs a background. In a new file, make the screen dark with <code>bgcolor()</code>, and draw 80 stars of random size at random positions.</li>
-<li>Draw a <strong>sprite</strong>, a small picture for a game. Plan a creature of your own on squared paper as rows of 0s and 1s, store each row in a list, and draw a dot only where there is a 1.</li>
+<li>Draw a <strong>sprite</strong>, a small picture for a game: a creature of your own, or a heart for the lives display. Plan it on squared paper as rows of 0s and 1s, store each row in a list, and draw a dot only where there is a 1.</li>
 </ul>
+</section>
 <h2 id="exit-ticket">Exit ticket</h2>
 <p>Give one thing you would store in a tuple and one you would store in a list. Why?</p>
 <details>
@@ -219,12 +272,7 @@ turtle.Screen().exitonclick()
 <pre class="py run" data-name="My hand-in" data-save="day-48"># Day 48: Arcade art: colours and coordinates
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
-</section>
-<section class="quest">
-<h2 id="side-quest-retro-arcade">Side quest: Retro arcade</h2>
-<p>Draw a heart out of dots for the lives display of a game. Plan it on graph paper as rows of 0s and 1s, store each row in a list, and loop through the rows.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

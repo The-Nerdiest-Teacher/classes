@@ -77,10 +77,8 @@
 <li><a href="#les-organigrammes">Les organigrammes</a></li>
 <li><a href="#le-pseudocode">Le pseudocode</a></li>
 <li><a href="#commence-le-pendu-une-etape-a-la-fois">Commence le pendu, une étape à la fois</a></li>
-<li><a href="#exercices">Exercices</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-le-seigneur-des-anneaux">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -159,7 +157,11 @@ sinon
 </pre>
 <p>Un organigramme est pratique pour voir les boucles et les décisions. Le pseudocode s’écrit plus vite et ressemble davantage au programme final. Utilise celui qui t’aide à réfléchir.</p>
 <h2 id="commence-le-pendu-une-etape-a-la-fois">Commence le pendu, une étape à la fois</h2>
-<p><strong>Étape 1.</strong> Choisis un mot au hasard dans une liste, et crée un affichage de tirets.</p>
+<p class="small">L’échauffement est la première partie de ton programme, et la tâche du jour la continue : fais les deux. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Un mot secret et des tirets</h3>
+<p>Choisis un mot au hasard dans une liste, et prépare un affichage de tirets : un « _ » pour chaque lettre du mot.</p>
 <pre class="py run" data-name="Étape 1">import random
 mots = ["hobbit", "magicien", "dragon"]
 secret = random.choice(mots)
@@ -167,15 +169,54 @@ print(secret)          # une ligne pour tricher pendant les tests. Enlève-la pl
 
 # crée une liste appelée affichage, avec un "_" pour chaque lettre de secret
 </pre>
-<p><strong>Étape 2.</strong> Demande une lettre. Parcours le mot, et affiche « bon » ou « mauvais » pour chaque lettre.</p>
-<p><strong>Étape 3.</strong> Modifie l’étape 2 pour qu’une bonne lettre remplace le tiret à la même position.</p>
+<div class="hints">
 <details>
-<summary>Indice</summary>
-<p>Tu as besoin de la position, alors utilise <code>for i in range(len(secret)):</code>, puis compare <code>secret[i]</code> avec la lettre proposée. Si elles sont pareilles, change <code>affichage[i]</code>.</p>
+<summary>Indice 1 sur 2</summary>
+<p>Le programme choisit déjà le mot. Il te reste à créer une liste vide, puis à y ajouter un tiret pour chaque lettre du mot.</p>
 </details>
-<p>Arrête-toi là. Demain, tu ajouteras la boucle, les vies et le dessin.</p>
-<h2 id="exercices">Exercices</h2>
-<p>Dessine un organigramme pour une de ces situations : Bilbon qui décide s’il ouvre sa porte à un nain de plus, les portes de la Moria avec trois essais pour le mot de passe, ou la validation de la commande de tourtes du jour 22.</p>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Une boucle <code>for</code> peut parcourir une chaîne, lettre par lettre : <code>for lettre in secret:</code>. À chaque tour, ajoute un tiret à ta liste avec <code>append()</code>. Affiche la liste après la boucle.</p>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Une lettre à la bonne place</h3>
+<p><strong>D’abord,</strong> demande une lettre. Parcours le mot, et affiche « bon » ou « raté » pour chaque lettre.</p>
+<p><strong>Ensuite,</strong> change cette partie pour qu’une bonne lettre remplace le tiret à la même position. Arrête-toi là : demain, tu ajouteras la boucle, les vies et le dessin.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Essaie sur papier avec le mot « troll » et la lettre <code>l</code>. À quels indices se trouve-t-elle? Quels tirets doivent changer?</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Pour changer un tiret, il te faut sa position, et pas seulement la lettre. Au jour 21, <code>range(5)</code> te donnait les indices d’une liste de cinq éléments. Ici, c’est <code>range(len(secret))</code>.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Compare <code>secret[i]</code> avec l’essai. Si c’est la même lettre, change l’élément <code>i</code> de l’affichage, comme tu changeais un élément d’une liste au jour 19.</p>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Un organigramme</h3>
+<p>Dessine un organigramme pour l’une de ces situations : Bilbon qui décide s’il ouvre sa porte à un nain de plus, les portes de la Moria avec trois essais pour le mot de passe, ou la commande de tourtes du jour 22.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Commence par la question que la situation pose. Elle va dans un losange, avec deux sorties : oui et non.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Si quelque chose se répète, une flèche remonte vers une étape plus haut. Suis ton dessin du doigt : chaque chemin doit finir par arriver à la fin.</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
+<ul>
+<li>Dessine un organigramme de la grande décision du Conseil : qui portera l’Anneau? Mets-y au moins un losange, et une flèche qui revient en arrière pour « discuter encore un peu ».</li>
+</ul>
+</section>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>Fais la trace de l’étape 3 sur papier, avec le mot <code>troll</code> et la lettre <code>l</code>. Note <code>i</code>, <code>secret[i]</code> et <code>affichage</code> à chaque tour.</p>
 <details>
@@ -184,16 +225,11 @@ print(secret)          # une ligne pour tricher pendant les tests. Enlève-la pl
 </details>
 <section class="handin" data-day="24" data-course="ics3u">
 <h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
-<p>Les étapes 1 à 3 de ton jeu du pendu, et ton organigramme des exercices.</p>
+<p>Ton pendu, là où tu es rendu : le mot secret, les tirets et la bonne lettre à la bonne place. Ajoute une photo de ton organigramme si tu l’as fait.</p>
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-24"># Jour 24 : Les organigrammes, le pseudocode et le plan du jeu du pendu
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-le-seigneur-des-anneaux">Quête secondaire : Le Seigneur des anneaux</h2>
-<p>Dessine un organigramme pour la grande décision du conseil : qui portera l’Anneau? Inclus au moins un losange, et une flèche qui remonte pour « discuter encore un peu ».</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

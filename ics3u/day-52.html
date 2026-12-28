@@ -162,15 +162,74 @@ class Serpent:
     def haut(self):
         """Tourne vers le haut, sauf si le serpent va vers le bas."""
 </pre>
-<p>Écris <code>ajouter_segment</code> et teste-la : tu devrais voir trois carrés alignés. Écris ensuite <code>avancer</code>. Ajoute les quatre méthodes de direction en dernier.</p>
+<p class="small">L’échauffement est la première partie de ton programme, et la tâche du jour la continue : fais les deux. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Trois carrés alignés</h3>
+<p>Écris <code>ajouter_segment()</code> et teste-la avec le <code>main.py</code> de la leçon : tu devrais voir trois carrés alignés. Pour ce test, mets en commentaire dans <code>main.py</code> les quatre lignes <code>ecran.onkey(...)</code>, parce que les méthodes de direction n’existent pas encore.</p>
+<div class="hints">
 <details>
-<summary>Indice</summary>
-<p>Compte à rebours avec <code>range(len(self.segments) - 1, 0, -1)</code>. Pour chaque <code>i</code>, le segment <code>i</code> va à la position du segment <code>i - 1</code>. Tu obtiens cette position avec <code>.position()</code>, qui renvoie un tuple.</p>
+<summary>Indice 1 sur 2</summary>
+<p>Un segment est une tortue. Il lui faut une forme, une couleur, un crayon levé et une position. Tu as fait ces quatre choses depuis le jour 47.</p>
 </details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>N’oublie pas la dernière étape : le segment doit entrer dans la liste du corps, sinon le serpent le perd.</p>
+<pre class="py">    def ajouter_segment(self, position):
+        segment = Turtle("square")
+        segment.color("lime green")
+        segment.penup()
+        segment.goto(___)
+        self.segments.append(___)
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Avancer et tourner</h3>
+<p>Écris <code>avancer()</code>, puis les quatre méthodes de direction : <code>haut()</code>, <code>bas()</code>, <code>gauche()</code> et <code>droite()</code>. Remets ensuite les quatre lignes <code>ecran.onkey(...)</code>.</p>
 <div class="note">
 <p><strong>Pas de demi-tour</strong></p>
 <p>Un serpent ne peut pas passer directement de la droite à la gauche, puisqu’il foncerait dans son propre cou. Chaque méthode de direction doit d’abord vérifier <code>self.tete.heading()</code>.</p>
 </div>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Relis la section « Comment un serpent prend-il un virage? ». Dans quel ordre les segments bougent-ils? Écris les trois positions avant et après un pas.</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Compte à rebours avec <code>range(len(self.segments) - 1, 0, -1)</code>. Pour chaque <code>i</code>, le segment <code>i</code> va à la position du segment <code>i - 1</code>. Tu obtiens cette position avec <code>.position()</code>, qui renvoie un tuple. À la fin, seule la tête avance.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Voici les deux sortes de méthodes. Les trois autres directions se font sur le modèle de <code>haut()</code>.</p>
+<pre class="py">    def avancer(self):
+        for i in range(len(self.segments) - 1, 0, -1):
+            self.segments[i].goto(self.segments[___].position())
+        self.tete.forward(PAS)
+
+    def haut(self):
+        if self.tete.heading() != ___:
+            self.tete.setheading(HAUT)
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Le demi-tour caché</h3>
+<p>Pendant que ton serpent va vers la droite, appuie très vite sur la flèche du haut, puis sur celle de gauche. Il fait quand même demi-tour. Trouve pourquoi, et corrige-le.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Combien de touches peut-on enfoncer entre deux images? Après la première, <code>heading()</code> a déjà changé, mais le serpent n’a pas encore bougé.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Retiens dans un attribut la direction que la tête avait au dernier déplacement. Laquelle des méthodes doit le mettre à jour, et lesquelles doivent le consulter?</p>
+</details>
+</div>
+</section>
 <h2 id="avant-de-partir">Avant de partir</h2>
 <p>Enregistre tout dans un dossier nommé <code>unite5_jeux/serpent</code>. Demain, il te faut un serpent qui tourne.</p>
 <details>
@@ -183,7 +242,7 @@ class Serpent:
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-52"># Jour 52 : Un jeu de serpent, partie 1 : un corps qui avance
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

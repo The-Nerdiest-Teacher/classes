@@ -77,7 +77,6 @@
 <li><a href="#projet-du-jour-trouve-la-base-rebelle">Projet du jour</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-star-wars">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -147,15 +146,79 @@ print(boucliers)
 <h2 id="projet-du-jour-trouve-la-base-rebelle">Projet du jour : trouve la base rebelle</h2>
 <p>La base rebelle est cachée dans l’un de 100 secteurs, numérotés de 1 à 100. La personne qui joue commande les droïdes sondes de l’Empire, et choisit le niveau facile (10 sondes) ou difficile (5 sondes). Après chaque essai, le jeu dit « trop haut » ou « trop bas ».</p>
 </div>
-<p>Exigences :</p>
+<p class="small">L’échauffement est la première partie de ton programme, et la tâche du jour la continue : fais les deux. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Choisir la difficulté</h3>
+<p>Crée deux constantes, <code>TOURS_FACILE = 10</code> et <code>TOURS_DIFFICILE = 5</code>. Écris ensuite <code>choisir_difficulte()</code>, qui demande « facile » ou « difficile » et qui <strong>renvoie</strong> le nombre de tours. Teste-la seule : <code>print(choisir_difficulte())</code>.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>La fonction a deux résultats possibles, et ce sont tes deux constantes. Renvoie la constante, plutôt que d’écrire 10 ou 5 une deuxième fois.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Demande le niveau dans la fonction. Un <code>if</code> avec un <code>return</code> s’occupe du niveau facile. Que reste-t-il après?</p>
+<pre class="py">def choisir_difficulte():
+    niveau = input("facile ou difficile? ")
+    if niveau == "facile":
+        return ___
+    return ___
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Trouve la base rebelle</h3>
+<p>Construis le jeu complet autour de <code>choisir_difficulte()</code>. Il lui faut aussi :</p>
 <ul>
-<li>des constantes pour le nombre d’essais</li>
-<li>une fonction <code>choisir_difficulte()</code> qui renvoie le nombre de tours</li>
+<li>un secteur secret, de 1 à 100, choisi au hasard</li>
 <li>une fonction <code>verifier(essai, reponse, tours)</code> qui affiche un indice et qui renvoie le nombre de tours qui restent</li>
 <li>aucune utilisation de <code>global</code></li>
 </ul>
 <p><strong>Teste ton jeu</strong> en affichant d’abord la réponse. Enlève cette ligne quand tu as terminé.</p>
-<p><strong>Pour aller plus loin : inverse les rôles.</strong> Tu caches la base, et l’ordinateur la cherche. S’il essaie toujours le milieu de ce qui reste, de combien d’essais a-t-il besoin, au maximum, pour 1 à 100? Cette méthode s’appelle la <strong>recherche binaire</strong> (<em>binary search</em>).</p>
+<p>Quand ton jeu fonctionne, joue en essayant toujours le milieu de ce qui reste : 50 d’abord, puis 25 ou 75. Chaque réponse élimine la moitié des secteurs. Cette méthode s’appelle la <strong>recherche binaire</strong> (<em>binary search</em>).</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Dessine un tour de jeu : on affiche les tours qui restent, on demande un essai, on vérifie, et le nombre de tours change. Quelles sont les deux façons de terminer la partie?</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p><code>verifier()</code> compare l’essai avec la réponse et renvoie <code>tours - 1</code>, sauf si l’essai est bon. N’oublie pas de garder ce qu’elle renvoie : relis <code>encaisser_tir(boucliers)</code>, dans la section « Modifier une variable globale : la mauvaise façon et la bonne ».</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Voici la boucle du jeu. Il reste à écrire <code>verifier()</code>, et le message de la fin.</p>
+<pre class="py">reponse = random.randint(1, 100)
+tours = choisir_difficulte()
+essai = 0
+while tours &gt; 0 and essai != reponse:
+    print(f"Il te reste {tours} sondes.")
+    essai = int(input("Secteur : "))
+    tours = verifier(___, ___, ___)
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Inverse les rôles</h3>
+<p>Tu caches la base, et l’ordinateur la cherche, avec la recherche binaire. De combien d’essais a-t-il besoin, au maximum, pour 1 à 100?</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>L’ordinateur retient deux nombres : le plus petit secteur possible et le plus grand. Au début, ce sont 1 et 100. Le milieu, c’est <code>(bas + haut) // 2</code>.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Après « trop bas », la base est plus haut que le milieu, alors <code>bas</code> devient <code>milieu + 1</code>. Que devient <code>haut</code> après « trop haut »? Compte les tours, puis essaie tous les secrets de 1 à 100 pour trouver le pire cas.</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
+<ul>
+<li><strong>Les quais de Mos Eisley.</strong> La personne qui joue pilote un vaisseau et cherche le bon quai, numéroté de 1 à 94. Garde le nombre de quais dans une constante. Combien de lignes as-tu dû changer?</li>
+</ul>
+</section>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>Pourquoi une fonction qui utilise seulement ses paramètres et <code>return</code> est-elle plus facile à tester qu’une fonction qui utilise <code>global</code>?</p>
 <details>
@@ -168,12 +231,7 @@ print(boucliers)
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-34"># Jour 34 : La portée, les constantes et un jeu de devinette
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-star-wars">Quête secondaire : Star Wars</h2>
-<p>Modifie le jeu pour Mos Eisley. La personne qui joue pilote un vaisseau et cherche le bon quai, numéroté de 1 à 94. Garde le nombre de quais dans une constante.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

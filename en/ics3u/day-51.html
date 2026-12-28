@@ -72,11 +72,10 @@
 <ol>
 <li><a href="#warm-up">Warm-up</a></li>
 <li><a href="#listening-for-events">Listening for events</a></li>
-<li><a href="#practice-drawing-toy">Practice: drawing toy</a></li>
+<li><a href="#practice">Practice</a></li>
 <li><a href="#today-s-project-the-turtle-derby">Today’s project</a></li>
 <li><a href="#exit-ticket">Exit ticket</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#side-quest-retro-arcade">Side quest</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
 </ol>
@@ -114,12 +113,28 @@ screen.exitonclick()
 <p><code>move_forward()</code> runs the function right now and hands over its result. <code>move_forward</code> hands over the function itself, so that the screen can run it later. A function that takes another function as input is called a <strong>higher-order function</strong>.</p>
 </div>
 <p><code>onkey</code> reacts once per press. <code>onkeypress</code> keeps on reacting while the key is held.</p>
-<h2 id="practice-drawing-toy">Practice: drawing toy</h2>
+<h2 id="practice">Practice</h2>
+<p class="small">Start with the warm-up task, or go straight to the regular task if the lesson is clear to you. Everybody does the regular task. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> Drawing toy</h3>
 <p>Make a drawing toy: <strong>W</strong> forward, <strong>S</strong> backward, <strong>A</strong> turn left, <strong>D</strong> turn right, <strong>C</strong> clear and go home. Use lower-case letters in <code>onkeypress</code>.</p>
+<div class="hints">
 <details>
-<summary>Hint</summary>
-<p>To turn left by 10 degrees, use <code>blip.left(10)</code>. To clear, look up <code>clear()</code>, <code>penup()</code>, <code>home()</code> and <code>pendown()</code>.</p>
+<summary>Hint 1 of 2</summary>
+<p>Start from the program with one key in the lesson. You need one function for each key, and one line to connect each function to its key.</p>
 </details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>To turn left by 10 degrees, use <code>blip.left(10)</code>. To clear, look up <code>clear()</code>, <code>penup()</code>, <code>home()</code> and <code>pendown()</code>.</p>
+<pre class="py">def turn_left():
+    blip.left(10)
+
+screen.onkeypress(turn_left, ___)
+</pre>
+</details>
+</div>
+</section>
 <div class="project">
 <h2 id="today-s-project-the-turtle-derby">Today’s project: the turtle derby</h2>
 <p>Old arcades had derby machines, where small mechanical horses raced along a track and each player picked a winner. In yours, six turtles in six colours race across the screen. The player picks a colour first.</p>
@@ -129,6 +144,9 @@ screen.exitonclick()
 <figcaption>Six objects, one class</figcaption>
 </figure>
 
+<section class="level">
+<h3><b>Regular task</b> A race of six turtles</h3>
+<p>Complete this program: put each turtle on the starting line, then make them race until one of them wins.</p>
 <pre class="py ide" data-name="race.py">import random
 from turtle import Turtle, Screen
 
@@ -152,13 +170,50 @@ for i in range(6):
 
 screen.exitonclick()
 </pre>
+<p><code>textinput</code> opens a small window that asks a question, and returns the answer as a string.</p>
 <p>Each racer has the same methods but its own colour and position. That is the <strong>state</strong> of the object.</p>
-<p><strong>Level up</strong></p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>Start with the starting line: run the program once every turtle is in its place, before you write the race. Which calculation gives six well-spaced values of y from <code>i</code>, which goes from 0 to 5?</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p>The comments in the program are already a plan. "While nobody has won" calls for a flag. The method <code>xcor()</code> gives the x of a turtle.</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Here is the shape of the race. You still have to announce who won, and compare with <code>bet</code>.</p>
+<pre class="py">racing = True
+while racing:
+    for racer in racers:
+        racer.forward(random.randint(0, ___))
+        if racer.xcor() &gt; ___:
+            racing = ___
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> Is the race fair?</h3>
+<p>Run 100 races with no window and count the wins of each turtle. The first turtle in the list moves first. Does it matter?</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>With no window, a turtle is only a number: its distance. A list of six numbers replaces the list of turtles.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>Put the race in a function that returns the index of the winner, then call it 100 times. Count the wins in a list of six zeros. For a fairer race, finish the round before you look at who is furthest ahead.</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
 <ul>
 <li>Draw a finish line.</li>
 <li>Let turtles have different top speeds, but keep it secret.</li>
-<li>Run 100 races with no window and count the wins. Is the race fair? The first turtle in the list moves first. Does it matter?</li>
+<li>Add one more key to your drawing toy. The space bar lifts the pen if it is down, and puts it down if it is up. You need a variable to remember the state.</li>
 </ul>
+</section>
 <h2 id="exit-ticket">Exit ticket</h2>
 <p>What goes wrong with <code>screen.onkey(move_forward(), "space")</code>?</p>
 <details>
@@ -171,12 +226,7 @@ screen.exitonclick()
 <pre class="py run" data-name="My hand-in" data-save="day-51"># Day 51: Events: drawing with keys, and a turtle race
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
-</section>
-<section class="quest">
-<h2 id="side-quest-retro-arcade">Side quest: Retro arcade</h2>
-<p>Add one more key to your drawing toy. The space bar lifts the pen if it is down, and puts it down if it is up. You need a variable to remember the state.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

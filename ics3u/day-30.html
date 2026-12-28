@@ -77,7 +77,6 @@
 <li><a href="#exercices">Exercices</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-star-wars">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -174,14 +173,72 @@ Wedge entre dans l'escadron Rouge
 </tbody>
 </table></div>
 <h2 id="exercices">Exercices</h2>
-<p><strong>1. Les grades.</strong> Commence avec <code>pointages = {"Luke": 81, "Wedge": 78, "Leia": 99, "Biggs": 64}</code>. Crée un <strong>nouveau</strong> dictionnaire avec les mêmes noms et le grade « Commandant » (80 et plus), « Capitaine » (70 à 79) ou « Lieutenant » (60 à 69).</p>
-<p><strong>2. Le droïde traducteur.</strong> C-3PO gagne sa vie en traduisant. Construis un petit traducteur : un dictionnaire de dix mots français et de leur traduction dans une langue que tu connais ou que tu apprends. Demande des mots jusqu’à ce que la personne tape « fin ». Si le mot est absent, offre de l’ajouter.</p>
-<p><strong>3. Le compteur de lettres.</strong> Demande un message intercepté. Compte combien de fois chaque lettre apparaît. Dans un long message en français, la lettre la plus fréquente est presque toujours le <code>e</code>. Comment cela pourrait-il t’aider à casser le chiffre d’hier?</p>
+<p class="small">Commence par l’échauffement, ou passe directement à la tâche du jour si la leçon est claire pour toi. Tout le monde fait la tâche du jour. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Quel droïde cherches-tu?</h3>
+<p>Crée un dictionnaire de droïdes et de leurs tâches, comme R2-D2 pour astromécano et C-3PO pour protocole. Demande le nom d’un droïde et affiche sa tâche. Si le nom est absent, affiche « Ce ne sont pas les droïdes que vous recherchez. »</p>
+<div class="hints">
 <details>
-<summary>Indice</summary>
-<p>Pour chaque lettre : si elle est déjà une clé, ajoute 1 à sa valeur. Sinon, donne-lui la valeur 1. Ou en une seule ligne : <code>compte[lettre] = compte.get(lettre, 0) + 1</code>.</p>
+<summary>Indice 1 sur 2</summary>
+<p>Dans ton dictionnaire, quelle partie est la clé, et quelle partie est la valeur? C’est toujours la clé que l’on cherche.</p>
 </details>
-<p><strong>4. Le meilleur pilote.</strong> Affiche le nom de la personne qui a le pointage le plus élevé, sans <code>max()</code>. C’est encore le modèle du jour 20.</p>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Vérifie avec <code>in</code> avant de chercher, comme dans la section « Chercher par nom ». Sinon, un nom absent cause une KeyError.</p>
+<pre class="py">taches = {"R2-D2": "astromécano", "C-3PO": "protocole"}
+nom = input("Quel droïde? ")
+if nom in ___:
+    print(taches[___])
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Le droïde traducteur</h3>
+<p>C-3PO gagne sa vie en traduisant. Construis un petit traducteur : un dictionnaire de dix mots français et de leur traduction dans une langue que tu connais ou que tu apprends. Demande des mots jusqu’à ce que la personne tape « fin ». Si le mot est absent, offre de l’ajouter.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Commence par une seule traduction, sans boucle : demande un mot, et affiche sa valeur dans le dictionnaire. Quand cela fonctionne, ajoute la boucle.</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Pour la boucle, rappelle-toi le jour 22 : tu demandes une fois avant le <code>while</code>, et une autre fois à la fin de la boucle. Pour ajouter un mot absent, tu écris la même chose que pour modifier une entrée.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Voici la forme du programme.</p>
+<pre class="py">mot = input("Mot : ")
+while mot != "fin":
+    if mot in anglais:
+        print(___)
+    else:
+        anglais[mot] = input("Je ne le connais pas. Comment le traduit-on? ")
+    mot = ___
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Le compteur de lettres</h3>
+<p>Demande un message intercepté. Compte combien de fois chaque lettre apparaît. Dans un long message en français, la lettre la plus fréquente est presque toujours le <code>e</code>. Comment cela pourrait-il t’aider à casser le chiffre d’hier?</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Commence avec un dictionnaire vide. Pour chaque lettre du message : si elle est déjà une clé, ajoute 1 à sa valeur. Sinon, donne-lui la valeur 1.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p><code>.get()</code> peut le faire en une seule ligne, si tu lui donnes la bonne valeur par défaut : <code>compte[lettre] = compte.get(lettre, ___) + 1</code>.</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
+<ul>
+<li><strong>Les grades.</strong> Commence avec <code>pointages = {"Luke": 81, "Wedge": 78, "Leia": 99, "Biggs": 64}</code>. Crée un <strong>nouveau</strong> dictionnaire avec les mêmes noms et le grade « Commandant » (80 et plus), « Capitaine » (70 à 79) ou « Lieutenant » (60 à 69).</li>
+<li><strong>Le meilleur pilote.</strong> Affiche le nom de la personne qui a le pointage le plus élevé, sans <code>max()</code>. C’est encore le modèle du jour 20.</li>
+</ul>
+</section>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>Pense à un vaisseau spatial. Nomme une chose à bord qui convient à une liste, et une chose qui convient à un dictionnaire. Quelles sont les clés?</p>
 <details>
@@ -190,16 +247,11 @@ Wedge entre dans l'escadron Rouge
 </details>
 <section class="handin" data-day="30" data-course="ics3u">
 <h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
-<p>Ton droïde traducteur (exercice 2), ou le dernier programme des exercices que tu as terminé.</p>
+<p>Ton droïde traducteur (la tâche du jour).</p>
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-30"># Jour 30 : Les dictionnaires
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-star-wars">Quête secondaire : Star Wars</h2>
-<p>Crée un dictionnaire de droïdes et de leurs tâches, comme R2-D2 pour astromécano et C-3PO pour protocole. Demande le nom d’un droïde et affiche sa tâche. Si le nom est absent, affiche « Ce ne sont pas les droïdes que vous recherchez. »</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

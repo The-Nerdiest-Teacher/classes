@@ -75,7 +75,6 @@
 <li><a href="#exercices">Exercices</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-star-wars">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -152,7 +151,30 @@ Un jus de Jawa grand, tout de suite
 </pre>
 </details>
 <h2 id="exercices">Exercices</h2>
-<p><strong>1. De la peinture pour un X-wing.</strong> Un pot de peinture couvre 5 mètres carrés de coque. Écris <code>pots_de_peinture(hauteur, largeur)</code>, qui affiche combien de pots acheter pour un panneau plat. On ne peut pas acheter une partie d’un pot, alors arrondis vers le haut avec <code>math.ceil()</code>, vu au jour 18. Un panneau de 3 m sur 9 m demande 6 pots.</p>
+<p class="small">Commence par l’échauffement, ou passe directement à la tâche du jour si la leçon est claire pour toi. Tout le monde fait la tâche du jour. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Des droïdes au rapport</h3>
+<p>Écris une fonction <code>rapport(nom, tache)</code> qui affiche une ligne comme « R2-D2 au rapport pour les réparations. » Appelle-la pour trois droïdes différents.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Regarde <code>saluer_de(nom, planete)</code>, dans la section « Les paramètres ». Ta fonction a la même forme : deux noms entre les parenthèses, et une chaîne f qui s’en sert.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Écris la fonction une seule fois. Ce sont les appels qui changent.</p>
+<pre class="py">def rapport(nom, tache):
+    print(f"{___} au rapport pour {___}.")
+
+rapport("R2-D2", "les réparations")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> De la peinture pour un X-wing</h3>
+<p>Un pot de peinture couvre 5 mètres carrés de coque. Écris <code>pots_de_peinture(hauteur, largeur)</code>, qui affiche combien de pots acheter pour un panneau plat. On ne peut pas acheter une partie d’un pot, alors arrondis vers le haut avec <code>math.ceil()</code>, vu au jour 18. Un panneau de 3 m sur 9 m demande 6 pots.</p>
 <pre class="py run" data-name="De la peinture pour un X-wing">import math
 
 def pots_de_peinture(hauteur, largeur, couverture=5):
@@ -161,10 +183,50 @@ def pots_de_peinture(hauteur, largeur, couverture=5):
 pots_de_peinture(3, 9)
 </pre>
 <p><code>pass</code> veut dire « ne fais rien pour l’instant ». Il permet d’exécuter une fonction encore vide.</p>
-<p><strong>2. La caisse de marchandises.</strong> Écris <code>caisse(largeur, hauteur, symbole)</code>, qui affiche un rectangle fait de ce symbole, comme une caisse vue de côté.</p>
-<p><strong>3. Les nombres premiers.</strong> Place ton code des nombres premiers du jour 21 dans une fonction, <code>verifier_premier(nombre)</code>. Teste-la avec 1, 2, 9, 73 et 75.</p>
-<p><strong>4. L’aire d’atterrissage.</strong> Une aire d’atterrissage est un cercle. Écris <code>aire_atterrissage(rayon)</code>, qui affiche son aire et sa circonférence avec 1 décimale. Utilise <code>math.pi</code>.</p>
-<p><strong>5. Le trajet en speeder.</strong> Écris <code>trajet(distance, vitesse=100)</code>, qui affiche les heures et les minutes d’un trajet en landspeeder. À partir de Mos Eisley, la ville suivante est à environ 450 km, de l’autre côté du désert.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Fais le calcul à la main pour le panneau de 3 m sur 9 m. Quelle est son aire? Combien de pots de 5 mètres carrés faut-il? Pourquoi la réponse est-elle 6, et non 5,4?</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Il y a trois étapes : l’aire, la division par la couverture, puis l’arrondi vers le haut avec <code>math.ceil()</code>. Les trois paramètres sont déjà là, entre les parenthèses.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Remplace la ligne <code>pass</code> par ces deux lignes, puis essaie d’autres panneaux.</p>
+<pre class="py">    pots = math.ceil(___ / couverture)
+    print(f"Il faut {pots} pots")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Les nombres premiers</h3>
+<p>Écris <code>verifier_premier(nombre)</code>, qui affiche si le nombre est premier. Un nombre premier n’a aucun diviseur, sauf 1 et lui-même. Tu as peut-être déjà ce code depuis le jour 21. Teste ta fonction avec 1, 2, 9, 73 et 75.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Essaie de diviser le nombre par 2, par 3, et ainsi de suite, jusqu’au nombre moins 1. Quel opérateur te dit que la division tombe juste? Et que faut-il répondre pour 1?</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Sers-toi d’un drapeau : suppose que le nombre est premier, et change d’avis si tu trouves un diviseur.</p>
+<pre class="py">def verifier_premier(nombre):
+    est_premier = nombre &gt; 1
+    for d in range(2, nombre):
+        if ___:
+            est_premier = False
+</pre>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
+<ul>
+<li><strong>La caisse de marchandises.</strong> Écris <code>caisse(largeur, hauteur, symbole)</code>, qui affiche un rectangle fait de ce symbole, comme une caisse vue de côté.</li>
+<li><strong>L’aire d’atterrissage.</strong> Une aire d’atterrissage est un cercle. Écris <code>aire_atterrissage(rayon)</code>, qui affiche son aire et sa circonférence avec 1 décimale. Utilise <code>math.pi</code>.</li>
+<li><strong>Le trajet en speeder.</strong> Écris <code>trajet(distance, vitesse=100)</code>, qui affiche les heures et les minutes d’un trajet en landspeeder. À partir de Mos Eisley, la ville suivante est à environ 450 km, de l’autre côté du désert.</li>
+</ul>
+</section>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>Dans <code>def aire(l, h):</code> et <code>aire(4, 5)</code>, nomme les paramètres et les arguments.</p>
 <details>
@@ -173,16 +235,11 @@ pots_de_peinture(3, 9)
 </details>
 <section class="handin" data-day="28" data-course="ics3u">
 <h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
-<p>Ta fonction de la peinture pour un X-wing (exercice 1), avec les autres fonctions des exercices que tu as terminées.</p>
+<p>Ta fonction de la peinture pour un X-wing (la tâche du jour).</p>
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-28"># Jour 28 : Les fonctions à paramètres
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-star-wars">Quête secondaire : Star Wars</h2>
-<p>Écris une fonction <code>rapport(nom, tache)</code> qui affiche une ligne comme « R2-D2 au rapport pour les réparations. » Appelle-la pour trois droïdes différents.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

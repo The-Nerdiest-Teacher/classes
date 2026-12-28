@@ -75,7 +75,7 @@
 <li><a href="#missing-it">Missing it</a></li>
 <li><a href="#the-score">The score</a></li>
 <li><a href="#speed">Speed</a></li>
-<li><a href="#level-up">Level up</a></li>
+<li><a href="#your-turn-to-build">Your turn to build</a></li>
 <li><a href="#exit-ticket">Exit ticket</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
 <li><a href="#new-today">New today</a></li>
@@ -118,12 +118,72 @@
 <figcaption>Two classes you wrote, one you reused</figcaption>
 </figure>
 
-<h2 id="level-up">Level up</h2>
+<h2 id="your-turn-to-build">Your turn to build</h2>
+<p class="small">The warm-up task is the first part of your program, and the regular task continues it: do both. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> Both paddles return the ball</h3>
+<p>Add the test from the lesson for the right paddle, then write the one for the left. Fix the sticky ball too.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>On the left, the numbers are negative. So "far enough to the side" means less than -325. Which way must the ball be moving to bounce on the left?</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>There are three conditions, joined by <code>and</code>: the direction, the distance and the position.</p>
+<pre class="py">if ball.x_move &lt; 0 and ball.distance(___) &lt; 60 and ball.xcor() &lt; ___:
+    ball.bounce_x()
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> The score and the speed</h3>
+<p>Finish the game, in this order: <code>reset_position()</code>, <code>Scoreboard</code> with its two scores, then the speed that goes up. Play after each step.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p><code>reset_position()</code> belongs to <code>Ball</code>. Call it when the ball leaves on the right, then when it leaves on the left: these are two separate <code>if</code>s in the game loop, because the points do not go to the same side.</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p>For the score, take the class from Pixel Python. One attribute becomes two, and one method that adds a point becomes two as well. The name, the font and <code>clear()</code> do not change.</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>For the speed, everything happens in <code>Ball</code>. One method can do two things at once: bounce, and make the sleep time shorter.</p>
+<pre class="py">    def hit(self):
+        self.bounce_x()
+        self.move_speed *= ___
+
+    def reset_position(self):
+        self.goto(0, 0)
+        self.move_speed = ___
+        self.bounce_x()
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> Computer player</h3>
+<p>The left paddle follows the ball by itself. How do you make it beatable?</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>On each frame, compare the y of the ball with the y of the paddle. If the ball is higher, the paddle goes up. If not, it goes down.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>A perfect paddle is no fun. It could move only one time in three, at random, or only when the ball is on its side. Which of these gives the best game? Try them.</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
 <ul>
 <li>First to 7 wins, with a message.</li>
 <li>The bounce angle depends on where the ball hits the paddle.</li>
-<li><strong>Computer player.</strong> The left paddle follows the ball. How do you make it beatable?</li>
 </ul>
+</section>
 <h2 id="exit-ticket">Exit ticket</h2>
 <p>Two frames before a hit, the ball is at x = 318, moving at 5. Write x for each of the next four frames. On which frame does the ball bounce?</p>
 <details>
@@ -136,7 +196,7 @@
 <pre class="py run" data-name="My hand-in" data-save="day-55"># Day 55: A paddle game, part 2: collisions and score
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

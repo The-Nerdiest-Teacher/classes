@@ -76,7 +76,6 @@
 <li><a href="#is-it-safe">Is it safe?</a></li>
 <li><a href="#exit-ticket">Exit ticket</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#side-quest-star-wars">Side quest</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
 </ol>
@@ -118,7 +117,10 @@ c
 <h2 id="today-s-project-a-cipher-for-the-rebellion">Today’s project: a cipher for the Rebellion</h2>
 <p>Write a program that asks whether to encode or decode, then asks for a message and a shift number, and prints the result.</p>
 </div>
-<p>Build it in steps:</p>
+<p class="small">The warm-up task is the first part of your program, and the regular task continues it: do both. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> Shift each letter</h3>
 <p><strong>Step 1.</strong> Write <code>encode(text, shift)</code>. Loop over the text, find each letter’s position, shift it, and add the new letter to a result string.</p>
 <pre class="py run" data-name="Caesar cipher">alphabet = "abcdefghijklmnopqrstuvwxyz"
 
@@ -130,15 +132,74 @@ def encode(text, shift):
 
 encode("rebel", 5)     # should give wjgjq
 </pre>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>Do the letter <code>r</code> by hand first. What is its position in the alphabet, counting from 0? Add 5. Which letter is at the new position?</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>Everything is in the section "How it works": <code>.index()</code> gives the position, and <code>% 26</code> wraps around. Put these lines inside the loop, in place of <code>pass</code>.</p>
+<pre class="py">        position = alphabet.index(letter)
+        new = alphabet[(position + ___) % 26]
+        result += ___
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> Encode and decode</h3>
+<p>Go on with the program from the warm-up task, one step at a time.</p>
 <p><strong>Step 2.</strong> Spaces, numbers and punctuation are not in the alphabet. Leave them unchanged.</p>
 <p><strong>Step 3.</strong> Write <code>decode()</code>. Then look closely: how different is it from <code>encode()</code>? Combine the two into one function, <code>caesar(text, shift, direction)</code>.</p>
 <p><strong>Step 4.</strong> What if somebody types a shift of 29? Or 1,000? Check that it works.</p>
 <p><strong>Step 5.</strong> Wrap everything in a <code>while</code> loop that asks "Go again?"</p>
-<p><strong>Level up</strong></p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>For step 2, ask a question before you look for the position: is the letter in the alphabet? If not, add it to <code>result</code> without changing it.</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p>For step 3, compare the two functions line by line. Only one sign is different. What happens to <code>caesar()</code> if you change the sign of the shift when it has to decode? For step 4, look at what <code>29 % 26</code> gives.</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Here is the start of the combined function, and the loop for step 5.</p>
+<pre class="py">def caesar(text, shift, direction):
+    if direction == "decode":
+        shift = ___
+
+again = "yes"
+while again == "yes":
+    direction = input("encode or decode? ")
+    text = input("Message: ")
+    shift = int(input("Shift: "))
+    caesar(___, ___, ___)
+    again = input("Go again? ")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> Break the code</h3>
+<p>You work for the Empire now. Write a function that takes a secret message and prints all 25 possible answers. How long does it take you to spot the right one?</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>There are only 25 possible keys, so try them all. Which loop repeats an action with the numbers from 1 to 25?</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>You already have a function that decodes a message with a key. Call it inside the loop, with a different shift on each trip. Print the key too, so that you know which one was right.</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
 <ul>
 <li>Keep capital letters as capitals.</li>
-<li><strong>Break the code.</strong> You work for the Empire now. Write a function that takes a secret message and prints all 25 possible answers. How long does it take you to spot the right one?</li>
+<li>Encode the message "the plans are in the droid" with a shift of 5. Give the result and the key to a partner, and see whether they can decode it.</li>
 </ul>
+</section>
 <h2 id="is-it-safe">Is it safe?</h2>
 <p>There are only 25 useful keys, so an Imperial computer tries them all in an instant. That is called a <strong>brute-force attack</strong>. Modern encryption, such as the kind behind the lock in your browser’s address bar, works with keys so large that trying them all would take longer than the age of the universe. <strong>Cryptography</strong>, the study of secret codes, is an active research area. One current problem is designing codes that even quantum computers could not break.</p>
 <h2 id="exit-ticket">Exit ticket</h2>
@@ -153,12 +214,7 @@ encode("rebel", 5)     # should give wjgjq
 <pre class="py run" data-name="My hand-in" data-save="day-29"># Day 29: Secret messages with the Caesar cipher
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
-</section>
-<section class="quest">
-<h2 id="side-quest-star-wars">Side quest: Star Wars</h2>
-<p>Encode the message "the plans are in the droid" with a shift of 5. Give the result and the key to a partner, and see whether they can decode it.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

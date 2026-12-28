@@ -72,7 +72,6 @@
 <li><a href="#les-tests">Les tests</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-le-parc-jurassique">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -145,23 +144,81 @@ fenetre.mainloop()
 </div>
 <figure>
 <img src="../assets/img/converter-fr.png" alt="Une petite fenêtre avec un champ pour les milles, la réponse en kilomètres, un menu d'unités et un bouton Convertir" width="340">
-<figcaption>Un convertisseur terminé, avec le premier défi de la section Pour aller plus loin</figcaption>
+<figcaption>Un convertisseur terminé, avec le menu du défi</figcaption>
 </figure>
 
+<p class="small">L’échauffement est la première partie de ton programme, et la tâche du jour la continue : fais les deux. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Tout le monde à sa place</h3>
+<p>Place les composants de ton croquis avec <code>grid()</code>. Le bouton ne fait encore rien.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Pour chaque composant, écris sur ton croquis son numéro de rangée et son numéro de colonne, en commençant à 0. Lequel couvre plus d’une colonne?</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Pars de <code>demo_grille.py</code>. Garde le champ et l’étiquette de la réponse dans des variables : tu en auras besoin pour les lire et pour les modifier.</p>
+<pre class="py">champ = Entry(fenetre, width=10)
+champ.grid(row=0, column=___)
+reponse = Label(fenetre, text="0")
+reponse.grid(row=___, column=___)
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Un convertisseur qui répond</h3>
 <ol>
-<li>Place les composants de ton croquis avec <code>grid()</code>.</li>
 <li>Écris <code>convertir()</code> : lis le champ, calcule, et affiche la réponse avec 2 décimales.</li>
 <li>Si le champ est vide ou contient des lettres, affiche un message aimable dans la fenêtre, pas un plantage dans le panneau Run.</li>
 <li>La touche <strong>Entrée</strong> devrait fonctionner aussi bien que le bouton : <code>fenetre.bind("&lt;Return&gt;", lambda evenement: convertir())</code>.</li>
 </ol>
 <p><code>lambda</code> crée une petite fonction sans nom, en une ligne. <code>bind</code> (« lier ») envoie des renseignements sur l’événement à ta fonction, et cette lambda les accepte et n’en fait rien.</p>
-<p><strong>Pour aller plus loin</strong></p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Écris <code>convertir()</code> sans penser aux erreurs, et essaie-la avec 1 : tu devrais voir 1.61. Seulement après, occupe-toi du champ vide.</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Quelle ligne plante quand le champ contient « dix »? Avec quelle erreur? C’est le modèle du jour 36 : <code>try</code>, <code>except</code>, puis <code>else</code> quand tout va bien.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Voici la forme de la fonction.</p>
+<pre class="py">def convertir():
+    try:
+        milles = float(champ.get())
+    except ___:
+        reponse.config(text="Tape un nombre, s'il te plaît")
+    else:
+        reponse.config(text=f"{milles * ___:.2f}")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Un menu de conversions</h3>
+<p>Laisse la personne choisir la conversion, avec des boutons radio ou un <code>OptionMenu</code> : des milles aux kilomètres, des livres aux kilogrammes, des degrés Fahrenheit aux degrés Celsius. Mets les conversions dans un dictionnaire, pour qu’une nouvelle conversion demande une seule ligne.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Tu as déjà placé des fonctions dans un dictionnaire, au jour 33. Quelles sont les clés ici, et quelles sont les valeurs?</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Un <code>OptionMenu</code> a besoin d’une variable de Tkinter, une <code>StringVar</code>, qui retient le choix : <code>OptionMenu(fenetre, choix, *CONVERSIONS)</code>. Dans <code>convertir()</code>, <code>choix.get()</code> te donne la clé. Pour les degrés Celsius, enlève 32 d’abord, puis multiplie par 5 ÷ 9.</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
 <ul>
-<li>Laisse la personne choisir la conversion, avec des boutons radio ou un <code>OptionMenu</code> : des milles aux kilomètres, des livres aux kilogrammes, des degrés Fahrenheit aux degrés Celsius.</li>
 <li>Un deuxième bouton inverse le sens de la conversion.</li>
-<li>Mets les conversions dans un dictionnaire, pour qu’une nouvelle conversion demande une seule ligne.</li>
 <li>Accepte la virgule décimale. La méthode <code>texte.replace(",", ".")</code> renvoie une copie du texte où chaque virgule est remplacée par un point (<em>replace</em> veut dire « remplacer »). Appelle-la avant <code>float()</code>.</li>
+<li><strong>Des autobus scolaires.</strong> Ajoute un deuxième convertisseur sous le premier, dans les rangées suivantes de la grille. Il transforme la longueur d’un dinosaure en mètres en autobus scolaires, à environ 11 mètres par autobus.</li>
 </ul>
+</section>
 <h2 id="les-tests">Les tests</h2>
 <div class="scroll"><table>
 <thead>
@@ -221,12 +278,7 @@ fenetre.mainloop()
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-63"># Jour 63 : Disposer un convertisseur avec une grille
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-le-parc-jurassique">Quête secondaire : Le Parc jurassique</h2>
-<p>Ajoute un deuxième convertisseur sous le premier, dans les rangées suivantes de la grille. Il transforme la longueur d’un dinosaure en mètres en autobus scolaires, à environ 11 mètres par autobus.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

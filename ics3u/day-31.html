@@ -73,10 +73,8 @@
 <li><a href="#mise-en-train">Mise en train</a></li>
 <li><a href="#l-imbrication">L’imbrication</a></li>
 <li><a href="#exercices">Exercices</a></li>
-<li><a href="#projet-du-jour-un-encan-silencieux-au-magasin-de">Projet du jour</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-star-wars">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -137,6 +135,10 @@ Wedge : 91.3
 <p>Biggs n’a pas encore de pointage, alors <code>len()</code> donne 0 et le calcul de la moyenne diviserait par zéro. Si tu places le <code>append</code> avant la boucle, tu verras une ZeroDivisionError. Comment l’éviter?</p>
 </div>
 <h2 id="exercices">Exercices</h2>
+<p class="small">Commence par l’échauffement, ou passe directement à la tâche du jour si la leçon est claire pour toi. Tout le monde fait la tâche du jour. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Les missions</h3>
 <p>Utilise <code>missions</code>. Prédis d’abord, puis exécute.</p>
 <ol>
 <li>Affiche « Obi-Wan ».</li>
@@ -149,23 +151,77 @@ Wedge : 91.3
     "Hoth": {"equipage": ["Han", "Leia", "Chewbacca"], "jours": 14},
 }
 </pre>
-<div class="project">
-<h2 id="projet-du-jour-un-encan-silencieux-au-magasin-de">Projet du jour : un encan silencieux au magasin de ferraille</h2>
-<p>Un magasin de ferraille de Tatooine vend un hyperpropulseur usagé. Les personnes intéressées se passent un seul ordinateur et misent en secret, en crédits. Quand tout le monde a terminé, le programme annonce qui l’emporte.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Pour chaque question, avance une paire de crochets à la fois, et affiche ce que tu obtiens. Commence par <code>print(missions["Tatooine"])</code>.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>L’équipage est une liste, donc <code>.append()</code> fonctionne. Une nouvelle mission est une nouvelle clé, dont la valeur est un petit dictionnaire. Pour le total, parcours les missions avec un accumulateur.</p>
+<pre class="py">missions["Hoth"]["equipage"].append(___)
+missions["Endor"] = {"equipage": [___], "jours": ___}
+total = 0
+for planete in missions:
+    total += missions[planete][___]
+</pre>
+</details>
 </div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Un encan silencieux au magasin de ferraille</h3>
+<p>Un magasin de ferraille de Tatooine vend un hyperpropulseur usagé. Les personnes intéressées se passent un seul ordinateur et misent en secret, en crédits. Quand tout le monde a terminé, le programme annonce qui l’emporte.</p>
+<p><strong>Avant de coder,</strong> dessine l’organigramme avec une ou un camarade. Compare-le avec celui d’une autre équipe.</p>
 <ol>
 <li>Demande un nom et une mise, et enregistre-les dans un dictionnaire.</li>
 <li>Demande : « Quelqu’un d’autre veut miser? » Si oui, « efface l’écran » en affichant 40 lignes vides, pour que la personne suivante ne voie rien. Puis recommence.</li>
 <li>Quand plus personne ne veut miser, appelle <code>trouver_meilleure_mise(mises)</code>.</li>
 <li><code>trouver_meilleure_mise</code> parcourt le dictionnaire, puis affiche le nom de la personne qui a fait la mise la plus élevée et le montant.</li>
 </ol>
-<p><strong>Avant de coder,</strong> dessine l’organigramme avec une ou un camarade. Compare-le avec celui d’une autre équipe.</p>
-<p><strong>Pour aller plus loin</strong></p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Fais d’abord la dernière partie. Écris <code>trouver_meilleure_mise(mises)</code> et teste-la avec un dictionnaire que tu inventes, comme <code>{"Han": 150, "Jabba": 210}</code>. Ajoute les questions ensuite.</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p><code>trouver_meilleure_mise</code> suit le modèle « Trouver le maximum » du jour 20, mais elle retient deux choses : la mise la plus élevée, et le nom qui va avec. La boucle des questions est une boucle <code>while</code> avec un drapeau, comme au jour 22.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Voici la boucle des questions. Il reste à écrire la fonction.</p>
+<pre class="py">mises = {}
+encore = True
+while encore:
+    nom = input("Nom : ")
+    mises[___] = int(input("Mise en crédits : "))
+    encore = input("Quelqu'un d'autre veut miser? (oui/non) ") == ___
+    if encore:
+        print("\n" * 40)
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> L’enchère au second prix</h3>
+<p>Dans une <strong>enchère au second prix</strong> (<em>second-price auction</em>), la mise la plus élevée l’emporte, mais la personne paie le montant de la deuxième mise. Beaucoup d’enchères de publicité en ligne ont fonctionné ainsi. Ajoute cette option à ton encan.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Il te faut trois variables : le nom, la meilleure mise et la deuxième mise. Quand une mise bat le record, que devient l’ancien record?</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Il y a deux cas : la mise bat la première, ou bien elle bat seulement la deuxième. C’est le même raisonnement que pour le deuxième nain le plus âgé, au jour 20. Et s’il n’y a qu’une seule mise, combien la personne paie-t-elle?</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
 <ul>
 <li>Et s’il y a égalité? Choisis une règle juste, et programme-la.</li>
 <li>Refuse une mise de 0 ou moins.</li>
-<li>Dans une <strong>enchère au second prix</strong> (<em>second-price auction</em>), la mise la plus élevée l’emporte, mais la personne paie le montant de la deuxième mise. Beaucoup d’enchères de publicité en ligne ont fonctionné ainsi. Ajoute cette option.</li>
+<li><strong>Le vaisseau le plus rapide.</strong> Crée une liste de trois vaisseaux. Chacun est un dictionnaire avec un nom, un nombre de membres d’équipage et une vitesse maximale que tu inventes. Parcours la liste et affiche le nom du vaisseau le plus rapide.</li>
 </ul>
+</section>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
 <p><code>donnees = {"a": [10, 20, {"b": [30, 40]}]}</code>. Écris l’expression qui donne 40.</p>
 <details>
@@ -178,12 +234,7 @@ Wedge : 91.3
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-31"># Jour 31 : Les structures imbriquées et un encan silencieux
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-star-wars">Quête secondaire : Star Wars</h2>
-<p>Crée une liste de trois vaisseaux. Chacun est un dictionnaire avec un nom, un nombre de membres d’équipage et une vitesse maximale que tu inventes. Parcours la liste et affiche le nom du vaisseau le plus rapide.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

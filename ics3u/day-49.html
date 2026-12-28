@@ -77,7 +77,6 @@
 <li><a href="#exercices">Exercices</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-arcade-retro">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -166,9 +165,11 @@ ZED (3:07)
 </details>
 <p>Chaque <code>Course</code> est une ligne du tableau des meilleurs temps d’un jeu de course. <code>:02</code> affiche les secondes sur deux chiffres, pour que 7 secondes s’écrive <code>07</code>.</p>
 <h2 id="exercices">Exercices</h2>
-<p><strong>1. La carte de jetons.</strong> Les gens chargent des jetons sur une carte et les dépensent aux machines. Écris <code>CarteJetons</code>, avec un nom et un solde, et les méthodes <code>ajouter(jetons)</code> et <code>jouer(prix)</code>. Une partie qui coûte plus que le solde est refusée. Montre d’abord ton diagramme UML.</p>
-<p><strong>2. La boîte de collision.</strong> Dans un jeu, le rectangle invisible qui entoure un personnage et qui sert à détecter les collisions s’appelle une boîte de collision (<em>hitbox</em>). Écris <code>BoiteCollision(largeur, hauteur)</code> avec <code>aire()</code>, <code>perimetre()</code> et <code>est_carree()</code>, qui renvoient toutes une valeur.</p>
-<p><strong>3. Corrige-la.</strong> Cette classe contient trois erreurs.</p>
+<p class="small">Commence par l’échauffement, ou passe directement à la tâche du jour si la leçon est claire pour toi. Tout le monde fait la tâche du jour. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Une classe brisée</h3>
+<p>Cette classe contient trois erreurs. Corrige-les.</p>
 <pre class="py run" data-name="Une classe brisée">class Robot:
     def __init__(self, nom):
         nom = nom
@@ -184,7 +185,68 @@ bolt = Robot("Bolt")
 bolt.apprendre("sauter")
 bolt.montrer()
 </pre>
-<p><strong>4. L’animal virtuel.</strong> Dans les années 1990, des millions de personnes transportaient un animal virtuel sur un porte-clés. Crée un animal virtuel qui a de la faim, de la joie et de l’énergie, et les méthodes <code>nourrir()</code>, <code>jouer()</code> et <code>dormir()</code>. Chaque méthode modifie au moins deux attributs. Fais-le vivre dans une boucle jusqu’à ce qu’il ait trop faim.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Compare cette classe, ligne par ligne, avec la classe <code>Joueur</code> de la leçon. Exécute-la après chaque correction : le message d’erreur change.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Trois questions à te poser. Dans <code>__init__</code>, où le nom est-il gardé? Quel est le premier paramètre de chaque méthode? Et comment une méthode lit-elle un attribut de son objet?</p>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> La carte de jetons</h3>
+<p>Les gens chargent des jetons sur une carte et les dépensent aux machines. Écris <code>CarteJetons</code>, avec un nom et un solde, et les méthodes <code>ajouter(jetons)</code> et <code>jouer(prix)</code>. Une partie qui coûte plus que le solde est refusée. Montre d’abord ton diagramme UML.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Commence par le diagramme. Dans la phrase de l’énoncé, les noms de choses deviennent des attributs, et les actions deviennent des méthodes.</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p><code>CarteJetons</code> ressemble à <code>Joueur</code>. <code>ajouter()</code> ressemble à <code>ramasser_piece()</code>, avec un paramètre de plus. <code>jouer()</code> doit poser une question avant d’enlever des jetons.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Voici le squelette. Teste-le avec une carte de 50 jetons et une partie qui en coûte 80.</p>
+<pre class="py">class CarteJetons:
+    def __init__(self, nom, solde=0):
+        self.nom = nom
+        self.solde = ___
+
+    def ajouter(self, jetons):
+        self.solde += ___
+
+    def jouer(self, prix):
+        if prix &gt; ___:
+            print("Pas assez de jetons.")
+        else:
+            self.solde -= ___
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> L’animal virtuel</h3>
+<p>Dans les années 1990, des millions de personnes transportaient un animal virtuel sur un porte-clés. Crée un animal virtuel qui a de la faim, de la joie et de l’énergie, et les méthodes <code>nourrir()</code>, <code>jouer()</code> et <code>dormir()</code>. Chaque méthode modifie au moins deux attributs. Fais-le vivre dans une boucle jusqu’à ce qu’il ait trop faim.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Commence par une classe avec trois attributs et une seule méthode, <code>nourrir()</code>. Quand on nourrit l’animal, sa faim diminue. Quel autre attribut change, et dans quel sens?</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>La boucle est à l’extérieur de la classe : elle demande une action, puis appelle la bonne méthode. Pour que le jeu ait une fin, la faim doit augmenter un peu à chaque tour. À quelle valeur la boucle s’arrête-t-elle?</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
+<ul>
+<li><strong>La boîte de collision.</strong> Dans un jeu, le rectangle invisible qui entoure un personnage et qui sert à détecter les collisions s’appelle une boîte de collision (<em>hitbox</em>). Écris <code>BoiteCollision(largeur, hauteur)</code> avec <code>aire()</code>, <code>perimetre()</code> et <code>est_carree()</code>, qui renvoient toutes une valeur.</li>
+<li><strong>Le combat.</strong> Écris une classe <code>Combattant</code> avec un nom, 100 points de vie et une méthode <code>frapper(degats)</code> qui réduit les points de vie. Crée deux objets, et fais-les échanger des coups jusqu’à ce que l’un des deux arrive à 0.</li>
+</ul>
+</section>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>Que représente <code>self</code> dans <code>deux.encaisser_coup()</code>?</p>
 <details>
@@ -197,12 +259,7 @@ bolt.montrer()
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-49"># Jour 49 : Écrire tes propres classes
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-arcade-retro">Quête secondaire : Arcade rétro</h2>
-<p>Écris une classe <code>Combattant</code> avec un nom, 100 points de vie et une méthode <code>frapper(degats)</code> qui réduit les points de vie. Crée deux objets, et fais-les échanger des coups jusqu’à ce que l’un des deux arrive à 0.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

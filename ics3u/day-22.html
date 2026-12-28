@@ -80,7 +80,6 @@
 <li><a href="#exercices">Exercices</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-le-seigneur-des-anneaux">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -153,11 +152,73 @@ print("Tu montes le camp pour la nuit")
 print("Les portes s'ouvrent toutes grandes")
 </pre>
 <h2 id="exercices">Exercices</h2>
-<p><strong>1. Compte à rebours</strong> de 10 à 1 avec <code>while</code>, puis affiche « Bonne fête, Bilbon! »</p>
-<p><strong>2. Le compte de l’aubergiste.</strong> Continue à demander des prix jusqu’à ce que l’aubergiste tape 0. Affiche le nombre d’articles vendus, et le total en pièces d’argent.</p>
-<p><strong>3. Les portes de la Moria.</strong> Le mot de passe est « mellon ». Donne trois essais à la personne qui voyage. Affiche « Les portes s’ouvrent » ou « Quelque chose remue dans le lac ».</p>
-<p><strong>4. Double six.</strong> Au Poney Fringant, lance deux dés jusqu’à ce que les deux tombent sur 6. Affiche le nombre de lancers qu’il a fallu. Ensuite, répète toute l’expérience 1000 fois et affiche la moyenne. À quel nombre t’attends-tu?</p>
-<p><strong>5. Collatz.</strong> Commence avec n’importe quel entier positif. S’il est pair, divise-le par deux. S’il est impair, multiplie-le par 3 et ajoute 1. Répète jusqu’à ce que tu arrives à 1. Affiche chaque nombre et compte les étapes. Essaie 27. Personne n’a jamais prouvé qu’on arrive toujours à 1, pas même un magicien.</p>
+<p class="small">Commence par l’échauffement, ou passe directement à la tâche du jour si la leçon est claire pour toi. Tout le monde fait la tâche du jour. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Garde le pont</h3>
+<p>Redemande le mot de passe jusqu’à ce que la personne tape « ami ». Compte les essais, et affiche leur nombre à la fin.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Tu ne sais pas combien d’essais il faudra, alors c’est une boucle <code>while</code>. Pour chaque boucle, il te faut trois choses : une variable avant, une condition, et un changement à l’intérieur.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Demande une première fois avant la boucle, puis une fois de plus dans la boucle, comme dans la section « Valider les entrées ».</p>
+<pre class="py">mot = input("Mot de passe : ")
+essais = 1
+while mot != "___":
+    mot = input("Mot de passe : ")
+    essais += ___
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Les portes de la Moria</h3>
+<p>Le mot de passe est « mellon ». Donne trois essais à la personne qui voyage. Affiche « Les portes s’ouvrent » ou « Quelque chose remue dans le lac ».</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>La boucle peut s’arrêter pour deux raisons : la personne a trouvé le mot, ou elle a utilisé ses trois essais. Il te faut une variable pour chacune.</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Compte les essais avec un nombre, et sers-toi d’un drapeau pour savoir si les portes sont ouvertes : <code>ouvertes = False</code>. La boucle continue tant qu’il reste des essais <strong>et</strong> que les portes sont fermées.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Voici la boucle. Après elle, un <code>if</code> sur le drapeau choisit le bon message.</p>
+<pre class="py">essais = 0
+ouvertes = False
+while essais &lt; 3 and not ouvertes:
+    if input("Mot de passe : ") == "mellon":
+        ouvertes = ___
+    essais += 1
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Double six</h3>
+<p>Au Poney Fringant, lance deux dés jusqu’à ce que les deux tombent sur 6. Affiche le nombre de lancers qu’il a fallu. Ensuite, répète toute l’expérience 1000 fois et affiche la moyenne. À quel nombre t’attends-tu?</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Commence par une seule expérience : lance les deux dés, et recommence tant que leur total n’est pas 12. Compte chaque lancer, même le premier.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Pour l’expérience complète, place tout ce code dans une boucle <code>for</code> de 1000 tours. Qu’est-ce qui doit revenir à 1 à chaque tour, et qu’est-ce qui doit continuer de grandir?</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
+<ul>
+<li><strong>Compte à rebours</strong> de 10 à 1 avec <code>while</code>, puis affiche « Bonne fête, Bilbon! »</li>
+<li><strong>Le compte de l’aubergiste.</strong> Continue à demander des prix jusqu’à ce que l’aubergiste tape 0. Affiche le nombre d’articles vendus, et le total en pièces d’argent.</li>
+<li><strong>Collatz.</strong> Commence avec n’importe quel entier positif. S’il est pair, divise-le par deux. S’il est impair, multiplie-le par 3 et ajoute 1. Répète jusqu’à ce que tu arrives à 1. Affiche chaque nombre et compte les étapes. Essaie 27. Personne n’a jamais prouvé qu’on arrive toujours à 1, pas même un magicien.</li>
+</ul>
+</section>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>Réécris <code>for i in range(3): print(i)</code> sous la forme d’une boucle <code>while</code>. Quelle version est la meilleure ici, et pourquoi?</p>
 <details>
@@ -166,16 +227,11 @@ print("Les portes s'ouvrent toutes grandes")
 </details>
 <section class="handin" data-day="22" data-course="ics3u">
 <h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
-<p>Ton programme des portes de la Moria (exercice 3).</p>
+<p>Ton programme des portes de la Moria (la tâche du jour).</p>
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-22"># Jour 22 : Les boucles while et la validation des entrées
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-le-seigneur-des-anneaux">Quête secondaire : Le Seigneur des anneaux</h2>
-<p>Garde le pont. Redemande le mot de passe jusqu’à ce que la personne tape « ami ». Compte les essais, et affiche leur nombre à la fin.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

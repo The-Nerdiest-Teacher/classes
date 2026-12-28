@@ -73,7 +73,6 @@
 <li><a href="#exercices">Exercices</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-le-parc-jurassique">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -160,14 +159,81 @@ herbivores.to_csv("herbivores.csv", index=False)    # enregistre un nouveau fich
 </pre>
 <h2 id="exercices">Exercices</h2>
 <p>Utilise le fichier de ta classe.</p>
+<p class="small">Commence par l’échauffement, ou passe directement à la tâche du jour si la leçon est claire pour toi. Tout le monde fait la tâche du jour. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Les plus prudents</h3>
 <ol>
 <li>Qui resterait le plus loin du tyrannosaure, et à quelle distance?</li>
 <li>Quel est le séjour moyen des personnes qui resteraient à plus de 100 mètres? Et celui des autres?</li>
-<li>Combien de personnes ont choisi chaque genre d’animal? Compte avec un dictionnaire.</li>
-<li>Écris un nouveau fichier CSV qui contient seulement les personnes qui resteraient moins de 7 jours. Écris d’abord la ligne des noms de colonnes, puis une ligne par personne : <code>fichier.write(f"{ligne['nom']},{ligne['animal']},{ligne['distance']},{ligne['jours']}\n")</code>.</li>
-<li>Convertis les séjours en heures, et ajoute-les dans une nouvelle colonne.</li>
-<li><strong>Les données ouvertes.</strong> Les scientifiques du parc travaillent avec des données toute la journée. Lis de vraies données : trouve un fichier CSV sur l’environnement ou la santé dans le <a href="https://data.ontario.ca/fr/">Catalogue de données de l’Ontario</a> ou sur le site de données ouvertes de ta ville. Pose-lui une question intéressante.</li>
 </ol>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Pour la première question, c’est le modèle du maximum, mais tu gardes la ligne complète, pas seulement la distance. Tu pourras ainsi afficher le nom.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Toutes les valeurs d’un fichier CSV sont des chaînes, et <code>"50" &gt; "300"</code> est vrai pour deux chaînes! Convertis avant de comparer. Pour la deuxième question, sépare les séjours en deux listes.</p>
+<pre class="py">plus_loin = lignes[0]
+for ligne in lignes:
+    if int(ligne["distance"]) &gt; int(plus_loin[___]):
+        plus_loin = ___
+print(plus_loin["nom"], plus_loin["distance"])
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Compter et trier les fiches</h3>
+<ol>
+<li>Combien de personnes ont choisi chaque genre d’animal? Compte avec un dictionnaire.</li>
+<li>Écris un nouveau fichier CSV qui contient seulement les personnes qui resteraient moins de 7 jours. Écris d’abord la ligne des noms de colonnes, puis une ligne par personne.</li>
+</ol>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Pour la première question, chaque genre d’animal est une clé, et sa valeur est un compte. C’est le compteur de lettres du jour 30, avec des animaux.</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Pour la deuxième, ouvre le nouveau fichier une seule fois, avant la boucle. Écris la ligne des noms de colonnes, puis parcours les lignes et écris seulement celles qui répondent à la condition.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Voici les deux boucles. Dans une chaîne f entre guillemets doubles, les clés s’écrivent avec des guillemets simples.</p>
+<pre class="py">animaux = {}
+for ligne in lignes:
+    animaux[ligne["animal"]] = animaux.get(ligne["animal"], ___) + 1
+
+with open("courts_sejours.csv", "w", encoding="utf-8") as fichier:
+    fichier.write("nom,animal,distance,jours\n")
+    for ligne in lignes:
+        if float(ligne[___]) &lt; 7:
+            fichier.write(f"{ligne['nom']},{ligne['animal']},{ligne['distance']},{ligne['jours']}\n")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> De vraies données</h3>
+<p>Les scientifiques du parc travaillent avec des données toute la journée. Trouve un fichier CSV sur l’environnement ou la santé dans le <a href="https://data.ontario.ca/fr/">Catalogue de données de l’Ontario</a> ou sur le site de données ouvertes de ta ville. Pose-lui une question intéressante.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Choisis un petit fichier, et commence par <code>print(lignes[0])</code> : tu verras les noms des colonnes. Un nom de colonne doit être écrit exactement comme dans le fichier.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Les vraies données ont des trous et des valeurs étranges. Si une conversion plante, affiche la valeur fautive. La section « Si le fichier de ta classe cause une erreur » règle les problèmes les plus fréquents.</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
+<ul>
+<li>Convertis les séjours en heures, et ajoute-les dans une nouvelle colonne.</li>
+<li><strong>Cinq dinosaures.</strong> Crée un fichier CSV de cinq dinosaures, avec un nom, une longueur en mètres et un indice de danger sur 10. Utilise pandas pour trouver le plus dangereux, et le danger moyen.</li>
+</ul>
+</section>
 <div class="note">
 <p><strong>Des gens dont c’est le métier</strong></p>
 <p>Une ou un <strong>analyste de données</strong> nettoie des tableaux et répond aux questions d’une organisation. Une ou un <strong>scientifique des données</strong> construit des modèles qui prédisent, comme les modèles du climat qui annoncent les inondations. Une ou un <strong>journaliste de données</strong> trouve des histoires dans les données publiques. Compare deux de ces métiers : à quoi ressemble une journée de travail, et lequel choisirais-tu?</p>
@@ -180,16 +246,11 @@ herbivores.to_csv("herbivores.csv", index=False)    # enregistre un nouveau fich
 </details>
 <section class="handin" data-day="61" data-course="ics3u">
 <h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
-<p>Tes réponses aux exercices 1 à 4, dans un seul fichier Python.</p>
+<p>Tes réponses aux deux questions de la tâche du jour, dans un seul fichier Python.</p>
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-61"># Jour 61 : Des tableaux de données : CSV et pandas
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-le-parc-jurassique">Quête secondaire : Le Parc jurassique</h2>
-<p>Crée un fichier CSV de cinq dinosaures, avec un nom, une longueur en mètres et un indice de danger sur 10. Utilise pandas pour trouver le plus dangereux, et le danger moyen.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

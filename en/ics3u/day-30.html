@@ -77,7 +77,6 @@
 <li><a href="#practice">Practice</a></li>
 <li><a href="#exit-ticket">Exit ticket</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#side-quest-star-wars">Side quest</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
 </ol>
@@ -174,14 +173,72 @@ Wedge joins Red Squadron
 </tbody>
 </table></div>
 <h2 id="practice">Practice</h2>
-<p><strong>1. Ranks.</strong> Start with <code>scores = {"Luke": 81, "Wedge": 78, "Leia": 99, "Biggs": 64}</code>. Make a <strong>new</strong> dictionary with the same names and the rank "Commander" (80 and up), "Captain" (70 to 79) or "Lieutenant" (60 to 69).</p>
-<p><strong>2. Translator droid.</strong> C-3PO translates for a living. Build a small translator: a dictionary with ten English words and their translations in a language you know or are learning. Ask for words until the user types "quit". If the word is missing, offer to add it.</p>
-<p><strong>3. Letter counter.</strong> Ask for an intercepted message. Count how many times each letter appears. In a long English message the most common letter is usually <code>e</code>. How could that help you break yesterday’s cipher?</p>
+<p class="small">Start with the warm-up task, or go straight to the regular task if the lesson is clear to you. Everybody does the regular task. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> Which droid are you looking for?</h3>
+<p>Make a dictionary of droids and their jobs, such as R2-D2 for astromech and C-3PO for protocol. Ask for a droid’s name and print its job. If the name is missing, print "These are not the droids you are looking for."</p>
+<div class="hints">
 <details>
-<summary>Hint</summary>
-<p>For each letter, if it is already a key, add 1 to its value. If not, set it to 1. Or in one line: <code>counts[letter] = counts.get(letter, 0) + 1</code>.</p>
+<summary>Hint 1 of 2</summary>
+<p>In your dictionary, which part is the key, and which part is the value? It is always the key that you look up.</p>
 </details>
-<p><strong>4. Best pilot.</strong> Print the name of the pilot with the highest score, without <code>max()</code>. It is the Day 20 pattern again.</p>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>Check with <code>in</code> before you look it up, as in the section "Look things up by name". Otherwise, a missing name causes a KeyError.</p>
+<pre class="py">jobs = {"R2-D2": "astromech", "C-3PO": "protocol"}
+name = input("Which droid? ")
+if name in ___:
+    print(jobs[___])
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> Translator droid</h3>
+<p>C-3PO translates for a living. Build a small translator: a dictionary with ten English words and their translations in a language you know or are learning. Ask for words until the user types "quit". If the word is missing, offer to add it.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>Start with a single translation, with no loop: ask for a word, and print its value in the dictionary. When that works, add the loop.</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p>For the loop, remember Day 22: you ask once before the <code>while</code>, and once more at the end of the loop. To add a missing word, you write the same thing as to change an entry.</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Here is the shape of the program.</p>
+<pre class="py">word = input("Word: ")
+while word != "quit":
+    if word in french:
+        print(___)
+    else:
+        french[word] = input("I don't know that one. What is it? ")
+    word = ___
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> Letter counter</h3>
+<p>Ask for an intercepted message. Count how many times each letter appears. In a long English message the most common letter is usually <code>e</code>. How could that help you break yesterday’s cipher?</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>Start with an empty dictionary. For each letter of the message, if it is already a key, add 1 to its value. If not, set it to 1.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p><code>.get()</code> can do it in a single line, if you give it the right default value: <code>counts[letter] = counts.get(letter, ___) + 1</code>.</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
+<ul>
+<li><strong>Ranks.</strong> Start with <code>scores = {"Luke": 81, "Wedge": 78, "Leia": 99, "Biggs": 64}</code>. Make a <strong>new</strong> dictionary with the same names and the rank "Commander" (80 and up), "Captain" (70 to 79) or "Lieutenant" (60 to 69).</li>
+<li><strong>Best pilot.</strong> Print the name of the pilot with the highest score, without <code>max()</code>. It is the Day 20 pattern again.</li>
+</ul>
+</section>
 <h2 id="exit-ticket">Exit ticket</h2>
 <p>Think of a starship. Name one thing on board that fits a list, and one that fits a dictionary. What are the keys?</p>
 <details>
@@ -190,16 +247,11 @@ Wedge joins Red Squadron
 </details>
 <section class="handin" data-day="30" data-course="ics3u">
 <h2 id="hand-in-today">Hand in today</h2>
-<p>Your translator droid (practice 2), or the last practice program you finished.</p>
+<p>Your translator droid (the regular task).</p>
 <pre class="py run" data-name="My hand-in" data-save="day-30"># Day 30: Dictionaries
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
-</section>
-<section class="quest">
-<h2 id="side-quest-star-wars">Side quest: Star Wars</h2>
-<p>Make a dictionary of droids and their jobs, such as R2-D2 for astromech and C-3PO for protocol. Ask for a droid’s name and print its job. If the name is missing, print "These are not the droids you are looking for."</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

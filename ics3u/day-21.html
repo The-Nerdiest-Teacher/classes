@@ -77,10 +77,8 @@
 <li><a href="#range">range()</a></li>
 <li><a href="#des-boucles-dans-des-boucles">Des boucles dans des boucles</a></li>
 <li><a href="#exercices">Exercices</a></li>
-<li><a href="#projet-du-jour-un-generateur-de-mots-de-passe-po">Projet du jour</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-le-seigneur-des-anneaux">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -144,25 +142,36 @@ print(total)
 <p>Combien de fois la ligne intérieure s’exécute-t-elle? 3 × 5 = 15.</p>
 <p>Dans <code>{rangee * colonne:4}</code>, le <code>:4</code> veut dire « donne à cette valeur une largeur d’au moins 4 caractères ». C’est ce qui aligne les colonnes.</p>
 <h2 id="exercices">Exercices</h2>
-<p><strong>1.</strong> Bilbon numérote ses invitations avec des nombres pairs seulement. Affiche les nombres pairs de 2 à 100, et leur total.</p>
-<p><strong>2. FizzBuzz, à la mode de la Terre du Milieu.</strong> FizzBuzz est une question célèbre des entrevues d’embauche. Affiche les nombres de 1 à 100. Pour les multiples de 3, affiche plutôt « Elfe ». Pour les multiples de 5, affiche « Nain ». Pour les multiples des deux, affiche « ElfeNain ». Quel cas faut-il vérifier en premier?</p>
-<p><strong>3. La Montagne Solitaire.</strong> Demande une hauteur, et affiche un versant de la montagne en étoiles.</p>
-<pre class="out">*
-**
-***
-****
-</pre>
-<p><strong>4.</strong> Les nains disent que les nombres premiers portent chance. Demande un nombre et affiche s’il est <strong>premier</strong>. Un nombre premier n’a aucun diviseur, sauf 1 et lui-même.</p>
+<p class="small">Commence par l’échauffement, ou passe directement à la tâche du jour si la leçon est claire pour toi. Tout le monde fait la tâche du jour. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Des feux d’alarme et des elfes</h3>
+<p><strong>D’abord, les feux du Gondor.</strong> Sers-toi de <code>range()</code> pour afficher « Le feu 1 est allumé! » jusqu’à 7, puis « Le Rohan répondra. »</p>
+<p><strong>Ensuite, FizzBuzz, à la mode de la Terre du Milieu.</strong> FizzBuzz est une question célèbre des entrevues d’embauche. Affiche les nombres de 1 à 100. Pour les multiples de 3, affiche plutôt « Elfe ». Pour les multiples de 5, affiche « Nain ». Pour les multiples des deux, affiche « ElfeNain ». Quel cas faut-il vérifier en premier?</p>
+<div class="hints">
 <details>
-<summary>Indice</summary>
-<p>Essaie de diviser par chaque nombre, de 2 jusqu’au nombre moins 1. Compte combien de divisions tombent juste. Si le compte est 0, le nombre est premier.</p>
+<summary>Indice 1 sur 3</summary>
+<p><code>range()</code> s’arrête avant la valeur de fin. Pour aller jusqu’à 7, quelle fin faut-il écrire? Et pour aller jusqu’à 100?</p>
 </details>
-<div class="project">
-<h2 id="projet-du-jour-un-generateur-de-mots-de-passe-po">Projet du jour : un générateur de mots de passe pour les portes de la Moria</h2>
-<p>L’ancien mot de passe des portes de la Moria était beaucoup trop facile à deviner. Fais mieux. Demande combien de lettres, de chiffres et de symboles on veut. Construis ensuite un mot de passe au hasard avec ces caractères.</p>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Un multiple de 3 donne un reste de 0 quand on le divise par 3. Que devrait afficher 15? Si tu vérifies 3 en premier, qu’affiche-t-il?</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Python prend le premier chemin vrai, alors le cas le plus précis va en haut.</p>
+<pre class="py">for nombre in range(1, 101):
+    if nombre % 3 == 0 and nombre % 5 == 0:
+        print("ElfeNain")
+    elif ___:
+        print("Elfe")
+</pre>
+</details>
 </div>
-<p><strong>Version 1 :</strong> choisis d’abord les lettres, puis les chiffres, puis les symboles. Tu obtiens quelque chose comme <code>kTqP83!&amp;</code>.</p>
-<p><strong>Version 2 :</strong> mélange l’ordre, pour obtenir quelque chose comme <code>8k&amp;TP!3q</code>. Place les caractères dans une liste, puis utilise <code>random.shuffle(ma_liste)</code>. (<em>Shuffle</em> veut dire « mélanger ».)</p>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Un mot de passe pour les portes de la Moria</h3>
+<p>L’ancien mot de passe des portes de la Moria était beaucoup trop facile à deviner. Fais mieux. Demande combien de lettres, de chiffres et de symboles on veut. Construis ensuite un mot de passe au hasard avec ces caractères. Tu obtiens quelque chose comme <code>kTqP83!&amp;</code> : d’abord les lettres, puis les chiffres, puis les symboles.</p>
 <pre class="py run" data-name="Générateur de mots de passe">import random
 LETTRES = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 CHIFFRES = "0123456789"
@@ -174,6 +183,46 @@ nombre_lettres = int(input("Combien de lettres? "))
 <p><strong>Bon à savoir</strong></p>
 <p>La documentation du jour 18 disait de ne pas utiliser <code>random</code> pour la vraie sécurité. Dans un vrai programme de mots de passe, utilise <code>secrets.choice()</code>, qui fonctionne de la même façon.</p>
 </div>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Commence plus petit : affiche une seule lettre au hasard. Ensuite, répète cette action autant de fois que la personne l’a demandé.</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Une chaîne peut servir d’accumulateur. Commence avec <code>mot_de_passe = ""</code>, et colle un caractère à la fin à chaque tour, avec <code>+=</code>. Quelle fonction du jour 19 choisit un élément au hasard?</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Voici les lettres. Les chiffres et les symboles se font de la même façon, avec deux autres questions et deux autres boucles.</p>
+<pre class="py">mot_de_passe = ""
+for i in range(nombre_lettres):
+    mot_de_passe += random.choice(___)
+print(mot_de_passe)
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Un mot de passe mélangé</h3>
+<p>Mélange l’ordre, pour obtenir quelque chose comme <code>8k&amp;TP!3q</code>. Place les caractères dans une liste, puis utilise <code>random.shuffle(ma_liste)</code>. (<em>Shuffle</em> veut dire « mélanger ».)</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Remplace la chaîne par une liste vide, et <code>+=</code> par <code>.append()</code>. Après <code>random.shuffle()</code>, la liste elle-même a changé d’ordre.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Il reste à recoller les caractères. C’est encore un accumulateur : commence avec une chaîne vide et parcours la liste mélangée.</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
+<ul>
+<li><strong>Les nombres premiers.</strong> Les nains disent que les nombres premiers portent chance. Demande un nombre et affiche s’il est <strong>premier</strong>, c’est-à-dire s’il n’a aucun diviseur, sauf 1 et lui-même. Essaie de diviser par chaque nombre, de 2 jusqu’au nombre moins 1, et compte combien de divisions tombent juste.</li>
+<li><strong>La Montagne Solitaire.</strong> Demande une hauteur, et affiche un versant de la montagne en étoiles : une étoile sur la première rangée, deux sur la deuxième, et ainsi de suite.</li>
+<li>Bilbon numérote ses invitations avec des nombres pairs seulement. Affiche les nombres pairs de 2 à 100, et leur total.</li>
+</ul>
+</section>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>Qu’affiche <code>for i in range(2, 10, 3): print(i)</code>?</p>
 <details>
@@ -186,12 +235,7 @@ nombre_lettres = int(input("Combien de lettres? "))
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-21"># Jour 21 : range, les boucles imbriquées et un générateur de mots de passe
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-le-seigneur-des-anneaux">Quête secondaire : Le Seigneur des anneaux</h2>
-<p>Allume les sept feux d’alarme du Gondor. Sers-toi de <code>range()</code> pour afficher « Le feu 1 est allumé! » jusqu’à 7, puis « Le Rohan répondra. » Pour aller plus loin, affiche une montagne de caractères <code>^</code> avec une boucle imbriquée : un sur la première rangée, deux sur la deuxième, jusqu’à cinq.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

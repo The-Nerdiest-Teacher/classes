@@ -80,7 +80,6 @@
 <li><a href="#projet-du-jour-troll-magicien-hobbit">Projet du jour</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-le-seigneur-des-anneaux">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -207,7 +206,27 @@ print(random.choice(noms), "monte la première garde")
 <h2 id="projet-du-jour-troll-magicien-hobbit">Projet du jour : troll, magicien, hobbit</h2>
 <p>Joue contre l’ordinateur à la version de roche, papier, ciseaux de la Comté. Le magicien change le troll en pierre, le hobbit joue un tour au magicien, et le troll attrape le hobbit. La joueuse ou le joueur tape 0 pour troll, 1 pour magicien ou 2 pour hobbit.</p>
 </div>
-<p>Les étapes :</p>
+<p class="small">Commence par l’échauffement, ou passe directement à la tâche du jour si la leçon est claire pour toi. Tout le monde fait la tâche du jour. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> La Communauté de l’Anneau</h3>
+<p>Crée une liste des neuf membres de la Communauté : Frodon, Sam, Merry, Pippin, Gandalf, Aragorn, Legolas, Gimli et Boromir. Affiche le premier et le dernier. Retire Gandalf, puis ajoute « Gandalf le Blanc » à la fin.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Une liste s’écrit entre crochets, avec des virgules entre les éléments. Chaque nom est une chaîne, donc entre guillemets. Quel est l’indice du premier élément? Et celui du dernier?</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Le tableau de la section « Modifier une liste » contient les deux lignes qu’il te faut : une qui retire selon la valeur, et une qui ajoute à la fin.</p>
+<pre class="py">membres.___("Gandalf")
+membres.___("Gandalf le Blanc")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Une partie contre l’ordinateur</h3>
 <ol>
 <li>Crée une liste : <code>coups = ["troll", "magicien", "hobbit"]</code>.</li>
 <li>Demande le nombre de la joueuse ou du joueur, et affiche le mot qui se trouve à cet indice de la liste.</li>
@@ -218,7 +237,47 @@ print(random.choice(noms), "monte la première garde")
 <pre class="py run" data-name="Troll, magicien, hobbit">import random
 coups = ["troll", "magicien", "hobbit"]
 </pre>
-<p><strong>Pour aller plus loin :</strong> fais un dessin en caractères (art ASCII) pour chaque coup, rangé dans une deuxième liste, dans le même ordre. Ou encore, trouve la régularité qui permet de décider qui gagne avec un seul <code>%</code>, plutôt qu’avec une longue suite de <code>or</code>.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Fais une étape à la fois, et exécute après chacune. Pour l’étape 2, le nombre que la personne tape est déjà l’indice du mot dans la liste. Il doit seulement devenir un entier.</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Pour l’étape 3, <code>random.randint(0, 2)</code> donne le coup de l’ordinateur. Pour l’étape 4, reprends les trois façons de gagner du jour 16, écrites avec les nombres 0, 1 et 2.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Vérifie le nombre avant de t’en servir comme indice. Voici la forme du programme.</p>
+<pre class="py">joueur = int(input("0 pour troll, 1 pour magicien, 2 pour hobbit : "))
+if joueur &lt; 0 or joueur &gt; 2:
+    print("Ce n'est pas un coup.")
+else:
+    ordi = random.randint(0, 2)
+    print(f"Tu as choisi {coups[___]}. L'ordinateur a choisi {coups[___]}.")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Le truc du modulo</h3>
+<p>Trouve la régularité qui permet de décider qui gagne avec un seul <code>%</code>, plutôt qu’avec une longue suite de <code>or</code>.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Fais un tableau des neuf parties possibles. Pour chacune, écris le nombre de la personne moins le nombre de l’ordinateur. Que remarques-tu quand elle gagne?</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Quand elle gagne, la différence est 1 ou -2. Calcule <code>1 % 3</code> et <code>-2 % 3</code>. Une seule comparaison suffit maintenant : <code>(joueur - ordi) % 3 == ___</code>.</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
+<ul>
+<li>Fais un dessin en caractères (art ASCII) pour chaque coup, rangé dans une deuxième liste, dans le même ordre.</li>
+<li>Choisis au hasard un membre de la Communauté pour porter les sacs.</li>
+</ul>
+</section>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
 <p><code>repas = ["déjeuner", "deuxième déjeuner", "collation de onze heures", "dîner", "thé"]</code>. Que valent <code>repas[2]</code>, <code>repas[-2]</code>, <code>len(repas)</code> et <code>repas[5]</code>?</p>
 <details>
@@ -231,12 +290,7 @@ coups = ["troll", "magicien", "hobbit"]
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-19"># Jour 19 : Les listes
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-le-seigneur-des-anneaux">Quête secondaire : Le Seigneur des anneaux</h2>
-<p>Crée une liste des neuf membres de la Communauté : Frodon, Sam, Merry, Pippin, Gandalf, Aragorn, Legolas, Gimli et Boromir. Affiche le premier et le dernier. Retire Gandalf, puis ajoute « Gandalf le Blanc » à la fin. Choisis un membre au hasard pour porter les sacs.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

@@ -77,7 +77,6 @@
 <li><a href="#projet-du-jour-un-ecran-de-pixels">Projet du jour</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-arcade-retro">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -172,12 +171,11 @@ turtle.Screen().exitonclick()
 <h2 id="projet-du-jour-un-ecran-de-pixels">Projet du jour : un écran de pixels</h2>
 <p>L’écran d’une vieille borne d’arcade était une grille de points de couleur, appelés <strong>pixels</strong>. Le tien aura 10 rangées de 10 points, chacun de 20 de diamètre, espacés de 50 unités, dans les couleurs de ta propre palette.</p>
 </div>
-<ol>
-<li>Choisis une palette d’au moins huit couleurs, sous la forme d’une liste de tuples RVB. Les vieilles machines ne pouvaient montrer que quelques couleurs à la fois, alors choisis les tiennes avec soin. Cherche « sélecteur de couleurs » dans ton navigateur : cet outil donne les trois nombres de n’importe quelle couleur.</li>
-<li>Calcule où doit se trouver le point du coin inférieur gauche pour que la grille soit centrée.</li>
-<li>Utilise une boucle dans une boucle : une pour les rangées, une pour les points d’une rangée.</li>
-<li>Cache la tortue et lève le crayon, pour qu’on ne voie que les points.</li>
-</ol>
+<p class="small">L’échauffement est la première partie de ton programme, et la tâche du jour la continue : fais les deux. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Une rangée de points</h3>
+<p>Commence avec ce programme. La tortue est cachée et le crayon est levé, pour qu’on ne voie que les points. Affiche une seule rangée de 10 points, chacun d’une couleur choisie au hasard dans la palette.</p>
 <pre class="py ide" data-name="pixels.py">import random
 import turtle
 
@@ -195,18 +193,73 @@ crayon.speed("fastest")
 
 turtle.Screen().exitonclick()
 </pre>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Un seul point, c’est <code>crayon.goto(x, y)</code>, puis <code>crayon.dot(TAILLE, couleur)</code>. Dans une rangée, qu’est-ce qui change d’un point à l’autre : x, y, ou les deux?</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Le numéro du point te donne sa distance depuis le début de la rangée.</p>
+<pre class="py">for colonne in range(10):
+    crayon.goto(___ * ESPACE, 0)
+    crayon.dot(TAILLE, random.choice(___))
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> L’écran au complet</h3>
+<ol>
+<li>Choisis une palette d’au moins huit couleurs, sous la forme d’une liste de tuples RVB. Les vieilles machines ne pouvaient montrer que quelques couleurs à la fois, alors choisis les tiennes avec soin. Cherche « sélecteur de couleurs » dans ton navigateur : cet outil donne les trois nombres de n’importe quelle couleur.</li>
+<li>Calcule où doit se trouver le point du coin inférieur gauche pour que la grille soit centrée. Attention : 10 points ont seulement 9 espaces entre eux.</li>
+<li>Utilise une boucle dans une boucle : une pour les rangées, une pour les points d’une rangée.</li>
+</ol>
 <figure>
 <img src="../assets/img/dots.png" alt="Une grille de 10 sur 10 points de couleur" width="380">
 <figcaption>Un écran possible</figcaption>
 </figure>
-
-<p><strong>Pour aller plus loin</strong></p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Trouve le coin sur papier. La grille mesure 9 × 50 de large. Si elle est centrée sur 0, où commence-t-elle?</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Ta rangée de l’échauffement devient la boucle intérieure. La boucle extérieure fait monter le y, de la même façon que la boucle intérieure fait avancer le x.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Voici la forme des deux boucles.</p>
+<pre class="py">depart = ___
+for rangee in range(10):
+    for colonne in range(10):
+        crayon.goto(depart + colonne * ESPACE, depart + ___ * ESPACE)
+        crayon.dot(TAILLE, random.choice(PALETTE))
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Pas deux voisins pareils</h3>
+<p>Deux voisins d’une même rangée ne peuvent pas avoir la même couleur.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Pour choisir une couleur différente, tu dois te souvenir de la précédente. Quelle variable te faut-il, et quand la remettre à zéro?</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Tu ne sais pas combien de fois il faudra choisir de nouveau, alors c’est une boucle <code>while</code>. Que vaut la « couleur précédente » au début d’une rangée?</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
 <ul>
-<li>Deux voisins d’une même rangée ne peuvent pas avoir la même couleur.</li>
 <li>Fais grossir les points vers le centre.</li>
 <li><strong>Le champ d’étoiles.</strong> Tout jeu de tir dans l’espace a besoin d’un décor. Dans un nouveau fichier, assombris l’écran avec <code>bgcolor()</code>, puis dessine 80 étoiles de taille aléatoire à des positions aléatoires.</li>
-<li>Dessine un <strong>lutin</strong> (<em>sprite</em>), une petite image pour un jeu. Planifie une créature de ton invention sur du papier quadrillé, sous la forme de rangées de 0 et de 1. Stocke chaque rangée dans une liste, et dessine un point seulement là où il y a un 1.</li>
+<li>Dessine un <strong>lutin</strong> (<em>sprite</em>), une petite image pour un jeu : une créature de ton invention, ou un cœur pour l’affichage des vies. Planifie-le sur du papier quadrillé, sous la forme de rangées de 0 et de 1. Stocke chaque rangée dans une liste, et dessine un point seulement là où il y a un 1.</li>
 </ul>
+</section>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>Nomme une chose que tu stockerais dans un tuple et une chose que tu stockerais dans une liste. Pourquoi?</p>
 <details>
@@ -219,12 +272,7 @@ turtle.Screen().exitonclick()
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-48"># Jour 48 : De l&#x27;art d&#x27;arcade : les couleurs et les coordonnées
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-arcade-retro">Quête secondaire : Arcade rétro</h2>
-<p>Dessine un cœur fait de points, pour l’affichage des vies d’un jeu. Planifie-le sur du papier quadrillé sous la forme de rangées de 0 et de 1, stocke chaque rangée dans une liste, et parcours les rangées.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

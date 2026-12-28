@@ -76,9 +76,8 @@
 <li><a href="#probleme-5-le-pointage">Problème 5 : le pointage</a></li>
 <li><a href="#probleme-6-les-murs">Problème 6 : les murs</a></li>
 <li><a href="#probleme-7-la-queue">Problème 7 : la queue</a></li>
-<li><a href="#pas-fini-fini-tot">Pas fini? Fini tôt?</a></li>
+<li><a href="#a-toi-de-construire">À toi de construire</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-arcade-retro">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -195,8 +194,51 @@ class TableauPointage(Turtle):
 <figcaption>Le jeu terminé</figcaption>
 </figure>
 
-<h2 id="pas-fini-fini-tot">Pas fini? Fini tôt?</h2>
+<h2 id="a-toi-de-construire">À toi de construire</h2>
 <p>Pixel Python n’est pas noté. Remets ce qui fonctionne aujourd’hui, et termine les sept parties dans tes temps libres si tu le peux : tu auras besoin de ses idées pour le jeu de raquettes et pour le <a href="assignment-6.html">travail 6</a>.</p>
+<p class="small">L’échauffement est la première partie de ton programme, et la tâche du jour la continue : fais les deux. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Un python qui grandit</h3>
+<p>Résous le problème 4 : ajoute un jeton à <code>main.py</code>, écris <code>allonger()</code> dans <code>Serpent</code>, et fais grandir le python chaque fois qu’il mange. Garde la ligne <code>tableau.augmenter()</code> pour la tâche du jour.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Il faut d’abord importer <code>Jeton</code> et en construire un avant la boucle. Où le <code>if</code> va-t-il : avant ou après <code>serpent.avancer()</code>?</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p><code>ajouter_segment()</code> sait déjà créer un segment à une position. Quelle est la position du dernier segment? L’indice -1 donne le dernier élément d’une liste.</p>
+<pre class="py">    def allonger(self):
+        self.ajouter_segment(self.segments[___].position())
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Le pointage, les murs et la queue</h3>
+<p>Résous les problèmes 5, 6 et 7, dans cet ordre. Exécute le jeu après chacun.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>La classe <code>TableauPointage</code> est donnée au complet. Il te reste à la ranger dans son fichier, à l’importer, à construire un objet et à appeler <code>augmenter()</code>.</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Pour les murs, dis d’abord les quatre cas avec tes mots : trop à droite, trop à gauche, trop haut, trop bas. Deux choses doivent se produire quand la partie se termine : la boucle s’arrête, et le message s’affiche.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Avec <code>abs()</code>, un seul test s’occupe de la droite et de la gauche, parce que la valeur absolue de -295 est 295. La boucle du problème 7 va dans la boucle de jeu, à la suite du test des murs.</p>
+<pre class="py">    if abs(serpent.tete.xcor()) &gt; ___ or abs(___) &gt; 290:
+        en_jeu = False
+        tableau.fin_de_partie()
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Ton propre jeu</h3>
 <p>Quand les sept parties fonctionnent, personnalise ton jeu. Choisis un changement dans cette liste, ou inventes-en un.</p>
 <div class="scroll"><table>
 <thead>
@@ -232,6 +274,21 @@ class TableauPointage(Turtle):
 </tr>
 </tbody>
 </table></div>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Avant de coder, écris une phrase qui commence par « Quand... ». Par exemple : « Quand le python mange, la pause raccourcit. » Cette phrase te dit où va le nouveau code.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Change une seule chose à la fois, et garde une copie du jeu qui fonctionne. Pour une nouvelle sorte de jeton, relis la section « L’héritage » : la sous-classe change seulement ce qui est différent.</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
+<ul>
+<li><strong>Le jeton de rubis.</strong> Fais-en une sous-classe de <code>Jeton</code> qui a une couleur différente et qui vaut 5 points.</li>
+</ul>
+</section>
 <details>
 <summary>Pourquoi Jeton hérite-t-il de Turtle, alors que Serpent n’en hérite pas?</summary>
 <p>Un jeton est une tortue qui a une apparence différente. Un serpent a plusieurs tortues, alors il les garde dans une liste. Pour décider, demande-toi « est un » ou « a un ».</p>
@@ -242,12 +299,7 @@ class TableauPointage(Turtle):
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-53"># Jour 53 : Un jeu de serpent, partie 2 : l&#x27;héritage, la nourriture et les collisions
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-arcade-retro">Quête secondaire : Arcade rétro</h2>
-<p>Ajoute un jeton de rubis. Fais-en une sous-classe de <code>Jeton</code> qui a une couleur différente et qui vaut 5 points.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

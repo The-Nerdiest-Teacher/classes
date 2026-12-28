@@ -74,7 +74,6 @@
 <li><a href="#exercices">Exercices</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-le-parc-jurassique">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -191,10 +190,69 @@ print(charger_visites())
 <p><code>FileNotFoundError</code> veut dire « erreur : fichier introuvable ». Le deuxième <code>except</code> sert quand le fichier existe, mais ne contient pas un nombre.</p>
 <h2 id="exercices">Exercices</h2>
 <p>Fais ces exercices dans PyCharm, pour voir les fichiers. (Sur cette page, les fichiers disparaissent après chaque exécution.)</p>
-<p><strong>1. Le journal de bord.</strong> Demande l’heure et ce qui s’est passé dans le parc, et ajoute une ligne à <code>journal.txt</code>. Exécute le programme trois fois, puis regarde le fichier.</p>
-<p><strong>2. Le meilleur pointage.</strong> Donne à Pixel Python ou à ton jeu d’arcade un meilleur pointage qui survit. Suis le modèle de <code>charger_visites()</code>. Écris dans le fichier seulement si le meilleur pointage a été battu.</p>
-<p><strong>3. Le compteur de lignes.</strong> Demande le nom d’un fichier, et affiche son nombre de lignes, de mots et de caractères. Essaie-le sur ton journal de bord. Prévois le cas où le fichier n’existe pas.</p>
-<p><strong>4. Deux équipes.</strong> Crée deux fichiers de numéros de clôtures, un numéro par ligne : les clôtures que l’équipe de jour a vérifiées, et celles que l’équipe de nuit a vérifiées. Affiche les numéros qui sont dans les deux fichiers.</p>
+<p class="small">Commence par l’échauffement, ou passe directement à la tâche du jour si la leçon est claire pour toi. Tout le monde fait la tâche du jour. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Le journal de bord</h3>
+<p>Demande l’heure et ce qui s’est passé dans le parc, et ajoute une ligne à <code>journal.txt</code>. Exécute le programme trois fois, puis regarde le fichier.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Après trois exécutions, le fichier doit contenir trois lignes. Lequel des trois modes garde ce qui est déjà dans le fichier?</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p><code>write()</code> ne change pas de ligne pour toi. Que faut-il ajouter à la fin de la chaîne?</p>
+<pre class="py">heure = input("Quelle heure est-il? ")
+evenement = input("Que s'est-il passé dans le parc? ")
+with open("journal.txt", ___, encoding="utf-8") as fichier:
+    fichier.write(f"{heure} {evenement}___")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Le compte des œufs</h3>
+<p>Chaque fois que le programme s’exécute, un œuf de plus éclot : le programme lit un nombre dans <code>oeufs.txt</code>, lui ajoute 1, enregistre le nouveau nombre et affiche « L’œuf numéro 3 a éclos ». La première exécution affiche 1.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Écris les quatre étapes dans l’ordre : lire, ajouter, enregistrer, afficher. Laquelle ne peut pas fonctionner la toute première fois, et pourquoi?</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>La fonction <code>charger_visites()</code>, dans la section « Si le fichier n’est pas là », fait exactement la première étape. Change le nom de la fonction et celui du fichier.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Voici la suite. Le fichier ne contient que du texte, alors le nombre doit redevenir une chaîne pour être écrit.</p>
+<pre class="py">oeufs = charger_oeufs() + 1
+with open("oeufs.txt", ___, encoding="utf-8") as fichier:
+    fichier.write(___(oeufs))
+print(f"L'œuf numéro {oeufs} a éclos")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Deux équipes</h3>
+<p>Crée deux fichiers de numéros de clôtures, un numéro par ligne : les clôtures que l’équipe de jour a vérifiées, et celles que l’équipe de nuit a vérifiées. Affiche les numéros qui sont dans les deux fichiers.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Tu dois lire deux fichiers de la même façon. Écris une seule fonction, <code>lire_numeros(nom)</code>, qui renvoie une liste d’entiers.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Pour comparer, parcours une liste et demande, pour chaque numéro, s’il est dans l’autre. Attention aux lignes vides à la fin d’un fichier : <code>int("")</code> cause une erreur. Que donne <code>ligne.strip()</code> pour une ligne vide?</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
+<ul>
+<li><strong>Le meilleur pointage.</strong> Donne à Pixel Python ou à ton jeu d’arcade un meilleur pointage qui survit. Suis le modèle de <code>charger_visites()</code>. Écris dans le fichier seulement si le meilleur pointage a été battu.</li>
+<li><strong>Le compteur de lignes.</strong> Demande le nom d’un fichier, et affiche son nombre de lignes, de mots et de caractères. Essaie-le sur ton journal de bord. Prévois le cas où le fichier n’existe pas.</li>
+</ul>
+</section>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>Tu ouvres un fichier avec <code>"w"</code> seulement pour le regarder. Que vient-il de se passer?</p>
 <details>
@@ -203,16 +261,11 @@ print(charger_visites())
 </details>
 <section class="handin" data-day="60" data-course="ics3u">
 <h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
-<p>Ton programme du journal de bord (exercice 1) et le fichier <code>journal.txt</code> qu’il a créé.</p>
+<p>Ton programme du compte des œufs (la tâche du jour), après trois exécutions, et le fichier <code>oeufs.txt</code> qu’il a créé.</p>
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-60"># Jour 60 : Lire et écrire des fichiers : le journal de bord du parc
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-le-parc-jurassique">Quête secondaire : Le Parc jurassique</h2>
-<p>Compte les œufs. Chaque fois que le programme s’exécute, un œuf de plus éclot : il lit un nombre dans <code>oeufs.txt</code>, lui ajoute 1, enregistre le nouveau nombre et affiche « L’œuf numéro 3 a éclos ». La première exécution affiche 1.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

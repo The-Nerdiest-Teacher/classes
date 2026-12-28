@@ -75,7 +75,6 @@
 <li><a href="#the-plan">The plan</a></li>
 <li><a href="#exit-ticket">Exit ticket</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#side-quest-retro-arcade">Side quest</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
 </ol>
@@ -159,6 +158,10 @@ while quiz.still_has_questions():
 print(f"Finished. Your final score is {quiz.score}/{quiz.question_number}.")
 </pre>
 <p>Your job is <code>quiz_brain.py</code>. From <code>main.py</code>, you can tell exactly what the class must offer.</p>
+<p class="small">The warm-up task is the first part of your program, and the regular task continues it: do both. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> Any questions left?</h3>
 <pre class="py ide" data-name="quiz_brain.py">class QuizBrain:
     def __init__(self, question_list):
         self.question_number = 0
@@ -174,7 +177,25 @@ print(f"Finished. Your final score is {quiz.score}/{quiz.question_number}.")
     def check_answer(self, user_answer, correct_answer):
         """Say whether it was right, and update the score."""
 </pre>
-<p>It should look like this:</p>
+<p>Put the four files in the same folder. Then write <code>still_has_questions()</code>, and test it alone, at the end of <code>quiz_brain.py</code>: <code>print(QuizBrain([]).still_has_questions())</code> prints <code>False</code>, and <code>print(QuizBrain(["a", "b"]).still_has_questions())</code> prints <code>True</code>. Remove those two lines after the test.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>Two attributes are enough: the number of the question you have reached, and the list of questions. Compare the first with the length of the second.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>A comparison already gives <code>True</code> or <code>False</code>, like <code>can_jump()</code> on Day 32.</p>
+<pre class="py">    def still_has_questions(self):
+        """Return True if there are questions left."""
+        return self.question_number &lt; ___
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> Ask and check</h3>
+<p>Write <code>next_question()</code> and <code>check_answer()</code>. It should look like this:</p>
 <pre class="out">Q.1: A byte is 8 bits. (True/False): true
 You got it right!
 Your score is 1/1
@@ -183,12 +204,47 @@ Q.2: RAM keeps its contents when the power goes off. (True/False): True
 That's wrong. The correct answer was False.
 Your score is 1/2
 </pre>
-<p><strong>Level up</strong></p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>Write the steps of <code>next_question()</code> in words: take the current question from the list, move on to the next number, ask for the answer, have it checked.</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p>Each item in the list is a <code>Question</code> object, so you read its text with <code>.text</code> and its answer with <code>.answer</code>. One method calls another with <code>self.</code> in front: <code>self.check_answer(...)</code>.</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Here is the start of <code>next_question()</code>. In <code>check_answer()</code>, compare the two answers in lower case, to accept both "true" and "True".</p>
+<pre class="py">    def next_question(self):
+        """Ask the current question, then check the answer."""
+        current = self.question_list[___]
+        self.question_number += 1
+        answer = input(f"Q.{self.question_number}: {current.text} (True/False): ")
+        self.check_answer(___, ___)
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> A handier quiz</h3>
+<p>Shuffle the questions, so that every game is different. Accept <code>t</code> and <code>f</code> as answers too.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>You have known <code>random.shuffle()</code> since Day 21. When is the right moment to shuffle the list, only once per game?</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>For the short answers, compare only the first letter of each answer, in lower case. What happens if the player presses Enter without typing anything? A slice, as on Day 19, also works on a string: <code>answer[:1]</code> does not crash when the string is empty.</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
 <ul>
+<li>Write five questions of your own about classic video games, and add them to the quiz data.</li>
 <li>Write 12 questions from Unit 1, and try a partner’s <code>data.py</code> with your own classes. Because the data and the code are separate, it should work with no changes.</li>
-<li>Shuffle the questions.</li>
-<li>Accept <code>t</code> and <code>f</code>.</li>
 </ul>
+</section>
 <h2 id="exit-ticket">Exit ticket</h2>
 <p>If you wanted multiple-choice questions, which files would change, and which would not?</p>
 <details>
@@ -201,12 +257,7 @@ Your score is 1/2
 <pre class="py run" data-name="My hand-in" data-save="day-50"># Day 50: A quiz machine with classes
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
-</section>
-<section class="quest">
-<h2 id="side-quest-retro-arcade">Side quest: Retro arcade</h2>
-<p>Write five questions of your own about classic video games, and add them to the quiz data.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

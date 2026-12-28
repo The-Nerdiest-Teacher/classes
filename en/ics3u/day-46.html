@@ -75,7 +75,6 @@
 <li><a href="#today-s-project-the-arcade-snack-machine">Today’s project</a></li>
 <li><a href="#keep-this-program">Keep this program</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#side-quest-retro-arcade">Side quest</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
 </ol>
@@ -121,12 +120,71 @@ resources = {"soda": 900, "ice cream": 300, "syrup": 150}
 <h2 id="today-s-project-the-arcade-snack-machine">Today’s project: the arcade snack machine</h2>
 <p>Build the machine one requirement at a time. Run it after each one.</p>
 </div>
-<p>Some functions you may want: <code>enough(ingredients)</code>, <code>take_coins()</code>, <code>paid_enough(paid, cost)</code>, <code>make(snack)</code>.</p>
+<p class="small">The warm-up task is the first part of your program, and the regular task continues it: do both. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> A machine that listens</h3>
+<p>Build requirements 1, 2 and 3 first: the machine asks what you would like, again and again. "report" shows what is left, and "off" ends the program. For now, an order such as "cola" only prints its price.</p>
+<div class="hints">
 <details>
-<summary>Hint</summary>
-<p>Loop over the ingredients of the snack: <code>for item in ingredients:</code>. Compare <code>ingredients[item]</code> with <code>resources[item]</code>. A cola has no ice cream, and a loop over its own ingredients never asks about ice cream.</p>
+<summary>Hint 1 of 2</summary>
+<p>This is the loop from Day 22: it goes on while the answer is not "off". Copy the data from the specification to the top of your program, and add <code>money = 0</code>.</p>
 </details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>The price is two dictionaries deep: first the order, then <code>"cost"</code>.</p>
+<pre class="py">order = ""
+while order != "off":
+    order = input("What would you like? (cola/float/shake): ")
+    if order == "report":
+        print(f"Soda {resources['soda']} mL")
+    elif order in MENU:
+        print(MENU[___][___])
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> The whole machine</h3>
+<p>Add requirements 4 to 7. Some functions you may want: <code>enough(ingredients)</code>, <code>take_coins()</code> and <code>make(snack)</code>.</p>
 <p><strong>Check it with this sequence:</strong> order a float with 2 toonies. You get $0.50 back. The report should now say soda 650, ice cream 150, syrup 120, money $3.50. Order a shake, and the machine should refuse.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>Write one function at a time, and try it alone before you put it in the loop. In which order must the machine call them? Read the requirements again: you do not ask for money for an order that you cannot make.</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p><code>enough()</code> loops over the ingredients of the snack and compares each amount with the one in <code>resources</code>. A cola has no ice cream, so a loop over its own ingredients never asks about ice cream.</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Here is the start of <code>enough()</code>. <code>take_coins()</code> is an accumulator: each number of coins is multiplied by the value of the coin. <code>make()</code> looks like <code>enough()</code>, but it subtracts and does not compare.</p>
+<pre class="py">def enough(ingredients):
+    """Return True if there is enough of everything."""
+    for item in ingredients:
+        if ingredients[item] &gt; resources[___]:
+            print(f"Sorry, not enough {item}.")
+            return ___
+    return ___
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> Game tokens</h3>
+<p>Teach your machine to sell game tokens too: 4 tokens for a loonie. It starts with 200 tokens, and its report says how many are left.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>Can the tokens be one more item in <code>MENU</code>, like a cola? What would their "ingredients" and their price be? If your functions are well made, there is little code to write.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>Where does the machine keep what it has left? Add the 200 tokens there, then add them to the report. Try the edge too: what happens after 50 sales?</p>
+</details>
+</div>
+</section>
 <h2 id="keep-this-program">Keep this program</h2>
 <p>Save it as <code>snack_functions.py</code>.</p>
 <details>
@@ -139,12 +197,7 @@ resources = {"soda": 900, "ice cream": 300, "syrup": 150}
 <pre class="py run" data-name="My hand-in" data-save="day-46"># Day 46: Moving to PyCharm: the arcade snack machine
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
-</section>
-<section class="quest">
-<h2 id="side-quest-retro-arcade">Side quest: Retro arcade</h2>
-<p>Teach your machine to sell game tokens too: 4 tokens for a loonie. It starts with 200 tokens, and its report says how many are left.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

@@ -80,7 +80,6 @@
 <li><a href="#exercices">Exercices</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-le-seigneur-des-anneaux">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -196,14 +195,12 @@ print(plus_riche)
 </table></div>
 <p>Python possède déjà les fonctions <code>sum()</code> (la somme), <code>max()</code> et <code>min()</code>. Tu dois quand même savoir comment elles fonctionnent, parce que tu voudras bientôt faire quelque chose qu’elles ne peuvent pas faire.</p>
 <h2 id="exercices">Exercices</h2>
-<p>Les nains vivent très longtemps. Six nains de la Montagne Solitaire donnent leur âge. Sers-toi de cette liste pour les questions 1 à 5 : <code>ages = [156, 178, 165, 171, 180, 159]</code></p>
-<p><strong>1.</strong> Affiche l’âge moyen, sans <code>sum()</code>.</p>
-<p><strong>2.</strong> Affiche l’âge le plus bas, sans <code>min()</code>.</p>
-<p><strong>3.</strong> Affiche combien de nains ont plus de 170 ans.</p>
-<p><strong>4.</strong> Affiche l’<strong>indice</strong> du nain le plus âgé.</p>
-<p><strong>5.</strong> Crée une nouvelle liste qui contient seulement les âges de moins de 170 ans.</p>
-<p><strong>6. Les voyelles.</strong> Les noms elfiques sont pleins de voyelles. Demande une phrase et compte ses voyelles.</p>
-<p><strong>7. Trouve le bogue.</strong> Ce programme devrait compter les noms qui commencent par S. Pourquoi affiche-t-il toujours 0 ou 1?</p>
+<p class="small">Commence par l’échauffement, ou passe directement à la tâche du jour si la leçon est claire pour toi. Tout le monde fait la tâche du jour. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Les Anneaux de Pouvoir</h3>
+<p>Commence avec <code>anneaux = [3, 7, 9, 1]</code>. Sers-toi d’une boucle pour additionner tous les Anneaux de Pouvoir. La réponse est 20.</p>
+<p><strong>Ensuite, trouve le bogue.</strong> Ce programme devrait compter les noms qui commencent par S. Pourquoi affiche-t-il toujours 0 ou 1?</p>
 <pre class="py run" data-name="Mauvais compte">noms = ["Sam", "Merry", "Saroumane", "Sauron"]
 for nom in noms:
     compteur = 0
@@ -211,7 +208,72 @@ for nom in noms:
         compteur += 1
 print(compteur)
 </pre>
-<p><strong>8. Le deuxième plus âgé.</strong> Défi : trouve le deuxième nain le plus âgé en parcourant la liste une seule fois.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>C’est le modèle de l’accumulateur. Combien vaut le total avant la boucle? Que lui arrive-t-il à chaque tour?</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Pour le bogue, fais la trace : écris la valeur de <code>compteur</code> après chaque nom. Que fait la première ligne de la boucle, chaque fois que la boucle recommence?</p>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> L’âge des nains</h3>
+<p>Les nains vivent très longtemps. Six nains de la Montagne Solitaire donnent leur âge : <code>ages = [156, 178, 165, 171, 180, 159]</code>. Écris un seul programme qui affiche, sans utiliser <code>sum()</code> ni <code>min()</code> :</p>
+<ol>
+<li>l’âge moyen</li>
+<li>l’âge le plus bas</li>
+<li>combien de nains ont plus de 170 ans</li>
+</ol>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Chaque question a besoin de sa propre variable, préparée avant la boucle. Une seule boucle peut répondre aux trois à la fois. Commence par le total, et vérifie-le avant de passer à la suite.</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Pour l’âge moyen, reprends la section « Le modèle de l’accumulateur ». Pour le plus bas, reprends « Trouver le maximum » : quel signe faut-il changer? Pour compter, ajoute 1 seulement quand la condition est vraie.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Voici la forme du programme. La moyenne se calcule après la boucle, quand le total est complet.</p>
+<pre class="py">ages = [156, 178, 165, 171, 180, 159]
+total = 0
+plus_jeune = ages[0]
+compteur = 0
+for age in ages:
+    total += age
+    if age ___ plus_jeune:
+        plus_jeune = age
+    if ___:
+        compteur += 1
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Le deuxième plus âgé</h3>
+<p>Trouve le deuxième nain le plus âgé en parcourant la liste une seule fois.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Il te faut deux variables : le plus âgé et le deuxième plus âgé. Quand un nain bat le record, que devient l’ancien champion?</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Il y a deux cas dans la boucle. Si l’âge dépasse le premier, l’ancien premier devient deuxième. Sinon, si l’âge dépasse le deuxième, il prend sa place. Fais la trace avec les six âges : la réponse est 178.</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
+<ul>
+<li>Dans l’échauffement, trouve aussi le plus grand groupe d’anneaux, sans utiliser <code>max()</code>.</li>
+<li>Affiche l’<strong>indice</strong> du nain le plus âgé.</li>
+<li>Crée une nouvelle liste qui contient seulement les âges de moins de 170 ans.</li>
+<li><strong>Les voyelles.</strong> Les noms elfiques sont pleins de voyelles. Demande une phrase et compte ses voyelles.</li>
+</ul>
+</section>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>Pourquoi vaut-il mieux commencer avec <code>plus_riche = tresor[0]</code> qu’avec <code>plus_riche = 0</code>? Donne une liste pour laquelle commencer à 0 donne une mauvaise réponse.</p>
 <details>
@@ -220,16 +282,11 @@ print(compteur)
 </details>
 <section class="handin" data-day="20" data-course="ics3u">
 <h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
-<p>Un seul programme qui répond aux questions 1 à 5 sur l’âge des nains.</p>
+<p>Ton programme sur l’âge des nains (la tâche du jour).</p>
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-20"># Jour 20 : Les boucles for, les totaux et les maximums
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-le-seigneur-des-anneaux">Quête secondaire : Le Seigneur des anneaux</h2>
-<p>Commence avec <code>anneaux = [3, 7, 9, 1]</code>. Sers-toi d’une boucle pour additionner tous les Anneaux de Pouvoir. Trouve ensuite le plus grand groupe à l’aide d’une boucle, sans <code>max()</code>.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

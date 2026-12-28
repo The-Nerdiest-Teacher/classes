@@ -78,7 +78,6 @@
 <li><a href="#exercices">Exercices</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-star-wars">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -242,12 +241,74 @@ print(etapes_lineaire(systemes, 999), etapes_binaire(systemes, 999))
 </table></div>
 <p>Aucun des deux n’est toujours le meilleur. Pour une courte liste qui n’est pas triée, la recherche linéaire est le bon choix.</p>
 <h2 id="exercices">Exercices</h2>
-<p><strong>1.</strong> Écris <code>compter(elements, cible)</code>, qui renvoie combien de fois la cible apparaît. Teste-la avec un journal de vol comme <code>["Hoth", "Endor", "Hoth", "Naboo"]</code>.</p>
-<p><strong>2.</strong> Écris <code>trouver_tous(elements, cible)</code>, qui renvoie la liste de <strong>tous</strong> les indices où elle apparaît.</p>
-<p><strong>3.</strong> Écris <code>tri_par_insertion(elements)</code>. Commence avec une liste vide et insère chaque élément avec <code>inserer_trie</code>. Tu viens de construire un algorithme de tri.</p>
-<p><strong>4. De meilleurs nombres premiers.</strong> Ton programme des nombres premiers essaie tous les diviseurs jusqu’à n − 1. Il suffit de s’arrêter à la racine carrée de n. Explique pourquoi, à l’aide de 36. Écris ensuite les deux versions, compte le nombre de divisions, et compare-les pour 9973.</p>
-<p><strong>5. Inverse</strong> une liste sur place, en échangeant les extrémités et en avançant vers le milieu. N’utilise ni <code>reverse()</code> ni les tranches.</p>
-<p><strong>6. La course.</strong> Ce programme chronomètre la recherche linéaire et la recherche binaire. Exécute-le dans PyCharm, puis multiplie la taille par 10. Qu’arrive-t-il à chacun des deux temps?</p>
+<p class="small">Commence par l’échauffement, ou passe directement à la tâche du jour si la leçon est claire pour toi. Tout le monde fait la tâche du jour. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Compter les escales</h3>
+<p>Écris <code>compter(elements, cible)</code>, qui renvoie combien de fois la cible apparaît. Teste-la avec un journal de vol comme <code>["Hoth", "Endor", "Hoth", "Naboo"]</code>.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>C’est la recherche linéaire, avec une différence : tu ne t’arrêtes pas au premier élément trouvé. Tu continues jusqu’à la fin, et tu comptes.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Reprends le compteur du jour 20, et place-le dans une fonction.</p>
+<pre class="py">def compter(elements, cible):
+    compte = 0
+    for element in elements:
+        if ___:
+            compte += 1
+    return ___
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Trouver tous les indices, puis trier</h3>
+<p><strong>1.</strong> Écris <code>trouver_tous(elements, cible)</code>, qui renvoie la liste de <strong>tous</strong> les indices où la cible apparaît. Avec le journal de vol de l’échauffement et « Hoth », elle donne <code>[0, 2]</code>.</p>
+<p><strong>2.</strong> Écris <code>tri_par_insertion(elements)</code>. Commence avec une liste vide et insère chaque élément avec <code>inserer_trie()</code>, la fonction de la leçon. Tu viens de construire un algorithme de tri.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Pour <code>trouver_tous</code>, il te faut la position de chaque élément, alors parcours les indices avec <code>range(len(elements))</code>. Que renvoies-tu si la cible n’apparaît jamais?</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Pour le tri, copie d’abord <code>inserer_trie()</code> de la section « Insérer dans une liste triée » au début de ton programme. Prends <code>[5, 2, 9]</code> et fais les trois insertions sur papier.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Les deux fonctions commencent avec une liste vide et finissent par <code>return</code>. Voici le milieu de chacune.</p>
+<pre class="py">    for i in range(len(elements)):            # trouver_tous
+        if elements[i] == cible:
+            trouves.append(___)
+
+    for element in elements:                  # tri_par_insertion
+        inserer_trie(resultat, ___)
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> De meilleurs nombres premiers</h3>
+<p>Pour savoir si n est premier, tu essaies tous les diviseurs jusqu’à n − 1, comme au jour 28. Il suffit de s’arrêter à la racine carrée de n. Explique pourquoi, à l’aide de 36. Écris ensuite les deux versions, compte le nombre de divisions, et compare-les pour 9973.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Écris toutes les paires qui donnent 36 : 2 × 18, 3 × 12, 4 × 9, 6 × 6. Que remarques-tu à propos du plus petit nombre de chaque paire?</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Une seule fonction peut servir aux deux versions, si la limite est un paramètre : <code>divisions(n, limite)</code>. La boucle continue tant que <code>d &lt;= limite</code>, et s’arrête dès qu’une division tombe juste. La racine carrée de n, c’est <code>n ** 0.5</code>.</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
+<ul>
+<li><strong>Inverse</strong> une liste sur place, en échangeant les extrémités et en avançant vers le milieu. N’utilise ni <code>reverse()</code> ni les tranches.</li>
+<li><strong>Les archives.</strong> Écris <code>chercher_archives(planetes, nom)</code>. Elle affiche une phrase comme « Hoth est la fiche numéro 2 », en comptant à partir de 1 comme le ferait une personne, ou « Elle n’est pas dans les archives ». Teste-la avec <code>["Tatooine", "Hoth", "Endor", "Naboo", "Dagobah"]</code> et avec Kamino.</li>
+<li><strong>La course.</strong> Le programme ci-dessous chronomètre la recherche linéaire et la recherche binaire. Exécute-le dans PyCharm, puis multiplie la taille par 10. Qu’arrive-t-il à chacun des deux temps?</li>
+</ul>
 <pre class="py run" data-name="La course des recherches">import time
 
 def recherche_lineaire(elements, cible):
@@ -277,6 +338,7 @@ for recherche in [recherche_lineaire, recherche_binaire]:
     print(recherche.__name__, f"{time.time() - debut:.4f} secondes")
 </pre>
 <p><code>200_000</code> est le nombre 200000. Python ignore le trait de soulignement, qui sert seulement à rendre un grand nombre plus facile à lire. <code>time.time()</code> donne l’heure actuelle, en secondes. Le programme l’appelle avant et après les recherches, puis fait la soustraction. <code>recherche.__name__</code> donne le nom d’une fonction sous forme de chaîne : le programme peut ainsi afficher la recherche qu’il vient de chronométrer.</p>
+</section>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>Les Archives Jedi dressent la liste de 1000 systèmes stellaires en ordre alphabétique. Au plus, de combien de vérifications la recherche linéaire a-t-elle besoin? Et la recherche binaire? Montre comment tu le sais.</p>
 <details>
@@ -285,16 +347,11 @@ for recherche in [recherche_lineaire, recherche_binaire]:
 </details>
 <section class="handin" data-day="37" data-course="ics3u">
 <h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
-<p>Tes fonctions des exercices 1 à 4, avec les deux nombres de divisions pour 9973 dans un commentaire.</p>
+<p>Tes fonctions <code>trouver_tous()</code> et <code>tri_par_insertion()</code>, avec un test de chacune.</p>
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-37"># Jour 37 : Les algorithmes classiques
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-star-wars">Quête secondaire : Star Wars</h2>
-<p>Écris <code>chercher_archives(planetes, nom)</code>. Elle affiche une phrase comme « Hoth est la fiche numéro 2 », en comptant à partir de 1 comme le ferait une personne, ou « Elle n’est pas dans les archives ». Teste-la avec <code>["Tatooine", "Hoth", "Endor", "Naboo", "Dagobah"]</code> et avec Kamino.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

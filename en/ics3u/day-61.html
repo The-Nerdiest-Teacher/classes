@@ -73,7 +73,6 @@
 <li><a href="#practice">Practice</a></li>
 <li><a href="#exit-ticket">Exit ticket</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#side-quest-jurassic-park">Side quest</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
 </ol>
@@ -160,14 +159,81 @@ plant_eaters.to_csv("plant_eaters.csv", index=False)    # save a new file
 </pre>
 <h2 id="practice">Practice</h2>
 <p>Use your class file.</p>
+<p class="small">Start with the warm-up task, or go straight to the regular task if the lesson is clear to you. Everybody does the regular task. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> The careful ones</h3>
 <ol>
 <li>Who would stand the farthest from the Tyrannosaurus, and how far?</li>
 <li>What is the average stay of the people who would stand more than 100 metres away? And of the others?</li>
-<li>How many people chose each kind of animal? Use a dictionary to count.</li>
-<li>Write a new CSV file with only the people who would stay less than 7 days. Write the line of column names first, then one line for each person: <code>file.write(f"{row['name']},{row['animal']},{row['distance']},{row['days']}\n")</code>.</li>
-<li>Convert the stays to hours, and add them as a new column.</li>
-<li><strong>Open data.</strong> The park’s scientists work from data all day. Read some real data: find a CSV about the environment or health on <a href="https://data.ontario.ca/">Ontario’s Data Catalogue</a> or your city’s open data site. Ask it one interesting question.</li>
 </ol>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>The first question is the pattern for a maximum, but you keep the whole row, not only the distance. That way, you can print the name.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>Every value in a CSV file is a string, and <code>"50" &gt; "300"</code> is true for two strings! Convert before you compare. For the second question, split the stays into two lists.</p>
+<pre class="py">farthest = rows[0]
+for row in rows:
+    if int(row["distance"]) &gt; int(farthest[___]):
+        farthest = ___
+print(farthest["name"], farthest["distance"])
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> Count and sort the records</h3>
+<ol>
+<li>How many people chose each kind of animal? Use a dictionary to count.</li>
+<li>Write a new CSV file with only the people who would stay less than 7 days. Write the line of column names first, then one line for each person.</li>
+</ol>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>For the first question, each kind of animal is a key, and its value is a count. It is the letter counter from Day 30, with animals.</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p>For the second, open the new file only once, before the loop. Write the line of column names, then loop over the rows and write only those that meet the condition.</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Here are the two loops. In an f-string with double quotes, the keys are written with single quotes.</p>
+<pre class="py">animals = {}
+for row in rows:
+    animals[row["animal"]] = animals.get(row["animal"], ___) + 1
+
+with open("short_stays.csv", "w", encoding="utf-8") as file:
+    file.write("name,animal,distance,days\n")
+    for row in rows:
+        if float(row[___]) &lt; 7:
+            file.write(f"{row['name']},{row['animal']},{row['distance']},{row['days']}\n")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> Real data</h3>
+<p>The park’s scientists work from data all day. Find a CSV about the environment or health on <a href="https://data.ontario.ca/">Ontario’s Data Catalogue</a> or your city’s open data site. Ask it one interesting question.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>Choose a small file, and start with <code>print(rows[0])</code>: you will see the names of the columns. A column name must be written exactly as it is in the file.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>Real data has gaps and odd values. If a conversion crashes, print the value that caused it. The section "If your class file gives an error" fixes the most common problems.</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
+<ul>
+<li>Convert the stays to hours, and add them as a new column.</li>
+<li><strong>Five dinosaurs.</strong> Make a CSV file of five dinosaurs, with a name, a length in metres and a danger score out of 10. Use pandas to find the most dangerous one, and the average danger.</li>
+</ul>
+</section>
 <div class="note">
 <p><strong>People who do this for a living</strong></p>
 <p>A <strong>data analyst</strong> cleans tables and answers questions for an organization. A <strong>data scientist</strong> builds models that predict, such as the climate models that forecast floods. A <strong>data journalist</strong> finds stories in public data. Compare two of them: what does a day of work look like, and which one would you choose?</p>
@@ -180,16 +246,11 @@ plant_eaters.to_csv("plant_eaters.csv", index=False)    # save a new file
 </details>
 <section class="handin" data-day="61" data-course="ics3u">
 <h2 id="hand-in-today">Hand in today</h2>
-<p>Your answers to practice questions 1 to 4, in one Python file.</p>
+<p>Your answers to the two questions of the regular task, in one Python file.</p>
 <pre class="py run" data-name="My hand-in" data-save="day-61"># Day 61: Tables of data: CSV and pandas
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
-</section>
-<section class="quest">
-<h2 id="side-quest-jurassic-park">Side quest: Jurassic Park</h2>
-<p>Make a CSV file of five dinosaurs, with a name, a length in metres and a danger score out of 10. Use pandas to find the most dangerous one, and the average danger.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

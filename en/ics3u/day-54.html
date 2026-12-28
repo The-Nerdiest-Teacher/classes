@@ -73,7 +73,7 @@
 <li><a href="#plan">Plan</a></li>
 <li><a href="#paddles">Paddles</a></li>
 <li><a href="#the-ball">The ball</a></li>
-<li><a href="#extra-time">Extra time</a></li>
+<li><a href="#your-turn-to-build">Your turn to build</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
@@ -170,11 +170,65 @@ screen.exitonclick()
 </ul>
 <p>Then, in the game loop, call <code>ball.move()</code>. If <code>ball.ycor()</code> is over 280 or under -280, call <code>ball.bounce_y()</code>.</p>
 <p><strong>Stop when</strong> the ball bounces off the top and bottom, and then flies off the side. Paddle hits and scoring come tomorrow.</p>
-<h2 id="extra-time">Extra time</h2>
+<h2 id="your-turn-to-build">Your turn to build</h2>
+<p class="small">The warm-up task is the first part of your program, and the regular task continues it: do both. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> Two paddles that move</h3>
+<p>Copy <code>paddle.py</code> and <code>main.py</code> into a new folder, <code>unit5_games/paddles</code>, and get both paddles to move. Then choose two new colours, and make the paddles a little faster.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>If nothing moves, click in the game window first, so that it receives the keys. Check that Caps Lock is off, too: <code>"w"</code> and <code>"W"</code> are two different keys.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>The colours are arguments, in <code>main.py</code>. The speed is in <code>go_up()</code> and <code>go_down()</code>: how much does y change on each key press?</p>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> The ball</h3>
+<p>Write the <code>Ball</code> class from the section "The ball", and make it bounce off the top and the bottom.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p><code>Paddle</code> and <code>Ball</code> both inherit from <code>Turtle</code>, so their classes start in the same way. What is different for the ball? It needs two more attributes.</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p><code>move()</code> goes to a new place: the old x plus <code>x_move</code>, and the old y plus <code>y_move</code>. The method <code>go_up()</code> in <code>Paddle</code> shows you how to write a move like that.</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Here are the two main methods. In the game loop, a single <code>if</code> with <code>or</code> is enough for both walls.</p>
+<pre class="py">    def move(self):
+        self.goto(self.xcor() + ___, self.ycor() + ___)
+
+    def bounce_y(self):
+        self.y_move *= ___
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> Paddles that stay on the screen</h3>
+<p>Stop the paddles from leaving the screen.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>The window is 600 high, so y goes from -300 to 300. A paddle is 100 high, and its y is the y of its centre. What is the largest y allowed?</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>Ask the question before you move, in <code>go_up()</code> and in <code>go_down()</code>. The two tests look alike, but the signs are opposite.</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
 <ul>
-<li>Stop the paddles from leaving the screen.</li>
 <li>Draw a circle in the centre of the court, as on a hockey rink. Look up <code>circle()</code> in the <a href="https://docs.python.org/3/library/turtle.html">turtle documentation</a>.</li>
 </ul>
+</section>
 <details>
 <summary>Why keep x_move and y_move as attributes, and not type 5 inside move()?</summary>
 <p>The ball needs to remember which way it is going between frames, and a bounce has to be able to change it.</p>
@@ -185,7 +239,7 @@ screen.exitonclick()
 <pre class="py run" data-name="My hand-in" data-save="day-54"># Day 54: A paddle game, part 1: paddles and a ball
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

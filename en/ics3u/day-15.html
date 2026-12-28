@@ -81,7 +81,6 @@
 <li><a href="#practice">Practice</a></li>
 <li><a href="#exit-ticket">Exit ticket</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#side-quest-the-lord-of-the-rings">Side quest</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
 </ol>
@@ -172,17 +171,83 @@ else:
 <h2 id="test-the-edges">Test the edges</h2>
 <p>Most mistakes in decisions hide at the boundary. For the pony, test 119, 120 and 121. If someone wrote <code>&lt;</code> where they meant <code>&lt;=</code>, only 120 would show it.</p>
 <h2 id="practice">Practice</h2>
-<p><strong>1. Odd or even.</strong> Dwarves keep arriving at Bilbo’s door. Ask how many have come, and say whether the number is odd or even.</p>
-<p><strong>2. The mountain pass.</strong> Ask for the temperature on the pass of Caradhras, in Celsius. At 0 or below, print "snow". Otherwise print "rain". Which three numbers should you test?</p>
-<p><strong>3. Find three bugs.</strong></p>
+<p class="small">Start with the warm-up task, or go straight to the regular task if the lesson is clear to you. Everybody does the regular task. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> Odd or even</h3>
+<p>Dwarves keep arriving at Bilbo’s door. Ask how many have come, and say whether the number is odd or even.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>What do <code>6 % 2</code> and <code>7 % 2</code> give? Try it with a few even numbers, then with a few odd ones. You met this trick on Day 13.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>Here is the question to ask Python. You only have to write the two answers.</p>
+<pre class="py">if dwarves % 2 == 0:
+    print("___")
+else:
+    print("___")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> The mountain pass</h3>
+<p>Ask for the temperature on the pass of Caradhras, in Celsius. At 0 or below, print "snow". Otherwise print "rain". Which three numbers should you test?</p>
+<p><strong>Then find three bugs</strong> in this program.</p>
 <pre class="py run" data-name="Three bugs">orcs = input("How many orcs can you see? ")
 if orcs &gt; 100
     print("Run!")
 else:
 print("Hold the gate.")
 </pre>
-<p><strong>4. Who is taller?</strong> Merry and Pippin argue about who is taller. Ask for the two heights and print the bigger one. What does your program do if they are equal? Decide, and make it do that on purpose.</p>
-<p><strong>5. Leap years.</strong> The Shire has its own calendar, but ours has a harder rule. A year is a leap year if it divides evenly by 4, except that years which divide by 100 are not, unless they also divide by 400. So 2024 and 2000 are leap years, but 1900 and 2100 are not. Draw the decisions first, then code it with nested <code>if</code>s.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>The program has two paths: snow or rain. Say the condition in English first: "if the temperature is 0 or below". In the section "Comparing", which operator says "less than or equal to"?</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p>A temperature can have decimals, such as -0.5. Which function converts the answer to a number with decimals?</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>For the bugs, run the program and fix one mistake at a time. The first two break Python’s grammar: look at the end of the <code>if</code> line, then at the spaces at the start of the lines. The third only shows up when you type a number: what type does <code>input()</code> give you?</p>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> Leap years</h3>
+<p>The Shire has its own calendar, but ours has a harder rule. A year is a leap year if it divides evenly by 4, except that years which divide by 100 are not, unless they also divide by 400. So 2024 and 2000 are leap years, but 1900 and 2100 are not. Draw the decisions first, then code it with nested <code>if</code>s.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>Draw a tree. First question: does the year divide by 4? If not, you are done. If it does, ask the next question: does it divide by 100? Where does the question about 400 go?</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p>"Divides evenly" is written with <code>%</code>. Each new question goes inside the "yes" of the one before, with four more spaces.</p>
+<pre class="py">if year % 4 == 0:
+    if year % 100 == 0:
+        ___
+    else:
+        print("leap year")
+else:
+    print("not a leap year")
+</pre>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Test with 2024, 2023, 2000 and 1900. In place of the <code>___</code>, there is one question left, with two possible answers.</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
+<ul>
+<li><strong>Who is taller?</strong> Merry and Pippin argue about who is taller. Ask for the two heights and print the bigger one. What does your program do if they are equal? Decide, and make it do that on purpose.</li>
+<li><strong>The doors of Moria.</strong> Ask for the password. If it is "mellon", the Elvish word for friend, the doors open. Otherwise they stay shut. Capital letters should not matter.</li>
+</ul>
+</section>
 <h2 id="exit-ticket">Exit ticket</h2>
 <p>Write the <code>if</code> line for each: the password is exactly "mellon", the pack weighs under 50, the number of orcs is a multiple of 5.</p>
 <details>
@@ -191,16 +256,11 @@ print("Hold the gate.")
 </details>
 <section class="handin" data-day="15" data-course="ics3u">
 <h2 id="hand-in-today">Hand in today</h2>
-<p>Your leap year program (practice 5), or the last question you finished.</p>
+<p>Your mountain pass program, with the three numbers you tested in a comment.</p>
 <pre class="py run" data-name="My hand-in" data-save="day-15"># Day 15: Making decisions with if and else
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
-</section>
-<section class="quest">
-<h2 id="side-quest-the-lord-of-the-rings">Side quest: The Lord of the Rings</h2>
-<p>Program the doors of Moria. Ask for the password. If it is "mellon", the Elvish word for friend, the doors open. Otherwise they stay shut. Capital letters should not matter.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

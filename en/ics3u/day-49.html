@@ -77,7 +77,6 @@
 <li><a href="#practice">Practice</a></li>
 <li><a href="#exit-ticket">Exit ticket</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#side-quest-retro-arcade">Side quest</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
 </ol>
@@ -166,9 +165,11 @@ ZED (3:07)
 </details>
 <p>Each <code>Run</code> is one line of the best-times table of a racing game. <code>:02</code> shows the seconds with two digits, so that 7 seconds appears as <code>07</code>.</p>
 <h2 id="practice">Practice</h2>
-<p><strong>1. Token card.</strong> Players load tokens on a card and spend them at the machines. Write <code>TokenCard</code> with an owner and a balance, and the methods <code>add(tokens)</code> and <code>play(cost)</code>. A game that costs more than the balance is refused. Show your UML diagram first.</p>
-<p><strong>2. Hitbox.</strong> In a game, the invisible rectangle around a character that is used to detect collisions is called a hitbox. Write <code>Hitbox(width, height)</code> with <code>area()</code>, <code>perimeter()</code> and <code>is_square()</code>, which all return values.</p>
-<p><strong>3. Fix it.</strong> This class has three mistakes.</p>
+<p class="small">Start with the warm-up task, or go straight to the regular task if the lesson is clear to you. Everybody does the regular task. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> A broken class</h3>
+<p>This class has three mistakes. Fix them.</p>
 <pre class="py run" data-name="Broken class">class Robot:
     def __init__(self, name):
         name = name
@@ -184,7 +185,68 @@ bolt = Robot("Bolt")
 bolt.learn("jump")
 bolt.show()
 </pre>
-<p><strong>4. Virtual pet.</strong> In the 1990s, millions of people carried a virtual pet on a key chain. Make a virtual pet with hunger, happiness and energy, and the methods <code>feed()</code>, <code>play()</code> and <code>sleep()</code>. Each method changes at least two attributes. Run it in a loop until the pet gets too hungry.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>Compare this class, line by line, with the <code>Player</code> class from the lesson. Run it after each fix: the error message changes.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>Three questions to ask yourself. In <code>__init__</code>, where is the name kept? What is the first parameter of every method? And how does a method read an attribute of its object?</p>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> Token card</h3>
+<p>Players load tokens on a card and spend them at the machines. Write <code>TokenCard</code> with an owner and a balance, and the methods <code>add(tokens)</code> and <code>play(cost)</code>. A game that costs more than the balance is refused. Show your UML diagram first.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>Start with the diagram. In the sentence that describes the task, the names of things become attributes, and the actions become methods.</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p><code>TokenCard</code> looks like <code>Player</code>. <code>add()</code> looks like <code>collect_coin()</code>, with one more parameter. <code>play()</code> must ask a question before it takes tokens away.</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Here is the skeleton. Test it with a card of 50 tokens and a game that costs 80.</p>
+<pre class="py">class TokenCard:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = ___
+
+    def add(self, tokens):
+        self.balance += ___
+
+    def play(self, cost):
+        if cost &gt; ___:
+            print("Not enough tokens.")
+        else:
+            self.balance -= ___
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> Virtual pet</h3>
+<p>In the 1990s, millions of people carried a virtual pet on a key chain. Make a virtual pet with hunger, happiness and energy, and the methods <code>feed()</code>, <code>play()</code> and <code>sleep()</code>. Each method changes at least two attributes. Run it in a loop until the pet gets too hungry.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>Start with a class that has three attributes and only one method, <code>feed()</code>. When the pet is fed, its hunger goes down. Which other attribute changes, and in which direction?</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>The loop is outside the class: it asks for an action, then calls the right method. For the game to end, hunger must go up a little on each trip. At what value does the loop stop?</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
+<ul>
+<li><strong>Hitbox.</strong> In a game, the invisible rectangle around a character that is used to detect collisions is called a hitbox. Write <code>Hitbox(width, height)</code> with <code>area()</code>, <code>perimeter()</code> and <code>is_square()</code>, which all return values.</li>
+<li><strong>The fight.</strong> Write a class <code>Fighter</code> with a name, a health of 100 and a method <code>hit(damage)</code> that lowers the health. Make two fighters, and let them trade hits until one reaches 0.</li>
+</ul>
+</section>
 <h2 id="exit-ticket">Exit ticket</h2>
 <p>What does <code>self</code> stand for in <code>two.get_hit()</code>?</p>
 <details>
@@ -197,12 +259,7 @@ bolt.show()
 <pre class="py run" data-name="My hand-in" data-save="day-49"># Day 49: Writing your own classes
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
-</section>
-<section class="quest">
-<h2 id="side-quest-retro-arcade">Side quest: Retro arcade</h2>
-<p>Write a class <code>Fighter</code> with a name, a health of 100 and a method <code>hit(damage)</code> that lowers the health. Make two fighters, and let them trade hits until one reaches 0.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

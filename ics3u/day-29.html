@@ -76,7 +76,6 @@
 <li><a href="#est-ce-sur">Est-ce sûr?</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-star-wars">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -118,7 +117,10 @@ c
 <h2 id="projet-du-jour-un-chiffre-pour-la-rebellion">Projet du jour : un chiffre pour la Rébellion</h2>
 <p>Écris un programme qui demande s’il faut chiffrer ou déchiffrer, puis qui demande un message et un décalage, et qui affiche le résultat.</p>
 </div>
-<p>Construis-le par étapes :</p>
+<p class="small">L’échauffement est la première partie de ton programme, et la tâche du jour la continue : fais les deux. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Décaler chaque lettre</h3>
 <p><strong>Étape 1.</strong> Écris <code>chiffrer(texte, decalage)</code>. Parcours le texte, trouve la position de chaque lettre, décale-la, et ajoute la nouvelle lettre à une chaîne appelée <code>resultat</code>.</p>
 <pre class="py run" data-name="Le chiffre de César">alphabet = "abcdefghijklmnopqrstuvwxyz"
 
@@ -130,15 +132,74 @@ def chiffrer(texte, decalage):
 
 chiffrer("rebelle", 5)     # devrait donner wjgjqqj
 </pre>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Fais d’abord la lettre <code>r</code> à la main. Quelle est sa position dans l’alphabet, en commençant à 0? Ajoute 5. Quelle lettre se trouve à cette nouvelle position?</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Tout est dans la section « Comment ça fonctionne » : <code>.index()</code> donne la position, et <code>% 26</code> fait le tour. Place ces lignes dans la boucle, à la place de <code>pass</code>.</p>
+<pre class="py">        position = alphabet.index(lettre)
+        nouvelle = alphabet[(position + ___) % 26]
+        resultat += ___
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Chiffrer et déchiffrer</h3>
+<p>Continue le programme de l’échauffement, une étape à la fois.</p>
 <p><strong>Étape 2.</strong> Les espaces, les chiffres, la ponctuation et les lettres accentuées ne sont pas dans l’alphabet. Laisse-les tels quels.</p>
 <p><strong>Étape 3.</strong> Écris <code>dechiffrer()</code>. Ensuite, regarde bien : en quoi est-elle différente de <code>chiffrer()</code>? Combine les deux en une seule fonction, <code>cesar(texte, decalage, sens)</code>.</p>
 <p><strong>Étape 4.</strong> Et si quelqu’un tape un décalage de 29? Ou de 1000? Vérifie que ça fonctionne.</p>
 <p><strong>Étape 5.</strong> Place le tout dans une boucle <code>while</code> qui demande « On recommence? »</p>
-<p><strong>Pour aller plus loin</strong></p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Pour l’étape 2, pose une question avant de chercher la position : est-ce que la lettre est dans l’alphabet? Si elle n’y est pas, ajoute-la à <code>resultat</code> sans la changer.</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Pour l’étape 3, compare les deux fonctions ligne par ligne. Un seul signe change. Que devient <code>cesar()</code> si tu changes le signe du décalage quand il faut déchiffrer? Pour l’étape 4, regarde ce que donne <code>29 % 26</code>.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Voici le début de la fonction combinée, et la boucle de l’étape 5.</p>
+<pre class="py">def cesar(texte, decalage, sens):
+    if sens == "déchiffrer":
+        decalage = ___
+
+encore = "oui"
+while encore == "oui":
+    sens = input("chiffrer ou déchiffrer? ")
+    texte = input("Message : ")
+    decalage = int(input("Décalage : "))
+    cesar(___, ___, ___)
+    encore = input("On recommence? ")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Casse le code</h3>
+<p>Tu travailles maintenant pour l’Empire. Écris une fonction qui reçoit un message secret et qui affiche les 25 réponses possibles. Combien de temps te faut-il pour repérer la bonne?</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Il n’y a que 25 clés possibles, alors essaie-les toutes. Quelle boucle répète une action avec les nombres de 1 à 25?</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Tu as déjà une fonction qui déchiffre un message avec une clé. Appelle-la dans la boucle, avec un décalage différent à chaque tour. Affiche aussi la clé, pour savoir laquelle était la bonne.</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
 <ul>
 <li>Garde les majuscules en majuscules.</li>
-<li><strong>Casse le code.</strong> Tu travailles maintenant pour l’Empire. Écris une fonction qui reçoit un message secret et qui affiche les 25 réponses possibles. Combien de temps te faut-il pour repérer la bonne?</li>
+<li>Chiffre le message « les plans sont dans le droide » avec un décalage de 5. Donne le résultat et la clé à une ou un camarade, et vois si le message peut être déchiffré.</li>
 </ul>
+</section>
 <h2 id="est-ce-sur">Est-ce sûr?</h2>
 <p>Il n’y a que 25 clés utiles, alors un ordinateur impérial les essaie toutes en un instant. C’est ce qu’on appelle une <strong>attaque par force brute</strong> (<em>brute-force attack</em>). Le chiffrement moderne, comme celui qui se cache derrière le cadenas de la barre d’adresse de ton navigateur, utilise des clés si grandes que les essayer toutes prendrait plus de temps que l’âge de l’Univers. La <strong>cryptographie</strong>, l’étude des codes secrets, est un domaine de recherche très actif. Un des problèmes actuels : concevoir des codes que même un ordinateur quantique ne pourrait pas casser.</p>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
@@ -153,12 +214,7 @@ chiffrer("rebelle", 5)     # devrait donner wjgjqqj
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-29"># Jour 29 : Des messages secrets avec le chiffre de César
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-star-wars">Quête secondaire : Star Wars</h2>
-<p>Chiffre le message « les plans sont dans le droide » avec un décalage de 5. Donne le résultat et la clé à une ou un camarade, et vois si le message peut être déchiffré.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

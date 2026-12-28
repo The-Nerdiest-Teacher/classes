@@ -81,7 +81,6 @@
 <li><a href="#exercices">Exercices</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-le-seigneur-des-anneaux">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -173,17 +172,83 @@ else:
 <h2 id="teste-les-limites">Teste les limites</h2>
 <p>La plupart des erreurs dans les décisions se cachent à la frontière. Pour le poney, teste 119, 120 et 121. Si quelqu’un avait écrit <code>&lt;</code> au lieu de <code>&lt;=</code>, seul 120 le montrerait.</p>
 <h2 id="exercices">Exercices</h2>
-<p><strong>1. Pair ou impair.</strong> Des nains n’arrêtent pas d’arriver à la porte de Bilbon. Demande combien sont venus, et dis si ce nombre est pair ou impair.</p>
-<p><strong>2. Le col de montagne.</strong> Demande la température au col du Caradhras, en degrés Celsius. À 0 ou moins, affiche « neige ». Sinon, affiche « pluie ». Quels sont les trois nombres à tester?</p>
-<p><strong>3. Trouve trois bogues.</strong></p>
+<p class="small">Commence par l’échauffement, ou passe directement à la tâche du jour si la leçon est claire pour toi. Tout le monde fait la tâche du jour. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Pair ou impair</h3>
+<p>Des nains n’arrêtent pas d’arriver à la porte de Bilbon. Demande combien sont venus, et dis si ce nombre est pair ou impair.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Que donnent <code>6 % 2</code> et <code>7 % 2</code>? Essaie avec quelques nombres pairs, puis avec quelques nombres impairs. Tu as vu ce truc au jour 13.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Voici la question à poser à Python. Il te reste à écrire les deux réponses.</p>
+<pre class="py">if nains % 2 == 0:
+    print("___")
+else:
+    print("___")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Le col de montagne</h3>
+<p>Demande la température au col du Caradhras, en degrés Celsius. À 0 ou moins, affiche « neige ». Sinon, affiche « pluie ». Quels sont les trois nombres à tester?</p>
+<p><strong>Ensuite, trouve trois bogues</strong> dans ce programme.</p>
 <pre class="py run" data-name="Trois bogues">orques = input("Combien d'orques vois-tu? ")
 if orques &gt; 100
     print("Fuyez!")
 else:
 print("Tenez la porte.")
 </pre>
-<p><strong>4. Qui est le plus grand?</strong> Merry et Pippin se disputent pour savoir qui est le plus grand. Demande les deux tailles et affiche la plus grande. Que fait ton programme si elles sont égales? Décide, et fais-le exprès.</p>
-<p><strong>5. Les années bissextiles.</strong> La Comté a son propre calendrier, mais le nôtre a une règle plus difficile. Une année est bissextile si elle se divise par 4 sans reste. Il y a une exception : les années qui se divisent par 100 ne le sont pas, sauf si elles se divisent aussi par 400. Ainsi, 2024 et 2000 sont bissextiles, mais 1900 et 2100 ne le sont pas. Dessine d’abord les décisions, puis code-les avec des <code>if</code> imbriqués.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Le programme a deux chemins : la neige ou la pluie. Écris la condition d’abord en français : « si la température est de 0 ou moins ». Dans la section « Comparer », quel opérateur dit « plus petit ou égal »?</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Une température peut avoir des décimales, comme -0.5. Quelle fonction convertit la réponse en nombre décimal?</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Pour les bogues, exécute le programme et corrige une erreur à la fois. Les deux premiers brisent la grammaire de Python : regarde la fin de la ligne <code>if</code>, puis les espaces au début des lignes. Le troisième se montre seulement quand tu tapes un nombre : de quel type est la réponse d’un <code>input()</code>?</p>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Les années bissextiles</h3>
+<p>La Comté a son propre calendrier, mais le nôtre a une règle plus difficile. Une année est bissextile si elle se divise par 4 sans reste. Il y a une exception : les années qui se divisent par 100 ne le sont pas, sauf si elles se divisent aussi par 400. Ainsi, 2024 et 2000 sont bissextiles, mais 1900 et 2100 ne le sont pas. Dessine d’abord les décisions, puis code-les avec des <code>if</code> imbriqués.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Dessine un arbre. Première question : l’année se divise-t-elle par 4? Si non, c’est fini. Si oui, pose la question suivante : se divise-t-elle par 100? Où va la question sur 400?</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>« Se divise sans reste » s’écrit avec <code>%</code>. Chaque nouvelle question se place à l’intérieur du « oui » de la précédente, avec quatre espaces de plus.</p>
+<pre class="py">if annee % 4 == 0:
+    if annee % 100 == 0:
+        ___
+    else:
+        print("bissextile")
+else:
+    print("pas bissextile")
+</pre>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Teste avec 2024, 2023, 2000 et 1900. À la place du <code>___</code>, il reste une seule question, et deux réponses possibles.</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
+<ul>
+<li><strong>Qui est le plus grand?</strong> Merry et Pippin se disputent pour savoir qui est le plus grand. Demande les deux tailles et affiche la plus grande. Que fait ton programme si elles sont égales? Décide, et fais-le exprès.</li>
+<li><strong>Les portes de la Moria.</strong> Demande le mot de passe. Si c’est « mellon », le mot elfique qui veut dire « ami », les portes s’ouvrent. Sinon, elles restent fermées. Les majuscules ne doivent pas compter.</li>
+</ul>
+</section>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>Écris la ligne <code>if</code> pour chaque cas : le mot de passe est exactement « mellon », le sac pèse moins de 50, le nombre d’orques est un multiple de 5.</p>
 <details>
@@ -192,16 +257,11 @@ print("Tenez la porte.")
 </details>
 <section class="handin" data-day="15" data-course="ics3u">
 <h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
-<p>Ton programme des années bissextiles (exercice 5), ou la dernière question que tu as terminée.</p>
+<p>Ton programme du col de montagne, avec les trois nombres que tu as testés dans un commentaire.</p>
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-15"># Jour 15 : Prendre des décisions avec if et else
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-le-seigneur-des-anneaux">Quête secondaire : Le Seigneur des anneaux</h2>
-<p>Programme les portes de la Moria. Demande le mot de passe. Si c’est « mellon », le mot elfique qui veut dire « ami », les portes s’ouvrent. Sinon, elles restent fermées. Les majuscules ne doivent pas compter.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

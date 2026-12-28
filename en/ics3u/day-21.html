@@ -77,10 +77,8 @@
 <li><a href="#range">range()</a></li>
 <li><a href="#loops-inside-loops">Loops inside loops</a></li>
 <li><a href="#practice">Practice</a></li>
-<li><a href="#today-s-project-password-maker-for-the-gates-of">Today’s project</a></li>
 <li><a href="#exit-ticket">Exit ticket</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#side-quest-the-lord-of-the-rings">Side quest</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
 </ol>
@@ -144,25 +142,36 @@ print(total)
 <p>How many times does the inside line run? 3 × 5 = 15.</p>
 <p>In <code>{row * column:4}</code>, the <code>:4</code> means "make this at least 4 characters wide". That is what lines the columns up.</p>
 <h2 id="practice">Practice</h2>
-<p><strong>1.</strong> Bilbo numbers his party invitations with even numbers only. Print the even numbers from 2 to 100 and their total.</p>
-<p><strong>2. FizzBuzz, the Middle-earth way.</strong> FizzBuzz is a famous interview question. Print 1 to 100, but for multiples of 3 print "Elf", for multiples of 5 print "Dwarf", and for multiples of both print "ElfDwarf". Which case must you check first?</p>
-<p><strong>3. The Lonely Mountain.</strong> Ask for a height, and print one side of the mountain in stars.</p>
-<pre class="out">*
-**
-***
-****
-</pre>
-<p><strong>4.</strong> Dwarves say that prime numbers are lucky. Ask for a number and print whether it is <strong>prime</strong>. A prime has no divisors except 1 and itself.</p>
+<p class="small">Start with the warm-up task, or go straight to the regular task if the lesson is clear to you. Everybody does the regular task. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> Beacons and elves</h3>
+<p><strong>First, the beacons of Gondor.</strong> Use <code>range()</code> to print "Beacon 1 is lit!" up to 7, and then "Rohan will answer."</p>
+<p><strong>Then, FizzBuzz, the Middle-earth way.</strong> FizzBuzz is a famous interview question. Print the numbers from 1 to 100. For multiples of 3, print "Elf" instead. For multiples of 5, print "Dwarf". For multiples of both, print "ElfDwarf". Which case must you check first?</p>
+<div class="hints">
 <details>
-<summary>Hint</summary>
-<p>Try dividing by every number from 2 up to the number minus 1. Count how many divide evenly. If the count is 0, it is prime.</p>
+<summary>Hint 1 of 3</summary>
+<p><code>range()</code> stops before the stop value. To get to 7, what stop do you need? And to get to 100?</p>
 </details>
-<div class="project">
-<h2 id="today-s-project-password-maker-for-the-gates-of">Today’s project: password maker for the gates of Moria</h2>
-<p>The old password to the gates of Moria was far too easy to guess. Make a better one. Ask how many letters, digits and symbols the gatekeeper wants. Then build a random password from them.</p>
+<details>
+<summary>Hint 2 of 3</summary>
+<p>A multiple of 3 leaves a remainder of 0 when you divide it by 3. What should 15 print? If you check 3 first, what does it print?</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Python takes the first true path, so the most precise case goes at the top.</p>
+<pre class="py">for number in range(1, 101):
+    if number % 3 == 0 and number % 5 == 0:
+        print("ElfDwarf")
+    elif ___:
+        print("Elf")
+</pre>
+</details>
 </div>
-<p><strong>Version 1:</strong> pick the letters first, then digits, then symbols, giving something like <code>kTqP83!&amp;</code>.</p>
-<p><strong>Version 2:</strong> mix up the order, giving something like <code>8k&amp;TP!3q</code>. Put the characters in a list, then use <code>random.shuffle(my_list)</code>.</p>
+</section>
+<section class="level">
+<h3><b>Regular task</b> A password for the gates of Moria</h3>
+<p>The old password to the gates of Moria was far too easy to guess. Make a better one. Ask how many letters, digits and symbols the gatekeeper wants. Then build a random password from them. You get something like <code>kTqP83!&amp;</code>: first the letters, then the digits, then the symbols.</p>
 <pre class="py run" data-name="Password maker">import random
 LETTERS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 DIGITS = "0123456789"
@@ -174,6 +183,46 @@ letter_count = int(input("How many letters? "))
 <p><strong>Good to know</strong></p>
 <p>Day 18’s documentation said not to use <code>random</code> for real security. In a real password program, use <code>secrets.choice()</code>, which works the same way.</p>
 </div>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>Start smaller: print a single random letter. Then repeat that action as many times as the gatekeeper asked for.</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p>A string can be an accumulator. Start with <code>password = ""</code>, and add one character to the end on each trip, with <code>+=</code>. Which function from Day 19 picks a random item?</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Here are the letters. The digits and the symbols work the same way, with two more questions and two more loops.</p>
+<pre class="py">password = ""
+for i in range(letter_count):
+    password += random.choice(___)
+print(password)
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> A shuffled password</h3>
+<p>Mix up the order, to get something like <code>8k&amp;TP!3q</code>. Put the characters in a list, then use <code>random.shuffle(my_list)</code>.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>Replace the string with an empty list, and <code>+=</code> with <code>.append()</code>. After <code>random.shuffle()</code>, the list itself is in a new order.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>What is left is to join the characters again. That is another accumulator: start with an empty string and loop over the shuffled list.</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
+<ul>
+<li><strong>Prime numbers.</strong> Dwarves say that prime numbers are lucky. Ask for a number and print whether it is <strong>prime</strong>, which means it has no divisors except 1 and itself. Try dividing by every number from 2 up to the number minus 1, and count how many divide evenly.</li>
+<li><strong>The Lonely Mountain.</strong> Ask for a height, and print one side of the mountain in stars: one star on the first row, two on the second, and so on.</li>
+<li>Bilbo numbers his party invitations with even numbers only. Print the even numbers from 2 to 100 and their total.</li>
+</ul>
+</section>
 <h2 id="exit-ticket">Exit ticket</h2>
 <p>What does <code>for i in range(2, 10, 3): print(i)</code> print?</p>
 <details>
@@ -186,12 +235,7 @@ letter_count = int(input("How many letters? "))
 <pre class="py run" data-name="My hand-in" data-save="day-21"># Day 21: range, nested loops and a password maker
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
-</section>
-<section class="quest">
-<h2 id="side-quest-the-lord-of-the-rings">Side quest: The Lord of the Rings</h2>
-<p>Light the seven beacons of Gondor. Use <code>range()</code> to print "Beacon 1 is lit!" up to 7, and then "Rohan will answer." For more, print a mountain of <code>^</code> characters with a nested loop: one on the first row, two on the second, up to five.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

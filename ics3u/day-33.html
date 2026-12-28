@@ -75,7 +75,6 @@
 <li><a href="#projet-du-jour-la-calculatrice-de-l-ordinateur-d">Projet du jour</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-star-wars">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -139,21 +138,11 @@ Quel est le nombre suivant? 5
 24.0 / 5.0 = 4.8
 </pre>
 <p>Ici, on a calculé le carburant pour un voyage de 8 parsecs à 3 unités par parsec, puis on l’a partagé entre 5 vaisseaux.</p>
-<p>Étapes :</p>
-<ol>
-<li>Écris les quatre fonctions. Chacune <strong>renvoie</strong> sa réponse.</li>
-<li>Place-les dans le dictionnaire <code>operations</code>.</li>
-<li>Demande le premier nombre. Affiche les symboles avec une boucle <code>for</code> sur le dictionnaire.</li>
-<li>Demande l’opération et le nombre suivant, puis calcule et affiche.</li>
-<li>Utilise une boucle, pour qu’avec « o » la réponse devienne le nouveau premier nombre.</li>
-<li>Avec « n », recommence depuis le début.</li>
-</ol>
-<p><strong>À prévoir :</strong></p>
-<ul>
-<li>un symbole qui n’est pas dans le dictionnaire : redemande</li>
-<li>une division par zéro : affiche un message, et garde l’ancien nombre</li>
-</ul>
-<p><strong>Pour aller plus loin :</strong> ajoute <code>**</code> et <code>%</code>, une racine carrée qui n’a besoin que d’un seul nombre, ou un historique (une liste) qui s’affiche quand on tape « h ».</p>
+<p class="small">L’échauffement est la première partie de ton programme, et la tâche du jour la continue : fais les deux. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Quatre fonctions dans un dictionnaire</h3>
+<p>Écris les quatre fonctions : <code>additionner</code>, <code>soustraire</code>, <code>multiplier</code> et <code>diviser</code>. Chacune <strong>renvoie</strong> sa réponse. Place-les ensuite dans le dictionnaire <code>operations</code>, et vérifie : <code>print(operations["*"](8, 3))</code> affiche 24.</p>
 <pre class="py run" data-name="La calculatrice">def additionner(a, b):
     """Renvoie la somme de a et de b."""
     return a + b
@@ -164,6 +153,79 @@ operations = {
 
 premier = float(input("Quel est le premier nombre? "))
 </pre>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p><code>additionner</code> est déjà écrite. Les trois autres ont la même forme : seuls le nom, la phrase et le signe changent.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Dans le dictionnaire, le nom de la fonction s’écrit sans parenthèses. Avec des parenthèses, tu l’appellerais tout de suite.</p>
+<pre class="py">operations = {
+    "+": additionner,
+    "-": ___,
+}
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Une calculatrice qui continue</h3>
+<p>Continue avec tes quatre fonctions de l’échauffement.</p>
+<ol>
+<li>Demande le premier nombre. Affiche les symboles avec une boucle <code>for</code> sur le dictionnaire.</li>
+<li>Demande l’opération et le nombre suivant, puis calcule et affiche.</li>
+<li>Utilise une boucle, pour qu’avec « o » la réponse devienne le nouveau premier nombre.</li>
+<li>Avec « n », recommence depuis le début.</li>
+</ol>
+<p><strong>À prévoir :</strong></p>
+<ul>
+<li>un symbole qui n’est pas dans le dictionnaire : redemande</li>
+<li>une division par zéro : affiche un message, et garde l’ancien nombre</li>
+</ul>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Fais fonctionner un seul calcul avant d’ajouter la boucle. Prends l’exemple ci-dessus : 8, puis <code>*</code>, puis 3. Le programme doit afficher <code>8.0 * 3.0 = 24.0</code>.</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p><code>operations[symbole]</code> te donne la bonne fonction, et tu l’appelles avec les deux nombres. Pour redemander un symbole absent, c’est la boucle de validation du jour 22 : <code>while symbole not in operations:</code>.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Voici le cœur du programme. La ligne qui permet de continuer est la dernière : à la fin du tour, la réponse devient le premier nombre.</p>
+<pre class="py">while continuer:
+    symbole = input("Choisis une opération : ")
+    second = float(input("Quel est le nombre suivant? "))
+    reponse = operations[___](___, ___)
+    print(f"{premier} {symbole} {second} = {reponse}")
+    continuer = input(f"Tape o pour continuer avec {reponse} : ") == "o"
+    premier = ___
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Un historique</h3>
+<p>Ajoute un historique : une liste qui garde chaque calcul, et qui s’affiche quand on tape « h ».</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Où faut-il créer la liste vide pour qu’elle ne s’efface pas à chaque tour? À quel moment as-tu un calcul complet à y ajouter?</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Ajoute à la liste la même chaîne f que tu affiches déjà. Quand on tape « h », parcours la liste avec une boucle <code>for</code>, puis repose la question.</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
+<ul>
+<li>Ajoute <code>**</code> et <code>%</code>. Combien de lignes as-tu dû changer?</li>
+<li>Ajoute une racine carrée, qui n’a besoin que d’un seul nombre.</li>
+<li><strong>L’hyperpropulsion.</strong> Ajoute une opération qui reçoit une distance en années-lumière et une vitesse en années-lumière par heure, et qui renvoie la durée du voyage en heures.</li>
+</ul>
+</section>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>La calculatrice de ta ou ton camarade affiche <code>None</code> après chaque réponse. Quelle erreur a été faite?</p>
 <details>
@@ -176,12 +238,7 @@ premier = float(input("Quel est le premier nombre? "))
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-33"># Jour 33 : Construis une calculatrice
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-star-wars">Quête secondaire : Star Wars</h2>
-<p>Ajoute une opération « hyperpropulsion » à ta calculatrice. À partir d’une distance en années-lumière et d’une vitesse en années-lumière par heure, elle renvoie la durée du voyage en heures.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

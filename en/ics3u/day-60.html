@@ -74,7 +74,6 @@
 <li><a href="#practice">Practice</a></li>
 <li><a href="#exit-ticket">Exit ticket</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#side-quest-jurassic-park">Side quest</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
 </ol>
@@ -189,10 +188,69 @@ print(load_tours())
 <p>The second <code>except</code> is for a file that is there but does not hold a number.</p>
 <h2 id="practice">Practice</h2>
 <p>Do these in PyCharm, so that you can see the files. (On this page, files vanish after each run.)</p>
-<p><strong>1. Logbook.</strong> Ask for the time and for what happened in the park, and add one line to <code>logbook.txt</code>. Run it three times, then look at the file.</p>
-<p><strong>2. High score.</strong> Give Pixel Python or your arcade game a high score that survives. Use the pattern of <code>load_tours()</code>. Write to the file only if the high score was beaten.</p>
-<p><strong>3. Line counter.</strong> Ask for a file name, and print the number of lines, words and characters. Try it on your logbook. Handle a missing file.</p>
-<p><strong>4. Two shifts.</strong> Make two files of fence numbers, one number on each line: the fences that the day shift checked, and the fences that the night shift checked. Print the numbers that are in both.</p>
+<p class="small">Start with the warm-up task, or go straight to the regular task if the lesson is clear to you. Everybody does the regular task. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> The logbook</h3>
+<p>Ask for the time and for what happened in the park, and add one line to <code>logbook.txt</code>. Run it three times, then look at the file.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>After three runs, the file must hold three lines. Which of the three modes keeps what is already in the file?</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p><code>write()</code> does not start a new line for you. What do you have to add at the end of the string?</p>
+<pre class="py">time = input("What time is it? ")
+event = input("What happened in the park? ")
+with open("logbook.txt", ___, encoding="utf-8") as file:
+    file.write(f"{time} {event}___")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> Counting eggs</h3>
+<p>Each time the program runs, one more egg hatches: it reads a number from <code>eggs.txt</code>, adds 1, saves the new number and prints "Egg number 3 has hatched". The first run prints 1.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>Write the four steps in order: read, add, save, print. Which one cannot work the very first time, and why?</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p>The function <code>load_tours()</code>, in the section "If the file is not there", does exactly the first step. Change the name of the function and the name of the file.</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Here is the rest. The file holds only text, so the number must become a string again before you write it.</p>
+<pre class="py">eggs = load_eggs() + 1
+with open("eggs.txt", ___, encoding="utf-8") as file:
+    file.write(___(eggs))
+print(f"Egg number {eggs} has hatched")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> Two shifts</h3>
+<p>Make two files of fence numbers, one number on each line: the fences that the day shift checked, and the fences that the night shift checked. Print the numbers that are in both.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>You must read two files in the same way. Write a single function, <code>read_numbers(name)</code>, which returns a list of integers.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>To compare, loop over one list and ask, for each number, whether it is in the other. Watch for empty lines at the end of a file: <code>int("")</code> causes an error. What does <code>line.strip()</code> give for an empty line?</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
+<ul>
+<li><strong>High score.</strong> Give Pixel Python or your arcade game a high score that survives. Use the pattern of <code>load_tours()</code>. Write to the file only if the high score was beaten.</li>
+<li><strong>Line counter.</strong> Ask for a file name, and print the number of lines, words and characters. Try it on your logbook. Handle a missing file.</li>
+</ul>
+</section>
 <h2 id="exit-ticket">Exit ticket</h2>
 <p>You open a file with <code>"w"</code> only to look at it. What just happened?</p>
 <details>
@@ -201,16 +259,11 @@ print(load_tours())
 </details>
 <section class="handin" data-day="60" data-course="ics3u">
 <h2 id="hand-in-today">Hand in today</h2>
-<p>Your logbook program (practice 1) and the <code>logbook.txt</code> that it made.</p>
+<p>Your egg counter (the regular task), after three runs, and the <code>eggs.txt</code> that it made.</p>
 <pre class="py run" data-name="My hand-in" data-save="day-60"># Day 60: Reading and writing files: the park&#x27;s logbook
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
-</section>
-<section class="quest">
-<h2 id="side-quest-jurassic-park">Side quest: Jurassic Park</h2>
-<p>Count the eggs. Each time the program runs, one more egg hatches: it reads a number from <code>eggs.txt</code>, adds 1, saves the new number and prints "Egg number 3 has hatched". The first run prints 1.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

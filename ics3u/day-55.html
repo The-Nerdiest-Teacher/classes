@@ -75,7 +75,7 @@
 <li><a href="#rater-la-balle">Rater la balle</a></li>
 <li><a href="#le-pointage">Le pointage</a></li>
 <li><a href="#la-vitesse">La vitesse</a></li>
-<li><a href="#pour-aller-plus-loin">Pour aller plus loin</a></li>
+<li><a href="#a-toi-de-construire">À toi de construire</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
@@ -118,12 +118,72 @@
 <figcaption>Deux classes que tu as écrites, et une que tu as réutilisée</figcaption>
 </figure>
 
-<h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>
+<h2 id="a-toi-de-construire">À toi de construire</h2>
+<p class="small">L’échauffement est la première partie de ton programme, et la tâche du jour la continue : fais les deux. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Les deux raquettes renvoient la balle</h3>
+<p>Ajoute le test de la leçon pour la raquette de droite, puis écris celui de gauche. Corrige aussi la balle collante.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>À gauche, les nombres sont négatifs. « Assez loin sur le côté » veut donc dire plus petit que -325. Vers quel côté la balle doit-elle se diriger pour rebondir à gauche?</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Il y a trois conditions, reliées par <code>and</code> : la direction, la distance et la position.</p>
+<pre class="py">if balle.pas_x &lt; 0 and balle.distance(___) &lt; 60 and balle.xcor() &lt; ___:
+    balle.rebond_x()
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Le pointage et la vitesse</h3>
+<p>Termine le jeu, dans cet ordre : <code>recentrer()</code>, <code>TableauPointage</code> avec ses deux pointages, puis la vitesse qui augmente. Joue après chaque étape.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p><code>recentrer()</code> appartient à <code>Balle</code>. Appelle-la quand la balle sort à droite, puis quand elle sort à gauche : ce sont deux <code>if</code> séparés dans la boucle de jeu, parce que les points ne vont pas au même côté.</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Pour le pointage, reprends la classe de Pixel Python. Un seul attribut en devient deux, et une seule méthode pour augmenter en devient deux aussi. Le nom, la police et <code>clear()</code> ne changent pas.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Pour la vitesse, tout se passe dans <code>Balle</code>. Une méthode peut faire deux choses à la fois : rebondir et raccourcir la pause.</p>
+<pre class="py">    def frapper(self):
+        self.rebond_x()
+        self.pause *= ___
+
+    def recentrer(self):
+        self.goto(0, 0)
+        self.pause = ___
+        self.rebond_x()
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Contre l’ordinateur</h3>
+<p>La raquette de gauche suit la balle toute seule. Comment fais-tu pour qu’on puisse la battre?</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>À chaque image, compare le y de la balle avec le y de la raquette. Si la balle est plus haut, la raquette monte. Sinon, elle descend.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Une raquette parfaite n’est pas amusante. Elle pourrait bouger seulement une fois sur trois, au hasard, ou seulement quand la balle est de son côté. Lequel de ces choix donne la meilleure partie? Essaie-les.</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
 <ul>
 <li>Le premier côté à 7 points gagne, avec un message.</li>
 <li>L’angle du rebond dépend de l’endroit où la balle frappe la raquette.</li>
-<li><strong>Contre l’ordinateur.</strong> La raquette de gauche suit la balle. Comment fais-tu pour qu’on puisse la battre?</li>
 </ul>
+</section>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>Deux images avant un contact, la balle est à x = 318 et avance de 5. Écris x pour chacune des quatre images suivantes. À quelle image la balle rebondit-elle?</p>
 <details>
@@ -136,7 +196,7 @@
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-55"># Jour 55 : Un jeu de raquettes, partie 2 : les collisions et le pointage
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

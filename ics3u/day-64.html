@@ -73,7 +73,6 @@
 <li><a href="#projet-du-jour-le-minuteur-de-la-salle-de-contro">Projet du jour</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-le-parc-jurassique">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -140,9 +139,28 @@ print(f"{secondes // 60:02}:{secondes % 60:02}")
 <figcaption>Une conception possible, en vert jungle</figcaption>
 </figure>
 
+<p class="small">L’échauffement est la première partie de ton programme, et la tâche du jour la continue : fais les deux. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Une fenêtre et ses constantes</h3>
 <ol>
 <li>Crée des constantes : <code>TRAVAIL_MIN = 25</code>, <code>PAUSE_MIN = 5</code>, <code>LONGUE_PAUSE_MIN = 20</code>. <strong>Pendant tes tests, donne-leur de toutes petites valeurs</strong>, sinon tu attendras toute la journée.</li>
 <li>Dispose une étiquette de titre, le temps, deux boutons et une étiquette pour les crochets.</li>
+</ol>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Fais un croquis avec des rangées et des colonnes, comme pour ton convertisseur. Quels composants couvrent deux colonnes?</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Le minuteur changera le titre, le temps et les crochets. Garde donc chacune de ces étiquettes dans une variable, ou dans un attribut si tu écris une classe.</p>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Un minuteur qui change de période</h3>
+<ol>
 <li><code>demarrer()</code> ajoute 1 au tour. Un tour impair est une période de travail. Le huitième est une longue pause. Les autres tours pairs sont de courtes pauses.</li>
 <li><code>decompte()</code> affiche le temps. À 0, elle appelle <code>demarrer()</code> pour la période suivante.</li>
 <li><code>remettre_a_zero()</code> annule la minuterie et remet tout comme au début.</li>
@@ -153,12 +171,57 @@ print(f"{secondes // 60:02}:{secondes % 60:02}")
 <p><strong>Cliquer deux fois sur Démarrer</strong></p>
 <p>Deux minuteries tournent maintenant en même temps, et le temps descend de deux secondes à la fois. Comment vas-tu l’empêcher? Tu peux désactiver un bouton avec <code>bouton.config(state="disabled")</code>.</p>
 </div>
-<p><strong>Pour aller plus loin</strong></p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Fais fonctionner une seule période d’abord. <code>decompte()</code> ressemble à celle de la leçon, et la section « Les minutes et les secondes » te donne l’affichage.</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Pour choisir la période, écris les tours de 1 à 8 sur une feuille, avec le nom de chaque période. Quel test vient en premier dans ton <code>if</code>? Le crochet de plus dépend aussi du tour : que donne <code>tour // 2</code>?</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Voici les deux méthodes principales, dans une classe. Remplace les <code>___</code>.</p>
+<pre class="py">    def demarrer(self):
+        self.tour += 1
+        if self.tour % 2 == 1:
+            self.decompte(TRAVAIL_MIN * 60)
+        elif self.tour == ___:
+            self.decompte(LONGUE_PAUSE_MIN * 60)
+        else:
+            self.decompte(___)
+
+    def decompte(self, secondes):
+        self.temps.config(text=f"{secondes // 60:02}:{secondes % 60:02}")
+        if secondes &gt; 0:
+            self.minuterie = self.fenetre.after(1000, self.decompte, ___)
+        else:
+            self.demarrer()
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Le bouton Passer</h3>
+<p>Ajoute un bouton Passer, qui termine la période en cours et commence tout de suite la suivante.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Une minuterie est déjà en route quand on clique. Que se passe-t-il si tu commences la période suivante sans l’arrêter? Relis la note « Cliquer deux fois sur Démarrer ».</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Deux des lignes dont tu as besoin sont déjà dans <code>remettre_a_zero()</code> et dans <code>decompte()</code>. Que fait ton bouton si aucune période n’a commencé?</p>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
 <ul>
 <li>Pendant chaque pause, affiche un conseil santé choisi dans une liste : regarde au loin, étire-toi, bois un peu d’eau.</li>
 <li>Utilise un <code>Canvas</code> avec un cercle qui rétrécit à mesure que le temps passe.</li>
 <li>Laisse la personne régler les durées, ou fais entendre un son avec <code>fenetre.bell()</code>.</li>
 </ul>
+</section>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>Pourquoi un programme à fenêtre ne doit-il jamais utiliser <code>time.sleep(1500)</code>? Nomme aussi deux choses dont ton corps a besoin pendant une pause loin de l’écran.</p>
 <details>
@@ -171,12 +234,7 @@ print(f"{secondes // 60:02}:{secondes % 60:02}")
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-64"># Jour 64 : Un minuteur pour la salle de contrôle
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-le-parc-jurassique">Quête secondaire : Le Parc jurassique</h2>
-<p>Ajoute un bouton Passer qui termine la période en cours et commence tout de suite la suivante.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

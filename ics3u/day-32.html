@@ -77,7 +77,6 @@
 <li><a href="#exercices">Exercices</a></li>
 <li><a href="#billet-de-sortie">Billet de sortie</a></li>
 <li><a href="#a-remettre-aujourd-hui">À remettre aujourd’hui</a></li>
-<li><a href="#quete-secondaire-star-wars">Quête secondaire</a></li>
 <li><a href="#nouveau-aujourd-hui">Nouveau aujourd’hui</a></li>
 <li><a href="#au-prochain-cours">Au prochain cours</a></li>
 </ol>
@@ -158,20 +157,89 @@ print(distance(5, 12))
 <p>Écris ce que la fonction renvoie, et non comment elle fonctionne à l’intérieur.</p>
 <h2 id="exercices">Exercices</h2>
 <p>Écris chaque fonction avec une chaîne de documentation, et teste-la au moins trois fois.</p>
+<p class="small">Commence par l’échauffement, ou passe directement à la tâche du jour si la leçon est claire pour toi. Tout le monde fait la tâche du jour. Le défi est facultatif. Quand tu bloques, ouvre un indice, puis essaie de nouveau avant d’ouvrir le suivant. Dans un indice, <code>___</code> marque ce qu’il te reste à écrire.</p>
+
+<section class="level">
+<h3><b>Échauffement</b> Le niveau de Force</h3>
+<p>Écris une fonction <code>niveau_de_force(compte)</code> qui renvoie « Jedi » quand le compte est de 7000 ou plus, et « pas encore » autrement. Affiche le résultat pour 20000, et pour un nombre de ton choix.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>La fonction renvoie la réponse, elle ne l’affiche pas. Où va donc le <code>print()</code>? Regarde comment <code>type_de_vaisseau()</code> est appelée, dans la section « return termine la fonction ».</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>Un seul <code>if</code> suffit, parce que <code>return</code> termine la fonction.</p>
+<pre class="py">def niveau_de_force(compte):
+    """Renvoie Jedi si le compte est assez élevé."""
+    if compte &gt;= ___:
+        return ___
+    return "pas encore"
+
+print(niveau_de_force(20000))
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Tâche du jour</b> Trois fonctions pour le vaisseau</h3>
 <p><strong>1.</strong> Un droïde de protocole doit annoncer les invités correctement. <code>formater_nom(prenom, nom)</code> renvoie le nom avec les majuscules : <code>formater_nom("lEIA", "ORGANA")</code> donne <code>"Leia Organa"</code>. Cherche ce que fait <code>.title()</code>. Si l’un des deux noms est vide, renvoie <code>"Entre les deux noms"</code>.</p>
 <p><strong>2.</strong> Un saut dans l’hyperespace consomme 3 unités de carburant par parsec. <code>peut_sauter(carburant, distance)</code> renvoie <code>True</code> ou <code>False</code>. <code>peut_sauter(60, 20)</code> donne <code>True</code>, et <code>peut_sauter(60, 21)</code> donne <code>False</code>.</p>
-<p><strong>3.</strong> <code>a_portee(carburant, distances)</code> renvoie la liste des planètes que le vaisseau peut atteindre. <code>distances</code> est un dictionnaire comme <code>{"Hoth": 12, "Endor": 25, "Dagobah": 18}</code>. Sers-toi de ta fonction <code>peut_sauter()</code>. Avec 60 unités de carburant, elle donne <code>['Hoth', 'Dagobah']</code>.</p>
-<p><strong>4.</strong> <code>plus_eleve(mesures)</code> renvoie le plus grand nombre d’une liste, sans <code>max()</code>. Teste-la avec les températures de Hoth, <code>[-62, -40, -55]</code>.</p>
-<p><strong>5.</strong> Un droïde sonde capte un signal étrange. <code>est_palindrome(texte)</code> renvoie <code>True</code> si le texte se lit de la même façon à l’envers. « Engage le jeu que je le gagne » compte, alors ignore les espaces et les majuscules.</p>
-<details>
-<summary>Indice</summary>
-<p>Voici deux nouveaux outils. <code>texte.replace(" ", "")</code> donne le texte sans ses espaces (<em>replace</em> veut dire « remplacer »), et <code>texte[::-1]</code> est une tranche qui prend tout le texte à l’envers. Nettoie d’abord le texte, puis compare-le à son inverse.</p>
-</details>
+<p><strong>3.</strong> <code>plus_eleve(mesures)</code> renvoie le plus grand nombre d’une liste, sans <code>max()</code>. Teste-la avec les températures de Hoth, <code>[-62, -40, -55]</code>.</p>
 <pre class="py run" data-name="Tes fonctions">def peut_sauter(carburant, distance):
     """Renvoie True s'il y a assez de carburant pour un saut de cette distance."""
 
 print(peut_sauter(60, 20), peut_sauter(60, 21))
 </pre>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 3</summary>
+<p>Écris une fonction à la fois, et teste-la avec les exemples de l’énoncé avant de passer à la suivante. Pour chacune, demande-toi : qu’est-ce qui entre, et qu’est-ce qui sort?</p>
+</details>
+<details>
+<summary>Indice 2 sur 3</summary>
+<p>Pour la première, un texte vide est égal à <code>""</code> : occupe-toi de ce cas en premier, avec un <code>return</code>. Pour la deuxième, une comparaison donne déjà <code>True</code> ou <code>False</code>. Pour la troisième, reprends « Trouver le maximum » du jour 20, et commence avec le premier élément, pas avec 0.</p>
+</details>
+<details>
+<summary>Indice 3 sur 3</summary>
+<p>Voici la fin de chaque fonction. Remplace les <code>___</code>.</p>
+<pre class="py">    return f"{prenom.title()} {___}"          # formater_nom
+
+    return carburant &gt;= ___                   # peut_sauter
+
+    maximum = mesures[0]                      # plus_eleve
+    for n in mesures:
+        if n &gt; maximum:
+            maximum = ___
+    return maximum
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Défi</b> Les planètes à portée</h3>
+<p><code>a_portee(carburant, distances)</code> renvoie la liste des planètes que le vaisseau peut atteindre. <code>distances</code> est un dictionnaire comme <code>{"Hoth": 12, "Endor": 25, "Dagobah": 18}</code>. Sers-toi de ta fonction <code>peut_sauter()</code>. Avec 60 unités de carburant, elle donne <code>['Hoth', 'Dagobah']</code>.</p>
+<div class="hints">
+<details>
+<summary>Indice 1 sur 2</summary>
+<p>Parcours le dictionnaire. Pour chaque planète, pose la question à <code>peut_sauter()</code>, et ajoute la planète à une liste si la réponse est <code>True</code>.</p>
+</details>
+<details>
+<summary>Indice 2 sur 2</summary>
+<p>La boucle te donne les noms des planètes. La distance se trouve avec <code>distances[planete]</code>. Que devient <code>if</code> quand la fonction donne déjà <code>True</code> ou <code>False</code>?</p>
+<pre class="py">    planetes = []
+    for planete in distances:
+        if peut_sauter(carburant, ___):
+            planetes.append(___)
+    return planetes
+</pre>
+</details>
+</div>
+<p><strong>S’il te reste du temps</strong></p>
+<ul>
+<li><strong>Le palindrome.</strong> Un droïde sonde capte un signal étrange. <code>est_palindrome(texte)</code> renvoie <code>True</code> si le texte se lit de la même façon à l’envers. « Engage le jeu que je le gagne » compte, alors ignore les espaces et les majuscules. Voici deux nouveaux outils : <code>texte.replace(" ", "")</code> donne le texte sans ses espaces (<em>replace</em> veut dire « remplacer »), et <code>texte[::-1]</code> est une tranche qui prend tout le texte à l’envers. Nettoie d’abord le texte, puis compare-le à son inverse.</li>
+</ul>
+</section>
 <h2 id="billet-de-sortie">Billet de sortie</h2>
 <p>Lesquelles de ces fonctions devraient afficher, et lesquelles devraient renvoyer une valeur? <code>afficher_carte</code>, <code>carburant_necessaire</code>, <code>est_code_valide</code>, <code>dessiner_cockpit</code></p>
 <details>
@@ -180,16 +248,11 @@ print(peut_sauter(60, 20), peut_sauter(60, 21))
 </details>
 <section class="handin" data-day="32" data-course="ics3u">
 <h2 id="a-remettre-aujourd-hui">À remettre aujourd’hui</h2>
-<p>Tes cinq fonctions, chacune avec une chaîne de documentation et trois tests.</p>
+<p>Tes trois fonctions pour le vaisseau, chacune avec une chaîne de documentation et trois tests.</p>
 <pre class="py run" data-name="Ma remise du jour" data-save="jour-32"># Jour 32 : Les fonctions qui renvoient une réponse
 
 </pre>
-<p class="small">Exécute-le, puis remets-le ci-dessous. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
-</section>
-<section class="quest">
-<h2 id="quete-secondaire-star-wars">Quête secondaire : Star Wars</h2>
-<p>Écris une fonction <code>niveau_de_force(compte)</code> qui renvoie « Jedi » quand le compte est de 7000 ou plus, et « pas encore » autrement. Affiche le résultat pour 20000, et pour un nombre de ton choix.</p>
-<p class="small">Facultatif. Tu n’as besoin que de ce que tu as appris jusqu’ici.</p>
+<p class="small">Exécute-le, puis remets-le ci-dessous, avec le défi si tu l’as fait. Si tu as travaillé dans PyCharm, ajoute ton fichier.</p>
 </section>
 <section class="new">
 <h2 id="nouveau-aujourd-hui">Nouveau aujourd’hui</h2>

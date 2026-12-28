@@ -77,7 +77,6 @@
 <li><a href="#today-s-project-find-the-rebel-base">Today’s project</a></li>
 <li><a href="#exit-ticket">Exit ticket</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#side-quest-star-wars">Side quest</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
 </ol>
@@ -147,15 +146,79 @@ print(shields)
 <h2 id="today-s-project-find-the-rebel-base">Today’s project: find the Rebel base</h2>
 <p>The Rebel base is hidden in one of 100 sectors, numbered from 1 to 100. The player commands the Imperial probe droids, and chooses easy (10 probes) or hard (5 probes). After each guess, the game says "too high" or "too low".</p>
 </div>
-<p>Requirements:</p>
+<p class="small">The warm-up task is the first part of your program, and the regular task continues it: do both. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> Choose the difficulty</h3>
+<p>Make two constants, <code>EASY_TURNS = 10</code> and <code>HARD_TURNS = 5</code>. Then write <code>set_difficulty()</code>, which asks for "easy" or "hard" and <strong>returns</strong> the number of turns. Test it alone: <code>print(set_difficulty())</code>.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>The function has two possible results, and they are your two constants. Return the constant, rather than typing 10 or 5 a second time.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>Ask for the level inside the function. One <code>if</code> with a <code>return</code> takes care of the easy level. What is left after that?</p>
+<pre class="py">def set_difficulty():
+    level = input("easy or hard? ")
+    if level == "easy":
+        return ___
+    return ___
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> Find the Rebel base</h3>
+<p>Build the full game around <code>set_difficulty()</code>. It also needs:</p>
 <ul>
-<li>constants for the number of guesses</li>
-<li>a function <code>set_difficulty()</code> that returns the number of turns</li>
+<li>a secret sector, from 1 to 100, chosen at random</li>
 <li>a function <code>check(guess, answer, turns)</code> that prints a hint and returns the turns that are left</li>
 <li>no use of <code>global</code></li>
 </ul>
 <p><strong>Test it</strong> by printing the answer at first. Remove that line when you finish.</p>
-<p><strong>Level up: turn it around.</strong> You hide the base, and the computer looks for it. If it always guesses the middle of what is left, how many guesses does it need, at most, for 1 to 100? This method is called <strong>binary search</strong>.</p>
+<p>When your game works, play it by always guessing the middle of what is left: 50 first, then 25 or 75. Each answer rules out half of the sectors. This method is called <strong>binary search</strong>.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>Draw one turn of the game: show the turns that are left, ask for a guess, check it, and the number of turns changes. What are the two ways for the game to end?</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p><code>check()</code> compares the guess with the answer and returns <code>turns - 1</code>, unless the guess is right. Do not forget to keep what it returns: look again at the section "Changing a global: the wrong way and the right way".</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Here is the game loop. You still have to write <code>check()</code>, and the message at the end.</p>
+<pre class="py">answer = random.randint(1, 100)
+turns = set_difficulty()
+guess = 0
+while turns &gt; 0 and guess != answer:
+    print(f"You have {turns} probes left.")
+    guess = int(input("Sector: "))
+    turns = check(___, ___, ___)
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> Turn it around</h3>
+<p>You hide the base, and the computer looks for it, with binary search. How many guesses does it need, at most, for 1 to 100?</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>The computer remembers two numbers: the lowest possible sector and the highest. At first, they are 1 and 100. The middle is <code>(low + high) // 2</code>.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>After "too low", the base is above the middle, so <code>low</code> becomes <code>middle + 1</code>. What does <code>high</code> become after "too high"? Count the turns, then try every secret from 1 to 100 to find the worst case.</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
+<ul>
+<li><strong>The docking bays of Mos Eisley.</strong> The player is a pilot looking for the right docking bay, numbered 1 to 94. Keep the number of bays in a constant. How many lines did you have to change?</li>
+</ul>
+</section>
 <h2 id="exit-ticket">Exit ticket</h2>
 <p>Why is a function that uses only its parameters and <code>return</code> easier to test than one that uses <code>global</code>?</p>
 <details>
@@ -168,12 +231,7 @@ print(shields)
 <pre class="py run" data-name="My hand-in" data-save="day-34"># Day 34: Scope, constants and a guessing game
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
-</section>
-<section class="quest">
-<h2 id="side-quest-star-wars">Side quest: Star Wars</h2>
-<p>Change the game for Mos Eisley. The player is a pilot looking for the right docking bay, numbered 1 to 94. Keep the number of bays in a constant.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

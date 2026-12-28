@@ -77,7 +77,6 @@
 <li><a href="#practice">Practice</a></li>
 <li><a href="#exit-ticket">Exit ticket</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#side-quest-star-wars">Side quest</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
 </ol>
@@ -158,20 +157,89 @@ print(distance(5, 12))
 <p>Write what the function gives back, not how it works inside.</p>
 <h2 id="practice">Practice</h2>
 <p>Write each function with a docstring, and test it at least three times.</p>
+<p class="small">Start with the warm-up task, or go straight to the regular task if the lesson is clear to you. Everybody does the regular task. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> Force level</h3>
+<p>Write a function <code>force_level(count)</code> that returns "Jedi" when the count is 7000 or more, and "not yet" otherwise. Print the result for 20000, and for a number that you choose.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>The function returns the answer, it does not print it. So where does the <code>print()</code> go? Look at how the function is called in the section "return ends the function".</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>One <code>if</code> is enough, because <code>return</code> ends the function.</p>
+<pre class="py">def force_level(count):
+    """Return Jedi if the count is high enough."""
+    if count &gt;= ___:
+        return ___
+    return "not yet"
+
+print(force_level(20000))
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> Three functions for the ship</h3>
 <p><strong>1.</strong> A protocol droid must announce guests properly. <code>format_name(first, last)</code> returns the name with capitals: <code>format_name("lEIA", "ORGANA")</code> gives <code>"Leia Organa"</code>. Look up <code>.title()</code>. If either name is empty, return <code>"Please enter both names"</code>.</p>
 <p><strong>2.</strong> A jump through hyperspace uses 3 units of fuel for each parsec. <code>can_jump(fuel, distance)</code> returns <code>True</code> or <code>False</code>. <code>can_jump(60, 20)</code> gives <code>True</code>, and <code>can_jump(60, 21)</code> gives <code>False</code>.</p>
-<p><strong>3.</strong> <code>in_range(fuel, distances)</code> returns a list of the planets the ship can reach. <code>distances</code> is a dictionary such as <code>{"Hoth": 12, "Endor": 25, "Dagobah": 18}</code>. Use your <code>can_jump()</code>. With 60 units of fuel, it gives <code>['Hoth', 'Dagobah']</code>.</p>
-<p><strong>4.</strong> <code>highest(readings)</code> returns the largest number in a list, without <code>max()</code>. Test it with the temperatures on Hoth, <code>[-62, -40, -55]</code>.</p>
-<p><strong>5.</strong> A probe droid picks up a strange signal. <code>is_palindrome(text)</code> returns <code>True</code> if the text reads the same backward. "Never odd or even" counts, so ignore spaces and capitals.</p>
-<details>
-<summary>Hint</summary>
-<p>Two tools are new here. <code>text.replace(" ", "")</code> gives the text without its spaces, and <code>text[::-1]</code> is a slice that takes the whole text backward. Tidy the text first, then compare it with its reverse.</p>
-</details>
+<p><strong>3.</strong> <code>highest(readings)</code> returns the largest number in a list, without <code>max()</code>. Test it with the temperatures on Hoth, <code>[-62, -40, -55]</code>.</p>
 <pre class="py run" data-name="Your functions">def can_jump(fuel, distance):
     """Return True if there is enough fuel for a jump of this distance."""
 
 print(can_jump(60, 20), can_jump(60, 21))
 </pre>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>Write one function at a time, and test it with the examples above before you move on. For each one, ask yourself: what goes in, and what comes out?</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p>For the first, an empty text is equal to <code>""</code>: deal with that case first, with a <code>return</code>. For the second, a comparison already gives <code>True</code> or <code>False</code>. For the third, go back to finding the maximum on Day 20, and start with the first item, not with 0.</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Here is the end of each function. Replace each <code>___</code>.</p>
+<pre class="py">    return f"{first.title()} {___}"           # format_name
+
+    return fuel &gt;= ___                        # can_jump
+
+    largest = readings[0]                     # highest
+    for n in readings:
+        if n &gt; largest:
+            largest = ___
+    return largest
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> Planets in range</h3>
+<p><code>in_range(fuel, distances)</code> returns a list of the planets the ship can reach. <code>distances</code> is a dictionary such as <code>{"Hoth": 12, "Endor": 25, "Dagobah": 18}</code>. Use your <code>can_jump()</code>. With 60 units of fuel, it gives <code>['Hoth', 'Dagobah']</code>.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>Loop over the dictionary. For each planet, ask <code>can_jump()</code>, and add the planet to a list if the answer is <code>True</code>.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>The loop gives you the names of the planets. The distance is found with <code>distances[planet]</code>. What happens to the <code>if</code> when the function already gives <code>True</code> or <code>False</code>?</p>
+<pre class="py">    planets = []
+    for planet in distances:
+        if can_jump(fuel, ___):
+            planets.append(___)
+    return planets
+</pre>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
+<ul>
+<li><strong>Palindrome.</strong> A probe droid picks up a strange signal. <code>is_palindrome(text)</code> returns <code>True</code> if the text reads the same backward. "Never odd or even" counts, so ignore spaces and capitals. Two tools are new here. <code>text.replace(" ", "")</code> gives the text without its spaces, and <code>text[::-1]</code> is a slice that takes the whole text backward. Tidy the text first, then compare it with its reverse.</li>
+</ul>
+</section>
 <h2 id="exit-ticket">Exit ticket</h2>
 <p>Which of these should print, and which should return? <code>show_star_map</code>, <code>fuel_needed</code>, <code>is_valid_code</code>, <code>draw_cockpit</code></p>
 <details>
@@ -180,16 +248,11 @@ print(can_jump(60, 20), can_jump(60, 21))
 </details>
 <section class="handin" data-day="32" data-course="ics3u">
 <h2 id="hand-in-today">Hand in today</h2>
-<p>Your five functions, each with a docstring and three tests.</p>
+<p>Your three functions for the ship, each with a docstring and three tests.</p>
 <pre class="py run" data-name="My hand-in" data-save="day-32"># Day 32: Functions that give back an answer
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
-</section>
-<section class="quest">
-<h2 id="side-quest-star-wars">Side quest: Star Wars</h2>
-<p>Write a function <code>force_level(count)</code> that returns "Jedi" when the count is 7000 or more, and "not yet" otherwise. Print the result for 20000, and for a number that you choose.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

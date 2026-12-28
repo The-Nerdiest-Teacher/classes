@@ -76,9 +76,8 @@
 <li><a href="#problem-5-the-score">Problem 5: the score</a></li>
 <li><a href="#problem-6-walls">Problem 6: walls</a></li>
 <li><a href="#problem-7-the-tail">Problem 7: the tail</a></li>
-<li><a href="#not-finished-finished-early">Not finished? Finished early?</a></li>
+<li><a href="#your-turn-to-build">Your turn to build</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#side-quest-retro-arcade">Side quest</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
 </ol>
@@ -194,8 +193,51 @@ class Scoreboard(Turtle):
 <figcaption>The finished game</figcaption>
 </figure>
 
-<h2 id="not-finished-finished-early">Not finished? Finished early?</h2>
+<h2 id="your-turn-to-build">Your turn to build</h2>
 <p>Pixel Python is not marked. Hand in what works today, and finish the seven parts on your own time if you can: you need its ideas for the paddle game and for <a href="assignment-6.html">Assignment 6</a>.</p>
+<p class="small">The warm-up task is the first part of your program, and the regular task continues it: do both. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> A python that grows</h3>
+<p>Solve problem 4: add a token to <code>main.py</code>, write <code>extend()</code> in <code>Snake</code>, and make the python grow each time it eats. Keep the line <code>scoreboard.increase()</code> for the regular task.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>You must first import <code>Food</code> and build one before the loop. Where does the <code>if</code> go: before or after <code>snake.move()</code>?</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p><code>add_segment()</code> already knows how to make a segment at a position. What is the position of the last segment? Index -1 gives the last item of a list.</p>
+<pre class="py">    def extend(self):
+        self.add_segment(self.segments[___].position())
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> The score, the walls and the tail</h3>
+<p>Solve problems 5, 6 and 7, in that order. Run the game after each one.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>The <code>Scoreboard</code> class is given in full. What is left is to put it in its file, import it, build an object and call <code>increase()</code>.</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p>For the walls, say the four cases in words first: too far right, too far left, too high, too low. Two things must happen when the game ends: the loop stops, and the message appears.</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>With <code>abs()</code>, a single test takes care of both right and left, because the absolute value of -295 is 295. The loop from problem 7 goes inside the game loop, after the test for the walls.</p>
+<pre class="py">    if abs(snake.head.xcor()) &gt; ___ or abs(___) &gt; 290:
+        game_is_on = False
+        scoreboard.game_over()
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> A game of your own</h3>
 <p>When all seven parts work, make the game yours. Choose a change from this list or invent one.</p>
 <div class="scroll"><table>
 <thead>
@@ -231,6 +273,21 @@ class Scoreboard(Turtle):
 </tr>
 </tbody>
 </table></div>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>Before you code, write one sentence that starts with "When...". For example: "When the python eats, the sleep time gets shorter." That sentence tells you where the new code goes.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>Change one thing at a time, and keep a copy of the game that works. For a new kind of token, go back to the section "Inheritance": the subclass changes only what is different.</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
+<ul>
+<li><strong>The ruby token.</strong> Make it a subclass of <code>Food</code> that has a different colour and is worth 5 points.</li>
+</ul>
+</section>
 <details>
 <summary>Why does Food inherit from Turtle, but Snake does not?</summary>
 <p>Food is a turtle with a different look. A snake has many turtles, so it keeps them in a list. Ask "is a" or "has a" to decide.</p>
@@ -241,12 +298,7 @@ class Scoreboard(Turtle):
 <pre class="py run" data-name="My hand-in" data-save="day-53"># Day 53: A snake game, part 2: inheritance, food and crashes
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
-</section>
-<section class="quest">
-<h2 id="side-quest-retro-arcade">Side quest: Retro arcade</h2>
-<p>Add a ruby token. Make it a subclass of <code>Food</code> that has a different colour and is worth 5 points.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>

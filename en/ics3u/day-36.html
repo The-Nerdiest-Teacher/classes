@@ -79,7 +79,6 @@
 <li><a href="#practice">Practice</a></li>
 <li><a href="#exit-ticket">Exit ticket</a></li>
 <li><a href="#hand-in-today">Hand in today</a></li>
-<li><a href="#side-quest-star-wars">Side quest</a></li>
 <li><a href="#new-today">New today</a></li>
 <li><a href="#next-class">Next class</a></li>
 </ol>
@@ -190,11 +189,76 @@ print(load_fuel(40, -15))
 </pre>
 <p>Without the <code>raise</code>, the function would quietly answer 25, and the ship would leave with less fuel than its pilot believes.</p>
 <h2 id="practice">Practice</h2>
-<p><strong>1.</strong> Add <code>try</code> and <code>except</code> to yesterday’s Bug 3 and to your game from Day 34, so that no input can crash them.</p>
-<p><strong>2.</strong> Write <code>ask_float(prompt)</code>, and use it in your calculator from Day 33.</p>
-<p><strong>3.</strong> Write <code>safe_root(n)</code>. It returns the square root, or prints a message and returns <code>None</code> for a negative number. Look up what <code>math.sqrt(-1)</code> raises.</p>
-<p><strong>4.</strong> <code>cargo = ["blaster", "comlink", "medpac"]</code>. Ask for an index and print the item. Handle a word <strong>and</strong> a number that is out of range, with different messages.</p>
-<p><strong>5. Targeting computer.</strong> The path of a proton torpedo is described by ax² + bx + c = 0. Ask for a, b and c. Print the real solutions. Which inputs need special care?</p>
+<p class="small">Start with the warm-up task, or go straight to the regular task if the lesson is clear to you. Everybody does the regular task. The challenge is optional. When you are stuck, open one hint and try again before you open the next. In a hint, <code>___</code> marks what is left for you to write.</p>
+
+<section class="level">
+<h3><b>Warm-up task</b> How many starships?</h3>
+<p>Ask how many starships are in the fleet. Use <code>try</code> and <code>except</code> so that an answer such as "many" does not crash the program. Keep asking until the answer is a whole number.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>Start without the loop. Which line can crash, and which error does it give when you type "many"? That line goes in the <code>try</code>, and that name goes after <code>except</code>.</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>To ask again, use a flag. It changes only if the conversion worked.</p>
+<pre class="py">valid = False
+while not valid:
+    try:
+        ships = int(input("How many starships? "))
+        valid = ___
+    except ___:
+        print("Type a whole number.")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Regular task</b> One more tool</h3>
+<p>Write <code>ask_float(prompt)</code>, which keeps asking until the user types a number, with or without decimals, and returns it. Save it in <code>helpers.py</code>, next to <code>ask_int()</code>. Then use it in your calculator from Day 33.</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 3</summary>
+<p>Start from <code>ask_int()</code>, in the section "A function you will use all semester". What changes if the answer can have decimals, and if there is no minimum and no maximum?</p>
+</details>
+<details>
+<summary>Hint 2 of 3</summary>
+<p>A <code>return</code> inside a <code>while True</code> loop ends the loop and the function at the same time. If the conversion works, return the number right away.</p>
+</details>
+<details>
+<summary>Hint 3 of 3</summary>
+<p>Here is the function, with two gaps. In your calculator, start with <code>from helpers import ask_float</code>, then replace each <code>float(input(...))</code>.</p>
+<pre class="py">def ask_float(prompt):
+    """Keep asking until the user types a number."""
+    while True:
+        try:
+            return ___(input(prompt))
+        except ___:
+            print("Type a number.")
+</pre>
+</details>
+</div>
+</section>
+<section class="level">
+<h3><b>Challenge</b> Targeting computer</h3>
+<p>The path of a proton torpedo is described by ax² + bx + c = 0. Ask for a, b and c. Print the real solutions. Which inputs need special care?</p>
+<div class="hints">
+<details>
+<summary>Hint 1 of 2</summary>
+<p>The formula from math class is x = (−b ± √(b² − 4ac)) ÷ (2a). Work out what is under the root first, in its own variable. What happens if it is negative? And if a is 0?</p>
+</details>
+<details>
+<summary>Hint 2 of 2</summary>
+<p>For those two cases, an <code>if</code> is enough, because you can check ahead. Then print two solutions: one with <code>+</code>, the other with <code>-</code>. Watch the brackets around <code>(2 * a)</code>. Test with 1, -3 and 2: you should get 2 and 1.</p>
+</details>
+</div>
+<p><strong>Time left?</strong></p>
+<ul>
+<li>Add <code>try</code> and <code>except</code> to yesterday’s Bug 3 and to your game from Day 34, so that no input can crash them.</li>
+<li>Write <code>safe_root(n)</code>. It returns the square root, or prints a message and returns <code>None</code> for a negative number. Look up what <code>math.sqrt(-1)</code> raises.</li>
+<li><code>cargo = ["blaster", "comlink", "medpac"]</code>. Ask for an index and print the item. Handle a word <strong>and</strong> a number that is out of range, with different messages.</li>
+</ul>
+</section>
 <h2 id="exit-ticket">Exit ticket</h2>
 <p>When would you use <code>if</code>, and when would you use <code>try</code>? Give an example of each.</p>
 <details>
@@ -203,16 +267,11 @@ print(load_fuel(40, -15))
 </details>
 <section class="handin" data-day="36" data-course="ics3u">
 <h2 id="hand-in-today">Hand in today</h2>
-<p>Your <code>helpers.py</code> file with <code>ask_int()</code> and <code>ask_float()</code>, and one practice program that uses it.</p>
+<p>Your <code>helpers.py</code> file with <code>ask_int()</code> and <code>ask_float()</code>.</p>
 <pre class="py run" data-name="My hand-in" data-save="day-36"># Day 36: Handling errors with try and except
 
 </pre>
-<p class="small">Run it, then hand it in below. If you worked in PyCharm, add your file.</p>
-</section>
-<section class="quest">
-<h2 id="side-quest-star-wars">Side quest: Star Wars</h2>
-<p>Ask how many starships are in the fleet. Use <code>try</code> and <code>except</code> so that an answer such as "many" does not crash the program. Keep asking until the answer is a whole number.</p>
-<p class="small">Optional. It uses only what you have learned so far.</p>
+<p class="small">Run it, then hand it in below, with the challenge if you did it. If you worked in PyCharm, add your file.</p>
 </section>
 <section class="new">
 <h2 id="new-today">New today</h2>
