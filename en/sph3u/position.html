@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Position, distance and displacement | SPH3U</title>
+<meta name="description" content="Where are you? How far have you walked? How far are you from where you started, and in which direction? Three questions with three different answers, on a street, then on a running track.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<meta property="og:title" content="Position, distance and displacement | SPH3U">
+<meta property="og:description" content="Where are you? How far have you walked? How far are you from where you started, and in which direction? Three questions with three different answers, on a street, then on a running track.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ph3B.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/ph3/position/lecon.js" defer></script>
+<script src="../../assets/ph3/outils/decor.js" defer></script>
+<script src="../../assets/ph3/outils/b1.js" defer></script>
+<script src="../../assets/ph3/position/film.js" defer></script>
+<script src="../../assets/ph3/position/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sph3u" data-lesson="position" data-media="../ph3/position/" data-world="ph3B">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Kinematics</a>
+<a href="index.html#C">Forces</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="speed, friction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sph3u/position.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Cinématique</l-fr><l-en>Kinematics</l-en></a></p>
+<h1><l-fr>Position, distance et déplacement</l-fr><l-en>Position, distance and displacement</l-en></h1>
+<p class="intro"><l-fr>Où es-tu? Combien as-tu marché? À quelle distance es-tu de ton point de départ, et dans quelle direction? Trois questions et trois réponses différentes, dans une rue, puis sur une piste d’athlétisme.</l-fr><l-en>Where are you? How far have you walked? How far are you from where you started, and in which direction? Three questions with three different answers, on a street, then on a running track.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Position, distance et déplacement" data-en="Animated lesson: Position, distance and displacement">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Position, distance et déplacement</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Position, distance et déplacement"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#trois"><l-fr>Trois grandeurs à ne pas confondre</l-fr><l-en>Three quantities not to mix up</l-en></a></li><li><a href="#methode"><l-fr>Calculer un déplacement en quatre étapes</l-fr><l-en>Calculate a displacement in four steps</l-en></a></li><li><a href="#erreurs"><l-fr>Erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>donner une position avec une origine, un signe et une unité</l-fr><l-en>give a position with an origin, a sign and a unit</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>calculer une distance parcourue</l-fr><l-en>calculate a distance travelled</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>représenter un déplacement par une flèche</l-fr><l-en>represent a displacement with an arrow</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>calculer un déplacement avec Δ<span class="vec">d</span> = <span class="vec">d</span><sub>2</sub> − <span class="vec">d</span><sub>1</sub></l-fr><l-en>calculate a displacement with Δ<span class="vec">d</span> = <span class="vec">d</span><sub>2</sub> − <span class="vec">d</span><sub>1</sub></l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>expliquer pourquoi l’origine ne change pas un déplacement</l-fr><l-en>explain why the origin does not change a displacement</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>distinguer un scalaire d’un vecteur</l-fr><l-en>tell a scalar from a vector</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Où est l’école?</l-fr><l-en>Where is the school?</l-en></td><td><l-fr>Une position se mesure à partir d’une origine.</l-fr><l-en>A position is measured from an origin.</l-en></td><td><l-fr>Elle a un nombre, une unité et un sens, + ou −.</l-fr><l-en>It has a number, a unit and a direction, + or −.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffe7ad">2</button></td><td><l-fr>La distance parcourue</l-fr><l-en>The distance travelled</l-en></td><td><l-fr>La distance additionne tous les bouts de chemin.</l-fr><l-en>The distance adds up every bit of the path.</l-en></td><td><l-fr>Revenir sur ses pas la fait encore augmenter.</l-fr><l-en>Walking back makes it grow even more.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffe7ad">3</button></td><td><l-fr>Le déplacement</l-fr><l-en>Displacement</l-en></td><td><l-fr>Le déplacement va tout droit du départ à l’arrivée.</l-fr><l-en>Displacement goes straight from start to finish.</l-en></td><td><l-fr>On l’écrit avec sa direction : 300 m [E].</l-fr><l-en>We write it with its direction: 300 m [E].</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#c9efd9">4</button></td><td><l-fr>Arrivée moins départ</l-fr><l-en>Final minus initial</l-en></td><td><l-fr>Δ<span class="vec">d</span> = <span class="vec">d</span><sub>2</sub> − <span class="vec">d</span><sub>1</sub> : arrivée moins départ.</l-fr><l-en>Δ<span class="vec">d</span> = <span class="vec">d</span><sub>2</sub> − <span class="vec">d</span><sub>1</sub>: final minus initial.</l-en></td><td><l-fr>Un résultat négatif pointe vers l’ouest, si l’est est positif.</l-fr><l-en>A negative result points west, if east is positive.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#c9efd9">5</button></td><td><l-fr>On change d’origine</l-fr><l-en>Moving the origin</l-en></td><td><l-fr>Changer d’origine change toutes les positions.</l-fr><l-en>Moving the origin changes every position.</l-en></td><td><l-fr>Le déplacement entre deux endroits reste le même.</l-fr><l-en>The displacement between two places stays the same.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ddd2fb">6</button></td><td><l-fr>Un tour de piste</l-fr><l-en>Once around the track</l-en></td><td><l-fr>Quand on revient au départ, le déplacement est nul.</l-fr><l-en>Back at the start, the displacement is zero.</l-en></td><td><l-fr>Le déplacement est plus court que la distance, ou égal si on va tout droit.</l-fr><l-en>The displacement is shorter than the distance, or equal to it on a straight trip.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ddd2fb">7</button></td><td><l-fr>Vecteur ou scalaire?</l-fr><l-en>Vector or scalar?</l-en></td><td><l-fr>Un vecteur a un nombre, une unité et une direction. Un scalaire n’a pas de direction.</l-fr><l-en>A vector has a number, a unit and a direction. A scalar has no direction.</l-en></td><td><l-fr>La petite flèche sur la lettre annonce un vecteur : Δ<span class="vec">d</span>.</l-fr><l-en>The small arrow above the letter announces a vector: Δ<span class="vec">d</span>.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="trois">
+  <h2><l-fr>Trois grandeurs à ne pas confondre</l-fr><l-en>Three quantities not to mix up</l-en></h2>
+  <div class="fr"><p>Voici le trajet de Mei : de la maison à l’école, puis au magasin. La maison est l’origine et l’est est positif.</p><div class="defile"><table><thead><tr><th>Grandeur</th><th>Sa question</th><th>Pour Mei</th></tr></thead><tbody><tr><td>position <span class="vec">d</span></td><td>Où?</td><td>+300 m à la fin</td></tr><tr><td>distance parcourue</td><td>Combien de chemin en tout?</td><td>1 300 m</td></tr><tr><td>déplacement Δ<span class="vec">d</span></td><td>De combien et vers où la position a-t-elle changé?</td><td>300 m [E]</td></tr></tbody></table></div><p>Ici, la position finale et le déplacement ont la même valeur parce que le trajet commence à l’origine. S’il commençait au parc, le déplacement serait de 500 m [E], mais la position finale serait encore +300 m.</p><p>Dans cette leçon, « direction » répond à la question « vers où? » : vers l’est, vers le haut, vers la gauche. Certains livres séparent la direction, par exemple la droite est-ouest, et le sens, vers l’est.</p></div>
+  <div class="en"><p>Here is Mei’s trip: from home to school, then to the store. Home is the origin and east is positive.</p><div class="defile"><table><thead><tr><th>Quantity</th><th>Its question</th><th>For Mei</th></tr></thead><tbody><tr><td>position <span class="vec">d</span></td><td>Where?</td><td>+300 m at the end</td></tr><tr><td>distance travelled</td><td>How much path in all?</td><td>1,300 m</td></tr><tr><td>displacement Δ<span class="vec">d</span></td><td>By how much, and which way, did the position change?</td><td>300 m [E]</td></tr></tbody></table></div><p>Here, the final position and the displacement have the same value because the trip starts at the origin. If it started at the park, the displacement would be 500 m [E], but the final position would still be +300 m.</p><p>In this lesson, “direction” answers the question “which way?”: east, up, to the left. An east-west line is not enough: you have to say which way along the line.</p></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Calculer un déplacement en quatre étapes</l-fr><l-en>Calculate a displacement in four steps</l-en></h2>
+  <div class="fr"><ol><li>Fais un dessin. Choisis l’origine et le sens positif.</li><li>Note la position de départ <span class="vec">d</span><sub>1</sub> et la position d’arrivée <span class="vec">d</span><sub>2</sub>, avec leur signe.</li><li>Calcule Δ<span class="vec">d</span> = <span class="vec">d</span><sub>2</sub> − <span class="vec">d</span><sub>1</sub>. Soustraire un nombre négatif revient à l’additionner.</li><li>Traduis le signe en direction.</li></ol><p>Exemple : du parc au magasin, <span class="vec">d</span><sub>1</sub> = −200 m et <span class="vec">d</span><sub>2</sub> = +300 m. Δ<span class="vec">d</span> = 300 − (−200) = +500 m, donc 500 m [E].</p><p>Quand un trajet a plusieurs parties, tu peux aussi additionner les déplacements avec leur signe. Pour Mei : +800 m puis −500 m, ce qui donne +300 m. Pour la distance, on additionne sans les signes : 800 + 500 = 1 300 m.</p></div>
+  <div class="en"><ol><li>Make a drawing. Choose the origin and the positive direction.</li><li>Write down the starting position <span class="vec">d</span><sub>1</sub> and the final position <span class="vec">d</span><sub>2</sub>, with their signs.</li><li>Calculate Δ<span class="vec">d</span> = <span class="vec">d</span><sub>2</sub> − <span class="vec">d</span><sub>1</sub>. Subtracting a negative number is the same as adding it.</li><li>Turn the sign into a direction.</li></ol><p>Example: from the park to the store, <span class="vec">d</span><sub>1</sub> = −200 m and <span class="vec">d</span><sub>2</sub> = +300 m. Δ<span class="vec">d</span> = 300 − (−200) = +500 m, so 500 m [E].</p><p>When a trip has several parts, you can also add the displacements with their signs. For Mei: +800 m, then −500 m, which gives +300 m. For the distance, we add without the signs: 800 + 500 = 1,300 m.</p></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li>Croire que « distance » et « déplacement » sont deux noms de la même chose. Après un aller-retour, l’une est grande et l’autre est nul.</li><li>Faire départ moins arrivée. C’est toujours l’arrivée d’abord.</li><li>Oublier la direction. « Un déplacement de 300 m » est incomplet : 300 m vers où?</li><li>Croire que le trajet doit commencer à l’origine. On peut partir de n’importe quelle position.</li><li>Croire que tout nombre négatif est un vecteur. Une température de −15 °C est un scalaire.</li></ul></div>
+  <div class="en"><ul><li>Believing that “distance” and “displacement” are two names for the same thing. After a round trip, one is large and the other is zero.</li><li>Doing initial minus final. The final position always comes first.</li><li>Forgetting the direction. “A displacement of 300 m” is incomplete: 300 m which way?</li><li>Believing that a trip must start at the origin. It can start from any position.</li><li>Believing that every negative number is a vector. A temperature of −15 °C is a scalar.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Promène Mei dans la rue</l-fr><l-en>1. Walk Mei along the street</l-en></a></li><li><a href="#ex2"><l-fr>2. Suis le déplacement autour de la piste</l-fr><l-en>2. Follow the displacement around the track</l-en></a></li><li><a href="#ex3"><l-fr>3. Lis la rue</l-fr><l-en>3. Read the street</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Scalaire ou vecteur?</l-fr><l-en>5. Scalar or vector?</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Les mots de la leçon</l-fr><l-en>7. The words of the lesson</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Promène Mei dans la rue</l-fr><l-en>1. Walk Mei along the street</l-en></h2>
+  <p><l-fr>Fais marcher Mei par bouts de 100 m et compare les deux valeurs. Puis choisis un défi : à la fin, la distance et le déplacement doivent être bons tous les deux. Un des quatre défis est impossible. Lequel, et pourquoi?</l-fr><l-en>Walk Mei 100 m at a time and compare the two values. Then choose a challenge: at the end, both the distance and the displacement must be right. One of the four challenges is impossible. Which one, and why?</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Suis le déplacement autour de la piste</l-fr><l-en>2. Follow the displacement around the track</l-en></h2>
+  <p><l-fr>Kwame part de la ligne d’arrivée et fait deux tours. À quel endroit est-on le plus loin du départ, en ligne droite? Fais d’abord une prédiction, puis cherche avec le curseur.</l-fr><l-en>Kwame starts at the finish line and runs two laps. Where is the runner farthest from the start, in a straight line? Make a prediction first, then look for it with the slider.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Lis la rue</l-fr><l-en>3. Read the street</l-en></h2>
+  <p><l-fr>Mei a marché de la maison à l’école, puis jusqu’au magasin. La maison sert d’origine.</l-fr><l-en>Mei walked from home to school, then to the store. Home is the origin.</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <p><l-fr>Fais un petit dessin avant de calculer. Écris le signe moins quand il le faut.</l-fr><l-en>Make a small drawing before you calculate. Write the minus sign when it is needed.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Scalaire ou vecteur?</l-fr><l-en>5. Scalar or vector?</l-en></h2>
+  <p><l-fr>Demande-toi si une direction fait partie de la mesure.</l-fr><l-en>Ask yourself whether a direction is part of the measurement.</l-en></p>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Les mots de la leçon</l-fr><l-en>7. The words of the lesson</l-en></h2>
+  <div class="cartes" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#sorties"><l-fr>Les sorties de la 401 sont des positions</l-fr><l-en>The exits of Highway 401 are positions</l-en></a></li><li><a href="#montre"><l-fr>Pourquoi deux montres ne donnent pas la même distance</l-fr><l-en>Why two watches do not show the same distance</l-en></a></li><li><a href="#odometre"><l-fr>Le compteur d’une voiture compte des tours de roue</l-fr><l-en>A car’s odometer counts turns of the wheels</l-en></a></li></ul>
+
+<section class="notes" id="sorties">
+  <h2><l-fr>Les sorties de la 401 sont des positions</l-fr><l-en>The exits of Highway 401 are positions</l-en></h2>
+  <div class="fr"><p>Sur l’autoroute 401, le numéro d’une sortie n’est pas un simple numéro d’ordre. C’est une position : le nombre de kilomètres depuis le début de l’autoroute, à Windsor. La sortie 204 est donc à 204 km de Windsor. Le ministère des Transports de l’Ontario donne même la méthode : pour trouver une distance, on soustrait un numéro de l’autre.</p><p>De la sortie 474, à Cobourg, à la sortie 415, à Oshawa : 415 − 474 = −59. La position a changé de 59 km, et le signe moins dit qu’on roule vers Windsor, donc vers l’ouest. La route tourne un peu, et ces positions se mesurent le long de la route. En ligne droite, le déplacement est un peu plus court.</p></div>
+  <div class="en"><p>On Highway 401, an exit number is more than a number on a list. It is a position: the number of kilometres from the beginning of the highway, in Windsor. So exit 204 is 204 km from Windsor. Ontario’s Ministry of Transportation even gives the method: to find a distance, subtract one exit number from the other.</p><p>From exit 474, in Cobourg, to exit 415, in Oshawa: 415 − 474 = −59. The position has changed by 59 km, and the minus sign says that you are driving toward Windsor, so west. The road curves a little, and these positions are measured along the road. In a straight line, the displacement is a little shorter.</p></div>
+</section>
+<section class="notes" id="montre">
+  <h2><l-fr>Pourquoi deux montres ne donnent pas la même distance</l-fr><l-en>Why two watches do not show the same distance</l-en></h2>
+  <div class="fr"><p>Une montre de course ne voit pas le chemin. À intervalles réguliers, elle note sa position grâce aux satellites, puis elle additionne les petits déplacements d’un point au suivant.</p><p>Deux erreurs s’y glissent. Si les points sont espacés, la montre coupe les virages : la distance est trop courte. Et chaque position est un peu fausse, au hasard : la trace zigzague, et un zigzag est plus long qu’une ligne droite. À Salzbourg, en Autriche, une équipe de recherche a fait marcher quelqu’un avec un GPS autour d’un carré de 10 m de côté, marqué à chaque mètre. D’une marque à la suivante, le GPS donnait en moyenne 1,2 m au lieu de 1 m. Deux montres qui ne notent pas leurs points au même rythme affichent donc deux distances différentes.</p></div>
+  <div class="en"><p>A running watch does not see the path. At regular intervals, it records its position with the help of satellites, then it adds up the small displacements from one point to the next.</p><p>Two errors slip in. If the points are far apart, the watch cuts the corners: the distance is too short. And each position is a little wrong, at random: the track zigzags, and a zigzag is longer than a straight line. In Salzburg, Austria, a research team had someone walk with a GPS around a square with 10 m sides, marked at every metre. From one mark to the next, the GPS gave 1.2 m on average instead of 1 m. So two watches that do not record their points at the same rate show two different distances.</p></div>
+</section>
+<section class="notes" id="odometre">
+  <h2><l-fr>Le compteur d’une voiture compte des tours de roue</l-fr><l-en>A car’s odometer counts turns of the wheels</l-en></h2>
+  <div class="fr"><p>Le compteur kilométrique d’une voiture, ou odomètre, ne mesure pas la route. Il compte des tours de roue et les multiplie par la longueur d’un tour. Une roue de 63 cm de diamètre avance de π × 0,63 = 2,0 m à chaque tour : environ 500 tours pour un kilomètre.</p><p>Un pneu usé est un peu plus petit. Il fait plus de tours pour le même trajet, et le compteur affiche un peu trop. Avec des pneus plus grands que ceux d’origine, il affiche trop peu.</p><p>Ce compteur donne une distance, jamais un déplacement. En un an, il peut avancer de 15 000 km, alors que la voiture est stationnée au même endroit.</p></div>
+  <div class="en"><p>A car’s odometer does not measure the road. It counts turns of the wheels and multiplies them by the length of one turn. A wheel 63 cm across moves forward π × 0.63 = 2.0 m with each turn: about 500 turns for one kilometre.</p><p>A worn tire is a little smaller. It makes more turns over the same trip, so the odometer shows a little too much. With tires larger than the original ones, it shows too little.</p><p>An odometer gives a distance, never a displacement. In one year it may go up by 15,000 km, although the car is parked in the same place.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.ontario.ca/document/official-ministry-transportation-mto-truck-handbook/signs"><l-fr>Ministère des Transports de l’Ontario : les numéros des sorties d’autoroute</l-fr><l-en>Ontario Ministry of Transportation: highway exit numbers</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Highway_401"><l-fr>Wikipédia : l’autoroute 401 et ses sorties</l-fr><l-en>Wikipedia: Highway 401 and its exits</l-en></a></li><li><a href="https://datagenetics.com/blog/may12015/index.html"><l-fr>DataGenetics : la géométrie d’une piste de 400 m</l-fr><l-en>DataGenetics: the geometry of a 400 m track</l-en></a></li><li><a href="https://spectrum.ieee.org/why_every_gps_overestimates_distance_traveled"><l-fr>IEEE Spectrum : pourquoi un GPS allonge les distances</l-fr><l-en>IEEE Spectrum: why every GPS overestimates distance</l-en></a></li><li><a href="https://motor1.com/features/809261/how-a-car-odometer-measures-distance/"><l-fr>Motor1 : comment le compteur d’une voiture mesure la distance</l-fr><l-en>Motor1: how a car’s odometer measures distance</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH3U : B1.1, B2.1, B2.9</l-fr><l-en>SPH3U curriculum (codes of the French document): B1.1, B2.1, B2.9</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="next" href="acceleration.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>L’accélération</l-fr><l-en>Acceleration</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physics, Grade 11</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sph3u/position.html" data-title="Position, distance et déplacement | SPH3U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Cinématique</a>
+<a data-to="index.html#C">Forces</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="vitesse, friction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sph3u/position.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physique, 11<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

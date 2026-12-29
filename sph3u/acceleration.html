@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’accélération | SPH3U</title>
+<meta name="description" content="Un avion à 900 km/h, une voiture qui démarre, une motoneige, une chaise de télésiège : lequel accélère, et de combien? On apprend à calculer une accélération et à lire son signe.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="L’accélération | SPH3U">
+<meta property="og:description" content="Un avion à 900 km/h, une voiture qui démarre, une motoneige, une chaise de télésiège : lequel accélère, et de combien? On apprend à calculer une accélération et à lire son signe.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ph3B.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ph3/acceleration/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/ph3/outils/b2.js" defer></script>
+<script src="../assets/ph3/acceleration/film.js" defer></script>
+<script src="../assets/ph3/acceleration/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph3u" data-lesson="acceleration" data-media="../ph3/acceleration/" data-world="ph3B">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Cinématique</a>
+<a href="index.html#C">Forces</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="vitesse, friction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph3u/acceleration.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Cinématique</l-fr><l-en>Kinematics</l-en></a></p>
+<h1><l-fr>L’accélération</l-fr><l-en>Acceleration</l-en></h1>
+<p class="intro"><l-fr>Un avion à 900 km/h, une voiture qui démarre, une motoneige, une chaise de télésiège : lequel accélère, et de combien? On apprend à calculer une accélération et à lire son signe.</l-fr><l-en>A plane at 900 km/h, a car pulling away, a snowmobile, a chairlift chair: which one is accelerating, and by how much? Learn to calculate an acceleration and to read its sign.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : L’accélération" data-en="Animated lesson: Acceleration">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">L’accélération</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="L’accélération"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#calcul"><l-fr>Calculer une accélération</l-fr><l-en>Calculating an acceleration</l-en></a></li><li><a href="#signes"><l-fr>Lire les signes</l-fr><l-en>Reading the signs</l-en></a></li><li><a href="#erreurs"><l-fr>Erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>reconnaître un mouvement uniforme et un mouvement accéléré</l-fr><l-en>recognize uniform motion and accelerated motion</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>expliquer en mots ce que veut dire 3,5 m/s<sup>2</sup></l-fr><l-en>explain in words what 3.5 m/s<sup>2</sup> means</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>calculer une accélération avec a = (v<sub>2</sub> − v<sub>1</sub>)/Δt</l-fr><l-en>calculate an acceleration with a = (v<sub>2</sub> − v<sub>1</sub>)/Δt</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>trouver l’accélération d’un freinage et le sens de sa flèche</l-fr><l-en>find the acceleration of a braking car and the direction of its arrow</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>interpréter le signe d’une accélération</l-fr><l-en>interpret the sign of an acceleration</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>dire si un objet ralentit, à partir des signes de v et de a</l-fr><l-en>tell whether an object is slowing down, from the signs of v and a</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Une photo par seconde</l-fr><l-en>One picture every second</l-en></td><td><l-fr>Des images prises à intervalles réguliers montrent si la vitesse change.</l-fr><l-en>Images taken at regular times show whether the velocity changes.</l-en></td><td><l-fr>Espaces égaux : mouvement uniforme. Espaces qui changent : mouvement accéléré.</l-fr><l-en>Equal gaps: uniform motion. Changing gaps: accelerated motion.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>De 0 à 100 km/h</l-fr><l-en>From 0 to 100 km/h</l-en></td><td><l-fr>La vitesse monte par marches égales, une marche par seconde.</l-fr><l-en>The speed climbs in equal steps, one step per second.</l-en></td><td><l-fr>L’accélération dit la hauteur de la marche : ce que la vitesse gagne en une seconde. Si les marches sont inégales, on calcule une moyenne.</l-fr><l-en>The acceleration is the height of the step: what the speed gains in one second. If the steps are unequal, we calculate an average.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffd9b8">3</button></td><td><l-fr>Le calcul</l-fr><l-en>The calculation</l-en></td><td>a = Δv/Δt = (v<sub>2</sub> − v<sub>1</sub>)/Δt</td><td><l-fr>Des m/s divisés par des secondes donnent des m/s<sup>2</sup>. 2 m/s<sup>2</sup> veut dire 2 m/s de plus à chaque seconde.</l-fr><l-en>Metres per second divided by seconds give m/s<sup>2</sup>. 2 m/s<sup>2</sup> means 2 m/s more every second.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffd9b8">4</button></td><td><l-fr>Freiner</l-fr><l-en>Braking</l-en></td><td><l-fr>La vitesse diminue par marches égales : v<sub>2</sub> − v<sub>1</sub> est négatif.</l-fr><l-en>The speed goes down in equal steps: v<sub>2</sub> − v<sub>1</sub> is negative.</l-en></td><td><l-fr>Freiner, c’est accélérer dans le sens contraire du mouvement.</l-fr><l-en>Braking is accelerating in the direction opposite to the motion.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ddd2fb">5</button></td><td><l-fr>Le signe donne un sens</l-fr><l-en>The sign gives a direction</l-en></td><td><l-fr>Reculer de plus en plus vite donne une accélération négative : (−3 − 0)/2 = −1,5 m/s<sup>2</sup>.</l-fr><l-en>Backing up faster and faster gives a negative acceleration: (−3 − 0)/2 = −1.5 m/s<sup>2</sup>.</l-en></td><td><l-fr>Un signe négatif veut dire « dans l’autre sens », pas « ralentit ».</l-fr><l-en>A negative sign means “the other way”, not “slowing down”.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ddd2fb">6</button></td><td><l-fr>Même sens ou sens contraires</l-fr><l-en>Same or opposite directions</l-en></td><td><l-fr>On compare les flèches de <span class="vec">v</span> et de <span class="vec">a</span>, ou leurs signes.</l-fr><l-en>We compare the arrows of <span class="vec">v</span> and <span class="vec">a</span>, or their signs.</l-en></td><td><l-fr>Mêmes signes : de plus en plus vite. Signes contraires : l’objet ralentit.</l-fr><l-en>Same signs: speeding up. Opposite signs: slowing down.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Très vite, sans accélération</l-fr><l-en>Very fast, no acceleration</l-en></td><td><l-fr>À 900 km/h constants, en ligne droite, a = 0. À l’instant du départ, v = 0, mais a n’est pas nulle.</l-fr><l-en>At a constant 900 km/h, in a straight line, a = 0. At the instant of starting, v = 0, but a is not zero.</l-en></td><td><l-fr>Une grande vitesse n’est pas une grande accélération. Ce qui compte, c’est le changement du vecteur vitesse.</l-fr><l-en>A large speed is not a large acceleration. What counts is the change in the velocity.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="calcul">
+  <h2><l-fr>Calculer une accélération</l-fr><l-en>Calculating an acceleration</l-en></h2>
+  <div class="fr"><ol><li>Choisis un sens positif.</li><li>Écris v<sub>1</sub> et v<sub>2</sub> en m/s, avec leurs signes. Des km/h se divisent par 3,6.</li><li>Calcule le changement Δv = v<sub>2</sub> − v<sub>1</sub> : la fin moins le début.</li><li>Divise par la durée Δt, en secondes. La réponse est en m/s<sup>2</sup>.</li></ol><p>Exemple : un autobus passe de 72 km/h à 36 km/h en 4,0 s. v<sub>1</sub> = 20 m/s, v<sub>2</sub> = 10 m/s, donc a = (10 − 20)/4,0 = −2,5 m/s<sup>2</sup>. Il perd 2,5 m/s à chaque seconde.</p><p>La même relation donne aussi la vitesse finale, v<sub>2</sub> = v<sub>1</sub> + aΔt, ou la durée, Δt = (v<sub>2</sub> − v<sub>1</sub>)/a.</p><p>Ce calcul donne l’accélération moyenne pendant Δt. L’accélération à un moment précis s’appelle l’accélération instantanée. Quand la vitesse change toujours du même nombre de m/s par seconde, l’accélération est constante, et les deux sont égales.</p></div>
+  <div class="en"><ol><li>Choose a positive direction.</li><li>Write v<sub>1</sub> and v<sub>2</sub> in m/s, with their signs. Divide km/h by 3.6.</li><li>Work out the change Δv = v<sub>2</sub> − v<sub>1</sub>: the end minus the start.</li><li>Divide by the time Δt, in seconds. The answer is in m/s<sup>2</sup>.</li></ol><p>Example: a bus goes from 72 km/h to 36 km/h in 4.0 s. v<sub>1</sub> = 20 m/s, v<sub>2</sub> = 10 m/s, so a = (10 − 20)/4.0 = −2.5 m/s<sup>2</sup>. It loses 2.5 m/s every second.</p><p>The same relation also gives the final velocity, v<sub>2</sub> = v<sub>1</sub> + aΔt, or the time, Δt = (v<sub>2</sub> − v<sub>1</sub>)/a.</p><p>This calculation gives the average acceleration during Δt. The acceleration at one precise moment is called the instantaneous acceleration. When the velocity always changes by the same number of m/s every second, the acceleration is constant, and the two are equal.</p></div>
+</section>
+<section class="notes" id="signes">
+  <h2><l-fr>Lire les signes</l-fr><l-en>Reading the signs</l-en></h2>
+  <div class="fr"><p>L’accélération est un vecteur, comme la vitesse : <span class="vec">a</span> = Δ<span class="vec">v</span>/Δt. Sur une ligne droite, un signe remplace la flèche. Ici, la droite est positive.</p><div class="defile"><table><thead><tr><th>v</th><th>a</th><th>Ce que fait l’objet</th></tr></thead><tbody><tr><td>+</td><td>+</td><td>va vers la droite, de plus en plus vite</td></tr><tr><td>+</td><td>−</td><td>va vers la droite et ralentit</td></tr><tr><td>−</td><td>−</td><td>va vers la gauche, de plus en plus vite</td></tr><tr><td>−</td><td>+</td><td>va vers la gauche et ralentit</td></tr></tbody></table></div><p>Dans la vie courante, on dit souvent « décélération » pour un freinage. En physique, un seul mot suffit : une accélération de sens contraire au mouvement.</p></div>
+  <div class="en"><p>Acceleration is a vector, like velocity: <span class="vec">a</span> = Δ<span class="vec">v</span>/Δt. On a straight line, a sign replaces the arrow. Here, right is positive.</p><div class="defile"><table><thead><tr><th>v</th><th>a</th><th>What the object does</th></tr></thead><tbody><tr><td>+</td><td>+</td><td>moves right, faster and faster</td></tr><tr><td>+</td><td>−</td><td>moves right and slows down</td></tr><tr><td>−</td><td>−</td><td>moves left, faster and faster</td></tr><tr><td>−</td><td>+</td><td>moves left and slows down</td></tr></tbody></table></div><p>In everyday life, people often say “deceleration” for braking. In physics, one word is enough: an acceleration opposite to the motion.</p></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li>Confondre vitesse et accélération. Un avion à 900 km/h constants a une accélération nulle.</li><li>Croire que « négatif » veut dire « ralentit ». Il faut comparer le signe de a à celui de v.</li><li>Diviser v<sub>2</sub> par Δt sans enlever v<sub>1</sub>. C’est le changement de vitesse qui compte.</li><li>Garder des km/h. Avec des km/h et des secondes, le résultat n’est pas en m/s<sup>2</sup>.</li><li>Dire qu’un objet immobile n’a pas d’accélération. Au moment du départ, v = 0, mais v est en train de changer.</li></ul></div>
+  <div class="en"><ul><li>Confusing velocity and acceleration. A plane at a constant 900 km/h has zero acceleration.</li><li>Believing that “negative” means “slowing down”. Compare the sign of a with the sign of v.</li><li>Dividing v<sub>2</sub> by Δt without subtracting v<sub>1</sub>. The change in velocity is what counts.</li><li>Keeping km/h. With km/h and seconds, the result is not in m/s<sup>2</sup>.</li><li>Saying that an object at rest has no acceleration. At the moment of starting, v = 0, but v is changing.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Conduis avec l’accélération</l-fr><l-en>1. Drive with the acceleration</l-en></a></li><li><a href="#ex2"><l-fr>2. Règle le télésiège</l-fr><l-en>2. Set the chairlift</l-en></a></li><li><a href="#ex3"><l-fr>3. Lis les traces</l-fr><l-en>3. Read the tracks</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Plus vite ou moins vite?</l-fr><l-en>5. Speeding up or slowing down?</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Conduis avec l’accélération</l-fr><l-en>1. Drive with the acceleration</l-en></h2>
+  <p><l-fr>Tu ne choisis pas la vitesse, seulement l’accélération : la vitesse suit. La droite est positive. Réussis les quatre défis, chacun pendant une seconde et demie.</l-fr><l-en>You do not choose the velocity, only the acceleration: the velocity follows. Right is positive. Complete the four challenges, each for one and a half seconds.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Règle le télésiège</l-fr><l-en>2. Set the chairlift</l-en></h2>
+  <p><l-fr>Le câble avance très vite, mais les chaises ralentissent dans les stations pour qu’on puisse s’asseoir et descendre. Calcule l’accélération qu’il faut dans chaque cas, avec son signe, puis lance la chaise pour vérifier. La droite est positive.</l-fr><l-en>The cable moves very fast, but the chairs slow down in the stations so that people can sit down and get off. Work out the acceleration needed in each case, with its sign, then send the chair to check. Right is positive.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Lis les traces</l-fr><l-en>3. Read the tracks</l-en></h2>
+  <p><l-fr>Cinq voitures vues d’en haut. Chacune a laissé tomber une goutte de peinture par seconde. La droite est positive. Trouve les signes de v et de a.</l-fr><l-en>Five cars seen from above. Each one dropped a spot of paint every second. Right is positive. Find the signs of v and a.</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <p><l-fr>Écris le signe quand la réponse est négative.</l-fr><l-en>Write the sign when the answer is negative.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Plus vite ou moins vite?</l-fr><l-en>5. Speeding up or slowing down?</l-en></h2>
+  <p><l-fr>La droite et le haut sont positifs.</l-fr><l-en>Right and up are positive.</l-en></p>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#ressentir"><l-fr>Ce que ton corps ressent</l-fr><l-en>What your body feels</l-en></a></li><li><a href="#telephone"><l-fr>L’accéléromètre de ton téléphone</l-fr><l-en>The accelerometer in your phone</l-en></a></li><li><a href="#cle"><l-fr>Mesure l’accélération d’un autobus avec une clé</l-fr><l-en>Measure the acceleration of a bus with a key</l-en></a></li></ul>
+
+<section class="notes" id="ressentir">
+  <h2><l-fr>Ce que ton corps ressent</l-fr><l-en>What your body feels</l-en></h2>
+  <div class="fr"><p>Le corps ne sent pas la vitesse. Il sent l’accélération : le siège qui pousse dans le dos, la ceinture qui retient.</p><div class="defile"><table><thead><tr><th>Situation</th><th>Accélération</th></tr></thead><tbody><tr><td>grand ascenseur qui démarre</td><td>environ 1 m/s<sup>2</sup></td></tr><tr><td>voiture familiale, pédale au plancher</td><td>3 à 4 m/s<sup>2</sup></td></tr><tr><td>chute libre</td><td>9,8 m/s<sup>2</sup></td></tr></tbody></table></div><p>On compare souvent à g, l’accélération gravitationnelle. Pendant le lancement de la navette spatiale, on réduisait la poussée pour que l’équipage ne dépasse pas « 3 g » : chaque personne se sentait trois fois plus lourde. Dans le creux du looping de certaines montagnes russes, on dépasse 4 g, mais pendant un très court moment. Sans combinaison spéciale, la plupart des gens perdent connaissance vers 4 ou 5 g si cela dure, car le sang n’arrive plus au cerveau.</p></div>
+  <div class="en"><p>The body does not feel velocity. It feels acceleration: the seat pushing on your back, the belt holding you.</p><div class="defile"><table><thead><tr><th>Situation</th><th>Acceleration</th></tr></thead><tbody><tr><td>tall-building elevator starting</td><td>about 1 m/s<sup>2</sup></td></tr><tr><td>family car, pedal to the floor</td><td>3 to 4 m/s<sup>2</sup></td></tr><tr><td>free fall</td><td>9.8 m/s<sup>2</sup></td></tr></tbody></table></div><p>We often compare with g, the acceleration due to gravity. During a space shuttle launch, the engines were throttled back so that the crew never went above “3 g”: each person felt three times as heavy. At the bottom of the loop of some roller coasters, riders go above 4 g, but only for a very short moment. Without a special suit, most people pass out at around 4 or 5 g if it lasts, because blood no longer reaches the brain.</p></div>
+</section>
+<section class="notes" id="telephone">
+  <h2><l-fr>L’accéléromètre de ton téléphone</l-fr><l-en>The accelerometer in your phone</l-en></h2>
+  <div class="fr"><p>Tourne ton téléphone : l’écran suit. Une puce large d’environ un demi-millimètre contient un petit peigne de silicium, tenu par des bras très minces qui servent de ressorts. Quand le téléphone accélère, le peigne traîne un peu derrière. Ses dents se rapprochent des dents fixes d’à côté, ce qui change une grandeur électrique que la puce mesure. La gravité tire elle aussi sur le peigne : c’est ainsi que le téléphone sait où est le bas. Posé sur une table, il n’affiche donc pas zéro, mais environ 9,8 m/s<sup>2</sup>. Des applications gratuites montrent ces mesures en direct. Essaie dans un ascenseur : tu verras un petit saut au départ et un autre à l’arrivée.</p></div>
+  <div class="en"><p>Turn your phone: the screen follows. A chip about half a millimetre wide holds a tiny comb of silicon, held by very thin arms that act as springs. When the phone accelerates, the comb lags a little behind. Its teeth move closer to the fixed teeth beside them, which changes an electrical quantity that the chip measures. Gravity pulls on the comb too: this is how the phone knows which way is down. Lying on a table, it does not read zero, but about 9.8 m/s<sup>2</sup>. Free apps show these measurements live. Try it in an elevator: you will see a small jump at the start and another at the end.</p></div>
+</section>
+<section class="notes" id="cle">
+  <h2><l-fr>Mesure l’accélération d’un autobus avec une clé</l-fr><l-en>Measure the acceleration of a bus with a key</l-en></h2>
+  <div class="fr"><p>Attache une clé au bout d’un fil et tiens le fil devant toi, assis dans l’autobus. À vitesse constante, il pend tout droit, que l’autobus roule à 20 ou à 100 km/h. Au départ, la clé reste en arrière et le fil penche. Au freinage, il penche vers l’avant. L’angle θ avec la verticale donne l’accélération : a = g × tan θ. Le jus dans le verre s’incline du même angle.</p><div class="defile"><table><thead><tr><th>Angle</th><th>Accélération</th></tr></thead><tbody><tr><td>5°</td><td>0,86 m/s<sup>2</sup></td></tr><tr><td>10°</td><td>1,7 m/s<sup>2</sup></td></tr><tr><td>15°</td><td>2,6 m/s<sup>2</sup></td></tr><tr><td>20°</td><td>3,6 m/s<sup>2</sup></td></tr></tbody></table></div><p>Demande à quelqu’un de prendre une photo de côté, puis mesure l’angle sur la photo avec un rapporteur.</p></div>
+  <div class="en"><p>Tie a key to a string and hold the string in front of you, sitting on the bus. At constant speed, it hangs straight down, whether the bus is going 20 or 100 km/h. When the bus pulls away, the key stays behind and the string leans. When it brakes, the string leans forward. The angle θ from the vertical gives the acceleration: a = g × tan θ. The juice in the glass tilts by the same angle.</p><div class="defile"><table><thead><tr><th>Angle</th><th>Acceleration</th></tr></thead><tbody><tr><td>5°</td><td>0.86 m/s<sup>2</sup></td></tr><tr><td>10°</td><td>1.7 m/s<sup>2</sup></td></tr><tr><td>15°</td><td>2.6 m/s<sup>2</sup></td></tr><tr><td>20°</td><td>3.6 m/s<sup>2</sup></td></tr></tbody></table></div><p>Ask someone to take a photo from the side, then measure the angle on the photo with a protractor.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/college-physics-2e/pages/2-4-acceleration"><l-fr>OpenStax, College Physics : l’accélération</l-fr><l-en>OpenStax, College Physics: acceleration</l-en></a></li><li><a href="https://hypertextbook.com/facts/2001/MeredithBarricella.shtml"><l-fr>The Physics Factbook : l’accélération des voitures</l-fr><l-en>The Physics Factbook: acceleration of a car</l-en></a></li><li><a href="https://www.pbs.org/wgbh/nova/article/gravity-forces"><l-fr>PBS NOVA : ce que le corps supporte (g)</l-fr><l-en>PBS NOVA: all about g forces</l-en></a></li><li><a href="https://hedberg.ccnysites.cuny.edu/writings/wtc-elevators"><l-fr>City College of New York : les ascenseurs du One World Trade Center</l-fr><l-en>City College of New York: the elevators of One World Trade Center</l-en></a></li><li><a href="https://www.ibtimes.com/how-does-accelerometer-work-smartphone-bill-hammack-engineer-guy-explains-full-text-699762"><l-fr>Bill Hammack : l’accéléromètre d’un téléphone</l-fr><l-en>Bill Hammack: the accelerometer in a smartphone</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH3U : B1.2, B2.6, B2.9</l-fr><l-en>SPH3U curriculum (codes of the French document): B1.2, B2.6, B2.9</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="position.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Position, distance et déplacement</l-fr><l-en>Position, distance and displacement</l-en></a>
+<a rel="next" href="chute.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>La chute libre</l-fr><l-en>Free fall</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physique, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph3u/acceleration.html" data-title="Acceleration | SPH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Kinematics</a>
+<a data-to="index.html#C">Forces</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="speed, friction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph3u/acceleration.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physics, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

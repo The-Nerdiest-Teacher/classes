@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free fall | SPH3U</title>
+<meta name="description" content="Does a bowling ball fall faster than a tennis ball? We drop both, film them, then calculate: on Earth, on the Moon and down a well.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<meta property="og:title" content="Free fall | SPH3U">
+<meta property="og:description" content="Does a bowling ball fall faster than a tennis ball? We drop both, film them, then calculate: on Earth, on the Moon and down a well.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ph3B.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/ph3/chute/lecon.js" defer></script>
+<script src="../../assets/ph3/outils/decor.js" defer></script>
+<script src="../../assets/ph3/chute/film.js" defer></script>
+<script src="../../assets/ph3/chute/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sph3u" data-lesson="chute" data-media="../ph3/chute/" data-world="ph3B">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Kinematics</a>
+<a href="index.html#C">Forces</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="speed, friction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sph3u/chute.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Cinématique</l-fr><l-en>Kinematics</l-en></a></p>
+<h1><l-fr>La chute libre</l-fr><l-en>Free fall</l-en></h1>
+<p class="intro"><l-fr>Une boule de quilles tombe-t-elle plus vite qu’une balle de tennis? On lâche les deux, on filme, puis on calcule : sur Terre, sur la Lune et au fond d’un puits.</l-fr><l-en>Does a bowling ball fall faster than a tennis ball? We drop both, film them, then calculate: on Earth, on the Moon and down a well.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : La chute libre" data-en="Animated lesson: Free fall">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">La chute libre</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="La chute libre"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#signes"><l-fr>Choisis d’abord un sens positif</l-fr><l-en>Choose a positive direction first</l-en></a></li><li><a href="#equations"><l-fr>Les équations à utiliser</l-fr><l-en>The equations to use</l-en></a></li><li><a href="#erreurs"><l-fr>Erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer pourquoi la masse ne change pas une chute libre</l-fr><l-en>explain why mass does not change a free fall</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>donner la vitesse d’un objet après un certain temps de chute</l-fr><l-en>give the speed of an object after a certain time of fall</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>calculer la distance de chute avec Δd = ½ g(Δt)<sup>2</sup></l-fr><l-en>calculate the distance fallen with Δd = ½ g(Δt)<sup>2</sup></l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>décrire un lancer vers le haut avec des signes</l-fr><l-en>describe an upward throw with signs</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>expliquer ce qui se passe au sommet</l-fr><l-en>explain what happens at the top</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>résoudre un problème de chute libre</l-fr><l-en>solve a free fall problem</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Tout tombe ensemble</l-fr><l-en>Everything falls together</l-en></td><td><l-fr>Sans air, tous les objets tombent de la même façon.</l-fr><l-en>Without air, all objects fall in the same way.</l-en></td><td><l-fr>La masse n’entre pas dans les calculs de chute libre.</l-fr><l-en>Mass does not appear in free fall calculations.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>De plus en plus vite</l-fr><l-en>Faster and faster</l-en></td><td><l-fr>La vitesse augmente de 9,8 m/s à chaque seconde.</l-fr><l-en>The speed grows by 9.8 m/s every second.</l-en></td><td><l-fr>g = 9,8 m/s<sup>2</sup> vers le bas, pour tout objet en chute libre.</l-fr><l-en>g = 9.8 m/s<sup>2</sup> downward, for any object in free fall.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#c9efd9">3</button></td><td><l-fr>Quelle distance?</l-fr><l-en>How far?</l-en></td><td><l-fr>Le déplacement est l’aire sous le graphique vitesse-temps.</l-fr><l-en>The displacement is the area under the velocity–time graph.</l-en></td><td><l-fr>Du repos : Δd = ½ g(Δt)<sup>2</sup>. Deux fois plus de temps, quatre fois plus de distance.</l-fr><l-en>From rest: Δd = ½ g(Δt)<sup>2</sup>. Twice the time, four times the distance.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffd9b8">4</button></td><td><l-fr>Vers le haut, puis vers le bas</l-fr><l-en>Up, then down</l-en></td><td><l-fr>La montée et la descente durent le même temps.</l-fr><l-en>Going up and coming down take the same time.</l-en></td><td><l-fr>À la même hauteur, la vitesse a la même grandeur et le sens contraire.</l-fr><l-en>At the same height, the velocity has the same size and the opposite direction.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffd9b8">5</button></td><td><l-fr>Arrêtée, mais encore accélérée</l-fr><l-en>Stopped, but still accelerating</l-en></td><td><l-fr>Au sommet, v = 0, mais a = 9,8 m/s<sup>2</sup> vers le bas.</l-fr><l-en>At the top, v = 0, but a = 9.8 m/s<sup>2</sup> downward.</l-en></td><td><l-fr>Une seule équation décrit la montée et la descente.</l-fr><l-en>A single equation describes the way up and the way down.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ddd2fb">6</button></td><td><l-fr>Sur d’autres mondes</l-fr><l-en>On other worlds</l-en></td><td><l-fr>Chaque monde a sa propre valeur de g.</l-fr><l-en>Every world has its own value of g.</l-en></td><td><l-fr>Les équations restent les mêmes : on change seulement g.</l-fr><l-en>The equations stay the same: only g changes.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ddd2fb">7</button></td><td><l-fr>Au fond du puits</l-fr><l-en>Down the well</l-en></td><td><l-fr>On note ce qu’on connaît, puis on choisit l’équation.</l-fr><l-en>We list what we know, then choose the equation.</l-en></td><td><l-fr>Un chronomètre suffit pour mesurer une profondeur.</l-fr><l-en>A stopwatch is enough to measure a depth.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="signes">
+  <h2><l-fr>Choisis d’abord un sens positif</l-fr><l-en>Choose a positive direction first</l-en></h2>
+  <div class="fr"><p>Avant de calculer, décide quel sens est positif et garde-le jusqu’à la fin. Pour un objet qu’on laisse tomber, le bas est commode. Pour un lancer vers le haut, on prend souvent le haut. L’accélération est alors a = −9,8 m/s<sup>2</sup> pendant tout le vol.</p><div class="defile"><table><thead><tr><th>Haut positif</th><th>v</th><th>a</th></tr></thead><tbody><tr><td>en montée</td><td>positive, elle diminue</td><td>−9,8 m/s<sup>2</sup></td></tr><tr><td>au sommet</td><td>nulle</td><td>−9,8 m/s<sup>2</sup></td></tr><tr><td>en descente</td><td>négative</td><td>−9,8 m/s<sup>2</sup></td></tr></tbody></table></div></div>
+  <div class="en"><p>Before calculating, decide which direction is positive and keep it to the end. For an object that is dropped, down is convenient. For an upward throw, up is the usual choice. The acceleration is then a = −9.8 m/s<sup>2</sup> during the whole flight.</p><div class="defile"><table><thead><tr><th>Up is positive</th><th>v</th><th>a</th></tr></thead><tbody><tr><td>going up</td><td>positive, getting smaller</td><td>−9.8 m/s<sup>2</sup></td></tr><tr><td>at the top</td><td>zero</td><td>−9.8 m/s<sup>2</sup></td></tr><tr><td>coming down</td><td>negative</td><td>−9.8 m/s<sup>2</sup></td></tr></tbody></table></div></div>
+</section>
+<section class="notes" id="equations">
+  <h2><l-fr>Les équations à utiliser</l-fr><l-en>The equations to use</l-en></h2>
+  <div class="fr"><p>Ce sont celles du mouvement uniformément accéléré. On remplace a par g.</p><div class="defile"><table><thead><tr><th>On cherche</th><th>Lâché du repos</th><th>Lancé à v<sub>1</sub></th></tr></thead><tbody><tr><td>la vitesse</td><td>v<sub>2</sub> = gΔt</td><td>v<sub>2</sub> = v<sub>1</sub> + aΔt</td></tr><tr><td>le déplacement</td><td>Δd = ½ g(Δt)<sup>2</sup></td><td>Δd = v<sub>1</sub>Δt + ½ a(Δt)<sup>2</sup></td></tr><tr><td>sans le temps</td><td>v<sub>2</sub><sup>2</sup> = 2gΔd</td><td>v<sub>2</sub><sup>2</sup> = v<sub>1</sub><sup>2</sup> + 2aΔd</td></tr></tbody></table></div></div>
+  <div class="en"><p>They are the equations of uniformly accelerated motion. We replace a with g.</p><div class="defile"><table><thead><tr><th>Looking for</th><th>Dropped from rest</th><th>Thrown at v<sub>1</sub></th></tr></thead><tbody><tr><td>the velocity</td><td>v<sub>2</sub> = gΔt</td><td>v<sub>2</sub> = v<sub>1</sub> + aΔt</td></tr><tr><td>the displacement</td><td>Δd = ½ g(Δt)<sup>2</sup></td><td>Δd = v<sub>1</sub>Δt + ½ a(Δt)<sup>2</sup></td></tr><tr><td>without the time</td><td>v<sub>2</sub><sup>2</sup> = 2gΔd</td><td>v<sub>2</sub><sup>2</sup> = v<sub>1</sub><sup>2</sup> + 2aΔd</td></tr></tbody></table></div></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li>Croire qu’un objet lourd tombe plus vite. C’est l’air qui fait la différence, pas la masse.</li><li>Écrire a = 0 au sommet. Seule la vitesse y est nulle.</li><li>Oublier le carré : après 3 s, la distance est 9 fois celle de la première seconde.</li><li>Mélanger les signes. Avec le haut positif, a est négative, même en descente.</li><li>Croire que g est une force. C’est une accélération, en m/s<sup>2</sup>.</li></ul></div>
+  <div class="en"><ul><li>Believing that a heavy object falls faster. The air makes the difference, not the mass.</li><li>Writing a = 0 at the top. Only the velocity is zero there.</li><li>Forgetting the square: after 3 s, the distance is 9 times that of the first second.</li><li>Mixing the signs. With up as positive, a is negative, even on the way down.</li><li>Believing that g is a force. It is an acceleration, in m/s<sup>2</sup>.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Laisse tomber une balle sur trois mondes</l-fr><l-en>1. Drop a ball on three worlds</l-en></a></li><li><a href="#ex2"><l-fr>2. Lance une balle vers le haut</l-fr><l-en>2. Throw a ball upward</l-en></a></li><li><a href="#ex3"><l-fr>3. Lis le graphique d’un lancer</l-fr><l-en>3. Read the graph of a throw</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Quel signe a la vitesse?</l-fr><l-en>5. What sign does the velocity have?</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Laisse tomber une balle sur trois mondes</l-fr><l-en>1. Drop a ball on three worlds</l-en></h2>
+  <p><l-fr>Choisis la hauteur, puis lâche. Trouve ensuite la hauteur qui donne une chute de 2,0 s sur Terre.</l-fr><l-en>Choose the height, then let go. Then find the height that gives a 2.0 s fall on Earth.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Lance une balle vers le haut</l-fr><l-en>2. Throw a ball upward</l-en></h2>
+  <p><l-fr>Règle la vitesse de départ et regarde les deux graphiques se tracer. Arrête la balle au sommet et lis les deux flèches.</l-fr><l-en>Set the starting speed and watch the two graphs being drawn. Stop the ball at the top and read the two arrows.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Lis le graphique d’un lancer</l-fr><l-en>3. Read the graph of a throw</l-en></h2>
+  <p><l-fr>Une balle est lancée vers le haut, puis elle revient dans la main. Le haut est positif.</l-fr><l-en>A ball is thrown upward, then returns to the hand. Up is positive.</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <p><l-fr>g = 9,8 m/s<sup>2</sup>. On ne compte pas la résistance de l’air.</l-fr><l-en>g = 9.8 m/s<sup>2</sup>. Air resistance is left out.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Quel signe a la vitesse?</l-fr><l-en>5. What sign does the velocity have?</l-en></h2>
+  <p><l-fr>Une balle est lancée vers le haut. Le haut est positif.</l-fr><l-en>A ball is thrown upward. Up is positive.</l-en></p>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#apollo"><l-fr>Le marteau et la plume</l-fr><l-en>The hammer and the feather</l-en></a></li><li><a href="#reaction"><l-fr>Mesure ton temps de réaction avec une règle</l-fr><l-en>Measure your reaction time with a ruler</l-en></a></li><li><a href="#hudson"><l-fr>Un peu moins de gravité près de la baie d’Hudson</l-fr><l-en>A little less gravity near Hudson Bay</l-en></a></li></ul>
+
+<section class="notes" id="apollo">
+  <h2><l-fr>Le marteau et la plume</l-fr><l-en>The hammer and the feather</l-en></h2>
+  <div class="fr"><p>Le 2 août 1971, à la fin de la dernière sortie de la mission Apollo 15, l’astronaute David Scott tend les bras devant la caméra. Dans une main, un marteau de géologue de 1,3 kg. Dans l’autre, une plume de faucon. Il lâche les deux d’environ 1,6 m. Avec g = 1,6 m/s<sup>2</sup>, la chute dure 1,4 seconde, assez longtemps pour que tout le monde voie les deux objets arriver ensemble. Galilée avait prédit ce résultat près de 400 ans plus tôt, sans pouvoir enlever l’air.</p></div>
+  <div class="en"><p>On August 2, 1971, at the end of the last outing of the Apollo 15 mission, astronaut David Scott held out his arms in front of the camera. In one hand, a 1.3 kg geology hammer. In the other, a falcon feather. He dropped both from about 1.6 m. With g = 1.6 m/s<sup>2</sup>, the fall lasts 1.4 seconds, long enough for everyone to see the two objects land together. Galileo had predicted this result almost 400 years earlier, without being able to remove the air.</p></div>
+</section>
+<section class="notes" id="reaction">
+  <h2><l-fr>Mesure ton temps de réaction avec une règle</l-fr><l-en>Measure your reaction time with a ruler</l-en></h2>
+  <div class="fr"><p>Demande à quelqu’un de tenir une règle de 30 cm à la verticale, le zéro entre tes doigts ouverts. Sans prévenir, la personne la lâche. Attrape-la et lis la distance de chute. Comme la règle est en chute libre, Δt = √(2Δd ÷ g).</p><div class="defile"><table><thead><tr><th>Distance</th><th>Temps de réaction</th></tr></thead><tbody><tr><td>10 cm</td><td>0,14 s</td></tr><tr><td>15 cm</td><td>0,17 s</td></tr><tr><td>20 cm</td><td>0,20 s</td></tr><tr><td>30 cm</td><td>0,25 s</td></tr></tbody></table></div><p>Refais l’essai pendant qu’on te pose des questions. À 100 km/h, une voiture avance de près de 3 m à chaque dixième de seconde perdu.</p></div>
+  <div class="en"><p>Ask someone to hold a 30 cm ruler vertically, with the zero between your open fingers. Without warning, they let go. Catch it and read the distance it fell. Since the ruler is in free fall, Δt = √(2Δd ÷ g).</p><div class="defile"><table><thead><tr><th>Distance</th><th>Reaction time</th></tr></thead><tbody><tr><td>10 cm</td><td>0.14 s</td></tr><tr><td>15 cm</td><td>0.17 s</td></tr><tr><td>20 cm</td><td>0.20 s</td></tr><tr><td>30 cm</td><td>0.25 s</td></tr></tbody></table></div><p>Try again while someone asks you questions. At 100 km/h, a car moves almost 3 m for every tenth of a second lost.</p></div>
+</section>
+<section class="notes" id="hudson">
+  <h2><l-fr>Un peu moins de gravité près de la baie d’Hudson</l-fr><l-en>A little less gravity near Hudson Bay</l-en></h2>
+  <div class="fr"><p>Autour de la baie d’Hudson, g est un peu plus petit que prévu. L’écart est minuscule : aucune balance de salle de bain ne le verrait. Il y a environ 20 000 ans, une calotte de glace de plusieurs kilomètres d’épaisseur a enfoncé le sol. La glace a fondu, mais le sol remonte encore, très lentement. Il manque donc un peu de masse sous cette région. Les deux satellites GRACE l’ont mesuré : quand le premier passe au-dessus d’un endroit où la gravité change, la distance entre les deux change aussi, d’une fraction de l’épaisseur d’un cheveu. Le glacier explique de 25 à 45 % de l’écart. Le reste vient de mouvements plus profonds dans la Terre.</p></div>
+  <div class="en"><p>Around Hudson Bay, g is a little smaller than expected. The difference is tiny: no bathroom scale would show it. About 20,000 years ago, an ice sheet several kilometres thick pushed the ground down. The ice melted, but the ground is still rising, very slowly. So a little mass is missing under this region. The two GRACE satellites measured it: when the first one passes over a place where gravity changes, the distance between the two changes as well, by a fraction of the width of a hair. The ice sheet explains 25 to 45% of the difference. The rest comes from deeper motions inside the Earth.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html"><l-fr>NASA : la chute du marteau et de la plume, Apollo 15</l-fr><l-en>NASA: Apollo 15 hammer and feather drop</l-en></a></li><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html"><l-fr>NASA : fiches des planètes (valeurs de g)</l-fr><l-en>NASA: planetary fact sheets (values of g)</l-en></a></li><li><a href="https://www.esa.int/Applications/Observing_the_Earth/FutureEO/GOCE/A_force_that_shapes_our_planet"><l-fr>Agence spatiale européenne : pourquoi la gravité varie sur Terre</l-fr><l-en>European Space Agency: why gravity varies on Earth</l-en></a></li><li><a href="https://cfa.harvard.edu/news/rebounding-ice-age"><l-fr>Harvard et Smithsonian : la baie d’Hudson et la glace</l-fr><l-en>Harvard and Smithsonian: Hudson Bay and the ice</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH3U : B1.2, B2.3, B2.6, B2.9</l-fr><l-en>SPH3U curriculum (codes of the French document): B1.2, B2.3, B2.6, B2.9</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="acceleration.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>L’accélération</l-fr><l-en>Acceleration</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physics, Grade 11</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sph3u/chute.html" data-title="La chute libre | SPH3U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Cinématique</a>
+<a data-to="index.html#C">Forces</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="vitesse, friction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sph3u/chute.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physique, 11<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
