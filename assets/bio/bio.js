@@ -72,7 +72,25 @@ function voir(e, options) {
   if (p && p.hasAttribute('data-closed')) ouvrir(p.id);
   e.scrollIntoView(options);
 }
+/* An address that ends with #etape-3 is a result of the search (search.js): the player waits at step 3, and its button says so */
+const commencee = () => !!document.querySelector('#debut').closest('[hidden]');
+function pauseLecon() { if (window.PRET && (window.etat ? etat().joue : joue)) document.querySelector('#lire').click(); }      // for the window of the search
+function allerEtape(id) {
+  if (!window.PRET) return void setTimeout(allerEtape, 60, id);
+  const s = (window.SC_ ? SC_() : SC)[id], b = document.querySelector('#debut'), n = isNaN(id) ? id : +id;
+  if (!s) return;
+  if (commencee()) { aller(n, true); document.querySelector('#lire').focus({ preventScroll: true }); }      // the lesson has started: same as pressing the step under the picture
+  else {
+    aller(n, false);
+    seek(s.t0 + .55);                                     // the first half second still shows the step before
+    b.querySelector('l-fr').textContent = isNaN(id) ? 'Commencer ici' : id === '0' ? 'Commencer' : `Voir l’étape ${id}`;
+    b.querySelector('l-en').textContent = isNaN(id) ? 'Start here' : id === '0' ? 'Start' : `Watch step ${id}`;
+  }
+  document.querySelector('#lecteur').scrollIntoView();
+}
 function suivreAdresse() {
+  const etape = /^#etape-(\w+)$/.exec(location.hash);
+  if (etape) return commencee() ? document.querySelector('#lecteur').scrollIntoView() : allerEtape(etape[1]);      // Back, once the lesson has started: it stays where it is
   const e = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (!e) return;
   if (PARTIES.includes(e)) { ouvrir(e.id); document.querySelector('.onglets').scrollIntoView(); }

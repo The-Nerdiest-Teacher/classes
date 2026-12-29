@@ -1,0 +1,67 @@
+/* The search for an animation (search.js): the field, its results, the magnifier in the header, and the window that it opens in a lesson */
+
+.find{margin:0}
+.find label{display:block;font-size:19px;font-weight:750;line-height:1.3;letter-spacing:-.01em}
+.find .box{position:relative;max-width:640px;margin:10px 0 0}
+.find .box svg{position:absolute;left:14px;top:14px;width:22px;height:22px}
+.find svg,.seek svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;pointer-events:none}
+.find .box svg{color:var(--soft)}
+.find input{display:block;width:100%;height:50px;margin:0;font:inherit;font-size:18px;color:inherit;background:var(--paper);border:1px solid var(--soft);border-radius:4px;padding:0 92px 0 46px;-webkit-appearance:none;appearance:none}
+.find input::placeholder{color:var(--soft);opacity:1}
+.find input::-webkit-search-cancel-button{display:none}
+.find input:focus-visible{outline-offset:0}
+.find .box button{position:absolute;right:1px;top:1px;height:48px;padding:0 14px;border:0;color:var(--link)}
+.find .box button:hover{text-decoration:underline;text-underline-offset:.2em}
+.find input:placeholder-shown{padding-right:14px}
+.find input:placeholder-shown+button{display:none}
+.find .said{margin:18px 0 0;color:var(--soft)}
+.find .said:empty{display:none}
+
+.found{list-style:none;margin:10px 0 0;padding:0}
+.found>li{position:relative;min-height:131px;margin:0;padding:16px 0 16px 200px;border-top:1px solid var(--line)}
+.found>li:last-child{border-bottom:1px solid var(--line)}
+.found:empty{display:none}
+.found>li>a{color:inherit;text-decoration:none}
+.found>li>a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
+.found img{position:absolute;left:0;top:16px;width:176px;height:99px;object-fit:cover;background:var(--code);border-radius:4px}
+.found b{font-size:20px;font-weight:750;line-height:1.2;letter-spacing:-.01em}
+.found p{margin:4px 0 0;max-width:40em;font-size:16.5px;line-height:1.45}
+.found .in{margin:2px 0 0;font-size:15px;color:var(--soft)}
+.found ul{list-style:none;margin:4px 0 0;padding:0;font-size:16.5px;line-height:1.4}
+.found ul li{margin:0}
+.found ul a{display:inline-block;padding:3px 0}
+.found :is(sub,sup){font-size:.68em;line-height:0}
+.find .more{margin-top:20px}
+
+/* on the front page the field comes before the courses, and in a course before its strands. The results take their place */
+.home .find{padding-top:40px}
+.first .find{margin-top:28px}
+.finding :is(.courses,.allcourses,.volets,.strand){display:none}
+
+/* the magnifier. The other links of the header make a little room for it */
+.bar .seek{display:flex;align-items:center;height:var(--bar);margin:0 -12px;padding:0 6px}
+.bar .seek svg{width:22px;height:22px}
+.bar #menu{gap:24px}
+@media(max-width:1100px){.bar .seek{margin:0 -8px}}
+@media(min-width:371px) and (max-width:400px){.bar .wrap{gap:12px}}
+@media(max-width:340px){.bar .seek{display:none}}
+
+.seeker{width:min(100%,820px);max-width:none;max-height:100vh;max-height:100dvh;margin:0 auto;padding:24px 28px 32px;border:0;border-radius:0 0 4px 4px;overflow:auto;overscroll-behavior:contain;background:var(--paper);color:inherit}
+.seeker::backdrop{background:rgba(16,18,20,.55)}
+.seeker .shut{position:absolute;right:28px;top:16px}
+
+@media(max-width:640px){
+  .home .find{padding-top:24px}
+  .found>li{min-height:91px;padding:12px 0 12px 130px}
+  .found img{top:12px;width:116px;height:66px}
+  .found b{font-size:18px}
+  .found .about{display:none}
+  .found ul{font-size:16px}
+  .found ul a{padding:5px 0}
+  .seeker{height:100vh;height:100dvh;padding:18px 18px 24px;border-radius:0}
+  .seeker .shut{right:18px;top:12px}
+}
+@media print{.find,.seek{display:none}}
+
+/* "Voir l’étape 3", on the start button of a lesson opened from a result (bio.js), stays on one line */
+.bio .debut{white-space:nowrap}
