@@ -48,5 +48,47 @@ const Dy = {
       for (const [a, m, c, k] of F) { if (k === 0) continue; const q = Ph.pol(x, y, r * 1.02, a), e = Ph.pol(x, y, r * 1.02 + .42, a), u = Math.cos(Ph.rad(a)), w = Math.sin(Ph.rad(a)); D.ligne([[ax + u * .24, ay + w * .24], q], '#ffffff', .11, 1); D.ligne([[ax + u * .24, ay + w * .24], q], c || '#8a6a1c', .055, 1); D.tourne(...Ph.pol(x, y, r * 1.02 + .14, a), Ph.rad(a), () => { const [X, Y] = Ph.pol(x, y, r * 1.02 + .14, a); D.plaque(X, Y, .42, .20, '#59607a', 1, .06); D.plaque(X, Y, .30, .09, '#c9cedb', 1, .04); }); D.ball_(e, .30, sombre(c || '#c79a2e', .25), 1); D.ball_(e, .25, c || '#c79a2e', 1); if (m) D.big(m, ...Ph.pol(x, y, r * 1.02 + .42 + .42 + Math.abs(u) * .42, a), .40, 1, { c: INK, w: 700 }); }
       D.ball_([x, y], .07, '#59607a', 1); D.ring(ax, ay, .24, 1, '#8a93a8', .10);
     });
-  }
+  },
+
+  /* ================= winter =================
+     a wooden sled of 1.2 m seen from the side, its runners on (x, y), z = units for one metre, going to the right. o.enfant = 1: a child on it, o.caisse = 1: a crate, o.rot = slope in radians. Gives back [X, Y] = the hook of the rope at the front */
+  traineau(x, y, z, o = {}) {
+    const al = o.al ?? 1, r = o.rot || 0, P = (a, b) => [x + z * (a * Math.cos(r) - b * Math.sin(r)), y + z * (a * Math.sin(r) + b * Math.cos(r))]; if (al < .01) return P(.66, .27);
+    if (o.enfant) Dc.perso(...P(-.12, .30 - .47), z, { al, qui: o.qui ?? 3, h: 1.20, pose: { t: -6, te: 2, b1: [40, 82], b2: [36, 80], j1: [92, 58], j2: [88, 54] }, hanche: [0, .47 + .06], pied: '#7a3f2a', coiffure: 'tuque', cheveux: '#d8322a', manches: 1, haut: '#e8a11c', bas: '#2b4f9e', ombre: 0, rot: r });
+    Dc.plume(x, y, z, { al, rot: r }, (g, p) => { p('M-.62 .03 H.44 C.60 .03 .70 .14 .66 .27', null, '#8a5a2e', .05); for (const a of [-.40, .02, .36]) p(`M${a} .05 V.25`, null, '#8a5a2e', .045); p('M-.60 .24 H.54 V.30 H-.60 Z', '#c98f52', '#8a5a2e', .012); p('M-.3 .245 V.295 M0 .245 V.295 M.3 .245 V.295', null, '#a8763f', .012); });
+    if (o.caisse) D.tourne(...P(0, 0), r, () => Dc.caisse(...P(-.10, .30), .62 * z, .48 * z, { al }));
+    return P(.66, .27);
+  },
+  /* a curling stone: from above (r = radius, rot of the handle), or from the side with o.cote = 1 ((x, y) = the ice) */
+  pierre(x, y, r, o = {}) {
+    const al = o.al ?? 1, c = o.c || '#d8322a'; if (al < .01) return; if (o.cote) { Dc.plume(x, y, r, { al }, (g, p) => { p('M-.86 0 C-1.06 .10 -1.06 .62 -.80 .74 H.80 C1.06 .62 1.06 .10 .86 0 Z', ['#a9b0bf', '#767e90', .74, 0]); p('M-1.0 .30 H1.0 V.44 H-1.0 Z', '#c9cedb'); p('M-.30 .74 H.30 L.24 .86 H-.24 Z', c); p('M-.10 .84 C-.10 1.06 .0 1.10 .16 1.10 H.62', null, c, .13); }); return; }
+    D.ball_([x + r * .06, y - r * .10], r * 1.02, 'rgba(27,22,51,.22)', al); D.ball_([x, y], r, '#7d8597', al); D.ball_([x, y], r * .93, '#a3abba', al); D.ball_([x - r * .05, y + r * .06], r * .80, '#b7bdca', al); for (let i = 0; i < 26; i++) { const a = hasard(i) * 6.28 + (o.rot || 0), d = r * .88 * Math.sqrt(hasard(i + 40)); D.ball_([x + d * Math.cos(a), y + d * Math.sin(a)], r * .025, i % 3 ? '#8b93a4' : '#dfe3ea', al * .8); }
+    D.ball_([x, y], r * .55, sombre(c, .15), al); D.ball_([x, y], r * .50, c, al); D.tourne(x, y, o.rot || 0, () => { D.ligne([[x - r * .10, y], [x + r * .62, y]], sombre(c, .35), r * .26, al); D.ligne([[x - r * .10, y + r * .02], [x + r * .60, y + r * .02]], clair(c, .25), r * .16, al); });
+  },
+  /* the ice of a curling rink from above in the rectangle [x, y, w, h], with the target at (cx, cy) of radius R (0: none) */
+  piste(x, y, w, h, al = 1, o = {}) {
+    if (al < .01) return; D.groupe(al, () => D.coupe(() => D.rr(D.X(x - w / 2), D.Y(y + h / 2), w * D.u, h * D.u, (o.r ?? .3) * D.u), () => {
+      D.plaque(x, y, w + .1, h + .1, '#eaf4fb', 1, 0); if (o.R) { D.ball_([o.cx, o.cy], o.R, '#5b8fd6', 1); D.ball_([o.cx, o.cy], o.R * .667, '#f4f9fd', 1); D.ball_([o.cx, o.cy], o.R * .333, '#e0544a', 1); D.ball_([o.cx, o.cy], o.R * .10, '#ffffff', 1); }
+      for (let i = 0; i < 46; i++) { const X = x - w / 2 + hasard(i) * w, Y = y - h / 2 + hasard(i + 70) * h, a = hasard(i + 30) * 3.1, l = .25 + .7 * hasard(i + 11); D.ligne([[X, Y], [X + l * Math.cos(a), Y + l * Math.sin(a)]], '#ffffff', .035, .75); } if (o.f) o.f();
+    }));
+  },
+  /* a curling broom from above: the pad touches (x, y), the handle leaves towards the angle a (degrees) */
+  balai(x, y, a, l = 2.2, al = 1, c = '#1f55e0') { if (al < .01) return; const p = Ph.pol(x, y, l, a), q = Ph.pol(x, y, .16, a); D.ligne([q, p], '#59607a', .15, al); D.ligne([q, p], '#c9cedb', .07, al); D.tourne(...q, Ph.rad(a), () => { D.plaque(q[0], q[1], .30, .92, sombre(c, .2), al, .08); D.plaque(q[0] - .03, q[1], .20, .84, c, al, .06); }); },
+
+  /* ================= projectiles =================
+     someone on jumping skis, going to the right; (x, y) = the middle of the skis, z = units for one metre, a = direction of the skis in degrees. o.vol: 0 crouched on the ramp, 1 flying (the body lies forward), 2 landed */
+  skieur(x, y, z, a = 0, o = {}) {
+    const al = o.al ?? 1, r = Ph.rad(a), v = o.vol ?? 1; if (al < .01) return; const P = (b, c) => [x + z * (b * Math.cos(r) - c * Math.sin(r)), y + z * (b * Math.sin(r) + c * Math.cos(r))], c = o.c || '#e23b2e';
+    const ski = () => { Dc.plume(x, y, z, { al, rot: r }, (g, p) => { p('M-1.10 .03 H1.02 C1.16 .03 1.24 .08 1.30 .15', null, sombre(c, .25), .075); p('M-1.10 .045 H1.02 C1.15 .045 1.23 .09 1.29 .155', null, clair(c, .2), .03); }); };
+    const Q = { al, qui: o.qui ?? 6, coiffure: 'casque', cheveux: '#f4f6fb', manches: 1, haut: o.haut || '#1f55e0', bas: o.bas || '#1f55e0', pied: '#23222e', ombre: 0 };
+    ski(); if (v === 1) Dc.perso(...P(-.10, .03), z, { ...Q, rot: r - .92, pose: { t: 14, te: -34, b1: [-16, -12], b2: [-20, -16], j1: [6, 4], j2: [2, 0] } }); else if (v === 0) Dc.perso(...P(-.05, .04), z, { ...Q, rot: r, pose: { t: 74, te: -52, b1: [-72, -84], b2: [-70, -82], j1: [78, -26], j2: [74, -30] } }); else Dc.perso(...P(-.05, .04), z, { ...Q, rot: r, pose: { t: 14, te: -4, b1: [70, 80], b2: [-70, -80], j1: [44, 4], j2: [-6, -58] } });
+  },
+  /* an apple hanging from its stem; r = radius */
+  pomme(x, y, r, al = 1) { Dc.plume(x, y, r, { al }, (g, p) => { p('M0 .72 C.02 1.0 .10 1.2 .22 1.35', null, '#6b4a2b', .13); p('M.10 1.0 C.32 1.32 .72 1.28 .86 1.06 C.62 .86 .30 .84 .10 1.0 Z', '#4fa03f'); p('M0 .70 C-.34 1.0 -1.0 .86 -1.0 .06 C-1.0 -.62 -.52 -1.0 -.24 -1.0 C-.10 -1.0 -.06 -.93 0 -.93 C.06 -.93 .10 -1.0 .24 -1.0 C.52 -1.0 1.0 -.62 1.0 .06 C1.0 .86 .34 1.0 0 .70 Z', ['#f0564a', '#b81f22', 1, -1]); p('M-.62 .30 C-.62 .52 -.50 .62 -.38 .64', null, 'rgba(255,255,255,.65)', .13); }); },
+  /* a leafy branch that comes from the right and ends at (x, y), where an apple can hang; l = its length */
+  branche(x, y, l, al = 1) { Dc.plume(x, y, l, { al }, (g, p) => { p('M1.05 .22 C.7 .18 .35 .10 0 .03', null, '#7a5636', .05); p('M.55 .14 C.45 .02 .36 -.03 .26 -.05', null, '#7a5636', .03); for (const [a, b, q] of [[.02, .07, .3], [.16, .14, -.4], [.30, .02, .8], [.42, .20, -.2], [.55, .06, .5], [.66, .27, -.5], [.80, .12, .3], [.92, .30, -.1], [.24, -.07, .9], [.10, -.01, 1.2], [.5, .28, .1]]) { g.save(); g.translate(a, b); g.rotate(q); g.fillStyle = hasard(a * 97) > .5 ? '#5fae4e' : '#4a9440'; g.beginPath(); g.ellipse(0, 0, .095, .048, 0, 0, 7); g.fill(); g.restore(); } }); },
+  /* a launcher: a tube on a stand, its mouth turned to a degrees; (x, y) = the point it turns around, l = length of the tube. Gives the mouth */
+  lanceur(x, y, l, a, al = 1, sol = null) { const q = Ph.pol(x, y, l, a); if (al < .01) return q; if (sol != null) { D.ligne([[x - l * .42, sol], [x, y], [x + l * .42, sol]], '#59607a', l * .10, al); } D.tourne(x, y, Ph.rad(a), () => { D.plaque(x + l * .40, y, l * 1.2, l * .34, '#2f4fa8', al, l * .06); D.plaque(x + l * .40, y + l * .08, l * 1.2, l * .08, '#6f8fe6', al, l * .04); D.plaque(x + l * .96, y, l * .10, l * .42, '#1b2f6b', al, l * .03); }); D.ball_([x, y], l * .12, '#ffb81c', al); return q; },
+  /* a basketball hoop seen from the side: (x, y) = the middle of the rim, z = units for one metre, sol = height of the floor */
+  panier(x, y, z, sol, al = 1) { if (al < .01) return; const b = x + .38 * z; D.plaque(b + .85 * z, (sol + y + .9 * z) / 2, .12 * z, y + .9 * z - sol, '#59607a', al, 0); D.ligne([[b + .05 * z, y + .35 * z], [b + .85 * z, y + .75 * z]], '#59607a', .08 * z, al); D.plaque(b + .02 * z, y + .52 * z, .06 * z, 1.07 * z, '#f7f8fb', al, .02 * z); D.ligne([[b, y - .02 * z], [b, y + 1.06 * z]], '#8a93a8', .02 * z, al); for (let i = 0; i <= 5; i++) { const q = -.225 + .09 * i; D.ligne([[x + q * z, y], [x + q * .62 * z, y - .24 * z], [x + q * .52 * z, y - .43 * z]], '#ffffff', .022 * z, al); } D.ligne([[x - .24 * z, y], [b, y]], '#e2512f', .055 * z, al); },
 };

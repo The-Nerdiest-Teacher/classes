@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projectiles: when the ground changes | SPH4U</title>
+<meta name="description" content="A ski jump, a free throw, a falling apple: the same idea solves all three. A projectile follows a straight line, minus a fall.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<meta property="og:title" content="Projectiles: when the ground changes | SPH4U">
+<meta property="og:description" content="A ski jump, a free throw, a falling apple: the same idea solves all three. A projectile follows a straight line, minus a fall.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyB.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/phy/projectile/lecon.js" defer></script>
+<script src="../../assets/ph3/outils/decor.js" defer></script>
+<script src="../../assets/phy/outils/physique.js" defer></script>
+<script src="../../assets/phy/outils/dynamique.js" defer></script>
+<script src="../../assets/phy/projectile/film.js" defer></script>
+<script src="../../assets/phy/projectile/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sph4u" data-lesson="projectile" data-media="../phy/projectile/" data-world="phyB">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Dynamics</a>
+<a href="index.html#E">Light</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sph4u/projectile.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Dynamique</l-fr><l-en>Dynamics</l-en></a></p>
+<h1><l-fr>Projectiles : quand le sol change</l-fr><l-en>Projectiles: when the ground changes</l-en></h1>
+<p class="intro"><l-fr>Un saut à ski, un lancer franc, une pomme qui tombe : la même idée règle les trois. Un projectile suit une ligne droite, moins une chute.</l-fr><l-en>A ski jump, a free throw, a falling apple: the same idea solves all three. A projectile follows a straight line, minus a fall.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Projectiles : quand le sol change" data-en="Animated lesson: Projectiles: when the ground changes">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Projectiles : quand le sol change</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Projectiles : quand le sol change"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#methode"><l-fr>La méthode</l-fr><l-en>The method</l-en></a></li><li><a href="#exemple"><l-fr>Un exemple complet : la falaise</l-fr><l-en>A complete example: the cliff</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>décrire un projectile comme une droite moins une chute de ½gt<sup>2</sup></l-fr><l-en>describe a projectile as a line minus a fall of ½gt<sup>2</sup></l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>expliquer pourquoi une balle et une pomme qui tombe se rencontrent</l-fr><l-en>explain why a ball and a falling apple meet</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>choisir un sens positif et écrire les équations en x et en y</l-fr><l-en>choose a positive direction and write the equations along x and y</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>résoudre une équation du deuxième degré et choisir le bon temps</l-fr><l-en>solve a quadratic equation and choose the right time</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>trouver la vitesse qui fait passer un projectile par un point</l-fr><l-en>find the speed that sends a projectile through a point</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>calculer un atterrissage sur une pente</l-fr><l-en>calculate a landing on a slope</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#c6d4ff">1</button></td><td><l-fr>Une droite, moins une chute</l-fr><l-en>A line, minus a fall</l-en></td><td><l-fr>Position = point de départ + <span class="vec">v</span><sub>i</sub>t − chute de ½gt<sup>2</sup>.</l-fr><l-en>Position = starting point + <span class="vec">v</span><sub>i</sub>t − a fall of ½gt<sup>2</sup>.</l-en></td><td><l-fr>La droite dépend du lancer. La chute dépend seulement du temps.</l-fr><l-en>The line depends on the throw. The fall depends only on time.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#c6d4ff">2</button></td><td><l-fr>Viser une pomme qui tombe</l-fr><l-en>Aiming at a falling apple</l-en></td><td><l-fr>Les deux chutes sont égales, parce que l’accélération g est la même pour tous.</l-fr><l-en>The two falls are equal, because the acceleration g is the same for everything.</l-en></td><td><l-fr>Il suffit que la balle atteigne la pomme avant qu’elle touche le sol.</l-fr><l-en>The ball only has to reach the apple before it hits the ground.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffe7ad">3</button></td><td><l-fr>Deux colonnes, un seul temps</l-fr><l-en>Two columns, one time</l-en></td><td><l-fr>Une colonne pour x, une colonne pour y. Seul le temps est commun.</l-fr><l-en>One column for x, one column for y. Only the time is shared.</l-en></td><td><l-fr>Choisis un sens positif, écris-le, et ne change plus.</l-fr><l-en>Choose a positive direction, write it down, and do not change it.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe7ad">4</button></td><td><l-fr>Deux temps, une seule réponse</l-fr><l-en>Two times, only one answer</l-en></td><td><l-fr>Pour at<sup>2</sup> + bt + c = 0 : t = (−b ± √(b<sup>2</sup> − 4ac))/2a.</l-fr><l-en>For at<sup>2</sup> + bt + c = 0: t = (−b ± √(b<sup>2</sup> − 4ac))/2a.</l-en></td><td><l-fr>Les mathématiques ne savent pas quand le lancer a commencé. Toi, oui.</l-fr><l-en>Mathematics does not know when the throw started. You do.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#c9efd9">5</button></td><td><l-fr>Passer par un point</l-fr><l-en>Through a point</l-en></td><td>y = x tan θ − gx<sup>2</sup>/(2v<sup>2</sup> cos<sup>2</sup> θ)</td><td><l-fr>x tan θ, c’est la droite. Le reste, c’est la chute.</l-fr><l-en>x tan θ is the line. The rest is the fall.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Atterrir sur une pente</l-fr><l-en>Landing on a slope</l-en></td><td><l-fr>tan 35° = ½gt<sup>2</sup>/(vt), donc t = 2v tan 35°/g.</l-fr><l-en>tan 35° = ½gt<sup>2</sup>/(vt), so t = 2v tan 35°/g.</l-en></td><td><l-fr>Le terrain donne toujours la dernière équation.</l-fr><l-en>The terrain always gives the last equation.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>La méthode</l-fr><l-en>The method</l-en></h2>
+  <div class="fr"><ol><li>Fais un dessin : le départ, l’arrivée, le sens positif.</li><li>Décompose la vitesse de départ : v<sub>x</sub> = v cos θ et v<sub>y</sub> = v sin θ.</li><li>Écris deux équations : <b>x = v<sub>x</sub>t</b> et <b>y = v<sub>y</sub>t − ½gt<sup>2</sup></b> (si le haut est positif).</li><li>Traduis l’arrivée en équation. Au sol, 12 m plus bas : y = −12. Dans un panier : x = 4,1 et y = 0,95. Sur une pente : y = −x tan α.</li><li>Trouve t, puis le reste. Vérifie si la réponse a du sens.</li></ol></div>
+  <div class="en"><ol><li>Make a drawing: the start, the arrival, the positive direction.</li><li>Resolve the starting velocity: v<sub>x</sub> = v cos θ and v<sub>y</sub> = v sin θ.</li><li>Write two equations: <b>x = v<sub>x</sub>t</b> and <b>y = v<sub>y</sub>t − ½gt<sup>2</sup></b> (if up is positive).</li><li>Turn the arrival into an equation. On the ground, 12 m lower: y = −12. In a hoop: x = 4.1 and y = 0.95. On a slope: y = −x tan α.</li><li>Find t, then the rest. Check that the answer makes sense.</li></ol></div>
+</section>
+<section class="notes" id="exemple">
+  <h2><l-fr>Un exemple complet : la falaise</l-fr><l-en>A complete example: the cliff</l-en></h2>
+  <div class="fr"><p>Du haut d’une falaise de 30 m, on lance une pierre à 12 m/s, à 25° vers le haut. À quelle distance touche-t-elle l’eau?</p><p><b>Départ.</b> v<sub>x</sub> = 12 cos 25° = 10,9 m/s et v<sub>y</sub> = 12 sin 25° = 5,07 m/s. Le haut est positif.</p><p><b>Arrivée.</b> y = −30, donc −30 = 5,07t − 4,9t<sup>2</sup>, ou 4,9t<sup>2</sup> − 5,07t − 30 = 0.</p><p><b>Temps.</b> t = (5,07 ± √(5,07<sup>2</sup> + 4 × 4,9 × 30))/9,8 = (5,07 ± 24,8)/9,8. On obtient 3,04 s ou −2,01 s. On garde 3,04 s.</p><p><b>Distance.</b> x = 10,9 × 3,04 = 33 m.</p><p><b>Vérification.</b> Sans vitesse vers le haut, la chute durerait √(2 × 30/9,8) = 2,5 s. Ici, la pierre monte d’abord : un temps un peu plus long est normal.</p></div>
+  <div class="en"><p>From the top of a 30 m cliff, a stone is thrown at 12 m/s, 25° upwards. How far away does it hit the water?</p><p><b>Start.</b> v<sub>x</sub> = 12 cos 25° = 10.9 m/s and v<sub>y</sub> = 12 sin 25° = 5.07 m/s. Up is positive.</p><p><b>Arrival.</b> y = −30, so −30 = 5.07t − 4.9t<sup>2</sup>, or 4.9t<sup>2</sup> − 5.07t − 30 = 0.</p><p><b>Time.</b> t = (5.07 ± √(5.07<sup>2</sup> + 4 × 4.9 × 30))/9.8 = (5.07 ± 24.8)/9.8. This gives 3.04 s or −2.01 s. Keep 3.04 s.</p><p><b>Distance.</b> x = 10.9 × 3.04 = 33 m.</p><p><b>Check.</b> With no upward velocity, the fall would take √(2 × 30/9.8) = 2.5 s. Here, the stone goes up first: a slightly longer time is normal.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Couper le vol en deux sans raison.</b> Une seule équation décrit la montée et la descente. Inutile de calculer le sommet d’abord.</li><li><b>Mélanger les signes.</b> Si le haut est positif, l’accélération vaut −9,8 m/s<sup>2</sup> pendant tout le vol, même en descente.</li><li><b>Utiliser la formule de la portée partout.</b> R = v<sup>2</sup> sin 2θ/g est vraie seulement si l’arrivée est à la même hauteur que le départ.</li><li><b>Croire que la vitesse est nulle au sommet.</b> Seule la composante verticale est nulle.</li><li><b>Dire « l’accélération grandit ».</b> C’est la vitesse qui change. L’accélération reste 9,8 m/s<sup>2</sup> vers le bas.</li></ul></div>
+  <div class="en"><ul><li><b>Cutting the flight in two for no reason.</b> A single equation describes the way up and the way down. No need to work out the top first.</li><li><b>Mixing up the signs.</b> If up is positive, the acceleration is −9.8 m/s<sup>2</sup> during the whole flight, even on the way down.</li><li><b>Using the range formula everywhere.</b> R = v<sup>2</sup> sin 2θ/g is true only if the arrival is at the same height as the start.</li><li><b>Thinking that the velocity is zero at the top.</b> Only the vertical component is zero.</li><li><b>Saying “the acceleration grows”.</b> It is the velocity that changes. The acceleration stays 9.8 m/s<sup>2</sup> downwards.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Touche la pomme</l-fr><l-en>1. Hit the apple</l-en></a></li><li><a href="#ex2"><l-fr>2. Plante le drapeau</l-fr><l-en>2. Plant the flag</l-en></a></li><li><a href="#ex3"><l-fr>3. Calcule</l-fr><l-en>3. Calculate</l-en></a></li><li><a href="#ex4"><l-fr>4. Quelle équation pour l’arrivée?</l-fr><l-en>4. Which equation for the arrival?</l-en></a></li><li><a href="#ex5"><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Touche la pomme</l-fr><l-en>1. Hit the apple</l-en></h2>
+  <p><l-fr>La pomme se détache au moment du tir. Règle l’angle et la vitesse, puis tire. Change ensuite de planète : faut-il viser autrement?</l-fr><l-en>The apple comes off at the moment of the shot. Set the angle and the speed, then shoot. Then change planets: must you aim differently?</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Plante le drapeau</l-fr><l-en>2. Plant the flag</l-en></h2>
+  <p><l-fr>La personne quitte le tremplin à l’horizontale. Calcule d’abord où elle va atterrir, plante le drapeau, puis vérifie. La distance se mesure le long de la pente.</l-fr><l-en>The skier leaves the jump horizontally. First calculate where they will land, plant the flag, then check. The distance is measured along the slope.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Calcule</l-fr><l-en>3. Calculate</l-en></h2>
+  <p><l-fr>Utilise g = 9,8 m/s<sup>2</sup> et ne tiens pas compte de l’air.</l-fr><l-en>Use g = 9.8 m/s<sup>2</sup> and ignore the air.</l-en></p>
+  <div class="calcul" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Quelle équation pour l’arrivée?</l-fr><l-en>4. Which equation for the arrival?</l-en></h2>
+  <p><l-fr>Le haut est positif, et l’origine est au point de départ.</l-fr><l-en>Up is positive, and the origin is at the starting point.</l-en></p>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="4"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#ski"><l-fr>Voler avec des skis</l-fr><l-en>Flying on skis</l-en></a></li><li><a href="#axes"><l-fr>Et si on penchait les axes?</l-fr><l-en>What if we tilted the axes?</l-en></a></li><li><a href="#jeux"><l-fr>Des projectiles dans les jeux vidéo</l-fr><l-en>Projectiles in video games</l-en></a></li></ul>
+
+<section class="notes" id="ski">
+  <h2><l-fr>Voler avec des skis</l-fr><l-en>Flying on skis</l-en></h2>
+  <div class="fr"><p>Au grand tremplin de Whistler, en Colombie-Britannique, la pente d’atterrissage descend à 35°, et on arrive au bout du tremplin à environ 95 km/h. La table de départ penche même de 11° vers le bas. Sans air, notre calcul donnerait un saut d’environ 83 m. Or le record est de 149 m!</p><p>La différence vient de l’air. Avec le corps couché vers l’avant et les skis en V, la personne devient une aile, et l’air la porte. Un saut à ski n’est donc pas un vrai projectile, et c’est justement pour cela que la technique compte autant.</p><p>Aux Jeux de Pékin, en 2022, Alexandria Loutitt, Matthew Soukup, Abigail Strate et Mackenzie Boyd-Clowes ont gagné le bronze par équipe mixte. C’était la première médaille olympique du Canada en saut à ski.</p></div>
+  <div class="en"><p>On the large hill in Whistler, British Columbia, the landing slope goes down at 35°, and jumpers reach the end of the ramp at about 95 km/h. The take-off table even points 11° downwards. Without air, our calculation would give a jump of about 83 m. But the record is 149 m!</p><p>The difference comes from the air. With the body lying forward and the skis in a V, the person becomes a wing, and the air carries them. So a ski jump is not a true projectile, and that is exactly why technique matters so much.</p><p>At the Beijing Games in 2022, Alexandria Loutitt, Matthew Soukup, Abigail Strate and Mackenzie Boyd-Clowes won bronze in the mixed team event. It was Canada’s first Olympic medal in ski jumping.</p></div>
+</section>
+<section class="notes" id="axes">
+  <h2><l-fr>Et si on penchait les axes?</l-fr><l-en>What if we tilted the axes?</l-en></h2>
+  <div class="fr"><p>Pour le saut à ski, on peut aussi placer l’axe des x le long de la pente. La gravité a alors deux composantes : g sin 35° le long de la pente et g cos 35° vers la neige. La vitesse de départ aussi : 25 sin 35° = 14,3 m/s en s’éloignant de la neige.</p><p>Vu ainsi, le skieur monte puis redescend à la même « hauteur » au-dessus de la pente. Le temps de vol est celui d’un lancer vertical : t = 2 × 14,3/(9,8 cos 35°) = 3,6 s. C’est la même réponse, sans équation du deuxième degré. Bien choisir ses axes, c’est souvent la moitié du travail.</p></div>
+  <div class="en"><p>For the ski jump, we can also put the x-axis along the slope. Gravity then has two components: g sin 35° along the slope and g cos 35° towards the snow. So does the starting velocity: 25 sin 35° = 14.3 m/s away from the snow.</p><p>Seen this way, the skier goes up and comes back to the same “height” above the slope. The flight time is that of a vertical throw: t = 2 × 14.3/(9.8 cos 35°) = 3.6 s. It is the same answer, without a quadratic equation. Choosing good axes is often half the work.</p></div>
+</section>
+<section class="notes" id="jeux">
+  <h2><l-fr>Des projectiles dans les jeux vidéo</l-fr><l-en>Projectiles in video games</l-en></h2>
+  <div class="fr"><p>Un jeu vidéo ne résout pas d’équation du deuxième degré. À chaque image, il ajoute un petit pas à la vitesse, puis un petit pas à la position. En Python, cela tient en quelques lignes :</p><pre>x, y = 0, 0
+vx, vy = 11.5, 9.64
+dt = 0.01
+while y > -12:
+    vy = vy - 9.8 * dt
+    x = x + vx * dt
+    y = y + vy * dt
+print(x)</pre><p>Le programme affiche environ 32,5 m, comme notre calcul. Son grand avantage : il est facile d’ajouter la résistance de l’air ou le vent, là où les équations deviennent trop difficiles. C’est ainsi que travaillent les personnes qui programment des jeux, des simulateurs de vol ou des prévisions de trajectoires.</p></div>
+  <div class="en"><p>A video game does not solve quadratic equations. For each frame, it adds a small step to the velocity, then a small step to the position. In Python, this takes a few lines:</p><pre>x, y = 0, 0
+vx, vy = 11.5, 9.64
+dt = 0.01
+while y > -12:
+    vy = vy - 9.8 * dt
+    x = x + vx * dt
+    y = y + vy * dt
+print(x)</pre><p>The program prints about 32.5 m, like our calculation. Its great advantage: it is easy to add air resistance or wind, where the equations become too difficult. This is how people who program games, flight simulators or trajectory forecasts work.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion">OpenStax, University Physics 1, 4.3 Projectile Motion</a></li><li><a href="https://sciencedemonstrations.fas.harvard.edu/presentations/shoot-monkey">Harvard, Shoot the Monkey</a></li><li><a href="https://news.ncsu.edu/?p=106848">NC State University, The Physics of Free-Throw Shooting</a></li><li><a href="https://skisprungschanzen.com/EN/Ski+Jumps/CAN-Canada/BC-British+Columbia/Whistler/0122">Skisprungschanzen.com, Whistler</a></li><li><a href="https://en.wikipedia.org/wiki/Ski_jumping_hill">Wikipedia, Ski jumping hill</a></li><li><a href="https://www.cbc.ca/1.6342136">CBC, Canadian ski jumpers win Olympic bronze</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : B1.2, B2.1</l-fr><l-en>SPH4U curriculum (codes of the French document): B1.2, B2.1</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="newton.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les lois de Newton en deux dimensions</l-fr><l-en>Newton’s laws in two dimensions</l-en></a>
+<a rel="next" href="satellites.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Les satellites</l-fr><l-en>Satellites</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sph4u/projectile.html" data-title="Projectiles : quand le sol change | SPH4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Dynamique</a>
+<a data-to="index.html#E">Lumière</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sph4u/projectile.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
