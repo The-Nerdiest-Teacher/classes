@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Équilibrer une équation | SCH3U</title>
+<meta name="description" content="Des formules, des coefficients et un compte exact : ce qu’une équation dit d’une réaction.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ch3/equations/lecon.js" defer></script>
+<script src="../assets/chi/outils/molecules.js" defer></script>
+<script src="../assets/chi/outils/chimie.js" defer></script>
+<script src="../assets/ch3/outils/commun.js" defer></script>
+<script src="../assets/ch3/outils/nombres.js" defer></script>
+<script src="../assets/ch3/outils/reactions.js" defer></script>
+<script src="../assets/ch3/outils/decor.js" defer></script>
+<script src="../assets/ch3/equations/film.js" defer></script>
+<script src="../assets/ch3/equations/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sch3u" data-lesson="equations" data-media="../ch3/equations/" data-world="ch3C">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Matière et liaisons</a>
+<a href="index.html#C">Réactions</a>
+<a href="index.html#D">Quantités</a>
+<a href="index.html#E">Solutions</a>
+<a href="index.html#F">Gaz et atmosphère</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mole, gaz, acide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sch3u/equations.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Réactions chimiques</l-fr><l-en>Chemical reactions</l-en></a></p>
+<h1><l-fr>Équilibrer une équation</l-fr><l-en>Balancing an equation</l-en></h1>
+<p class="intro"><l-fr>Des formules, des coefficients et un compte exact : ce qu’une équation dit d’une réaction.</l-fr><l-en>Formulas, coefficients and an exact count: what an equation says about a reaction.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Équilibrer une équation" data-en="Animated lesson: Balancing an equation">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Équilibrer une équation</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Équilibrer une équation"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#pas"><l-fr>La méthode pas à pas</l-fr><l-en>The method, step by step</l-en></a></li><li><a href="#compter"><l-fr>Compter les atomes sans se tromper</l-fr><l-en>Counting atoms without mistakes</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer pourquoi la masse ne change pas dans un contenant fermé</l-fr><l-en>explain why the mass does not change in a closed container</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>dire ce qu’une réaction fait aux atomes</l-fr><l-en>say what a reaction does to atoms</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>distinguer un indice d’un coefficient</l-fr><l-en>tell a subscript from a coefficient</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>équilibrer une équation, un élément à la fois</l-fr><l-en>balance an equation, one element at a time</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>utiliser une fraction, puis revenir à des nombres entiers</l-fr><l-en>use a fraction, then go back to whole numbers</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>compter un ion polyatomique en bloc</l-fr><l-en>count a polyatomic ion as one block</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>indiquer l’état de chaque substance</l-fr><l-en>give the state of each substance</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffe3a1">1</button></td><td><l-fr>La masse est conservée</l-fr><l-en>Mass is conserved</l-en></td><td><l-fr>Dans un contenant fermé, la masse ne change pas pendant une réaction.</l-fr><l-en>In a closed container, the mass does not change during a reaction.</l-en></td><td><l-fr>Quand la masse semble changer, un gaz est entré ou sorti.</l-fr><l-en>When the mass seems to change, a gas has come in or gone out.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffe3a1">2</button></td><td><l-fr>Les atomes changent de partenaires</l-fr><l-en>Atoms change partners</l-en></td><td><l-fr>Une réaction réarrange les atomes. Elle n’en crée pas et n’en détruit pas.</l-fr><l-en>A reaction rearranges atoms. It does not create or destroy any.</l-en></td><td><l-fr>Équation équilibrée : autant d’atomes de chaque élément à gauche qu’à droite.</l-fr><l-en>Balanced equation: as many atoms of each element on the left as on the right.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffe3a1">3</button></td><td><l-fr>Indice ou coefficient</l-fr><l-en>Subscript or coefficient</l-en></td><td><l-fr>L’indice décrit une molécule. Le coefficient compte les molécules.</l-fr><l-en>The subscript describes a molecule. The coefficient counts the molecules.</l-en></td><td><l-fr>Nombre d’atomes = coefficient × indice.</l-fr><l-en>Number of atoms = coefficient × subscript.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>La méthode</l-fr><l-en>The method</l-en></td><td><l-fr>Les formules, le compte, un coefficient à la fois, puis la vérification.</l-fr><l-en>The formulas, the count, one coefficient at a time, then the check.</l-en></td><td><l-fr>On garde pour la fin l’élément qui est seul dans sa formule, comme O<sub>2</sub>.</l-fr><l-en>We keep for last the element that is alone in its formula, such as O<sub>2</sub>.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#cfe0ff">5</button></td><td><l-fr>Une fraction, puis des entiers</l-fr><l-en>A fraction, then whole numbers</l-en></td><td><l-fr>Une fraction aide à trouver le dernier coefficient.</l-fr><l-en>A fraction helps to find the last coefficient.</l-en></td><td><l-fr>On multiplie ensuite toute l’équation pour obtenir les plus petits nombres entiers.</l-fr><l-en>Then we multiply the whole equation to get the smallest whole numbers.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#cfe0ff">6</button></td><td><l-fr>Un groupe compté en bloc</l-fr><l-en>A group counted as one block</l-en></td><td><l-fr>Un ion polyatomique qui reste entier se compte comme un seul bloc.</l-fr><l-en>A polyatomic ion that stays whole is counted as a single block.</l-en></td><td><l-fr>L’indice d’une parenthèse multiplie tout le groupe : (NO<sub>3</sub>)<sub>2</sub>, c’est deux nitrates.</l-fr><l-en>The subscript of a bracket multiplies the whole group: (NO<sub>3</sub>)<sub>2</sub> is two nitrates.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Les états</l-fr><l-en>States</l-en></td><td><l-fr>(s) solide, (l) liquide, (g) gaz, (aq) dissous dans l’eau.</l-fr><l-en>(s) solid, (l) liquid, (g) gas, (aq) dissolved in water.</l-en></td><td><l-fr>L’état se place juste après la formule.</l-fr><l-en>The state goes right after the formula.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="pas">
+  <h2><l-fr>La méthode pas à pas</l-fr><l-en>The method, step by step</l-en></h2>
+  <div class="fr"><ol><li><b>Écris les formules exactes</b> des réactifs et des produits. Après, tu n’y touches plus.</li><li><b>Compte les atomes</b> de chaque élément, à gauche et à droite.</li><li><b>Commence par un élément qui se trouve dans une seule formule de chaque côté.</b> Souvent : les métaux d’abord, puis les non-métaux, puis l’hydrogène.</li><li><b>Garde pour la fin</b> l’élément qui est seul dans sa formule, comme O<sub>2</sub> ou H<sub>2</sub>.</li><li><b>Vérifie</b> chaque élément. Si tous les coefficients ont un diviseur commun, divise.</li></ol><p>Voici le propane d’un barbecue, C<sub>3</sub>H<sub>8</sub> + O<sub>2</sub> → CO<sub>2</sub> + H<sub>2</sub>O. Chaque case donne le compte à gauche, puis à droite.</p><div class="defile"><table><thead><tr><th>On écrit</th><th>C</th><th>H</th><th>O</th></tr></thead><tbody><tr><th>rien encore</th><td>3 | 1</td><td>8 | 2</td><td>2 | 3</td></tr><tr><th>3 CO<sub>2</sub></th><td>3 | 3</td><td>8 | 2</td><td>2 | 7</td></tr><tr><th>4 H<sub>2</sub>O</th><td>3 | 3</td><td>8 | 8</td><td>2 | 10</td></tr><tr><th>5 O<sub>2</sub></th><td>3 | 3</td><td>8 | 8</td><td>10 | 10</td></tr></tbody></table></div><p>L’équation équilibrée est C<sub>3</sub>H<sub>8</sub> + 5 O<sub>2</sub> → 3 CO<sub>2</sub> + 4 H<sub>2</sub>O. Le coefficient 1 ne s’écrit pas.</p></div>
+  <div class="en"><ol><li><b>Write the correct formulas</b> of the reactants and products. After that, leave them alone.</li><li><b>Count the atoms</b> of each element, on the left and on the right.</li><li><b>Start with an element that is in only one formula on each side.</b> Often: metals first, then non-metals, then hydrogen.</li><li><b>Keep for last</b> the element that is alone in its formula, such as O<sub>2</sub> or H<sub>2</sub>.</li><li><b>Check</b> each element. If all the coefficients have a common divisor, divide.</li></ol><p>Here is the propane of a barbecue, C<sub>3</sub>H<sub>8</sub> + O<sub>2</sub> → CO<sub>2</sub> + H<sub>2</sub>O. Each box gives the count on the left, then on the right.</p><div class="defile"><table><thead><tr><th>We write</th><th>C</th><th>H</th><th>O</th></tr></thead><tbody><tr><th>nothing yet</th><td>3 | 1</td><td>8 | 2</td><td>2 | 3</td></tr><tr><th>3 CO<sub>2</sub></th><td>3 | 3</td><td>8 | 2</td><td>2 | 7</td></tr><tr><th>4 H<sub>2</sub>O</th><td>3 | 3</td><td>8 | 8</td><td>2 | 10</td></tr><tr><th>5 O<sub>2</sub></th><td>3 | 3</td><td>8 | 8</td><td>10 | 10</td></tr></tbody></table></div><p>The balanced equation is C<sub>3</sub>H<sub>8</sub> + 5 O<sub>2</sub> → 3 CO<sub>2</sub> + 4 H<sub>2</sub>O. The coefficient 1 is not written.</p></div>
+</section>
+<section class="notes" id="compter">
+  <h2><l-fr>Compter les atomes sans se tromper</l-fr><l-en>Counting atoms without mistakes</l-en></h2>
+  <div class="fr"><p>Le coefficient multiplie toute la formule qui le suit. L’indice multiplie seulement l’atome, ou le groupe entre parenthèses, qui le précède.</p><div class="defile"><table><thead><tr><th></th><th>Le calcul</th><th>Le compte</th></tr></thead><tbody><tr><th>2 H<sub>2</sub>O</th><td>H : 2 × 2<br>O : 2 × 1</td><td>4 H, 2 O</td></tr><tr><th>3 CO<sub>2</sub></th><td>C : 3 × 1<br>O : 3 × 2</td><td>3 C, 6 O</td></tr><tr><th>2 Al(OH)<sub>3</sub></th><td>O : 2 × 3<br>H : 2 × 3</td><td>2 Al, 6 O, 6 H</td></tr><tr><th>3 (NH<sub>4</sub>)<sub>2</sub>S</th><td>N : 3 × 2<br>H : 3 × 2 × 4</td><td>6 N, 24 H, 3 S</td></tr></tbody></table></div><p>Une équation se lit aussi en moles, pas seulement en molécules. 2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O veut dire que 2 moles de dihydrogène réagissent avec 1 mole de dioxygène. C’est ce qui permettra, plus tard dans le cours, de calculer des masses.</p></div>
+  <div class="en"><p>The coefficient multiplies the whole formula that follows it. The subscript multiplies only the atom, or the group in brackets, that comes before it.</p><div class="defile"><table><thead><tr><th></th><th>Working</th><th>Count</th></tr></thead><tbody><tr><th>2 H<sub>2</sub>O</th><td>H: 2 × 2<br>O: 2 × 1</td><td>4 H, 2 O</td></tr><tr><th>3 CO<sub>2</sub></th><td>C: 3 × 1<br>O: 3 × 2</td><td>3 C, 6 O</td></tr><tr><th>2 Al(OH)<sub>3</sub></th><td>O: 2 × 3<br>H: 2 × 3</td><td>2 Al, 6 O, 6 H</td></tr><tr><th>3 (NH<sub>4</sub>)<sub>2</sub>S</th><td>N: 3 × 2<br>H: 3 × 2 × 4</td><td>6 N, 24 H, 3 S</td></tr></tbody></table></div><p>An equation can also be read in moles, not only in molecules. 2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O means that 2 moles of hydrogen react with 1 mole of oxygen. This is what will let you calculate masses later in the course.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Changer un indice.</b> H<sub>2</sub>O<sub>2</sub> n’est pas « de l’eau avec plus d’oxygène » : c’est du peroxyde d’hydrogène, une autre substance.</li><li><b>Mettre un nombre au milieu d’une formule.</b> On écrit 2 NaCl, jamais Na2Cl.</li><li><b>Oublier un élément qui est dans deux produits.</b> Dans une combustion, l’oxygène se trouve dans CO<sub>2</sub> et dans H<sub>2</sub>O. Il faut additionner.</li><li><b>Écrire O au lieu de O<sub>2</sub>.</b> Sept éléments forment des molécules de deux atomes : H<sub>2</sub>, N<sub>2</sub>, O<sub>2</sub>, F<sub>2</sub>, Cl<sub>2</sub>, Br<sub>2</sub> et I<sub>2</sub>.</li><li><b>S’arrêter trop tôt.</b> 4 H<sub>2</sub> + 2 O<sub>2</sub> → 4 H<sub>2</sub>O a les bons comptes, mais tout se divise encore par 2.</li><li><b>Vouloir le même nombre de molécules des deux côtés.</b> Seuls les atomes doivent être égaux.</li></ul></div>
+  <div class="en"><ul><li><b>Changing a subscript.</b> H<sub>2</sub>O<sub>2</sub> is not “water with more oxygen”: it is hydrogen peroxide, another substance.</li><li><b>Putting a number in the middle of a formula.</b> We write 2 NaCl, never Na2Cl.</li><li><b>Forgetting an element that is in two products.</b> In a combustion, oxygen is in both CO<sub>2</sub> and H<sub>2</sub>O. The two counts must be added.</li><li><b>Writing O instead of O<sub>2</sub>.</b> Seven elements form molecules of two atoms: H<sub>2</sub>, N<sub>2</sub>, O<sub>2</sub>, F<sub>2</sub>, Cl<sub>2</sub>, Br<sub>2</sub> and I<sub>2</sub>.</li><li><b>Stopping too soon.</b> 4 H<sub>2</sub> + 2 O<sub>2</sub> → 4 H<sub>2</sub>O has the right counts, but everything can still be divided by 2.</li><li><b>Wanting the same number of molecules on both sides.</b> Only the atoms must be equal.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Trouve les coefficients</l-fr><l-en>1. Find the coefficients</l-en></a></li><li><a href="#ex2"><l-fr>2. Sans la balance</l-fr><l-en>2. Without the balance</l-en></a></li><li><a href="#ex3"><l-fr>3. Trouve l’erreur</l-fr><l-en>3. Find the mistake</l-en></a></li><li><a href="#ex4"><l-fr>4. La masse et les atomes</l-fr><l-en>4. Mass and atoms</l-en></a></li><li><a href="#ex5"><l-fr>5. Les étapes dans l’ordre</l-fr><l-en>5. The steps in order</l-en></a></li><li><a href="#ex6"><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Trouve les coefficients</l-fr><l-en>1. Find the coefficients</l-en></h2>
+  <p><l-fr>Change les coefficients avec + et −. Les molécules, la balance et le tableau suivent. Les neuf équations vont de la plus simple à la plus longue.</l-fr><l-en>Change the coefficients with + and −. The molecules, the balance and the table follow. The nine equations go from the simplest to the longest.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Sans la balance</l-fr><l-en>2. Without the balance</l-en></h2>
+  <p><l-fr>Écris un coefficient devant chaque formule, même si c’est 1.</l-fr><l-en>Write a coefficient in front of each formula, even if it is 1.</l-en></p>
+  <div class="equation" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Trouve l’erreur</l-fr><l-en>3. Find the mistake</l-en></h2>
+  <p><l-fr>Compte les atomes de l’équation proposée. Est-elle juste? Sinon, quelle erreur contient-elle?</l-fr><l-en>Count the atoms in the equation shown. Is it right? If not, what mistake does it contain?</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. La masse et les atomes</l-fr><l-en>4. Mass and atoms</l-en></h2>
+  <p><l-fr>Sers-toi de la loi de la conservation de la masse, ou compte les atomes.</l-fr><l-en>Use the law of conservation of mass, or count the atoms.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Les étapes dans l’ordre</l-fr><l-en>5. The steps in order</l-en></h2>
+  <p><l-fr>On équilibre la formation de la rouille, Fe + O<sub>2</sub> → Fe<sub>2</sub>O<sub>3</sub>. Place les étapes dans l’ordre.</l-fr><l-en>We balance the formation of rust, Fe + O<sub>2</sub> → Fe<sub>2</sub>O<sub>3</sub>. Put the steps in order.</l-en></p>
+  <div class="ordre" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#essence"><l-fr>Un plein d’essence et son gaz carbonique</l-fr><l-en>A tank of gasoline and its carbon dioxide</l-en></a></li><li><a href="#fusee"><l-fr>Le plein d’une fusée</l-fr><l-en>Filling up a rocket</l-en></a></li><li><a href="#metier"><l-fr>Le bilan de matière, un métier</l-fr><l-en>Material balances at work</l-en></a></li></ul>
+
+<section class="notes" id="essence">
+  <h2><l-fr>Un plein d’essence et son gaz carbonique</l-fr><l-en>A tank of gasoline and its carbon dioxide</l-en></h2>
+  <div class="fr"><p>Un litre d’essence a une masse d’environ 0,75 kg. En brûlant, il donne pourtant 2,3 kg de dioxyde de carbone. Un plein de 50 litres, soit environ 38 kg d’essence, devient donc 115 kg de ce gaz.</p><p>D’où vient la différence? L’essence est un mélange. Prenons un de ses constituants, l’octane : 2 C<sub>8</sub>H<sub>18</sub> + 25 O<sub>2</sub> → 16 CO<sub>2</sub> + 18 H<sub>2</sub>O. Chaque atome de carbone repart avec deux atomes d’oxygène pris dans l’air, et ces deux atomes pèsent plus que lui.</p><p>Le compte des atomes a une conséquence pratique. Un meilleur pot d’échappement réduit d’autres polluants, mais pas ce gaz : tant qu’on brûle le même litre, le même carbone doit sortir. Pour en produire moins, il faut brûler moins d’essence.</p></div>
+  <div class="en"><p>One litre of gasoline has a mass of about 0.75 kg. Yet when it burns, it gives 2.3 kg of carbon dioxide. A 50-litre tank, about 38 kg of gasoline, therefore becomes 115 kg of this gas.</p><p>Where does the difference come from? Gasoline is a mixture. Take one of its components, octane: 2 C<sub>8</sub>H<sub>18</sub> + 25 O<sub>2</sub> → 16 CO<sub>2</sub> + 18 H<sub>2</sub>O. Each carbon atom leaves with two oxygen atoms taken from the air, and these two atoms weigh more than it does.</p><p>Counting atoms has a practical consequence. A better exhaust system reduces other pollutants, but not this gas: as long as the same litre is burned, the same carbon has to come out. To produce less of it, we must burn less gasoline.</p></div>
+</section>
+<section class="notes" id="fusee">
+  <h2><l-fr>Le plein d’une fusée</l-fr><l-en>Filling up a rocket</l-en></h2>
+  <div class="fr"><p>Dans l’espace, il n’y a pas d’air. Une fusée doit donc emporter son dioxygène. Le moteur Raptor de SpaceX brûle du méthane avec du dioxygène liquide : c’est la réaction de la cuisinière à gaz, CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O.</p><p>L’équation équilibrée donne la recette. Avec les masses molaires, on trouve qu’il faut 4 kg de dioxygène pour 1 kg de méthane. Dans le moteur, on en met un peu moins, environ 3,6 kg. Une partie du méthane donne alors du CO et du H<sub>2</sub> au lieu de CO<sub>2</sub> et de H<sub>2</sub>O. Ces petites molécules transforment mieux la chaleur en vitesse, et chaque kilogramme pousse davantage.</p></div>
+  <div class="en"><p>There is no air in space, so a rocket has to carry its own oxygen. SpaceX’s Raptor engine burns methane with liquid oxygen: this is the reaction of a gas stove, CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O.</p><p>The balanced equation gives the recipe. With the molar masses, we find that 1 kg of methane needs 4 kg of oxygen. In the engine, a little less is used, about 3.6 kg. Part of the methane then gives CO and H<sub>2</sub> instead of CO<sub>2</sub> and H<sub>2</sub>O. These small molecules are better at turning heat into speed, and each kilogram pushes harder.</p></div>
+</section>
+<section class="notes" id="metier">
+  <h2><l-fr>Le bilan de matière, un métier</l-fr><l-en>Material balances at work</l-en></h2>
+  <div class="fr"><p>Dans une usine chimique, la loi de la conservation de la masse sert tous les jours. On mesure la masse de tout ce qui entre : matières premières, eau, air. On la compare à la masse de tout ce qui sort : produits, déchets, gaz. S’il en manque à la sortie, il y a une fuite, un dépôt dans un tuyau ou un appareil mal réglé.</p><p>Le personnel technique en chimie a un rôle important dans ce travail. Il analyse les matières premières, les produits et l’eau rejetée, compare les résultats et fait fonctionner des usines pilotes, où on essaie un procédé en petit. En Ontario, on y arrive par un programme collégial, par exemple en techniques de laboratoire de chimie ou en génie chimique.</p></div>
+  <div class="en"><p>In a chemical plant, the law of conservation of mass is used every day. The mass of everything that goes in is measured: raw materials, water, air. It is compared with the mass of everything that comes out: products, waste, gases. If some is missing at the end, there is a leak, a deposit in a pipe or an instrument that is badly set.</p><p>Chemical technicians have an important role in this work. They analyze the raw materials, the products and the waste water, compare the results and run pilot plants, where a process is tried on a small scale. In Ontario, the way in is a college program, for example in chemical laboratory technology or chemical engineering technology.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations">OpenStax, Chemistry 2<sup>e</sup>, 4.1 Writing and Balancing Chemical Equations</a></li><li><a href="https://edu.rsc.org/cpd/teaching-conservation-of-mass-at-14-16/4020546.article">Royal Society of Chemistry, Teaching conservation of mass at 14–16</a></li><li><a href="https://ressources-naturelles.canada.ca/sites/www.nrcan.gc.ca/files/oee/pdf/transportation/fuel-efficient-technologies/autosmart_factsheet_6_f.pdf">Ressources naturelles Canada, Les faits : Consommation de carburant et CO₂</a></li><li><a href="https://en.wikipedia.org/wiki/SpaceX_Raptor">Wikipedia, SpaceX Raptor</a></li><li><a href="https://yarchive.net/space/rocket/fuels/fuel_ratio.html">Yarchive, Henry Spencer: rocket fuel mixture ratio</a></li><li><a href="https://dieselnet.com/tech/cat_scr.php">DieselNet, Selective Catalytic Reduction</a></li><li><a href="https://www.ontario.ca/page/college-program-standard-chemical-laboratory-technology">Ontario, College program standard: chemical laboratory technology</a></li><li><a href="https://www.quebec.ca/en/employment/learn-trade-occupation/exploring-trades-occupations/22100-chemical-technologists-and-technicians">Gouvernement du Québec, Chemical technologists and technicians</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH3U : C2.1, C2.5</l-fr><l-en>SCH3U curriculum (codes of the French document): C2.1, C2.5</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chimie, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sch3u/equations.html" data-title="Balancing an equation | SCH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Matter and bonding</a>
+<a data-to="index.html#C">Reactions</a>
+<a data-to="index.html#D">Quantities</a>
+<a data-to="index.html#E">Solutions</a>
+<a data-to="index.html#F">Gases and atmosphere</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mole, gas, acid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sch3u/equations.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chemistry, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

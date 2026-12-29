@@ -1,0 +1,152 @@
+function creerFilm({ at, SC, _, LG }) {
+  const { lab, vu, sc, tot, ROUGE, BLEU, VERT, OR, EAU, MAUVE, GRIS } = S3, dbt = (n, i = 0) => SC[n].beats[i].t0, cP = '#c2262e', cN = '#4c5a86', cE = '#8a5f00', JAUNE = '#fff0a8';
+  /* the ball of a nucleus that is in front, the farthest in one direction: a good place to point at */
+  const devant = (S, k, dx, dy) => S.P.filter(q => q[2] === k && q[3] > 0).sort((a, b) => (b[0] * dx + b[1] * dy) - (a[0] * dx + a[1] * dy))[0] || S.P[0];
+  /* a pencil: its tip at (x, y), its body towards the angle a */
+  const crayon = (x, y, a, l, al) => D.tourne(x, y, a, () => { const w = .62; D.ligne([[x + .95, y - w / 2], [x + .95, y + w / 2], [x + .28, y + .10], [x + .28, y - .10]], '#c99a5f', .01, al, { ferme: 1, plein: '#efcf9c' }); D.ligne([[x, y], [x + .32, y + .115], [x + .32, y - .115]], '#33363f', .02, al, { ferme: 1, plein: '#454954' }); for (const [c, h, d] of [['#1e7d57', 1, 0], ['#2fa574', .62, .03], ['#8fe0bd', .16, .15]]) D.plaque(x + .95 + l / 2, y + d, l, w * h, c, al, .02); D.plaque(x + .95 + l + .12, y, .28, w * 1.04, '#c3cad8', al, .03); D.plaque(x + .95 + l + .48, y, .5, w * .96, '#f08a8f', al, .1); });
+  /* one layer of graphite seen from above */
+  const ruche = (x, y, b, R, al) => { const A = [], h = b * Math.sqrt(3); for (let i = -5; i <= 5; i++) for (let j = -4; j <= 4; j++) for (const s of [0, 1]) { const X = x + (i + (j % 2 ? .5 : 0)) * h, Y = y + j * 1.5 * b + s * b; if (Math.hypot(X - x, Y - y) < R) A.push([X, Y]); } for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length; j++) if (Math.hypot(A[i][0] - A[j][0], A[i][1] - A[j][1]) < b * 1.1) D.bond(A[i], A[j], 1, al, .15 * b); for (const [X, Y] of A) D.ball('C', X, Y, .32 * b, al); };
+
+  return {
+    0(t) {
+      const v = D.v, b1 = dbt(0, 1), b2 = dbt(0, 2), a = sc(t, SC[0].t0, b1), b = sc(t, b1, b2), c = sc(t, b2), M = [at(0, 0, 'crayon'), at(0, 0, 'atomes'), at(0, 1, 'vide'), at(0, 1, 'noyau'), at(0, 2, 'trois'), at(0, 2, 'elements')];
+      if (a > 0) {                                                                                  // the pencil line, then its atoms
+        const y = v ? -3.4 : -1.6, x0 = v ? -4.4 : -8.8, x1 = v ? 1.6 : -1.2, k = seg(t, SC[0].t0 + .2, M[1] - .3), X = L(x0, x1, k), W = Array.from({ length: 60 }, (_, i) => { const q = i / 59; return [L(x0, x1, q), y + .10 * Math.sin(q * 9) + .035 * (hasard(i) - .5)]; });
+        D.plaque(v ? 0 : -4.2, v ? -3.2 : -.4, v ? 10.6 : 11.6, v ? 4.2 : 6.6, '#ffffff', a, .12); D.ligne(W, '#8c919c', .20, a * .55, { k }); D.ligne(W, '#5b606b', .12, a, { k }); crayon(X, y + .10 * Math.sin(k * 9), .85, v ? 2.4 : 3.4, a * (1 - seg(t, M[1] - .5, M[1])));
+        const e = seg(t, M[1] - .5, M[1] + .3), lx = v ? 0 : 5.6, ly = v ? 2.2 : .3, r = v ? 2.75 : 3.15; if (e > 0) { const p = [L(x0, x1, .45), y + .10 * Math.sin(.45 * 9)]; D.loupe(p, lx, ly, r, a * e, () => ruche(0, 0, 1.02 + .02 * Math.sin(t), r * 1.25, 1), { bg: '#f7f8fc' }); lab(_('atomes de carbone', 'carbon atoms'), lx, ly - r - .25, a * e, GRIS, .48); }
+      }
+      if (b > 0) {                                                                                  // one atom, almost empty
+        const x = v ? 0 : -1.5, y = v ? .3 : 0, S = Ma.atome(x, y, { Z: 6, N: 6, C: [2, 4], u: .15, r0: v ? 2.3 : 2.1, dr: v ? 1.75 : 1.55, t: t - b1, v: .05, te: .15, al: b }), E = S.e.slice(2).sort((p, q) => q[0] + q[1] - p[0] - p[1])[0], n = tot(t, M[3]), e = tot(t, M[2]); D.arrow(x + .55, y - .14, x + (v ? 2.1 : 1.92), y - .45, b * e, GREY, .06); D.arrow(x + (v ? 2.1 : 1.92), y - .45, x + .55, y - .14, b * e, GREY, .06);
+        lab(_('presque rien', 'almost nothing'), x + (v ? 1.5 : 1.35), y - 1.0, b * e, '#ffffff', .42); D.nom(_('noyau', 'nucleus'), x + (v ? -2.6 : -6.3), y + (v ? 5.0 : 2.6), [x - .22, y + .22], { al: b * n, bg: ROUGE, size: .5 }); D.nom(_('électron', 'electron'), x + (v ? 3.0 : 6.6), y + (v ? 5.0 : 2.6), E.slice(0, 2), { al: b * tot(t, M[3] + 1.2), bg: JAUNE, size: .5 });
+      }
+      if (c > 0) {                                                                                  // three particles, all the elements
+        const n = [_('proton', 'proton'), _('neutron', 'neutron'), _('électron', 'electron')], C = [ROUGE, GRIS, JAUNE], q = tot(t, M[5]); ['p', 'n', 'e'].forEach((k, i) => { const u = pop(seg(t, M[4] - .35 + i * .22, M[4] + .15 + i * .22)), x = (i - 1) * (v ? 3.5 : 5.2), y = v ? 3.9 : 2.75; if (u > .01) { Ma.particule(k, x, y, (k === 'e' ? .38 : .72) * u, c); lab(n[i], x, y - 1.25, c * cl(u), C[i], v ? .44 : .5); } });
+        St.tableau(0, v ? -1.9 : -1.55, v ? .61 : .66, { al: c * q, f: false, texte: true, couleur: z => seg(t, M[5] - .3 + z * .006, M[5] + .1 + z * .006) > .5 ? Ma.FAMILLE[Ma.famille(z)] : '#ffffff' });
+      }
+    },
+
+    1(t) {
+      const v = D.v, b1 = dbt(1, 1), b2 = dbt(1, 2), b3 = dbt(1, 3), a = sc(t, SC[1].t0, b2), c = sc(t, b2, b3), d = sc(t, b3), M = { noyau: at(1, 0, 'noyau'), p: at(1, 0, 'protons'), n: at(1, 0, 'neutrons'), e: at(1, 1, 'electrons'), niv: at(1, 1, 'niveaux'), mille: at(1, 2, 'mille'), dedans: at(1, 2, 'dedans'), stade: at(1, 3, 'stade'), bille: at(1, 3, 'bille') };
+      if (a > 0) {                                                                                  // the nucleus from close by, then the whole atom
+        const k = seg(t, b1 - .3, b1 + 1.1), x = 0, y = v ? .2 : 0, u = L(v ? 1.35 : 1.3, .42, k), S = Ma.noyau(x, y, 6, 6, { u, al: a, lettres: 1, t: k < .5 ? 0 : 0 }), E = Ma.couches(x, y, [2, 4], L(5.6, v ? 1.9 : 1.75, k), L(4, v ? 1.45 : 1.25, k), { al: a * seg(k, .45, 1), t: t - b1, v: .22, te: .19 }), kp = tot(t, M.p), kn = tot(t, M.n), z = 1 - seg(k, 0, .4);
+        const p = devant(S, 'p', -1, .3), n = devant(S, 'n', 1, .2); D.nom(_('protons, charge +', 'protons, charge +'), v ? -2.4 : -7.0, v ? 3.8 : 2.2, p.slice(0, 2), { al: a * kp * z, bg: ROUGE, size: .5 }); D.nom(_('neutrons, sans charge', 'neutrons, no charge'), v ? 2.0 : 7.0, v ? -3.6 : 2.2, n.slice(0, 2), { al: a * kn * z, bg: GRIS, size: .5 });
+        const q = seg(k, .8, 1); D.nom(_('noyau', 'nucleus'), v ? -2.4 : -6.4, v ? -4.6 : -2.5, [x - .4, y - .35], { al: a * q, bg: '#ffffff', size: .48 }); D.nom(_('électrons, charge −', 'electrons, charge −'), v ? 1.9 : 6.6, v ? 4.9 : 2.7, E[2].slice(0, 2), { al: a * Math.min(q, tot(t, M.e)), bg: JAUNE, size: .5 }); const r = v ? 1.9 : 1.75, R = r + (v ? 1.45 : 1.25), w = tot(t, M.niv);
+        D.nom(_('niveaux|d’énergie', 'energy|levels'), v ? 3.4 : 6.8, v ? -4.6 : -2.3, [x + R * Math.cos(-.62), y + R * Math.sin(-.62)], { al: a * w, bg: BLEU, size: .48 }); D.ligne([[v ? 3.0 : 5.9, v ? -4.0 : -2.0], [x + r * Math.cos(-.62), y + r * Math.sin(-.62)]], INK, .055, a * w); D.ball_([x + r * Math.cos(-.62), y + r * Math.sin(-.62)], .10, INK, a * w);
+      }
+      if (c > 0) {                                                                                  // 1 836 electrons against one proton
+        const x = v ? 0 : -4.6, y = v ? -1.0 : -3.5, k = seg(t, b2 + .2, M.mille + .5), n = Math.max(1, Math.round(1836 * k * k)), P = S3.plateaux(x, y, v ? 6.4 : 7.4, v ? 5.0 : 6.0, L(-1, 0, seg(k, .55, 1)), c), r = .58; Ma.particule('p', P[0][0], P[0][1] + r * 1.05, r, c); const m = Math.round(L(2, 250, k)); for (let i = 0; i < m; i++) { const q = Math.floor(9.5 * (1 - Math.sqrt(1 - i / 260))), l = 1.22 * (1 - q / 10); D.ball_([P[1][0] + (hasard(i + 5) * 2 - 1) * l, P[1][1] + .09 + q * .115], .065, i % 3 ? '#e0b800' : '#f7dc3a', c); }
+        lab(_('1 proton', '1 proton'), P[0][0], P[0][1] - (v ? .75 : .85), c, ROUGE, .46); lab(S3.nb(n) + ' ' + (n > 1 ? _('électrons', 'electrons') : _('électron', 'electron')), P[1][0], P[1][1] - (v ? .75 : .85), c, JAUNE, .46);
+        const X = v ? 0 : 5.4, Y = v ? -3.55 : .3, q = seg(t, M.dedans - 1.3, M.dedans - .7), h = tot(t, M.dedans), z = v ? .82 : 1.25; if (q > 0) { D.pic('halo', X, Y, 3.4 * z, c * h); Ma.atome(X, Y, { Z: 6, N: 6, C: [2, 4], u: .34 * z, r0: 1.45 * z, dr: .85 * z, t, v: .2, te: .14, al: c * q }); lab(_('99,97\u00a0% de la masse', '99.97% of the mass'), v ? X + 3.35 : X, v ? Y - 1.4 : Y - 3.6, c * h, '#ffffff', v ? .4 : .48); }
+      }
+      if (d > 0) {                                                                                  // a stadium seen from above, a marble in the middle
+        const R = (w, h, col, r) => D.plaque(0, 0, v ? h : w, v ? w : h, col, d, r), W = v ? 10.9 : 14.6, H = v ? 8.7 : 7.7; D.pic('ombre', .1, -.25, (v ? H : W) * 1.25, d * .5, 0, v ? 1.35 : .62); for (let i = 0; i < 7; i++) R(W - i * .42, H - i * .42, i % 2 ? '#dfe4ef' : '#b9c3d8', 2.9 - i * .2); R(W - 3.0, H - 3.0, '#c97f5c', 1.5); R(W - 3.5, H - 3.5, '#4fae66', 0);
+        for (let i = 0; i < 6; i++) { const w = (W - 3.5) / 6, x = -(W - 3.5) / 2 + (i + .5) * w; if (i % 2) D.plaque(v ? 0 : x, v ? x : 0, v ? H - 3.5 : w, v ? w : H - 3.5, '#5cbb72', d, 0); } const l = (P, k = 1) => D.ligne(P.map(([x, y]) => v ? [y, x] : [x, y]), '#ffffff', .06, d * .9, { ferme: k }); const a_ = (W - 4.1) / 2, h_ = (H - 4.1) / 2; l([[-a_, -h_], [a_, -h_], [a_, h_], [-a_, h_]]); l([[0, -h_], [0, h_]], 0); l(Array.from({ length: 40 }, (_, i) => [.8 * Math.cos(i * Math.PI / 20), .8 * Math.sin(i * Math.PI / 20)]));
+        const k = seg(t, M.bille - .5, M.bille + .2); D.ball(Ma.P, 0, 0, .07, d); const X = v ? 0 : 5.0, Y = v ? 3.1 : 1.0; if (k > 0) { D.ring(0, 0, .28, d * k, GOLD, .07); D.loupe([0, 0], X * k, Y * k, 1.35 * k + .01, d * k, () => { D.plaque(0, 0, 4, 4, '#5cbb72', 1, 0); D.ball(Ma.P, 0, .1, .62, 1, '', { ombre: 1 }); }); lab(_('le noyau', 'the nucleus'), X, Y - 1.75, d * k, ROUGE, .46); } lab(_('l’atome', 'the atom'), v ? -3.0 : -5.6, v ? 4.9 : 3.2, d * tot(t, M.stade), '#ffffff', .5);
+      }
+    },
+
+    2(t) {
+      const v = D.v, b2 = dbt(2, 2), b3 = dbt(2, 3), a = sc(t, SC[2].t0, b2), c = sc(t, b2, b3), d = sc(t, b3), M = { p: at(2, 0, 'protons'), z: at(2, 0, 'z'), six: at(2, 0, 'six'), plus: at(2, 1, 'plus'), azote: at(2, 1, 'azote'), neutre: at(2, 2, 'neutre'), e: at(2, 2, 'electrons'), ann: at(2, 2, 'annulent'), ordre: at(2, 3, 'ordre'), kase: at(2, 3, 'case') };
+      if (a > 0) {                                                                                  // six protons, then a seventh
+        const x = v ? 0 : -5.6, y = v ? 3.0 : .1, k = lin(t, M.plus - .7, M.plus + .7), n = tot(t, M.p), u = v ? .98 : 1.12, S = Ma.noyau(x, y, 6 + k, 6, { u, al: a, lettres: 1, de: [v ? 4.8 : -4.2, v ? 1.6 : 3.2], eclat: s => s === 'n' ? 1 - .72 * n : 1 }), X = v ? 0 : 5.8, Y = v ? -3.1 : .1, w = v ? 3.1 : 3.9, f = seg(t, M.azote - .3, M.azote + .1);
+        S.P.filter(q => q[2] === 'p').slice(0, 6).forEach((q, i) => { const T = M.p + .05 + i * .22; D.ring(q[0], q[1], u * .52, a * bump(t, T - .15, T + .55), GOLD, .10); }); Ma.carreau(6, X, Y, w, a * seg(t, SC[2].t0 + .1, SC[2].t0 + .6) * (1 - f)); Ma.carreau(7, X, Y, w, a * f); if (f > 0) D.land(X, Y, seg(t, M.azote - .2, M.azote + .8), GOLD, 2.2);
+        const q = tot(t, M.z), z = f > .5 ? 7 : 6, s = tot(t, M.six); D.big(s > .5 ? 'Z = ' + z : 'Z', v ? 0 : .3, v ? .05 : .1, v ? .95 : 1.15, a * q, { c: cP, w: 750 }); if (q > 0) D.cadreDe(X - w * .33, Y + w * .38, w * .36, w * .30, a * q * (1 - .6 * seg(t, M.plus, M.plus + .4)));
+      }
+      if (c > 0) {                                                                                  // seven of each: neutral
+        const x = v ? 0 : -5.4, y = v ? 2.85 : 0, z = v ? .92 : 1.12; Ma.atome(x, y, { Z: 7, N: 7, C: [2, 5], u: .44 * z, r0: 1.6 * z, dr: 1.15 * z, t, v: .22, te: .18, al: c }); const X = v ? 0 : 5.0, Y = v ? -2.55 : .55, h = v ? .82 : .95, p = v ? 1.28 : 1.42, k = seg(t, M.neutre - .3, M.neutre + .5), e = tot(t, M.e), l = seg(t, M.ann - .5, M.ann + .1);
+        for (let i = 0; i < 7; i++) { const xx = X + (i - 3) * p; D.ligne([[xx, Y + h], [xx, Y - h]], GOLD, .12, c * l); Ma.particule('p', xx, Y + h, .46, c * seg(k, i * .1, i * .1 + .3)); Ma.particule('e', xx, Y - h, .32, c * e * seg(t, M.e - .4 + i * .06, M.e - .1 + i * .06)); }
+        lab(_('7 charges +', '7 charges +'), X, Y + h + 1.05, c * k, ROUGE, .46); lab(_('7 charges −', '7 charges −'), X, Y - h - .9, c * e, JAUNE, .46); lab(_('total : 0', 'total: 0'), X, Y - h - (v ? 1.95 : 2.2), c * tot(t, M.ann), VERT, .54);
+      }
+      if (d > 0) {                                                                                  // one more proton in each box
+        const T0 = M.ordre - .5, T1 = Math.max(M.kase + 1.1, SC[2].t1 - .9), n = L(1, 20.99, cl((t - T0) / (T1 - T0))), z = Math.floor(n), w = v ? .615 : 1.02, y = v ? -1.2 : -.1, P = St.tableau(0, y, w, { al: d, f: false, couleur: q => q <= z ? Ma.FAMILLE[Ma.famille(q)] : '#ffffff' }), p = P(z); if (t > T0) D.cadreDe(p[0], p[1], w * 1.02, w * 1.02, d); const q = P(26), X = v ? 0 : q[0] - w * .4, Y = v ? 3.95 : P(5)[1] + w * .15; Ma.carreau(z, X, Y, v ? 2.7 : 2.5, d * seg(t, T0 - .3, T0));
+      }
+    },
+
+    3(t) {
+      const v = D.v, b2 = dbt(3, 2), b3 = dbt(3, 3), a = sc(t, SC[3].t0, b2), c = sc(t, b2, b3), d = sc(t, b3), M = { p: at(3, 0, 'proton'), n: at(3, 0, 'neutron'), compte: at(3, 0, 'compte'), a: at(3, 1, 'a'), na: at(3, 2, 'sodium'), douze: at(3, 2, 'douze'), haut: at(3, 3, 'haut'), bas: at(3, 3, 'bas') };
+      if (a > 0) {                                                                                  // same mass on the balance, then the sum
+        const x = v ? 0 : -4.9, y = v ? -.9 : -3.5, P = S3.plateaux(x, y, v ? 6.6 : 7.2, v ? 5.4 : 6.2, .02, a), r = .66, kp = pop(seg(t, SC[3].t0 + .1, M.p)), kn = pop(seg(t, M.n - .5, M.n)); if (kp > .02) Ma.particule('p', P[0][0], P[0][1] + r * 1.03, r * kp, a); if (kn > .02) Ma.particule('n', P[1][0], P[1][1] + r * 1.03, r * kn, a);
+        lab(S3.nb(1.0073, 4) + ' u', P[0][0], P[0][1] - .8, a * tot(t, M.p), ROUGE, .46); lab(S3.nb(1.0087, 4) + ' u', P[1][0], P[1][1] - .8, a * tot(t, M.n), GRIS, .46);
+        const X = v ? 0 : 5.4, Y = v ? -2.9 : .9, k = tot(t, M.compte), q = tot(t, M.a); D.mots([[_('protons', 'protons'), cP, 750], [' + ', INK, 750], [_('neutrons', 'neutrons'), cN, 750]], X, Y, v ? .72 : .84, a * k); D.big('=', X, Y - 1.05, .8, a * q); lab(_('nombre de masse, A', 'mass number, A'), X, Y - 2.15, a * q, '#ffe6b8', v ? .56 : .64);
+      }
+      if (c > 0) {                                                                                  // the 23 balls of sodium set in two rows
+        const x = v ? 0 : 0, y = v ? 2.3 : 1.6, k = seg(t, M.na + .5, M.na + 1.9), S = Ma.noyau(v ? 0 : 0, y, 11, 12, { u: v ? .86 : .92, al: 0 }), p = v ? .86 : 1.18, f = seg(k, 0, .5); let i = 0, j = 0; D.pic('ombre', x, y - .4, 5.6, c * .32 * (1 - k)); for (const q of [...S.P].map((q, n) => [...q, q[2] === 'p' ? [x + (i++ - 5) * p, y + .75] : [x + (j++ - 5.5) * p, y - .75]]).sort((a, b) => a[3] - b[3])) { const [X, Y] = mix(q.slice(0, 2), q[4], k), g = cl((1.9 - q[3]) / 4) * .5 * (1 - k); D.ball(melange(q[2] === 'p' ? Ma.P : Ma.N, '#2a2350', Math.round(g * 8) / 8), X, Y, (v ? .43 : .46) * L(1, v ? .92 : 1.08, k), c, q[2] === 'p' && (k > .5 || q[3] > .4) ? '+' : '', { tc: '#fff', ts: 1.35 }); }
+        const m = seg(k, .8, 1); lab('11 ' + _('protons', 'protons'), v ? -2.6 : -4.2, y + 1.95, c * m, ROUGE, .5); S3.calc([[' '].join(''), '23', '− 11', '= 12 ' + _('neutrons', 'neutrons')].slice(1), x, v ? -1.0 : -1.3, v ? .92 : 1.15, c, { k: n => n === 0 ? tot(t, M.na + .2) : n === 1 ? tot(t, M.douze - .9) : tot(t, M.douze), c: { 1: cP, 2: cN } });
+        Ma.notation(v ? 0 : 0, v ? -3.7 : -3.2, v ? 1.5 : 1.15, { s: 'Na', A: 23, Z: 11, al: c * seg(t, SC[3].beats[2].t0 + .2, M.na + .3), c: { A: '#1b1633' } });
+      }
+      if (d > 0) {                                                                                  // where each number goes
+        const x = v ? .9 : .5, y = v ? .3 : .1, s = v ? 3.0 : 3.6, kh = tot(t, M.haut), kb = tot(t, M.bas), P = Ma.notation(x, y, s, { s: 'Na', A: 23, Z: 11, al: d, c: { A: '#1b1633' }, k: { A: .18 + .82 * kh, Z: .18 + .82 * kb } }), e = v ? 0 : s * .36;
+        lab(_('A : nombre de masse', 'A: mass number'), v ? 0 : P.A[0] - 5.1, v ? P.A[1] + 2.2 : P.A[1] + .3, d * kh, '#ffe6b8', .54); lab(_('Z : numéro atomique', 'Z: atomic number'), v ? 0 : P.Z[0] - 5.1, v ? P.Z[1] - 2.2 : P.Z[1] - .3, d * kb, ROUGE, .54); lab(_('symbole', 'symbol'), v ? 3.4 : 7.4, y, d * tot(t, M.bas + .9) * (v ? 0 : 1), '#ffffff', .48);
+      }
+    },
+
+    4(t) {
+      const v = D.v, b2 = dbt(4, 2), b3 = dbt(4, 3), a = sc(t, SC[4].t0, b3), d = sc(t, b3), M = { six: at(4, 0, 'six'), n: at(4, 0, 'neutrons'), c: ['c12', 'c13', 'c14'].map(m => at(4, 1, m)), iso: at(4, 1, 'isotopes'), e: at(4, 2, 'electrons'), masse: at(4, 2, 'masse'), inst: at(4, 3, 'instable'), tr: at(4, 3, 'transforme'), radio: at(4, 3, 'radio') };
+      if (a > 0) {                                                                                  // three nuclei, then their electrons
+        const k = seg(t, b2 - .2, b2 + .9), kp = vu(t, M.six - .3, M.n - .2), kn = vu(t, M.n - .1, M.c[0] - .3), e = tot(t, M.e - .3), m = tot(t, M.masse);
+        [6, 7, 8].forEach((N, i) => { const x = v ? -2.4 : (i - 1) * 7.0, y = v ? 3.75 - i * 3.75 : .75, u = L(v ? .74 : 1.0, v ? .30 : .46, k), S = Ma.noyau(x, y, 6, N, { u, al: a, lettres: k < .3, eclat: (s, j) => 1 - .75 * (s === 'n' ? kp : kn), c: (s, j) => s === 'n' && j >= 12 ? melange(Ma.N, '#5d74c9', .75 * (1 - k)) : null }), q = tot(t, M.c[i]);
+          if (N > 6) S.P.filter(p => p[2] === 'n').slice(6).forEach(p => D.ring(p[0], p[1], u * .5, a * tot(t, M.c[i]) * (1 - k), GOLD, .08)); Ma.couches(x, y, [2, 4], v ? .92 : 1.45, v ? .46 : .72, { al: a * k, t: 0, te: v ? .13 : .16, valence: '#ffe08a', kv: .55 * e });
+          Ma.notation(v ? 2.0 : x, v ? y + .15 : -3.05, v ? 1.35 : 1.25, { s: 'C', A: 12 + i, Z: 6, al: a * q, c: { A: '#1b1633' } }); lab(v ? _('carbone ', 'carbon ') + (12 + i) : _('carbone ', 'carbon ') + (12 + i), v ? 2.0 : x, v ? y - 1.25 : 3.55, a * q * (v ? 1 : 1), '#ffffff', .42); if (m > 0) lab(_('masse ', 'mass ') + (12 + i), v ? 4.35 : x + 2.35, v ? y + .1 : -3.0, a * m, '#ffe6b8', .40); });
+        lab(_('isotopes du carbone', 'isotopes of carbon'), v ? 2.3 : 0, v ? 5.3 : 0, v ? 0 : 0, MAUVE, .5);
+      }
+      if (d > 0) {                                                                                  // carbon 14: a neutron becomes a proton, an electron leaves
+        const x = v ? 0 : -4.2, y = v ? 2.5 : .1, u = v ? 1.02 : 1.15, k = seg(t, M.tr - .2, M.tr + .2), f = lin(t, M.tr, M.tr + 1.5), w = seg(t, M.inst - .4, M.inst) * (1 - seg(t, M.tr, M.tr + .3)), S = Ma.noyau(x + .05 * w * Math.sin(t * 37), y + .05 * w * Math.cos(t * 41), 6, 8, { u, al: d, lettres: k < .5 ? 1 : 0, c: (s, j) => j === 13 ? melange(Ma.N, Ma.P, k) : null }), n = S.P.filter(p => p[2] === 'n')[7];
+        D.land(n[0], n[1], seg(t, M.tr - .1, M.tr + .9), GOLD, 1.6); if (f > 0 && f < 1) { const A = v ? .5 : .62, q = [n[0] + Math.cos(A) * 9 * f, n[1] + Math.sin(A) * 9 * f]; D.ligne([[q[0] - Math.cos(A) * 1.5, q[1] - Math.sin(A) * 1.5], q], GOLD, .10, d * (1 - f * .6)); Ma.particule('e', q[0], q[1], .28, d); }
+        const X = v ? 0 : 5.2, Y = v ? -2.9 : .1, W = v ? 3.0 : 3.6; Ma.carreau(6, X, Y, W, d * (1 - k)); Ma.carreau(7, X, Y, W, d * k); lab(k > .5 ? _('azote 14', 'nitrogen 14') : _('carbone 14', 'carbon 14'), x, y - (v ? 2.35 : 2.7), d, '#ffffff', .5); lab(_('radio-isotope', 'radioisotope'), x, y + (v ? 2.45 : 2.95), d * tot(t, M.radio), MAUVE, .54);
+      }
+    },
+
+    5(t) {
+      const v = D.v, al = sc(t, SC[5].t0), b1 = dbt(5, 1), M = { perd: at(5, 0, 'perd'), gagne: at(5, 0, 'gagne'), ion: at(5, 0, 'ion'), part: at(5, 1, 'part'), dix: at(5, 1, 'dix'), cat: at(5, 1, 'cation'), rec: at(5, 2, 'recoit'), dh: at(5, 2, 'dixhuit'), an: at(5, 2, 'anion'), noyau: at(5, 3, 'noyau') };
+      const xa = v ? -2.5 : -5.5, ya = v ? 3.0 : .22, xb = v ? -2.5 : 5.5, yb = v ? -2.75 : .22, z = v ? .84 : 1.06, f = 1 - lin(t, M.part - .5, M.part + .8), g = lin(t, M.rec - .7, M.rec + .6), h = tot(t, M.noyau), kb = L(1, .22, seg(t, b1, b1 + .5) * (1 - seg(t, M.rec - 1.2, M.rec - .7)));
+      D.pic('halo', xa, ya, 3.4 * z, al * h); D.pic('halo', xb, yb, 3.4 * z, al * h); Ma.atome(xa, ya, { Z: 11, N: 12, C: [2, 8, f], u: .33 * z, r0: 1.12 * z, dr: .74 * z, t, v: .16, te: .16, al, de: [v ? 5.4 : 5.5, v ? 2.4 : 3.6], anneau: i => i === 2 ? .15 + .85 * f : 1 }); Ma.atome(xb, yb, { Z: 17, N: 18, C: [2, 8, 7 + g], u: .33 * z, r0: 1.12 * z, dr: .74 * z, t, v: .16, te: .16, al: al * kb, de: [v ? 5.4 : -5.0, v ? 1.6 : 3.6] });
+      const e = vu(t, M.perd - .2, b1), e2 = vu(t, M.gagne - .2, b1); D.arrow(xa + 1.9 * z, ya + 2.2 * z, xa + 3.3 * z, ya + 3.1 * z, al * e, '#8a5f00', .11); if (v) D.arrow(xb + 3.3 * z, yb + 3.1 * z, xb + 1.9 * z, yb + 2.2 * z, al * e2, '#8a5f00', .11); else D.arrow(xb - 3.3 * z, yb + 3.1 * z, xb - 1.9 * z, yb + 2.2 * z, al * e2, '#8a5f00', .11);
+      const compte = (x, y, p, q, a) => { const d = v ? .82 : 1.3; if (v) { Ma.particule('p', x - .75, y + .55, .34, a); D.big(String(p), x + .35, y + .55, .62, a, { c: cP }); Ma.particule('e', x - .75, y - .55, .25, a); D.big(String(q), x + .35, y - .55, .62, a, { c: cE }); } else { Ma.particule('p', x - 2.0, y, .36, a); D.big(String(p), x - 1.05, y, .66, a, { c: cP }); Ma.particule('e', x + .75, y, .27, a); D.big(String(q), x + 1.6, y, .66, a, { c: cE }); } };
+      compte(v ? 2.6 : xa, v ? ya + .2 : -3.35, 11, f < .5 ? 10 : 11, al); compte(v ? 2.6 : xb, v ? yb + .2 : -3.35, 17, g > .5 ? 18 : 17, al * kb);
+      lab(f < .5 && t > M.cat - .3 ? _('cation Na⁺', 'cation Na⁺') : _('sodium', 'sodium'), v ? 2.7 : xa, v ? ya - 1.75 : 3.72, al, t > M.cat - .3 ? BLEU : '#ffffff', .52); lab(t > M.an - .3 ? _('anion Cl⁻', 'anion Cl⁻') : _('chlore', 'chlorine'), v ? 2.7 : xb, v ? yb - 1.75 : 3.72, al * kb, t > M.an - .3 ? ROUGE : '#ffffff', .52);
+      lab(_('un ion', 'an ion'), 0, v ? .15 : 2.4, al * vu(t, M.ion - .1, b1) * (v ? 0 : 1), MAUVE, .54);
+    },
+
+    6(t) {
+      const v = D.v, al = sc(t, SC[6].t0), M = { not: at(6, 0, 'notation'), bas: at(6, 0, 'bas'), p: at(6, 0, 'p'), haut: at(6, 1, 'haut'), n: at(6, 1, 'n'), q: at(6, 2, 'charge'), e: at(6, 2, 'e') }, x = v ? .3 : -7.0, y = v ? 3.9 : .1, s = v ? 2.0 : 2.5, kb = vu(t, M.bas - .2, dbt(6, 1)), kh = vu(t, M.haut - .2, dbt(6, 2)), kq = seg(t, M.q - .2, M.q + .2);
+      const P = Ma.notation(x, y, s, { s: 'Cl', A: 37, Z: 17, q: '−', al, c: { A: '#1b1633' } }); D.cadreDe(P.Z[0], P.Z[1], s * .82, s * .70, al * kb, cP); D.cadreDe(P.A[0], P.A[1], s * .82, s * .70, al * kh, cN); D.cadreDe(P.q[0], P.q[1], s * .58, s * .52, al * kq, cE);
+      const X = v ? -3.9 : -3.1, Y = v ? 1.35 : 2.0, pas = v ? 1.15 : 2.0, z = v ? .62 : .68, W = [['p', '17', _('protons', 'protons'), cP, M.p], ['n', '37 − 17 = 20', _('neutrons', 'neutrons'), cN, M.n], ['e', '17 + 1 = 18', _('électrons', 'electrons'), cE, M.e]]; W.forEach(([k, a, b, c, T], i) => { const q = tot(t, T), yy = Y - i * pas; if (q < .01) return; Ma.particule(k, X, yy, k === 'e' ? .27 : .36, al * q); D.big(a + ' ' + b, X + .7, yy, z, al * q, { al: 'left', c }); });
+      Ma.atome(v ? 0 : 7.5, v ? -3.75 : 0, { Z: 17, N: 20, C: [2, 8, 7 + tot(t, M.e)], u: v ? .22 : .3, r0: v ? .72 : 1.12, dr: v ? .47 : .72, t, v: .15, te: v ? .13 : .16, al: al * seg(t, SC[6].t0 + .2, SC[6].t0 + .8), de: [v ? 4 : 2.4, 2.4], ombre: false });
+    },
+
+    7(t) {
+      const v = D.v, b1 = dbt(7, 1), b2 = dbt(7, 2), a = sc(t, SC[7].t0, b1), c = sc(t, b1, b2), d = sc(t, b2), M = { h: at(7, 0, 'hydrogene'), d: at(7, 0, 'deuterium'), un: at(7, 0, 'un'), l: at(7, 1, 'lourde'), coule: at(7, 1, 'coule'), ral: at(7, 2, 'ralentit'), cont: at(7, 2, 'continuer') };
+      if (a > 0) for (const i of [0, 1]) {                                                           // hydrogen and deuterium
+        const x = v ? 0 : (i ? 5 : -5), y = v ? (i ? -2.6 : 3.0) : .45, k = i ? seg(t, M.d - .6, M.d) : seg(t, SC[7].t0 + .1, SC[7].t0 + .6), u = v ? .92 : 1.15, r = v ? 1.75 : 2.5, n = i ? seg(t, M.d - .2, M.un) : 0; Ma.noyau(x, y, 1, i ? n : 0, { u, al: a * k, lettres: 1, de: [3, 1] }); Ma.couches(x, y, [1], r, 1, { al: a * k, t: t + i * 2, v: .5, te: .22 });
+        const X = v ? 3.6 : x, Y = v ? y : -3.05; Ma.notation(v ? 3.9 : x + .1, v ? y + .2 : -3.05, 1.2, { s: 'H', A: i + 1, Z: 1, al: a * k, c: { A: '#1b1633' } }); lab(i ? _('deutérium', 'deuterium') : _('hydrogène ordinaire', 'ordinary hydrogen'), v ? (i ? -3.6 : -2.8) : x, v ? y + 2.35 : 3.65, a * k, i ? EAU : '#ffffff', .46);
+      }
+      if (c > 0) for (const i of [0, 1]) {                                                           // the two ice cubes
+        const x = v ? (i ? 2.85 : -2.85) : (i ? 3.1 : -3.1), y = v ? -4.4 : -3.5, h = v ? 5.4 : 6.2, n = .66, k = i ? seg(t, M.coule - 1.1, M.coule + .5) : seg(t, b1 + .4, b1 + 1.1), w = 1.25, Y0 = y + h + 1.2, Yf = i ? y + .10 * h + w * .5 : y + n * h - w * .40, Y = L(Y0, Yf, i ? k * k : k) + (i ? 0 : k * .05 * Math.sin(t * 2.2)), al = c * (i ? seg(t, M.l - .4, M.l) : 1);
+        const cube = f => D.tourne(x, Y, i ? .06 : .10 * Math.sin(t * 1.3), () => { D.plaque(x, Y, w, w, i ? '#bcd3ff' : '#e9f6ff', al * f, .16); D.plaque(x - w * .2, Y + w * .2, w * .34, w * .26, '#ffffff', al * f * .8, .08); D.cadreFin(x, Y, w, w, al * f * .7); });
+        if (Y > y + n * h + w * .6) cube(1); Ch.verre('becher', x, y, h, { al: c, niveau: n, couleur: '#8fcdf5', opaque: .42, dans: () => { if (Y <= y + n * h + w * .6) cube(1); } }); if (Y <= y + n * h + w * .6 && Y > y + n * h - w * .5) { D.g.save(); D.g.beginPath(); D.g.rect(0, 0, D.W, D.Y(y + n * h)); D.g.clip(); cube(1); D.g.restore(); }
+        Ch.mol3('eau', v ? x : (i ? 7.9 : -7.9), v ? 3.6 : .6, { z: v ? 1.15 : 1.5, ry: .4 * Math.sin(t * .8), al: al * 1, lettres: i ? { 1: 'D', 2: 'D' } : undefined, c: i ? { 1: '#9db8ff', 2: '#9db8ff' } : undefined }); lab(i ? _('eau lourde', 'heavy water') : _('eau ordinaire', 'ordinary water'), v ? x : (i ? 7.9 : -7.9), v ? 5.05 : -1.5, al, i ? EAU : '#ffffff', .46);
+      }
+      if (d > 0) {                                                                                  // fuel tubes in heavy water: a fast neutron, slowed down, splits the next nucleus
+        const w = v ? 10.4 : 19, h = v ? 7.4 : 6.6, y = v ? .6 : -.1; D.plaque(0, y, w + .3, h + .3, '#8a95ac', d, .5); D.plaque(0, y, w, h, '#bfe0fa', d, .4); const X = v ? 3.1 : 6.3, F = [[-X, y + (v ? 1.7 : .6)], [X, y - (v ? 1.6 : .6)]], T0 = b2 + .4, T1 = M.ral + 1.2, k = cl((t - T0) / (T1 - T0)), vite = u => 1 - (1 - u) ** 2.2, q = vite(k);
+        for (const [fx, fy] of F) { D.ball_([fx, fy], 1.42, '#6b768e', d); D.ball_([fx, fy], 1.22, '#e8edf6', d); for (let i = 0; i < 19; i++) { const r = i === 0 ? 0 : i < 7 ? .46 : .90, a = i < 7 ? i * Math.PI / 3 : (i - 7) * Math.PI / 6; D.ball('#7d8a55', fx + r * Math.cos(a), fy + r * Math.sin(a), .19, d); } }
+        const N = 9, way = Array.from({ length: N + 1 }, (_, i) => { const u = i / N, p = mix([F[0][0] + 1.1, F[0][1]], [F[1][0] - .9, F[1][1]], u); return i && i < N ? [p[0], p[1] + (i % 2 ? 1 : -1) * (v ? .75 : 1.15) * (.6 + .4 * hasard(i))] : p; }), pos = u => { const f = u * N, i = Math.min(N - 1, Math.floor(f)); return mix(way[i], way[i + 1], f - i); };
+        for (let i = 0; i < 40; i++) { const p = [((i * 7) % 40 / 40 - .5) * (w - 1), y + (hasard(i + 3) - .5) * (h - 1)]; if (F.some(f => Math.hypot(p[0] - f[0], p[1] - f[1]) < 1.8)) continue; const e = Ch.errer(i, t, .12); D.ball('O', p[0] + e[0], p[1] + e[1], .17, d * .55); for (const s of [-1, 1]) D.ball('#9db8ff', p[0] + e[0] + s * .17, p[1] + e[1] - .13, .11, d * .55); }
+        D.land(F[0][0], F[0][1], seg(t, T0 - .5, T0 + .5), GOLD, 2); if (k > 0) { const P = Array.from({ length: 26 }, (_, i) => pos(q * i / 25)); D.ligne(P, '#4c5a86', .07, d * .55, { tirets: 1 }); if (k < 1) D.ball(Ma.N, ...pos(q), .27, d, '', { ombre: 1 }); }
+        const e = t < T1 ? 0 : lin(mod(t - T1, 2.6), 0, 1.6); D.land(F[1][0], F[1][1], t < T1 ? 0 : seg(mod(t - T1, 2.6), 0, 1), GOLD, 2.4); if (e > 0) for (const a of [.9, 2.6, 4.3]) { const r = 1.3 + 3.4 * e; D.ball(Ma.N, F[1][0] + Math.cos(a) * r, F[1][1] + Math.sin(a) * r, .27, d * (1 - seg(e, .7, 1))); }
+        lab(_('combustible', 'fuel'), F[0][0], F[0][1] + 1.95, d, '#ffffff', .44); lab(_('neutron ralenti', 'slowed neutron'), v ? .6 : .6, v ? y + 3.0 : y + 2.6, d * vu(t, M.ral - .1, M.cont + .3), GRIS, .46); lab(_('eau lourde', 'heavy water'), v ? -2.6 : -3.4, y - h / 2 + .65, d, EAU, .46); lab(_('la réaction continue', 'the reaction goes on'), v ? 1.4 : 3.6, v ? y - h / 2 - .85 : y - h / 2 + .65, d * tot(t, M.cont), VERT, .46);
+      }
+    },
+
+    bilan(t) {
+      const v = D.v, al = sc(t, SC.bilan.t0), M = [[at('bilan', 0, 'protons'), at('bilan', 0, 'element')], [at('bilan', 0, 'neutrons'), at('bilan', 0, 'isotope')], [at('bilan', 1, 'electrons'), at('bilan', 1, 'ion')]], N = [_('un autre élément', 'another element'), _('un isotope', 'an isotope'), _('un ion', 'an ion')], C = [ROUGE, GRIS, JAUNE], T = [_('proton', 'proton'), _('neutron', 'neutron'), _('électron', 'electron')];
+      ['p', 'n', 'e'].forEach((k, i) => {
+        const x = v ? 0 : (i - 1) * 6.9, y = v ? 3.9 - i * 3.85 : 0, a = al * Math.max(.18, seg(t, M[i][0] - .4, M[i][0] + .1)), b = al * tot(t, M[i][1]), px = v ? -4.1 : x, py = v ? y + .3 : 3.0; Ma.particule(k, px, py, k === 'e' ? .42 : .66, a); lab(T[i], px, py - (v ? 1.1 : 1.15), a, C[i], .42); if (v) D.arrow(-2.9, y + .3, -1.9, y + .3, b, INK, .09); else D.arrow(x, 1.25, x, .45, b, INK, .09);
+        const X = v ? 1.6 : x, Y = v ? y + .35 : -1.0, q = seg(t, M[i][1] - .1, M[i][1] + .7), w = v ? 1.7 : 2.1; if (i === 0) { Ma.carreau(6, X - (v ? 1.6 : 1.35) , Y, w, b, { nom: false }); Ma.carreau(7, X + (v ? 1.6 : 1.35), Y, w, b * q, { nom: false }); } else { const s = v ? 1.15 : 1.25, d = v ? 1.75 : 1.5; if (i === 1) { Ma.notation(X - d + .3, Y, s, { s: 'C', A: 12, Z: 6, al: b, c: { A: '#1b1633' } }); Ma.notation(X + d + .45, Y, s, { s: 'C', A: 14, Z: 6, al: b * q, c: { A: '#1b1633' } }); } else { D.big('Na', X - d, Y, s, b, { w: 750, note: false }); Ma.notation(X + d - .1, Y, s, { s: 'Na', q: '+', al: b * q }); } }
+        lab(N[i], v ? 1.6 : x, v ? y - 1.05 : -3.1, b, '#ffffff', .48);
+      });
+    }
+  };
+}
+
+/* the lithium 7 ion, for the exercise with names */
+const PLANCHES = { ion: d => Ch.sur(d, () => { Ma.noyau(-4.4, 0, 3, 4, { u: 1.0, lettres: 1 }); Ma.couches(-4.4, 0, [2], 2.6, 1, { te: .3 }); Ma.notation(4.6, 0, 2.6, { s: 'Li', A: 7, Z: 3, q: '+', c: { A: '#1b1633' } }); }) };

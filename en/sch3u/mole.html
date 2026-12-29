@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The mole | SCH3U</title>
+<meta name="description" content="Atoms are too small to be counted one by one. We count them by weighing, in packets of 6.02 × 10²³: moles.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/ch3/mole/lecon.js" defer></script>
+<script src="../../assets/chi/outils/molecules.js" defer></script>
+<script src="../../assets/chi/outils/chimie.js" defer></script>
+<script src="../../assets/ch3/outils/commun.js" defer></script>
+<script src="../../assets/ch3/outils/nombres.js" defer></script>
+<script src="../../assets/ch3/outils/quantites.js" defer></script>
+<script src="../../assets/ch3/outils/decor.js" defer></script>
+<script src="../../assets/ch3/mole/film.js" defer></script>
+<script src="../../assets/ch3/mole/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sch3u" data-lesson="mole" data-media="../ch3/mole/" data-world="ch3D">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Matter and bonding</a>
+<a href="index.html#C">Reactions</a>
+<a href="index.html#D">Quantities</a>
+<a href="index.html#E">Solutions</a>
+<a href="index.html#F">Gases and atmosphere</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mole, gas, acid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sch3u/mole.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Quantités et réactions chimiques</l-fr><l-en>Quantities in chemical reactions</l-en></a></p>
+<h1><l-fr>La mole</l-fr><l-en>The mole</l-en></h1>
+<p class="intro"><l-fr>Les atomes sont trop petits pour être comptés un par un. On les compte en les pesant, par paquets de 6,02 × 10<sup>23</sup> : les moles.</l-fr><l-en>Atoms are too small to be counted one by one. We count them by weighing, in packets of 6.02 × 10<sup>23</sup>: moles.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : La mole" data-en="Animated lesson: The mole">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">La mole</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="La mole"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#nombre"><l-fr>D’où vient ce nombre?</l-fr><l-en>Where does this number come from?</l-en></a></li><li><a href="#methode"><l-fr>Passer des moles aux particules, et revenir</l-fr><l-en>From moles to particles and back</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>compter des objets en les pesant</l-fr><l-en>count objects by weighing them</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>expliquer ce qu’est une mole</l-fr><l-en>explain what a mole is</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>dire pourquoi la constante d’Avogadro est un nombre si grand</l-fr><l-en>say why the Avogadro constant is such a large number</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>comparer une mole de substances différentes</l-fr><l-en>compare one mole of different substances</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>calculer un nombre de particules à partir d’une quantité en moles</l-fr><l-en>calculate a number of particles from an amount in moles</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>calculer une quantité en moles à partir d’un nombre de particules</l-fr><l-en>calculate an amount in moles from a number of particles</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>trouver les moles d’atomes dans une mole de molécules</l-fr><l-en>find the moles of atoms in a mole of molecules</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffe3a1">1</button></td><td><l-fr>Compter en pesant</l-fr><l-en>Counting by weighing</l-en></td><td><l-fr>On pèse quelques objets pour connaître la masse d’un seul, puis on divise.</l-fr><l-en>Weigh a few objects to find the mass of one, then divide.</l-en></td><td><l-fr>Nombre d’objets = masse totale ÷ masse d’un objet.</l-fr><l-en>Number of objects = total mass ÷ mass of one object.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffe3a1">2</button></td><td><l-fr>Compter des atomes</l-fr><l-en>Counting atoms</l-en></td><td><l-fr>Une mole contient 6,02 × 10<sup>23</sup> particules : des atomes, des molécules ou des ions.</l-fr><l-en>One mole contains 6.02 × 10<sup>23</sup> particles: atoms, molecules or ions.</l-en></td><td><l-fr>La mole sert à compter, comme la douzaine.</l-fr><l-en>The mole is used for counting, like the dozen.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#c4ecd3">3</button></td><td><l-fr>Un nombre géant</l-fr><l-en>A giant number</l-en></td><td><l-fr>Le nombre est géant parce que les particules sont minuscules.</l-fr><l-en>The number is giant because the particles are tiny.</l-en></td><td><l-fr>Une mole de molécules d’eau : 18 g, soit environ 18 mL.</l-fr><l-en>One mole of water molecules: 18 g, or about 18 mL.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#c4ecd3">4</button></td><td><l-fr>Une mole de chaque</l-fr><l-en>One mole of each</l-en></td><td><l-fr>Même nombre de particules, masses différentes.</l-fr><l-en>Same number of particles, different masses.</l-en></td><td><l-fr>Une mole de carbone : 12,01 g. Une mole de cuivre : 63,55 g.</l-fr><l-en>One mole of carbon: 12.01 g. One mole of copper: 63.55 g.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#cbd8ff">5</button></td><td><l-fr>Des moles aux particules</l-fr><l-en>From moles to particles</l-en></td><td>N = n × N<sub>A</sub></td><td><l-fr>Des moles, multipliées par des particules par mole : les moles s’annulent.</l-fr><l-en>Moles, multiplied by particles per mole: the moles cancel out.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#cbd8ff">6</button></td><td><l-fr>Des particules aux moles</l-fr><l-en>From particles to moles</l-en></td><td>n = N ÷ N<sub>A</sub></td><td><l-fr>Un très grand nombre de particules peut être une toute petite quantité en moles.</l-fr><l-en>A very large number of particles can be a very small amount in moles.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#cbd8ff">7</button></td><td><l-fr>Une mole de quoi?</l-fr><l-en>A mole of what?</l-en></td><td><l-fr>Les indices d’une formule se lisent aussi en moles.</l-fr><l-en>The subscripts in a formula can also be read in moles.</l-en></td><td><l-fr>Une mole d’atomes, de molécules ou d’ions : dis toujours de quoi.</l-fr><l-en>A mole of atoms, molecules or ions: always say of what.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="nombre">
+  <h2><l-fr>D’où vient ce nombre?</l-fr><l-en>Where does this number come from?</l-en></h2>
+  <div class="fr"><p>Pendant longtemps, une mole était définie comme le nombre d’atomes dans 12 g de carbone 12. Depuis 2019, on a fixé un nombre exact : une mole contient 6,022 140 76 × 10<sup>23</sup> entités. Ce nombre a été choisi pour que rien ne change au laboratoire. Une mole de carbone 12 a encore une masse de 12 g, à environ un milliardième près.</p><p>En classe, on arrondit à 6,02 × 10<sup>23</sup>. La <b>constante d’Avogadro</b> a une unité, parce qu’elle donne un nombre de particules <i>par mole</i> : N<sub>A</sub> = 6,02 × 10<sup>23</sup> mol<sup>−1</sup>. On dit aussi « nombre d’Avogadro ».</p><p>Une <b>entité</b> est la particule que l’on compte : un atome, une molécule, un ion, un électron ou un groupe précis. Pour le sel, on compte des groupes Na<sup>+</sup>Cl<sup>−</sup>, appelés unités formulaires.</p></div>
+  <div class="en"><p>For a long time, a mole was defined as the number of atoms in 12 g of carbon 12. Since 2019, an exact number has been fixed: one mole contains 6.022 140 76 × 10<sup>23</sup> entities. This number was chosen so that nothing would change in the laboratory. One mole of carbon 12 still has a mass of 12 g, to within about one billionth.</p><p>In class, we round to 6.02 × 10<sup>23</sup>. The <b>Avogadro constant</b> has a unit, because it gives a number of particles <i>per mole</i>: N<sub>A</sub> = 6.02 × 10<sup>23</sup> mol<sup>−1</sup>. It is also called “Avogadro’s number”.</p><p>An <b>entity</b> is the particle that we count: an atom, a molecule, an ion, an electron or a specified group. For salt, we count Na<sup>+</sup>Cl<sup>−</sup> groups, called formula units.</p></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Passer des moles aux particules, et revenir</l-fr><l-en>From moles to particles and back</l-en></h2>
+  <div class="fr"><ol><li><b>Estime.</b> Y a-t-il plus ou moins d’une mole? Plus d’une mole : plus de 6,02 × 10<sup>23</sup> particules.</li><li><b>Choisis l’opération.</b> Vers les particules, on multiplie par N<sub>A</sub>. Vers les moles, on divise par N<sub>A</sub>.</li><li><b>Passe aux atomes si on le demande.</b> Multiplie par le nombre d’atomes dans la formule.</li><li><b>Vérifie</b> l’unité, l’exposant et les chiffres significatifs.</li></ol><div class="defile"><table><thead><tr><th>On connaît</th><th>On cherche</th><th>Calcul</th></tr></thead><tbody><tr><td>1,50 mol de CO<sub>2</sub></td><td>les molécules</td><td>1,50 × 6,02 × 10<sup>23</sup> = 9,03 × 10<sup>23</sup></td></tr><tr><td>1,50 mol de CO<sub>2</sub></td><td>les moles d’atomes O</td><td>1,50 × 2 = 3,00 mol</td></tr><tr><td>3,01 × 10<sup>22</sup> atomes de fer</td><td>la quantité</td><td>3,01 × 10<sup>22</sup> ÷ (6,02 × 10<sup>23</sup>) = 0,0500 mol</td></tr></tbody></table></div></div>
+  <div class="en"><ol><li><b>Estimate.</b> Is there more or less than one mole? More than one mole: more than 6.02 × 10<sup>23</sup> particles.</li><li><b>Choose the operation.</b> Towards particles, multiply by N<sub>A</sub>. Towards moles, divide by N<sub>A</sub>.</li><li><b>Go on to atoms if you are asked to.</b> Multiply by the number of atoms in the formula.</li><li><b>Check</b> the unit, the exponent and the significant digits.</li></ol><div class="defile"><table><thead><tr><th>Known</th><th>Wanted</th><th>Calculation</th></tr></thead><tbody><tr><td>1.50 mol of CO<sub>2</sub></td><td>molecules</td><td>1.50 × 6.02 × 10<sup>23</sup> = 9.03 × 10<sup>23</sup></td></tr><tr><td>1.50 mol of CO<sub>2</sub></td><td>moles of O atoms</td><td>1.50 × 2 = 3.00 mol</td></tr><tr><td>3.01 × 10<sup>22</sup> iron atoms</td><td>amount</td><td>3.01 × 10<sup>22</sup> ÷ (6.02 × 10<sup>23</sup>) = 0.0500 mol</td></tr></tbody></table></div></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Confondre n et N.</b> Le petit n est une quantité en moles, souvent entre 0,001 et 100. Le grand N est un nombre de particules, toujours géant.</li><li><b>Multiplier au lieu de diviser.</b> Une réponse comme 10<sup>44</sup> mol est impossible : ce serait plus lourd que la Terre.</li><li><b>Croire qu’une mole plus lourde contient plus d’atomes.</b> Le nombre est le même. Ce sont les atomes qui sont plus lourds.</li><li><b>Oublier de dire de quoi.</b> « Une mole d’oxygène » n’est pas clair. Une mole de molécules O<sub>2</sub> contient 2 moles d’atomes O.</li><li><b>Mal taper la puissance de dix.</b> Sur la calculatrice, utilise la touche EXP, EE ou ×10ˣ. Si tu tapes « ÷ 6,02 × 10 ^ 23 » sans parenthèses, la machine divise par 6,02, puis multiplie par 10<sup>23</sup>.</li></ul></div>
+  <div class="en"><ul><li><b>Mixing up n and N.</b> The small n is an amount in moles, often between 0.001 and 100. The capital N is a number of particles, always giant.</li><li><b>Multiplying instead of dividing.</b> An answer such as 10<sup>44</sup> mol is impossible: it would be heavier than the Earth.</li><li><b>Thinking that a heavier mole contains more atoms.</b> The number is the same. It is the atoms that are heavier.</li><li><b>Forgetting to say of what.</b> “One mole of oxygen” is not clear. One mole of O<sub>2</sub> molecules contains 2 moles of O atoms.</li><li><b>Typing the power of ten the wrong way.</b> On your calculator, use the EXP, EE or ×10ˣ key. If you type “÷ 6.02 × 10 ^ 23” without brackets, the machine divides by 6.02, then multiplies by 10<sup>23</sup>.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Une substance, une quantité</l-fr><l-en>1. A substance, an amount</l-en></a></li><li><a href="#ex2"><l-fr>2. Des moles aux particules, et retour</l-fr><l-en>2. From moles to particles and back</l-en></a></li><li><a href="#ex3"><l-fr>3. Plus ou moins d’une mole?</l-fr><l-en>3. More or less than one mole?</l-en></a></li><li><a href="#ex4"><l-fr>4. Des nombres de plus en plus grands</l-fr><l-en>4. Larger and larger numbers</l-en></a></li><li><a href="#ex5"><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></a></li><li><a href="#ex6"><l-fr>6. Quelques calculs</l-fr><l-en>6. Some calculations</l-en></a></li><li><a href="#ex7"><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Une substance, une quantité</l-fr><l-en>1. A substance, an amount</l-en></h2>
+  <p><l-fr>Choisis une substance et change la quantité. La masse et les nombres de particules suivent. Prépare ensuite les quatre échantillons demandés.</l-fr><l-en>Choose a substance and change the amount. The mass and the numbers of particles follow. Then prepare the four samples on the list.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Des moles aux particules, et retour</l-fr><l-en>2. From moles to particles and back</l-en></h2>
+  <p><l-fr>Garde 3 chiffres significatifs. Pour écrire 1,20 × 10<sup>24</sup>, tu peux taper 1,20e24 ou 1,20 × 10^24. Il y a toujours une autre question après celle-ci.</l-fr><l-en>Keep 3 significant digits. To write 1.20 × 10<sup>24</sup>, you can type 1.20e24 or 1.20 × 10^24. There is always another question after this one.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Plus ou moins d’une mole?</l-fr><l-en>3. More or less than one mole?</l-en></h2>
+  <p><l-fr>Estime sans calculatrice. Il s’agit toujours de la particule nommée.</l-fr><l-en>Estimate without a calculator. We always mean the particle that is named.</l-en></p>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Des nombres de plus en plus grands</l-fr><l-en>4. Larger and larger numbers</l-en></h2>
+  <p><l-fr>Range ces nombres du plus petit au plus grand.</l-fr><l-en>Put these numbers in order, from smallest to largest.</l-en></p>
+  <div class="ordre" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Quelques calculs</l-fr><l-en>6. Some calculations</l-en></h2>
+  <p><l-fr>Tu peux taper 3,01e23 pour 3,01 × 10<sup>23</sup>.</l-fr><l-en>You can type 3.01e23 for 3.01 × 10<sup>23</sup>.</l-en></p>
+  <div class="calcul" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#silicium"><l-fr>Compter les atomes d’une sphère de silicium</l-fr><l-en>Counting the atoms in a silicon sphere</l-en></a></li><li><a href="#souffle"><l-fr>Des molécules d’un souffle ancien</l-fr><l-en>Molecules from an ancient breath</l-en></a></li><li><a href="#sang"><l-fr>Des millimoles dans une prise de sang</l-fr><l-en>Millimoles in a blood test</l-en></a></li></ul>
+
+<section class="notes" id="silicium">
+  <h2><l-fr>Compter les atomes d’une sphère de silicium</l-fr><l-en>Counting the atoms in a silicon sphere</l-en></h2>
+  <div class="fr"><p>Pour connaître N<sub>A</sub> avec huit chiffres, des laboratoires de plusieurs pays ont poli des sphères de silicium de 1 kg, larges de 94 mm. Elles sont faites presque entièrement d’un seul isotope, le silicium 28. Leur forme est si parfaite qu’à la taille de la Terre, les plus hautes montagnes n’auraient que quelques mètres.</p><p>Dans un cristal de silicium, les atomes sont rangés de façon régulière. Des rayons X mesurent la distance entre eux, et un laser mesure le diamètre de la sphère. On calcule alors combien d’atomes elle contient : environ 2,15 × 10<sup>25</sup>. Personne ne les a comptés un par un, comme pour le sac de riz.</p></div>
+  <div class="en"><p>To know N<sub>A</sub> with eight digits, laboratories in several countries polished 1 kg silicon spheres, 94 mm across. They are made almost entirely of a single isotope, silicon 28. Their shape is so perfect that, at the size of the Earth, the highest mountains would be only a few metres tall.</p><p>In a silicon crystal, the atoms are arranged in a regular pattern. X-rays measure the distance between them, and a laser measures the diameter of the sphere. We can then calculate how many atoms it contains: about 2.15 × 10<sup>25</sup>. Nobody counted them one by one, just like the bag of rice.</p></div>
+</section>
+<section class="notes" id="souffle">
+  <h2><l-fr>Des molécules d’un souffle ancien</l-fr><l-en>Molecules from an ancient breath</l-en></h2>
+  <div class="fr"><p>Une respiration normale fait entrer environ 0,5 L d’air, soit 0,02 mol ou 1,2 × 10<sup>22</sup> molécules. L’atmosphère entière a une masse de 5,1 × 10<sup>18</sup> kg, et une mole d’air a une masse de 28,97 g. L’atmosphère contient donc environ 1,1 × 10<sup>44</sup> molécules.</p><p>En divisant, on trouve qu’il y a à peu près autant de souffles dans l’atmosphère que de molécules dans un souffle. Avec les années, le vent mélange l’air de toute la planète. Si les molécules n’ont pas réagi entre-temps, chacune de tes inspirations contient donc, en moyenne, environ une molécule du dernier souffle de n’importe quelle personne du passé. C’est un ordre de grandeur, pas une mesure.</p></div>
+  <div class="en"><p>A normal breath takes in about 0.5 L of air, which is 0.02 mol or 1.2 × 10<sup>22</sup> molecules. The whole atmosphere has a mass of 5.1 × 10<sup>18</sup> kg, and one mole of air has a mass of 28.97 g. So the atmosphere contains about 1.1 × 10<sup>44</sup> molecules.</p><p>If we divide, we find that there are about as many breaths in the atmosphere as there are molecules in one breath. Over the years, wind mixes the air of the whole planet. If the molecules have not reacted in the meantime, each breath you take contains, on average, about one molecule from the last breath of any person in the past. This is an order of magnitude, not a measurement.</p></div>
+</section>
+<section class="notes" id="sang">
+  <h2><l-fr>Des millimoles dans une prise de sang</l-fr><l-en>Millimoles in a blood test</l-en></h2>
+  <div class="fr"><p>Au Canada, le laboratoire donne la glycémie en millimoles de glucose par litre de sang (mmol/L). Pour la plupart des adultes qui vivent avec le diabète, la cible avant un repas est de 4,0 à 7,0 mmol/L. Aux États-Unis, on donne plutôt une masse, en mg/dL. Il faut donc toujours lire l’unité.</p><p>À 5,0 mmol/L, un litre de sang contient 3,01 × 10<sup>21</sup> molécules de glucose, mais seulement 0,90 g de ce sucre. Compter en moles aide à comparer des substances, car les molécules agissent une par une, quelle que soit leur masse. Les technologistes de laboratoire médical font ces analyses et vérifient les appareils.</p></div>
+  <div class="en"><p>In Canada, the laboratory reports blood sugar in millimoles of glucose per litre of blood (mmol/L). For most adults living with diabetes, the target before a meal is 4.0 to 7.0 mmol/L. In the United States, a mass is given instead, in mg/dL. So always read the unit.</p><p>At 5.0 mmol/L, a litre of blood contains 3.01 × 10<sup>21</sup> glucose molecules, but only 0.90 g of this sugar. Counting in moles helps to compare substances, because molecules act one by one, whatever their mass. Medical laboratory technologists run these tests and check the instruments.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.bipm.org/en/si-base-units/mole">Bureau international des poids et mesures (BIPM), Mole</a></li><li><a href="https://www.nist.gov/si-redefinition/kilogram/kilogram-silicon-spheres-and-international-avogadro-project">NIST, Kilogram: Silicon Spheres and the International Avogadro Project</a></li><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html">NASA, Earth Fact Sheet</a></li><li><a href="https://www150.statcan.gc.ca/n1/pub/11-402-x/2012000/chap/geo/geo-fra.htm">Statistique Canada, Annuaire du Canada : Géographie</a></li><li><a href="https://eprints.lib.hokudai.ac.jp/repo/huscap/all/71070/3103-12244-1-PB.pdf">CIGR Journal, masse et densité des grains de riz</a></li><li><a href="https://www.diabete.qc.ca/wp-content/uploads/2021/05/95502-DQC21-CarnetAutosurveillance-FR-Web.pdf">Diabète Québec, Carnet d’autosurveillance</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH3U : D1.3, D2.3</l-fr><l-en>SCH3U curriculum (codes of the French document): D1.3, D2.3</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chemistry, Grade 11</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sch3u/mole.html" data-title="La mole | SCH3U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Matière et liaisons</a>
+<a data-to="index.html#C">Réactions</a>
+<a data-to="index.html#D">Quantités</a>
+<a data-to="index.html#E">Solutions</a>
+<a data-to="index.html#F">Gaz et atmosphère</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mole, gaz, acide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sch3u/mole.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chimie, 11<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

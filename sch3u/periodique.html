@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le tableau périodique | SCH3U</title>
+<meta name="description" content="Sept rangées, dix-huit colonnes : la place d’un élément dit déjà comment il se comporte.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ch3/periodique/lecon.js" defer></script>
+<script src="../assets/chi/outils/molecules.js" defer></script>
+<script src="../assets/chi/outils/chimie.js" defer></script>
+<script src="../assets/ch3/outils/commun.js" defer></script>
+<script src="../assets/ch3/outils/nombres.js" defer></script>
+<script src="../assets/chi/outils/structure.js" defer></script>
+<script src="../assets/ch3/outils/matiere.js" defer></script>
+<script src="../assets/ch3/periodique/film.js" defer></script>
+<script src="../assets/ch3/periodique/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sch3u" data-lesson="periodique" data-media="../ch3/periodique/" data-world="ch3B">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Matière et liaisons</a>
+<a href="index.html#C">Réactions</a>
+<a href="index.html#D">Quantités</a>
+<a href="index.html#E">Solutions</a>
+<a href="index.html#F">Gaz et atmosphère</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mole, gaz, acide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sch3u/periodique.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Matière et liaisons chimiques</l-fr><l-en>Matter, chemical trends and bonding</l-en></a></p>
+<h1><l-fr>Le tableau périodique</l-fr><l-en>The periodic table</l-en></h1>
+<p class="intro"><l-fr>Sept rangées, dix-huit colonnes : la place d’un élément dit déjà comment il se comporte.</l-fr><l-en>Seven rows, eighteen columns: the position of an element already tells you how it behaves.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Le tableau périodique" data-en="Animated lesson: The periodic table">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Le tableau périodique</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Le tableau périodique"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#place"><l-fr>Lire la place d’un élément</l-fr><l-en>Reading the position of an element</l-en></a></li><li><a href="#familles"><l-fr>Les familles en un coup d’œil</l-fr><l-en>The families at a glance</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer ce que dit la loi périodique</l-fr><l-en>explain what the periodic law says</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>trouver le nombre de niveaux d’énergie d’un atome d’après sa période</l-fr><l-en>find the number of energy levels of an atom from its period</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>trouver le nombre d’électrons de valence d’après le groupe</l-fr><l-en>find the number of valence electrons from the group</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>distinguer un métal, un non-métal et un métalloïde</l-fr><l-en>tell a metal, a non-metal and a metalloid apart</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>décrire quatre familles d’éléments</l-fr><l-en>describe four families of elements</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>écrire la notation de Lewis des vingt premiers éléments</l-fr><l-en>write the Lewis symbols of the first twenty elements</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>prédire les propriétés d’un élément à partir de ses voisins</l-fr><l-en>predict the properties of an element from its neighbours</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffe3a1">1</button></td><td><l-fr>Des propriétés qui reviennent</l-fr><l-en>Properties that come back</l-en></td><td><l-fr>Parmi les vingt premiers éléments, le même genre de propriétés revient toutes les huit cases.</l-fr><l-en>Among the first twenty elements, the same kind of properties comes back every eight boxes.</l-en></td><td><l-fr>C’est ce retour qui transforme la file en tableau.</l-fr><l-en>This is what turns the line into a table.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffe3a1">2</button></td><td><l-fr>Les périodes</l-fr><l-en>Periods</l-en></td><td><l-fr>Le numéro de la rangée est le nombre de niveaux occupés.</l-fr><l-en>The row number is the number of occupied levels.</l-en></td><td><l-fr>Une nouvelle rangée commence quand un nouveau niveau commence à se remplir.</l-fr><l-en>A new row starts when a new level starts to fill.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffe3a1">3</button></td><td><l-fr>Les groupes</l-fr><l-en>Groups</l-en></td><td><l-fr>Même colonne, même nombre d’électrons de valence.</l-fr><l-en>Same column, same number of valence electrons.</l-en></td><td><l-fr>Le même dernier niveau revient à chaque rangée : les propriétés aussi.</l-fr><l-en>The same last level comes back in every row, and so do the properties.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>Métaux et non-métaux</l-fr><l-en>Metals and non-metals</l-en></td><td><l-fr>Métaux à gauche et au centre, non-métaux à droite, métalloïdes entre les deux.</l-fr><l-en>Metals on the left and in the centre, non-metals on the right, metalloids in between.</l-en></td><td><l-fr>Un coup d’œil au tableau dit si un élément a des chances de conduire le courant.</l-fr><l-en>One look at the table tells you whether an element is likely to conduct electricity.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#cfe0ff">5</button></td><td><l-fr>Quatre familles</l-fr><l-en>Four families</l-en></td><td><l-fr>Une famille réunit des éléments d’un même groupe.</l-fr><l-en>A family brings together elements of the same group.</l-en></td><td><l-fr>Quand on connaît un membre de la famille, on devine les autres.</l-fr><l-en>When you know one member of the family, you can guess the others.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#cfe0ff">6</button></td><td><l-fr>La notation de Lewis</l-fr><l-en>Lewis symbols</l-en></td><td><l-fr>Le symbole remplace le noyau et les niveaux internes. Les points sont les électrons de valence.</l-fr><l-en>The symbol stands for the nucleus and the inner levels. The dots are the valence electrons.</l-en></td><td><l-fr>Cette notation servira à dessiner les liaisons.</l-fr><l-en>This notation will be used to draw bonds.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Prédire un élément inconnu</l-fr><l-en>Predicting an unknown element</l-en></td><td><l-fr>Les propriétés d’un élément ressemblent à celles de ses voisins de colonne.</l-fr><l-en>The properties of an element are close to those of its neighbours in the column.</l-en></td><td><l-fr>On peut donc décrire un élément que personne n’a encore vu.</l-fr><l-en>So we can describe an element that nobody has seen yet.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="place">
+  <h2><l-fr>Lire la place d’un élément</l-fr><l-en>Reading the position of an element</l-en></h2>
+  <div class="fr"><ol><li><b>La période</b> est le numéro de la rangée. C’est aussi le nombre de niveaux d’énergie occupés.</li><li><b>Le groupe</b> est le numéro de la colonne. Dans les groupes 1 et 2, c’est le nombre d’électrons de valence. Dans les groupes 13 à 18, on enlève 10.</li><li><b>Le numéro atomique</b> donne le nombre total d’électrons de l’atome neutre.</li></ol><div class="defile"><table><thead><tr><th></th><th>Période, groupe</th><th>Électrons</th></tr></thead><tbody><tr><th>Mg (12)</th><td>3, 2</td><td>2, 8, <b>2</b></td></tr><tr><th>P (15)</th><td>3, 15</td><td>2, 8, <b>5</b></td></tr><tr><th>Br (35)</th><td>4, 17</td><td>2, 8, 18, <b>7</b></td></tr></tbody></table></div><p>Les métaux de transition, dans les groupes 3 à 12, ne suivent pas cette règle simple. Chez eux, un niveau interne se remplit pendant que le dernier niveau change très peu.</p><p><b>Pour prévoir une valeur inconnue</b>, fais la moyenne entre l’élément du dessus et celui du dessous. Pour l’arsenic : (31,0 + 121,8) ÷ 2 = 76,4. Sa vraie masse est de 74,9. La formule de ses composés se prévoit aussi. Le phosphore forme PH<sub>3</sub> et l’antimoine SbH<sub>3</sub>, donc l’arsenic forme AsH<sub>3</sub>.</p></div>
+  <div class="en"><ol><li><b>The period</b> is the row number. It is also the number of occupied energy levels.</li><li><b>The group</b> is the column number. In groups 1 and 2, it is the number of valence electrons. In groups 13 to 18, take away 10.</li><li><b>The atomic number</b> gives the total number of electrons in the neutral atom.</li></ol><div class="defile"><table><thead><tr><th></th><th>Period, group</th><th>Electrons</th></tr></thead><tbody><tr><th>Mg (12)</th><td>3, 2</td><td>2, 8, <b>2</b></td></tr><tr><th>P (15)</th><td>3, 15</td><td>2, 8, <b>5</b></td></tr><tr><th>Br (35)</th><td>4, 17</td><td>2, 8, 18, <b>7</b></td></tr></tbody></table></div><p>The transition metals, in groups 3 to 12, do not follow this simple rule. In these atoms, an inner level fills up while the last level hardly changes.</p><p><b>To predict an unknown value</b>, take the average of the element above and the one below. For arsenic: (31.0 + 121.8) ÷ 2 = 76.4. Its real mass is 74.9. The formulas of its compounds can be predicted too. Phosphorus forms PH<sub>3</sub> and antimony SbH<sub>3</sub>, so arsenic forms AsH<sub>3</sub>.</p></div>
+</section>
+<section class="notes" id="familles">
+  <h2><l-fr>Les familles en un coup d’œil</l-fr><l-en>The families at a glance</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>Groupe</th><th>Valence</th><th>Comportement</th></tr></thead><tbody><tr><th>1, métaux alcalins</th><td>1</td><td>mous, réagissent vivement avec l’eau</td></tr><tr><th>2, métaux alcalino-terreux</th><td>2</td><td>réagissent aussi, mais moins vite</td></tr><tr><th>3 à 12, métaux de transition</th><td>varie</td><td>fer, cuivre, or : des métaux de tous les jours</td></tr><tr><th>17, halogènes</th><td>7</td><td>très réactifs, forment des sels avec les métaux</td></tr><tr><th>18, gaz nobles</th><td>8 (He : 2)</td><td>ne réagissent presque pas</td></tr></tbody></table></div><p>Les deux rangées écrites sous le tableau, les lanthanides et les actinides, font partie des périodes 6 et 7. On les place à part pour que le tableau tienne sur une page.</p></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>Group</th><th>Valence</th><th>Behaviour</th></tr></thead><tbody><tr><th>1, alkali metals</th><td>1</td><td>soft, react vigorously with water</td></tr><tr><th>2, alkaline earth metals</th><td>2</td><td>also react, but more slowly</td></tr><tr><th>3 to 12, transition metals</th><td>varies</td><td>iron, copper, gold: everyday metals</td></tr><tr><th>17, halogens</th><td>7</td><td>very reactive, form salts with metals</td></tr><tr><th>18, noble gases</th><td>8 (He: 2)</td><td>hardly react</td></tr></tbody></table></div><p>The two rows written below the table, the lanthanides and the actinides, belong to periods 6 and 7. They are set apart so that the table fits on a page.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Confondre période et groupe.</b> La période est une rangée : elle compte les niveaux. Le groupe est une colonne : il donne les électrons de valence.</li><li><b>Prendre l’hydrogène pour un métal alcalin.</b> Il est dans la première colonne parce qu’il a un seul électron. Mais c’est un gaz, et un non-métal.</li><li><b>Donner huit électrons de valence à l’hélium.</b> Il n’en a que deux. Son seul niveau est pourtant complet, et c’est pour cela qu’il est avec les gaz nobles.</li><li><b>Croire que l’intervalle est toujours de huit.</b> Après le calcium, dix métaux de transition s’ajoutent à chaque rangée. Du potassium au rubidium, il y a 18 cases.</li><li><b>Penser que les métaux sont une minorité.</b> Plus des trois quarts des éléments sont des métaux.</li></ul></div>
+  <div class="en"><ul><li><b>Mixing up period and group.</b> A period is a row: it counts the levels. A group is a column: it gives the valence electrons.</li><li><b>Taking hydrogen for an alkali metal.</b> It is in the first column because it has a single electron. But it is a gas, and a non-metal.</li><li><b>Giving helium eight valence electrons.</b> It has only two. Yet its only level is full, and this is why it belongs with the noble gases.</li><li><b>Thinking that the interval is always eight.</b> After calcium, ten transition metals are added to each row. From potassium to rubidium, there are 18 boxes.</li><li><b>Thinking that metals are a minority.</b> More than three quarters of the elements are metals.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Qui suis-je?</l-fr><l-en>1. Who am I?</l-en></a></li><li><a href="#ex2"><l-fr>2. La case manquante</l-fr><l-en>2. The missing box</l-en></a></li><li><a href="#ex3"><l-fr>3. Les régions du tableau</l-fr><l-en>3. The regions of the table</l-en></a></li><li><a href="#ex4"><l-fr>4. Métal, métalloïde ou non-métal?</l-fr><l-en>4. Metal, metalloid or non-metal?</l-en></a></li><li><a href="#ex5"><l-fr>5. Compter avec le tableau</l-fr><l-en>5. Counting with the table</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Qui suis-je?</l-fr><l-en>1. Who am I?</l-en></h2>
+  <p><l-fr>Lis l’indice, puis clique sur l’élément dans le tableau. Si tu hésites, demande un autre indice : le dernier permet toujours de trouver.</l-fr><l-en>Read the clue, then click on the element in the table. If you are not sure, ask for another clue: with the last one, you can always find the answer.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. La case manquante</l-fr><l-en>2. The missing box</l-en></h2>
+  <p><l-fr>Un élément a disparu du tableau. Sers-toi de ses voisins pour prévoir sa masse, une température et un de ses composés. Compare ensuite avec l’élément réel.</l-fr><l-en>One element has disappeared from the table. Use its neighbours to predict its mass, a temperature and one of its compounds. Then compare with the real element.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Les régions du tableau</l-fr><l-en>3. The regions of the table</l-en></h2>
+  <p><l-fr>Place chaque nom sur le bon numéro.</l-fr><l-en>Place each name on the right number.</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Métal, métalloïde ou non-métal?</l-fr><l-en>4. Metal, metalloid or non-metal?</l-en></h2>
+  <p><l-fr>Décide à partir de la description.</l-fr><l-en>Decide from the description.</l-en></p>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Compter avec le tableau</l-fr><l-en>5. Counting with the table</l-en></h2>
+  <p><l-fr>Sers-toi de la période et du groupe.</l-fr><l-en>Use the period and the group.</l-en></p>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#nouveaux"><l-fr>Fabriquer un élément, un atome à la fois</l-fr><l-en>Making an element, one atom at a time</l-en></a></li><li><a href="#indium"><l-fr>Ton écran et les minéraux critiques de l’Ontario</l-fr><l-en>Your screen and Ontario’s critical minerals</l-en></a></li></ul>
+
+<section class="notes" id="nouveaux">
+  <h2><l-fr>Fabriquer un élément, un atome à la fois</l-fr><l-en>Making an element, one atom at a time</l-en></h2>
+  <div class="fr"><p>Presque tous les éléments plus lourds que l’uranium sont fabriqués par des humains. Un accélérateur lance des noyaux contre une cible. Si un noyau de la cible et un projectile se soudent, leurs protons s’additionnent.</p><p>Pour obtenir l’élément 113, une équipe japonaise a lancé des noyaux de zinc (30 protons) sur une mince couche de bismuth (83 protons) : 30 + 83 = 113. L’expérience a duré 553 jours en tout, et trois atomes seulement ont été reconnus. L’élément s’appelle maintenant nihonium.</p><p>Ces atomes disparaissent en un instant. On sait pourtant où les placer : sous le thallium, dans le groupe 13. Des équipes cherchent les éléments 119 et 120. Avec eux commencerait une huitième période.</p></div>
+  <div class="en"><p>Almost all the elements heavier than uranium are made by people. An accelerator fires nuclei at a target. If a nucleus of the target and a projectile stick together, their protons add up.</p><p>To make element 113, a Japanese team fired zinc nuclei (30 protons) at a thin layer of bismuth (83 protons): 30 + 83 = 113. The experiment ran for 553 days in all, and only three atoms were identified. The element is now called nihonium.</p><p>These atoms are gone in an instant. Yet we know where to place them: below thallium, in group 13. Teams are looking for elements 119 and 120. With them, an eighth period would begin.</p></div>
+</section>
+<section class="notes" id="indium">
+  <h2><l-fr>Ton écran et les minéraux critiques de l’Ontario</l-fr><l-en>Your screen and Ontario’s critical minerals</l-en></h2>
+  <div class="fr"><p>Un écran tactile doit laisser passer la lumière et conduire le courant. On le couvre d’une couche très mince d’oxyde d’indium et d’étain, deux voisins du tableau (49 et 50). Le même téléphone contient du lithium et du cobalt dans sa pile, du silicium dans ses puces, du cuivre et de l’or dans ses circuits.</p><p>Plusieurs de ces éléments sont produits dans peu de pays. L’Ontario a dressé la liste de ses minéraux critiques : on y trouve le lithium, le cobalt, le nickel, le gallium, le germanium et l’indium. La province produit déjà du nickel et du cobalt, et des projets de mines de lithium avancent.</p><p>Ouvrir une mine demande des choix difficiles. Il y a des emplois et des métaux utiles d’un côté, l’eau, la forêt et les droits des Premières Nations de l’autre. Recycler les vieux appareils permet d’en extraire moins. Des géologues, des chimistes et des spécialistes de l’environnement travaillent sur ces questions.</p></div>
+  <div class="en"><p>A touch screen must let light through and conduct electricity. It is covered with a very thin layer of indium tin oxide, made from two neighbours in the table (49 and 50). The same phone has lithium and cobalt in its battery, silicon in its chips, and copper and gold in its circuits.</p><p>Several of these elements are produced in only a few countries. Ontario has a list of its critical minerals: it includes lithium, cobalt, nickel, gallium, germanium and indium. The province already produces nickel and cobalt, and lithium mining projects are moving ahead.</p><p>Opening a mine means difficult choices. On one side there are jobs and useful metals; on the other, water, forests and the rights of First Nations. Recycling old devices means that less has to be mined. Geologists, chemists and environmental specialists work on these questions.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://query.libretexts.org/Francais/Chimie_1e_(OpenStax)/02%3A_Atomes%2C_mol%C3%A9cules_et_ions/2.5%3A_Le_tableau_p%C3%A9riodique">OpenStax et LibreTexts, Le tableau périodique</a></li><li><a href="https://periodic-table.rsc.org/element/31/Ga">Royal Society of Chemistry, Gallium</a></li><li><a href="https://en.wikipedia.org/wiki/Mendeleev%27s_predicted_elements">Wikipedia, Mendeleev’s predicted elements</a></li><li><a href="https://www.riken.jp/en/news_pubs/research_news/rr/7120">RIKEN, Search for element 113 concluded at last</a></li><li><a href="https://iupac.org/iupac-announces-the-names-of-the-elements-113-115-117-and-118/">IUPAC, The names of the elements 113, 115, 117 and 118</a></li><li><a href="https://newscenter.lbl.gov/2024/07/23/a-new-way-to-make-element-116-opens-the-door-to-heavier-atoms/">Berkeley Lab, A new way to make element 116</a></li><li><a href="https://www.lenntech.com/Periodic-chart-elements/melting-point.htm">Lenntech, Chemical elements listed by melting point</a></li><li><a href="https://www.compoundchem.com/2014/02/19/the-chemical-elements-of-a-smartphone">Compound Interest, The chemical elements of a smartphone</a></li><li><a href="https://www.ontario.ca/fr/page/mineraux-critiques">Gouvernement de l’Ontario, Minéraux critiques</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH3U : B1.3, B2.7</l-fr><l-en>SCH3U curriculum (codes of the French document): B1.3, B2.7</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="masseatomique.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La masse atomique relative</l-fr><l-en>Relative atomic mass</l-en></a>
+<a rel="next" href="ionique.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>La liaison ionique</l-fr><l-en>The ionic bond</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chimie, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sch3u/periodique.html" data-title="The periodic table | SCH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Matter and bonding</a>
+<a data-to="index.html#C">Reactions</a>
+<a data-to="index.html#D">Quantities</a>
+<a data-to="index.html#E">Solutions</a>
+<a data-to="index.html#F">Gases and atmosphere</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mole, gas, acid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sch3u/periodique.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chemistry, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

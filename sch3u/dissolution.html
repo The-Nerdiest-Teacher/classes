@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dissoudre | SCH3U</title>
+<meta name="description" content="Le sel et le sucre disparaissent tous les deux dans l’eau, mais pas de la même façon. Regarde ce que devient chaque particule.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ch3/dissolution/lecon.js" defer></script>
+<script src="../assets/chi/outils/molecules.js" defer></script>
+<script src="../assets/chi/outils/chimie.js" defer></script>
+<script src="../assets/ch3/outils/commun.js" defer></script>
+<script src="../assets/ch3/outils/nombres.js" defer></script>
+<script src="../assets/chi/outils/structure.js" defer></script>
+<script src="../assets/ch3/outils/decor.js" defer></script>
+<script src="../assets/ch3/outils/aqueux.js" defer></script>
+<script src="../assets/ch3/dissolution/film.js" defer></script>
+<script src="../assets/ch3/dissolution/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sch3u" data-lesson="dissolution" data-media="../ch3/dissolution/" data-world="ch3E">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Matière et liaisons</a>
+<a href="index.html#C">Réactions</a>
+<a href="index.html#D">Quantités</a>
+<a href="index.html#E">Solutions</a>
+<a href="index.html#F">Gaz et atmosphère</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mole, gaz, acide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sch3u/dissolution.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#E"><l-fr>Solutions et solubilité</l-fr><l-en>Solutions and solubility</l-en></a></p>
+<h1><l-fr>Dissoudre</l-fr><l-en>Dissolving</l-en></h1>
+<p class="intro"><l-fr>Le sel et le sucre disparaissent tous les deux dans l’eau, mais pas de la même façon. Regarde ce que devient chaque particule.</l-fr><l-en>Salt and sugar both disappear in water, but not in the same way. See what becomes of each particle.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Dissoudre" data-en="Animated lesson: Dissolving">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Dissoudre</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Dissoudre"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#quoi"><l-fr>Ce qu’on trouve dans l’eau</l-fr><l-en>What is in the water</l-en></a></li><li><a href="#methode"><l-fr>Écrire une équation de dissociation</l-fr><l-en>Writing a dissociation equation</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>reconnaître le soluté, le solvant et une solution</l-fr><l-en>recognize the solute, the solvent and a solution</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>expliquer comment l’eau arrache les ions d’un cristal</l-fr><l-en>explain how water pulls the ions off a crystal</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>écrire une équation de dissociation, avec les états</l-fr><l-en>write a dissociation equation, with the states</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>dire ce que deviennent les molécules de sucre</l-fr><l-en>say what becomes of the sugar molecules</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>prédire si une solution conduit le courant</l-fr><l-en>predict whether a solution conducts electricity</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>décrire la dissolution de l’oxygène dans l’eau</l-fr><l-en>describe how oxygen dissolves in water</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>nommer trois façons d’accélérer une dissolution</l-fr><l-en>name three ways to speed up dissolving</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ddd2fb">1</button></td><td><l-fr>Une solution</l-fr><l-en>A solution</l-en></td><td><l-fr>Le soluté se disperse partout dans le solvant.</l-fr><l-en>The solute spreads everywhere in the solvent.</l-en></td><td><l-fr>On peut préparer une eau plus ou moins salée.</l-fr><l-en>We can make water more or less salty.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ddd2fb">2</button></td><td><l-fr>Un grain de sel</l-fr><l-en>A grain of salt</l-en></td><td><l-fr>L’eau, tournée du bon côté, arrache les ions un par un.</l-fr><l-en>Water, turned the right way, pulls the ions off one by one.</l-en></td><td><l-fr>L’attraction de l’eau remplace celle du cristal.</l-fr><l-en>The attraction of water replaces that of the crystal.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ddd2fb">3</button></td><td><l-fr>L’équation de dissociation</l-fr><l-en>The dissociation equation</l-en></td><td><l-fr>La formule se sépare en ions, qui gardent leur charge.</l-fr><l-en>The formula separates into ions, which keep their charge.</l-en></td><td><l-fr>On sait combien d’ions il y a dans la solution.</l-fr><l-en>We know how many ions are in the solution.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe3a1">4</button></td><td><l-fr>Le sucre</l-fr><l-en>Sugar</l-en></td><td><l-fr>Les molécules se séparent sans se briser.</l-fr><l-en>The molecules separate without breaking.</l-en></td><td><l-fr>Le sucre est dissous, mais il n’y a aucun ion.</l-fr><l-en>The sugar is dissolved, but there are no ions.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe3a1">5</button></td><td><l-fr>L’ampoule</l-fr><l-en>The bulb</l-en></td><td><l-fr>Des ions libres transportent le courant.</l-fr><l-en>Free ions carry the current.</l-en></td><td><l-fr>L’ampoule dit s’il y a des ions dans la solution.</l-fr><l-en>The bulb tells whether there are ions in the solution.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffe3a1">6</button></td><td><l-fr>L’oxygène dans l’eau</l-fr><l-en>Oxygen in water</l-en></td><td><l-fr>Quelques molécules d’O<sub>2</sub> se glissent entre celles de l’eau.</l-fr><l-en>A few O<sub>2</sub> molecules slip in between those of water.</l-en></td><td><l-fr>C’est ce que respirent les poissons.</l-fr><l-en>This is what fish breathe.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Dissoudre plus vite</l-fr><l-en>Dissolving faster</l-en></td><td><l-fr>Broyer, remuer et chauffer accélèrent la dissolution.</l-fr><l-en>Crushing, stirring and heating speed up dissolving.</l-en></td><td><l-fr>On gagne du temps, sans changer la recette.</l-fr><l-en>We save time without changing the recipe.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="quoi">
+  <h2><l-fr>Ce qu’on trouve dans l’eau</l-fr><l-en>What is in the water</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>Soluté</th><th>Dans l’eau</th><th>Ampoule</th></tr></thead><tbody><tr><th>NaCl</th><td>Na<sup>+</sup> et Cl<sup>−</sup></td><td>allumée</td></tr><tr><th>CaCl<sub>2</sub></th><td>Ca<sup>2+</sup> et 2 Cl<sup>−</sup></td><td>allumée</td></tr><tr><th>KNO<sub>3</sub></th><td>K<sup>+</sup> et NO<sub>3</sub><sup>−</sup></td><td>allumée</td></tr><tr><th>Sucre</th><td>C<sub>12</sub>H<sub>22</sub>O<sub>11</sub></td><td>éteinte</td></tr><tr><th>Éthanol</th><td>C<sub>2</sub>H<sub>5</sub>OH</td><td>éteinte</td></tr><tr><th>Oxygène</th><td>O<sub>2</sub>, très peu</td><td>éteinte</td></tr></tbody></table></div><p>Un ion porte une charge entière : il attire fortement le dipôle de l’eau. Le sucre et l’éthanol n’ont pas de charge, mais leurs groupes OH forment des liaisons hydrogène avec elle. L’oxygène, O<sub>2</sub>, n’a ni charge ni groupe OH : l’eau le retient à peine.</p><p>Quelques molécules font exception. Le chlorure d’hydrogène, HCl, réagit avec l’eau et donne des ions : c’est un acide.</p></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>Solute</th><th>In water</th><th>Bulb</th></tr></thead><tbody><tr><th>NaCl</th><td>Na<sup>+</sup> and Cl<sup>−</sup></td><td>on</td></tr><tr><th>CaCl<sub>2</sub></th><td>Ca<sup>2+</sup> and 2 Cl<sup>−</sup></td><td>on</td></tr><tr><th>KNO<sub>3</sub></th><td>K<sup>+</sup> and NO<sub>3</sub><sup>−</sup></td><td>on</td></tr><tr><th>Sugar</th><td>C<sub>12</sub>H<sub>22</sub>O<sub>11</sub></td><td>off</td></tr><tr><th>Ethanol</th><td>C<sub>2</sub>H<sub>5</sub>OH</td><td>off</td></tr><tr><th>Oxygen</th><td>O<sub>2</sub>, very little</td><td>off</td></tr></tbody></table></div><p>An ion carries a full charge: it strongly attracts the dipole of water. Sugar and ethanol have no charge, but their OH groups form hydrogen bonds with it. Oxygen, O<sub>2</sub>, has neither a charge nor an OH group: water barely holds it.</p><p>A few molecules are exceptions. Hydrogen chloride, HCl, reacts with water and gives ions: it is an acid.</p></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Écrire une équation de dissociation</l-fr><l-en>Writing a dissociation equation</l-en></h2>
+  <div class="fr"><ol><li>Écris la formule du solide, suivie de (s).</li><li>Après la flèche, écris le cation, puis l’anion, chacun avec sa charge et (aq). Un ion polyatomique reste entier.</li><li>Le petit nombre qui suit un ion dans la formule devient son coefficient.</li><li>Vérifie : la somme des charges à droite doit être zéro.</li></ol><p>Avec le sulfate d’aluminium, Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> :</p><p>Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>(s) → 2 Al<sup>3+</sup>(aq) + 3 SO<sub>4</sub><sup>2−</sup>(aq)</p><p>Les charges : 2 × (3+) = 6+ et 3 × (2−) = 6−. Le total est zéro. On n’écrit pas l’eau comme un réactif : elle entoure les ions, mais aucune de ses molécules n’est transformée. C’est (aq) qui dit qu’elle est là.</p></div>
+  <div class="en"><ol><li>Write the formula of the solid, followed by (s).</li><li>After the arrow, write the cation, then the anion, each with its charge and (aq). A polyatomic ion stays whole.</li><li>The small number that follows an ion in the formula becomes its coefficient.</li><li>Check: the charges on the right must add up to zero.</li></ol><p>With aluminum sulfate, Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>:</p><p>Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>(s) → 2 Al<sup>3+</sup>(aq) + 3 SO<sub>4</sub><sup>2−</sup>(aq)</p><p>The charges: 2 × (3+) = 6+ and 3 × (2−) = 6−. The total is zero. Water is not written as a reactant: it surrounds the ions, but none of its molecules is changed. It is (aq) that says it is there.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Dire que le sucre fond dans le thé.</b> Un glaçon fond : il devient liquide à la chaleur, tout seul. Le sucre se dissout : il lui faut un solvant.</li><li><b>Croire que le soluté a disparu.</b> Ses particules sont trop petites pour être vues, mais sa masse est toujours là. Si l’eau s’évapore, le sel réapparaît.</li><li><b>Écrire Cl<sub>2</sub> parmi les ions de CaCl<sub>2</sub>.</b> Le petit 2 compte des ions séparés : on écrit 2 Cl<sup>−</sup>. Cl<sub>2</sub> est un gaz toxique, et il n’y en a pas dans cette solution.</li><li><b>Couper un ion polyatomique.</b> NO<sub>3</sub><sup>−</sup> ne donne ni N ni O.</li><li><b>Croire que tous les composés ioniques se dissolvent.</b> Dans la craie, CaCO<sub>3</sub>, ou dans AgCl, les ions se retiennent si fort que l’eau n’en arrache presque aucun.</li><li><b>Confondre une bulle et un gaz dissous.</b> Une bulle est encore un gaz. Le gaz dissous est invisible : ses molécules sont dispersées une à une dans l’eau.</li></ul></div>
+  <div class="en"><ul><li><b>Saying that sugar melts in tea.</b> An ice cube melts: it turns into a liquid with heat, all by itself. Sugar dissolves: it needs a solvent.</li><li><b>Thinking that the solute is gone.</b> Its particles are too small to be seen, but its mass is still there. If the water evaporates, the salt comes back.</li><li><b>Writing Cl<sub>2</sub> among the ions of CaCl<sub>2</sub>.</b> The small 2 counts separate ions: we write 2 Cl<sup>−</sup>. Cl<sub>2</sub> is a toxic gas, and there is none in this solution.</li><li><b>Cutting up a polyatomic ion.</b> NO<sub>3</sub><sup>−</sup> gives neither N nor O.</li><li><b>Thinking that all ionic compounds dissolve.</b> In chalk, CaCO<sub>3</sub>, or in AgCl, the ions hold each other so strongly that water pulls off almost none.</li><li><b>Mixing up a bubble and a dissolved gas.</b> A bubble is still a gas. A dissolved gas is invisible: its molecules are spread out one by one in the water.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Dissous ce que tu veux</l-fr><l-en>1. Dissolve what you like</l-en></a></li><li><a href="#ex2"><l-fr>2. Combien d’ions?</l-fr><l-en>2. How many ions?</l-en></a></li><li><a href="#ex3"><l-fr>3. Des ions ou des molécules?</l-fr><l-en>3. Ions or molecules?</l-en></a></li><li><a href="#ex4"><l-fr>4. Équilibre les dissociations</l-fr><l-en>4. Balance the dissociations</l-en></a></li><li><a href="#ex5"><l-fr>5. Autour des ions</l-fr><l-en>5. Around the ions</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Dissous ce que tu veux</l-fr><l-en>1. Dissolve what you like</l-en></h2>
+  <p><l-fr>Choisis un soluté et une quantité. Regarde les particules dans la loupe, l’ampoule et l’équation, puis réussis les trois défis.</l-fr><l-en>Choose a solute and an amount. Watch the particles in the magnifying glass, the bulb and the equation, then complete the three challenges.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Combien d’ions?</l-fr><l-en>2. How many ions?</l-en></h2>
+  <p><l-fr>Une unité de la formule tombe dans l’eau. Écris combien d’ions elle donne. Il y a toujours une autre formule après celle-ci.</l-fr><l-en>One formula unit falls into the water. Write how many ions it gives. There is always another formula after this one.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Des ions ou des molécules?</l-fr><l-en>3. Ions or molecules?</l-en></h2>
+  <p><l-fr>Chaque substance se dissout, un peu ou beaucoup. Que trouve-t-on ensuite dans l’eau?</l-fr><l-en>Each substance dissolves, a little or a lot. What is found in the water afterwards?</l-en></p>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Équilibre les dissociations</l-fr><l-en>4. Balance the dissociations</l-en></h2>
+  <p><l-fr>Écris les coefficients. Une case vide compte pour 1.</l-fr><l-en>Write the coefficients. An empty box counts as 1.</l-en></p>
+  <div class="equation" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Autour des ions</l-fr><l-en>5. Around the ions</l-en></h2>
+  <p><l-fr>Le sel est en train de se dissoudre. Place chaque nom sur le bon numéro.</l-fr><l-en>The salt is dissolving. Place each name on the right number.</l-en></p>
+  <div class="nommer" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#sachet"><l-fr>Un sachet dans un litre d’eau</l-fr><l-en>One packet in a litre of water</l-en></a></li><li><a href="#routes"><l-fr>Du sel mouillé sur les routes</l-fr><l-en>Wet salt on the roads</l-en></a></li><li><a href="#mer"><l-fr>Mesurer le sel de la mer</l-fr><l-en>Measuring the salt in the sea</l-en></a></li></ul>
+
+<section class="notes" id="sachet">
+  <h2><l-fr>Un sachet dans un litre d’eau</l-fr><l-en>One packet in a litre of water</l-en></h2>
+  <div class="fr"><p>Une forte diarrhée fait perdre de l’eau, mais aussi des ions, comme Na<sup>+</sup>, K<sup>+</sup> et Cl<sup>−</sup>. Boire de l’eau seule ne remplace pas ces ions. Sans soins, cette déshydratation peut tuer, surtout de jeunes enfants.</p><p>L’UNICEF distribue pour cela de petits sachets à dissoudre dans un litre d’eau potable. Chacun contient 2,6 g de chlorure de sodium, 1,5 g de chlorure de potassium, 2,9 g de citrate trisodique et 13,5 g de glucose. Les trois premiers donnent des ions. Le glucose, lui, reste en molécules entières, et il aide l’intestin à absorber le sodium et l’eau. Au Canada, on trouve des solutions du même genre en pharmacie.</p></div>
+  <div class="en"><p>Severe diarrhea makes the body lose water, but also ions, such as Na<sup>+</sup>, K<sup>+</sup> and Cl<sup>−</sup>. Drinking water alone does not replace these ions. Without care, this dehydration can kill, especially young children.</p><p>For this, UNICEF hands out small packets to dissolve in one litre of drinking water. Each one contains 2.6 g of sodium chloride, 1.5 g of potassium chloride, 2.9 g of trisodium citrate and 13.5 g of glucose. The first three give ions. The glucose stays as whole molecules, and it helps the intestine absorb sodium and water. In Canada, solutions of the same kind are sold in pharmacies.</p></div>
+</section>
+<section class="notes" id="routes">
+  <h2><l-fr>Du sel mouillé sur les routes</l-fr><l-en>Wet salt on the roads</l-en></h2>
+  <div class="fr"><p>Sur une route glacée, un grain de sel n’agit qu’une fois dissous. Tant qu’il est sec, il rebondit, et les voitures le poussent dans le fossé.</p><p>Des villes de l’Ontario mouillent donc le sel avant de l’épandre, ou arrosent la route d’une saumure à environ 23 % de sel avant l’arrivée de la neige. Toronto utilise environ 127 000 tonnes de sel de voirie par saison. Selon la Ville, mouiller le sel permet d’en mettre 10 % de moins. Cette économie compte : une fois dissous, les ions Na<sup>+</sup> et Cl<sup>−</sup> suivent l’eau de fonte jusque dans les ruisseaux et les lacs. Le chlorure de sodium agit bien jusqu’à environ −10 °C. Quand il fait plus froid, il faut un autre produit.</p></div>
+  <div class="en"><p>On an icy road, a grain of salt only works once it has dissolved. As long as it is dry, it bounces, and cars push it into the ditch.</p><p>So some Ontario cities wet the salt before spreading it, or spray the road with a brine of about 23% salt before the snow arrives. Toronto uses about 127,000 tonnes of road salt per season. According to the City, wetting the salt means 10% less is needed. This saving matters: once dissolved, the Na<sup>+</sup> and Cl<sup>−</sup> ions follow the meltwater into streams and lakes. Sodium chloride works well down to about −10 °C. When it is colder, another product is needed.</p></div>
+</section>
+<section class="notes" id="mer">
+  <h2><l-fr>Mesurer le sel de la mer</l-fr><l-en>Measuring the salt in the sea</l-en></h2>
+  <div class="fr"><p>L’eau de mer est une solution : environ 35 g de sels dans chaque kilogramme. À eux seuls, les ions Na<sup>+</sup> et Cl<sup>−</sup> forment à peu près 85 % des ions dissous. La plupart de ces sels viennent des roches : la pluie les use, et les rivières emportent leurs ions jusqu’à la mer.</p><p>Pour mesurer ce sel, les océanographes utilisent la même idée que l’ampoule de la leçon : plus il y a d’ions, mieux l’eau conduit. On descend sous le bateau un appareil appelé CTD, qui mesure la conductivité, la température et la profondeur. On en calcule la salinité. Pêches et Océans Canada s’en sert pour suivre l’eau où vivent le plancton et les poissons.</p></div>
+  <div class="en"><p>Sea water is a solution: about 35 g of salts in every kilogram. On their own, Na<sup>+</sup> and Cl<sup>−</sup> ions make up roughly 85% of the dissolved ions. Most of these salts come from rocks: rain wears them away, and rivers carry their ions to the sea.</p><p>To measure this salt, oceanographers use the same idea as the bulb in the lesson: the more ions there are, the better the water conducts. They lower an instrument called a CTD under the ship, and it measures conductivity, temperature and depth. The salinity is calculated from these. Fisheries and Oceans Canada uses it to monitor the water where plankton and fish live.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/chemistry-2e/pages/11-2-electrolytes">OpenStax, Chemistry 2<sup>e</sup>, 11.2 Electrolytes</a></li><li><a href="https://www.usgs.gov/water-science-school/science/dissolved-oxygen-and-water">USGS, Dissolved Oxygen and Water</a></li><li><a href="https://supply.unicef.org/s1561143.html">UNICEF, Oral rehydration salts</a></li><li><a href="https://www.toronto.ca/legdocs/mmis/2020/ie/bgrd/backgroundfile-158592.pdf">Ville de Toronto, Winter Road Salt Usage and Environmental Impacts</a></li><li><a href="https://oceanservice.noaa.gov/facts/whysalty.html">NOAA, Why is the ocean salty?</a></li><li><a href="https://www.dfo-mpo.gc.ca/science/species-especes/plankton-plancton/instrumentation/index-eng.html">Pêches et Océans Canada, Instruments, CTD</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH3U : E1.2, E2.8</l-fr><l-en>SCH3U curriculum (codes of the French document): E1.2, E2.8</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chimie, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sch3u/dissolution.html" data-title="Dissolving | SCH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Matter and bonding</a>
+<a data-to="index.html#C">Reactions</a>
+<a data-to="index.html#D">Quantities</a>
+<a data-to="index.html#E">Solutions</a>
+<a data-to="index.html#F">Gases and atmosphere</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mole, gas, acid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sch3u/dissolution.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chemistry, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
