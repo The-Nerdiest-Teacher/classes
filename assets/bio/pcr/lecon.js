@@ -67,7 +67,7 @@ const LECON = {
     { id: 'cycle', titre: ['Un cycle en trois températures', 'One cycle, three temperatures'], html: [
       '<div class="defile"><table><thead><tr><th>Étape</th><th>Température</th><th>Durée</th><th>Dans la cellule</th></tr></thead><tbody><tr><td>Dénaturation</td><td>95 °C</td><td>15 à 30 s</td><td>hélicase</td></tr><tr><td>Hybridation</td><td>50 à 65 °C</td><td>15 à 30 s</td><td>primase, qui fait une amorce d’ARN</td></tr><tr><td>Élongation</td><td>72 °C</td><td>environ 1 min par 1 000 bases</td><td>ADN polymérase III</td></tr></tbody></table></div>',
       '<div class="defile"><table><thead><tr><th>Step</th><th>Temperature</th><th>Time</th><th>In the cell</th></tr></thead><tbody><tr><td>Denaturation</td><td>95 °C</td><td>15 to 30 s</td><td>helicase</td></tr><tr><td>Annealing</td><td>50 to 65 °C</td><td>15 to 30 s</td><td>primase, which makes an RNA primer</td></tr><tr><td>Extension</td><td>72 °C</td><td>about 1 min per 1,000 bases</td><td>DNA polymerase III</td></tr></tbody></table></div>'] },
-    { id: 'nom', titre: ['RPC ou PCR?', 'RPC or PCR?'], html: [
+    { id: 'sigle', titre: ['RPC ou PCR?', 'RPC or PCR?'], html: [
       '<p>RPC veut dire « réaction de polymérisation en chaîne ». C’est le terme français du programme de l’Ontario. Dans les laboratoires et dans les nouvelles, tu entendras surtout PCR, de l’anglais « polymerase chain reaction ». Les deux désignent la même chose.</p>',
       '<p>PCR stands for polymerase chain reaction. In French, the Ontario curriculum says RPC, for « réaction de polymérisation en chaîne ». Both mean the same thing.</p>'] }
   ],

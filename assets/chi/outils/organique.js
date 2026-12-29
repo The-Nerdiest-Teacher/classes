@@ -1,5 +1,5 @@
 /* Drawings shared by the lessons of organic chemistry (strand B): fruits, the reflux setup, coloured parts of a molecule. */
-charger({ ananas: '../bio/outils/biochimie/ananas.webp', pomme: '../bio/outils/biochimie/pomme.webp' });
+charger({ ananas: '/bio/outils/biochimie/ananas.webp', pomme: '/bio/outils/biochimie/pomme.webp' });
 
 const Org = {
   ROUGE: '#ffcfc8', BLEU: '#cbd8ff', VERT: '#c4ecd3', OR: '#ffe3a1', EAU: '#cfe6ff', MAUVE: '#ddd2fb', GRIS: '#e4e6ee',

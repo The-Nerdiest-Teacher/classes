@@ -36,8 +36,9 @@ const FONT = 'Libre Franklin,Arial,sans-serif';
 
 /* ---- pictures ---- */
 const IMG = {}, IMAGES_ = [], SOURCE = new URL('../', MEDIA).href;
-/* charger({ mito: 'chaine/mito.webp' }): the addresses start at assets/bio/ in biology, at assets/chi/ in chemistry ('../bio/chaine/mito.webp' for a picture of biology) */
-function charger(o) { for (const n in o) IMAGES_.push(new Promise(ok => { const i = new Image; i.onload = i.onerror = () => { IMG[n] = i; ok(); if (!i.naturalWidth) console.error('no picture: ' + o[n]); }; i.src = SOURCE + o[n]; })); }
+/* charger({ mito: 'chaine/mito.webp' }): the address starts at the folder of the course, assets/bio/, assets/chi/, assets/phy/... With a slash in front it starts at assets/: '/bio/chaine/mito.webp'.
+   A tools file that lessons of another course may load always writes the slash */
+function charger(o) { for (const n in o) IMAGES_.push(new Promise(ok => { const i = new Image; i.onload = i.onerror = () => { IMG[n] = i; ok(); if (!i.naturalWidth) console.error('no picture: ' + o[n]); }; i.src = new URL(o[n][0] === '/' ? '..' + o[n] : o[n], SOURCE).href; })); }
 function peint(n, l, h, f) { const c = document.createElement('canvas'); c.width = l; c.height = h; f(c.getContext('2d')); c.naturalWidth = l; c.naturalHeight = h; return IMG[n] = c; }
 const degrade = (g, f) => { const q = g.createRadialGradient(128, 128, 0, 128, 128, 128); f(q); g.fillStyle = q; g.fillRect(0, 0, 256, 256); };
 peint('ombre', 256, 256, g => degrade(g, q => { for (let i = 0; i <= 10; i++) { const r = i / 10; q.addColorStop(r, `rgba(27,22,51,${(1 - r * r) ** 2.2})`); } }));

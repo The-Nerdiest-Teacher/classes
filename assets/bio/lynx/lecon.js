@@ -75,7 +75,7 @@ const LECON = {
     ['mesurer la durée d’un cycle sur un graphique', 'measure the length of a cycle on a graph', 5],
     ['nommer les deux facteurs qui causent le cycle du lièvre', 'name the two factors that cause the hare cycle', 6]],
   comprendre: [
-    { id: 'lire', titre: ['Lire un graphique prédateur-proie', 'Reading a predator-prey graph'], html: [
+    { id: 'graphique', titre: ['Lire un graphique prédateur-proie', 'Reading a predator-prey graph'], html: [
       '<ul><li><b>Trouve la proie :</b> son sommet vient en premier, et elle est d’habitude la plus nombreuse.</li><li><b>Mesure le cycle :</b> lis l’année de deux sommets de la même courbe et fais la différence. Lièvres : 1903 et 1913, donc 10 ans.</li><li><b>Mesure le retard :</b> compare le sommet de la proie et le sommet suivant du prédateur. Lièvres en 1903, lynx en 1904 : un an.</li><li><b>Regarde les axes :</b> les deux populations n’ont pas toujours la même échelle.</li></ul>',
       '<ul><li><b>Find the prey:</b> its peak comes first, and it is usually the more numerous.</li><li><b>Measure the cycle:</b> read the year of two peaks of the same curve and subtract. Hares: 1903 and 1913, so 10 years.</li><li><b>Measure the delay:</b> compare a prey peak with the predator peak that follows. Hares in 1903, lynx in 1904: one year.</li><li><b>Look at the axes:</b> the two populations do not always share a scale.</li></ul>'] },
     { id: 'donnees', titre: ['Des fourrures, pas des animaux', 'Furs, not animals'], html: [

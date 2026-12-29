@@ -10,7 +10,7 @@ const alea = (n, s = 0) => { const x = Math.sin(n * 127.1 + s * 311.7 + 74.7) * 
 const ENCRE = '#1b1633', GRIS = '#5a6169', POLICE = 'Libre Franklin,Arial,sans-serif';
 
 /* the animals of the lesson, cut out of photographs: betes('lynx1', 'lievre2') */
-const betes = (...n) => charger(Object.fromEntries(n.map(x => [x, `outils/animaux/${x}.webp`])));
+const betes = (...n) => charger(Object.fromEntries(n.map(x => [x, `/bio/outils/animaux/${x}.webp`])));
 /* tells the checking program where the words are */
 const note = (s, x, y, w, h, px, al) => { if (al > .5) D.boites.push({ s: String(s), m: 1, x, y, w, h, px }); };
 

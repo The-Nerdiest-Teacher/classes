@@ -9,7 +9,7 @@ const NUMERO = id => typeof id === 'number' && id > 0;
 /* ---- the text and the times of the voice ---- */
 const MARQUE = /\{([a-zà-ÿ][\wà-ÿ]*)\}/gi, sansMarques = s => s.replace(MARQUE, ''), nu = s => sansMarques(s).replace(/\[\w:([^\]]*)\]/g, '$1');
 const VOIX_ = typeof VOIX === 'undefined' ? null : VOIX;
-if (!VOIX_) console.warn('no voix.js yet: the times are guessed from the length of the sentences');
+if (!VOIX_) { console.warn('no voix.js yet: the times are guessed from the length of the sentences'); $('#oVoix').checked = false; $('#oVoix').closest('label').hidden = true; }
 function preparer(l) {
   const k = l === 'en' ? 1 : 0, LEAD0 = 1.15, LEAD = .3, SC = {}; let T = 0;
   const TEXTE = LECON.scenes.map(s => {
@@ -77,7 +77,7 @@ for (const [nom, c, l] of LECON.blocs) {
 /* ---- clock and voice ---- */
 let finesse = 2, t = 0, joue = false, vitesse = 1, dernier = 0, ici = null, phrase = null, ouverte = false, commence = false, cible = null, muet = 0, vieux = -1, attente = 0;
 const PISTES = {}; let son;                                                              // one sound for each language, made when it is needed
-function prendreSon() { if (!PISTES[LG]) { const a = PISTES[LG] = new Audio; a.preload = 'auto'; if (VOIX_) a.src = MEDIA + VOIX_.sons[LG]; a.addEventListener('loadedmetadata', () => { if (a === son && cible != null) placer(t); }); } son = PISTES[LG]; }
+function prendreSon() { if (!PISTES[LG]) { const a = PISTES[LG] = new Audio; a.preload = 'auto'; if (VOIX_) a.src = new URL(VOIX_.sons[LG], MEDIA).href; a.addEventListener('loadedmetadata', () => { if (a === son && cible != null) placer(t); }); } son = PISTES[LG]; }
 const voix = () => $('#oVoix').checked && !!VOIX_;
 const placer = x => { cible = x; if (son.readyState >= 1) { try { son.currentTime = x; cible = null; } catch (e) { /* not ready: placed when it is */ } } };
 prendreSon();

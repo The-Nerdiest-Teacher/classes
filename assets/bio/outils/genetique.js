@@ -1,6 +1,6 @@
 /* Drawings shared by the lessons of the strand "Génétique moléculaire": mouse, bacteria, virus, chromosome, tubes, plasmid, gel. */
 const BRIN1 = '#2f50d8', BRIN2 = '#ee8420', ARN = '#8a3fd1', ACIER = '#8794ab';
-const forme_ = (...n) => Object.fromEntries(n.map(q => [q, `outils/formes/${q}.webp`]));       // charger(forme_('ecori', 'taq'))
+const forme_ = (...n) => Object.fromEntries(n.map(q => [q, `/bio/outils/formes/${q}.webp`]));       // charger(forme_('ecori', 'taq'))
 const passe = (u, k = 6) => cl(Math.min(u * k, (1 - u) * k));                                   // appears at u = 0, goes away at u = 1
 /* the point at the part u of a road of points */
 const surRoute = (P, u) => { const l = [0]; for (let i = 1; i < P.length; i++) l.push(l[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const f = cl(u) * l[l.length - 1]; let i = 1; while (i < P.length - 1 && l[i] < f) i++; return mix(P[i - 1], P[i], cl((f - l[i - 1]) / (l[i] - l[i - 1] || 1))); };

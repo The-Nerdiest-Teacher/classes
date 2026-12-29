@@ -6,7 +6,7 @@ const B = {
   C: { C: '#3a4152', O: '#e2332b', H: '#f3f4fa', N: '#3c5be0', S: '#dcbf16', P: '#f5a81c', Na: '#8a5cf0', K: '#149a86', Cl: '#5cb547', R: '#a06bf0' },
   R: { C: .42, O: .38, H: .27, N: .39, S: .46, P: .47, R: .5 },
   /* names the pictures that a lesson needs */
-  images: (...n) => charger(Object.fromEntries(n.map(k => [k, `outils/biochimie/${k}.webp`]))),
+  images: (...n) => charger(Object.fromEntries(n.map(k => [k, `/bio/outils/biochimie/${k}.webp`]))),
   /* the same drawings on another canvas (PLANCHES, activities): B.sur(d, () => { ... }) */
   sur(d, f) { const a = D; D = d; try { f(); } finally { D = a; } },
   img(n, x, y, s = 1, al = 1, rot = 0) {

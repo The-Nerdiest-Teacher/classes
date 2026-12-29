@@ -60,6 +60,26 @@
 [data-world=chimieD] {--day:#b8430f;--night:#f5a071}
 [data-world=chimieE] {--day:#0a6f7d;--night:#66cbd8}
 [data-world=chimieF] {--day:#7a5f00;--night:#e0c04a}
+[data-world=phyB]    {--day:#1b62b5;--night:#83baf4}
+[data-world=phyC]    {--day:#b8430f;--night:#f5a071}
+[data-world=phyD]    {--day:#6a3fb0;--night:#bfa2f2}
+[data-world=phyE]    {--day:#7a5f00;--night:#e0c04a}
+[data-world=phyF]    {--day:#a81f62;--night:#f08fbb}
+[data-world=ph3B]    {--day:#0a6f7d;--night:#66cbd8}
+[data-world=ph3C]    {--day:#2b4fb8;--night:#9db4f5}
+[data-world=ph3D]    {--day:#7438a6;--night:#c49bea}
+[data-world=ph3E]    {--day:#7a5f00;--night:#e0c04a}
+[data-world=ph3F]    {--day:#a8231b;--night:#f29187}
+[data-world=ch3B]    {--day:#6a3fb0;--night:#bfa2f2}
+[data-world=ch3C]    {--day:#b8430f;--night:#f5a071}
+[data-world=ch3D]    {--day:#2b4fb8;--night:#9db4f5}
+[data-world=ch3E]    {--day:#0a6f7d;--night:#66cbd8}
+[data-world=ch3F]    {--day:#35702c;--night:#8fc983}
+[data-world=bi3B]    {--day:#0a6f7d;--night:#66cbd8}
+[data-world=bi3C]    {--day:#7c4d28;--night:#d9a877}
+[data-world=bi3D]    {--day:#2b4fb8;--night:#9db4f5}
+[data-world=bi3E]    {--day:#b3264a;--night:#f2919f}
+[data-world=bi3F]    {--day:#35702c;--night:#8fc983}
 [data-world]{--spot:var(--day)}
 
 @media screen and (prefers-color-scheme:dark){
@@ -137,10 +157,12 @@ button:hover{border-color:currentColor}
 .bar nav [aria-current]{box-shadow:inset 0 -3px var(--ink)}
 .bar nav [aria-current]:hover{text-decoration:none}
 .bar .lang{color:var(--link)}
-.bar .quick,.tomarks{display:none}
+.bar .quick{gap:20px;margin:0 auto;font-weight:650}
+.bar .quick a{line-height:var(--bar)}
 .bar .marks[aria-current]{line-height:var(--bar);box-shadow:inset 0 -3px var(--ink)}
 .bar button{display:none}
 
+@media(max-width:1080px){.bar .quick{display:none}}
 @media(max-width:1100px){
   .bar #menu{min-width:0;overflow-x:auto;white-space:nowrap}                /* an old browser scrolls the links sideways */
   @supports selector(:popover-open){            /* the others fold them into a menu */
@@ -163,10 +185,20 @@ button:hover{border-color:currentColor}
 
 /* 4 front page: one column for each course --------------------------- */
 
-.courses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(28px,3.4vw,48px)}
-@media(max-width:1080px){.courses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.courses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(28px,3.4vw,48px);padding-bottom:8px}
+.course{order:var(--n)}
+@media(max-width:1080px){.courses{grid-template-columns:repeat(2,minmax(0,1fr))}.course{order:0}}
 @media(max-width:640px){.courses{grid-template-columns:minmax(0,1fr)}}
 .course{display:grid;grid-row:span 5;grid-template-rows:subgrid;align-content:start;padding-top:56px}
+/* the courses in one line each, above the columns of a narrow screen */
+.allcourses{display:none;padding-top:32px}
+@media(max-width:1080px){.allcourses{display:block}}
+.allcourses ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink);columns:2;column-gap:clamp(28px,3.4vw,48px)}
+.allcourses li{margin:0;break-inside:avoid;border-bottom:1px solid var(--line)}
+.allcourses a{display:grid;grid-template-columns:5.2em minmax(0,1fr);align-items:baseline;padding:11px 0;color:inherit;text-decoration:none}
+.allcourses b{font-weight:800}
+.allcourses span{color:var(--soft)}
+.allcourses a:hover b{text-decoration:underline}
 .course h2{margin:0;font-size:54px;font-weight:800;line-height:1;letter-spacing:-.03em}
 .course h2 a{color:inherit;text-decoration:none}
 .course p{margin:0}
@@ -431,12 +463,8 @@ pre.out{background:none}
   h2{font-size:24px;margin-top:44px}
   .top{padding-top:36px}
   .title{padding-top:28px}
-  .home .name{display:none}
-  .bar .quick{display:flex;gap:18px;margin-right:auto;font-weight:750}
-  .bar .marks{display:none}
-  @media(max-width:350px){.bar .wrap{gap:10px}.bar .quick{gap:9px}}
-  .tomarks{display:block;margin:0;padding-top:28px;font-weight:600}
-  .tomarks+.courses .course:first-child{padding-top:24px}
+  .allcourses{padding-top:24px}
+  .allcourses ul{columns:1}
   .course{padding-top:36px}
   .course+.course{padding-top:64px}
   .unit{padding-top:72px}
