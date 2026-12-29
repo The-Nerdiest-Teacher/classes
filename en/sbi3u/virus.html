@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viruses | SBI3U</title>
+<meta name="description" content="A virus does not eat, breathe or grow. Yet it gets itself copied by the thousands.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/bi3/virus/lecon.js" defer></script>
+<script src="../../assets/bi3/outils/commun.js" defer></script>
+<script src="../../assets/bi3/outils/vivant.js" defer></script>
+<script src="../../assets/bi3/virus/film.js" defer></script>
+<script src="../../assets/bi3/virus/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sbi3u" data-lesson="virus" data-media="../bi3/virus/" data-world="bi3B">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Diversity</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mitosis, bacteria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sbi3u/virus.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Biodiversité</l-fr><l-en>Diversity of living things</l-en></a></p>
+<h1><l-fr>Les virus</l-fr><l-en>Viruses</l-en></h1>
+<p class="intro"><l-fr>Un virus ne mange pas, ne respire pas et ne grandit pas. Pourtant, il se fait copier par milliers.</l-fr><l-en>A virus does not eat, breathe or grow. Yet it gets itself copied by the thousands.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Les virus" data-en="Animated lesson: Viruses">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Les virus</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Les virus"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#comparer"><l-fr>Virus, bactérie, cellule humaine</l-fr><l-en>Virus, bacterium, human cell</l-en></a></li><li><a href="#cycles"><l-fr>Les deux cycles, côte à côte</l-fr><l-en>The two cycles, side by side</l-en></a></li><li><a href="#vivant"><l-fr>Vivant ou non?</l-fr><l-en>Alive or not?</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>nommer les pièces d’un virus et dire à quoi elles servent</l-fr><l-en>name the parts of a virus and say what they are for</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>expliquer pourquoi un virus n’infecte que certaines cellules</l-fr><l-en>explain why a virus infects only certain cells</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>décrire le cycle lytique, étape par étape</l-fr><l-en>describe the lytic cycle, step by step</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>comparer le cycle lytique et le cycle lysogénique</l-fr><l-en>compare the lytic cycle and the lysogenic cycle</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>expliquer pourquoi un antibiotique n’agit pas contre un virus</l-fr><l-en>explain why an antibiotic does not work against a virus</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#a9dcd6">1</button></td><td><l-fr>Trois pièces, mais pas d’usine</l-fr><l-en>Three pieces, but no factory</l-en></td><td><l-fr>Du matériel génétique, ADN ou ARN, dans une capside de protéines. Parfois une enveloppe.</l-fr><l-en>Genetic material, DNA or RNA, in a capsid made of proteins. Sometimes an envelope.</l-en></td><td><l-fr>Sans ribosomes et sans énergie à lui, un virus a besoin d’une cellule.</l-fr><l-en>With no ribosomes and no energy of its own, a virus needs a cell.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#a9dcd6">2</button></td><td><l-fr>La bonne clé</l-fr><l-en>The right key</l-en></td><td><l-fr>Une protéine de surface du virus s’accroche à un récepteur de la cellule.</l-fr><l-en>A surface protein of the virus locks onto a receptor of the cell.</l-en></td><td><l-fr>Sans le bon récepteur, pas d’infection.</l-fr><l-en>Without the right receptor, no infection.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffd08a">3</button></td><td><l-fr>Le cycle lytique</l-fr><l-en>The lytic cycle</l-en></td><td><l-fr>Le virus entre, se fait copier, puis fait éclater la cellule.</l-fr><l-en>The virus goes in, gets copied, then bursts the cell.</l-en></td><td><l-fr>Un seul phage en donne plus de cent en une demi-heure.</l-fr><l-en>A single phage gives more than a hundred in half an hour.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffd08a">4</button></td><td><l-fr>Le cycle lysogénique</l-fr><l-en>The lysogenic cycle</l-en></td><td><l-fr>L’ADN du virus se cache dans le chromosome et se fait copier à chaque division.</l-fr><l-en>The DNA of the virus hides in the chromosome and gets copied at each division.</l-en></td><td><l-fr>Le virus se multiplie sans tuer la cellule, jusqu’au jour où il se réveille.</l-fr><l-en>The virus multiplies without killing the cell, until the day it wakes up.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#f7b3bd">5</button></td><td><l-fr>Des copies pleines de fautes</l-fr><l-en>Copies full of mistakes</l-en></td><td><l-fr>L’ARN de la grippe est copié avec des fautes, et ses protéines de surface changent.</l-fr><l-en>Flu RNA is copied with mistakes, and its surface proteins change.</l-en></td><td><l-fr>On peut attraper la grippe plusieurs fois.</l-fr><l-en>You can catch the flu several times.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#f7b3bd">6</button></td><td><l-fr>Antibiotique ou vaccin?</l-fr><l-en>Antibiotic or vaccine?</l-en></td><td><l-fr>L’antibiotique vise des pièces de bactérie. Le vaccin prépare des anticorps contre un virus.</l-fr><l-en>An antibiotic targets parts of bacteria. A vaccine prepares antibodies against a virus.</l-en></td><td><l-fr>Prendre un antibiotique contre un virus ne guérit rien et aide les bactéries résistantes.</l-fr><l-en>Taking an antibiotic for a virus cures nothing and helps resistant bacteria.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="comparer">
+  <h2><l-fr>Virus, bactérie, cellule humaine</l-fr><l-en>Virus, bacterium, human cell</l-en></h2>
+  <div class="fr"><div class="defile"><table class="compare"><thead><tr><td></td><th scope="col">Virus</th><th scope="col">Bactérie (procaryote)</th><th scope="col">Cellule humaine (eucaryote)</th></tr></thead><tbody>
+<tr><th scope="row">Taille habituelle</th><td>0,02 à 0,3 µm</td><td>1 à 5 µm</td><td>10 à 100 µm</td></tr>
+<tr><th scope="row">Matériel génétique</th><td>ADN ou ARN</td><td>ADN, un chromosome en boucle, sans noyau</td><td>ADN, 46 chromosomes dans un noyau</td></tr>
+<tr><th scope="row">Membrane</th><td>aucune, sauf une enveloppe prise à une cellule</td><td>oui, avec presque toujours une paroi</td><td>oui, sans paroi</td></tr>
+<tr><th scope="row">Ribosomes</th><td>non</td><td>oui, petits</td><td>oui, plus gros</td></tr>
+<tr><th scope="row">Mitochondries</th><td>non</td><td>non</td><td>oui</td></tr>
+<tr><th scope="row">Énergie</th><td>n’en produit pas</td><td>en produit</td><td>en produit</td></tr>
+<tr><th scope="row">Se multiplie</th><td>seulement dans une cellule</td><td>en se divisant en deux</td><td>par mitose</td></tr>
+<tr><th scope="row">Effet d’un antibiotique</th><td>aucun</td><td>arrête ou tue la bactérie, si elle n’est pas résistante</td><td>presque aucun, car il vise des pièces de bactérie</td></tr></tbody></table></div></div>
+  <div class="en"><div class="defile"><table class="compare"><thead><tr><td></td><th scope="col">Virus</th><th scope="col">Bacterium (prokaryote)</th><th scope="col">Human cell (eukaryote)</th></tr></thead><tbody>
+<tr><th scope="row">Usual size</th><td>0.02 to 0.3 µm</td><td>1 to 5 µm</td><td>10 to 100 µm</td></tr>
+<tr><th scope="row">Genetic material</th><td>DNA or RNA</td><td>DNA, one looped chromosome, no nucleus</td><td>DNA, 46 chromosomes in a nucleus</td></tr>
+<tr><th scope="row">Membrane</th><td>none, except an envelope taken from a cell</td><td>yes, almost always with a wall</td><td>yes, without a wall</td></tr>
+<tr><th scope="row">Ribosomes</th><td>no</td><td>yes, small</td><td>yes, larger</td></tr>
+<tr><th scope="row">Mitochondria</th><td>no</td><td>no</td><td>yes</td></tr>
+<tr><th scope="row">Energy</th><td>produces none</td><td>produces its own</td><td>produces its own</td></tr>
+<tr><th scope="row">Multiplies</th><td>only inside a cell</td><td>by dividing in two</td><td>by mitosis</td></tr>
+<tr><th scope="row">Effect of an antibiotic</th><td>none</td><td>stops or kills it, unless it is resistant</td><td>almost none, because it targets parts of bacteria</td></tr></tbody></table></div></div>
+</section>
+<section class="notes" id="cycles">
+  <h2><l-fr>Les deux cycles, côte à côte</l-fr><l-en>The two cycles, side by side</l-en></h2>
+  <div class="fr"><div class="defile"><table class="compare"><thead><tr><td></td><th scope="col">Cycle lytique</th><th scope="col">Cycle lysogénique</th></tr></thead><tbody>
+<tr><th scope="row">L’ADN du virus</th><td>reste à part et se fait copier tout de suite</td><td>s’insère dans le chromosome : c’est le prophage</td></tr>
+<tr><th scope="row">La cellule</th><td>éclate (lyse)</td><td>vit et se divise</td></tr>
+<tr><th scope="row">Les nouveaux virus</th><td>sortent en 30 minutes environ (phage T4)</td><td>aucun, tant que le prophage dort</td></tr>
+<tr><th scope="row">Ce qui le termine</th><td>la mort de la cellule</td><td>un stress, comme des rayons UV, qui lance le cycle lytique</td></tr>
+<tr><th scope="row">Exemple</th><td>phage T4</td><td>phage lambda</td></tr></tbody></table></div><p>Un même phage peut suivre les deux chemins. Le phage lambda entre dans une bactérie : si elle manque de nourriture ou si plusieurs phages entrent ensemble, il s’insère plus souvent dans le chromosome.</p></div>
+  <div class="en"><div class="defile"><table class="compare"><thead><tr><td></td><th scope="col">Lytic cycle</th><th scope="col">Lysogenic cycle</th></tr></thead><tbody>
+<tr><th scope="row">The DNA of the virus</th><td>stays apart and gets copied right away</td><td>inserts itself into the chromosome: this is the prophage</td></tr>
+<tr><th scope="row">The cell</th><td>bursts (lysis)</td><td>lives and divides</td></tr>
+<tr><th scope="row">The new viruses</th><td>come out in about 30 minutes (phage T4)</td><td>none, as long as the prophage sleeps</td></tr>
+<tr><th scope="row">What ends it</th><td>the death of the cell</td><td>a stress, such as UV rays, that starts the lytic cycle</td></tr>
+<tr><th scope="row">Example</th><td>phage T4</td><td>phage lambda</td></tr></tbody></table></div><p>The same phage can follow both paths. When phage lambda enters a bacterium that is short of food, or when several phages enter together, it inserts itself into the chromosome more often.</p></div>
+</section>
+<section class="notes" id="vivant">
+  <h2><l-fr>Vivant ou non?</l-fr><l-en>Alive or not?</l-en></h2>
+  <div class="fr"><p>Un virus a deux points en commun avec les êtres vivants : il contient de l’information génétique, et il évolue. Mais il n’est pas fait de cellules, il ne produit pas d’énergie, il ne grandit pas et il ne se multiplie pas sans une cellule.</p><p>C’est pourquoi l’arbre du vivant, avec ses trois domaines (bactéries, archées et eucaryotes), ne contient pas les virus. Des biologistes discutent encore de la question : tout dépend de la définition de la vie que l’on choisit.</p></div>
+  <div class="en"><p>A virus has two things in common with living things: it holds genetic information, and it evolves. But it is not made of cells, it produces no energy, it does not grow, and it does not multiply without a cell.</p><p>This is why the tree of life, with its three domains (bacteria, archaea and eukaryotes), does not include viruses. Biologists still debate the question: it all depends on the definition of life that is chosen.</p></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Des trous dans un tapis de bactéries</l-fr><l-en>1. Holes in a lawn of bacteria</l-en></a></li><li><a href="#ex2"><l-fr>2. Les pièces d’un phage</l-fr><l-en>2. The parts of a phage</l-en></a></li><li><a href="#ex3"><l-fr>3. Le cycle lytique dans l’ordre</l-fr><l-en>3. The lytic cycle in order</l-en></a></li><li><a href="#ex4"><l-fr>4. Virus, bactérie ou les deux?</l-fr><l-en>4. Virus, bacterium or both?</l-en></a></li><li><a href="#ex5"><l-fr>5. À chaque virus sa cible</l-fr><l-en>5. Each virus has its target</l-en></a></li><li><a href="#ex6"><l-fr>6. Des virus en chiffres</l-fr><l-en>6. Viruses in numbers</l-en></a></li><li><a href="#ex7"><l-fr>7. Explique</l-fr><l-en>7. Explain</l-en></a></li><li><a href="#ex8"><l-fr>8. Les mots de la leçon</l-fr><l-en>8. The words of the lesson</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Des trous dans un tapis de bactéries</l-fr><l-en>1. Holes in a lawn of bacteria</l-en></h2>
+  <p><l-fr>Une boîte de Petri est couverte de bactéries. Dépose des phages et regarde : chaque trou, appelé plage de lyse, commence par un seul phage. C’est ainsi que l’on compte des virus trop petits pour être vus.</l-fr><l-en>A Petri dish is covered with bacteria. Put some phages in and watch: each hole, called a plaque, starts with a single phage. This is how people count viruses that are too small to be seen.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Les pièces d’un phage</l-fr><l-en>2. The parts of a phage</l-en></h2>
+  <div class="nommer" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Le cycle lytique dans l’ordre</l-fr><l-en>3. The lytic cycle in order</l-en></h2>
+  <div class="ordre" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Virus, bactérie ou les deux?</l-fr><l-en>4. Virus, bacterium or both?</l-en></h2>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. À chaque virus sa cible</l-fr><l-en>5. Each virus has its target</l-en></h2>
+  <div class="associer" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Des virus en chiffres</l-fr><l-en>6. Viruses in numbers</l-en></h2>
+  <div class="calcul" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Explique</l-fr><l-en>7. Explain</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Les mots de la leçon</l-fr><l-en>8. The words of the lesson</l-en></h2>
+  <div class="cartes" data-exercice="7"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#herelle"><l-fr>Un Montréalais et ses mangeurs de bactéries</l-fr><l-en>A Montrealer and his bacteria eaters</l-en></a></li><li><a href="#ocean"><l-fr>Dix millions de virus par millilitre de mer</l-fr><l-en>Ten million viruses in a millilitre of sea</l-en></a></li><li><a href="#arnm"><l-fr>Des bulles de graisse de Vancouver</l-fr><l-en>Bubbles of fat from Vancouver</l-en></a></li></ul>
+
+<section class="notes" id="herelle">
+  <h2><l-fr>Un Montréalais et ses mangeurs de bactéries</l-fr><l-en>A Montrealer and his bacteria eaters</l-en></h2>
+  <div class="fr"><p>En 1917, à Paris, Félix d’Hérelle étudie des bactéries qui donnent la dysenterie à des soldats. Il remarque des trous clairs dans ses cultures : quelque chose d’invisible mange les bactéries. Il nomme cette chose <b>bactériophage</b>, « mangeur de bactéries ». Le Britannique Frederick Twort avait vu un effet semblable en 1915.</p><p>D’Hérelle, qui avait installé son premier laboratoire dans sa maison à Montréal, a eu une idée simple : soigner une infection avec des phages. La <b>phagothérapie</b> a été utilisée avant les antibiotiques, puis presque oubliée. Aujourd’hui, des bactéries résistent à beaucoup d’antibiotiques, et des équipes essaient de nouveau les phages : chacun vise une seule sorte de bactérie et laisse les autres en paix.</p><p>À Québec, l’Université Laval garde une grande collection de phages dans un centre qui porte son nom.</p></div>
+  <div class="en"><p>In 1917, in Paris, Félix d’Hérelle was studying bacteria that gave soldiers dysentery. He noticed clear holes in his cultures: something invisible was eating the bacteria. He named it <b>bacteriophage</b>, “bacteria eater”. Frederick Twort, in Britain, had seen a similar effect in 1915.</p><p>D’Hérelle, who had set up his first laboratory in his home in Montreal, had a simple idea: treating an infection with phages. <b>Phage therapy</b> was used before antibiotics, then almost forgotten. Today, some bacteria resist many antibiotics, and teams are trying phages again: each one targets a single kind of bacterium and leaves the others alone.</p><p>In Quebec City, Université Laval keeps a large collection of phages in a centre that bears his name.</p></div>
+</section>
+<section class="notes" id="ocean">
+  <h2><l-fr>Dix millions de virus par millilitre de mer</l-fr><l-en>Ten million viruses in a millilitre of sea</l-en></h2>
+  <div class="fr"><p>Un millilitre d’eau de mer prise près de la côte peut contenir dix millions de virus. Presque tous infectent des microbes, pas des poissons ni des baigneurs. Chaque jour, ils tuent environ 20 % des microbes de l’océan.</p><p>Quand un microbe éclate, ce qu’il contenait nourrit d’autres microbes. Les virus font ainsi circuler le carbone et l’azote dans toute la mer. Ils ne sont pas seulement des causes de maladie : ils font partie des écosystèmes.</p></div>
+  <div class="en"><p>A millilitre of sea water taken near the coast can hold ten million viruses. Almost all of them infect microbes, not fish or swimmers. Every day, they kill about 20% of the microbes in the ocean.</p><p>When a microbe bursts, what it contained feeds other microbes. In this way, viruses move carbon and nitrogen around the whole sea. They are not only causes of disease: they are part of ecosystems.</p></div>
+</section>
+<section class="notes" id="arnm">
+  <h2><l-fr>Des bulles de graisse de Vancouver</l-fr><l-en>Bubbles of fat from Vancouver</l-en></h2>
+  <div class="fr"><p>Les vaccins à ARN messager contre la COVID-19 ne contiennent pas de virus. Ils contiennent les instructions pour fabriquer une seule de ses protéines de surface. Tes cellules la fabriquent pendant quelques jours, et tes globules blancs apprennent à la reconnaître.</p><p>Mais l’ARN est fragile et ne traverse pas une membrane tout seul. À l’Université de la Colombie-Britannique, l’équipe de Pieter Cullis travaille depuis le début des années 1980 sur des <b>nanoparticules de lipides</b>, de minuscules bulles de graisse qui protègent l’ARN et le font entrer dans la cellule. Sans elles, ces vaccins ne fonctionneraient pas.</p></div>
+  <div class="en"><p>The messenger RNA vaccines against COVID-19 do not contain any virus. They contain the instructions for making just one of its surface proteins. Your cells make it for a few days, and your white blood cells learn to recognize it.</p><p>But RNA is fragile and does not cross a membrane on its own. At the University of British Columbia, Pieter Cullis and his team have worked since the early 1980s on <b>lipid nanoparticles</b>, tiny bubbles of fat that protect the RNA and bring it into the cell. Without them, these vaccines would not work.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Boundless)/09:_Viruses/9.07:_Viral_Diversity/9.7F:_Virulent_Bacteriophages_and_T4"><l-fr>LibreTexts Biology, Virulent Bacteriophages and T4 (durée du cycle, nombre de phages)</l-fr><l-en>LibreTexts Biology, Virulent Bacteriophages and T4 (length of the cycle, number of phages)</l-en></a></li><li><a href="https://www.canada.ca/fr/sante-publique/services/resistance-antimicrobiens/ressources-sensibilisation/microbes-et-antibiotiques.html"><l-fr>Gouvernement du Canada, Les microbes et les antibiotiques</l-fr><l-en>Government of Canada, Germs and antibiotics (in French)</l-en></a></li><li><a href="https://cdnmedhall.ca/laureates/felixdherelle"><l-fr>Temple de la renommée médicale canadienne, Félix d’Hérelle</l-fr><l-en>Canadian Medical Hall of Fame, Félix d’Hérelle</l-en></a></li><li><a href="https://phage.ulaval.ca/en/mission"><l-fr>Université Laval, Centre de référence pour virus bactériens Félix d’Hérelle</l-fr><l-en>Université Laval, Félix d’Hérelle Reference Center for Bacterial Viruses</l-en></a></li><li><a href="https://theconversation.com/marine-viruses-the-tiny-microbes-that-orchestrate-life-in-the-ocean-153311">The Conversation, Marine viruses</a></li><li><a href="https://openstax.org/books/microbiology/pages/6-2-the-viral-life-cycle"><l-fr>OpenStax Microbiology, The Viral Life Cycle (prophage, induction, latence)</l-fr><l-en>OpenStax Microbiology, The Viral Life Cycle (prophage, induction, latency)</l-en></a></li><li><a href="https://www.merckmanuals.com/fr-ca/professional/maladies-infectieuses/virus-herp%C3%A9tiques/infections-par-le-virus-herpes-simplex-hsv"><l-fr>Manuel Merck, Infections par le virus herpes simplex (le virus dort dans les ganglions nerveux)</l-fr><l-en>Merck Manual, Herpes simplex infections (the virus stays asleep in nerve ganglia; in French)</l-en></a></li><li><a href="https://www.canada.ca/en/public-health/services/diseases/flu-influenza/get-your-flu-shot.html"><l-fr>Gouvernement du Canada, vaccin contre la grippe (de nouvelles souches chaque année, en anglais)</l-fr><l-en>Government of Canada, flu shot (new strains every year)</l-en></a></li><li><a href="https://thecanadianencyclopedia.ca/en/article/canadian-lipid-nanoparticle-research-the-key-to-covid-19-mrna-vaccines"><l-fr>L’Encyclopédie canadienne, les nanoparticules de lipides (en anglais)</l-fr><l-en>The Canadian Encyclopedia, Canadian Lipid Nanoparticle Research</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI3U : B1.2, B2.4</l-fr><l-en>SBI3U curriculum (codes of the French document): B1.2, B2.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biology, Grade 11</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sbi3u/virus.html" data-title="Les virus | SBI3U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Biodiversité</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mitose, bactérie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sbi3u/virus.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biologie, 11<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
