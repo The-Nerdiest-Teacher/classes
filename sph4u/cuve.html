@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La cuve à ondes | SPH4U</title>
+<meta name="description" content="Que fait une onde qui passe par une ouverture, ou par deux? Dans une cuve à ondes, on le voit bien. Tu apprendras à mesurer une longueur d’onde avec une ligne d’eau calme, puis à prédire ce que la lumière devrait faire si elle est une onde.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="La cuve à ondes | SPH4U">
+<meta property="og:description" content="Que fait une onde qui passe par une ouverture, ou par deux? Dans une cuve à ondes, on le voit bien. Tu apprendras à mesurer une longueur d’onde avec une ligne d’eau calme, puis à prédire ce que la lumière devrait faire si elle est une onde.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyE.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/phy/cuve/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/phy/outils/physique.js" defer></script>
+<script src="../assets/phy/outils/lumiere.js" defer></script>
+<script src="../assets/phy/cuve/film.js" defer></script>
+<script src="../assets/phy/cuve/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph4u" data-lesson="cuve" data-media="../phy/cuve/" data-world="phyE">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Dynamique</a>
+<a href="index.html#E">Lumière</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph4u/cuve.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#E"><l-fr>Nature ondulatoire et quantique de la lumière</l-fr><l-en>The wave and quantum nature of light</l-en></a></p>
+<h1><l-fr>La cuve à ondes</l-fr><l-en>The ripple tank</l-en></h1>
+<p class="intro"><l-fr>Que fait une onde qui passe par une ouverture, ou par deux? Dans une cuve à ondes, on le voit bien. Tu apprendras à mesurer une longueur d’onde avec une ligne d’eau calme, puis à prédire ce que la lumière devrait faire si elle est une onde.</l-fr><l-en>What does a wave do when it goes through one opening, or through two? In a ripple tank, you can see it. You will learn to measure a wavelength with a line of calm water, then to predict what light should do if it is a wave.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : La cuve à ondes" data-en="Animated lesson: The ripple tank">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">La cuve à ondes</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="La cuve à ondes"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#relations"><l-fr>Ce qui change la figure</l-fr><l-en>What changes the pattern</l-en></a></li><li><a href="#probleme"><l-fr>Un problème résolu</l-fr><l-en>A worked problem</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>mesurer une longueur d’onde sur l’écran d’une cuve à ondes</l-fr><l-en>measure a wavelength on the screen of a ripple tank</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>expliquer la diffraction avec l’idée de Huygens</l-fr><l-en>explain diffraction with Huygens’ idea</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>prédire si une onde va beaucoup s’étaler, avec le rapport λ/w</l-fr><l-en>predict whether a wave will spread a lot, with the ratio λ/w</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>reconnaître les lignes nodales et dire pourquoi l’eau y est calme</l-fr><l-en>recognize nodal lines and say why the water is calm there</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>calculer une longueur d’onde avec |PS<sub>1</sub> − PS<sub>2</sub>| = (n − ½)λ</l-fr><l-en>calculate a wavelength with |PS<sub>1</sub> − PS<sub>2</sub>| = (n − ½)λ</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>prédire l’effet de d et de λ sur les lignes nodales</l-fr><l-en>predict the effect of d and λ on the nodal lines</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>prédire ce que la lumière devrait faire si elle est une onde</l-fr><l-en>predict what light should do if it is a wave</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Des lignes claires</l-fr><l-en>Bright lines</l-en></td><td><l-fr>Chaque crête donne une ligne claire sur l’écran.</l-fr><l-en>Each crest gives a bright line on the screen.</l-en></td><td><l-fr>L’écart entre deux lignes claires est λ.</l-fr><l-en>The gap between two bright lines is λ.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#c9efd9">2</button></td><td><l-fr>La diffraction</l-fr><l-en>Diffraction</l-en></td><td><l-fr>La diffraction : une onde s’étale après une ouverture ou un obstacle.</l-fr><l-en>Diffraction: a wave spreads out after an opening or an obstacle.</l-en></td><td><l-fr>Chaque point de l’ouverture agit comme une petite source.</l-fr><l-en>Each point of the opening acts like a small source.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#c9efd9">3</button></td><td><l-fr>Large ou étroite?</l-fr><l-en>Wide or narrow?</l-en></td><td><l-fr>Ouverture large par rapport à λ : l’onde passe presque tout droit.</l-fr><l-en>Opening wide compared with λ: the wave goes almost straight through.</l-en></td><td><l-fr>Ouverture de la taille de λ ou plus petite : l’onde s’étale beaucoup.</l-fr><l-en>Opening about the size of λ or smaller: the wave spreads a lot.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffd8d2">4</button></td><td><l-fr>Deux sources</l-fr><l-en>Two sources</l-en></td><td><l-fr>Ligne nodale : l’interférence y est toujours destructive, l’eau reste calme.</l-fr><l-en>Nodal line: the interference there is always destructive, the water stays calm.</l-en></td><td><l-fr>Au milieu, les deux trajets sont égaux : l’interférence est constructive.</l-fr><l-en>In the middle, both paths are equal: the interference is constructive.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffd8d2">5</button></td><td><l-fr>La règle des lignes nodales</l-fr><l-en>The rule for nodal lines</l-en></td><td><l-fr>Sur la ligne nodale numéro n, la différence de marche vaut (n − ½)λ.</l-fr><l-en>On nodal line number n, the path difference is (n − ½)λ.</l-en></td><td><l-fr>On compte n à partir du milieu : 1, 2, 3…</l-fr><l-en>Count n from the middle: 1, 2, 3…</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffd8d2">6</button></td><td><l-fr>Combien de lignes?</l-fr><l-en>How many lines?</l-en></td><td><l-fr>(n − ½)λ ne peut pas dépasser d.</l-fr><l-en>(n − ½)λ cannot be greater than d.</l-en></td><td><l-fr>Ondes plus courtes ou sources plus éloignées : plus de lignes, plus serrées.</l-fr><l-en>Shorter waves or sources farther apart: more lines, closer together.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ffeec0">7</button></td><td><l-fr>Prédire la lumière</l-fr><l-en>Predicting light</l-en></td><td><l-fr>Prédiction : derrière deux fentes, la lumière doit donner des zones claires et des zones noires.</l-fr><l-en>Prediction: behind two slits, light must give bright areas and dark areas.</l-en></td><td><l-fr>λ est minuscule : il faut des fentes minuscules et très proches.</l-fr><l-en>λ is tiny: the slits must be tiny and very close together.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="relations">
+  <h2><l-fr>Ce qui change la figure</l-fr><l-en>What changes the pattern</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>On change…</th><th>Une ouverture</th><th>Deux sources</th></tr></thead><tbody><tr><th>λ plus grande</th><td>l’onde s’étale plus</td><td>lignes moins nombreuses, plus écartées</td></tr><tr><th>w plus grande</th><td>l’onde s’étale moins</td><td></td></tr><tr><th>d plus grande</th><td></td><td>lignes plus nombreuses, plus serrées</td></tr></tbody></table></div><p>Dans une cuve, on choisit la fréquence f du vibreur. Comme v = fλ et que v change peu, une fréquence plus grande donne une longueur d’onde plus courte.</p></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>We change…</th><th>One opening</th><th>Two sources</th></tr></thead><tbody><tr><th>larger λ</th><td>the wave spreads more</td><td>fewer lines, farther apart</td></tr><tr><th>larger w</th><td>the wave spreads less</td><td></td></tr><tr><th>larger d</th><td></td><td>more lines, closer together</td></tr></tbody></table></div><p>In a tank, we choose the frequency f of the vibrator. Since v = fλ and v changes little, a higher frequency gives a shorter wavelength.</p></div>
+</section>
+<section class="notes" id="probleme">
+  <h2><l-fr>Un problème résolu</l-fr><l-en>A worked problem</l-en></h2>
+  <div class="fr"><p>Deux pointes vibrent ensemble à 10 Hz, à 7,0 cm l’une de l’autre. Un point P de la troisième ligne nodale est à 20,5 cm de S<sub>1</sub> et à 14,5 cm de S<sub>2</sub>. Trouve la longueur d’onde, la vitesse des ondes et le nombre total de lignes nodales.</p><ol><li>Différence de marche : |PS<sub>1</sub> − PS<sub>2</sub>| = 20,5 cm − 14,5 cm = 6,0 cm.</li><li>Troisième ligne : n = 3, donc (n − ½)λ = 2,5λ = 6,0 cm. Alors λ = 6,0 ÷ 2,5 = 2,4 cm.</li><li>Vitesse : v = fλ = 10 Hz × 2,4 cm = 24 cm/s.</li><li>Nombre de lignes : (n − ½) × 2,4 ≤ 7,0, donc n − ½ ≤ 2,9 et n ≤ 3,4. Il y a 3 lignes de chaque côté, donc 6 en tout.</li></ol></div>
+  <div class="en"><p>Two tips vibrate together at 10 Hz, 7.0 cm apart. A point P on the third nodal line is 20.5 cm from S<sub>1</sub> and 14.5 cm from S<sub>2</sub>. Find the wavelength, the speed of the waves and the total number of nodal lines.</p><ol><li>Path difference: |PS<sub>1</sub> − PS<sub>2</sub>| = 20.5 cm − 14.5 cm = 6.0 cm.</li><li>Third line: n = 3, so (n − ½)λ = 2.5λ = 6.0 cm. Then λ = 6.0 ÷ 2.5 = 2.4 cm.</li><li>Speed: v = fλ = 10 Hz × 2.4 cm = 24 cm/s.</li><li>Number of lines: (n − ½) × 2.4 ≤ 7.0, so n − ½ ≤ 2.9 and n ≤ 3.4. There are 3 lines on each side, so 6 in all.</li></ol></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Diviser par n au lieu de n − ½.</b> Sur la première ligne nodale, la différence est λ/2, pas λ.</li><li><b>Compter les lignes à partir d’un bord.</b> On part du milieu, qui n’est pas une ligne nodale.</li><li><b>Compter les lignes claires au lieu des espaces.</b> Six lignes claires séparent cinq longueurs d’onde.</li><li><b>Penser qu’une ouverture étroite donne un faisceau étroit.</b> C’est l’inverse : l’onde s’étale davantage.</li><li><b>Croire que l’énergie disparaît sur les lignes nodales.</b> Elle passe entre les lignes, là où les crêtes se renforcent.</li></ul></div>
+  <div class="en"><ul><li><b>Dividing by n instead of n − ½.</b> On the first nodal line, the difference is λ/2, not λ.</li><li><b>Counting the lines from one edge.</b> Start from the middle, which is not a nodal line.</li><li><b>Counting bright lines instead of gaps.</b> Six bright lines are separated by five wavelengths.</li><li><b>Thinking that a narrow opening gives a narrow beam.</b> It is the other way around: the wave spreads more.</li><li><b>Believing that energy disappears on the nodal lines.</b> It goes between the lines, where the crests reinforce each other.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Ouvre et ferme le mur</l-fr><l-en>1. Open and close the wall</l-en></a></li><li><a href="#ex2"><l-fr>2. Mesure une longueur d’onde</l-fr><l-en>2. Measure a wavelength</l-en></a></li><li><a href="#ex3"><l-fr>3. La figure de deux sources</l-fr><l-en>3. The pattern of two sources</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></a></li><li><a href="#ex6"><l-fr>6. Mesurer λ avec deux sources</l-fr><l-en>6. Measuring λ with two sources</l-en></a></li><li><a href="#ex7"><l-fr>7. Les mots de la leçon</l-fr><l-en>7. Words of the lesson</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Ouvre et ferme le mur</l-fr><l-en>1. Open and close the wall</l-en></h2>
+  <p><l-fr>Change la largeur de l’ouverture et la longueur d’onde. Réussis les deux défis.</l-fr><l-en>Change the width of the opening and the wavelength. Complete the two challenges.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Mesure une longueur d’onde</l-fr><l-en>2. Measure a wavelength</l-en></h2>
+  <p><l-fr>Les ondes de cette cuve ont une longueur d’onde inconnue. Place le point P sur une ligne nodale, au centre d’une bande calme. Lis les deux distances, compte les lignes à partir du milieu, puis calcule λ.</l-fr><l-en>The waves in this tank have an unknown wavelength. Place point P on a nodal line, at the centre of a calm band. Read the two distances, count the lines from the middle, then calculate λ.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. La figure de deux sources</l-fr><l-en>3. The pattern of two sources</l-en></h2>
+  <p><l-fr>Place chaque nom sur le bon numéro.</l-fr><l-en>Place each name on the right number.</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Mesurer λ avec deux sources</l-fr><l-en>6. Measuring λ with two sources</l-en></h2>
+  <p><l-fr>Mets les étapes dans l’ordre.</l-fr><l-en>Put the steps in order.</l-en></p>
+  <div class="ordre" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Les mots de la leçon</l-fr><l-en>7. Words of the lesson</l-en></h2>
+  <div class="cartes" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#port"><l-fr>Protéger un port</l-fr><l-en>Protecting a harbour</l-en></a></li><li><a href="#huygens"><l-fr>L’idée de Huygens</l-fr><l-en>Huygens’ idea</l-en></a></li></ul>
+
+<section class="notes" id="port">
+  <h2><l-fr>Protéger un port</l-fr><l-en>Protecting a harbour</l-en></h2>
+  <div class="fr"><p>L’entrée d’un port est une ouverture dans un mur. Les bateaux doivent entrer, mais pas les vagues. Or, une longue houle a une longueur d’onde de plusieurs dizaines de mètres, aussi grande que l’entrée du port : elle s’étale derrière la digue et fait bouger les bateaux amarrés, même loin de l’ouverture.</p><p>Pour choisir la forme d’une digue, on construit un modèle réduit. À Ottawa, le Conseil national de recherches du Canada possède un bassin de 63 m de long et de 14,2 m de large, où des machines font des vagues de 55 cm au plus. On y essaie des digues et des protections contre les inondations avant de les bâtir en vrai.</p><p>Ce travail réunit des ingénieures et ingénieurs côtiers, des techniciennes et techniciens de laboratoire et des spécialistes du calcul. Les villes du bord de l’eau en ont de plus en plus besoin, car le niveau de la mer monte.</p></div>
+  <div class="en"><p>The entrance to a harbour is an opening in a wall. Boats must get in, but waves must not. Yet a long swell has a wavelength of tens of metres, as wide as the harbour entrance: it spreads out behind the breakwater and rocks the moored boats, even far from the opening.</p><p>To choose the shape of a breakwater, engineers build a scale model. In Ottawa, the National Research Council of Canada has a basin 63 m long and 14.2 m wide, where machines make waves up to 55 cm high. Breakwaters and flood protections are tested there before they are built for real.</p><p>This work brings together coastal engineers, laboratory technicians and computing specialists. Towns by the water need them more and more, because sea level is rising.</p></div>
+</section>
+<section class="notes" id="huygens">
+  <h2><l-fr>L’idée de Huygens</l-fr><l-en>Huygens’ idea</l-en></h2>
+  <div class="fr"><p>Christiaan Huygens était un savant néerlandais. En 1678, il rédige un <i>Traité de la lumière</i>, en français, qui paraît à Leyde en 1690. Il y décrit la lumière comme une onde qui se propage de proche en proche. Son idée centrale tient en une phrase : chaque point atteint par l’onde devient lui-même la source d’une petite onde ronde.</p><p>Pour trouver où sera la crête un instant plus tard, on dessine tous ces petits ronds et on trace la ligne qui les touche tous. Avec cette seule règle, Huygens explique la réflexion et la réfraction.</p><p>Il ne parle pas encore d’interférence. C’est Augustin Fresnel qui, en 1818, additionne vraiment les petites ondes, avec leurs crêtes et leurs creux. La diffraction s’explique alors par le calcul. Les images de cette leçon sont calculées de cette façon.</p></div>
+  <div class="en"><p>Christiaan Huygens was a Dutch scientist. In 1678, he wrote a <i>Treatise on Light</i>, in French, which was published in Leiden in 1690. In it, he describes light as a wave that spreads from one point to the next. His central idea fits in one sentence: each point reached by the wave becomes the source of a small round wave of its own.</p><p>To find where the crest will be a moment later, draw all these small circles and trace the line that touches them all. With this single rule, Huygens explained reflection and refraction.</p><p>He did not yet speak of interference. It was Augustin Fresnel who, in 1818, really added up the small waves, with their crests and troughs. Diffraction could then be calculated. The pictures in this lesson are calculated in this way.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://nrc.canada.ca/en/research-development/nrc-facilities/coastal-wave-basin-research-facility">Conseil national de recherches du Canada : le bassin à vagues d’Ottawa (en anglais)</a></li><li><a href="https://en.wikipedia.org/wiki/Huygens%E2%80%93Fresnel_principle">Wikipédia : le principe de Huygens-Fresnel (en anglais)</a></li><li><a href="https://en.wikipedia.org/wiki/Treatise_on_Light">Wikipédia : le Traité de la lumière (en anglais)</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : E2.1, E2.4</l-fr><l-en>SPH4U curriculum (codes of the French document): E2.1, E2.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="ondes.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Quand deux ondes se rencontrent</l-fr><l-en>When two waves meet</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph4u/cuve.html" data-title="The ripple tank | SPH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Dynamics</a>
+<a data-to="index.html#E">Light</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph4u/cuve.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
