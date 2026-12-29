@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satellites | SPH4U</title>
+<meta name="description" content="Why doesn’t a satellite fall to the Earth? How fast does it go, and why do some of them always stay above the same place?">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<meta property="og:title" content="Satellites | SPH4U">
+<meta property="og:description" content="Why doesn’t a satellite fall to the Earth? How fast does it go, and why do some of them always stay above the same place?">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyB.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/phy/satellites/lecon.js" defer></script>
+<script src="../../assets/ph3/outils/decor.js" defer></script>
+<script src="../../assets/phy/outils/physique.js" defer></script>
+<script src="../../assets/phy/satellites/film.js" defer></script>
+<script src="../../assets/phy/satellites/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sph4u" data-lesson="satellites" data-media="../phy/satellites/" data-world="phyB">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Dynamics</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sph4u/satellites.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Dynamique</l-fr><l-en>Dynamics</l-en></a></p>
+<h1><l-fr>Les satellites</l-fr><l-en>Satellites</l-en></h1>
+<p class="intro"><l-fr>Pourquoi un satellite ne tombe-t-il pas sur la Terre? À quelle vitesse va-t-il, et pourquoi certains restent-ils toujours au-dessus du même endroit?</l-fr><l-en>Why doesn’t a satellite fall to the Earth? How fast does it go, and why do some of them always stay above the same place?</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Les satellites" data-en="Animated lesson: Satellites">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Les satellites</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Les satellites"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#formules"><l-fr>Les formules et leurs lettres</l-fr><l-en>The formulas and their letters</l-en></a></li><li><a href="#probleme"><l-fr>Un problème résolu</l-fr><l-en>A worked problem</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer pourquoi un satellite tombe sans toucher le sol</l-fr><l-en>explain why a satellite falls without reaching the ground</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>nommer la force qui fait tourner un satellite et la dessiner</l-fr><l-en>name the force that makes a satellite turn, and draw it</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>trouver la formule de la vitesse à partir de la loi de Newton</l-fr><l-en>find the formula for the speed from Newton’s law</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>calculer la vitesse à partir de l’altitude</l-fr><l-en>calculate the speed from the altitude</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>calculer la période et la comparer d’une orbite à l’autre</l-fr><l-en>calculate the period and compare it from one orbit to another</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>décrire l’orbite géostationnaire et ses usages</l-fr><l-en>describe the geostationary orbit and its uses</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>expliquer l’apesanteur à bord d’un satellite</l-fr><l-en>explain weightlessness on board a satellite</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ddd2fb">1</button></td><td><l-fr>Le canon de Newton</l-fr><l-en>Newton’s cannon</l-en></td><td><l-fr>Le boulet tombe, mais la Terre se courbe sous lui.</l-fr><l-en>The ball falls, but the Earth curves away below it.</l-en></td><td><l-fr>Un satellite est un objet qui tombe sans jamais toucher le sol.</l-fr><l-en>A satellite is an object that falls without ever reaching the ground.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ddd2fb">2</button></td><td><l-fr>Une seule force</l-fr><l-en>Only one force</l-en></td><td><l-fr>La gravité tire le satellite vers le centre de la Terre.</l-fr><l-en>Gravity pulls the satellite towards the centre of the Earth.</l-en></td><td><l-fr>Elle courbe le chemin sans changer la grandeur de la vitesse.</l-fr><l-en>It bends the path without changing the speed.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>La vitesse d’un satellite</l-fr><l-en>The speed of a satellite</l-en></td><td><l-fr>On égale la gravité et la force centripète.</l-fr><l-en>We set gravity equal to the centripetal force.</l-en></td><td><l-fr>La vitesse dépend de la planète et du rayon de l’orbite, pas du satellite.</l-fr><l-en>The speed depends on the planet and on the radius of the orbit, not on the satellite.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>Calculer la vitesse</l-fr><l-en>Calculating the speed</l-en></td><td><l-fr>Rayon de l’orbite = rayon de la Terre + altitude.</l-fr><l-en>Radius of the orbit = radius of the Earth + altitude.</l-en></td><td><l-fr>À 400 km d’altitude, un satellite va à 7,7 km/s.</l-fr><l-en>At an altitude of 400 km, a satellite moves at 7.7 km/s.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffd9b8">5</button></td><td><l-fr>La période</l-fr><l-en>The period</l-en></td><td><l-fr>Période = longueur du tour ÷ vitesse.</l-fr><l-en>Period = length of the lap ÷ speed.</l-en></td><td><l-fr>Un satellite haut a une grande période : il va loin et lentement.</l-fr><l-en>A high satellite has a long period: it goes far, and slowly.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffd9b8">6</button></td><td><l-fr>L’orbite géostationnaire</l-fr><l-en>The geostationary orbit</l-en></td><td><l-fr>Le satellite et la Terre tournent en 23 h 56 min.</l-fr><l-en>The satellite and the Earth both turn in 23 h 56 min.</l-en></td><td><l-fr>Une antenne fixe suffit pour rester en contact.</l-fr><l-en>A fixed antenna is enough to stay in contact.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Pourquoi les astronautes flottent</l-fr><l-en>Why astronauts float</l-en></td><td><l-fr>La Station et l’équipage tombent avec la même accélération.</l-fr><l-en>The Station and the crew fall with the same acceleration.</l-en></td><td><l-fr>Le plancher n’appuie plus : on flotte, malgré la gravité.</l-fr><l-en>The floor no longer pushes: you float, in spite of gravity.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="formules">
+  <h2><l-fr>Les formules et leurs lettres</l-fr><l-en>The formulas and their letters</l-en></h2>
+  <div class="fr"><p>Tout part d’une seule idée : la gravité est la force centripète.</p><p>GMm/r<sup>2</sup> = mv<sup>2</sup>/r, donc GM/r = v<sup>2</sup>, donc <b>v = √(GM/r)</b>.</p><p>En un tour, le satellite parcourt 2πr pendant une période T. Alors v = 2πr/T, donc <b>T = 2πr/v</b>. En remplaçant v, on obtient <b>r<sup>3</sup>/T<sup>2</sup> = GM/4π<sup>2</sup></b>. Le côté droit contient seulement la masse de la planète : c’est pourquoi le rapport est le même pour tous ses satellites.</p><div class="defile"><table><thead><tr><th>Lettre</th><th>Ce qu’elle mesure</th><th>Unité</th></tr></thead><tbody><tr><th>G</th><td>constante de gravitation, 6,67 × 10<sup>−11</sup></td><td>N·m<sup>2</sup>/kg<sup>2</sup></td></tr><tr><th>M</th><td>masse de l’astre au centre (Terre : 5,97 × 10<sup>24</sup>)</td><td>kg</td></tr><tr><th>m</th><td>masse du satellite (elle disparaît)</td><td>kg</td></tr><tr><th>r</th><td>distance entre le centre de l’astre et le satellite</td><td>m</td></tr><tr><th>v</th><td>vitesse sur l’orbite</td><td>m/s</td></tr><tr><th>T</th><td>période, la durée d’un tour</td><td>s</td></tr></tbody></table></div></div>
+  <div class="en"><p>Everything comes from one idea: gravity is the centripetal force.</p><p>GMm/r<sup>2</sup> = mv<sup>2</sup>/r, so GM/r = v<sup>2</sup>, so <b>v = √(GM/r)</b>.</p><p>In one lap, the satellite covers 2πr during one period T. Then v = 2πr/T, so <b>T = 2πr/v</b>. Replacing v gives <b>r<sup>3</sup>/T<sup>2</sup> = GM/4π<sup>2</sup></b>. The right side contains only the mass of the planet: this is why the ratio is the same for all of its satellites.</p><div class="defile"><table><thead><tr><th>Letter</th><th>What it measures</th><th>Unit</th></tr></thead><tbody><tr><th>G</th><td>gravitational constant, 6.67 × 10<sup>−11</sup></td><td>N·m<sup>2</sup>/kg<sup>2</sup></td></tr><tr><th>M</th><td>mass of the body at the centre (Earth: 5.97 × 10<sup>24</sup>)</td><td>kg</td></tr><tr><th>m</th><td>mass of the satellite (it cancels)</td><td>kg</td></tr><tr><th>r</th><td>distance between the centre of the body and the satellite</td><td>m</td></tr><tr><th>v</th><td>speed on the orbit</td><td>m/s</td></tr><tr><th>T</th><td>period, the time for one lap</td><td>s</td></tr></tbody></table></div></div>
+</section>
+<section class="notes" id="probleme">
+  <h2><l-fr>Un problème résolu</l-fr><l-en>A worked problem</l-en></h2>
+  <div class="fr"><p>Les satellites de la Constellation RADARSAT, qui surveillent le Canada, tournent à environ 600 km d’altitude. Trouve leur vitesse et leur période.</p><ol><li>Rayon de l’orbite : r = 6 380 km + 600 km = 6 980 km = 6,98 × 10<sup>6</sup> m.</li><li>Vitesse : v = √(GM/r) = √(6,67 × 10<sup>−11</sup> × 5,97 × 10<sup>24</sup> ÷ 6,98 × 10<sup>6</sup>) = 7,55 × 10<sup>3</sup> m/s.</li><li>Période : T = 2πr/v = 2π × 6,98 × 10<sup>6</sup> ÷ 7,55 × 10<sup>3</sup> = 5,81 × 10<sup>3</sup> s, soit 97 minutes.</li><li>Vérification : l’Agence spatiale canadienne donne 96,4 minutes. L’écart est de moins de 1 %, car l’altitude varie un peu, de 586 à 615 km.</li></ol></div>
+  <div class="en"><p>The satellites of the RADARSAT Constellation, which watch over Canada, orbit at an altitude of about 600 km. Find their speed and their period.</p><ol><li>Radius of the orbit: r = 6,380 km + 600 km = 6,980 km = 6.98 × 10<sup>6</sup> m.</li><li>Speed: v = √(GM/r) = √(6.67 × 10<sup>−11</sup> × 5.97 × 10<sup>24</sup> ÷ 6.98 × 10<sup>6</sup>) = 7.55 × 10<sup>3</sup> m/s.</li><li>Period: T = 2πr/v = 2π × 6.98 × 10<sup>6</sup> ÷ 7.55 × 10<sup>3</sup> = 5.81 × 10<sup>3</sup> s, or 97 minutes.</li><li>Check: the Canadian Space Agency gives 96.4 minutes. The difference is less than 1%, because the altitude varies a little, from 586 to 615 km.</li></ol></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Mettre l’altitude à la place de r.</b> r part toujours du centre : ajoute le rayon de la Terre.</li><li><b>Oublier de passer en mètres.</b> Avec G, tout est en mètres, en kilogrammes et en secondes.</li><li><b>Dessiner une « force centripète » de plus.</b> C’est la gravité qui joue ce rôle. Il y a une seule flèche.</li><li><b>Croire qu’un satellite haut va plus vite.</b> Il va plus lentement : r est au dénominateur.</li><li><b>Dire qu’il n’y a pas de gravité dans l’espace.</b> C’est elle qui garde le satellite en orbite. On flotte parce que tout tombe ensemble.</li></ul></div>
+  <div class="en"><ul><li><b>Using the altitude instead of r.</b> r always starts at the centre: add the radius of the Earth.</li><li><b>Forgetting to change to metres.</b> With G, everything is in metres, kilograms and seconds.</li><li><b>Drawing an extra “centripetal force”.</b> Gravity plays that role. There is only one arrow.</li><li><b>Thinking that a high satellite moves faster.</b> It moves more slowly: r is in the denominator.</li><li><b>Saying there is no gravity in space.</b> Gravity is what keeps the satellite in orbit. People float because everything falls together.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Le canon de Newton</l-fr><l-en>1. Newton’s cannon</l-en></a></li><li><a href="#ex2"><l-fr>2. Au-dessus de l’antenne</l-fr><l-en>2. Above the antenna</l-en></a></li><li><a href="#ex3"><l-fr>3. Le schéma d’un satellite</l-fr><l-en>3. Diagram of a satellite</l-en></a></li><li><a href="#ex4"><l-fr>4. Qu’est-ce qui change la vitesse?</l-fr><l-en>4. What changes the speed?</l-en></a></li><li><a href="#ex5"><l-fr>5. Calcule</l-fr><l-en>5. Calculate</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></a></li><li><a href="#ex8"><l-fr>8. Les mots de la leçon</l-fr><l-en>8. Words of the lesson</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Le canon de Newton</l-fr><l-en>1. Newton’s cannon</l-en></h2>
+  <p><l-fr>Règle la hauteur de la montagne et la vitesse du boulet, puis tire. Réussis les trois défis.</l-fr><l-en>Set the height of the mountain and the speed of the ball, then fire. Complete the three challenges.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Au-dessus de l’antenne</l-fr><l-en>2. Above the antenna</l-en></h2>
+  <p><l-fr>Le satellite part au-dessus d’une antenne placée sur l’équateur. Trouve l’altitude qui le garde au-dessus d’elle toute la journée.</l-fr><l-en>The satellite starts above an antenna on the equator. Find the altitude that keeps it above the antenna all day long.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Le schéma d’un satellite</l-fr><l-en>3. Diagram of a satellite</l-en></h2>
+  <p><l-fr>Place chaque nom sur le bon numéro.</l-fr><l-en>Place each name on the right number.</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Qu’est-ce qui change la vitesse?</l-fr><l-en>4. What changes the speed?</l-en></h2>
+  <p><l-fr>Un satellite est sur une orbite circulaire. Quelle modification l’obligerait à aller à une autre vitesse?</l-fr><l-en>A satellite is on a circular orbit. Which change would force it to move at a different speed?</l-en></p>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Calcule</l-fr><l-en>5. Calculate</l-en></h2>
+  <p><l-fr>G = 6,67 × 10<sup>−11</sup> N·m<sup>2</sup>/kg<sup>2</sup>, masse de la Terre 5,97 × 10<sup>24</sup> kg, rayon de la Terre 6,38 × 10<sup>6</sup> m.</l-fr><l-en>G = 6.67 × 10<sup>−11</sup> N·m<sup>2</sup>/kg<sup>2</sup>, mass of the Earth 5.97 × 10<sup>24</sup> kg, radius of the Earth 6.38 × 10<sup>6</sup> m.</l-en></p>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Les mots de la leçon</l-fr><l-en>8. Words of the lesson</l-en></h2>
+  <div class="cartes" data-exercice="7"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#canada"><l-fr>Le Canada vu de là-haut</l-fr><l-en>Canada seen from above</l-en></a></li><li><a href="#encombrement"><l-fr>Des orbites encombrées</l-fr><l-en>Crowded orbits</l-en></a></li><li><a href="#gps"><l-fr>La position de ton téléphone</l-fr><l-en>Where your phone is</l-en></a></li></ul>
+
+<section class="notes" id="canada">
+  <h2><l-fr>Le Canada vu de là-haut</l-fr><l-en>Canada seen from above</l-en></h2>
+  <div class="fr"><p>Le 29 septembre 1962, le satellite Alouette I est lancé pour étudier la haute atmosphère. Le Canada devient le premier pays, après l’Union soviétique et les États-Unis, à concevoir et à construire son propre satellite. Prévu pour un an, Alouette I a fonctionné dix ans.</p><p>Aujourd’hui, les trois satellites de la Constellation RADARSAT, lancés le 12 juin 2019, photographient le pays avec des ondes radar, même la nuit et à travers les nuages. Leurs images servent à repérer les glaces pour les bateaux, à suivre les inondations et à surveiller le pergélisol, le sol gelé du Nord.</p><p>Des ingénieures et ingénieurs calculent ces orbites, des opératrices et opérateurs pilotent les satellites depuis le sol, et des spécialistes de la télédétection lisent les images. Ces métiers demandent en général un baccalauréat en génie, en physique, en informatique ou en géographie.</p></div>
+  <div class="en"><p>On September 29, 1962, the satellite Alouette I was launched to study the upper atmosphere. Canada became the first country, after the Soviet Union and the United States, to design and build its own satellite. Planned to last one year, Alouette I worked for ten.</p><p>Today, the three satellites of the RADARSAT Constellation, launched on June 12, 2019, take pictures of the country with radar waves, even at night and through clouds. Their images are used to find ice for ships, to follow floods and to monitor permafrost, the frozen ground of the North.</p><p>Engineers calculate these orbits, operators fly the satellites from the ground, and remote sensing specialists read the images. These jobs usually require a bachelor’s degree in engineering, physics, computer science or geography.</p></div>
+</section>
+<section class="notes" id="encombrement">
+  <h2><l-fr>Des orbites encombrées</l-fr><l-en>Crowded orbits</l-en></h2>
+  <div class="fr"><p>En novembre 2026, l’Agence spatiale européenne comptait environ 15 700 satellites en service et suivait plus de 47 000 objets autour de la Terre. Elle estime qu’il y a aussi 1,5 million de débris de 1 à 10 cm, trop petits pour être suivis un par un.</p><p>Un boulon perdu va à la même vitesse que le satellite qui l’a perdu. Mais s’il croise un autre satellite sur une orbite inclinée autrement, les deux se rencontrent à environ 10 km/s en moyenne. À cette vitesse, un objet de 1 cm met un satellite hors service, et un objet de 10 cm le brise en morceaux, ce qui crée d’autres débris.</p><p>Près de la Terre, il reste un peu d’air. Il freine les débris, qui descendent et brûlent dans l’atmosphère : cela prend quelques années à moins de 600 km d’altitude, mais 1 000 ans ou plus au-dessus de 1 000 km. Des agences demandent donc de faire redescendre un satellite dans les cinq ans qui suivent la fin de sa mission.</p><p>À discuter : ces satellites apportent Internet dans des endroits isolés, mais ils laissent des traînées sur les photos des astronomes. Qui devrait décider du nombre de satellites permis?</p></div>
+  <div class="en"><p>In November 2026, the European Space Agency counted about 15,700 working satellites and was tracking more than 47,000 objects around the Earth. It estimates that there are also 1.5 million pieces of debris from 1 to 10 cm, too small to be followed one by one.</p><p>A lost bolt moves at the same speed as the satellite that lost it. But if it meets another satellite on an orbit tilted differently, they meet at about 10 km/s on average. At that speed, a 1 cm object puts a satellite out of service, and a 10 cm object breaks it into pieces, which creates more debris.</p><p>Near the Earth, there is still a little air. It slows the debris, which comes down and burns up in the atmosphere: this takes a few years below 600 km, but 1,000 years or more above 1,000 km. Agencies therefore ask for a satellite to be brought down within five years of the end of its mission.</p><p>To discuss: these satellites bring the Internet to remote places, but they leave streaks on astronomers’ pictures. Who should decide how many satellites are allowed?</p></div>
+</section>
+<section class="notes" id="gps">
+  <h2><l-fr>La position de ton téléphone</l-fr><l-en>Where your phone is</l-en></h2>
+  <div class="fr"><p>Les satellites GPS tournent à 20 200 km d’altitude et font deux tours par jour. Chacun envoie sans arrêt l’heure et sa position. Ton téléphone compare les heures reçues d’au moins quatre satellites, en déduit la distance de chacun, puis calcule où tu es.</p><p>Il faut donc savoir très exactement où est chaque satellite. C’est la loi de la gravitation de Newton, avec de petites corrections, qui permet de le prévoir.</p></div>
+  <div class="en"><p>GPS satellites orbit at an altitude of 20,200 km and complete two laps a day. Each one constantly sends out the time and its position. Your phone compares the times received from at least four satellites, works out the distance to each one, then calculates where you are.</p><p>So we need to know very precisely where each satellite is. Newton’s law of gravitation, with small corrections, makes it possible to predict this.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.asc-csa.gc.ca/eng/iss/information-kit/faq.asp">Agence spatiale canadienne : la Station en chiffres (en anglais)</a></li><li><a href="https://www.asc-csa.gc.ca/eng/satellites/radarsat/technical-features/radarsat-comparison.asp">Agence spatiale canadienne : comparaison des satellites RADARSAT (en anglais)</a></li><li><a href="https://www.canada.ca/fr/agence-spatiale/nouvelles/2019/06/lancement-reussi-de-la-constellation-de-satellites-canadiens-radarsat-de-nouvelle-generation.html">Gouvernement du Canada : lancement de la Constellation RADARSAT</a></li><li><a href="https://www.asc-csa.gc.ca/eng/satellites/alouette.asp">Agence spatiale canadienne : Alouette I (en anglais)</a></li><li><a href="https://esa.int/ESA_Multimedia/Images/2020/03/Geostationary_orbit">Agence spatiale européenne : l’orbite géostationnaire (en anglais)</a></li><li><a href="https://sdup.esoc.esa.int/discosweb/statistics/">Agence spatiale européenne : statistiques sur les débris (en anglais)</a></li><li><a href="https://www.nasa.gov/odpo/faqs/">NASA : questions fréquentes sur les débris (en anglais)</a></li><li><a href="https://www.esa.int/Space_Safety/Space_Debris/FAQ_Frequently_asked_questions">Agence spatiale européenne : questions fréquentes sur les débris (en anglais)</a></li><li><a href="https://gps.gov/systems/gps/space">GPS.gov : les satellites GPS (en anglais)</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : B1.3, B1.8, B2.5, B3.2</l-fr><l-en>SPH4U curriculum (codes of the French document): B1.3, B1.8, B2.5, B3.2</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sph4u/satellites.html" data-title="Les satellites | SPH4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Dynamique</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sph4u/satellites.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

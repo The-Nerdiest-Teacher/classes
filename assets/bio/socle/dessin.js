@@ -27,11 +27,11 @@ const lisible = c => { if (c.length === 4) c = '#' + [...c.slice(1)].map(q => q 
 
 /* ---- text: CO₂, H⁺, 5′. In film.js _('français', 'English') gives the words of the right language ---- */
 /* no line break inside "10 H⁺", thin or fixed spaces in French */
-const colle = s => String(s).replace(/(\d) (?=ATP|NADH|FADH|H⁺|%|°|[mk]?mol|k?J\b|kPa\b|[cmµnkp]?[gLmsVAK]\b)/g, '$1\u00a0');
+const colle = s => String(s).replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0').replace(/ × (?=10[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻])/g, '\u00a0×\u00a0').replace(/([\d⁰¹²³⁴⁵⁶⁷⁸⁹]) (?=ATP|NADH|FADH|H⁺|%|°|[mk]?mol|(?:[kMGT]?(?:J|N|W|Hz|eV|C|T)|kPa|min|h|u|rad|[cmµnkp]?[gLmsVAKNCT])(?![\wà-ÿ])|[kM]?Ω)/g, '$1\u00a0');
 const typo = s => colle(String(s).replace(/'/g, '’').replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»').replace(/ ([?!;:])/g, (m, c) => (c === ':' ? '\u00a0' : '') + c));
 const HAUTS = '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻', BAS = '₀₁₂₃₄₅₆₇₈₉₊₋', PLAT = '0123456789+−';
-/* K~a~ = a small a below, 10^−14^ = a small −14 above: for the letters and signs that have no small Unicode character */
-const signe = s => String(s).replace(/~([^~<>\s]{1,14})~/g, '<sub>$1</sub>').replace(/\^([^^<>\s]{1,14})\^/g, '<sup>$1</sup>').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+/g, m => `<sup>${[...m].map(c => PLAT[HAUTS.indexOf(c)]).join('')}</sup>`).replace(/[₀-₉₊₋]+/g, m => `<sub>${[...m].map(c => PLAT[BAS.indexOf(c)]).join('')}</sub>`);
+/* K~a~ = a small a below, 10^−14^ = a small −14 above: for the letters and signs that have no small Unicode character. F⃗ (a letter, then the Unicode character 20D7) = a letter with the arrow of a vector */
+const signe = s => String(s).replace(/(\p{L})\u20D7/gu, '<span class="vec">$1</span>').replace(/~([^~<>\s]{1,14})~/g, '<sub>$1</sub>').replace(/\^([^^<>\s]{1,14})\^/g, '<sup>$1</sup>').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+/g, m => `<sup>${[...m].map(c => PLAT[HAUTS.indexOf(c)]).join('')}</sup>`).replace(/[₀-₉₊₋]+/g, m => `<sub>${[...m].map(c => PLAT[BAS.indexOf(c)]).join('')}</sub>`);
 const FONT = 'Libre Franklin,Arial,sans-serif';
 
 /* ---- pictures ---- */
@@ -195,13 +195,14 @@ const OUTILS = {
   cadreDe(x, y, w, h, al = 1, c = GOLD) { if (al < .02) return; const g = this.g; g.globalAlpha = al; for (const [k, q] of [['#fff', .17], [c, .095]]) { g.strokeStyle = k; g.lineWidth = q * this.u; this.rr(this.X(x - w / 2), this.Y(y + h / 2), w * this.u, h * this.u, .24 * this.u); g.stroke(); } g.globalAlpha = 1; },   // a frame around something
 
   /* text with small raised and lowered parts (CO₂, H⁺) and {2} = on gold. The size is in pixels */
-  parts(s) { return (LG === 'en' ? colle(s) : typo(s)).split(/([⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+|[₀-₉₊₋]+|\{.\}|~[^~\s]{1,14}~|\^[^^\s]{1,14}\^)/).filter(Boolean).map(q => q.length > 2 && (q[0] === '~' || q[0] === '^') ? [q.slice(1, -1), q[0] === '^' ? -1 : 1] : q[0] === '{' && q.length === 3 ? [q[1], 2] : HAUTS.includes(q[0]) ? [[...q].map(c => PLAT[HAUTS.indexOf(c)]).join(''), -1] : BAS.includes(q[0]) ? [[...q].map(c => PLAT[BAS.indexOf(c)]).join(''), 1] : [q, 0]); },
+  parts(s) { return (LG === 'en' ? colle(s) : typo(s)).split(/(\p{L}\u20D7|[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+|[₀-₉₊₋]+|\{.\}|~[^~\s]{1,14}~|\^[^^\s]{1,14}\^)/u).filter(Boolean).map(q => q[1] === '\u20D7' ? [q[0], 0, 1] : q.length > 2 && (q[0] === '~' || q[0] === '^') ? [q.slice(1, -1), q[0] === '^' ? -1 : 1] : q[0] === '{' && q.length === 3 ? [q[1], 2] : HAUTS.includes(q[0]) ? [[...q].map(c => PLAT[HAUTS.indexOf(c)]).join(''), -1] : BAS.includes(q[0]) ? [[...q].map(c => PLAT[BAS.indexOf(c)]).join(''), 1] : [q, 0]); },
   width(s, px, w = 600) { const g = this.g; let t = 0; for (const [q, k] of this.parts(s)) { g.font = `${w} ${k && k < 2 ? px * .68 : px}px ${FONT}`; t += g.measureText(q).width + (k === 2 ? px * .5 : k ? px * .02 : 0); } return t; },
   text(s, x, y, px, w = 600, al = 'left') {
     const g = this.g; g.textBaseline = 'middle'; g.textAlign = 'left'; const W = al === 'left' ? 0 : this.width(s, px, w); x -= al === 'center' ? W / 2 : al === 'right' ? W : 0;
-    for (const [q, k] of this.parts(s)) { g.font = `${w} ${k && k < 2 ? px * .68 : px}px ${FONT}`; const m = g.measureText(q).width; if (k === 2) { const c = g.fillStyle; g.fillStyle = GOLD; this.rr(x + px * .05, y - px * .62, m + px * .40, px * 1.24, px * .34); g.fill(); g.fillStyle = c; g.fillText(q, x + px * .25, y + px * .04); x += m + px * .5; } else { g.fillText(q, x, y + (k < 0 ? -px * .34 : k > 0 ? px * .26 : 0) + px * .04); x += m + (k ? px * .02 : 0); } }
+    for (const [q, k, f] of this.parts(s)) { g.font = `${w} ${k && k < 2 ? px * .68 : px}px ${FONT}`; const m = g.measureText(q).width; if (f) this.chapeau(x, y, m, px); if (k === 2) { const c = g.fillStyle; g.fillStyle = GOLD; this.rr(x + px * .05, y - px * .62, m + px * .40, px * 1.24, px * .34); g.fill(); g.fillStyle = c; g.fillText(q, x + px * .25, y + px * .04); x += m + px * .5; } else { g.fillText(q, x, y + (k < 0 ? -px * .34 : k > 0 ? px * .26 : 0) + px * .04); x += m + (k ? px * .02 : 0); } }
     return x;
   },
+  chapeau(x, y, m, px) { const g = this.g, Y = y - px * .58, l = Math.max(m * .96, px * .5), X = x + m / 2 - l / 2, c = g.strokeStyle, w = g.lineWidth; g.strokeStyle = g.fillStyle; g.lineWidth = Math.max(1, px * .062); g.lineCap = 'round'; g.beginPath(); g.moveTo(X, Y); g.lineTo(X + l * .82, Y); g.stroke(); g.beginPath(); g.moveTo(X + l * 1.06, Y); g.lineTo(X + l * .70, Y - px * .135); g.lineTo(X + l * .70, Y + px * .135); g.closePath(); g.fill(); g.strokeStyle = c; g.lineWidth = w; },   // the arrow above the letter of a vector
   /* words without a plate. size in units, o.c = colour, o.w = weight, o.al = 'left', 'center', 'right'; | starts a new line */
   big(s, x, y, size, al = 1, o = {}) {
     if (al < .01) return; const g = this.g, px = Math.max(o.min || 0, size * this.u), ls = String(s).split('|'); g.globalAlpha = al; g.fillStyle = o.c || INK; const n = ls.length;
@@ -221,7 +222,7 @@ const OUTILS = {
   },
   /* a label at (x,y) with a thin line to the thing it names */
   nom(s, x, y, vers, o = {}) { const al = o.al ?? 1; if (al < .02) return; for (const [k, w] of [['#fff', .13], [o.trait || INK, .055]]) { this.ligne([[x, y], vers], k, w, al); this.ball_(vers, w * .5 + .07, k, al); } this.pill(s, x, y, { w: 700, ...o }); },
-  ball_([x, y], r, c, al) { const g = this.g; g.globalAlpha = al; g.fillStyle = c; g.beginPath(); g.arc(this.X(x), this.Y(y), r * this.u, 0, 7); g.fill(); g.globalAlpha = 1; },   // a flat dot
+  ball_([x, y], r, c, al) { if (r <= 0) return; const g = this.g; g.globalAlpha = al; g.fillStyle = c; g.beginPath(); g.arc(this.X(x), this.Y(y), r * this.u, 0, 7); g.fill(); g.globalAlpha = 1; },   // a flat dot
   /* magnifying glass: what is around the point a, seen in a circle of radius r at (x,y). f draws around (0,0) of the circle */
   loupe(a, x, y, r, al, f, o = {}) {
     if (al < .01) return; const g = this.g, X = this.X(x), Y = this.Y(y), q = r * this.u;
