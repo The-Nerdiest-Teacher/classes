@@ -91,4 +91,58 @@ const Dy = {
   lanceur(x, y, l, a, al = 1, sol = null) { const q = Ph.pol(x, y, l, a); if (al < .01) return q; if (sol != null) { D.ligne([[x - l * .42, sol], [x, y], [x + l * .42, sol]], '#59607a', l * .10, al); } D.tourne(x, y, Ph.rad(a), () => { D.plaque(x + l * .40, y, l * 1.2, l * .34, '#2f4fa8', al, l * .06); D.plaque(x + l * .40, y + l * .08, l * 1.2, l * .08, '#6f8fe6', al, l * .04); D.plaque(x + l * .96, y, l * .10, l * .42, '#1b2f6b', al, l * .03); }); D.ball_([x, y], l * .12, '#ffb81c', al); return q; },
   /* a basketball hoop seen from the side: (x, y) = the middle of the rim, z = units for one metre, sol = height of the floor */
   panier(x, y, z, sol, al = 1) { if (al < .01) return; const b = x + .38 * z; D.plaque(b + .85 * z, (sol + y + .9 * z) / 2, .12 * z, y + .9 * z - sol, '#59607a', al, 0); D.ligne([[b + .05 * z, y + .35 * z], [b + .85 * z, y + .75 * z]], '#59607a', .08 * z, al); D.plaque(b + .02 * z, y + .52 * z, .06 * z, 1.07 * z, '#f7f8fb', al, .02 * z); D.ligne([[b, y - .02 * z], [b, y + 1.06 * z]], '#8a93a8', .02 * z, al); for (let i = 0; i <= 5; i++) { const q = -.225 + .09 * i; D.ligne([[x + q * z, y], [x + q * .62 * z, y - .24 * z], [x + q * .52 * z, y - .43 * z]], '#ffffff', .022 * z, al); } D.ligne([[x - .24 * z, y], [b, y]], '#e2512f', .055 * z, al); },
+
+  /* ================= elevators =================
+     the inside of an elevator: (x, y) = the middle of its floor, z = units for one metre (2.3 m wide, 2.5 m high). Someone stands on a bathroom scale. o.lecture = what the scale shows, o.cable = height where the cables end (0: none), o.flotte = metres between the feet and the scale, o.qui, o.fantome = 1: the cabin alone, pale */
+  cabine(x, y, z, o = {}) {
+    const al = o.al ?? 1, w = 2.3 * z, h = 2.5 * z; if (al < .01) return; if (o.cable !== 0) for (const e of [-.06, .06]) D.ligne([[x + e * z, y + h], [x + e * z, o.cable ?? D.bords.h + .3]], '#3a4054', .045 * z, al);
+    D.plaque(x, y + h / 2, w + .20 * z, h + .20 * z, '#59607a', al, .08 * z); D.plaque(x, y + h / 2, w, h, '#eef2f9', al, .04 * z); D.plaque(x, y + .58 * z, w, 1.16 * z, '#dde4f0', al, 0); D.plaque(x, y + h - .10 * z, w * .62, .07 * z, '#ffe9a8', al, .03 * z); D.ligne([[x - w / 2 + .12 * z, y + .98 * z], [x + w / 2 - .12 * z, y + .98 * z]], '#aeb8cc', .05 * z, al); if (o.fantome) return;
+    D.plaque(x, y + .06 * z, .66 * z, .12 * z, '#3a4054', al, .03 * z); D.plaque(x, y + .115 * z, .60 * z, .03 * z, '#8a93a8', al, .01 * z); Dc.face(x, y + (.13 + (o.flotte || 0)) * z, z, { qui: o.qui ?? 2, ombre: 0, al, bras: o.bras || 0 }); if (o.lecture) Dc.ecran(o.lecture, x, y - .40 * z, al, o.size || .30 * z);
+  },
+  /* the shaft behind the cabin, in a window (x, y, w, h): the floors (3 m each) go by when haut (metres) changes. y0 = where the floor of the cabin is, z = units for one metre */
+  puits(x, y, w, h, y0, haut, z, al = 1, o = {}) {
+    if (al < .01) return; D.groupe(al, () => { D.plaque(x, y, w, h, '#c3cad8', 1, .3); D.coupe(() => D.rr(D.X(x - w / 2), D.Y(y + h / 2), w * D.u, h * D.u, .3 * D.u), () => {
+      for (let n = Math.floor((haut - 9) / 3); n < (haut + 12) / 3; n++) { const Y = y0 + (n * 3 - haut) * z; D.plaque(x, Y - .15 * z, w + .2, .30 * z, n < 0 ? '#8f98ab' : '#98a2b5', 1, 0); if (n >= 0 && n < (o.max ?? 99)) { for (const s of [-1, 1]) if (o.cotes !== 0 || s < 0) D.big(n ? String(n) : Dc.tr('R', 'G'), x + s * (w / 2 - .42), Y + 1.35 * z, Math.min(.56, .30 * z), 1, { c: '#6b758c', w: 700, note: false }); } }
+      for (const s of [-1, 1]) D.ligne([[x + s * 1.38 * z, y - h], [x + s * 1.38 * z, y + h]], '#7d879c', .06 * z, 1); if (o.f) o.f();
+    }); });
+  },
+  /* a business jet seen from the side, 17 m long, nose to the right, (x, y) = its middle; o.rot = pitch (radians) */
+  jet(x, y, z, o = {}) {
+    Dc.plume(x, y, z, o, (g, p) => {
+      p('M-6.4 .9 L-8.6 4.1 H-7.0 L-3.6 1.1 Z', ['#e2574c', '#b3261e', 4.1, .9], '#7a1f18', .05); p('M-9.2 3.95 H-6.2 L-5.9 3.7 H-8.9 Z', '#f4f6fa', '#7b849a', .05);
+      p('M-8.4 .75 C-7 .2 -5.2 -.95 -3 -1.05 L4.6 -1.05 C6.8 -1.0 8.2 -.55 8.6 -.15 C8.2 .35 7 .62 6.1 .95 C5.4 1.2 4.6 1.3 3.6 1.3 L-4.4 1.3 C-6 1.25 -7.6 1.05 -8.4 .75 Z', ['#ffffff', '#ccd4e2', 1.3, -1.05], '#7b849a', .06); p('M-8.2 .62 C-6 -.05 -3 -.32 2 -.32 L8.35 -.32', null, '#d8322a', .16);
+      p('M5.0 1.12 L6.05 .62 L7.0 .42 L6.1 .92 C5.8 1.05 5.4 1.14 5.0 1.17 Z', '#2f3d5c'); for (let i = 0; i < 6; i++) { g.fillStyle = '#4f6b96'; g.beginPath(); g.ellipse(-1.9 + i * 1.05, .52, .21, .27, 0, 0, 7); g.fill(); }
+      p('M-6.0 1.35 C-6.0 1.0 -5.6 .75 -4.6 .75 L-3.2 .75 C-2.8 .75 -2.6 1.05 -2.6 1.35 C-2.6 1.65 -2.8 1.92 -3.2 1.92 L-4.6 1.92 C-5.6 1.9 -6.0 1.7 -6.0 1.35 Z', ['#f4f6fa', '#aab4c8', 1.92, .75], '#7b849a', .05); p('M-2.72 .85 C-2.5 1.1 -2.5 1.6 -2.72 1.84', null, '#3a4054', .14);
+      p('M2.2 -.72 L-2.6 -1.75 H-4.0 L-1.4 -.72 Z', ['#dfe5ef', '#98a4ba', -.7, -1.75], '#7b849a', .05);
+    });
+  },
+
+  /* ================= friction =================
+     a truck with a flat bed, facing right; (x, y) = the road under its middle, z = units for one metre, o.dx = metres travelled (the wheels turn). Gives the height of the bed and its two ends, in units */
+  plateau(x, y, z, o = {}) {
+    const c = o.c || '#1f6fd6'; if (o.ombre !== 0) Dc.ombre(x, y, 8.4 * z, o.al ?? 1);
+    Dc.plume(x, y, z, o, (g, p) => {
+      p('M-4.2 .72 H4.0 V.98 H-4.2 Z', '#3c4156'); p('M-4.3 .98 H1.95 V1.20 H-4.3 Z', ['#b98a55', '#8e6437', 1.2, .98], '#6b4a2b', .03); for (let i = 1; i < 12; i++) p(`M${-4.3 + i * .52} 1.0 V1.18`, null, '#8e6437', .02); p('M1.86 1.2 H2.0 V2.15 H1.86 Z', '#59607a');
+      p('M2.1 .74 V2.62 C2.1 2.76 2.18 2.84 2.32 2.84 H3.3 C3.5 2.84 3.62 2.76 3.7 2.58 L4.12 1.62 C4.22 1.52 4.28 1.4 4.28 1.2 V.74 Z', [clair(c, .18), sombre(c, .2), 2.8, .74], sombre(c, .4), .03); p('M2.95 1.62 V2.52 H3.32 C3.42 2.52 3.48 2.48 3.52 2.4 L3.86 1.62 Z', '#cfe6f7', '#2f3b57', .03); p('M2.5 .82 V2.6 M3.0 1.35 H3.2', null, sombre(c, .35), .03); p('M4.14 1.0 h.16 v.24 h-.16 Z', '#ffe08a'); p('M4.0 .62 H4.42 V.82 H4.0 Z', '#aab2c2');
+      for (const w of [-3.25, -2.15, 3.15]) { p(`M${w - .62} .74 A.62 .62 0 0 1 ${w + .62} .74 Z`, '#2a2e3f'); g.save(); g.translate(w, .48); g.rotate(-(o.dx || 0) / .48); g.fillStyle = '#23222e'; g.beginPath(); g.arc(0, 0, .48, 0, 7); g.fill(); g.fillStyle = '#c9cfdb'; g.beginPath(); g.arc(0, 0, .26, 0, 7); g.fill(); g.strokeStyle = '#6b7386'; g.lineWidth = .06; g.beginPath(); for (let i = 0; i < 5; i++) { g.moveTo(0, 0); g.lineTo(.25 * Math.cos(i * 1.257), .25 * Math.sin(i * 1.257)); } g.stroke(); g.restore(); }
+    }); return { y: y + 1.2 * z, a: x - 4.3 * z, b: x + 1.86 * z };
+  },
+  /* two surfaces under a microscope, in a window (x, y, w, h). S = the places where they touch: [[x, half width], ...] in units; o.haut, o.bas = colours; o.lien = opacity of the bonds between the atoms */
+  contact(x, y, w, h, S, o = {}) {
+    const al = o.al ?? 1, A = o.a || .95, haut = o.haut || '#c98f4e', bas = o.bas || '#d9a86c', N = Math.round(w * 14), m = q => .16 * Math.sin(q * 1.3 + 1) + .10 * Math.sin(q * 3.1), rug = (q, k) => .16 * Math.sin(q * 5.3 + k * 2) + .11 * Math.sin(q * 9.7 + k) + .07 * Math.sin(q * 17.1 + 3 * k); if (al < .01) return;
+    const G = q => { let r = 1; for (const [c, e] of S) { const d = Math.abs(q - c) - e; r = Math.min(r, d <= 0 ? 0 : 1 - Math.exp(-((d / .62) ** 1.5))); } return r; }, H = [], B = []; for (let i = 0; i <= N; i++) { const q = -w / 2 + w * i / N, g = G(q); H.push([q, m(q) + g * (A * .5 + rug(q, 1))]); B.push([q, m(q) - g * (A * .5 + rug(q, 2))]); }
+    Dc.vue(x, y, w, h, al, () => {
+      D.plaque(0, 0, w, h, '#eaf3ff', 1, 0); D.ligne([[-w / 2, h], ...H, [w / 2, h]], sombre(haut, .35), .05, 1, { ferme: 1, plein: haut }); D.ligne([[-w / 2, -h], ...B, [w / 2, -h]], sombre(bas, .35), .05, 1, { ferme: 1, plein: bas });
+      for (const [c, e] of S) { const P = []; for (let i = 0; i <= 12; i++) { const q = c - e + 2 * e * i / 12; P.push([q, m(q)]); } D.ligne(P, '#e2432a', .15, 1); const k = Math.max(2, Math.round(e * 5)); for (let i = 0; i < k; i++) { const q = c - e + 2 * e * (i + .5) / k; D.ball('#ffcf5a', q, m(q) + .13, .1, o.lien || 0); D.ball('#ffcf5a', q, m(q) - .13, .1, o.lien || 0); } }
+    });
+  },
+  /* a violin lying on its side, seen from the front; (x, y) = the middle of its body, l = its whole length in units (the scroll to the right), o.archet = place of the bow (−1 to 1) */
+  violon(x, y, l, o = {}) {
+    Dc.plume(x, y, l / 10, o, (g, p) => {
+      p('M2.5 .32 H6.6 V-.32 H2.5 Z', '#2f2320'); p('M6.5 .3 C7.2 .5 7.6 .55 7.9 .2 C8.1 -.05 7.9 -.4 7.6 -.3 C7.2 -.35 7 -.35 6.5 -.3 Z', '#8a4420', '#5a2a12', .05); for (const s of [-1, 1]) p(`M6.8 ${s * .25} V${s * .8} M7.25 ${s * .25} V${s * .8}`, null, '#2f2320', .13);
+      p('M2.9 0 C2.9 1.0 2.4 1.5 1.6 1.5 C1.0 1.5 .7 1.25 .45 1.05 C.1 .8 -.3 .85 -.55 1.15 C-.9 1.6 -1.4 1.85 -2.1 1.85 C-3.1 1.85 -3.6 1.0 -3.6 0 C-3.6 -1.0 -3.1 -1.85 -2.1 -1.85 C-1.4 -1.85 -.9 -1.6 -.55 -1.15 C-.3 -.85 .1 -.8 .45 -1.05 C.7 -1.25 1.0 -1.5 1.6 -1.5 C2.4 -1.5 2.9 -1.0 2.9 0 Z', ['#d98a45', '#a8521f', 1.85, -1.85], '#5a2a12', .09);
+      for (const s of [-1, 1]) p(`M-.75 ${s * .55} C-.4 ${s * .5} -.1 ${s * .85} .3 ${s * .72}`, null, '#2f2320', .11); p('M.6 .3 H3 V-.3 H.6 Z', '#2f2320'); p('M-3.5 .22 L-1.6 .36 V-.36 L-3.5 -.22 Z', '#2f2320'); p('M-.42 .5 V-.5', null, '#e9c08a', .16); for (let i = 0; i < 4; i++) p(`M-1.7 ${-.27 + i * .18} L6.7 ${-.18 + i * .12}`, null, '#f4f0e6', .035);
+      if (o.archet != null) { const b = o.archet * 2.4; p(`M.12 ${-4.2 + b} V${4.0 + b}`, null, '#6b3a1c', .15); p(`M.32 ${-3.9 + b} V${3.8 + b}`, null, '#f7f3e8', .10); p(`M.05 ${-3.9 + b} h.32 v-.45 h-.32 Z`, '#2f2320'); }
+    });
+  },
 };

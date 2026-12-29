@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le poids apparent | SPH4U</title>
+<meta name="description" content="Une balance dans un ascenseur en dit bien plus que ta masse. Avec ses chiffres seulement, tu vas retrouver l’accélération, la vitesse et la hauteur du trajet.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Le poids apparent | SPH4U">
+<meta property="og:description" content="Une balance dans un ascenseur en dit bien plus que ta masse. Avec ses chiffres seulement, tu vas retrouver l’accélération, la vitesse et la hauteur du trajet.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyB.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/phy/ascenseur/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/phy/outils/physique.js" defer></script>
+<script src="../assets/phy/outils/dynamique.js" defer></script>
+<script src="../assets/phy/ascenseur/film.js" defer></script>
+<script src="../assets/phy/ascenseur/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph4u" data-lesson="ascenseur" data-media="../phy/ascenseur/" data-world="phyB">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Dynamique</a>
+<a href="index.html#E">Lumière</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph4u/ascenseur.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Dynamique</l-fr><l-en>Dynamics</l-en></a></p>
+<h1><l-fr>Le poids apparent</l-fr><l-en>Apparent weight</l-en></h1>
+<p class="intro"><l-fr>Une balance dans un ascenseur en dit bien plus que ta masse. Avec ses chiffres seulement, tu vas retrouver l’accélération, la vitesse et la hauteur du trajet.</l-fr><l-en>A scale in an elevator tells you much more than your mass. With its numbers alone, you will find the acceleration, the speed and the height of the ride.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Le poids apparent" data-en="Animated lesson: Apparent weight">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Le poids apparent</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Le poids apparent"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#methode"><l-fr>Une seule équation</l-fr><l-en>A single equation</l-en></a></li><li><a href="#exemple"><l-fr>Un exemple complet</l-fr><l-en>A complete example</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer ce que mesure une balance</l-fr><l-en>explain what a scale measures</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>calculer une accélération à partir d’un poids apparent</l-fr><l-en>calculate an acceleration from an apparent weight</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>retrouver une vitesse et un déplacement avec des aires</l-fr><l-en>find a velocity and a displacement with areas</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>distinguer le sens de l’accélération et celui du mouvement</l-fr><l-en>tell the direction of the acceleration from that of the motion</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>calculer la tension d’un câble en choisissant le bon corps</l-fr><l-en>calculate the tension in a cable by choosing the right object</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>expliquer pourquoi on flotte dans un avion en chute libre</l-fr><l-en>explain why people float in a plane in free fall</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#c6d4ff">1</button></td><td><l-fr>Ce que la balance mesure</l-fr><l-en>What the scale measures</l-en></td><td><l-fr>La Terre attire toujours la personne avec 588 N. Seule la normale change.</l-fr><l-en>The Earth always pulls the person with 588 N. Only the normal force changes.</l-en></td><td><l-fr>a est positive vers le haut, négative vers le bas.</l-fr><l-en>a is positive upwards, negative downwards.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#c6d4ff">2</button></td><td><l-fr>De la balance à l’accélération</l-fr><l-en>From the scale to the acceleration</l-en></td><td><l-fr>L’écart avec le poids, divisé par la masse, donne l’accélération.</l-fr><l-en>The gap from the weight, divided by the mass, gives the acceleration.</l-en></td><td><l-fr>Au-dessus de 588 N, a pointe vers le haut. Au-dessous, vers le bas.</l-fr><l-en>Above 588 N, a points upwards. Below, downwards.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#c6d4ff">3</button></td><td><l-fr>De l’accélération à la vitesse</l-fr><l-en>From the acceleration to the velocity</l-en></td><td><l-fr>Une aire sous l’axe compte comme une perte de vitesse.</l-fr><l-en>An area below the axis counts as a loss of velocity.</l-en></td><td><l-fr>Les deux aires sont égales : la cabine part de l’arrêt et finit à l’arrêt.</l-fr><l-en>The two areas are equal: the cabin starts at rest and ends at rest.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#c6d4ff">4</button></td><td><l-fr>De la vitesse à la hauteur</l-fr><l-en>From the velocity to the height</l-en></td><td><l-fr>Balance → accélération → vitesse → position.</l-fr><l-en>Scale → acceleration → velocity → position.</l-en></td><td><l-fr>À chaque étape, on calcule une aire. C’est la navigation par inertie.</l-fr><l-en>At each step, you calculate an area. This is inertial navigation.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe7ad">5</button></td><td><l-fr>Ce que la balance ne dit pas</l-fr><l-en>What the scale does not say</l-en></td><td><l-fr>Même lecture, même accélération, mais deux mouvements possibles.</l-fr><l-en>Same reading, same acceleration, but two possible motions.</l-en></td><td><l-fr>Regarde vers où pointe <span class="vec">a</span>, pas vers où va la cabine.</l-fr><l-en>Look where <span class="vec">a</span> points, not where the cabin is going.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffe7ad">6</button></td><td><l-fr>Le câble porte tout</l-fr><l-en>The cable carries everything</l-en></td><td><l-fr>Même équation, autre corps : F<sub>T</sub> = m(g + a), avec la masse totale.</l-fr><l-en>Same equation, another object: F<sub>T</sub> = m(g + a), with the total mass.</l-en></td><td><l-fr>Les forces entre deux parties du corps choisi ne comptent pas.</l-fr><l-en>The forces between two parts of the chosen object do not count.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#e6dcfb">7</button></td><td><l-fr>Jusqu’à zéro</l-fr><l-en>Down to zero</l-en></td><td><l-fr>Poids apparent nul ne veut pas dire poids nul.</l-fr><l-en>Zero apparent weight does not mean zero weight.</l-en></td><td><l-fr>Un vrai ascenseur ne tombe pas : des freins bloquent la cabine si elle va trop vite.</l-fr><l-en>A real elevator does not fall: brakes lock the cabin if it goes too fast.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Une seule équation</l-fr><l-en>A single equation</l-en></h2>
+  <div class="fr"><p>Le haut est positif. La personne subit deux forces : F<sub>N</sub> vers le haut et mg vers le bas.</p><p><b>F<sub>N</sub> − mg = ma, donc F<sub>N</sub> = m(g + a).</b></p><p>Il ne reste qu’à trouver le signe de a. Pose-toi deux questions : la cabine monte-t-elle ou descend-elle? Sa vitesse augmente-t-elle ou diminue-t-elle?</p><ul><li>Monter plus vite, ou descendre moins vite : a est vers le haut, <b>positive</b>. Tu te sens plus lourd.</li><li>Monter moins vite, ou descendre plus vite : a est vers le bas, <b>négative</b>. Tu te sens plus léger.</li><li>Vitesse constante : a = 0. La balance donne ton vrai poids.</li></ul></div>
+  <div class="en"><p>Up is positive. Two forces act on the person: F<sub>N</sub> upwards and mg downwards.</p><p><b>F<sub>N</sub> − mg = ma, so F<sub>N</sub> = m(g + a).</b></p><p>All that is left is to find the sign of a. Ask yourself two questions: is the cabin going up or down? Is its speed increasing or decreasing?</p><ul><li>Going up faster, or going down slower: a is upwards, <b>positive</b>. You feel heavier.</li><li>Going up slower, or going down faster: a is downwards, <b>negative</b>. You feel lighter.</li><li>Constant velocity: a = 0. The scale gives your true weight.</li></ul></div>
+</section>
+<section class="notes" id="exemple">
+  <h2><l-fr>Un exemple complet</l-fr><l-en>A complete example</l-en></h2>
+  <div class="fr"><p>Dans une cabine immobile, une balance indique 735 N. Puis elle indique 645 N pendant 3,0 s, 735 N pendant 10 s et 825 N pendant 3,0 s. Que s’est-il passé?</p><p><b>Masse.</b> m = 735 ÷ 9,8 = 75 kg.</p><p><b>Accélérations.</b> D’abord (645 − 735)/75 = −1,2 m/s<sup>2</sup>, ensuite 0, enfin (825 − 735)/75 = +1,2 m/s<sup>2</sup>.</p><p><b>Vitesse.</b> La cabine part de l’arrêt : v = −1,2 × 3,0 = −3,6 m/s. Le signe négatif veut dire qu’elle descend. À la fin : −3,6 + 1,2 × 3,0 = 0. Elle est arrêtée.</p><p><b>Déplacement.</b> ½ × 3,6 × 3,0 = 5,4 m, puis 3,6 × 10 = 36 m, puis encore 5,4 m. En tout, la cabine est descendue de 47 m.</p></div>
+  <div class="en"><p>In a cabin at rest, a scale reads 735 N. Then it reads 645 N for 3.0 s, 735 N for 10 s and 825 N for 3.0 s. What happened?</p><p><b>Mass.</b> m = 735 ÷ 9.8 = 75 kg.</p><p><b>Accelerations.</b> First (645 − 735)/75 = −1.2 m/s<sup>2</sup>, then 0, finally (825 − 735)/75 = +1.2 m/s<sup>2</sup>.</p><p><b>Velocity.</b> The cabin starts at rest: v = −1.2 × 3.0 = −3.6 m/s. The negative sign means that it is going down. At the end: −3.6 + 1.2 × 3.0 = 0. It has stopped.</p><p><b>Displacement.</b> ½ × 3.6 × 3.0 = 5.4 m, then 3.6 × 10 = 36 m, then 5.4 m again. In all, the cabin went down 47 m.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Croire que monter rend plus lourd.</b> C’est accélérer vers le haut qui compte. À vitesse constante, rien ne change.</li><li><b>Oublier le poids dans la tension.</b> F = ma donne la force résultante, pas la tension. Le câble doit porter et accélérer.</li><li><b>Compter une force interne.</b> Si le corps choisi est « cabine + personne », la force entre les deux n’apparaît pas.</li><li><b>Dire « sans gravité ».</b> Dans l’avion, à 8 000 m, g vaut encore 9,8 m/s<sup>2</sup> à 0,3 % près.</li></ul></div>
+  <div class="en"><ul><li><b>Thinking that going up makes you heavier.</b> Accelerating upwards is what counts. At constant speed, nothing changes.</li><li><b>Forgetting the weight in the tension.</b> F = ma gives the net force, not the tension. The cable must carry and accelerate.</li><li><b>Counting an internal force.</b> If the chosen object is “cabin + person”, the force between the two does not appear.</li><li><b>Saying “without gravity”.</b> In the plane, at 8,000 m, g is still 9.8 m/s<sup>2</sup>, within 0.3%.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Le trajet mystère</l-fr><l-en>1. The mystery ride</l-en></a></li><li><a href="#ex2"><l-fr>2. Plus lourd, pareil ou plus léger?</l-fr><l-en>2. Heavier, the same or lighter?</l-en></a></li><li><a href="#ex3"><l-fr>3. Programme l’ascenseur</l-fr><l-en>3. Program the elevator</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Le trajet mystère</l-fr><l-en>1. The mystery ride</l-en></h2>
+  <p><l-fr>La balance a enregistré ce trajet, qui commence à l’arrêt. Retrouve la masse, la vitesse maximale et la hauteur, puis regarde le film du trajet.</l-fr><l-en>The scale recorded this ride, which starts at rest. Find the mass, the greatest speed and the height, then watch the film of the ride.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Plus lourd, pareil ou plus léger?</l-fr><l-en>2. Heavier, the same or lighter?</l-en></h2>
+  <div class="trier" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Programme l’ascenseur</l-fr><l-en>3. Program the elevator</l-en></h2>
+  <p><l-fr>La cabine doit monter de 60 m et s’arrêter exactement là. Personne ne doit peser plus de 110 % ou moins de 90 % de son poids. Trouve un trajet, puis le plus rapide possible.</l-fr><l-en>The cabin must go up 60 m and stop exactly there. Nobody may weigh more than 110% or less than 90% of their weight. Find a ride, then the fastest one possible.</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <p><l-fr>Utilise g = 9,8 m/s<sup>2</sup>. Le haut est positif.</l-fr><l-en>Use g = 9.8 m/s<sup>2</sup>. Up is positive.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="4"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#falcon"><l-fr>Quarante-cinq minutes de montagnes russes</l-fr><l-en>Forty-five minutes of roller coaster</l-en></a></li><li><a href="#vecteur"><l-fr>Le poids apparent penche</l-fr><l-en>Apparent weight can lean</l-en></a></li><li><a href="#telephone"><l-fr>La balance dans ton téléphone</l-fr><l-en>The scale in your phone</l-en></a></li><li><a href="#securite"><l-fr>Pourquoi la cabine ne tombe pas</l-fr><l-en>Why the cabin does not fall</l-en></a></li></ul>
+
+<section class="notes" id="falcon">
+  <h2><l-fr>Quarante-cinq minutes de montagnes russes</l-fr><l-en>Forty-five minutes of roller coaster</l-en></h2>
+  <div class="fr"><p>Le Falcon 20 du Conseil national de recherches du Canada sert de laboratoire. Entre 4 000 et 8 000 m d’altitude, il monte, pousse sur le manche et suit une parabole, exactement comme un projectile. Pendant 15 à 20 secondes, le poids apparent tombe à moins de 2 % du poids. Puis l’avion redresse, et tout le monde pèse 1,8 fois son poids.</p><p>Un vol de 45 minutes compte quatre paraboles. Des équipes d’universités canadiennes y essaient des expériences avant de les envoyer dans la Station spatiale : comment se comporte une flamme, un liquide ou un muscle quand rien n’appuie sur rien?</p></div>
+  <div class="en"><p>The Falcon 20 of the National Research Council of Canada is used as a laboratory. Between 4,000 and 8,000 m of altitude, it climbs, pushes over and follows a parabola, exactly like a projectile. For 15 to 20 seconds, the apparent weight falls to less than 2% of the weight. Then the plane pulls out, and everyone weighs 1.8 times their weight.</p><p>A 45-minute flight has four parabolas. Teams from Canadian universities test experiments there before sending them to the Space Station: how does a flame, a liquid or a muscle behave when nothing presses on anything?</p></div>
+</section>
+<section class="notes" id="vecteur">
+  <h2><l-fr>Le poids apparent penche</l-fr><l-en>Apparent weight can lean</l-en></h2>
+  <div class="fr"><p>Dans un avion qui accélère sur la piste, ton siège te pousse vers le haut, mais aussi vers l’avant. La force d’appui totale est la somme de deux vecteurs : mg vers le haut et ma vers l’avant. Sa grandeur est m√(g<sup>2</sup> + a<sup>2</sup>), et elle penche d’un angle dont la tangente vaut a/g.</p><p>Avec a = 3,0 m/s<sup>2</sup>, le poids apparent augmente de 5 % seulement, mais il penche de 17°. Voilà pourquoi, les yeux fermés, on a l’impression que l’avion monte déjà alors qu’il roule encore. La leçon sur les référentiels reprend cette idée avec un pendule dans une voiture.</p></div>
+  <div class="en"><p>In a plane that accelerates along the runway, your seat pushes you upwards, but also forwards. The total supporting force is the sum of two vectors: mg upwards and ma forwards. Its size is m√(g<sup>2</sup> + a<sup>2</sup>), and it leans by an angle whose tangent is a/g.</p><p>With a = 3.0 m/s<sup>2</sup>, the apparent weight increases by only 5%, but it leans by 17°. This is why, with your eyes closed, you feel as if the plane were already climbing while it is still rolling. The lesson on frames of reference comes back to this idea with a pendulum in a car.</p></div>
+</section>
+<section class="notes" id="telephone">
+  <h2><l-fr>La balance dans ton téléphone</l-fr><l-en>The scale in your phone</l-en></h2>
+  <div class="fr"><p>L’accéléromètre d’un téléphone est une minuscule balance : une masse de silicium tenue par des ressorts. Posé sur une table, il indique 9,8 m/s<sup>2</sup> vers le haut. Lancé en l’air, il indique zéro, comme la balance de l’avion.</p><p>Avec une application comme phyphox, tu peux refaire cette leçon : enregistre l’accélération dans un ascenseur, soustrais 9,8, puis calcule les aires. L’expérience « Elevator » de phyphox trouve la hauteur autrement, avec la pression de l’air. Compare les deux résultats au nombre d’étages. L’écart vient surtout des petites erreurs d’accélération, qui s’additionnent à chaque étape.</p></div>
+  <div class="en"><p>The accelerometer in a phone is a tiny scale: a mass of silicon held by springs. On a table, it reads 9.8 m/s<sup>2</sup> upwards. Tossed in the air, it reads zero, like the scale in the plane.</p><p>With an application such as phyphox, you can do this lesson again: record the acceleration in an elevator, subtract 9.8, then calculate the areas. The “Elevator” experiment in phyphox finds the height another way, with the air pressure. Compare the two results with the number of floors. The gap comes mostly from small errors in the acceleration, which add up at each step.</p></div>
+</section>
+<section class="notes" id="securite">
+  <h2><l-fr>Pourquoi la cabine ne tombe pas</l-fr><l-en>Why the cabin does not fall</l-en></h2>
+  <div class="fr"><p>Un appareil surveille sans arrêt la vitesse de la cabine. Si elle dépasse la limite, il déclenche des freins qui serrent les rails et arrêtent la cabine de façon contrôlée, même sans câble. La chute libre de cette leçon n’arrive donc que dans les problèmes de physique.</p><p>En Ontario, les personnes qui installent et entretiennent les ascenseurs sont des mécaniciens et mécaniciennes d’appareils de levage. L’apprentissage dure environ quatre ans, soit 8 000 heures, surtout sur les chantiers. Tension, accélération, freinage : elles se servent tous les jours de cette leçon.</p></div>
+  <div class="en"><p>A device watches the speed of the cabin all the time. If the cabin goes over the limit, the device triggers brakes that grip the rails and bring the cabin to a controlled stop, even without a cable. So the free fall in this lesson only happens in physics problems.</p><p>In Ontario, the people who install and maintain elevators are elevating devices mechanics. The apprenticeship takes about four years, or 8,000 hours, mostly on work sites. Tension, acceleration, braking: they use this lesson every day.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://learnalberta.ca/content/sep20u/html/java/elevator/applethelp/lesson_1.html">LearnAlberta, Elevator</a></li><li><a href="https://www.asc-csa.gc.ca/eng/sciences/parabolic.asp">Canadian Space Agency, Parabolic flights</a></li><li><a href="https://www.otis.com/en-GB/w/importance-of-safety-items-for-elevators">Otis, Elevator safety</a></li><li><a href="https://skilledtradesontario.ca/trade-information/elevating-devices-mechanic">Skilled Trades Ontario, Elevating Devices Mechanic</a></li><li><a href="https://phyphox.org/wiki/index.php/Experiment:_Elevator">phyphox, Experiment: Elevator</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : B1.2, B2.1</l-fr><l-en>SPH4U curriculum (codes of the French document): B1.2, B2.1</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="projectile.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Projectiles : quand le sol change</l-fr><l-en>Projectiles: when the ground changes</l-en></a>
+<a rel="next" href="frottement.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Le frottement</l-fr><l-en>Friction</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph4u/ascenseur.html" data-title="Apparent weight | SPH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Dynamics</a>
+<a data-to="index.html#E">Light</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph4u/ascenseur.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

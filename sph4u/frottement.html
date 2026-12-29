@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le frottement | SPH4U</title>
+<meta name="description" content="Tu connais déjà μs et μk. Vois maintenant ce qu’ils changent : charger un camion, pousser une caisse en biais, ou comprendre pourquoi une porte grince.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Le frottement | SPH4U">
+<meta property="og:description" content="Tu connais déjà μs et μk. Vois maintenant ce qu’ils changent : charger un camion, pousser une caisse en biais, ou comprendre pourquoi une porte grince.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyB.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/phy/frottement/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/phy/outils/physique.js" defer></script>
+<script src="../assets/phy/outils/dynamique.js" defer></script>
+<script src="../assets/phy/frottement/film.js" defer></script>
+<script src="../assets/phy/frottement/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph4u" data-lesson="frottement" data-media="../phy/frottement/" data-world="phyB">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Dynamique</a>
+<a href="index.html#E">Lumière</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph4u/frottement.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Dynamique</l-fr><l-en>Dynamics</l-en></a></p>
+<h1><l-fr>Le frottement</l-fr><l-en>Friction</l-en></h1>
+<p class="intro"><l-fr>Tu connais déjà μ<sub>s</sub> et μ<sub>k</sub>. Vois maintenant ce qu’ils changent : charger un camion, pousser une caisse en biais, ou comprendre pourquoi une porte grince.</l-fr><l-en>You already know μ<sub>s</sub> and μ<sub>k</sub>. Now see what they change: loading a truck, pushing a crate at an angle, or understanding why a door squeaks.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Le frottement" data-en="Animated lesson: Friction">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Le frottement</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Le frottement"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#methode"><l-fr>Glisse ou ne glisse pas?</l-fr><l-en>Does it slide or not?</l-en></a></li><li><a href="#exemple"><l-fr>Un freinage d’urgence</l-fr><l-en>An emergency stop</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer pourquoi le frottement statique s’ajuste</l-fr><l-en>explain why static friction adjusts</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>relier le frottement au vrai contact entre deux surfaces</l-fr><l-en>link friction to the real contact between two surfaces</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>calculer l’accélération maximale d’une charge sur un camion</l-fr><l-en>calculate the greatest acceleration of a load on a truck</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>calculer la force nécessaire pour pousser en biais</l-fr><l-en>calculate the force needed to push at an angle</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>expliquer le mouvement par à-coups</l-fr><l-en>explain motion by jerks</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>donner des avantages et des inconvénients du frottement</l-fr><l-en>give advantages and drawbacks of friction</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#c6d4ff">1</button></td><td><l-fr>Un frottement qui s’ajuste</l-fr><l-en>Friction that adjusts</l-en></td><td><l-fr>F<sub>f</sub> = μ<sub>s</sub>F<sub>N</sub> est vrai seulement au moment où la caisse va partir.</l-fr><l-en>F<sub>f</sub> = μ<sub>s</sub>F<sub>N</sub> is true only at the moment when the crate is about to start.</l-en></td><td><l-fr>μ<sub>k</sub> est presque toujours plus petit que μ<sub>s</sub>.</l-fr><l-en>μ<sub>k</sub> is almost always smaller than μ<sub>s</sub>.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#c6d4ff">2</button></td><td><l-fr>Le vrai contact</l-fr><l-en>The real contact</l-en></td><td><l-fr>Le vrai contact couvre souvent moins d’un centième de la base.</l-fr><l-en>The real contact often covers less than one hundredth of the base.</l-en></td><td><l-fr>À l’arrêt, les bosses s’accrochent mieux que pendant le glissement : μ<sub>s</sub> dépasse μ<sub>k</sub>.</l-fr><l-en>At rest, the bumps bond better than while sliding: μ<sub>s</sub> is greater than μ<sub>k</sub>.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffe7ad">3</button></td><td><l-fr>Le frottement qui fait avancer</l-fr><l-en>Friction that moves things</l-en></td><td><l-fr>Le frottement s’oppose au glissement entre deux surfaces, pas toujours au mouvement.</l-fr><l-en>Friction opposes the sliding between two surfaces, not always the motion.</l-en></td><td><l-fr>Au freinage aussi, a<sub>max</sub> = μ<sub>s</sub>g. Voilà pourquoi on attache les charges.</l-fr><l-en>When braking too, a<sub>max</sub> = μ<sub>s</sub>g. This is why loads are tied down.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe7ad">4</button></td><td><l-fr>Pousser en biais</l-fr><l-en>Pushing at an angle</l-en></td><td><l-fr>Au moment du départ : F cos θ = μ<sub>s</sub>(mg + F sin θ).</l-fr><l-en>At the moment it starts: F cos θ = μ<sub>s</sub>(mg + F sin θ).</l-en></td><td><l-fr>On isole F : F = μ<sub>s</sub>mg ÷ (cos θ − μ<sub>s</sub> sin θ).</l-fr><l-en>Solve for F: F = μ<sub>s</sub>mg ÷ (cos θ − μ<sub>s</sub> sin θ).</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe7ad">5</button></td><td><l-fr>L’angle qui bloque</l-fr><l-en>The locking angle</l-en></td><td><l-fr>Les deux droites deviennent parallèles quand cos θ = μ<sub>s</sub> sin θ.</l-fr><l-en>The two lines become parallel when cos θ = μ<sub>s</sub> sin θ.</l-en></td><td><l-fr>La masse n’y change rien : seul μ<sub>s</sub> fixe cet angle.</l-fr><l-en>The mass changes nothing: only μ<sub>s</sub> sets this angle.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#e6dcfb">6</button></td><td><l-fr>Coller, glisser, coller</l-fr><l-en>Stick, slip, stick</l-en></td><td><l-fr>Si μ<sub>s</sub> et μ<sub>k</sub> étaient égaux, le bloc avancerait sans à-coups.</l-fr><l-en>If μ<sub>s</sub> and μ<sub>k</sub> were equal, the block would move without jerks.</l-en></td><td><l-fr>Une porte qui grince et une craie qui crisse font la même chose.</l-fr><l-en>A squeaky door and a screeching piece of chalk do the same thing.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#e6dcfb">7</button></td><td><l-fr>Utile ou nuisible?</l-fr><l-en>Helpful or harmful?</l-en></td><td><l-fr>Utile : marcher, freiner, visser, faire un nœud, écrire.</l-fr><l-en>Helpful: walking, braking, using screws, tying knots, writing.</l-en></td><td><l-fr>Nuisible : la chaleur, l’usure, l’énergie perdue.</l-fr><l-en>Harmful: heat, wear, lost energy.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Glisse ou ne glisse pas?</l-fr><l-en>Does it slide or not?</l-en></h2>
+  <div class="fr"><p>On ne sait pas toujours d’avance si le corps glisse. Fais comme s’il ne glissait pas, puis vérifie.</p><ol><li>Trace le diagramme de forces et trouve F<sub>N</sub>. Elle ne vaut pas toujours mg.</li><li>Calcule le frottement <b>nécessaire</b> pour que le corps ne glisse pas, avec F<sub>rés</sub> = ma.</li><li>Calcule le frottement <b>possible</b> : μ<sub>s</sub>F<sub>N</sub>.</li><li>Compare. Si le nécessaire est plus petit, le corps ne glisse pas, et F<sub>f</sub> est le nécessaire. Sinon, il glisse, et F<sub>f</sub> = μ<sub>k</sub>F<sub>N</sub>.</li></ol></div>
+  <div class="en"><p>You do not always know in advance whether the object slides. Pretend that it does not, then check.</p><ol><li>Draw the free-body diagram and find F<sub>N</sub>. It is not always equal to mg.</li><li>Calculate the friction <b>needed</b> for the object not to slide, with F<sub>net</sub> = ma.</li><li>Calculate the friction <b>available</b>: μ<sub>s</sub>F<sub>N</sub>.</li><li>Compare. If the needed one is smaller, the object does not slide, and F<sub>f</sub> is the needed one. If not, it slides, and F<sub>f</sub> = μ<sub>k</sub>F<sub>N</sub>.</li></ol></div>
+</section>
+<section class="notes" id="exemple">
+  <h2><l-fr>Un freinage d’urgence</l-fr><l-en>An emergency stop</l-en></h2>
+  <div class="fr"><p>Un camion roule à 15 m/s et s’arrête en 25 m. Une caisse de 80 kg est posée sur le plateau, avec μ<sub>s</sub> = 0,40 et μ<sub>k</sub> = 0,30. Reste-t-elle en place?</p><p><b>Accélération du camion.</b> a = v<sup>2</sup> ÷ 2d = 225 ÷ 50 = 4,5 m/s<sup>2</sup>, vers l’arrière.</p><p><b>Frottement nécessaire.</b> F<sub>f</sub> = ma = 80 × 4,5 = 360 N.</p><p><b>Frottement possible.</b> μ<sub>s</sub>F<sub>N</sub> = 0,40 × 80 × 9,8 = 314 N.</p><p>360 N dépasse 314 N : la caisse glisse. Son accélération n’est plus que de μ<sub>k</sub>g = 2,9 m/s<sup>2</sup>. Pour s’arrêter, il lui faudrait 225 ÷ (2 × 2,94) = 38 m, soit 13 m de plus que le camion. Elle frapperait la cabine bien avant. Il faut donc l’attacher.</p></div>
+  <div class="en"><p>A truck is moving at 15 m/s and stops in 25 m. An 80 kg crate sits on the bed, with μ<sub>s</sub> = 0.40 and μ<sub>k</sub> = 0.30. Does it stay in place?</p><p><b>Acceleration of the truck.</b> a = v<sup>2</sup> ÷ 2d = 225 ÷ 50 = 4.5 m/s<sup>2</sup>, backwards.</p><p><b>Friction needed.</b> F<sub>f</sub> = ma = 80 × 4.5 = 360 N.</p><p><b>Friction available.</b> μ<sub>s</sub>F<sub>N</sub> = 0.40 × 80 × 9.8 = 314 N.</p><p>360 N is more than 314 N: the crate slides. Its acceleration is now only μ<sub>k</sub>g = 2.9 m/s<sup>2</sup>. To stop, it would need 225 ÷ (2 × 2.94) = 38 m, or 13 m more than the truck. It would hit the cab long before that. So it must be tied down.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Écrire F<sub>f</sub> = μ<sub>s</sub>F<sub>N</sub> pour tout corps immobile.</b> C’est la limite. Avant, le frottement vaut juste ce qu’il faut.</li><li><b>Remplacer F<sub>N</sub> par mg sans réfléchir.</b> Une force en biais, une pente ou un ascenseur changent F<sub>N</sub>.</li><li><b>Dire que le frottement est toujours contre le mouvement.</b> Il est contre le glissement. Sur le camion, il pousse la caisse vers l’avant.</li><li><b>Donner des unités à μ.</b> C’est une force divisée par une force : il n’en a pas.</li></ul></div>
+  <div class="en"><ul><li><b>Writing F<sub>f</sub> = μ<sub>s</sub>F<sub>N</sub> for any object at rest.</b> That is the limit. Before it, friction is just what is needed.</li><li><b>Replacing F<sub>N</sub> with mg without thinking.</b> A force at an angle, a slope or an elevator changes F<sub>N</sub>.</li><li><b>Saying that friction is always against the motion.</b> It is against the sliding. On the truck, it pushes the crate forwards.</li><li><b>Giving units to μ.</b> It is a force divided by a force: it has none.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. La livraison</l-fr><l-en>1. The delivery</l-en></a></li><li><a href="#ex2"><l-fr>2. Quel frottement?</l-fr><l-en>2. Which friction?</l-en></a></li><li><a href="#ex3"><l-fr>3. Cherche l’angle qui bloque</l-fr><l-en>3. Find the locking angle</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Explique avec tes mots</l-fr><l-en>5. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. La livraison</l-fr><l-en>1. The delivery</l-en></h2>
+  <p><l-fr>Le camion parcourt 100 m, arrêt compris : il accélère sur la première moitié et freine sur la seconde. Trouve le trajet le plus rapide pour chaque plateau, sans que la caisse glisse.</l-fr><l-en>The truck covers 100 m, stop included: it speeds up over the first half and brakes over the second. Find the fastest trip for each bed, without the crate sliding.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Quel frottement?</l-fr><l-en>2. Which friction?</l-en></h2>
+  <div class="trier" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Cherche l’angle qui bloque</l-fr><l-en>3. Find the locking angle</l-en></h2>
+  <p><l-fr>Une caisse de 50 kg. Change l’angle et la force : la caisse part si la poussée vers l’avant dépasse la limite du frottement. Pour chaque surface, à partir de quel angle est-ce impossible?</l-fr><l-en>A 50 kg crate. Change the angle and the force: the crate starts if the forward push is greater than the limit of friction. For each surface, from what angle does it become impossible?</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <p><l-fr>Utilise g = 9,8 m/s<sup>2</sup>. Bois sur bois : μ<sub>s</sub> = 0,50 et μ<sub>k</sub> = 0,30.</l-fr><l-en>Use g = 9.8 m/s<sup>2</sup>. Wood on wood: μ<sub>s</sub> = 0.50 and μ<sub>k</sub> = 0.30.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Explique avec tes mots</l-fr><l-en>5. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="4"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#balayage"><l-fr>Balayer la glace</l-fr><l-en>Sweeping the ice</l-en></a></li><li><a href="#histoire"><l-fr>Une loi trouvée deux fois</l-fr><l-en>A law found twice</l-en></a></li><li><a href="#metier"><l-fr>Un métier : tribologue</l-fr><l-en>A career: tribologist</l-en></a></li></ul>
+
+<section class="notes" id="balayage">
+  <h2><l-fr>Balayer la glace</l-fr><l-en>Sweeping the ice</l-en></h2>
+  <div class="fr"><p>Au curling, deux personnes frottent la glace devant la pierre. Le balai glisse, le frottement cinétique chauffe la surface, et la pierre rencontre moins de frottement. Elle ralentit donc moins et va plus loin. On utilise un frottement pour en réduire un autre!</p><p>En 2016, de nouvelles têtes de balai changeaient tellement la trajectoire des pierres que des équipes ont refusé de s’en servir. La Fédération mondiale de curling a demandé l’aide du Conseil national de recherches du Canada : pendant trois jours, on a mesuré la distance, la vitesse, l’accélération et la rotation des pierres, pour écrire de nouvelles règles.</p></div>
+  <div class="en"><p>In curling, two people rub the ice in front of the stone. The brush slides, kinetic friction warms the surface, and the stone meets less friction. So it slows down less and goes farther. One friction is used to reduce another!</p><p>In 2016, new brush heads changed the path of the stones so much that some teams refused to use them. The World Curling Federation asked the National Research Council of Canada for help: for three days, they measured the distance, speed, acceleration and rotation of the stones, to write new rules.</p></div>
+</section>
+<section class="notes" id="histoire">
+  <h2><l-fr>Une loi trouvée deux fois</l-fr><l-en>A law found twice</l-en></h2>
+  <div class="fr"><p>En 1493, Léonard de Vinci dessine dans un petit carnet des blocs tirés par un poids et une poulie. Il a compris que le frottement est proportionnel à la charge et qu’il ne dépend pas de l’aire. Il ne publie rien. Deux cents ans plus tard, Guillaume Amontons retrouve ces lois sans connaître le carnet, et elles portent son nom.</p><p>Ce sont des lois approchées, tirées de mesures. Elles marchent bien pour du bois ou du métal, moins bien pour un pneu mou, une surface très lisse ou un ruban adhésif. Dans ces cas, il faut revenir aux bosses et aux atomes.</p></div>
+  <div class="en"><p>In 1493, Leonardo da Vinci drew in a tiny notebook some blocks pulled by a weight over a pulley. He had understood that friction is proportional to the load and does not depend on the area. He published nothing. Two hundred years later, Guillaume Amontons found these laws again without knowing the notebook, and they bear his name.</p><p>They are approximate laws, drawn from measurements. They work well for wood or metal, less well for a soft tire, a very smooth surface or adhesive tape. In these cases, you must go back to the bumps and the atoms.</p></div>
+</section>
+<section class="notes" id="metier">
+  <h2><l-fr>Un métier : tribologue</l-fr><l-en>A career: tribologist</l-en></h2>
+  <div class="fr"><p>La tribologie est la science du frottement et de l’usure. En 2017, deux chercheurs ont estimé que 20 % de l’énergie utilisée dans le monde sert à vaincre le frottement, et que 3 % de plus sert à refaire les pièces usées. Selon leurs calculs, de meilleures surfaces et de meilleures huiles pourraient réduire ces pertes de 40 % en quinze ans.</p><p>Les tribologues travaillent avec des moteurs, des éoliennes, des freins de train ou des hanches artificielles. On y arrive par le génie mécanique, la chimie ou la science des matériaux.</p></div>
+  <div class="en"><p>Tribology is the science of friction and wear. In 2017, two researchers estimated that 20% of the energy used in the world goes into overcoming friction, and that another 3% goes into remaking worn parts. According to their calculations, better surfaces and better oils could reduce these losses by 40% in fifteen years.</p><p>Tribologists work with engines, wind turbines, train brakes or artificial hips. People get there through mechanical engineering, chemistry or materials science.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://pressbooks.online.ucf.edu/osuniversityphysics/chapter/6-2-friction/">UCF, University Physics, Friction</a></li><li><a href="https://link.springer.com/article/10.1007/s40544-017-0183-5">Holmberg and Erdemir, Influence of tribology on global energy consumption</a></li><li><a href="https://www.phys.unsw.edu.au/jw/Bows.html">UNSW, Bows and strings</a></li><li><a href="https://earthquakescanada.nrcan.gc.ca/historic-historique/events/17000126-en.php">Natural Resources Canada, The M9 Cascadia megathrust earthquake</a></li><li><a href="https://www.mcgill.ca/oss/article/technology-you-asked/why-do-curlers-sweep">McGill, Why do curlers sweep?</a></li><li><a href="https://www.canada.ca/en/national-research-council/news/2016/05/world-curling-federation-and-national-research-council-are-testing-curling-brushes-and-sweeping-technique.html">National Research Council, Testing curling brushes</a></li><li><a href="https://www.cam.ac.uk/research/news/study-reveals-leonardo-da-vincis-irrelevant-scribbles-mark-the-spot-where-he-first-recorded-the-laws">University of Cambridge, Leonardo and the laws of friction</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : B1.5, B2.1</l-fr><l-en>SPH4U curriculum (codes of the French document): B1.5, B2.1</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="ascenseur.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Le poids apparent</l-fr><l-en>Apparent weight</l-en></a>
+<a rel="next" href="satellites.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Les satellites</l-fr><l-en>Satellites</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph4u/frottement.html" data-title="Friction | SPH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Dynamics</a>
+<a data-to="index.html#E">Light</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph4u/frottement.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
