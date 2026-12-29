@@ -15,7 +15,9 @@ const Dc = {
   /* ================= time =================
      vu: there from a to b. scn: a part of a step, from a to b (no b: until the end). pas: a step function that comes in at each time of the list and gives how many have passed */
   vu: (t, a, b, d = .4) => seg(t, a, a + d) * (b == null ? 1 : 1 - seg(t, b - .35, b)),
+  sur(d, f) { const a = D; D = d; try { return f(); } finally { D = a; } },                       // draws on the canvas d instead of the player: for PLANCHES { vol(d) { Dc.sur(d, () => { ... }); } }
   scn: (t, a, b) => seg(t, a - .1, a + .45) * (b == null ? 1 : 1 - seg(t, b - .35, b + .05)),
+  nom(s, x, y, [a, b], r, o = {}) { const d = Math.hypot(x - a, y - b) || 1; D.nom(s, x, y, [a + (x - a) / d * r, b + (y - b) / d * r], { size: .5, ...o }); },     // a label with a line that stops at the edge of a round thing of radius r
   lab: (s, x, y, al = 1, bg, size = .5, o = {}) => D.pill(s, x, y, { al, size, bg, ...o }),       // a label on a plate
 
   /* ================= numbers =================
@@ -26,29 +28,30 @@ const Dc = {
   tr: (fr, en) => LG === 'en' ? en : fr,                                                            // for an activity; in a film use _
 
   /* ================= words and formulas =================
-     words with a white edge, readable on any drawing. Same marks as D.big: ~low~ ^high^ | new line. o.fleche = a vector arrow above the first letter */
+     words with a white edge, readable on any drawing. Same marks as D.big: ~low~ ^high^ | new line, F + the Unicode character 20D7 = F with the arrow of a vector (o.fleche = the same above the first letter) */
   mot(s, x, y, size, al = 1, o = {}) {
-    if (al < .01) return; const g = D.g, px = Math.max(o.min ?? D.min * .92, size * D.u), w = o.w || 700, L_ = String(s).split('|'), n = L_.length; g.save(); g.globalAlpha = al; g.lineJoin = 'round';
+    if (al < .01) return; const g = D.g, px = Math.max(o.min ?? D.min * .92, size * D.u), w = o.w || 700, L_ = String(s).replace(/([=≈]) \?/g, '$1\u00a0?').split('|'), n = L_.length; g.save(); g.globalAlpha = al; g.lineJoin = 'round';
     L_.forEach((q, i) => { const W = D.width(q, px, w), X0 = D.X(x) - (o.al === 'left' ? 0 : o.al === 'right' ? W : W / 2), Y = D.Y(y) + (i - (n - 1) / 2) * px * 1.18;
       for (const pass of o.halo === 0 ? [1] : [0, 1]) { let X = X0; g.textBaseline = 'middle'; g.textAlign = 'left'; g.strokeStyle = o.bord || '#fff'; g.lineWidth = px * .26; g.fillStyle = o.c || INK;
-        D.parts(q).forEach(([p, k], j) => { const f = k ? px * .68 : px; g.font = `${w} ${f}px ${FONT}`; const m = g.measureText(p).width, YY = Y + (k < 0 ? -px * .34 : k > 0 ? px * .26 : 0) + px * .04; pass ? g.fillText(p, X, YY) : g.strokeText(p, X, YY); if (o.fleche && !j && !i) this.chapeau(X, Y, g.measureText([...p][0]).width, px, pass ? o.c || INK : o.bord || '#fff', pass ? 0 : px * .2); X += m + (k ? px * .02 : 0); }); }
+        D.parts(q).forEach(([p, k, fl], j) => { const f = k ? px * .68 : px; g.font = `${w} ${f}px ${FONT}`; const m = g.measureText(p).width, YY = Y + (k < 0 ? -px * .34 : k > 0 ? px * .26 : 0) + px * .04; pass ? g.fillText(p, X, YY) : g.strokeText(p, X, YY); if (fl || o.fleche && !j && !i) this.chapeau(X, Y, g.measureText([...p][0]).width, px, pass ? o.c || INK : o.bord || '#fff', pass ? 0 : px * .2); X += m + (k ? px * .02 : 0); }); }
       if (al > .5 && o.note !== false) D.boites.push({ s: q, m: 1, x: X0, y: Y - px * .55, w: W, h: px * 1.1, px }); });
     g.restore(); g.globalAlpha = 1;
   },
   chapeau(X, Y, w, px, c, plus = 0) { const g = D.g, y = Y - px * .60, l = Math.max(w, px * .5), x = X + w / 2 - l / 2; g.save(); g.strokeStyle = g.fillStyle = c; g.lineWidth = px * .065 + plus; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + l * .8, y); g.stroke(); g.beginPath(); g.moveTo(x + l * 1.06, y); g.lineTo(x + l * .70, y - px * .15); g.lineTo(x + l * .70, y + px * .15); g.closePath(); if (plus) g.stroke(); g.fill(); g.restore(); },   // the small arrow above the letter of a vector
-  /* a formula. F = a list of pieces: 'text' (~low~ ^high^), { f: [top, bottom] } a fraction, { r: inside } a square root, { v: 'F' } a letter with a vector arrow, { t: 'text', c: colour, w: weight } a coloured piece, { p: inside } large parentheses, { b: inside, c: plate } on a coloured plate. A piece can hold a list; al = its opacity.
+  /* a formula. F = a list of pieces: 'text' (~low~ ^high^), { f: [top, bottom] } a fraction, { r: inside } a square root, { v: 'F' } a letter with a vector arrow, { t: 'text', c: colour, w: weight } a coloured piece, { p: inside } large parentheses, { b: inside, c: plate } on a coloured plate. { x: piece, k: 0 to 1, c: colour } a piece crossed out: k = how much of the line is drawn. A piece can hold a list; al = its opacity.
      Dc.eq(['v~moy~ = ', { f: ['Δd', 'Δt'] }, ' = ', { t: '5,0 m/s', c: Dc.C.v }], x, y, .6, al). (x, y) = the middle, o.al: 'left' = starts at x. Gives back its width in units */
   eq(F, x, y, size, al = 1, o = {}) {
     const px = Math.max(o.min ?? 0, size * D.u), w0 = o.w || 650, g = D.g;
     const voir = (q, px, c, w) => {                                                                // gives { w, h: above the middle, b: below, d(X, Y, al) }
-      if (q == null) q = ''; if (typeof q === 'number') q = String(q);
+      if (q == null) q = ''; if (typeof q === 'number') q = String(q); if (typeof q === 'string') q = q.replace(/([=≈]) \?/g, '$1\u00a0?');
       if (typeof q === 'string') return { w: D.width(q, px, w), h: px * (/\^|[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]/.test(q) ? .72 : .56), b: px * (/~|[₀-₉₊₋]/.test(q) ? .62 : .54), d: (X, Y, a) => { g.globalAlpha = a; g.fillStyle = c; D.text(q, X, Y, px, w); g.globalAlpha = 1; } };
       if (Array.isArray(q)) { const L_ = q.map(z => voir(z, px, c, w)); return { w: L_.reduce((s, z) => s + z.w, 0), h: Math.max(...L_.map(z => z.h)), b: Math.max(...L_.map(z => z.b)), d: (X, Y, a) => { for (const z of L_) { z.d(X, Y, a); X += z.w; } } }; }
-      const C = q.c && !q.b ? q.c : c, W = q.w || w, A = q.al ?? 1; let R;
+      const C = q.c && !q.b && !q.x ? q.c : c, W = q.w || w, A = q.al ?? 1; let R;
       if (q.f) { const n = voir(q.f[0], px * .94, C, W), m = voir(q.f[1], px * .94, C, W), l = Math.max(n.w, m.w) + px * .34, e = px * .13; R = { w: l + px * .16, h: n.h + n.b + e, b: m.h + m.b + e, d: (X, Y, a) => { X += px * .08; n.d(X + (l - n.w) / 2, Y - e - n.b, a); m.d(X + (l - m.w) / 2, Y + e + m.h, a); g.globalAlpha = a; g.fillStyle = q.trait || C; g.fillRect(X, Y - px * .03, l, Math.max(1.2, px * .065)); g.globalAlpha = 1; } }; }
       else if (q.r) { const n = voir(q.r, px, C, W); R = { w: n.w + px * .74, h: n.h + px * .16, b: n.b, d: (X, Y, a) => { g.globalAlpha = a; g.strokeStyle = C; g.lineWidth = Math.max(1.2, px * .065); g.lineJoin = 'round'; g.beginPath(); const t = Y - n.h - px * .08, f = Y + n.b; g.moveTo(X + px * .06, Y + px * .10); g.lineTo(X + px * .18, Y + px * .02); g.lineTo(X + px * .34, f - px * .04); g.lineTo(X + px * .54, t); g.lineTo(X + n.w + px * .66, t); g.stroke(); g.globalAlpha = 1; n.d(X + px * .58, Y, a); } }; }
       else if (q.v) { const n = voir(q.v, px, C, W), l1 = D.width([...q.v][0] === 'Δ' ? q.v.slice(0, 2) : [...q.v][0], px, W), d0 = [...q.v][0] === 'Δ' ? D.width('Δ', px, W) : 0; R = { w: n.w, h: px * .82, b: n.b, d: (X, Y, a) => { n.d(X, Y, a); g.globalAlpha = a; this.chapeau(X + d0, Y, l1 - d0, px, C); g.globalAlpha = 1; } }; }
       else if (q.p) { const n = voir(q.p, px, C, W), H = Math.max(n.h, n.b), k = px * .30; R = { w: n.w + 2 * k, h: n.h, b: n.b, d: (X, Y, a) => { n.d(X + k, Y, a); g.globalAlpha = a; g.strokeStyle = C; g.lineWidth = Math.max(1.2, px * .07); for (const s of [0, 1]) { const x0 = s ? X + n.w + 2 * k - px * .22 : X + px * .22, e = s ? px * .17 : -px * .17; g.beginPath(); g.moveTo(x0, Y - H); g.quadraticCurveTo(x0 + e * 1.4, Y, x0, Y + H); g.stroke(); } g.globalAlpha = 1; } }; }
+      else if (q.x) { const n = voir(q.x, px, q.fg || c, W); R = { w: n.w, h: n.h, b: n.b, d: (X, Y, a) => { n.d(X, Y, a); const k = q.k ?? 1; if (k <= 0) return; const x0 = X - px * .06, y0 = Y + n.b * .84; g.globalAlpha = a; g.strokeStyle = q.c || Dc.C.F; g.lineWidth = Math.max(1.4, px * .085); g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + (n.w + px * .12) * k, y0 - (n.b + n.h) * .84 * k); g.stroke(); g.globalAlpha = 1; } }; }
       else if (q.b) { const n = voir(q.b, px, q.fg || c, W), k = px * .30; R = { w: n.w + 2 * k, h: n.h + px * .14, b: n.b + px * .14, d: (X, Y, a) => { g.globalAlpha = a; g.fillStyle = q.c || Dc.P.or; D.rr(X, Y - n.h - px * .14, n.w + 2 * k, n.h + n.b + px * .28, px * .3); g.fill(); g.globalAlpha = 1; n.d(X + k, Y, a); } }; }
       else R = voir(q.t, q.z ? px * q.z : px, C, W);
       return A === 1 ? R : { ...R, d: (X, Y, a) => A > .01 && R.d(X, Y, a * A) };
@@ -92,8 +95,8 @@ const Dc = {
       axes(al = 1) {
         if (al < .01) return; const m = Math.max(D.min * .86, s * D.u) / D.u; if (o.fond !== 0) D.plaque(o.x, o.y, o.w + .1, o.h + .1, o.fond || 'rgba(255,255,255,.72)', al, .1);
         if (o.grille !== 0) { for (const q of o.ys || []) if (q !== z0) D.ligne([P(x0, q), P(o.xmax, q)], '#cfd5e2', .03, al); for (const q of o.xs || []) if (q !== v0) D.ligne([P(q, y0), P(q, o.ymax)], '#dde2ec', .03, al); }
-        for (const q of o.ys || []) D.big(o.fy ? o.fy(q) : g.nb(q, dy), X(x0) - .16, Y(q), s, al, { al: 'right', w: 550, note: false, min: D.min * .86 });
-        for (const q of o.xs || []) { if (q === v0 && z0 > y0) continue; D.ligne([P(q, z0), [X(q), Y(z0) - .11]], INK, .045, al); D.big(o.fx ? o.fx(q) : g.nb(q, dx), X(q), Y(z0) - .16 - m * .62, s, al, { w: 550, note: false, min: D.min * .86 }); }
+        for (const q of o.ys || []) D.big(o.fy ? o.fy(q) : q ? g.nb(q, dy) : '0', X(x0) - .16, Y(q), s, al, { al: 'right', w: 550, note: false, min: D.min * .86 });
+        for (const q of o.xs || []) { if (q === v0 && z0 > y0) continue; D.ligne([P(q, z0), [X(q), Y(z0) - .11]], INK, .045, al); D.big(o.fx ? o.fx(q) : q ? g.nb(q, dx) : '0', X(q), Y(z0) - .16 - m * .62, s, al, { w: 550, note: false, min: D.min * .86 }); }
         D.ligne([P(x0, y0), [X(x0), Y(o.ymax) + .32]], INK, .065, al, { fleche: 1, tete: .26 }); D.ligne([P(x0, z0), [X(o.xmax) + .36, Y(z0)]], INK, .065, al, { fleche: 1, tete: .26 });
         if (o.yt) D.big(o.yt, X(x0) + (o.ytx ?? .22), Y(o.ymax) + .36, s * 1.08, al, { al: 'left', w: 700, min: D.min, note: o.note }); if (o.xt) D.big(o.xt, X(o.xmax) + (o.xtx ?? .5), Y(z0) + (o.xty ?? .42), s * 1.08, al, { al: 'right', w: 700, min: D.min, note: o.note });
       },
@@ -121,14 +124,15 @@ const Dc = {
   ombre(x, y, w, al = 1) { D.pic('ombre', x, y, w * 1.2, al * .55, 0, Math.min(.16, .42 / w)); },                       // the shadow on the ground, w units wide
 
   /* ================= places =================
-     sol(y, kind): the ground from y down to the bottom of the picture. kinds: herbe, route, terre, glace, neige, sable, bois (a wooden floor or a table), beton, eau. o.dx = metres travelled by the camera: the marks move back. o.z = units for one metre, o.h = thickness (else to the bottom) */
-  SOLS: { herbe: ['#8fcb6b', '#5fa14a', '#74b455'], route: ['#6d7283', '#565b6c', '#7d8294'], terre: ['#c39a6b', '#9d7448', '#d0aa7d'], glace: ['#e9f5ff', '#bfe0f7', '#ffffff'], neige: ['#ffffff', '#dbe7f5', '#ffffff'], sable: ['#f1dca6', '#dcbf7e', '#f8e8bd'], bois: ['#d9a86c', '#b98348', '#e9c08a'], beton: ['#c9ced9', '#a9b0bf', '#dde1ea'], eau: ['#6fb7ea', '#2f7fc6', '#a9d8f6'] },
+     sol(y, kind): the ground from y down to the bottom of the picture. kinds: herbe, route, terre, glace, neige, sable, bois (a wooden floor or a table), beton, eau, lune, mars. o.dx = metres travelled by the camera: the marks move back. o.z = units for one metre, o.h = thickness (else to the bottom) */
+  SOLS: { herbe: ['#8fcb6b', '#5fa14a', '#74b455'], route: ['#6d7283', '#565b6c', '#7d8294'], terre: ['#c39a6b', '#9d7448', '#d0aa7d'], glace: ['#e9f5ff', '#bfe0f7', '#ffffff'], neige: ['#ffffff', '#dbe7f5', '#ffffff'], sable: ['#f1dca6', '#dcbf7e', '#f8e8bd'], bois: ['#d9a86c', '#b98348', '#e9c08a'], beton: ['#c9ced9', '#a9b0bf', '#dde1ea'], eau: ['#6fb7ea', '#2f7fc6', '#a9d8f6'], lune: ['#c6c9d1', '#9599a5', '#e2e4ea'], mars: ['#d98a5e', '#a9563a', '#efac86'] },
   sol(y, kind = 'herbe', al = 1, o = {}) {
     if (al < .01) return; const b = D.bords, g = D.g, [c0, c1, c2] = this.SOLS[kind], x0 = o.x0 ?? b.l - .2, x1 = o.x1 ?? b.r + .2, bas = o.h ? y - o.h : b.b - .2, z = o.z || 1, dx = (o.dx || 0) * z; g.save(); g.globalAlpha = al; const q = g.createLinearGradient(0, D.Y(y), 0, D.Y(Math.max(bas, y - 3))); q.addColorStop(0, c0); q.addColorStop(1, c1); g.fillStyle = q; g.beginPath(); g.rect(D.X(x0), D.Y(y), (x1 - x0) * D.u, (y - bas) * D.u); g.fill(); g.clip(); g.globalAlpha = al;
     D.ligne([[x0, y - .04], [x1, y - .04]], c2, .09, al);
     if (kind === 'herbe' || kind === 'neige') for (let i = Math.floor((x0 + dx) / .55); i * .55 - dx < x1; i++) { const x = i * .55 - dx + hasard(i) * .3; if (kind === 'herbe') D.ligne([[x, y - .32 - hasard(i + 9) * .5], [x + .07, y - .18 - hasard(i + 9) * .5]], '#4f8f3d', .035, al * .5); }
     if (kind === 'bois') { for (const k of [.42, .95, 1.6]) if (y - k > bas) D.ligne([[x0, y - k], [x1, y - k]], '#a8733b', .03, al * .55); for (let i = Math.floor((x0 + dx) / 3.1); i * 3.1 - dx < x1; i++) for (const [k, k2, e] of [[0, .42, 0], [.42, .95, 1.4], [.95, 1.6, .6]]) { const x = i * 3.1 + e - dx; if (y - k2 > bas - .3) D.ligne([[x, y - k], [x, y - k2]], '#a8733b', .03, al * .55); } }
     if (kind === 'route' && o.ligne !== 0) for (let i = Math.floor((x0 + dx) / (5 * z)); i * 5 * z - dx < x1; i++) { const x = i * 5 * z - dx; D.ligne([[x, y - (o.yl ?? .42)], [x + 2.4 * z, y - (o.yl ?? .42)]], '#ffe9a8', .085, al); }
+    if (kind === 'lune' || kind === 'mars') for (let i = Math.floor((x0 + dx) / 2.6); i * 2.6 - dx < x1; i++) { const x = i * 2.6 - dx + hasard(i + 5) * 1.6, Y = y - .34 - hasard(i) * .9, r = .28 + .5 * hasard(i + 8); g.globalAlpha = al * .55; g.fillStyle = sombre(c1, .12); g.beginPath(); g.ellipse(D.X(x), D.Y(Y), r * D.u, r * .26 * D.u, 0, 0, 7); g.fill(); g.fillStyle = c2; g.beginPath(); g.ellipse(D.X(x), D.Y(Y - .05), r * .92 * D.u, r * .20 * D.u, 0, 0, 7); g.fill(); g.fillStyle = c1; g.beginPath(); g.ellipse(D.X(x), D.Y(Y - .01), r * .86 * D.u, r * .18 * D.u, 0, 0, 7); g.fill(); }
     if (kind === 'eau') for (let i = 0; i < 3; i++) { const P = []; for (let x = x0; x <= x1 + .2; x += .25) P.push([x, y - .28 - i * .55 + .05 * Math.sin((x + dx) * 2.4 + i * 2 + (o.t || 0) * 1.6)]); D.ligne(P, '#bfe3fa', .04, al * .6); }
     if (kind === 'glace') for (let i = Math.floor((x0 + dx) / 2.3); i * 2.3 - dx < x1; i++) { const x = i * 2.3 - dx + hasard(i) * 1.2; D.ligne([[x, y - .2 - hasard(i + 3) * .5], [x + .7, y - .24 - hasard(i + 3) * .5]], '#ffffff', .045, al * .9); }
     g.restore(); g.globalAlpha = 1;
@@ -148,6 +152,15 @@ const Dc = {
   immeuble(x, y, z, o = {}) { const w = o.w || 14, h = o.h || 30, c = o.c || '#8fa3bf'; this.plume(x, y, z, o, (g, p) => { p(`M${-w / 2} 0 H${w / 2} V${h} H${-w / 2} Z`, [clair(c, .1), sombre(c, .15), h, 0]); for (let j = 0; j * 3 + 3 < h; j++) for (let i = 0; i < Math.floor(w / 2.6); i++) p(`M${-w / 2 + 1 + i * 2.6} ${j * 3 + 1} h1.5 v1.4 h-1.5 Z`, o.nuit && hasard(i * 7 + j * 13) > .45 ? '#ffe08a' : '#dbe8f5'); }); },
   /* the CN Tower, 553 m */
   tourCN(x, y, z, o = {}) { this.plume(x, y, z, o, (g, p) => { p('M-33 0 L-7 330 H7 L33 0 L12 0 L0 40 L-12 0 Z', ['#d5dae4', '#aab2c2', 340, 0]); p('M0 40 L7 330 H14 L33 0 H12 Z', 'rgba(40,50,80,.14)'); p('M-24 338 C-24 330 24 330 24 338 L20 352 H-20 Z', ['#8b95aa', '#5e6880', 352, 332]); p('M-20 352 H20 L17 364 H-17 Z', '#d8dde7'); p('M-6 364 H6 L4 447 H-4 Z', '#c7cdd9'); p('M-9 447 H9 V456 H-9 Z', '#7d879c'); p('M-3 456 H3 L.6 553 H-.6 Z', '#e4e8ef'); }); },
+
+  /* a window with round corners in which f draws a scene around (0, 0) = its middle: sky, ground and the rest stay inside. For a scene beside formulas, or two scenes side by side */
+  vue(x, y, w, h, al, f, o = {}) { if (al < .01) return; D.groupe(al, () => { D.plaque(x, y, w, h, o.fond || '#dfeafa', 1, o.r ?? .3); D.coupe(() => D.rr(D.X(x - w / 2), D.Y(y + h / 2), w * D.u, h * D.u, (o.r ?? .3) * D.u), () => D.monde(x, y, 1, () => f(w, h))); }); },
+  /* a planet, r = its radius in units: 'terre', 'lune', 'mars'. The lesson must first ask for its picture, at the top of film.js: Dc.charge('terre', 'mars') */
+  charge(...n) { charger(Object.fromEntries(n.map(q => ['Dc_' + q, '/ph3/outils/astres/' + q + '.webp']))); },
+  astre(n, x, y, r, al = 1, rot = 0) { D.pic('Dc_' + n, x, y, 2 * r, al, rot); },
+  /* a feather of length l and a hammer of length l: (x, y) = the middle, rot in radians (0 = lying flat, the point or the head to the right) */
+  plumette(x, y, l, rot = 0, al = 1, c = '#f7f4ec') { this.plume(x, y, l, { rot, al }, (g, p) => { p('M-.5 0 L-.30 .015 C-.28 .10 -.18 .15 -.02 .15 C.22 .15 .42 .09 .5 0 C.40 -.10 .18 -.14 -.04 -.13 C-.2 -.12 -.28 -.08 -.30 -.015 Z', [c, sombre(c, .14), .15, -.14], sombre(c, .38), .008); p('M-.5 0 C-.2 .02 .2 .02 .48 0', null, sombre(c, .5), .012); let q = ''; for (let i = 0; i < 9; i++) { const X = -.24 + i * .075; q += `M${X} .008 l.07 ${.115 - Math.abs(i - 4) * .008} M${X} 0 l.07 ${-.10 + Math.abs(i - 4) * .008} `; } p(q, null, sombre(c, .26), .005); p('M.12 .15 l.05 -.09 M-.12 -.125 l.05 .08', null, sombre(c, .1), .018); }); },
+  marteau(x, y, l, rot = 0, al = 1) { this.plume(x, y, l, { rot, al }, (g, p) => { p('M-.5 -.045 H.36 V.045 H-.5 C-.53 .03 -.53 -.03 -.5 -.045 Z', ['#e9b872', '#b97a35', .045, -.045], '#8a5a24', .008); p('M-.5 -.05 H-.22 V.05 H-.5 C-.54 .03 -.54 -.03 -.5 -.05 Z', '#3c4156'); p('M.33 -.17 H.46 V.12 C.46 .19 .42 .24 .34 .27 C.36 .2 .33 .14 .33 .08 Z', ['#c6ccd8', '#6f788e', .27, -.17], '#4b5165', .01); p('M.315 -.20 H.475 V-.14 H.315 Z', '#8d96a8', '#4b5165', .008); }); },
 
   /* ================= vehicles (side view, in metres, facing right) ================= */
   /* a wheel at (x, r): r = radius, d = metres travelled. For the pen */
@@ -256,6 +269,10 @@ const Dc = {
   /* someone on a bicycle; o.d = metres travelled (turns the wheels and the pedals), o.c = colour of the bike */
   cycliste(x, y, z, o = {}) {
     const a = -(o.d || 0) / 2.6, P = [[-.02 + .17 * Math.cos(a), .28 + .17 * Math.sin(a) - .05], [-.02 - .17 * Math.cos(a), .28 - .17 * Math.sin(a) - .05]]; this.ombre(x, y, 1.9 * z, o.al ?? 1); const go = () => { this.plume(x, y, z, { sens: o.sens }, (g, p) => { this.velo_(g, p, o); g.strokeStyle = '#4b5165'; g.lineWidth = .028; g.beginPath(); g.moveTo(P[0][0], P[0][1] + .04); g.lineTo(P[1][0], P[1][1] + .04); g.stroke(); }); this.perso(x, y, z, { coiffure: 'casque', cheveux: '#e23b2e', short: 1, ...o, d: 0, al: 1, ombre: 0, hanche: [-.20, .99], pose: { t: 40, te: -28 }, mains: [[.44, .95], [.43, .95]], pieds: P, coude: -1 }); }; (o.al ?? 1) < .985 ? D.groupe(o.al, go) : go();
+  },
+  /* an astronaut in a suit: the same poses and options as Dc.perso */
+  astronaute(x, y, z, o = {}) {
+    const S = { peau: '#e3e7f0', haut: '#eef1f7', bas: '#dfe4ee', pied: '#aeb6c8', manches: 1, coiffure: 'chauve', ...o, dans(g, J) { const [tx, ty] = J.tete, [hx, hy] = J.hanche, [ex, ey] = J.ep, a = Math.atan2(ey - hy, ex - hx) - Math.PI / 2; g.save(); g.translate((hx + ex) / 2, (hy + ey) / 2); g.rotate(a); g.fillStyle = '#c3cad9'; g.beginPath(); g.moveTo(-.12, -.18); g.lineTo(-.32, -.16); g.quadraticCurveTo(-.36, .1, -.32, .30); g.lineTo(-.10, .32); g.closePath(); g.fill(); g.fillStyle = '#eef1f7'; g.fillRect(-.12, -.24, .25, .50); g.fillStyle = '#9aa3b8'; g.fillRect(-.02, .02, .13, .12); g.fillStyle = '#d8322a'; g.fillRect(0, .05, .03, .03); g.fillStyle = '#1f55e0'; g.fillRect(.05, .05, .03, .03); g.restore(); g.fillStyle = '#f7f8fb'; g.beginPath(); g.arc(tx, ty + .01, .175, 0, 7); g.fill(); g.strokeStyle = '#b3bccd'; g.lineWidth = .015; g.stroke(); const q = g.createLinearGradient(tx, ty + .13, tx + .1, ty - .1); q.addColorStop(0, '#ffe08a'); q.addColorStop(1, '#a86a10'); g.fillStyle = q; g.beginPath(); g.ellipse(tx + .07, ty + .015, .105, .115, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.ellipse(tx + .10, ty + .06, .03, .02, .6, 0, 7); g.fill(); } }; return this.perso(x, y, z, S);
   },
   /* someone seen from the front, 1.72 m, arms down: for a scale or an elevator. (x, y) = under the feet */
   face(x, y, z, o = {}) {
