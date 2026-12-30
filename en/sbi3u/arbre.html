@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tree of life | SBI3U</title>
+<meta name="description" content="Is a mushroom closer to the maple or to you? The tree of life answers this kind of question.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/bi3/arbre/lecon.js" defer></script>
+<script src="../../assets/bi3/outils/commun.js" defer></script>
+<script src="../../assets/bi3/outils/vivant.js" defer></script>
+<script src="../../assets/bi3/outils/nature.js" defer></script>
+<script src="../../assets/bi3/arbre/film.js" defer></script>
+<script src="../../assets/bi3/arbre/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sbi3u" data-lesson="arbre" data-media="../bi3/arbre/" data-world="bi3B">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Diversity</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mitosis, evolution, bacteria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sbi3u/arbre.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Biodiversité</l-fr><l-en>Diversity of living things</l-en></a></p>
+<h1><l-fr>L’arbre du vivant</l-fr><l-en>The tree of life</l-en></h1>
+<p class="intro"><l-fr>Un champignon est-il plus proche de l’érable ou de toi? L’arbre du vivant répond à ce genre de question.</l-fr><l-en>Is a mushroom closer to the maple or to you? The tree of life answers this kind of question.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : L’arbre du vivant" data-en="Animated lesson: The tree of life">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">L’arbre du vivant</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="L’arbre du vivant"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#regnes"><l-fr>Les six règnes</l-fr><l-en>The six kingdoms</l-en></a></li><li><a href="#gestes"><l-fr>Lire un arbre en trois gestes</l-fr><l-en>Reading a tree in three moves</l-en></a></li><li><a href="#pieges"><l-fr>Les erreurs à éviter</l-fr><l-en>Mistakes to avoid</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Lire un arbre phylogénétique : trouver un ancêtre commun et dire quelles espèces sont les plus proches.</l-fr><l-en>Read a phylogenetic tree: find a common ancestor and say which species are closest.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Distinguer les trois domaines, et les procaryotes des eucaryotes.</l-fr><l-en>Tell the three domains apart, and prokaryotes from eukaryotes.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Placer un être vivant dans l’un des six règnes.</l-fr><l-en>Place a living thing in one of the six kingdoms.</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Reconnaître un clade.</l-fr><l-en>Recognize a clade.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Expliquer comment on bâtit un arbre avec de l’ADN, et pourquoi il change.</l-fr><l-en>Explain how a tree is built from DNA, and why it changes.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffd08a">1</button></td><td><l-fr>Lire un arbre</l-fr><l-en>Reading a tree</l-en></td><td><l-fr>Deux espèces sont proches si leur ancêtre commun est récent.</l-fr><l-en>Two species are close if their common ancestor is recent.</l-en></td><td><l-fr>Être voisins au bout des branches ne veut rien dire.</l-fr><l-en>Sitting side by side at the tips means nothing.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#a9dcd6">2</button></td><td><l-fr>Trois domaines</l-fr><l-en>Three domains</l-en></td><td><l-fr>Bactéries, archées, eucaryotes : trois domaines.</l-fr><l-en>Bacteria, archaea, eukaryotes: three domains.</l-en></td><td><l-fr>Procaryote veut dire « sans noyau ». Eucaryote veut dire « avec un noyau ».</l-fr><l-en>Prokaryote means “without a nucleus”. Eukaryote means “with a nucleus”.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#a9dcd6">3</button></td><td><l-fr>Six règnes</l-fr><l-en>Six kingdoms</l-en></td><td><l-fr>Six règnes : bactéries, archées, protistes, végétaux, mycètes, animaux.</l-fr><l-en>Six kingdoms: bacteria, archaea, protists, plants, fungi, animals.</l-en></td><td><l-fr>Un mycète n’est pas une plante : il ne fabrique pas sa nourriture.</l-fr><l-en>A fungus is not a plant: it does not make its own food.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#f7b3bd">4</button></td><td><l-fr>Des cousins inattendus</l-fr><l-en>Unexpected cousins</l-en></td><td><l-fr>Un clade : un ancêtre et tous ses descendants, sans en oublier.</l-fr><l-en>A clade: an ancestor and all of its descendants, with none left out.</l-en></td><td><l-fr>Le mode de vie change vite. La parenté, elle, reste écrite dans l’ADN.</l-fr><l-en>Ways of life change fast. Relatedness stays written in the DNA.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#f7b3bd">5</button></td><td><l-fr>Un arbre bâti avec des lettres</l-fr><l-en>A tree built from letters</l-en></td><td><l-fr>Moins il y a de différences, plus l’ancêtre commun est récent.</l-fr><l-en>The fewer the differences, the more recent the common ancestor.</l-en></td><td><l-fr>Un arbre est une hypothèse. On le corrige quand de meilleures preuves arrivent.</l-fr><l-en>A tree is a hypothesis. It is corrected when better evidence comes in.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#f7b3bd">6</button></td><td><l-fr>Au pied de l’arbre</l-fr><l-en>At the foot of the tree</l-en></td><td><l-fr>Tous les êtres vivants sont parents.</l-fr><l-en>All living things are related.</l-en></td><td><l-fr>LUCA n’est pas le premier être vivant. C’est le plus récent ancêtre que nous avons tous en commun.</l-fr><l-en>LUCA is not the first living thing. It is the most recent ancestor that we all share.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="regnes">
+  <h2><l-fr>Les six règnes</l-fr><l-en>The six kingdoms</l-en></h2>
+  <div class="fr"><div class="defile"><table class="compare"><thead><tr><td></td><th scope="col">Noyau</th><th scope="col">Nombre de cellules</th><th scope="col">Sa nourriture</th><th scope="col">Exemples</th></tr></thead><tbody>
+      <tr><th scope="row">Bactéries</th><td>non</td><td>une</td><td>presque toutes les façons : absorber, utiliser la lumière ou des substances minérales</td><td><i>E. coli</i>, cyanobactéries</td></tr>
+      <tr><th scope="row">Archées</th><td>non</td><td>une</td><td>des gaz, des minéraux ou des restes d’êtres vivants</td><td>microbes des lacs très salés, des sources chaudes, du ventre des vaches</td></tr>
+      <tr><th scope="row">Protistes</th><td>oui</td><td>une, souvent; beaucoup chez les grandes algues</td><td>selon l’espèce : lumière, proies ou restes</td><td>paramécie, diatomée, amibe, laminaire</td></tr>
+      <tr><th scope="row">Végétaux</th><td>oui</td><td>beaucoup</td><td>fabriquée avec la lumière (photosynthèse)</td><td>mousse, fougère, érable</td></tr>
+      <tr><th scope="row">Mycètes</th><td>oui</td><td>beaucoup; une chez les levures</td><td>digérée dehors, puis absorbée</td><td>amanite, moisissure, levure</td></tr>
+      <tr><th scope="row">Animaux</th><td>oui</td><td>beaucoup</td><td>mangée</td><td>éponge, abeille, lynx</td></tr></tbody></table></div><p>Certains manuels disent <b>eubactéries</b> pour les bactéries et <b>archéobactéries</b> pour les archées. Le nombre de règnes change aussi d’un livre à l’autre : beaucoup de biologistes divisent les protistes en plusieurs groupes.</p></div>
+  <div class="en"><div class="defile"><table class="compare"><thead><tr><td></td><th scope="col">Nucleus</th><th scope="col">Number of cells</th><th scope="col">Its food</th><th scope="col">Examples</th></tr></thead><tbody>
+      <tr><th scope="row">Bacteria</th><td>no</td><td>one</td><td>almost every way: absorbing, using light or using minerals</td><td><i>E. coli</i>, cyanobacteria</td></tr>
+      <tr><th scope="row">Archaea</th><td>no</td><td>one</td><td>gases, minerals or the remains of living things</td><td>microbes of very salty lakes, hot springs, the bellies of cows</td></tr>
+      <tr><th scope="row">Protists</th><td>yes</td><td>often one; many in the large algae</td><td>depends on the species: light, prey or remains</td><td>paramecium, diatom, amoeba, kelp</td></tr>
+      <tr><th scope="row">Plants</th><td>yes</td><td>many</td><td>made with light (photosynthesis)</td><td>moss, fern, maple</td></tr>
+      <tr><th scope="row">Fungi</th><td>yes</td><td>many; one in yeasts</td><td>digested outside, then absorbed</td><td>fly agaric, mould, yeast</td></tr>
+      <tr><th scope="row">Animals</th><td>yes</td><td>many</td><td>eaten</td><td>sponge, bee, lynx</td></tr></tbody></table></div><p>Some textbooks say <b>eubacteria</b> for bacteria and <b>archaebacteria</b> for archaea. The number of kingdoms also changes from one book to another: many biologists split the protists into several groups.</p></div>
+</section>
+<section class="notes" id="gestes">
+  <h2><l-fr>Lire un arbre en trois gestes</l-fr><l-en>Reading a tree in three moves</l-en></h2>
+  <div class="fr"><ol><li>Pose un doigt sur chacune des deux espèces, au bout de leur branche.</li><li>Descends les deux branches en même temps, jusqu’au premier nœud où tes doigts se rencontrent. C’est leur ancêtre commun le plus récent.</li><li>Fais la même chose avec une autre paire. La paire dont le nœud est le plus loin du pied, donc le plus récent, est la plus proche.</li></ol><p>Un arbre peut être dessiné debout, couché ou en rond. Les trois gestes ne changent pas.</p></div>
+  <div class="en"><ol><li>Put one finger on each of the two species, at the tip of its branch.</li><li>Move down both branches at the same time, until the first node where your fingers meet. That is their most recent common ancestor.</li><li>Do the same with another pair. The pair whose node is farthest from the foot, and so most recent, is the closer one.</li></ol><p>A tree can be drawn standing, lying down or in a circle. The three moves do not change.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les erreurs à éviter</l-fr><l-en>Mistakes to avoid</l-en></h2>
+  <div class="fr"><ul><li><b>« Ces deux espèces sont voisines sur le dessin, donc proches. »</b> Non. On peut faire pivoter chaque branche. Seul le nœud commun compte.</li><li><b>« L’humain descend du chimpanzé. »</b> Non. L’humain et le chimpanzé vivent tous les deux aujourd’hui. Ils ont un ancêtre commun, qui n’était ni l’un ni l’autre.</li><li><b>« Un arbre montre un progrès, de la bactérie à l’humain. »</b> Non. Toutes les espèces au bout des branches ont derrière elles le même temps d’évolution. Une bactérie d’aujourd’hui est aussi « moderne » que toi.</li><li><b>« Procaryote, c’est un domaine. »</b> Non. Ce mot dit seulement que la cellule n’a pas de noyau. Les bactéries et les archées sont deux domaines.</li></ul></div>
+  <div class="en"><ul><li><b>“These two species are side by side in the drawing, so they are close.”</b> No. Every branch can be turned. Only the shared node counts.</li><li><b>“Humans descend from chimpanzees.”</b> No. Humans and chimpanzees both live today. They have a common ancestor, which was neither one nor the other.</li><li><b>“A tree shows progress, from bacteria to humans.”</b> No. All the species at the tips have the same amount of evolution behind them. A bacterium of today is as “modern” as you are.</li><li><b>“Prokaryote is a domain.”</b> No. The word only says that the cell has no nucleus. Bacteria and archaea are two domains.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Fais tourner les branches</l-fr><l-en>1. Turn the branches</l-en></a></li><li><a href="#ex2"><l-fr>2. Dans quel règne?</l-fr><l-en>2. In which kingdom?</l-en></a></li><li><a href="#ex3"><l-fr>3. Bâtis un arbre avec de l’ADN</l-fr><l-en>3. Build a tree from DNA</l-en></a></li><li><a href="#ex4"><l-fr>4. Chaque mot à sa place</l-fr><l-en>4. Every word in its place</l-en></a></li><li><a href="#ex5"><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></a></li><li><a href="#ex6"><l-fr>6. Complète le texte</l-fr><l-en>6. Complete the text</l-en></a></li><li><a href="#ex7"><l-fr>7. Explique</l-fr><l-en>7. Explain</l-en></a></li><li><a href="#ex8"><l-fr>8. Les mots de la leçon</l-fr><l-en>8. The words of the lesson</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Fais tourner les branches</l-fr><l-en>1. Turn the branches</l-en></h2>
+  <p><l-fr>Choisis deux êtres vivants : leur ancêtre commun s’allume, avec son âge. Clique ensuite sur un nœud pour faire pivoter ses branches. L’âge change-t-il?</l-fr><l-en>Choose two living things: their common ancestor lights up, with its age. Then click a node to turn its branches. Does the age change?</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Dans quel règne?</l-fr><l-en>2. In which kingdom?</l-en></h2>
+  <div class="trierphotos" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Bâtis un arbre avec de l’ADN</l-fr><l-en>3. Build a tree from DNA</l-en></h2>
+  <p><l-fr>Six mammifères, un vrai bout d’ADN de 3 179 lettres. Dans le tableau, clique sur le plus petit nombre : cette paire s’unit. Continue jusqu’au pied de l’arbre.</l-fr><l-en>Six mammals, a real stretch of DNA of 3,179 letters. In the table, click the smallest number: that pair joins. Keep going down to the foot of the tree.</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Chaque mot à sa place</l-fr><l-en>4. Every word in its place</l-en></h2>
+  <div class="associer" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Complète le texte</l-fr><l-en>6. Complete the text</l-en></h2>
+  <div class="trous" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Explique</l-fr><l-en>7. Explain</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Les mots de la leçon</l-fr><l-en>8. The words of the lesson</l-en></h2>
+  <div class="cartes" data-exercice="7"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#laminaire"><l-fr>Le règne où l’on met les autres</l-fr><l-en>The kingdom for all the others</l-en></a></li><li><a href="#darwin"><l-fr>« Je pense » : le petit arbre de Darwin</l-fr><l-en>“I think”: Darwin’s little tree</l-en></a></li><li><a href="#transferts"><l-fr>Des gènes qui sautent d’une branche à l’autre</l-fr><l-en>Genes that jump from branch to branch</l-en></a></li></ul>
+
+<section class="notes" id="laminaire">
+  <h2><l-fr>Le règne où l’on met les autres</l-fr><l-en>The kingdom for all the others</l-en></h2>
+  <div class="fr"><p>La laminaire est une grande algue brune des côtes du Canada. Elle a une tige, une lame et des crampons qui ressemblent à des racines. On jurerait une plante. Pourtant, l’ADN montre qu’elle est plus proche des diatomées, des algues d’une seule cellule, que de l’érable.</p><p>L’amibe, elle, est plus proche de toi que de la laminaire. Toutes les trois sont pourtant rangées chez les protistes. Ce règne n’est donc pas un clade : on y a mis tous les eucaryotes qui n’étaient ni des végétaux, ni des mycètes, ni des animaux.</p><p>C’est pourquoi beaucoup de biologistes ne l’utilisent plus comme un vrai groupe. Le mot reste commode, un peu comme « insecte nuisible » : il dit quelque chose d’utile, mais rien sur la parenté.</p></div>
+  <div class="en"><p>Kelp is a large brown alga of Canada’s coasts. It has a stalk, a blade and a grip that looks like roots. You would swear it is a plant. Yet DNA shows that it is closer to diatoms, which are one-celled algae, than to the maple.</p><p>The amoeba is closer to you than to the kelp. Still, all three are filed under protists. So this kingdom is not a clade: it received all the eukaryotes that were not plants, fungi or animals.</p><p>That is why many biologists no longer use it as a true group. The word is still handy, a bit like “pest insect”: it says something useful, but nothing about relatedness.</p></div>
+</section>
+<section class="notes" id="darwin">
+  <h2><l-fr>« Je pense » : le petit arbre de Darwin</l-fr><l-en>“I think”: Darwin’s little tree</l-en></h2>
+  <div class="fr"><p>En 1837, Charles Darwin a 28 ans. Il rentre d’un voyage de cinq ans autour du monde. Dans un carnet, à la page 36, il écrit deux mots : « I think », je pense. Dessous, il trace un petit arbre. D’un même point partent des branches, qui se divisent encore. Certaines s’arrêtent : des espèces disparues.</p><p>Il lui faudra 22 ans pour publier son idée, dans <i>L’origine des espèces</i>, en 1859. Ce livre ne contient qu’une seule image : un arbre.</p><p>Aujourd’hui, on bâtit les arbres avec de l’ADN et des ordinateurs. Un des plus grands, appelé TimeTree, donne la parenté et l’âge des nœuds de plus de 137 000 espèces. L’idée est restée celle du carnet.</p></div>
+  <div class="en"><p>In 1837, Charles Darwin is 28. He is back from a five-year voyage around the world. In a notebook, on page 36, he writes two words: “I think”. Below them, he draws a small tree. Branches start from one point and split again and again. Some of them stop: species that have disappeared.</p><p>It would take him 22 years to publish his idea, in <i>On the Origin of Species</i>, in 1859. That book holds only one picture: a tree.</p><p>Today, trees are built with DNA and computers. One of the largest, called TimeTree, gives the relationships and the ages of the nodes for more than 137,000 species. The idea is still the one in the notebook.</p></div>
+</section>
+<section class="notes" id="transferts">
+  <h2><l-fr>Des gènes qui sautent d’une branche à l’autre</l-fr><l-en>Genes that jump from branch to branch</l-en></h2>
+  <div class="fr"><p>Tes gènes viennent de tes parents. Une bactérie, elle, peut aussi en recevoir d’une voisine, même d’une autre espèce. On appelle cela un <b>transfert horizontal</b>. C’est ainsi que la résistance à un antibiotique peut passer d’une bactérie à une autre.</p><p>Une équipe a comparé les gènes de 181 microbes. En moyenne, quatre gènes sur cinq avaient déjà sauté d’une branche à une autre au cours de leur histoire.</p><p>Près du pied, l’arbre du vivant ressemble donc plutôt à un filet : ses branches échangent des fils. Pour y voir clair, on compare surtout des gènes qui sautent très peu, comme celui des ribosomes.</p></div>
+  <div class="en"><p>Your genes come from your parents. A bacterium can also receive some from a neighbour, even one of another species. This is called <b>horizontal transfer</b>. It is how resistance to an antibiotic can pass from one bacterium to another.</p><p>One team compared the genes of 181 microbes. On average, four genes out of five had jumped from one branch to another at some point in their history.</p><p>So near its foot, the tree of life looks more like a net: its branches exchange threads. To see clearly, scientists mostly compare genes that jump very little, such as the one for ribosomes.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://rom.on.ca/fr/node/23913"><l-fr>Musée royal de l’Ontario : l’hippopotame, plus proche parent vivant des baleines</l-fr><l-en>Royal Ontario Museum: the hippopotamus, closest living relative of whales</l-en></a></li><li><a href="https://newsarchive.berkeley.edu/news/media/releases/2005/01/24_hippos.shtml"><l-fr>Université de Californie à Berkeley : l’ancêtre commun des baleines et des hippopotames</l-fr><l-en>University of California, Berkeley: the common ancestor of whales and hippos</l-en></a></li><li><a href="https://news.ucsc.edu/2014/12/crocodile-genomes/"><l-fr>Université de Californie à Santa Cruz : crocodiles et oiseaux, un ancêtre il y a 240 millions d’années</l-fr><l-en>University of California, Santa Cruz: crocodiles and birds, one ancestor 240 million years ago</l-en></a></li><li><a href="https://news.illinois.edu/carl-r-woese-who-discovered-a-new-domain-of-life-dies-at-84/"><l-fr>Université de l’Illinois : Carl Woese et la découverte des archées</l-fr><l-en>University of Illinois: Carl Woese and the discovery of the archaea</l-en></a></li><li><a href="https://pypi.org/project/qiime-default-reference/"><l-fr>Greengenes, collection de gènes de ribosomes : les lettres montrées dans le film</l-fr><l-en>Greengenes, a collection of ribosome genes: the letters shown in the film</l-en></a></li><li><a href="https://search.r-project.org/CRAN/refmans/phangorn/html/Laurasiatherian.html"><l-fr>Phangorn : 3 179 lettres d’ADN de 47 mammifères</l-fr><l-en>Phangorn: 3,179 letters of DNA from 47 mammals</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Kingdom_(biology)"><l-fr>Wikipédia : histoire des règnes, de Linné à aujourd’hui</l-fr><l-en>Wikipedia: history of the kingdoms, from Linnaeus to today</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Opisthokont"><l-fr>Wikipédia : les opisthocontes, mycètes et animaux ensemble</l-fr><l-en>Wikipedia: opisthokonts, fungi and animals together</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Fungus"><l-fr>Wikipédia : les mycètes</l-fr><l-en>Wikipedia: fungi</l-en></a></li><li><a href="https://www.nationalgeographic.com/science/article/new-loki-microbe-is-closest-relative-to-all-complex-life"><l-fr>National Geographic : l’archée trouvée dans la vase près du château de Loki</l-fr><l-en>National Geographic: the archaeon found in the mud near Loki’s Castle</l-en></a></li><li><a href="https://cns.utexas.edu/news/research/were-all-asgardians-new-clues-about-origin-complex-life"><l-fr>Université du Texas à Austin : les eucaryotes, une branche des archées</l-fr><l-en>University of Texas at Austin: eukaryotes, a branch of the archaea</l-en></a></li><li><a href="https://bristol.ac.uk/news/2024/july/luca.html"><l-fr>Université de Bristol : LUCA, il y a 4,2 milliards d’années</l-fr><l-en>University of Bristol: LUCA, 4.2 billion years ago</l-en></a></li><li><a href="https://evolution.berkeley.edu/evolibrary/article/0_0_0/evotrees_primer_08"><l-fr>Université de Californie, Comprendre l’évolution : lire un arbre</l-fr><l-en>University of California, Understanding Evolution: reading a tree</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Ancestor's_Tale"><l-fr>Wikipédia : l’âge de nos ancêtres communs avec les autres êtres vivants</l-fr><l-en>Wikipedia: the age of our common ancestors with other living things</l-en></a></li><li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3125394/"><l-fr>Revue PNAS : plantes, mycètes et animaux, des dates très incertaines</l-fr><l-en>PNAS journal: plants, fungi and animals, very uncertain dates</l-en></a></li><li><a href="https://ucmp.berkeley.edu/chromista/browns/phaeosy.html"><l-fr>Musée de paléontologie de l’Université de Californie : les algues brunes ne sont pas des plantes</l-fr><l-en>University of California Museum of Paleontology: brown algae are not plants</l-en></a></li><li><a href="https://darwinproject.ac.uk/darwin-s-species-notebooks-i-think"><l-fr>Projet Darwin, Université de Cambridge : « I think », le carnet de 1837</l-fr><l-en>Darwin Project, University of Cambridge: “I think”, the 1837 notebook</l-en></a></li><li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9400175/"><l-fr>TimeTree 5 : l’âge des nœuds pour 137 306 espèces</l-fr><l-en>TimeTree 5: the ages of the nodes for 137,306 species</l-en></a></li><li><a href="https://www.nationalgeographic.com/science/article/festooning-the-tree-of-life"><l-fr>National Geographic : les gènes qui passent d’un microbe à l’autre</l-fr><l-en>National Geographic: genes that pass from one microbe to another</l-en></a></li><li><a href="https://www.inaturalist.org/photos/464745655"><l-fr>Photo de Bruce Taylor (Arcella, CC BY 4.0), détourée, iNaturalist</l-fr><l-en>Photo by Bruce Taylor (Arcella, CC BY 4.0), cut out, iNaturalist</l-en></a></li><li><a href="https://www.inaturalist.org/photos/321501057"><l-fr>Photo de Robin White (Aplysina fistularis, CC BY 4.0), détourée, iNaturalist</l-fr><l-en>Photo by Robin White (Aplysina fistularis, CC BY 4.0), cut out, iNaturalist</l-en></a></li><li><a href="https://www.inaturalist.org/photos/288316663"><l-fr>Photo de Zihao Wang (Paramecium, CC BY 4.0), détourée, iNaturalist</l-fr><l-en>Photo by Zihao Wang (Paramecium, CC BY 4.0), cut out, iNaturalist</l-en></a></li><li><a href="https://www.inaturalist.org/"><l-fr>Photos dans le domaine public (CC0), iNaturalist : Al Kordesch, Andy Wilson, Bruce Cook, Christian Kahle, Chuck Wilson, Daniel Atha, dinnie16, Eli, inthecave, Jean-Paul Boerekamps, Jodhan Fine, Karen McCabe, Ken Carman, marsyd, Randal, Robbie Hannawacker, Scarlet Rifles, steve b, Timothy Hennekey, toadhunter, wilderbombyx</l-fr><l-en>Photos in the public domain (CC0), iNaturalist: Al Kordesch, Andy Wilson, Bruce Cook, Christian Kahle, Chuck Wilson, Daniel Atha, dinnie16, Eli, inthecave, Jean-Paul Boerekamps, Jodhan Fine, Karen McCabe, Ken Carman, marsyd, Randal, Robbie Hannawacker, Scarlet Rifles, steve b, Timothy Hennekey, toadhunter, wilderbombyx</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI3U : B1.1, B2.1</l-fr><l-en>SBI3U curriculum (codes of the French document): B1.1, B2.1</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="classer.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Nommer et classer le vivant</l-fr><l-en>Naming and classifying living things</l-en></a>
+<a rel="next" href="virus.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Les virus</l-fr><l-en>Viruses</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biology, Grade 11</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sbi3u/arbre.html" data-title="L’arbre du vivant | SBI3U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Biodiversité</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mitose, évolution, bactérie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sbi3u/arbre.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biologie, 11<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
