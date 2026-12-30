@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Détecter le mouvement | SPH3U</title>
+<meta name="description" content="Un radar, une montre, un satellite : comment ces appareils savent-ils où tu es et à quelle vitesse tu vas?">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Détecter le mouvement | SPH3U">
+<meta property="og:description" content="Un radar, une montre, un satellite : comment ces appareils savent-ils où tu es et à quelle vitesse tu vas?">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ph3B.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ph3/detecter/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/ph3/outils/b1.js" defer></script>
+<script src="../assets/ph3/outils/b2.js" defer></script>
+<script src="../assets/ph3/detecter/film.js" defer></script>
+<script src="../assets/ph3/detecter/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph3u" data-lesson="detecter" data-media="../ph3/detecter/" data-world="ph3B">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Cinématique</a>
+<a href="index.html#C">Forces</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="vitesse, son, friction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph3u/detecter.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Cinématique</l-fr><l-en>Kinematics</l-en></a></p>
+<h1><l-fr>Détecter le mouvement</l-fr><l-en>Detecting motion</l-en></h1>
+<p class="intro"><l-fr>Un radar, une montre, un satellite : comment ces appareils savent-ils où tu es et à quelle vitesse tu vas?</l-fr><l-en>A radar, a watch, a satellite: how do these devices know where you are and how fast you are going?</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Détecter le mouvement" data-en="Animated lesson: Detecting motion">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Détecter le mouvement</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Détecter le mouvement"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#appareils"><l-fr>Ce que chaque appareil mesure</l-fr><l-en>What each device measures</l-en></a></li><li><a href="#evaluer"><l-fr>Pour et contre</l-fr><l-en>For and against</l-en></a></li><li><a href="#erreurs"><l-fr>Les erreurs à éviter</l-fr><l-en>Mistakes to avoid</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>calculer une distance à partir du temps d’un écho</l-fr><l-en>calculate a distance from the time of an echo</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>trouver une vitesse avec deux échos</l-fr><l-en>find a velocity with two echoes</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>expliquer ce que mesurent un lidar et un radar</l-fr><l-en>explain what a lidar and a radar measure</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>expliquer comment un téléphone trouve sa position avec le GPS</l-fr><l-en>explain how a phone finds its position with GPS</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>dire ce que mesure la puce d’un téléphone, d’une montre ou d’une manette</l-fr><l-en>say what the chip in a phone, a watch or a controller measures</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li><li><span><l-fr>juger une technologie qui détecte le mouvement, avec des arguments des deux côtés</l-fr><l-en>judge a technology that detects motion, with arguments on both sides</l-en></span><button type="button" data-voir="8"><l-fr>Étape 8</l-fr><l-en>Step 8</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Un écho</l-fr><l-en>An echo</l-en></td><td><l-fr>Chemin du son : 343 × 0,0117 = 4,0 m, aller et retour.</l-fr><l-en>Path of the sound: 343 × 0.0117 = 4.0 m, there and back.</l-en></td><td><l-fr>Distance du mur : 4,0 ÷ 2 = 2,0 m.</l-fr><l-en>Distance to the wall: 4.0 ÷ 2 = 2.0 m.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Deux échos, une vitesse</l-fr><l-en>Two echoes, one velocity</l-en></td><td><l-fr>Deux positions, 2,0 m puis 1,5 m, à 0,50 s d’écart.</l-fr><l-en>Two positions, 2.0 m then 1.5 m, 0.50 s apart.</l-en></td><td><l-fr>v = 0,50 m ÷ 0,50 s = 1,0 m/s, vers le mur.</l-fr><l-en>v = 0.50 m ÷ 0.50 s = 1.0 m/s, toward the wall.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Le lidar de la police</l-fr><l-en>The police lidar</l-en></td><td><l-fr>Lumière : 3,00 × 10<sup>8</sup> m/s. En 1,00 µs, elle parcourt 300 m, soit 150 m à l’aller et 150 m au retour.</l-fr><l-en>Light: 3.00 × 10<sup>8</sup> m/s. In 1.00 µs, it covers 300 m: 150 m there and 150 m back.</l-en></td><td><l-fr>La pente est négative parce que la voiture approche.</l-fr><l-en>The slope is negative because the car is approaching.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>Le radar</l-fr><l-en>Radar</l-en></td><td><l-fr>Si l’objet approche, la fréquence reçue est plus grande que la fréquence envoyée.</l-fr><l-en>If the object is approaching, the received frequency is higher than the one sent out.</l-en></td><td><l-fr>Le radar trouve la vitesse sans mesurer deux positions.</l-fr><l-en>The radar finds the speed without measuring two positions.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#c9efd9">5</button></td><td><l-fr>Le téléphone écoute</l-fr><l-en>The phone listens</l-en></td><td><l-fr>Le signal GPS fait un aller simple : on ne divise pas par deux.</l-fr><l-en>The GPS signal travels one way: we do not divide by two.</l-en></td><td><l-fr>3,00 × 10<sup>8</sup> m/s × 0,0674 s = 2,02 × 10<sup>7</sup> m, soit 20 200 km.</l-fr><l-en>3.00 × 10<sup>8</sup> m/s × 0.0674 s = 2.02 × 10<sup>7</sup> m, or 20 200 km.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Trois cercles</l-fr><l-en>Three circles</l-en></td><td><l-fr>Vu de haut, on dessine des cercles. Dans l’espace, ce sont des sphères, et l’idée est la même.</l-fr><l-en>Seen from above, we draw circles. In space, they are spheres, and the idea is the same.</l-en></td><td><l-fr>Trois distances donnent le point. Une quatrième corrige l’horloge du téléphone.</l-fr><l-en>Three distances give the point. A fourth one corrects the clock of the phone.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Sentir l’accélération</l-fr><l-en>Feeling the acceleration</l-en></td><td><l-fr>Plus le décalage est grand, plus l’accélération est grande.</l-fr><l-en>The larger the shift, the larger the acceleration.</l-en></td><td><l-fr>Trois capteurs, un par direction, suivent les mouvements du téléphone.</l-fr><l-en>Three sensors, one for each direction, follow the movements of the phone.</l-en></td></tr><tr><td><button type="button" data-voir="8" style="--c:#ffd9b8">8</button></td><td><l-fr>Utile, mais à quel prix?</l-fr><l-en>Useful, but at what cost?</l-en></td><td><l-fr>Le même appareil peut protéger des gens et les surveiller.</l-fr><l-en>The same device can protect people and watch them.</l-en></td><td><l-fr>Pour juger, on compare les résultats mesurés, le coût et la vie privée.</l-fr><l-en>To judge, we compare the measured results, the cost and privacy.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="appareils">
+  <h2><l-fr>Ce que chaque appareil mesure</l-fr><l-en>What each device measures</l-en></h2>
+  <div class="fr"><div class="defile"><table><tr><th>appareil</th><th>il mesure</th><th>il donne</th></tr>
+<tr><td>capteur à ultrasons</td><td>le temps d’un aller-retour du son</td><td>une distance</td></tr>
+<tr><td>lidar</td><td>le temps d’un aller-retour de la lumière, des dizaines de fois</td><td>des distances, puis une vitesse</td></tr>
+<tr><td>radar de vitesse</td><td>le changement de la fréquence d’une onde radio</td><td>une vitesse</td></tr>
+<tr><td>récepteur GPS</td><td>le temps d’un aller simple, pour quatre satellites ou plus</td><td>une position</td></tr>
+<tr><td>accéléromètre</td><td>le décalage d’une petite masse</td><td>une accélération</td></tr>
+<tr><td>satellite météo</td><td>la place des nuages sur des images prises à intervalles réguliers</td><td>leur déplacement et leur vitesse</td></tr></table></div>
+<p>Pour un écho, le trajet compte deux fois : d = vΔt ÷ 2. Pour un signal GPS, il compte une seule fois : d = vΔt.</p>
+<p>Le son avance à 343 m/s dans l’air à 20 °C. La lumière et les ondes radio avancent à 3,00 × 10<sup>8</sup> m/s, soit 0,300 km par microseconde.</p></div>
+  <div class="en"><div class="defile"><table><tr><th>device</th><th>it measures</th><th>it gives</th></tr>
+<tr><td>ultrasonic sensor</td><td>the time of a round trip of sound</td><td>a distance</td></tr>
+<tr><td>lidar</td><td>the time of a round trip of light, dozens of times</td><td>distances, then a velocity</td></tr>
+<tr><td>speed radar</td><td>the change in the frequency of a radio wave</td><td>a speed</td></tr>
+<tr><td>GPS receiver</td><td>the time of a one-way trip, for four or more satellites</td><td>a position</td></tr>
+<tr><td>accelerometer</td><td>the shift of a small mass</td><td>an acceleration</td></tr>
+<tr><td>weather satellite</td><td>the place of the clouds on pictures taken at regular intervals</td><td>their displacement and their velocity</td></tr></table></div>
+<p>For an echo, the path counts twice: d = vΔt ÷ 2. For a GPS signal, it counts only once: d = vΔt.</p>
+<p>Sound travels at 343 m/s in air at 20 °C. Light and radio waves travel at 3.00 × 10<sup>8</sup> m/s, which is 0.300 km per microsecond.</p></div>
+</section>
+<section class="notes" id="evaluer">
+  <h2><l-fr>Pour et contre</l-fr><l-en>For and against</l-en></h2>
+  <div class="fr"><p>Évaluer une technologie, c’est regarder ce qu’elle apporte et ce qu’elle coûte, avec des faits que l’on peut vérifier.</p>
+<div class="defile"><table><tr><th>technologie</th><th>ce qu’elle apporte</th><th>ce qui fait discuter</th></tr>
+<tr><td>balise de détresse</td><td>Les secours savent presque tout de suite où chercher, à un kilomètre près.</td><td>Il faut l’enregistrer et la garder pour les vraies urgences.</td></tr>
+<tr><td>limiteur de vitesse des camions (105 km/h)</td><td>Moins de collisions causées par la vitesse et moins de carburant brûlé.</td><td>Des limiteurs sont déréglés, et les trajets sont un peu plus longs.</td></tr>
+<tr><td>radar photo</td><td>Près des écoles de Toronto, la part des voitures trop rapides a baissé de 45 %.</td><td>Des automobilistes y voyaient une taxe. L’Ontario a interdit ceux des villes le 14 novembre 2025.</td></tr>
+<tr><td>GPS dans un véhicule de travail</td><td>Des livraisons mieux organisées et de l’aide plus rapide en cas de panne.</td><td>L’employeur peut savoir où est une personne toute la journée.</td></tr></table></div>
+<p>En Ontario, un employeur qui a 25 employés ou plus doit expliquer par écrit s’il les surveille avec des appareils, comment et pourquoi. La loi ne l’empêche pas de le faire.</p></div>
+  <div class="en"><p>To evaluate a technology, we look at what it brings and what it costs, with facts that can be checked.</p>
+<div class="defile"><table><tr><th>technology</th><th>what it brings</th><th>what people debate</th></tr>
+<tr><td>distress beacon</td><td>Rescuers know almost at once where to look, to within one kilometre.</td><td>It must be registered and kept for real emergencies.</td></tr>
+<tr><td>truck speed limiter (105 km/h)</td><td>Fewer collisions caused by speed and less fuel burned.</td><td>Some limiters are tampered with, and trips take a little longer.</td></tr>
+<tr><td>speed camera</td><td>Near schools in Toronto, the share of cars going too fast dropped by 45%.</td><td>Some drivers saw it as a tax. Ontario banned those of its cities on November 14, 2025.</td></tr>
+<tr><td>GPS in a work vehicle</td><td>Better organized deliveries and faster help after a breakdown.</td><td>The employer can know where a person is all day long.</td></tr></table></div>
+<p>In Ontario, an employer with 25 employees or more must explain in writing whether it monitors them with devices, how and why. The law does not stop the employer from doing it.</p></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Les erreurs à éviter</l-fr><l-en>Mistakes to avoid</l-en></h2>
+  <div class="fr"><ul><li>Oublier de diviser par deux quand le signal fait un aller-retour.</li><li>Diviser par deux un signal GPS. Il va seulement du satellite au téléphone.</li><li>Garder les millisecondes dans le calcul. 11,7 ms = 0,0117 s, et 1 µs = 0,000 001 s.</li><li>Dire que les satellites GPS voient ton téléphone. Ils ne savent même pas qu’il existe : c’est lui qui calcule.</li><li>Croire que le GPS envoie ta position à quelqu’un. Ce sont les applications qui l’envoient, par Internet, si tu leur donnes la permission.</li><li>Confondre les deux appareils de la police. Le lidar mesure des distances, le radar mesure un changement de fréquence.</li><li>Dire qu’un accéléromètre mesure une vitesse. Dans un train qui roule à vitesse constante, il ne détecte aucun mouvement vers l’avant.</li></ul></div>
+  <div class="en"><ul><li>Forgetting to divide by two when the signal makes a round trip.</li><li>Dividing a GPS signal by two. It only goes from the satellite to the phone.</li><li>Keeping the milliseconds in the calculation. 11.7 ms = 0.0117 s, and 1 µs = 0.000 001 s.</li><li>Saying that the GPS satellites see your phone. They do not even know that it exists: the phone does the calculation.</li><li>Believing that GPS sends your position to someone. Apps send it, over the Internet, if you give them permission.</li><li>Mixing up the two police devices. The lidar measures distances, the radar measures a change in frequency.</li><li>Saying that an accelerometer measures a velocity. In a train moving at a constant velocity, it does not detect any forward motion.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Mesure une vitesse avec deux échos</l-fr><l-en>1. Measure a speed with two echoes</l-en></a></li><li><a href="#ex2"><l-fr>2. Trouve la personne perdue</l-fr><l-en>2. Find the lost hiker</l-en></a></li><li><a href="#ex3"><l-fr>3. Les détecteurs autour de nous</l-fr><l-en>3. Detectors around us</l-en></a></li><li><a href="#ex4"><l-fr>4. Comment ton téléphone trouve sa position</l-fr><l-en>4. How your phone finds its position</l-en></a></li><li><a href="#ex5"><l-fr>5. Que mesure-t-il vraiment?</l-fr><l-en>5. What does it really measure?</l-en></a></li><li><a href="#ex6"><l-fr>6. Calcule</l-fr><l-en>6. Calculate</l-en></a></li><li><a href="#ex7"><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></a></li><li><a href="#ex8"><l-fr>8. Réfléchis et écris</l-fr><l-en>8. Think and write</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Mesure une vitesse avec deux échos</l-fr><l-en>1. Measure a speed with two echoes</l-en></h2>
+  <p><l-fr>Le capteur envoie deux sons vers quelqu’un qui bouge. Lis la durée des deux échos, trouve les deux distances, puis calcule la vitesse. Le son avance à 343 m/s.</l-fr><l-en>The sensor sends two sounds toward someone who is moving. Read how long the two echoes take, find the two distances, then calculate the speed. Sound travels at 343 m/s.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Trouve la personne perdue</l-fr><l-en>2. Find the lost hiker</l-en></h2>
+  <p><l-fr>Dans ce parc, trois tours jouent le rôle des satellites. Le téléphone de la personne donne le temps de parcours de chaque signal. Calcule les trois distances : la lumière parcourt 0,300 km par microseconde.</l-fr><l-en>In this park, three towers play the role of the satellites. The hiker’s phone gives the travel time of each signal. Calculate the three distances: light covers 0.300 km per microsecond.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Les détecteurs autour de nous</l-fr><l-en>3. Detectors around us</l-en></h2>
+  <p><l-fr>Chaque numéro montre un appareil qui détecte un mouvement ou une position. Lequel est-ce?</l-fr><l-en>Each number shows a device that detects a motion or a position. Which one is it?</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Comment ton téléphone trouve sa position</l-fr><l-en>4. How your phone finds its position</l-en></h2>
+  <p><l-fr>Remets les étapes dans l’ordre.</l-fr><l-en>Put the steps back in order.</l-en></p>
+  <div class="ordre" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Que mesure-t-il vraiment?</l-fr><l-en>5. What does it really measure?</l-en></h2>
+  <p><l-fr>Chaque appareil mesure une seule chose, puis calcule le reste.</l-fr><l-en>Each device measures a single thing, then calculates the rest.</l-en></p>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Calcule</l-fr><l-en>6. Calculate</l-en></h2>
+  <p><l-fr>Le son avance à 343 m/s, et la lumière à 3,00 × 10<sup>8</sup> m/s. Attention aux millisecondes et aux microsecondes.</l-fr><l-en>Sound travels at 343 m/s, and light at 3.00 × 10<sup>8</sup> m/s. Watch out for milliseconds and microseconds.</l-en></p>
+  <div class="calcul" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Réfléchis et écris</l-fr><l-en>8. Think and write</l-en></h2>
+  <div class="ecrit" data-exercice="7"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#caribous"><l-fr>Suivre un caribou à distance</l-fr><l-en>Following a caribou from far away</l-en></a></li><li><a href="#canne"><l-fr>Une canne qui entend les obstacles</l-fr><l-en>A cane that hears obstacles</l-en></a></li><li><a href="#balises"><l-fr>Une balise au fond des bois</l-fr><l-en>A beacon deep in the woods</l-en></a></li><li><a href="#service"><l-fr>Le service le plus rapide</l-fr><l-en>The fastest serve</l-en></a></li><li><a href="#camions"><l-fr>Des camions limités à 105</l-fr><l-en>Trucks limited to 105</l-en></a></li></ul>
+
+<section class="notes" id="caribous">
+  <h2><l-fr>Suivre un caribou à distance</l-fr><l-en>Following a caribou from far away</l-en></h2>
+  <div class="fr"><p>Le caribou des bois vit dans d’immenses forêts où il y a peu de routes. Pour savoir si une population se porte bien, l’Ontario suit des femelles adultes avec des colliers GPS. À la fin de l’hiver 2025, des équipes en hélicoptère ont capturé 105 femelles au filet et leur ont mis un collier.</p><p>Chaque collier note une position toutes les 2,5 à 5 heures, pendant trois ans. Les biologistes apprennent ainsi combien de femelles survivent d’une année à l’autre et quels territoires elles utilisent. La capture dérange l’animal une fois. Ensuite, il est suivi sans que personne s’approche.</p><p>Attention à ce que disent les points : deux positions donnent un déplacement, et non la distance que l’animal a marchée.</p></div>
+  <div class="en"><p>The boreal caribou lives in huge forests with few roads. To know whether a population is doing well, Ontario follows adult females with GPS collars. At the end of winter 2025, teams in helicopters caught 105 females with nets and put collars on them.</p><p>Each collar records a position every 2.5 to 5 hours, for three years. Biologists learn how many females survive from one year to the next and which areas they use. The capture disturbs the animal once. After that, it is followed without anyone coming near.</p><p>Be careful with what the points say: two positions give a displacement, not the distance the animal walked.</p></div>
+</section>
+<section class="notes" id="canne">
+  <h2><l-fr>Une canne qui entend les obstacles</l-fr><l-en>A cane that hears obstacles</l-en></h2>
+  <div class="fr"><p>Une canne blanche trouve les obstacles au sol, mais pas une branche à la hauteur du visage. Certaines cannes ont maintenant un capteur à ultrasons. Il écoute les échos, comme le capteur de stationnement d’une voiture, et la canne vibre quand un obstacle est proche.</p><p>Reliée à un téléphone, la canne peut aussi guider la personne avec le GPS : elle annonce le prochain tournant, un passage piéton ou l’arrêt d’autobus.</p><p>Elle a ses limites. Elle coûte de 500 à 2000 euros, elle est plus lourde qu’une canne ordinaire, et elle vibre trop souvent au milieu d’une foule. Il faut aussi une formation pour bien s’en servir.</p></div>
+  <div class="en"><p>A white cane finds obstacles on the ground, but not a branch at face height. Some canes now have an ultrasonic sensor. It listens for echoes, like the parking sensor of a car, and the cane vibrates when an obstacle is close.</p><p>Connected to a phone, the cane can also guide the person with GPS: it announces the next turn, a crosswalk or the bus stop.</p><p>It has its limits. It costs from 500 to 2000 euros, it is heavier than an ordinary cane, and it vibrates too often in the middle of a crowd. Training is also needed to use it well.</p></div>
+</section>
+<section class="notes" id="balises">
+  <h2><l-fr>Une balise au fond des bois</l-fr><l-en>A beacon deep in the woods</l-en></h2>
+  <div class="fr"><p>Un canot se renverse, quelqu’un se casse une jambe, et il n’y a aucun réseau. On déclenche alors une balise. Elle envoie un signal à 406 mégahertz, que des satellites relaient jusqu’à un centre de secours.</p><p>Ce système s’appelle Cospas-Sarsat. Le Canada est l’un des quatre pays qui l’ont lancé en 1979, et il a aidé à secourir plus de 60 000 personnes dans le monde. Au début, il fallait parfois attendre quatre heures. Depuis 2016, la position est connue presque tout de suite, à un kilomètre près.</p><p>La position se calcule avec l’effet Doppler. Quand un satellite passe au-dessus de la balise, la fréquence reçue baisse, et ce changement dit où se trouve la balise. Beaucoup de balises ont aussi un récepteur GPS et envoient leur position.</p></div>
+  <div class="en"><p>A canoe tips over, someone breaks a leg, and there is no cell signal. That is when we set off a beacon. It sends out a signal at 406 megahertz, which satellites relay to a rescue centre.</p><p>This system is called Cospas-Sarsat. Canada is one of the four countries that started it in 1979, and it has helped rescue more than 60 000 people around the world. At first, it sometimes took four hours. Since 2016, the position is known almost at once, to within one kilometre.</p><p>The position is calculated with the Doppler effect. When a satellite passes over the beacon, the frequency it receives drops, and this change tells where the beacon is. Many beacons also have a GPS receiver and send their position.</p></div>
+</section>
+<section class="notes" id="service">
+  <h2><l-fr>Le service le plus rapide</l-fr><l-en>The fastest serve</l-en></h2>
+  <div class="fr"><p>En 2012, l’Australien Sam Groth a servi à 263,4 km/h dans un tournoi à Busan, en Corée du Sud. C’est la plus grande vitesse jamais mesurée par un radar au tennis. Pourtant, l’association des joueurs professionnels ne la compte pas comme un record officiel : dans ces tournois, les radars ne sont pas étalonnés de façon assez stricte.</p><p>La place du radar compte aussi. Il mesure seulement la composante de la vitesse dirigée vers lui. Si la balle passe à 30° de cette direction, une vitesse de 200 km/h s’affiche comme 200 × cos 30° = 173 km/h. C’est pourquoi on le place bien en face.</p></div>
+  <div class="en"><p>In 2012, the Australian Sam Groth hit a serve at 263.4 km/h in a tournament in Busan, South Korea. It is the highest speed ever measured by radar in tennis. However, the association of professional players does not count it as an official record: at these tournaments, the radars are not calibrated strictly enough.</p><p>The place of the radar matters too. It only measures the component of the velocity directed toward it. If the ball goes by at 30° from this direction, a speed of 200 km/h shows up as 200 × cos 30° = 173 km/h. This is why the radar is placed right in line.</p></div>
+</section>
+<section class="notes" id="camions">
+  <h2><l-fr>Des camions limités à 105</l-fr><l-en>Trucks limited to 105</l-en></h2>
+  <div class="fr"><p>Depuis 2009, un gros camion qui roule en Ontario doit avoir un limiteur réglé à 105 km/h au maximum. Le ministère des Transports a comparé les collisions d’avant et d’après. Sur les routes à 100 km/h, parmi les camionneurs responsables d’une collision, la part de ceux qui roulaient trop vite est passée de 1,1 % à 0,3 %.</p><p>Il y a aussi un gain pour l’environnement. Transports Canada a calculé que des limiteurs sur tous les gros camions du pays économiseraient environ 229 millions de litres de diesel par année, et 0,64 million de tonnes de gaz à effet de serre.</p><p>La règle n’est pas parfaite. Lors d’un contrôle fait avec un lidar, près de la moitié des camions arrêtés pour excès de vitesse avaient un limiteur réglé à 105 km/h. Quelqu’un avait sans doute trouvé un moyen de le tromper.</p></div>
+  <div class="en"><p>Since 2009, a large truck driving in Ontario must have a limiter set to 105 km/h at most. The Ministry of Transportation compared the collisions before and after. On roads with a limit of 100 km/h, among truck drivers at fault in a collision, the share of those who were speeding dropped from 1.1% to 0.3%.</p><p>There is also a gain for the environment. Transport Canada calculated that limiters on all the large trucks in the country would save about 229 million litres of diesel a year, and 0.64 million tonnes of greenhouse gases.</p><p>The rule is not perfect. During a check done with a lidar, nearly half of the trucks stopped for speeding had a limiter set to 105 km/h. Someone had probably found a way to trick it.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.gps.gov/multimedia/poster/poster.txt"><l-fr>GPS.gov : comment le GPS fonctionne</l-fr><l-en>GPS.gov: how GPS works</l-en></a></li><li><a href="https://www.gps.gov/space-segment"><l-fr>GPS.gov : les satellites et leur orbite</l-fr><l-en>GPS.gov: the satellites and their orbit</l-en></a></li><li><a href="https://www.scientificamerican.com/article/ive-heard-that-the-police/"><l-fr>Scientific American : le lidar de la police</l-fr><l-en>Scientific American: the police lidar</l-en></a></li><li><a href="https://www.nist.gov/programs-projects/down-road-dtr-radar"><l-fr>NIST : les radars de vitesse de la police</l-fr><l-en>NIST: police speed radars</l-en></a></li><li><a href="https://hyperphysics.gsu.edu/hbase/Sound/radar.html"><l-fr>HyperPhysics : radar et effet Doppler</l-fr><l-en>HyperPhysics: radar and the Doppler effect</l-en></a></li><li><a href="https://futura-sciences.com/tech/questions-reponses/smartphone-fonctionne-accelerometre-smartphone-14429/"><l-fr>Futura : l’accéléromètre d’un téléphone</l-fr><l-en>Futura: the accelerometer of a phone (in French)</l-en></a></li><li><a href="https://www.publicsafety.gc.ca/cnt/mrgnc-mngmnt/rspndng-mrgnc-vnts/nss/icsp-pics-fr.aspx"><l-fr>Sécurité publique Canada : le système d’alerte par satellite</l-fr><l-en>Public Safety Canada: the satellite alert system (in French)</l-en></a></li><li><a href="https://cnes.fr/index%2Ephp/dossiers/cospas-sarsat-satellite-sauve-vies"><l-fr>CNES : Cospas-Sarsat</l-fr><l-en>CNES: Cospas-Sarsat (in French)</l-en></a></li><li><a href="https://www.ontario.ca/files/2026-09/mecp-ontario-boreal-caribou-monitoring-program-september-2026-en-2026-09-04.pdf"><l-fr>Ontario : le suivi du caribou boréal, 2026 (en anglais)</l-fr><l-en>Ontario: the boreal caribou monitoring program, 2026</l-en></a></li><li><a href="https://www.ontario.ca/document/official-ministry-transportation-mto-truck-handbook/driver-conduct"><l-fr>Guide des camionneurs de l’Ontario : les limiteurs de vitesse (en anglais)</l-fr><l-en>Ontario truck handbook: speed limiters</l-en></a></li><li><a href="https://img.overdriveonline.com/files/base/randallreilly/all/migrated-files/ovd/2019/07/Ontario-Transport-Ministry-Report-on-Speed-Limiters-effectiveness-2019-07-02-15-15.pdf"><l-fr>Ministère des Transports de l’Ontario : effet des limiteurs, 2018 (en anglais)</l-fr><l-en>Ontario Ministry of Transportation: effect of the limiters, 2018</l-en></a></li><li><a href="https://tc.canada.ca/en/summary-report-assessment-heavy-truck-speed-limiter-requirement-canada"><l-fr>Transports Canada : évaluation des limiteurs (en anglais)</l-fr><l-en>Transport Canada: assessment of the limiters</l-en></a></li><li><a href="https://www.sickkids.ca/en/news/archive/2025/automated-speed-enforcement-significantly-reduces-speeding-in-toronto-school-zones"><l-fr>SickKids : les radars photo près des écoles de Toronto (en anglais)</l-fr><l-en>SickKids: speed cameras near schools in Toronto</l-en></a></li><li><a href="https://globalnews.ca/news/11526580/speed-camera-ban-comes-into-effect"><l-fr>Global News : l’interdiction des radars photo (en anglais)</l-fr><l-en>Global News: the ban on speed cameras</l-en></a></li><li><a href="https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/politique-ecrite-sur-la-surveillance"><l-fr>Ontario : la surveillance électronique des employés</l-fr><l-en>Ontario: electronic monitoring of employees (in French)</l-en></a></li><li><a href="https://www.rtbf.be/article/une-canne-connectee-a-ultrasons-pour-faciliter-la-vie-des-aveugles-et-des-malvoyants-10820310"><l-fr>RTBF : une canne à ultrasons</l-fr><l-en>RTBF: an ultrasonic cane (in French)</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Fastest_recorded_tennis_serves"><l-fr>Wikipédia : les services les plus rapides (en anglais)</l-fr><l-en>Wikipedia: fastest recorded tennis serves</l-en></a></li><li><a href="https://www.canada.ca/fr/environnement-changement-climatique/services/conditions-meteorologiques-ressources-outils-generaux/satellites.html"><l-fr>Environnement Canada : les satellites météo</l-fr><l-en>Environment Canada: weather satellites (in French)</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH3U : B3.1</l-fr><l-en>SPH3U curriculum (codes of the French document): B3.1</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="laboprojectile.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Un tir au laboratoire</l-fr><l-en>A shot in the lab</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physique, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph3u/detecter.html" data-title="Detecting motion | SPH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Kinematics</a>
+<a data-to="index.html#C">Forces</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="speed, sound, friction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph3u/detecter.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physics, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
