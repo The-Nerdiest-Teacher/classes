@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’énergie mécanique | SPH4U</title>
+<meta name="description" content="Un train de montagnes russes n’a pas de moteur, et pourtant il fonce à 130 km/h. Suis son énergie de colline en colline, et tu pourras prévoir sa vitesse partout sur la piste.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="L’énergie mécanique | SPH4U">
+<meta property="og:description" content="Un train de montagnes russes n’a pas de moteur, et pourtant il fonce à 130 km/h. Suis son énergie de colline en colline, et tu pourras prévoir sa vitesse partout sur la piste.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyC.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/phy/energiemeca/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/phy/outils/physique.js" defer></script>
+<script src="../assets/phy/outils/energie.js" defer></script>
+<script src="../assets/phy/energiemeca/film.js" defer></script>
+<script src="../assets/phy/energiemeca/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph4u" data-lesson="energiemeca" data-media="../phy/energiemeca/" data-world="phyC">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Dynamique</a>
+<a href="index.html#C">Énergie</a>
+<a href="index.html#E">Lumière</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph4u/energiemeca.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Énergie et quantité de mouvement</l-fr><l-en>Energy and momentum</l-en></a></p>
+<h1><l-fr>L’énergie mécanique</l-fr><l-en>Mechanical energy</l-en></h1>
+<p class="intro"><l-fr>Un train de montagnes russes n’a pas de moteur, et pourtant il fonce à 130 km/h. Suis son énergie de colline en colline, et tu pourras prévoir sa vitesse partout sur la piste.</l-fr><l-en>A roller coaster train has no engine, and yet it races along at 130 km/h. Follow its energy from hill to hill, and you will be able to predict its speed anywhere on the track.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : L’énergie mécanique" data-en="Animated lesson: Mechanical energy">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">L’énergie mécanique</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="L’énergie mécanique"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#formules"><l-fr>Les formules et leurs lettres</l-fr><l-en>The formulas and their letters</l-en></a></li><li><a href="#methode"><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></a></li><li><a href="#erreurs"><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>calculer une énergie potentielle gravitationnelle avec mgh</l-fr><l-en>calculate a gravitational potential energy with mgh</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>choisir un niveau zéro et expliquer pourquoi ce choix ne change pas la vitesse</l-fr><l-en>choose a zero level and explain why this choice does not change the speed</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>suivre les échanges entre énergie potentielle et énergie cinétique</l-fr><l-en>follow the exchanges between potential and kinetic energy</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>trouver la vitesse en bas d’une chute sans frottement</l-fr><l-en>find the speed at the bottom of a drop without friction</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>expliquer pourquoi la forme de la piste ne change pas la vitesse</l-fr><l-en>explain why the shape of the track does not change the speed</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>appliquer la conservation de l’énergie entre deux points</l-fr><l-en>apply the conservation of energy between two points</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>trouver la vitesse d’un projectile avec l’énergie</l-fr><l-en>find the speed of a projectile using energy</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#c9efd9">1</button></td><td><l-fr>Mettre de l’énergie en réserve</l-fr><l-en>Storing energy</l-en></td><td><l-fr>Monter met de l’énergie en réserve. Descendre la rend.</l-fr><l-en>Going up stores energy. Going down gives it back.</l-en></td><td><l-fr>Le travail de la gravité est l’opposé de la variation de E<sub>g</sub>.</l-fr><l-en>The work done by gravity is the opposite of the change in E<sub>g</sub>.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#c9efd9">2</button></td><td><l-fr>Où est la hauteur zéro?</l-fr><l-en>Where is height zero?</l-en></td><td><l-fr>On choisit le niveau zéro au début, et on le garde jusqu’à la fin.</l-fr><l-en>Choose the zero level at the start, and keep it until the end.</l-en></td><td><l-fr>Sous ce niveau, E<sub>g</sub> est négative. Ce n’est pas une erreur.</l-fr><l-en>Below that level, E<sub>g</sub> is negative. That is not a mistake.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Une somme qui ne change pas</l-fr><l-en>A sum that does not change</l-en></td><td><l-fr>Sans frottement : E<sub>g1</sub> + E<sub>c1</sub> = E<sub>g2</sub> + E<sub>c2</sub>.</l-fr><l-en>Without friction: E<sub>g1</sub> + E<sub>k1</sub> = E<sub>g2</sub> + E<sub>k2</sub>.</l-en></td><td><l-fr>L’énergie change de forme, sa quantité totale reste la même.</l-fr><l-en>The energy changes form, its total amount stays the same.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>La vitesse en bas</l-fr><l-en>The speed at the bottom</l-en></td><td><l-fr>Départ arrêté, sans frottement : v = √(2gh).</l-fr><l-en>Starting from rest, without friction: v = √(2gh).</l-en></td><td><l-fr>h est la hauteur perdue, pas la longueur de la piste.</l-fr><l-en>h is the height lost, not the length of the track.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe0b8">5</button></td><td><l-fr>Deux pistes, une hauteur</l-fr><l-en>Two tracks, one height</l-en></td><td><l-fr>Même hauteur perdue, même vitesse, par n’importe quelle piste.</l-fr><l-en>Same height lost, same speed, along any track.</l-en></td><td><l-fr>L’énergie donne la vitesse, mais pas le temps du trajet.</l-fr><l-en>Energy gives the speed, but not the travel time.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffe0b8">6</button></td><td><l-fr>À la deuxième bosse</l-fr><l-en>On the second hill</l-en></td><td>½v<sub>2</sub><sup>2</sup> = ½v<sub>1</sub><sup>2</sup> + g(h<sub>1</sub> − h<sub>2</sub>)</td><td><l-fr>On compare deux points, sans rien savoir de ce qui se passe entre eux.</l-fr><l-en>Compare two points, without knowing what happens between them.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ddd2fb">7</button></td><td><l-fr>Trois lancers</l-fr><l-en>Three throws</l-en></td><td><l-fr>La direction du lancer ne change pas la vitesse d’arrivée.</l-fr><l-en>The direction of the throw does not change the final speed.</l-en></td><td><l-fr>L’énergie est un scalaire : elle ne connaît pas les directions.</l-fr><l-en>Energy is a scalar: it knows nothing of directions.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="formules">
+  <h2><l-fr>Les formules et leurs lettres</l-fr><l-en>The formulas and their letters</l-en></h2>
+  <div class="fr"><p>Énergie mécanique : <b>E<sub>m</sub> = E<sub>g</sub> + E<sub>c</sub></b>, avec <b>E<sub>g</sub> = mgh</b> et <b>E<sub>c</sub> = ½mv<sup>2</sup></b>.</p><p>Si le frottement et l’air sont négligeables : <b>mgh<sub>1</sub> + ½mv<sub>1</sub><sup>2</sup> = mgh<sub>2</sub> + ½mv<sub>2</sub><sup>2</sup></b>.</p><div class="defile"><table><thead><tr><th>Lettre</th><th>Ce qu’elle mesure</th><th>Unité</th></tr></thead><tbody><tr><th>E<sub>m</sub></th><td>énergie mécanique</td><td>joule (J)</td></tr><tr><th>E<sub>g</sub></th><td>énergie potentielle gravitationnelle</td><td>joule (J)</td></tr><tr><th>E<sub>c</sub></th><td>énergie cinétique</td><td>joule (J)</td></tr><tr><th>g</th><td>intensité du champ gravitationnel, 9,8 près du sol</td><td>N/kg ou m/s<sup>2</sup></td></tr><tr><th>h</th><td>hauteur à partir du niveau zéro choisi</td><td>mètre (m)</td></tr></tbody></table></div><p>La règle marche quand les seules forces qui travaillent sont des forces conservatives, comme la gravité ou la force d’un ressort idéal. La force normale ne gêne pas : son travail est nul.</p><p>mgh est valable près du sol, où g ne change presque pas. Pour un satellite, il faut une autre formule.</p></div>
+  <div class="en"><p>Mechanical energy: <b>E<sub>m</sub> = E<sub>g</sub> + E<sub>k</sub></b>, with <b>E<sub>g</sub> = mgh</b> and <b>E<sub>k</sub> = ½mv<sup>2</sup></b>.</p><p>If friction and air are negligible: <b>mgh<sub>1</sub> + ½mv<sub>1</sub><sup>2</sup> = mgh<sub>2</sub> + ½mv<sub>2</sub><sup>2</sup></b>.</p><div class="defile"><table><thead><tr><th>Letter</th><th>What it measures</th><th>Unit</th></tr></thead><tbody><tr><th>E<sub>m</sub></th><td>mechanical energy</td><td>joule (J)</td></tr><tr><th>E<sub>g</sub></th><td>gravitational potential energy</td><td>joule (J)</td></tr><tr><th>E<sub>k</sub></th><td>kinetic energy</td><td>joule (J)</td></tr><tr><th>g</th><td>gravitational field strength, 9.8 near the ground</td><td>N/kg or m/s<sup>2</sup></td></tr><tr><th>h</th><td>height above the chosen zero level</td><td>metre (m)</td></tr></tbody></table></div><p>The rule works when the only forces doing work are conservative ones, such as gravity or the force of an ideal spring. The normal force is no problem: its work is zero.</p><p>mgh holds near the ground, where g hardly changes. For a satellite, another formula is needed.</p></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></h2>
+  <div class="fr"><p>Un wagon de 500 kg passe à 6,0 m/s sur une bosse de 22 m, sans frottement. Quelle est sa vitesse au niveau du sol? À quelle hauteur roule-t-il à 15 m/s?</p><ol><li><b>Choisis le niveau zéro.</b> Le sol est le plus commode.</li><li><b>Écris l’énergie aux deux points.</b> mgh<sub>1</sub> + ½mv<sub>1</sub><sup>2</sup> = mgh<sub>2</sub> + ½mv<sub>2</sub><sup>2</sup>. La masse se simplifie : 500 kg ne sert à rien.</li><li><b>Au sol, h<sub>2</sub> = 0.</b> v<sub>2</sub><sup>2</sup> = v<sub>1</sub><sup>2</sup> + 2gh<sub>1</sub> = 36 + 2 × 9,8 × 22 = 467, donc v<sub>2</sub> = <b>21,6 m/s</b>.</li><li><b>Pour la hauteur, isole h<sub>2</sub>.</b> h<sub>2</sub> = h<sub>1</sub> − (v<sub>2</sub><sup>2</sup> − v<sub>1</sub><sup>2</sup>)/(2g) = 22 − (225 − 36)/19,6 = <b>12,4 m</b>.</li></ol><p>Vérifie le bon sens : 15 m/s est entre 6,0 et 21,6 m/s, donc la hauteur est bien entre 22 m et 0.</p></div>
+  <div class="en"><p>A 500 kg car passes over a 22 m hill at 6.0 m/s, without friction. What is its speed at ground level? At what height does it move at 15 m/s?</p><ol><li><b>Choose the zero level.</b> The ground is the most convenient.</li><li><b>Write the energy at both points.</b> mgh<sub>1</sub> + ½mv<sub>1</sub><sup>2</sup> = mgh<sub>2</sub> + ½mv<sub>2</sub><sup>2</sup>. The mass cancels: the 500 kg is not needed.</li><li><b>On the ground, h<sub>2</sub> = 0.</b> v<sub>2</sub><sup>2</sup> = v<sub>1</sub><sup>2</sup> + 2gh<sub>1</sub> = 36 + 2 × 9.8 × 22 = 467, so v<sub>2</sub> = <b>21.6 m/s</b>.</li><li><b>For the height, solve for h<sub>2</sub>.</b> h<sub>2</sub> = h<sub>1</sub> − (v<sub>2</sub><sup>2</sup> − v<sub>1</sub><sup>2</sup>)/(2g) = 22 − (225 − 36)/19.6 = <b>12.4 m</b>.</li></ol><p>Check that it makes sense: 15 m/s is between 6.0 and 21.6 m/s, so the height is indeed between 22 m and 0.</p></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Additionner les vitesses au lieu des énergies.</b> De 3,0 m/s avec 45 m de descente, on n’obtient pas 3,0 + 29,7 m/s. On additionne les carrés, puis on prend la racine.</li><li><b>Changer de niveau zéro en cours de route.</b> Toutes les hauteurs du problème partent du même endroit.</li><li><b>Prendre la longueur de la piste pour la hauteur.</b> Sur une pente de 30° longue de 10 m, on descend de 5,0 m seulement.</li><li><b>Oublier l’énergie cinétique du départ.</b> v = √(2gh) est vraie seulement si l’objet part du repos.</li><li><b>Utiliser cette règle quand il y a du frottement.</b> Alors, l’énergie mécanique diminue. C’est la leçon suivante.</li></ul></div>
+  <div class="en"><ul><li><b>Adding speeds instead of energies.</b> From 3.0 m/s with a 45 m descent, you do not get 3.0 + 29.7 m/s. Add the squares, then take the root.</li><li><b>Changing the zero level along the way.</b> All the heights in the problem start from the same place.</li><li><b>Taking the length of the track for the height.</b> On a 30° slope 10 m long, you go down by only 5.0 m.</li><li><b>Forgetting the initial kinetic energy.</b> v = √(2gh) is true only if the object starts at rest.</li><li><b>Using this rule when there is friction.</b> In that case, the mechanical energy decreases. That is the next lesson.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Construis ton manège</l-fr><l-en>1. Build your coaster</l-en></a></li><li><a href="#ex2"><l-fr>2. La même vitesse à l’arrivée?</l-fr><l-en>2. The same speed at the finish?</l-en></a></li><li><a href="#ex3"><l-fr>3. Lis la piste</l-fr><l-en>3. Read the track</l-en></a></li><li><a href="#ex4"><l-fr>4. Du plus lent au plus rapide</l-fr><l-en>4. From slowest to fastest</l-en></a></li><li><a href="#ex5"><l-fr>5. Calcule</l-fr><l-en>5. Calculate</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Construis ton manège</l-fr><l-en>1. Build your coaster</l-en></h2>
+  <p><l-fr>Règle la hauteur du départ et des deux bosses, puis lance le train. Il doit franchir les deux bosses et passer la deuxième entre 50 et 60 km/h.</l-fr><l-en>Set the height of the start and of the two hills, then launch the train. It must get over both hills and pass the second one between 50 and 60 km/h.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. La même vitesse à l’arrivée?</l-fr><l-en>2. The same speed at the finish?</l-en></h2>
+  <p><l-fr>Change l’angle du lancer et compare les vitesses au sol. Trouve ensuite deux façons d’augmenter la vitesse d’arrivée.</l-fr><l-en>Change the angle of the throw and compare the speeds at the ground. Then find two ways to increase the final speed.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Lis la piste</l-fr><l-en>3. Read the track</l-en></h2>
+  <p><l-fr>Le train part arrêté du point le plus haut, sans frottement. Place chaque description.</l-fr><l-en>The train starts at rest from the highest point, without friction. Place each description.</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Du plus lent au plus rapide</l-fr><l-en>4. From slowest to fastest</l-en></h2>
+  <p><l-fr>Un train part arrêté à 40 m, sans frottement. Range ces points selon la vitesse du train.</l-fr><l-en>A train starts at rest at 40 m, without friction. Order these points by the speed of the train.</l-en></p>
+  <div class="ordre" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Calcule</l-fr><l-en>5. Calculate</l-en></h2>
+  <p><l-fr>Prends g = 9,8 m/s<sup>2</sup> et néglige l’air et le frottement.</l-fr><l-en>Use g = 9.8 m/s<sup>2</sup> and neglect air and friction.</l-en></p>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#noether"><l-fr>Pourquoi l’énergie se conserve : Emmy Noether</l-fr><l-en>Why energy is conserved: Emmy Noether</l-en></a></li><li><a href="#meaford"><l-fr>Un lac pour garder l’électricité</l-fr><l-en>A lake to store electricity</l-en></a></li></ul>
+
+<section class="notes" id="noether">
+  <h2><l-fr>Pourquoi l’énergie se conserve : Emmy Noether</l-fr><l-en>Why energy is conserved: Emmy Noether</l-en></h2>
+  <div class="fr"><p>Pendant longtemps, la conservation de l’énergie était un constat : elle marchait toujours, sans qu’on sache pourquoi. En 1918, à Göttingen, la mathématicienne Emmy Noether a trouvé la raison.</p><p>Son théorème relie chaque loi de conservation à une symétrie. Les lois de la physique sont les mêmes aujourd’hui et demain : de cela seul découle la conservation de l’énergie. Elles sont aussi les mêmes ici et ailleurs : de cela découle la conservation de la quantité de mouvement, que tu verras bientôt.</p><p>Parce qu’elle était une femme, elle a travaillé des années sans salaire. Parce qu’elle était juive, les nazis l’ont chassée de l’université en 1933. Son théorème guide encore la recherche de nouvelles particules.</p></div>
+  <div class="en"><p>For a long time, the conservation of energy was an observation: it always worked, and nobody knew why. In 1918, in Göttingen, the mathematician Emmy Noether found the reason.</p><p>Her theorem links each conservation law to a symmetry. The laws of physics are the same today and tomorrow: from this alone follows the conservation of energy. They are also the same here and elsewhere: from this follows the conservation of momentum, which you will meet soon.</p><p>Because she was a woman, she worked for years without pay. Because she was Jewish, the Nazis drove her out of the university in 1933. Her theorem still guides the search for new particles.</p></div>
+</section>
+<section class="notes" id="meaford">
+  <h2><l-fr>Un lac pour garder l’électricité</l-fr><l-en>A lake to store electricity</l-en></h2>
+  <div class="fr"><p>La nuit, l’Ontario produit parfois plus d’électricité qu’il n’en faut. Comment la garder pour le soir suivant? Une idée très simple : monter de l’eau, puis la laisser redescendre.</p><p>Un projet à l’étude à Meaford, au bord de la baie Georgienne, creuserait un réservoir de 26 millions de mètres cubes, 174 mètres au-dessus du lac. Avec mgh, on trouve 4,4 × 10<sup>13</sup> J, donc environ 12 millions de kilowattheures. Après les pertes, il en resterait assez pour un million de maisons pendant 11 heures.</p><p>Un tel lac artificiel change aussi le paysage et peut nuire aux poissons. Des évaluations environnementales sont en cours, et rien n’est encore construit.</p></div>
+  <div class="en"><p>At night, Ontario sometimes produces more electricity than it needs. How can it be kept for the next evening? One very simple idea: pump water up, then let it come back down.</p><p>A project under study in Meaford, on the shore of Georgian Bay, would dig a reservoir of 26 million cubic metres, 174 metres above the lake. With mgh, we find 4.4 × 10<sup>13</sup> J, or about 12 million kilowatt-hours. After the losses, enough would be left for a million homes for 11 hours.</p><p>Such an artificial lake also changes the landscape and can harm fish. Environmental assessments are under way, and nothing has been built yet.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://en.wikipedia.org/wiki/Yukon_Striker">Wikipedia : Yukon Striker</a></li><li><a href="https://www.sciencenews.org/article/emmy-noether-theorem-legacy-physics-math">Science News : Emmy Noether changed the face of physics</a></li><li><a href="https://aeic-iaac.gc.ca/050/documents/p89803/162726E.pdf">Agence d’évaluation d’impact du Canada : Ontario Pumped Storage Project</a></li><li><a href="https://ontariopumpedstorage.com/about/faqs">Ontario Pumped Storage : questions fréquentes</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : C1.3, C2.1, C2.2, C2.4</l-fr><l-en>SPH4U curriculum (codes of the French document): C1.3, C2.1, C2.2, C2.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="cinetique.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>L’énergie cinétique</l-fr><l-en>Kinetic energy</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph4u/energiemeca.html" data-title="Mechanical energy | SPH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Dynamics</a>
+<a data-to="index.html#C">Energy</a>
+<a data-to="index.html#E">Light</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph4u/energiemeca.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le travail d’une force | SPH4U</title>
+<meta name="description" content="Quand une force fait-elle un travail, et combien? Tu vas le calculer pour une force en biais, pour une force qui change en chemin, et pour plusieurs forces à la fois.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Le travail d’une force | SPH4U">
+<meta property="og:description" content="Quand une force fait-elle un travail, et combien? Tu vas le calculer pour une force en biais, pour une force qui change en chemin, et pour plusieurs forces à la fois.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyC.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/phy/travail/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/phy/outils/physique.js" defer></script>
+<script src="../assets/phy/outils/energie.js" defer></script>
+<script src="../assets/phy/travail/film.js" defer></script>
+<script src="../assets/phy/travail/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph4u" data-lesson="travail" data-media="../phy/travail/" data-world="phyC">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Dynamique</a>
+<a href="index.html#C">Énergie</a>
+<a href="index.html#E">Lumière</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph4u/travail.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Énergie et quantité de mouvement</l-fr><l-en>Energy and momentum</l-en></a></p>
+<h1><l-fr>Le travail d’une force</l-fr><l-en>Work done by a force</l-en></h1>
+<p class="intro"><l-fr>Quand une force fait-elle un travail, et combien? Tu vas le calculer pour une force en biais, pour une force qui change en chemin, et pour plusieurs forces à la fois.</l-fr><l-en>When does a force do work, and how much? You will calculate it for a force at an angle, for a force that changes along the way, and for several forces at once.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Le travail d’une force" data-en="Animated lesson: Work done by a force">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Le travail d’une force</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Le travail d’une force"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#formules"><l-fr>La formule et ses lettres</l-fr><l-en>The formula and its letters</l-en></a></li><li><a href="#methode"><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></a></li><li><a href="#erreurs"><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>calculer le travail d’une force parallèle au déplacement</l-fr><l-en>calculate the work done by a force parallel to the displacement</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>calculer le travail d’une force en biais avec W = FΔd cos θ</l-fr><l-en>calculate the work done by a force at an angle with W = FΔd cos θ</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>dire si un travail est positif, négatif ou nul, et ce que cela change</l-fr><l-en>tell whether work is positive, negative or zero, and what that changes</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>reconnaître les forces qui ne travaillent pas</l-fr><l-en>recognize the forces that do no work</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>trouver le travail total de plusieurs forces</l-fr><l-en>find the total work done by several forces</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>trouver le travail d’une force variable à partir d’un graphique</l-fr><l-en>find the work done by a changing force from a graph</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>distinguer la gravité, une force conservative, du frottement</l-fr><l-en>tell gravity, a conservative force, from friction</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffd1e4">1</button></td><td><l-fr>Force et déplacement</l-fr><l-en>Force and displacement</l-en></td><td><l-fr>La force pousse dans le sens du déplacement.</l-fr><l-en>The force pushes in the direction of the displacement.</l-en></td><td><l-fr>Le travail est l’énergie transmise à l’objet, en joules.</l-fr><l-en>Work is the energy transferred to the object, in joules.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffd1e4">2</button></td><td><l-fr>Une force en biais</l-fr><l-en>A force at an angle</l-en></td><td><l-fr>Seule la composante le long du déplacement travaille.</l-fr><l-en>Only the component along the displacement does work.</l-en></td><td><l-fr>Plus l’angle est grand, plus le travail est petit.</l-fr><l-en>The larger the angle, the smaller the work.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Un travail négatif</l-fr><l-en>Negative work</l-en></td><td><l-fr>Une force opposée au déplacement a un cosinus de −1.</l-fr><l-en>A force opposite to the displacement has a cosine of −1.</l-en></td><td><l-fr>Elle retire de l’énergie à l’objet.</l-fr><l-en>It takes energy away from the object.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>Un travail nul</l-fr><l-en>Zero work</l-en></td><td><l-fr>Une force perpendiculaire au déplacement ne travaille pas.</l-fr><l-en>A force perpendicular to the displacement does no work.</l-en></td><td><l-fr>Se fatiguer n’est pas toujours faire un travail.</l-fr><l-en>Getting tired is not always doing work.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#cfe0ff">5</button></td><td><l-fr>Le travail total</l-fr><l-en>The total work</l-en></td><td><l-fr>On additionne les travaux de toutes les forces.</l-fr><l-en>We add up the work done by all the forces.</l-en></td><td><l-fr>Travail total positif : l’objet gagne de la vitesse.</l-fr><l-en>Positive total work: the object speeds up.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Une force qui change</l-fr><l-en>A changing force</l-en></td><td><l-fr>Travail = aire entre la courbe et l’axe de la position.</l-fr><l-en>Work = area between the curve and the position axis.</l-en></td><td><l-fr>La méthode marche pour n’importe quelle force, même celle d’un ressort.</l-fr><l-en>The method works for any force, even that of a spring.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ddd2fb">7</button></td><td><l-fr>Le chemin compte-t-il?</l-fr><l-en>Does the path matter?</l-en></td><td><l-fr>Le travail de la gravité dépend de la hauteur, pas du chemin.</l-fr><l-en>The work done by gravity depends on the height, not on the path.</l-en></td><td><l-fr>Le travail du frottement augmente avec la longueur du chemin.</l-fr><l-en>The work done by friction grows with the length of the path.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="formules">
+  <h2><l-fr>La formule et ses lettres</l-fr><l-en>The formula and its letters</l-en></h2>
+  <div class="fr"><p>Pour une force constante : <b>W = FΔd cos θ</b>.</p><div class="defile"><table><thead><tr><th>Lettre</th><th>Ce qu’elle mesure</th><th>Unité</th></tr></thead><tbody><tr><th>W</th><td>travail de la force</td><td>joule (J)</td></tr><tr><th>F</th><td>grandeur de la force</td><td>newton (N)</td></tr><tr><th>Δd</th><td>grandeur du déplacement</td><td>mètre (m)</td></tr><tr><th>θ</th><td>angle entre la force et le déplacement, de 0° à 180°</td><td>degré</td></tr></tbody></table></div><p>L’angle θ se mesure entre les deux flèches placées au même point de départ. Ce n’est pas toujours l’angle avec l’horizontale : sur une pente, le déplacement est incliné lui aussi.</p><div class="defile"><table><thead><tr><th>Angle</th><th>cos θ</th><th>Travail</th></tr></thead><tbody><tr><td>0°</td><td>1</td><td>positif, le plus grand possible</td></tr><tr><td>entre 0° et 90°</td><td>entre 1 et 0</td><td>positif</td></tr><tr><td>90°</td><td>0</td><td>nul</td></tr><tr><td>entre 90° et 180°</td><td>entre 0 et −1</td><td>négatif</td></tr><tr><td>180°</td><td>−1</td><td>négatif : −FΔd</td></tr></tbody></table></div><p>Le travail est un scalaire. Il a un signe, mais pas de direction.</p></div>
+  <div class="en"><p>For a constant force: <b>W = FΔd cos θ</b>.</p><div class="defile"><table><thead><tr><th>Letter</th><th>What it measures</th><th>Unit</th></tr></thead><tbody><tr><th>W</th><td>work done by the force</td><td>joule (J)</td></tr><tr><th>F</th><td>magnitude of the force</td><td>newton (N)</td></tr><tr><th>Δd</th><td>magnitude of the displacement</td><td>metre (m)</td></tr><tr><th>θ</th><td>angle between the force and the displacement, from 0° to 180°</td><td>degree</td></tr></tbody></table></div><p>The angle θ is measured between the two arrows drawn from the same starting point. It is not always the angle with the horizontal: on a slope, the displacement is tilted too.</p><div class="defile"><table><thead><tr><th>Angle</th><th>cos θ</th><th>Work</th></tr></thead><tbody><tr><td>0°</td><td>1</td><td>positive, as large as possible</td></tr><tr><td>between 0° and 90°</td><td>between 1 and 0</td><td>positive</td></tr><tr><td>90°</td><td>0</td><td>zero</td></tr><tr><td>between 90° and 180°</td><td>between 0 and −1</td><td>negative</td></tr><tr><td>180°</td><td>−1</td><td>negative: −FΔd</td></tr></tbody></table></div><p>Work is a scalar. It has a sign, but no direction.</p></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></h2>
+  <div class="fr"><p>Une corde tire une caisse de 25 kg sur 6,0 m de plancher. La tension vaut 150 N, à 30° au-dessus de l’horizontale. Le coefficient de frottement cinétique est 0,40. Quel est le travail total?</p><ol><li><b>Dessine les forces.</b> Il y en a quatre : la tension, la gravité, la normale et le frottement.</li><li><b>Trouve la normale.</b> La corde soulève un peu la caisse, donc F<sub>N</sub> = mg − F<sub>T</sub> sin θ = 25 × 9,8 − 150 × sin 30° = 245 − 75 = 170 N.</li><li><b>Trouve le frottement.</b> F<sub>f</sub> = μ<sub>k</sub>F<sub>N</sub> = 0,40 × 170 = 68,0 N.</li><li><b>Calcule chaque travail.</b> Tension : 150 × 6,0 × cos 30° = 779 J. Frottement : 68,0 × 6,0 × cos 180° = −408 J. Normale et gravité : 0 J, car elles sont perpendiculaires au déplacement.</li><li><b>Additionne.</b> W<sub>tot</sub> = 779 − 408 = <b>371 J</b>.</li></ol><p>Vérifie avec la force résultante : 150 × cos 30° − 68,0 = 61,9 N, et 61,9 × 6,0 = 371 J.</p></div>
+  <div class="en"><p>A rope pulls a 25 kg crate over 6.0 m of floor. The tension is 150 N, at 30° above the horizontal. The coefficient of kinetic friction is 0.40. What is the total work?</p><ol><li><b>Draw the forces.</b> There are four: the tension, gravity, the normal force and friction.</li><li><b>Find the normal force.</b> The rope lifts the crate a little, so F<sub>N</sub> = mg − F<sub>T</sub> sin θ = 25 × 9.8 − 150 × sin 30° = 245 − 75 = 170 N.</li><li><b>Find friction.</b> F<sub>f</sub> = μ<sub>k</sub>F<sub>N</sub> = 0.40 × 170 = 68.0 N.</li><li><b>Calculate each work.</b> Tension: 150 × 6.0 × cos 30° = 779 J. Friction: 68.0 × 6.0 × cos 180° = −408 J. Normal force and gravity: 0 J, because they are perpendicular to the displacement.</li><li><b>Add them up.</b> W<sub>net</sub> = 779 − 408 = <b>371 J</b>.</li></ol><p>Check with the net force: 150 × cos 30° − 68.0 = 61.9 N, and 61.9 × 6.0 = 371 J.</p></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Croire que la fatigue prouve un travail.</b> Tenir une boîte lourde fatigue, mais ta force ne lui donne aucun joule tant qu’elle ne bouge pas.</li><li><b>Oublier le cosinus.</b> 80 N à 35° ne tirent vers l’avant qu’avec 65,5 N.</li><li><b>Oublier de dire quelle force travaille.</b> « Le travail » tout seul ne veut rien dire. On calcule le travail de la tension, celui du frottement, ou le travail total.</li><li><b>Prendre F<sub>N</sub> = mg par habitude.</b> Une corde qui tire vers le haut réduit la normale, donc aussi le frottement.</li><li><b>Mettre un signe au hasard.</b> Le signe vient du cosinus : plus si la force aide le mouvement, moins si elle lui résiste.</li></ul></div>
+  <div class="en"><ul><li><b>Believing that being tired proves work was done.</b> Holding a heavy box is tiring, but your force does not give it a single joule as long as it does not move.</li><li><b>Forgetting the cosine.</b> 80 N at 35° only pulls forward with 65.5 N.</li><li><b>Forgetting to say which force does the work.</b> “The work” on its own means nothing. We calculate the work done by the tension, by friction, or the total work.</li><li><b>Writing F<sub>N</sub> = mg out of habit.</b> A rope that pulls upward reduces the normal force, and so reduces friction too.</li><li><b>Choosing the sign at random.</b> The sign comes from the cosine: plus if the force helps the motion, minus if it resists it.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. À quel angle faut-il tirer?</l-fr><l-en>1. At what angle should you pull?</l-en></a></li><li><a href="#ex2"><l-fr>2. Le travail sur un graphique</l-fr><l-en>2. Work on a graph</l-en></a></li><li><a href="#ex3"><l-fr>3. Positif, nul ou négatif?</l-fr><l-en>3. Positive, zero or negative?</l-en></a></li><li><a href="#ex4"><l-fr>4. Les forces sur le toboggan</l-fr><l-en>4. The forces on the toboggan</l-en></a></li><li><a href="#ex5"><l-fr>5. Calcule le travail</l-fr><l-en>5. Calculate the work</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. À quel angle faut-il tirer?</l-fr><l-en>1. At what angle should you pull?</l-en></h2>
+  <p><l-fr>Le toboggan et l’enfant ont une masse de 40 kg. Tire-les sur 10 m. Trouve l’angle qui donne le plus grand travail total sur la neige mouillée. Pourquoi n’est-ce pas 0°?</l-fr><l-en>The toboggan and the child have a mass of 40 kg. Pull them over 10 m. Find the angle that gives the greatest total work on wet snow. Why isn’t it 0°?</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Le travail sur un graphique</l-fr><l-en>2. Work on a graph</l-en></h2>
+  <p><l-fr>Trouve le travail de la force entre le début et la fin du déplacement. Sous l’axe, la force s’oppose au mouvement : son travail est négatif.</l-fr><l-en>Find the work done by the force from the start to the end of the displacement. Below the axis, the force opposes the motion: its work is negative.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Positif, nul ou négatif?</l-fr><l-en>3. Positive, zero or negative?</l-en></h2>
+  <p><l-fr>Quel est le signe du travail de la force nommée?</l-fr><l-en>What is the sign of the work done by the force named?</l-en></p>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Les forces sur le toboggan</l-fr><l-en>4. The forces on the toboggan</l-en></h2>
+  <p><l-fr>Le toboggan avance vers la droite. Trouve chaque flèche.</l-fr><l-en>The toboggan moves to the right. Find each arrow.</l-en></p>
+  <div class="nommer" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Calcule le travail</l-fr><l-en>5. Calculate the work</l-en></h2>
+  <p><l-fr>Prends g = 9,8 m/s<sup>2</sup>. N’oublie pas le signe.</l-fr><l-en>Use g = 9.8 m/s<sup>2</sup>. Do not forget the sign.</l-en></p>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#peterborough"><l-fr>Un ascenseur à bateaux sans moteur</l-fr><l-en>A boat lift without a motor</l-en></a></li><li><a href="#muscles"><l-fr>Pourquoi se fatigue-t-on sans travailler?</l-fr><l-en>Why do we get tired without doing work?</l-en></a></li></ul>
+
+<section class="notes" id="peterborough">
+  <h2><l-fr>Un ascenseur à bateaux sans moteur</l-fr><l-en>A boat lift without a motor</l-en></h2>
+  <div class="fr"><p>À Peterborough, en Ontario, une écluse soulève les bateaux de près de 20 mètres depuis 1904. Deux grands bassins d’eau sont portés par deux pistons. Un tuyau relie les pistons : quand un bassin descend, l’autre monte.</p><p>Un bateau qui flotte pousse de côté une masse d’eau égale à la sienne. Avec ou sans bateau, les deux bassins pèsent donc la même chose. Pour les faire bouger, on laisse entrer 30 cm d’eau de plus dans le bassin du haut, environ 130 tonnes. En descendant de 19,8 m, cette eau reçoit de la gravité un travail d’environ 25 millions de joules. C’est assez pour vaincre les frottements et monter l’autre bassin.</p></div>
+  <div class="en"><p>In Peterborough, Ontario, a lock has lifted boats by almost 20 metres since 1904. Two large basins of water are carried by two pistons. A pipe connects the pistons: when one basin goes down, the other goes up.</p><p>A floating boat pushes aside a mass of water equal to its own. So with or without a boat, both basins weigh the same. To make them move, 30 cm of extra water is let into the upper basin, about 130 tonnes. While this water moves down by 19.8 m, gravity does about 25 million joules of work on it. That is enough to overcome friction and raise the other basin.</p></div>
+</section>
+<section class="notes" id="muscles">
+  <h2><l-fr>Pourquoi se fatigue-t-on sans travailler?</l-fr><l-en>Why do we get tired without doing work?</l-en></h2>
+  <div class="fr"><p>Une table peut porter un livre pendant cent ans sans dépenser d’énergie. Ton bras, lui, se fatigue en quelques minutes. Pourtant, le livre ne bouge pas : la table et ton bras font tous les deux un travail nul sur lui.</p><p>La différence est à l’intérieur du muscle. Pour garder une tension, de minuscules fibres s’accrochent, se détachent et s’accrochent encore. Chaque accroche consomme de l’ATP, le carburant des cellules. L’énergie chimique de ton repas devient alors de l’énergie thermique, sans aucun travail sur le livre.</p><p>Voilà pourquoi la fatigue n’est pas une mesure du travail au sens de la physique. Un crochet au mur fait aussi bien que ton bras, gratuitement.</p></div>
+  <div class="en"><p>A table can hold up a book for a hundred years without spending any energy. Your arm gets tired in a few minutes. Yet the book does not move: the table and your arm both do zero work on it.</p><p>The difference is inside the muscle. To keep a tension, tiny fibres attach, let go and attach again. Each attachment uses ATP, the fuel of cells. The chemical energy of your meal then becomes thermal energy, without any work done on the book.</p><p>That is why tiredness does not measure work in the physics sense. A hook on the wall does as well as your arm, for free.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.asme.org/About-ASME/Engineering-History/Landmarks/205-peterborough-hydraulic-canal-lift-lock">ASME : Peterborough Hydraulic Lift Lock</a></li><li><a href="https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/posteeclusage-lockstation/ecluse-lock-21-ascenseur-liftlock-peterborough">Parcs Canada : écluse 21, l’écluse-ascenseur de Peterborough</a></li><li><a href="https://animations.physics.unsw.edu.au/jw/biological-work.htm">UNSW Physclips : Why muscles get tired without doing work</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : C1.3, C2.4</l-fr><l-en>SPH4U curriculum (codes of the French document): C1.3, C2.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="next" href="cinetique.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>L’énergie cinétique</l-fr><l-en>Kinetic energy</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph4u/travail.html" data-title="Work done by a force | SPH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Dynamics</a>
+<a data-to="index.html#C">Energy</a>
+<a data-to="index.html#E">Light</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph4u/travail.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
