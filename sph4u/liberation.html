@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La vitesse de libération | SPH4U</title>
+<meta name="description" content="Plus tu lances fort, plus la pierre monte haut. À partir d’une certaine vitesse, elle ne revient jamais. Trouve cette vitesse pour la Terre, pour la Lune et même pour un trou noir.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="La vitesse de libération | SPH4U">
+<meta property="og:description" content="Plus tu lances fort, plus la pierre monte haut. À partir d’une certaine vitesse, elle ne revient jamais. Trouve cette vitesse pour la Terre, pour la Lune et même pour un trou noir.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyC.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/phy/liberation/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/phy/outils/physique.js" defer></script>
+<script src="../assets/phy/outils/energie.js" defer></script>
+<script src="../assets/phy/outils/dynamique.js" defer></script>
+<script src="../assets/ph3/outils/c5.js" defer></script>
+<script src="../assets/phy/liberation/film.js" defer></script>
+<script src="../assets/phy/liberation/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph4u" data-lesson="liberation" data-media="../phy/liberation/" data-world="phyC">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Dynamique</a>
+<a href="index.html#C">Énergie</a>
+<a href="index.html#E">Lumière</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, laser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph4u/liberation.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Énergie et quantité de mouvement</l-fr><l-en>Energy and momentum</l-en></a></p>
+<h1><l-fr>La vitesse de libération</l-fr><l-en>Escape speed</l-en></h1>
+<p class="intro"><l-fr>Plus tu lances fort, plus la pierre monte haut. À partir d’une certaine vitesse, elle ne revient jamais. Trouve cette vitesse pour la Terre, pour la Lune et même pour un trou noir.</l-fr><l-en>The harder you throw, the higher the stone goes. Above a certain speed, it never comes back. Find this speed for the Earth, for the Moon and even for a black hole.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : La vitesse de libération" data-en="Animated lesson: Escape speed">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">La vitesse de libération</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="La vitesse de libération"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#formules"><l-fr>Les formules</l-fr><l-en>The formulas</l-en></a></li><li><a href="#methode"><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></a></li><li><a href="#erreurs"><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Trouver, sur un graphique d’énergie, la hauteur où un objet s’arrête.</l-fr><l-en>Find, on an energy graph, the height where an object stops.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Démontrer la formule de la vitesse de libération.</l-fr><l-en>Derive the formula for escape speed.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Calculer la vitesse de libération d’un monde.</l-fr><l-en>Calculate the escape speed of a world.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Calculer la vitesse à ajouter pour quitter une orbite.</l-fr><l-en>Calculate the speed to add in order to leave an orbit.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Calculer la vitesse qui reste très loin d’un monde.</l-fr><l-en>Calculate the speed that is left very far from a world.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>Expliquer pourquoi la Lune n’a pas d’air et ce qui définit un trou noir.</l-fr><l-en>Explain why the Moon has no air and what defines a black hole.</l-en></span><button type="button" data-voir="8"><l-fr>Étape 8</l-fr><l-en>Step 8</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#c9efd9">1</button></td><td><l-fr>Un peu plus vite, beaucoup plus haut</l-fr><l-en>A little faster, much higher</l-en></td><td><l-fr>Pour 1 kg au sol, E<sub>g</sub> = −62,4 MJ. À 10 km/s, E<sub>c</sub> = 50,0 MJ, donc E<sub>m</sub> = −12,4 MJ.</l-fr><l-en>For 1 kg on the ground, E<sub>g</sub> = −62.4 MJ. At 10 km/s, E<sub>k</sub> = 50.0 MJ, so E<sub>m</sub> = −12.4 MJ.</l-en></td><td><l-fr>Tout en haut, E<sub>c</sub> = 0. Donc −GMm ÷ r = −12,4 MJ, et r = 3,21 × 10<sup>7</sup> m.</l-fr><l-en>At the very top, E<sub>k</sub> = 0. So −GMm ÷ r = −12.4 MJ, and r = 3.21 × 10<sup>7</sup> m.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#c9efd9">2</button></td><td><l-fr>Un total de zéro</l-fr><l-en>A total of zero</l-en></td><td><l-fr>½mv<sup>2</sup> − GMm ÷ R = 0, donc v<sub>lib</sub> = √(2GM ÷ R).</l-fr><l-en>½mv<sup>2</sup> − GMm ÷ R = 0, so v<sub>esc</sub> = √(2GM ÷ R).</l-en></td><td><l-fr>R part du centre : c’est le rayon du monde que la pierre quitte.</l-fr><l-en>R starts from the centre: it is the radius of the world that the stone leaves.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#c9efd9">3</button></td><td><l-fr>La même pour tous</l-fr><l-en>The same for all</l-en></td><td><l-fr>v<sub>lib</sub> = √(2 × 6,67 × 10<sup>−11</sup> × 5,97 × 10<sup>24</sup> ÷ 6,38 × 10<sup>6</sup>) = 11 200 m/s.</l-fr><l-en>v<sub>esc</sub> = √(2 × 6.67 × 10<sup>−11</sup> × 5.97 × 10<sup>24</sup> ÷ 6.38 × 10<sup>6</sup>) = 11,200 m/s.</l-en></td><td><l-fr>Libérer 1 kg demande 62,4 MJ. Un camion de 10 t en demande 10 000 fois plus.</l-fr><l-en>Freeing 1 kg takes 62.4 MJ. A 10 t truck takes 10,000 times more.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>À chaque monde sa vitesse</l-fr><l-en>Each world has its own speed</l-en></td><td><l-fr>Lune : √(2 × 6,67 × 10<sup>−11</sup> × 7,35 × 10<sup>22</sup> ÷ 1,74 × 10<sup>6</sup>) = 2 370 m/s.</l-fr><l-en>Moon: √(2 × 6.67 × 10<sup>−11</sup> × 7.35 × 10<sup>22</sup> ÷ 1.74 × 10<sup>6</sup>) = 2,370 m/s.</l-en></td><td><l-fr>Déimos n’a que 6 km de rayon et 1,5 × 10<sup>15</sup> kg : 5,7 m/s, donc 20 km/h.</l-fr><l-en>Deimos has a radius of only 6 km and 1.5 × 10<sup>15</sup> kg: 5.7 m/s, so 20 km/h.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#cfe0ff">5</button></td><td><l-fr>Partir d’une orbite</l-fr><l-en>Leaving from orbit</l-en></td><td><l-fr>Pour chaque kilogramme, en MJ : E<sub>g</sub> = −58,7; E<sub>c</sub> = 29,4; E<sub>m</sub> = −29,4.</l-fr><l-en>For each kilogram, in MJ: E<sub>g</sub> = −58.7; E<sub>k</sub> = 29.4; E<sub>m</sub> = −29.4.</l-en></td><td><l-fr>v<sub>lib</sub> = √2 × v<sub>orbite</sub>, sur toute orbite ronde, autour de n’importe quel astre.</l-fr><l-en>v<sub>esc</sub> = √2 × v<sub>orbit</sub>, on any circular orbit, around any body.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#cfe0ff">6</button></td><td><l-fr>Ce qui reste, très loin</l-fr><l-en>What is left, far away</l-en></td><td><l-fr>v<sub>loin</sub> = √(v<sup>2</sup> − v<sub>lib</sub><sup>2</sup>) = √(15,0<sup>2</sup> − 11,2<sup>2</sup>) = 10,0 km/s.</l-fr><l-en>v<sub>far</sub> = √(v<sup>2</sup> − v<sub>esc</sub><sup>2</sup>) = √(15.0<sup>2</sup> − 11.2<sup>2</sup>) = 10.0 km/s.</l-en></td><td><l-fr>La Terre tourne déjà à 30 km/s autour du Soleil. Une sonde lancée dans ce sens n’a que 12 km/s à ajouter.</l-fr><l-en>The Earth already moves at 30 km/s around the Sun. A probe launched in that direction has only 12 km/s to add.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ddd2fb">7</button></td><td><l-fr>L’air qui s’échappe</l-fr><l-en>The air that escapes</l-en></td><td><l-fr>Un monde garde un gaz si sa vitesse de libération dépasse six fois la vitesse moyenne des molécules.</l-fr><l-en>A world keeps a gas if its escape speed is more than six times the average speed of the molecules.</l-en></td><td><l-fr>Le vent du Soleil arrache aussi du gaz : Mars en perd environ 100 g par seconde.</l-fr><l-en>The solar wind also tears gas away: Mars loses about 100 g of it every second.</l-en></td></tr><tr><td><button type="button" data-voir="8" style="--c:#ddd2fb">8</button></td><td><l-fr>Même la lumière</l-fr><l-en>Even light</l-en></td><td><l-fr>On pose v<sub>lib</sub> = c, donc R = 2GM ÷ c<sup>2</sup>. Soleil : 2 × 1,33 × 10<sup>20</sup> ÷ (3,00 × 10<sup>8</sup>)<sup>2</sup> = 2 950 m.</l-fr><l-en>Set v<sub>esc</sub> = c, so R = 2GM ÷ c<sup>2</sup>. Sun: 2 × 1.33 × 10<sup>20</sup> ÷ (3.00 × 10<sup>8</sup>)<sup>2</sup> = 2,950 m.</l-en></td><td><l-fr>Un vrai trou noir demande la théorie d’Einstein. Elle donne exactement ce même rayon.</l-fr><l-en>A real black hole calls for Einstein’s theory. It gives exactly this same radius.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="formules">
+  <h2><l-fr>Les formules</l-fr><l-en>The formulas</l-en></h2>
+  <div class="fr"><table><tr><th>Situation</th><th>Équation</th></tr><tr><td>Vitesse de libération</td><td>v<sub>lib</sub> = √(2GM ÷ R)</td></tr><tr><td>Vitesse de libération depuis une orbite ronde</td><td>v<sub>lib</sub> = √2 × v<sub>orbite</sub></td></tr><tr><td>Point le plus haut d’un lancer vertical</td><td>½mv<sup>2</sup> − GMm ÷ R = −GMm ÷ r</td></tr><tr><td>Vitesse qui reste très loin</td><td>v<sub>loin</sub> = √(v<sup>2</sup> − v<sub>lib</sub><sup>2</sup>)</td></tr><tr><td>Énergie pour libérer un objet immobile</td><td>GMm ÷ R</td></tr><tr><td>Rayon d’un trou noir</td><td>R = 2GM ÷ c<sup>2</sup></td></tr></table><p>G = 6,67 × 10<sup>−11</sup> N·m<sup>2</sup>/kg<sup>2</sup> et c = 3,00 × 10<sup>8</sup> m/s. R est la distance entre le point de départ et le centre du monde. On néglige ici l’air et la rotation du monde.</p></div>
+  <div class="en"><table><tr><th>Situation</th><th>Equation</th></tr><tr><td>Escape speed</td><td>v<sub>esc</sub> = √(2GM ÷ R)</td></tr><tr><td>Escape speed from a circular orbit</td><td>v<sub>esc</sub> = √2 × v<sub>orbit</sub></td></tr><tr><td>Highest point of a vertical throw</td><td>½mv<sup>2</sup> − GMm ÷ R = −GMm ÷ r</td></tr><tr><td>Speed left very far away</td><td>v<sub>far</sub> = √(v<sup>2</sup> − v<sub>esc</sub><sup>2</sup>)</td></tr><tr><td>Energy to free an object at rest</td><td>GMm ÷ R</td></tr><tr><td>Radius of a black hole</td><td>R = 2GM ÷ c<sup>2</sup></td></tr></table><p>G = 6.67 × 10<sup>−11</sup> N·m<sup>2</sup>/kg<sup>2</sup> and c = 3.00 × 10<sup>8</sup> m/s. R is the distance between the starting point and the centre of the world. We ignore here the air and the rotation of the world.</p></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></h2>
+  <div class="fr"><p>On lance une sonde de 450 kg droit vers le haut, depuis le sol de Mars, à 4,00 km/s. À quelle altitude s’arrête-t-elle? À quelle vitesse ne serait-elle jamais retombée? Mars : M = 6,42 × 10<sup>23</sup> kg et R = 3,39 × 10<sup>6</sup> m. L’air de Mars est si mince qu’on le néglige.</p><ol><li><b>Calcule GM.</b> 6,67 × 10<sup>−11</sup> × 6,42 × 10<sup>23</sup> = 4,282 × 10<sup>13</sup>.</li><li><b>Trouve les énergies au départ.</b> E<sub>c</sub> = ½ × 450 × 4 000<sup>2</sup> = 3,60 × 10<sup>9</sup> J. E<sub>g</sub> = −4,282 × 10<sup>13</sup> × 450 ÷ 3,39 × 10<sup>6</sup> = −5,68 × 10<sup>9</sup> J.</li><li><b>Additionne.</b> E<sub>m</sub> = 3,60 × 10<sup>9</sup> − 5,68 × 10<sup>9</sup> = −2,08 × 10<sup>9</sup> J. Le total est négatif : la sonde va retomber.</li><li><b>Écris l’énergie tout en haut.</b> La vitesse y est nulle, donc −GMm ÷ r = −2,08 × 10<sup>9</sup> J.</li><li><b>Isole r.</b> r = 4,282 × 10<sup>13</sup> × 450 ÷ 2,08 × 10<sup>9</sup> = 9,25 × 10<sup>6</sup> m. L’altitude est r − R = <b>5,86 × 10<sup>6</sup> m</b>, soit 5 860 km.</li><li><b>Calcule la vitesse de libération.</b> √(2 × 4,282 × 10<sup>13</sup> ÷ 3,39 × 10<sup>6</sup>) = <b>5,03 km/s</b>. La masse de 450 kg n’y joue aucun rôle.</li></ol></div>
+  <div class="en"><p>A 450 kg probe is launched straight up from the ground of Mars at 4.00 km/s. At what altitude does it stop? At what speed would it never have fallen back? Mars: M = 6.42 × 10<sup>23</sup> kg and R = 3.39 × 10<sup>6</sup> m. The air of Mars is so thin that we ignore it.</p><ol><li><b>Calculate GM.</b> 6.67 × 10<sup>−11</sup> × 6.42 × 10<sup>23</sup> = 4.282 × 10<sup>13</sup>.</li><li><b>Find the energies at the start.</b> E<sub>k</sub> = ½ × 450 × 4,000<sup>2</sup> = 3.60 × 10<sup>9</sup> J. E<sub>g</sub> = −4.282 × 10<sup>13</sup> × 450 ÷ 3.39 × 10<sup>6</sup> = −5.68 × 10<sup>9</sup> J.</li><li><b>Add them.</b> E<sub>m</sub> = 3.60 × 10<sup>9</sup> − 5.68 × 10<sup>9</sup> = −2.08 × 10<sup>9</sup> J. The total is negative: the probe will fall back.</li><li><b>Write the energy at the very top.</b> The speed is zero there, so −GMm ÷ r = −2.08 × 10<sup>9</sup> J.</li><li><b>Isolate r.</b> r = 4.282 × 10<sup>13</sup> × 450 ÷ 2.08 × 10<sup>9</sup> = 9.25 × 10<sup>6</sup> m. The altitude is r − R = <b>5.86 × 10<sup>6</sup> m</b>, or 5,860 km.</li><li><b>Calculate the escape speed.</b> √(2 × 4.282 × 10<sup>13</sup> ÷ 3.39 × 10<sup>6</sup>) = <b>5.03 km/s</b>. The mass of 450 kg plays no part in it.</li></ol></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Croire que la gravité s’arrête quelque part.</b> Elle freine toujours l’objet, mais de moins en moins.</li><li><b>Oublier le 2.</b> √(GM ÷ R) est la vitesse d’une orbite au ras du sol : 7,9 km/s pour la Terre.</li><li><b>Mettre la masse de l’objet.</b> Elle se simplifie. Seule compte la masse du monde.</li><li><b>Soustraire des vitesses.</b> 15 − 11,2 ne donne rien d’utile. Soustrais les carrés, puis prends la racine.</li><li><b>Exiger 11,2 km/s d’une fusée au décollage.</b> Cette vitesse vaut pour un objet sans moteur, lancé depuis le sol.</li></ul></div>
+  <div class="en"><ul><li><b>Believing that gravity stops somewhere.</b> It always slows the object, but less and less.</li><li><b>Forgetting the 2.</b> √(GM ÷ R) is the speed of an orbit just above the ground: 7.9 km/s for the Earth.</li><li><b>Putting in the mass of the object.</b> It cancels out. Only the mass of the world matters.</li><li><b>Subtracting speeds.</b> 15 − 11.2 gives nothing useful. Subtract the squares, then take the root.</li><li><b>Asking 11.2 km/s of a rocket at liftoff.</b> This speed is for an object with no engine, launched from the ground.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Lance sans retour</l-fr><l-en>1. Throw without return</l-en></a></li><li><a href="#ex2"><l-fr>2. Qui garde son air?</l-fr><l-en>2. Who keeps its air?</l-en></a></li><li><a href="#ex3"><l-fr>3. Écrase un astre</l-fr><l-en>3. Crush a body</l-en></a></li><li><a href="#ex4"><l-fr>4. Lis le graphique</l-fr><l-en>4. Read the graph</l-en></a></li><li><a href="#ex5"><l-fr>5. Retrouve la formule</l-fr><l-en>5. Find the formula again</l-en></a></li><li><a href="#ex6"><l-fr>6. À toi de calculer</l-fr><l-en>6. Your turn to calculate</l-en></a></li><li><a href="#ex7"><l-fr>7. Lié ou libre?</l-fr><l-en>7. Bound or free?</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Lance sans retour</l-fr><l-en>1. Throw without return</l-en></h2>
+  <p><l-fr>Choisis un monde et lance une sonde vers le haut. Trouve la plus petite vitesse qui l’empêche de retomber.</l-fr><l-en>Choose a world and launch a probe upward. Find the smallest speed that keeps it from falling back.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Qui garde son air?</l-fr><l-en>2. Who keeps its air?</l-en></h2>
+  <p><l-fr>Place un gaz autour d’un monde, puis laisse passer trois milliards d’années. Prédis d’abord ce qui restera.</l-fr><l-en>Put a gas around a world, then let three billion years go by. First predict what will be left.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Écrase un astre</l-fr><l-en>3. Crush a body</l-en></h2>
+  <p><l-fr>Garde la masse et réduis le rayon. À partir de quel rayon la lumière ne sort-elle plus?</l-fr><l-en>Keep the mass and shrink the radius. From what radius can light no longer get out?</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Lis le graphique</l-fr><l-en>4. Read the graph</l-en></h2>
+  <p><l-fr>Une pierre est lancée vers le haut depuis le sol d’un monde sans air. Place chaque nom sur le bon numéro.</l-fr><l-en>A stone is thrown upward from the ground of an airless world. Place each name on the right number.</l-en></p>
+  <div class="nommer" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Retrouve la formule</l-fr><l-en>5. Find the formula again</l-en></h2>
+  <p><l-fr>Place les étapes de la démonstration dans l’ordre.</l-fr><l-en>Put the steps of the derivation in order.</l-en></p>
+  <div class="ordre" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. À toi de calculer</l-fr><l-en>6. Your turn to calculate</l-en></h2>
+  <p><l-fr>G = 6,67 × 10<sup>−11</sup> N·m<sup>2</sup>/kg<sup>2</sup>. Pour la Terre, GM = 3,98 × 10<sup>14</sup> N·m<sup>2</sup>/kg, R = 6,38 × 10<sup>6</sup> m et v<sub>lib</sub> = 11,2 km/s. On néglige l’air.</l-fr><l-en>G = 6.67 × 10<sup>−11</sup> N·m<sup>2</sup>/kg<sup>2</sup>. For the Earth, GM = 3.98 × 10<sup>14</sup> N·m<sup>2</sup>/kg, R = 6.38 × 10<sup>6</sup> m and v<sub>esc</sub> = 11.2 km/s. We ignore the air.</l-en></p>
+  <div class="calcul" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Lié ou libre?</l-fr><l-en>7. Bound or free?</l-en></h2>
+  <p><l-fr>Aucun de ces objets n’a de moteur allumé. Lesquels ne reviendront jamais?</l-fr><l-en>None of these objects has its engine on. Which ones will never come back?</l-en></p>
+  <div class="trier" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#artemis"><l-fr>Revenir de la Lune sans moteur</l-fr><l-en>Back from the Moon without an engine</l-en></a></li><li><a href="#voyager"><l-fr>À un jour de lumière d’ici</l-fr><l-en>One light-day away</l-en></a></li><li><a href="#m87"><l-fr>La première image d’un trou noir</l-fr><l-en>The first picture of a black hole</l-en></a></li><li><a href="#michell"><l-fr>L’étoile sombre de 1783</l-fr><l-en>The dark star of 1783</l-en></a></li></ul>
+
+<section class="notes" id="artemis">
+  <h2><l-fr>Revenir de la Lune sans moteur</l-fr><l-en>Back from the Moon without an engine</l-en></h2>
+  <div class="fr"><p>Le 1<sup>er</sup> avril 2026, la mission Artemis II décolle de Floride avec quatre astronautes. Parmi eux, Jeremy Hansen, alors à l’Agence spatiale canadienne, est la première personne d’un autre pays que les États-Unis à partir vers la Lune.</p><p>La capsule quitte la Terre juste un peu moins vite que la vitesse de libération. Son énergie totale reste donc négative. Elle passe derrière la Lune, s’éloigne jusqu’à 406 773 km de la Terre, un record, et la gravité la ramène.</p><p>Le 10 avril, elle rentre dans l’atmosphère à environ 40 000 km/h, ou 11 km/s. C’est normal : une chute de si loin rend presque toute la vitesse de libération.</p></div>
+  <div class="en"><p>On April 1, 2026, the Artemis II mission lifts off from Florida with four astronauts. Among them, Jeremy Hansen, then with the Canadian Space Agency, is the first person from a country other than the United States to leave for the Moon.</p><p>The capsule leaves the Earth just a little slower than the escape speed. So its total energy stays negative. It passes behind the Moon, goes as far as 406,773 km from the Earth, a record, and gravity brings it back.</p><p>On April 10, it re-enters the atmosphere at about 40,000 km/h, or 11 km/s. That makes sense: a fall from so far away gives back almost all of the escape speed.</p></div>
+</section>
+<section class="notes" id="voyager">
+  <h2><l-fr>À un jour de lumière d’ici</l-fr><l-en>One light-day away</l-en></h2>
+  <div class="fr"><p>La sonde Voyager 1 est partie en 1977. Le 18 novembre 2026, elle a atteint une distance que rien d’autre de fabriqué par l’humanité n’avait atteinte : 25,9 milliards de kilomètres. Un signal radio met un jour entier pour y arriver.</p><p>Aucune fusée ne lui a donné toute sa vitesse. En 1979, elle est passée près de Jupiter, qui l’a entraînée dans son mouvement. Depuis, son énergie totale par rapport au Soleil est positive.</p><p>Elle file à 17 km/s. À cette distance, la vitesse de libération du Soleil n’est plus que de 3,2 km/s. Elle ne reviendra pas.</p></div>
+  <div class="en"><p>The probe Voyager 1 left in 1977. On November 18, 2026, it reached a distance that nothing else made by humans had ever reached: 25.9 billion kilometres. A radio signal takes a whole day to get there.</p><p>No rocket gave it all of its speed. In 1979, it passed close to Jupiter, which pulled it along in its motion. Since then, its total energy relative to the Sun has been positive.</p><p>It is moving at 17 km/s. At this distance, the escape speed from the Sun is only 3.2 km/s. It will not come back.</p></div>
+</section>
+<section class="notes" id="m87">
+  <h2><l-fr>La première image d’un trou noir</l-fr><l-en>The first picture of a black hole</l-en></h2>
+  <div class="fr"><p>Le 10 avril 2019, une équipe internationale montre un anneau orangé autour d’un disque sombre. C’est l’ombre du trou noir de la galaxie M87, à 55 millions d’années-lumière.</p><p>Huit télescopes, répartis sur la Terre, ont observé en même temps, comme un seul instrument de la taille de la planète. En Ontario, l’Institut Perimeter de Waterloo a participé aux modèles et à l’analyse des données.</p><p>Fais le calcul : 6,5 milliards de Soleils donnent R = 2GM ÷ c<sup>2</sup> = 1,9 × 10<sup>13</sup> m. C’est trois fois la distance entre le Soleil et Pluton.</p></div>
+  <div class="en"><p>On April 10, 2019, an international team shows an orange ring around a dark disk. It is the shadow of the black hole of the galaxy M87, 55 million light-years away.</p><p>Eight telescopes, spread over the Earth, observed at the same time, like a single instrument the size of the planet. In Ontario, the Perimeter Institute in Waterloo took part in the models and in the analysis of the data.</p><p>Do the calculation: 6.5 billion Suns give R = 2GM ÷ c<sup>2</sup> = 1.9 × 10<sup>13</sup> m. That is three times the distance between the Sun and Pluto.</p></div>
+</section>
+<section class="notes" id="michell">
+  <h2><l-fr>L’étoile sombre de 1783</l-fr><l-en>The dark star of 1783</l-en></h2>
+  <div class="fr"><p>En 1783, bien avant Einstein, le savant anglais John Michell imagine une étoile de même densité que le Soleil, mais d’un rayon 500 fois plus grand. Sa lumière, écrit Michell, devrait retomber sur elle.</p><p>Vérifie. À densité égale, la masse suit R<sup>3</sup>, donc √(2GM ÷ R) est proportionnelle à R. La vitesse de libération serait de 500 × 618 = 309 000 km/s : un peu plus que la lumière.</p><p>Treize ans plus tard, Pierre-Simon de Laplace arrive à la même idée en France. Personne ne savait alors comment chercher un astre invisible.</p></div>
+  <div class="en"><p>In 1783, long before Einstein, the English scholar John Michell imagines a star with the same density as the Sun, but with a radius 500 times larger. Its light, Michell writes, should fall back onto it.</p><p>Check it. At equal density, the mass follows R<sup>3</sup>, so √(2GM ÷ R) is proportional to R. The escape speed would be 500 × 618 = 309,000 km/s: a little more than light.</p><p>Thirteen years later, Pierre-Simon de Laplace comes to the same idea in France. At that time, nobody knew how to look for an invisible star.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Three_touchdowns_for_Rosetta_s_lander">Agence spatiale européenne : les trois atterrissages de Philae (en anglais)</a></li><li><a href="https://en.wikipedia.org/wiki/Philae_(spacecraft)">Wikipédia : Philae et la vitesse de 44 cm/s (en anglais)</a></li><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html">NASA : les vitesses de libération des planètes (en anglais)</a></li><li><a href="https://en.wikipedia.org/wiki/Deimos_(moon)">Wikipédia : Déimos (en anglais)</a></li><li><a href="https://www.scientificamerican.com/article/how-planets-lose-their-atmospheres/">Scientific American : comment les planètes perdent leur air (en anglais)</a></li><li><a href="https://www.nasa.gov/news-release/nasa-mission-reveals-speed-of-solar-wind-stripping-martian-atmosphere">NASA : l’air de Mars arraché par le vent solaire (en anglais)</a></li><li><a href="https://science.nasa.gov/moon/weather-on-the-moon">NASA : la météo sur la Lune (en anglais)</a></li><li><a href="https://www.canada.ca/en/space-agency/news/2026/04/beyond-the-moon-artemis-ii-crew-reached-the-farthest-distance-humans-have-travelled-from-earth.html">Agence spatiale canadienne : le record d’Artemis II (en anglais)</a></li><li><a href="https://www.ctvnews.ca/sci-tech/article/canadas-hansen-becomes-first-non-american-astronaut-sent-on-moon-mission/">CTV : Jeremy Hansen part vers la Lune (en anglais)</a></li><li><a href="https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/">NASA : Voyager 1 à un jour de lumière (en anglais)</a></li><li><a href="https://perimeterinstitute.ca/news/black-hole-breakthrough-astronomers-release-landmark-image">Institut Perimeter : la première image d’un trou noir (en anglais)</a></li><li><a href="https://aps.org/publications/apsnews/200911/physicshistory.cfm">American Physical Society : John Michell en 1783 (en anglais)</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : ['C1.7', 'C2.2', 'C2.4']</l-fr><l-en>SPH4U curriculum (codes of the French document): ['C1.7', 'C2.2', 'C2.4']</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="orbitesenergie.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>L’énergie en orbite</l-fr><l-en>Energy in orbit</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph4u/liberation.html" data-title="Escape speed | SPH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Dynamics</a>
+<a data-to="index.html#C">Energy</a>
+<a data-to="index.html#E">Light</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, laser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph4u/liberation.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

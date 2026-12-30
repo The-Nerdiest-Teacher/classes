@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’énergie en orbite | SPH4U</title>
+<meta name="description" content="Un satellite peut accélérer deux fois et finir plus lent. Compte ses énergies, et tu pourras changer d’orbite, rejoindre une capsule et prévoir une chute.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="L’énergie en orbite | SPH4U">
+<meta property="og:description" content="Un satellite peut accélérer deux fois et finir plus lent. Compte ses énergies, et tu pourras changer d’orbite, rejoindre une capsule et prévoir une chute.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyC.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/phy/orbitesenergie/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/phy/outils/physique.js" defer></script>
+<script src="../assets/phy/outils/energie.js" defer></script>
+<script src="../assets/phy/outils/dynamique.js" defer></script>
+<script src="../assets/phy/orbitesenergie/film.js" defer></script>
+<script src="../assets/phy/orbitesenergie/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph4u" data-lesson="orbitesenergie" data-media="../phy/orbitesenergie/" data-world="phyC">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Dynamique</a>
+<a href="index.html#C">Énergie</a>
+<a href="index.html#E">Lumière</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, laser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph4u/orbitesenergie.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Énergie et quantité de mouvement</l-fr><l-en>Energy and momentum</l-en></a></p>
+<h1><l-fr>L’énergie en orbite</l-fr><l-en>Energy in orbit</l-en></h1>
+<p class="intro"><l-fr>Un satellite peut accélérer deux fois et finir plus lent. Compte ses énergies, et tu pourras changer d’orbite, rejoindre une capsule et prévoir une chute.</l-fr><l-en>A satellite can speed up twice and end up slower. Count its energies, and you can change orbits, meet another capsule and predict a fall.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : L’énergie en orbite" data-en="Animated lesson: Energy in orbit">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">L’énergie en orbite</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="L’énergie en orbite"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#formules"><l-fr>Les formules</l-fr><l-en>The formulas</l-en></a></li><li><a href="#methode"><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></a></li><li><a href="#erreurs"><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Dire pourquoi mgh ne suffit plus loin de la Terre.</l-fr><l-en>Say why mgh is no longer enough far from the Earth.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Calculer l’énergie gravitationnelle à partir d’un zéro à l’infini.</l-fr><l-en>Calculate gravitational energy from a zero at infinity.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Calculer l’énergie cinétique et l’énergie totale d’un satellite.</l-fr><l-en>Calculate the kinetic and total energy of a satellite.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Prévoir l’effet d’une orbite plus haute sur chaque énergie.</l-fr><l-en>Predict the effect of a higher orbit on each energy.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Expliquer comment on change d’orbite.</l-fr><l-en>Explain how to change orbits.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>Calculer l’énergie à fournir pour lancer ou déplacer un satellite.</l-fr><l-en>Calculate the energy needed to launch or move a satellite.</l-en></span><button type="button" data-voir="8"><l-fr>Étape 8</l-fr><l-en>Step 8</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#c9efd9">1</button></td><td><l-fr>Quand mgh ne suffit plus</l-fr><l-en>When mgh is no longer enough</l-en></td><td><l-fr>De la surface à l’infini : W = GMm ÷ R. Pour 1 kg, cela fait 6,24 × 10<sup>7</sup> J, ou 17 kWh.</l-fr><l-en>From the surface to infinity: W = GMm ÷ R. For 1 kg, that is 6.24 × 10<sup>7</sup> J, or 17 kWh.</l-en></td><td><l-fr>C’est l’aire d’un rectangle de hauteur mg et de largeur R, le rayon de la Terre.</l-fr><l-en>It is the area of a rectangle of height mg and width R, the radius of the Earth.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#c9efd9">2</button></td><td><l-fr>Le zéro est à l’infini</l-fr><l-en>Zero is at infinity</l-en></td><td><l-fr>Un satellite RADARSAT, 1 430 kg à 600 km d’altitude : E<sub>g</sub> = −8,16 × 10<sup>10</sup> J.</l-fr><l-en>A RADARSAT satellite, 1,430 kg at an altitude of 600 km: E<sub>g</sub> = −8.16 × 10<sup>10</sup> J.</l-en></td><td><l-fr>Au sol, il avait −8,93 × 10<sup>10</sup> J. Monter lui a donc ajouté 0,77 × 10<sup>10</sup> J.</l-fr><l-en>On the ground, it had −8.93 × 10<sup>10</sup> J. So climbing added 0.77 × 10<sup>10</sup> J.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>La moitié pour la vitesse</l-fr><l-en>Half of it for speed</l-en></td><td><l-fr>RADARSAT, à 600 km : E<sub>c</sub> = ½ × 8,16 × 10<sup>10</sup> = 4,08 × 10<sup>10</sup> J, donc v = 7 550 m/s.</l-fr><l-en>RADARSAT, at 600 km: E<sub>k</sub> = ½ × 8.16 × 10<sup>10</sup> = 4.08 × 10<sup>10</sup> J, so v = 7,550 m/s.</l-en></td><td><l-fr>Cette moitié n’est exacte que sur une orbite ronde.</l-fr><l-en>This half is exact only on a circular orbit.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>Un total négatif</l-fr><l-en>A negative total</l-en></td><td><l-fr>RADARSAT : E<sub>m</sub> = 4,08 × 10<sup>10</sup> − 8,16 × 10<sup>10</sup> = −4,08 × 10<sup>10</sup> J.</l-fr><l-en>RADARSAT: E<sub>m</sub> = 4.08 × 10<sup>10</sup> − 8.16 × 10<sup>10</sup> = −4.08 × 10<sup>10</sup> J.</l-en></td><td><l-fr>Sur une orbite ronde, E<sub>m</sub> est l’opposé de E<sub>c</sub> et la moitié de E<sub>g</sub>.</l-fr><l-en>On a circular orbit, E<sub>m</sub> is the opposite of E<sub>k</sub> and half of E<sub>g</sub>.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe0b8">5</button></td><td><l-fr>Plus haut, donc plus lent</l-fr><l-en>Higher, so slower</l-en></td><td><l-fr>De r = 6 980 km à r = 13 960 km, en 10<sup>10</sup> J : E<sub>g</sub> +4,08; E<sub>c</sub> −2,04; E<sub>m</sub> +2,04.</l-fr><l-en>From r = 6,980 km to r = 13,960 km, in 10<sup>10</sup> J: E<sub>g</sub> +4.08; E<sub>k</sub> −2.04; E<sub>m</sub> +2.04.</l-en></td><td><l-fr>La vitesse passe de 7 550 m/s à 5 340 m/s.</l-fr><l-en>The speed goes from 7,550 m/s to 5,340 m/s.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffe0b8">6</button></td><td><l-fr>Deux poussées pour monter</l-fr><l-en>Two pushes to climb</l-en></td><td><l-fr>7 550 + 1 170 = 8 720 m/s. En montant, il tombe à 4 360 m/s. Puis 4 360 + 980 = 5 340 m/s.</l-fr><l-en>7,550 + 1,170 = 8,720 m/s. On the way up, it drops to 4,360 m/s. Then 4,360 + 980 = 5,340 m/s.</l-en></td><td><l-fr>La montée reprend plus de vitesse que les deux poussées n’en donnent.</l-fr><l-en>The climb takes back more speed than the two pushes give.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ffe0b8">7</button></td><td><l-fr>Freiner pour aller plus vite</l-fr><l-en>Braking to go faster</l-en></td><td><l-fr>L’air enlève une part au total. La descente en rend deux, et la vitesse en garde une.</l-fr><l-en>The air takes one part from the total. The descent gives back two, and the speed keeps one.</l-en></td><td><l-fr>La Station spatiale perd environ 100 m par jour. Des moteurs la remontent régulièrement.</l-fr><l-en>The Space Station loses about 100 m per day. Engines regularly push it back up.</l-en></td></tr><tr><td><button type="button" data-voir="8" style="--c:#ddd2fb">8</button></td><td><l-fr>Le prix d’une orbite</l-fr><l-en>The price of an orbit</l-en></td><td><l-fr>−4,08 × 10<sup>10</sup> − (−8,93 × 10<sup>10</sup>) = 4,85 × 10<sup>10</sup> J, l’électricité d’une maison pendant un an et demi.</l-fr><l-en>−4.08 × 10<sup>10</sup> − (−8.93 × 10<sup>10</sup>) = 4.85 × 10<sup>10</sup> J, the electricity of a house for a year and a half.</l-en></td><td><l-fr>La vraie dépense est bien plus grande : la fusée doit aussi soulever son carburant.</l-fr><l-en>The real cost is much higher: the rocket must also lift its own fuel.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="formules">
+  <h2><l-fr>Les formules</l-fr><l-en>The formulas</l-en></h2>
+  <div class="fr"><table><tr><th>Grandeur</th><th>Équation</th></tr><tr><td>Énergie potentielle gravitationnelle</td><td>E<sub>g</sub> = −GMm ÷ r</td></tr><tr><td>Énergie cinétique, sur une orbite ronde</td><td>E<sub>c</sub> = GMm ÷ 2r</td></tr><tr><td>Énergie totale, sur une orbite ronde</td><td>E<sub>m</sub> = −GMm ÷ 2r</td></tr><tr><td>Vitesse, sur une orbite ronde</td><td>v = √(GM ÷ r)</td></tr><tr><td>Distance au centre</td><td>r = R + h</td></tr><tr><td>Énergie à fournir</td><td>ΔE = E<sub>m2</sub> − E<sub>m1</sub></td></tr></table><p>G = 6,67 × 10<sup>−11</sup> N·m<sup>2</sup>/kg<sup>2</sup>. Pour la Terre, M = 5,97 × 10<sup>24</sup> kg et R = 6,38 × 10<sup>6</sup> m. La première équation est vraie partout au-dessus du sol. On néglige ici la rotation de la Terre et l’air.</p></div>
+  <div class="en"><table><tr><th>Quantity</th><th>Equation</th></tr><tr><td>Gravitational potential energy</td><td>E<sub>g</sub> = −GMm ÷ r</td></tr><tr><td>Kinetic energy, on a circular orbit</td><td>E<sub>k</sub> = GMm ÷ 2r</td></tr><tr><td>Total energy, on a circular orbit</td><td>E<sub>m</sub> = −GMm ÷ 2r</td></tr><tr><td>Speed, on a circular orbit</td><td>v = √(GM ÷ r)</td></tr><tr><td>Distance from the centre</td><td>r = R + h</td></tr><tr><td>Energy to supply</td><td>ΔE = E<sub>m2</sub> − E<sub>m1</sub></td></tr></table><p>G = 6.67 × 10<sup>−11</sup> N·m<sup>2</sup>/kg<sup>2</sup>. For the Earth, M = 5.97 × 10<sup>24</sup> kg and R = 6.38 × 10<sup>6</sup> m. The first equation is true everywhere above the ground. We ignore here the rotation of the Earth and the air.</p></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></h2>
+  <div class="fr"><p>Un satellite de 850 kg passe d’une orbite ronde à 500 km d’altitude à une autre, à 1 500 km. Quelle énergie faut-il lui fournir? Que devient sa vitesse?</p><ol><li><b>Trouve les distances au centre.</b> r<sub>1</sub> = 6 380 + 500 = 6 880 km = 6,88 × 10<sup>6</sup> m. r<sub>2</sub> = 7,88 × 10<sup>6</sup> m.</li><li><b>Calcule GMm.</b> 6,67 × 10<sup>−11</sup> × 5,97 × 10<sup>24</sup> × 850 = 3,385 × 10<sup>17</sup>.</li><li><b>Calcule le total de départ.</b> E<sub>m1</sub> = −3,385 × 10<sup>17</sup> ÷ (2 × 6,88 × 10<sup>6</sup>) = −2,460 × 10<sup>10</sup> J.</li><li><b>Calcule le total d’arrivée.</b> E<sub>m2</sub> = −3,385 × 10<sup>17</sup> ÷ (2 × 7,88 × 10<sup>6</sup>) = −2,148 × 10<sup>10</sup> J.</li><li><b>Soustrais.</b> ΔE = −2,148 × 10<sup>10</sup> − (−2,460 × 10<sup>10</sup>) = <b>3,12 × 10<sup>9</sup> J</b>. Les deux totaux se ressemblent : garde quatre chiffres jusqu’ici.</li><li><b>Compare les vitesses.</b> v = √(GM ÷ r) donne 7 610 m/s, puis <b>7 110 m/s</b>. Le satellite a reçu de l’énergie, et il va plus lentement.</li></ol></div>
+  <div class="en"><p>An 850 kg satellite moves from a circular orbit at an altitude of 500 km to another at 1,500 km. How much energy must it receive? What happens to its speed?</p><ol><li><b>Find the distances from the centre.</b> r<sub>1</sub> = 6,380 + 500 = 6,880 km = 6.88 × 10<sup>6</sup> m. r<sub>2</sub> = 7.88 × 10<sup>6</sup> m.</li><li><b>Calculate GMm.</b> 6.67 × 10<sup>−11</sup> × 5.97 × 10<sup>24</sup> × 850 = 3.385 × 10<sup>17</sup>.</li><li><b>Calculate the starting total.</b> E<sub>m1</sub> = −3.385 × 10<sup>17</sup> ÷ (2 × 6.88 × 10<sup>6</sup>) = −2.460 × 10<sup>10</sup> J.</li><li><b>Calculate the final total.</b> E<sub>m2</sub> = −3.385 × 10<sup>17</sup> ÷ (2 × 7.88 × 10<sup>6</sup>) = −2.148 × 10<sup>10</sup> J.</li><li><b>Subtract.</b> ΔE = −2.148 × 10<sup>10</sup> − (−2.460 × 10<sup>10</sup>) = <b>3.12 × 10<sup>9</sup> J</b>. The two totals are close to each other: keep four digits up to this point.</li><li><b>Compare the speeds.</b> v = √(GM ÷ r) gives 7,610 m/s, then <b>7,110 m/s</b>. The satellite has received energy, and it moves more slowly.</li></ol></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Mettre l’altitude à la place de r.</b> r part du centre de la Terre : ajoute 6 380 km.</li><li><b>Écrire r<sup>2</sup> dans l’énergie.</b> r<sup>2</sup> va avec la force, r va avec l’énergie.</li><li><b>Oublier le signe moins.</b> Sans lui, un satellite semble perdre de l’énergie en montant.</li><li><b>Utiliser mgh pour une orbite.</b> À 600 km, le résultat est déjà trop grand de près de 10 %.</li><li><b>Croire que plus d’énergie veut dire plus de vitesse.</b> En orbite, monter coûte plus que ce que le moteur donne : la vitesse paie la différence.</li></ul></div>
+  <div class="en"><ul><li><b>Putting the altitude in the place of r.</b> r starts from the centre of the Earth: add 6,380 km.</li><li><b>Writing r<sup>2</sup> in the energy.</b> r<sup>2</sup> goes with the force, r goes with the energy.</li><li><b>Forgetting the minus sign.</b> Without it, a satellite seems to lose energy as it climbs.</li><li><b>Using mgh for an orbit.</b> At 600 km, the result is already too large by almost 10%.</li><li><b>Believing that more energy means more speed.</b> In orbit, climbing costs more than the engine gives: the speed pays the difference.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Trouve la bonne orbite</l-fr><l-en>1. Find the right orbit</l-en></a></li><li><a href="#ex2"><l-fr>2. Monte en deux poussées</l-fr><l-en>2. Climb with two pushes</l-en></a></li><li><a href="#ex3"><l-fr>3. Rejoins la capsule</l-fr><l-en>3. Meet the capsule</l-en></a></li><li><a href="#ex4"><l-fr>4. Les trois courbes</l-fr><l-en>4. The three curves</l-en></a></li><li><a href="#ex5"><l-fr>5. À toi de calculer</l-fr><l-en>5. Your turn to calculate</l-en></a></li><li><a href="#ex6"><l-fr>6. Que devient chaque grandeur?</l-fr><l-en>6. What happens to each quantity?</l-en></a></li><li><a href="#ex7"><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Trouve la bonne orbite</l-fr><l-en>1. Find the right orbit</l-en></h2>
+  <p><l-fr>Un satellite de 1 000 kg doit atteindre une énergie précise. Calcule la distance r, puis règle l’altitude.</l-fr><l-en>A 1,000 kg satellite must reach an exact energy. Calculate the distance r, then set the altitude.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Monte en deux poussées</l-fr><l-en>2. Climb with two pushes</l-en></h2>
+  <p><l-fr>Choisis la première poussée, laisse monter le satellite, puis rends son orbite ronde.</l-fr><l-en>Choose the first push, let the satellite climb, then make its orbit circular.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Rejoins la capsule</l-fr><l-en>3. Meet the capsule</l-en></h2>
+  <p><l-fr>Ta cible est 400 km devant toi, sur la même orbite. Vas-tu freiner ou accélérer?</l-fr><l-en>Your target is 400 km ahead of you, on the same orbit. Will you brake or speed up?</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Les trois courbes</l-fr><l-en>4. The three curves</l-en></h2>
+  <p><l-fr>Ce graphique montre les énergies d’un satellite selon sa distance au centre de la Terre. Place chaque nom sur le bon numéro.</l-fr><l-en>This graph shows the energies of a satellite against its distance from the centre of the Earth. Place each name on the right number.</l-en></p>
+  <div class="nommer" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. À toi de calculer</l-fr><l-en>5. Your turn to calculate</l-en></h2>
+  <p><l-fr>Pour la Terre, GM = 3,98 × 10<sup>14</sup> N·m<sup>2</sup>/kg et R = 6,38 × 10<sup>6</sup> m. Toutes les orbites sont rondes.</l-fr><l-en>For the Earth, GM = 3.98 × 10<sup>14</sup> N·m<sup>2</sup>/kg and R = 6.38 × 10<sup>6</sup> m. All the orbits are circular.</l-en></p>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Que devient chaque grandeur?</l-fr><l-en>6. What happens to each quantity?</l-en></h2>
+  <p><l-fr>Un satellite passe d’une orbite ronde à une autre, plus haute.</l-fr><l-en>A satellite moves from one circular orbit to another, higher one.</l-en></p>
+  <div class="trier" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></h2>
+  <p><l-fr>Pense au signe et à r.</l-fr><l-en>Think of the sign and of r.</l-en></p>
+  <div class="vraifaux" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#tempete"><l-fr>Trente-huit satellites perdus</l-fr><l-en>Thirty-eight satellites lost</l-en></a></li><li><a href="#rendezvous"><l-fr>Trente centimètres entre deux capsules</l-fr><l-en>Thirty centimetres between two capsules</l-en></a></li><li><a href="#radarsat"><l-fr>Trois satellites canadiens dans un tube</l-fr><l-en>Three Canadian satellites in a tube</l-en></a></li><li><a href="#lune"><l-fr>La Lune s’éloigne de nous</l-fr><l-en>The Moon is moving away from us</l-en></a></li></ul>
+
+<section class="notes" id="tempete">
+  <h2><l-fr>Trente-huit satellites perdus</l-fr><l-en>Thirty-eight satellites lost</l-en></h2>
+  <div class="fr"><p>Le 3 février 2022, une fusée dépose 49 satellites Starlink sur une orbite très basse. Leurs moteurs doivent ensuite les faire monter.</p><p>Au même moment, une tempête venue du Soleil chauffe la haute atmosphère. L’air se dilate et monte. Les satellites rencontrent plus d’air que prévu, perdent de l’énergie, descendent, et trouvent un air encore plus dense. Trente-huit d’entre eux brûlent en rentrant dans l’atmosphère.</p><p>La tempête était pourtant classée mineure. Depuis, on surveille la météo de l’espace avec plus d’attention.</p></div>
+  <div class="en"><p>On February 3, 2022, a rocket drops off 49 Starlink satellites on a very low orbit. Their engines must then make them climb.</p><p>At the same moment, a storm from the Sun heats the upper atmosphere. The air expands and rises. The satellites meet more air than expected, lose energy, come down, and find even denser air. Thirty-eight of them burn up as they re-enter the atmosphere.</p><p>And yet the storm was rated minor. Since then, space weather has been watched more closely.</p></div>
+</section>
+<section class="notes" id="rendezvous">
+  <h2><l-fr>Trente centimètres entre deux capsules</l-fr><l-en>Thirty centimetres between two capsules</l-en></h2>
+  <div class="fr"><p>Six mois après Gemini 4, la leçon est apprise. Le 15 décembre 1965, Gemini 6A décolle pour rejoindre Gemini 7, en orbite depuis onze jours. Elle arrive derrière sa cible, à plus de 1 000 km.</p><p>Personne ne fonce vers la cible. Gemini 6A reste sur une orbite plus basse, donc plus rapide, et gagne du terrain à chaque tour. Puis de petites poussées la font monter à la bonne hauteur, au bon moment.</p><p>Quatre tours plus tard, c’est le premier rendez-vous de l’histoire dans l’espace. Les deux capsules volent ensemble pendant cinq heures, parfois à 30 cm l’une de l’autre.</p></div>
+  <div class="en"><p>Six months after Gemini 4, the lesson has been learned. On December 15, 1965, Gemini 6A lifts off to meet Gemini 7, which has been in orbit for eleven days. It arrives behind its target, more than 1,000 km away.</p><p>Nobody rushes toward the target. Gemini 6A stays on a lower orbit, so a faster one, and gains ground on each turn. Then small pushes make it climb to the right height, at the right moment.</p><p>Four orbits later comes the first rendezvous in space in history. The two capsules fly together for five hours, sometimes 30 cm apart.</p></div>
+</section>
+<section class="notes" id="radarsat">
+  <h2><l-fr>Trois satellites canadiens dans un tube</l-fr><l-en>Three Canadian satellites in a tube</l-en></h2>
+  <div class="fr"><p>Depuis le 12 juin 2019, les trois satellites de la Constellation RADARSAT tournent à 600 km d’altitude. Chacun avait une masse de 1 430 kg au lancement. Leurs radars surveillent les glaces, les inondations, les feux et les navires, même la nuit et à travers les nuages.</p><p>Pour voir qu’un terrain a bougé, on compare deux images prises exactement du même endroit. Chaque satellite reste donc dans un tube imaginaire de 100 m de diamètre. Comme l’air le freine un peu, il faut parfois lui rendre l’énergie perdue avec une petite poussée.</p><p>Le centre de contrôle se trouve à Saint-Hubert, au Québec. À la fin de leur mission, les satellites descendront et brûleront dans l’atmosphère en moins de 25 ans.</p></div>
+  <div class="en"><p>Since June 12, 2019, the three satellites of the RADARSAT Constellation have been orbiting at an altitude of 600 km. Each had a mass of 1,430 kg at launch. Their radars watch ice, floods, fires and ships, even at night and through clouds.</p><p>To see that the ground has moved, you compare two images taken from exactly the same place. So each satellite stays inside an imaginary tube 100 m in diameter. Because the air slows it a little, it sometimes needs a small push to give back the lost energy.</p><p>The control centre is in Saint-Hubert, Quebec. At the end of their mission, the satellites will come down and burn up in the atmosphere within 25 years.</p></div>
+</section>
+<section class="notes" id="lune">
+  <h2><l-fr>La Lune s’éloigne de nous</l-fr><l-en>The Moon is moving away from us</l-en></h2>
+  <div class="fr"><p>Chaque année, la Lune s’éloigne de 3,8 cm. On le mesure en envoyant un laser vers des miroirs laissés là-bas par des astronautes et des sondes.</p><p>D’où vient l’énergie? Des marées. La rotation de la Terre entraîne le renflement de l’océan un peu en avant de la Lune. Ce renflement tire la Lune vers l’avant, comme un moteur très faible.</p><p>Tu connais la suite : son énergie totale augmente, son orbite s’élargit, et la Lune ralentit. La Terre paie la facture : elle tourne un peu moins vite, et les jours s’allongent.</p></div>
+  <div class="en"><p>Every year, the Moon moves 3.8 cm farther away. This is measured by sending a laser toward mirrors left there by astronauts and probes.</p><p>Where does the energy come from? From the tides. The rotation of the Earth drags the ocean bulge a little ahead of the Moon. This bulge pulls the Moon forward, like a very weak engine.</p><p>You know the rest: its total energy increases, its orbit widens, and the Moon slows down. The Earth pays the bill: it spins a little more slowly, and the days get longer.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://en.wikipedia.org/wiki/Gemini_4">Wikipédia : Gemini 4 et son rendez-vous manqué (en anglais)</a></li><li><a href="https://www.nasa.gov/missions/gemini/dual-gemini-flights-achieved-crucial-spaceflight-milestones/">NASA : Gemini 6A et Gemini 7 (en anglais)</a></li><li><a href="https://airandspace.si.edu/stories/editorial/worlds-first-space-rendezvous">Smithsonian : le premier rendez-vous dans l’espace (en anglais)</a></li><li><a href="https://asc-csa.gc.ca/eng/satellites/radarsat/faq.asp">Agence spatiale canadienne : la Constellation RADARSAT (en anglais)</a></li><li><a href="https://www.weather.gov/news/111522-starlink">National Weather Service : les satellites perdus en 2022 (en anglais)</a></li><li><a href="https://www.esa.int/ESA_Multimedia/Videos/2022/04/ISS_Reboost_Cosmic_Kiss">Agence spatiale européenne : la Station perd de l’altitude (en anglais)</a></li><li><a href="https://farside.ph.utexas.edu/teaching/celestial/Celestial/node94.html">Université du Texas : l’effet de l’air sur une orbite (en anglais)</a></li><li><a href="https://www.space.com/astronomy/moon/the-moon-is-getting-slightly-farther-away-from-the-earth-each-year-a-physicist-explains-why">Space.com : pourquoi la Lune s’éloigne (en anglais)</a></li><li><a href="https://oeb.ca/node/4473">Commission de l’énergie de l’Ontario : la consommation d’un ménage (en anglais)</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : ['C1.7', 'C2.2', 'C2.4']</l-fr><l-en>SPH4U curriculum (codes of the French document): ['C1.7', 'C2.2', 'C2.4']</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="pendule.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Le pendule et la résonance</l-fr><l-en>The pendulum and resonance</l-en></a>
+<a rel="next" href="liberation.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>La vitesse de libération</l-fr><l-en>Escape speed</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph4u/orbitesenergie.html" data-title="Energy in orbit | SPH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Dynamics</a>
+<a data-to="index.html#C">Energy</a>
+<a data-to="index.html#E">Light</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, laser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph4u/orbitesenergie.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
