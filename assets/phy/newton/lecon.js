@@ -16,7 +16,7 @@ const LECON = {
       ['Tu tires un {traineau}traîneau de 40 kg avec une force de {f}120 newtons. La corde est {incl}inclinée.', 'You pull a 40 kg {traineau}sled with a force of {f}120 newtons. The rope is {incl}slanted.'],
       ['Son accélération est-elle de 120 ÷ 40, donc {trois}3 m/s²? Non : une partie de ta force le {souleve}soulève au lieu de le tirer.', 'Is its acceleration 120 ÷ 40, so {trois}3 m/s²? No: part of your force {souleve}lifts it instead of pulling it.']
     ] },
-    { id: 1, titre: ['La deuxième loi a une direction', 'The second law has a direction'], tag: ['l’accélération suit la résultante', 'acceleration follows the net force'], phrases: [
+    { id: 1, titre: ['La deuxième loi a une direction', 'The second law has a direction'], tag: ['a⃗ suit la résultante', 'a⃗ follows the net force'], phrases: [
       ['On pousse une {pierre}pierre de curling de 20 kg de deux côtés : 40 newtons vers l’{est}est et 30 newtons vers le {nord}nord.', 'A 20 kg curling {pierre}stone is pushed from two sides: 40 newtons to the {est}east and 30 newtons to the {nord}north.'],
       ['La [f:{res}force résultante] vaut 50 newtons, en {diag}diagonale.', 'The [f:{res}net force] is 50 newtons, {diag}diagonally.'],
       ['L’[a:{acc}accélération] a toujours la même direction que la force résultante. Ici, 50 ÷ 20, donc {val}2,5 m/s².', 'The [a:{acc}acceleration] always has the same direction as the net force. Here, 50 ÷ 20, so {val}2.5 m/s².']
@@ -37,7 +37,7 @@ const LECON = {
     ],
       ligne: [['Avec de bons axes, l’accélération est nulle selon y.', 'With good axes, the acceleration along y is zero.'], ['Décompose seulement les forces qui ne suivent pas un axe.', 'Only resolve the forces that do not follow an axis.']],
       question: { q: ['Un ascenseur monte de plus en plus vite. Dans quel sens places-tu l’axe des x?', 'An elevator goes up faster and faster. In which direction do you put the x-axis?'], choix: [['à l’horizontale, toujours', 'horizontally, always'], ['vers le bas, comme le poids', 'downwards, like the weight'], ['vers le haut, comme l’accélération', 'upwards, like the acceleration']], bon: 2, oui: ['Oui! C’est toi qui choisis. Suis l’accélération.', 'Yes! You are the one who chooses. Follow the acceleration.'], non: [['Pas tout à fait. Les axes ne sont pas toujours horizontaux.', 'Not quite. Axes are not always horizontal.'], ['Pas tout à fait. Ce serait possible, mais l’accélération serait négative.', 'Not quite. It would work, but the acceleration would be negative.'], 0] } },
-    { id: 4, titre: ['En y : tout s’équilibre', 'Along y: everything balances'], tag: ['la normale n’est pas le poids', 'the normal force is not the weight'], phrases: [
+    { id: 4, titre: ['En y : tout s’équilibre', 'Along y: everything balances'], tag: ['F~N~ n’est pas le poids', 'F~N~ is not the weight'], phrases: [
       ['Troisième étape, en y. Le traîneau ne s’{envole}envole pas et ne s’{enfonce}enfonce pas : son accélération verticale est nulle.', 'Third step, along y. The sled does not {envole}take off and does not {enfonce}sink: its vertical acceleration is zero.'],
       ['Les forces vers le {haut}haut équilibrent donc le [g:{poids}poids] de 392 newtons.', 'So the {haut}upward forces balance the [g:{poids}weight] of 392 newtons.'],
       ['La neige pousse avec 392 − 69, donc {fn}323 newtons. C’est moins que le poids, car la corde en {porte}porte une partie.', 'The snow pushes with 392 − 69, so {fn}323 newtons. This is less than the weight, because the rope {porte}carries part of it.']

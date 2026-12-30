@@ -52,10 +52,13 @@ function dessine(t) {
     D.g = couche.getContext('2d'); D.boites.length = 0; image(s.id, t); D.g = a; a.save(); a.setTransform(1, 0, 0, 1, 0, 0); a.globalAlpha = k; a.drawImage(couche, 0, 0); a.restore();
   } else image(s.id, t);
 }
+/* labels too long for the map of the steps: smaller, on two lines, so that the map never covers the buttons beside it */
+function serrer(large) { const m = $('#carte'); m.classList.remove('serre'); if (large) m.classList.toggle('serre', m.scrollWidth > m.clientWidth + 1); }
 function taille() {
   const haut = innerWidth / innerHeight < 1.02; boite.classList.toggle('haut', haut); const q = boite.getBoundingClientRect();
   boite.classList.toggle('court', !haut && q.width < 930); boite.classList.toggle('mini', !haut && q.width < 760); boite.classList.toggle('icones', !haut && q.width < 620);
   boite.style.setProperty('--u', (haut ? Math.max(.86, Math.min(q.width / 390, q.height / 780)) : Math.min(q.width / 1920, q.height / 1080)) + 'px');
+  serrer(!haut && q.width >= 760);
   const s = $('#scene').getBoundingClientRect(), w = Math.max(50, Math.round(s.width)), h = Math.max(50, Math.round(s.height)), k = Math.min(finesse, devicePixelRatio || 1, 2300 / w);
   if (D.W !== w || D.H !== h || D.k !== k) { D.toile.width = Math.round(w * k); D.toile.height = Math.round(h * k); D.regle(w, h, k); D.cache.clear(); }
   peindre();
@@ -104,7 +107,7 @@ function parler(l) {
   if (l === LG || !FILMS[l]) return; const s = SC[sceneDe(t).id], jouait = joue, fini = t >= s.t1 - .05; let i = 0; s.beats.forEach((b, j) => { if (t >= b.t0) i = j; }); const b = s.beats[i], debut = !commence && t <= 0;
   if (jouait) { joue = false; son.pause(); } const f = t < b.on ? -1 : t > b.off ? 2 : (t - b.on) / b.d, avant = t - b.t0, apres = t - b.off; LG = l; prendreFilm(); prendreSon(); const n = SC[s.id], c = n.beats[i];
   t = debut ? 0 : fini ? n.t1 - .03 : jouait ? c.t0 + (i ? 0 : .001) : f < 0 ? Math.min(c.t0 + avant, c.on) : f > 1 ? Math.min(c.off + apres, n.t1 - .03, i + 1 < n.beats.length ? n.beats[i + 1].t0 - .01 : 1e9) : c.on + f * c.d;
-  plancher = t; ici = null; phrase = null; D.cache.clear(); traduirePage(); autreLangue(l); if (jouait && !fini) lire(); else { if (voix()) placer(t); peindre(); boutons(); } for (const f of APRES) f();
+  plancher = t; ici = null; phrase = null; D.cache.clear(); traduirePage(); autreLangue(l); if (jouait && !fini) lire(); else { if (voix()) placer(t); peindre(); boutons(); } for (const f of APRES) f(); taille();
 }
 
 /* ---- what the page shows at the time t ---- */
