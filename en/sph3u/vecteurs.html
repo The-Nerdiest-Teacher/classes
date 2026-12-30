@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adding displacements | SPH3U</title>
+<meta name="description" content="Three kilometres east, then four kilometres north: how far from camp do you end up, and in which direction? On a hiking map, learn to add arrows, first with a ruler, then with a calculation.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<meta property="og:title" content="Adding displacements | SPH3U">
+<meta property="og:description" content="Three kilometres east, then four kilometres north: how far from camp do you end up, and in which direction? On a hiking map, learn to add arrows, first with a ruler, then with a calculation.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ph3B.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/ph3/vecteurs/lecon.js" defer></script>
+<script src="../../assets/ph3/outils/decor.js" defer></script>
+<script src="../../assets/ph3/outils/b1.js" defer></script>
+<script src="../../assets/ph3/vecteurs/film.js" defer></script>
+<script src="../../assets/ph3/vecteurs/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sph3u" data-lesson="vecteurs" data-media="../ph3/vecteurs/" data-world="ph3B">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Kinematics</a>
+<a href="index.html#C">Forces</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="speed, sound, friction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sph3u/vecteurs.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Cinématique</l-fr><l-en>Kinematics</l-en></a></p>
+<h1><l-fr>Additionner des déplacements</l-fr><l-en>Adding displacements</l-en></h1>
+<p class="intro"><l-fr>Trois kilomètres vers l’est, puis quatre kilomètres vers le nord : à quelle distance du camp arrive-t-on, et dans quelle direction? Sur une carte de randonnée, apprends à additionner des flèches, d’abord avec une règle, ensuite avec un calcul.</l-fr><l-en>Three kilometres east, then four kilometres north: how far from camp do you end up, and in which direction? On a hiking map, learn to add arrows, first with a ruler, then with a calculation.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Additionner des déplacements" data-en="Animated lesson: Adding displacements">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Additionner des déplacements</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Additionner des déplacements"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#direction"><l-fr>Lire et écrire une direction</l-fr><l-en>Read and write a direction</l-en></a></li><li><a href="#methode"><l-fr>Additionner avec les composantes</l-fr><l-en>Adding with components</l-en></a></li><li><a href="#erreurs"><l-fr>Erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>placer des déplacements bout à bout et tracer le total</l-fr><l-en>place displacements tip to tail and draw the total</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>calculer un total à angle droit avec Pythagore</l-fr><l-en>calculate a total at a right angle with Pythagoras</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>lire et écrire une direction comme [N 30° E]</l-fr><l-en>read and write a direction such as [N 30° E]</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>calculer l’angle du déplacement total</l-fr><l-en>calculate the angle of the total displacement</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>additionner des déplacements avec un dessin à l’échelle</l-fr><l-en>add displacements with a drawing to scale</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>additionner des déplacements avec leurs composantes</l-fr><l-en>add displacements with their components</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#c9efd9">1</button></td><td><l-fr>Des flèches bout à bout</l-fr><l-en>Arrows tip to tail</l-en></td><td><l-fr>On place les flèches bout à bout : la queue de l’une sur la pointe de l’autre.</l-fr><l-en>Arrows are placed tip to tail: the tail of one on the tip of the other.</l-en></td><td><l-fr>Le total va du tout premier départ à la toute dernière pointe.</l-fr><l-en>The total goes from the very first start to the very last tip.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#c9efd9">2</button></td><td><l-fr>La longueur de la flèche totale</l-fr><l-en>The length of the total arrow</l-en></td><td><l-fr>À angle droit, le théorème de Pythagore donne la grandeur du total.</l-fr><l-en>At a right angle, the Pythagorean theorem gives the size of the total.</l-en></td><td><l-fr>Les longueurs s’ajoutent pour la distance, pas pour le déplacement.</l-fr><l-en>Lengths add up for the distance, not for the displacement.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Lire une direction</l-fr><l-en>Reading a direction</l-en></td><td><l-fr>[N 30° E] : on part du nord et on tourne de 30° vers l’est.</l-fr><l-en>[N 30° E]: start from north and turn 30° toward east.</l-en></td><td><l-fr>[N 30° E] et [E 60° N] désignent la même direction.</l-fr><l-en>[N 30° E] and [E 60° N] are the same direction.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>La direction de la randonnée</l-fr><l-en>The direction of the hike</l-en></td><td><l-fr>tan θ = côté opposé ÷ côté adjacent = 3,0 ÷ 4,0, donc θ = 37°.</l-fr><l-en>tan θ = opposite side ÷ adjacent side = 3.0 ÷ 4.0, so θ = 37°.</l-en></td><td><l-fr>Une réponse complète a une grandeur et une direction : 5,0 km [N 37° E].</l-fr><l-en>A complete answer has a size and a direction: 5.0 km [N 37° E].</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe7ad">5</button></td><td><l-fr>Dans un autre ordre</l-fr><l-en>In another order</l-en></td><td>Δ<span class="vec">d</span><sub>1</sub> + Δ<span class="vec">d</span><sub>2</sub> = Δ<span class="vec">d</span><sub>2</sub> + Δ<span class="vec">d</span><sub>1</sub></td><td><l-fr>On peut donc commencer par la flèche la plus facile à tracer.</l-fr><l-en>So you can start with whichever arrow is easiest to draw.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffe7ad">6</button></td><td><l-fr>Un dessin à l’échelle</l-fr><l-en>A drawing to scale</l-en></td><td><l-fr>À l’échelle, on mesure la réponse avec une règle et un rapporteur.</l-fr><l-en>On a drawing to scale, the answer is measured with a ruler and a protractor.</l-en></td><td><l-fr>L’échelle s’écrit toujours sur le dessin : 1 cm : 1 km.</l-fr><l-en>The scale is always written on the drawing: 1 cm : 1 km.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ddd2fb">7</button></td><td><l-fr>Les composantes</l-fr><l-en>Components</l-en></td><td><l-fr>On découpe chaque flèche en une partie est-ouest et une partie nord-sud.</l-fr><l-en>Cut each arrow into an east-west part and a north-south part.</l-en></td><td><l-fr>On additionne chaque direction à part, puis on finit avec Pythagore et la tangente.</l-fr><l-en>Add each direction separately, then finish with Pythagoras and the tangent.</l-en></td></tr><tr><td><button type="button" data-voir="8" style="--c:#ddd2fb">8</button></td><td><l-fr>Rentrer au camp</l-fr><l-en>Back to camp</l-en></td><td><l-fr>L’opposé d’un vecteur a la même grandeur et le sens contraire.</l-fr><l-en>The opposite of a vector has the same size and the reverse direction.</l-en></td><td><l-fr>Quand les flèches se referment, leur somme est nulle.</l-fr><l-en>When the arrows close up, their sum is zero.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="direction">
+  <h2><l-fr>Lire et écrire une direction</l-fr><l-en>Read and write a direction</l-en></h2>
+  <div class="fr"><p>La première lettre dit où regarder. L’angle dit de combien tourner. La dernière lettre dit vers où tourner.</p><div class="defile"><table><thead><tr><th>Direction</th><th>En mots</th><th>Même direction</th></tr></thead><tbody><tr><td>[N 30° E]</td><td>30° à l’est du nord</td><td>[E 60° N]</td></tr><tr><td>[O 20° S]</td><td>20° au sud de l’ouest</td><td>[S 70° O]</td></tr><tr><td>[S 45° E]</td><td>45° à l’est du sud</td><td>[E 45° S], ou sud-est</td></tr></tbody></table></div><p>Les deux angles d’une même direction font toujours 90° ensemble. En français, O veut dire ouest. Dans les livres en anglais, tu verras W.</p></div>
+  <div class="en"><p>The first letter tells you where to face. The angle tells you how far to turn. The last letter tells you which way to turn.</p><div class="defile"><table><thead><tr><th>Direction</th><th>In words</th><th>Same direction</th></tr></thead><tbody><tr><td>[N 30° E]</td><td>30° east of north</td><td>[E 60° N]</td></tr><tr><td>[W 20° S]</td><td>20° south of west</td><td>[S 70° W]</td></tr><tr><td>[S 45° E]</td><td>45° east of south</td><td>[E 45° S], or southeast</td></tr></tbody></table></div><p>The two angles of the same direction always add up to 90°. In books in French, you will see O (ouest) instead of W.</p></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Additionner avec les composantes</l-fr><l-en>Adding with components</l-en></h2>
+  <div class="fr"><ol><li>Fais un petit dessin des flèches bout à bout. Choisis l’est et le nord comme sens positifs.</li><li>Découpe chaque flèche. Le côté qui touche l’angle est « longueur × cos θ », l’autre est « longueur × sin θ ».</li><li>Additionne les parties est-ouest, avec leur signe. Fais la même chose pour les parties nord-sud.</li><li>Pythagore donne la grandeur : Δd = √(est<sup>2</sup> + nord<sup>2</sup>).</li><li>La tangente donne l’angle. Vérifie sur ton dessin que la direction est sensée.</li></ol><p>Exemple : 2,0 km [N 30° E], puis 3,0 km [E].</p><div class="defile"><table><thead><tr><th></th><th>Est (km)</th><th>Nord (km)</th></tr></thead><tbody><tr><td>Δ<span class="vec">d</span><sub>1</sub></td><td>1,00</td><td>1,73</td></tr><tr><td>Δ<span class="vec">d</span><sub>2</sub></td><td>3,00</td><td>0</td></tr><tr><td>total</td><td>4,00</td><td>1,73</td></tr></tbody></table></div><p>Δd = √(4,00<sup>2</sup> + 1,73<sup>2</sup>) = 4,4 km. tan θ = 1,73 ÷ 4,00 = 0,433, donc θ = 23°. Le déplacement total est de 4,4 km [E 23° N].</p></div>
+  <div class="en"><ol><li>Make a small drawing of the arrows tip to tail. Choose east and north as the positive directions.</li><li>Cut each arrow. The side that touches the angle is “length × cos θ”, the other one is “length × sin θ”.</li><li>Add the east-west parts, with their signs. Do the same with the north-south parts.</li><li>Pythagoras gives the size: Δd = √(east<sup>2</sup> + north<sup>2</sup>).</li><li>The tangent gives the angle. Check on your drawing that the direction makes sense.</li></ol><p>Example: 2.0 km [N 30° E], then 3.0 km [E].</p><div class="defile"><table><thead><tr><th></th><th>East (km)</th><th>North (km)</th></tr></thead><tbody><tr><td>Δ<span class="vec">d</span><sub>1</sub></td><td>1.00</td><td>1.73</td></tr><tr><td>Δ<span class="vec">d</span><sub>2</sub></td><td>3.00</td><td>0</td></tr><tr><td>total</td><td>4.00</td><td>1.73</td></tr></tbody></table></div><p>Δd = √(4.00<sup>2</sup> + 1.73<sup>2</sup>) = 4.4 km. tan θ = 1.73 ÷ 4.00 = 0.433, so θ = 23°. The total displacement is 4.4 km [E 23° N].</p></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li>Additionner les longueurs : 3,0 km et 4,0 km ne font 7,0 km que si les deux déplacements ont le même sens.</li><li>Placer les deux flèches au même point de départ, puis joindre leurs pointes. La deuxième flèche doit partir de la pointe de la première.</li><li>Tracer la flèche totale à l’envers, de l’arrivée vers le départ.</li><li>Écrire l’angle sans dire d’où il part. « 37° » tout seul ne suffit pas : [N 37° E] et [E 37° N] sont deux directions différentes.</li><li>Croire que le cosinus donne toujours la partie vers l’est. Il donne le côté qui touche l’angle. Dans [N 30° E], ce côté est le nord.</li></ul></div>
+  <div class="en"><ul><li>Adding the lengths: 3.0 km and 4.0 km make 7.0 km only if the two displacements have the same direction.</li><li>Placing both arrows at the same starting point, then joining their tips. The second arrow must start at the tip of the first one.</li><li>Drawing the total arrow backward, from the finish to the start.</li><li>Writing the angle without saying where it starts. “37°” alone is not enough: [N 37° E] and [E 37° N] are two different directions.</li><li>Believing that the cosine always gives the part toward the east. It gives the side that touches the angle. In [N 30° E], that side is north.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Prépare la randonnée</l-fr><l-en>1. Plan the hike</l-en></a></li><li><a href="#ex2"><l-fr>2. Calcule le déplacement total</l-fr><l-en>2. Calculate the total displacement</l-en></a></li><li><a href="#ex3"><l-fr>3. Lis la carte</l-fr><l-en>3. Read the map</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Dans quel coin de la carte?</l-fr><l-en>5. Which corner of the map?</l-en></a></li><li><a href="#ex6"><l-fr>6. La méthode des composantes</l-fr><l-en>6. The method of components</l-en></a></li><li><a href="#ex7"><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Prépare la randonnée</l-fr><l-en>1. Plan the hike</l-en></h2>
+  <p><l-fr>Choisis une longueur et une direction, puis ajoute la flèche. Le quadrillage est en kilomètres. Rejoins d’abord le chalet sans traverser le lac. Trouve ensuite le belvédère avec une seule flèche.</l-fr><l-en>Choose a length and a direction, then add the arrow. The grid is in kilometres. First, reach the cabin without crossing the lake. Then find the lookout with a single arrow.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Calcule le déplacement total</l-fr><l-en>2. Calculate the total displacement</l-en></h2>
+  <p><l-fr>Deux déplacements sont tracés bout à bout. Trouve la grandeur du total, puis son angle. La grande flèche apparaît quand tu as les deux.</l-fr><l-en>Two displacements are drawn tip to tail. Find the size of the total, then its angle. The long arrow appears when you have both.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Lis la carte</l-fr><l-en>3. Read the map</l-en></h2>
+  <p><l-fr>Voici la première randonnée : 3,0 km vers l’est, puis 4,0 km vers le nord.</l-fr><l-en>Here is the first hike: 3.0 km east, then 4.0 km north.</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <p><l-fr>Fais toujours un petit dessin, avec les flèches bout à bout.</l-fr><l-en>Always make a small drawing, with the arrows tip to tail.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Dans quel coin de la carte?</l-fr><l-en>5. Which corner of the map?</l-en></h2>
+  <p><l-fr>Imagine que tu es au centre de la rose des vents.</l-fr><l-en>Imagine that you are at the centre of the compass rose.</l-en></p>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. La méthode des composantes</l-fr><l-en>6. The method of components</l-en></h2>
+  <p><l-fr>Remets les étapes dans l’ordre.</l-fr><l-en>Put the steps back in order.</l-en></p>
+  <div class="ordre" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#portage"><l-fr>Trois kilomètres pour avancer d’un kilomètre</l-fr><l-en>Three kilometres to move one kilometre</l-en></a></li><li><a href="#estime"><l-fr>Naviguer à l’estime</l-fr><l-en>Dead reckoning</l-en></a></li></ul>
+
+<section class="notes" id="portage">
+  <h2><l-fr>Trois kilomètres pour avancer d’un kilomètre</l-fr><l-en>Three kilometres to move one kilometre</l-en></h2>
+  <div class="fr"><p>Un portage est un sentier qui contourne des rapides ou une chute, ou qui relie deux cours d’eau. Beaucoup de ces sentiers ont d’abord été ouverts par des animaux, puis utilisés par les Premières Nations, qui y transportaient leurs canots d’écorce, et enfin par les voyageurs de la traite des fourrures.</p><p>Un voyageur devait porter deux ballots d’environ 41 kg chacun. Quand le portage était long, on déposait la charge à une « pose », à peu près tous les kilomètres, puis on retournait chercher le reste. Imagine deux allers avec une charge, et un retour à vide entre les deux. Les déplacements sont de 1 km vers l’avant, 1 km vers l’arrière, puis 1 km vers l’avant. La distance marchée est de 3 km, mais le déplacement est de seulement 1 km.</p></div>
+  <div class="en"><p>A portage is a trail that goes around rapids or a waterfall, or that joins two waterways. Many of these trails were first made by animals, then used by First Nations, who carried their birchbark canoes along them, and finally by the voyageurs of the fur trade.</p><p>A voyageur had to carry two packs of about 41 kg each. When the portage was long, the load was put down at a “pose”, about every kilometre, and the voyageur went back for the rest. Picture two trips with a load and one empty trip back between them. The displacements are 1 km forward, 1 km backward, then 1 km forward. The distance walked is 3 km, but the displacement is only 1 km.</p></div>
+</section>
+<section class="notes" id="estime">
+  <h2><l-fr>Naviguer à l’estime</l-fr><l-en>Dead reckoning</l-en></h2>
+  <div class="fr"><p>Comment savoir où l’on est au milieu de l’océan, sans côte en vue et sans satellite? Pendant des siècles, les navigateurs ont additionné des déplacements. Ils partaient d’une position connue. La boussole donnait la direction. On mesurait la vitesse du navire, et un sablier donnait la durée.</p><p>Vitesse fois durée : voilà la longueur d’une flèche. On la traçait sur la carte avec un compas à pointes sèches, à partir de la dernière position, puis on recommençait. C’est la navigation à l’estime : des vecteurs placés bout à bout. Son défaut est clair : chaque petite erreur s’ajoute aux précédentes, et le vent ou les courants poussent le navire sans que la boussole le dise.</p></div>
+  <div class="en"><p>How do you know where you are in the middle of the ocean, with no coast in sight and no satellite? For centuries, navigators added displacements. They started from a known position. The compass gave the direction. The speed of the ship was measured, and a sandglass gave the time.</p><p>Speed times time: that is the length of an arrow. It was drawn on the chart with dividers, starting from the last position, and then the next one was added. This is dead reckoning: vectors placed tip to tail. Its weakness is clear: each small error adds to the ones before, and the wind or the currents push the ship without the compass showing it.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://thecanadianencyclopedia.ca/en/article/portage"><l-fr>L’Encyclopédie canadienne : les portages</l-fr><l-en>The Canadian Encyclopedia: portages</l-en></a></li><li><a href="https://timeandnavigation.si.edu/navigating-at-sea/navigating-without-a-clock/dead-reckoning"><l-fr>Smithsonian : la navigation à l’estime</l-fr><l-en>Smithsonian: dead reckoning</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH3U : B1.1, B2.1</l-fr><l-en>SPH3U curriculum (codes of the French document): B1.1, B2.1</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="position.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Position, distance et déplacement</l-fr><l-en>Position, distance and displacement</l-en></a>
+<a rel="next" href="vitesse.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Vitesse et vecteur vitesse</l-fr><l-en>Speed and velocity</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physics, Grade 11</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sph3u/vecteurs.html" data-title="Additionner des déplacements | SPH3U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Cinématique</a>
+<a data-to="index.html#C">Forces</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="vitesse, son, friction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sph3u/vecteurs.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physique, 11<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
