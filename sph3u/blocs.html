@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Des objets reliés | SPH3U</title>
+<meta name="description" content="Deux traîneaux tirés par une motoneige, deux boîtes poussées ensemble, un chariot et une poulie : une seule méthode suffit. On calcule avec le tout, puis avec une partie.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Des objets reliés | SPH3U">
+<meta property="og:description" content="Deux traîneaux tirés par une motoneige, deux boîtes poussées ensemble, un chariot et une poulie : une seule méthode suffit. On calcule avec le tout, puis avec une partie.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ph3C.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ph3/blocs/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/ph3/outils/b2.js" defer></script>
+<script src="../assets/ph3/outils/b4.js" defer></script>
+<script src="../assets/ph3/outils/c2.js" defer></script>
+<script src="../assets/ph3/blocs/film.js" defer></script>
+<script src="../assets/ph3/blocs/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph3u" data-lesson="blocs" data-media="../ph3/blocs/" data-world="ph3C">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Cinématique</a>
+<a href="index.html#C">Forces</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="vitesse, circuit, son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph3u/blocs.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Forces et énergie mécanique</l-fr><l-en>Forces and mechanical energy</l-en></a></p>
+<h1><l-fr>Des objets reliés</l-fr><l-en>Connected objects</l-en></h1>
+<p class="intro"><l-fr>Deux traîneaux tirés par une motoneige, deux boîtes poussées ensemble, un chariot et une poulie : une seule méthode suffit. On calcule avec le tout, puis avec une partie.</l-fr><l-en>Two sleds pulled by a snowmobile, two boxes pushed together, a cart and a pulley: a single method is enough. We calculate with the whole, then with one part.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Des objets reliés" data-en="Animated lesson: Connected objects">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Des objets reliés</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Des objets reliés"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#methode"><l-fr>La méthode</l-fr><l-en>The method</l-en></a></li><li><a href="#diagrammes"><l-fr>Quelles forces dessiner?</l-fr><l-en>Which forces should you draw?</l-en></a></li><li><a href="#exemple"><l-fr>Un exemple complet</l-fr><l-en>A complete example</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Calculer l’accélération d’objets reliés.</l-fr><l-en>Calculate the acceleration of connected objects.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Trouver la tension de la corde entre deux objets.</l-fr><l-en>Find the tension in the rope between two objects.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Vérifier un résultat avec l’autre partie.</l-fr><l-en>Check a result with the other part.</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Tenir compte du frottement sur chaque objet.</l-fr><l-en>Take into account the friction on each object.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Calculer la force de contact entre deux objets poussés ensemble.</l-fr><l-en>Calculate the contact force between two objects pushed together.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Expliquer pourquoi la tension est plus petite que le poids qui descend.</l-fr><l-en>Explain why the tension is smaller than the weight that goes down.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Regarder le tout</l-fr><l-en>Looking at the whole</l-en></td><td><l-fr>Des objets reliés par une corde tendue ont la même accélération.</l-fr><l-en>Objects connected by a tight rope have the same acceleration.</l-en></td><td><l-fr>On la calcule avec la masse totale.</l-fr><l-en>We calculate it with the total mass.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Isoler une partie</l-fr><l-en>Isolating one part</l-en></td><td><l-fr>Pour trouver une force entre deux objets, on en isole un.</l-fr><l-en>To find a force between two objects, we isolate one of them.</l-en></td><td><l-fr>Une corde tire seulement ce qui est derrière elle.</l-fr><l-en>A rope pulls only what is behind it.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Vérifier avec l’autre partie</l-fr><l-en>Checking with the other part</l-en></td><td><l-fr>Une corde légère tire aussi fort sur les deux objets qu’elle relie.</l-fr><l-en>A light rope pulls equally hard on the two objects it connects.</l-en></td><td><l-fr>L’autre partie doit donner la même accélération.</l-fr><l-en>The other part must give the same acceleration.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>Avec du frottement</l-fr><l-en>With friction</l-en></td><td><l-fr>La méthode ne change pas : le tout d’abord, une partie ensuite.</l-fr><l-en>The method does not change: the whole first, then one part.</l-en></td><td><l-fr>La corde doit aussi vaincre le frottement de ce qu’elle tire.</l-fr><l-en>The rope must also overcome the friction of what it pulls.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe7ad">5</button></td><td><l-fr>Deux boîtes qui se touchent</l-fr><l-en>Two boxes that touch</l-en></td><td><l-fr>Un objet transmet seulement la force dont le suivant a besoin.</l-fr><l-en>An object passes on only the force that the next one needs.</l-en></td><td><l-fr>La seconde boîte repousse la première avec la même force.</l-fr><l-en>The second box pushes the first one back with the same force.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Une poulie</l-fr><l-en>A pulley</l-en></td><td><l-fr>Le poids suspendu fait accélérer les deux objets.</l-fr><l-en>The hanging weight accelerates both objects.</l-en></td><td><l-fr>Pendant la descente, la tension est plus petite que ce poids.</l-fr><l-en>On the way down, the tension is smaller than this weight.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Deux masses suspendues</l-fr><l-en>Two hanging masses</l-en></td><td><l-fr>La force résultante est la différence des deux poids.</l-fr><l-en>The net force is the difference between the two weights.</l-en></td><td><l-fr>La tension se trouve entre les deux poids.</l-fr><l-en>The tension is between the two weights.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>La méthode</l-fr><l-en>The method</l-en></h2>
+  <div class="fr"><div class="defile"><table><tr><th>étape</th><th>ce qu’on regarde</th><th>ce qu’on trouve</th></tr>
+<tr><td>1</td><td>le tout : les forces extérieures et la masse totale</td><td>l’accélération a</td></tr>
+<tr><td>2</td><td>une partie seule : les forces qui agissent sur elle</td><td>la tension ou la force de contact</td></tr>
+<tr><td>3</td><td>l’autre partie</td><td>une vérification</td></tr></table></div>
+<p>À l’étape 2, choisis la partie la plus simple : celle sur laquelle agissent le moins de forces. Pour les traîneaux, c’est le dernier.</p>
+<p>La plus grande erreur est de croire qu’une corde transmet toute la traction. Elle transmet seulement ce qu’il faut pour accélérer ce qui est derrière elle, et pour vaincre son frottement.</p></div>
+  <div class="en"><div class="defile"><table><tr><th>step</th><th>what we look at</th><th>what we find</th></tr>
+<tr><td>1</td><td>the whole: the external forces and the total mass</td><td>the acceleration a</td></tr>
+<tr><td>2</td><td>one part alone: the forces that act on it</td><td>the tension or the contact force</td></tr>
+<tr><td>3</td><td>the other part</td><td>a check</td></tr></table></div>
+<p>In step 2, choose the simplest part: the one with the fewest forces acting on it. For the sleds, it is the last one.</p>
+<p>The most common mistake is to think that a rope passes on the whole pull. It passes on only what is needed to accelerate what is behind it, and to overcome its friction.</p></div>
+</section>
+<section class="notes" id="diagrammes">
+  <h2><l-fr>Quelles forces dessiner?</l-fr><l-en>Which forces should you draw?</l-en></h2>
+  <div class="fr"><p>Un diagramme de forces montre seulement les forces qui agissent sur l’objet choisi.</p>
+<div class="defile"><table><tr><th>objet choisi</th><th>forces horizontales</th></tr>
+<tr><td>les deux traîneaux</td><td>la traction de la motoneige, le frottement total</td></tr>
+<tr><td>le premier traîneau</td><td>la traction, la corde du milieu (vers l’arrière), son frottement</td></tr>
+<tr><td>le second traîneau</td><td>la corde du milieu (vers l’avant), son frottement</td></tr></table></div>
+<p>Pour les deux traîneaux ensemble, la corde du milieu est une <b>force intérieure</b> : elle tire l’un vers l’avant et l’autre vers l’arrière, avec la même grandeur. Son effet sur le tout est nul, donc on ne la dessine pas. Dès qu’on isole un traîneau, elle devient une force extérieure et elle apparaît.</p></div>
+  <div class="en"><p>A free-body diagram shows only the forces that act on the object we chose.</p>
+<div class="defile"><table><tr><th>object chosen</th><th>horizontal forces</th></tr>
+<tr><td>both sleds</td><td>the pull of the snowmobile, the total friction</td></tr>
+<tr><td>the first sled</td><td>the pull, the middle rope (backward), its friction</td></tr>
+<tr><td>the second sled</td><td>the middle rope (forward), its friction</td></tr></table></div>
+<p>For both sleds together, the middle rope is an <b>internal force</b>: it pulls one forward and the other backward, with the same size. Its effect on the whole is zero, so we do not draw it. As soon as we isolate one sled, it becomes an external force and it appears.</p></div>
+</section>
+<section class="notes" id="exemple">
+  <h2><l-fr>Un exemple complet</l-fr><l-en>A complete example</l-en></h2>
+  <div class="fr"><p>Une auto de 1 200 kg tire une remorque de 400 kg. La route pousse l’auto vers l’avant avec 4 000 N. L’air et les roues freinent l’auto avec 500 N, et la remorque avec 300 N.</p>
+<ol><li>Le tout : la force résultante est 4 000 − 500 − 300 = 3 200 N, pour 1 600 kg. Donc a = 3 200 ÷ 1 600 = 2,0 m/s<sup>2</sup>.</li>
+<li>La remorque seule : il faut 400 × 2,0 = 800 N pour l’accélérer, plus 300 N pour vaincre ce qui la freine. L’attelage la tire avec 1 100 N.</li>
+<li>Vérification avec l’auto : 4 000 − 500 − 1 100 = 2 400 N, et 2 400 ÷ 1 200 = 2,0 m/s<sup>2</sup>.</li></ol></div>
+  <div class="en"><p>A 1,200 kg car pulls a 400 kg trailer. The road pushes the car forward with 4,000 N. The air and the wheels slow the car with 500 N, and the trailer with 300 N.</p>
+<ol><li>The whole: the net force is 4,000 − 500 − 300 = 3,200 N, for 1,600 kg. So a = 3,200 ÷ 1,600 = 2.0 m/s<sup>2</sup>.</li>
+<li>The trailer alone: it takes 400 × 2.0 = 800 N to accelerate it, plus 300 N to overcome what slows it. The hitch pulls it with 1,100 N.</li>
+<li>Check with the car: 4,000 − 500 − 1,100 = 2,400 N, and 2,400 ÷ 1,200 = 2.0 m/s<sup>2</sup>.</li></ol></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Prévois, puis lance</l-fr><l-en>1. Predict, then launch</l-en></a></li><li><a href="#ex2"><l-fr>2. Où placer les locomotives?</l-fr><l-en>2. Where should the locomotives go?</l-en></a></li><li><a href="#ex3"><l-fr>3. Intérieure ou extérieure?</l-fr><l-en>3. Internal or external?</l-en></a></li><li><a href="#ex4"><l-fr>4. La méthode, dans l’ordre</l-fr><l-en>4. The method, in order</l-en></a></li><li><a href="#ex5"><l-fr>5. Calcule</l-fr><l-en>5. Calculate</l-en></a></li><li><a href="#ex6"><l-fr>6. Les mots de la leçon</l-fr><l-en>6. The words of the lesson</l-en></a></li><li><a href="#ex7"><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Prévois, puis lance</l-fr><l-en>1. Predict, then launch</l-en></h2>
+  <p><l-fr>Choisis un système et règle les masses. Calcule l’accélération et la force entre les deux objets, puis lance : l’accéléromètre et le dynamomètre donnent les vraies valeurs.</l-fr><l-en>Choose a system and set the masses. Calculate the acceleration and the force between the two objects, then launch: the accelerometer and the spring scale give the real values.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Où placer les locomotives?</l-fr><l-en>2. Where should the locomotives go?</l-en></h2>
+  <p><l-fr>Ce train de 120 wagons monte une côte. Chaque wagon a besoin de 15 kN, et chaque locomotive tire avec 600 kN. Ici, un attelage se brise au-dessus de 1 200 kN. Place les deux dernières locomotives, puis démarre. Défi : aucun attelage au-dessus de 600 kN.</l-fr><l-en>This train of 120 wagons climbs a hill. Each wagon needs 15 kN, and each locomotive pulls with 600 kN. Here, a coupler breaks above 1,200 kN. Place the last two locomotives, then start. Challenge: no coupler above 600 kN.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Intérieure ou extérieure?</l-fr><l-en>3. Internal or external?</l-en></h2>
+  <p><l-fr>On étudie les deux traîneaux ensemble, avec leur charge. La motoneige n’en fait pas partie.</l-fr><l-en>We study the two sleds together, with their load. The snowmobile is not part of it.</l-en></p>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. La méthode, dans l’ordre</l-fr><l-en>4. The method, in order</l-en></h2>
+  <p><l-fr>On cherche la tension entre deux wagons.</l-fr><l-en>We are looking for the tension between two wagons.</l-en></p>
+  <div class="ordre" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Calcule</l-fr><l-en>5. Calculate</l-en></h2>
+  <p><l-fr>Prends g = 9,8 N/kg. Donne la grandeur demandée.</l-fr><l-en>Use g = 9.8 N/kg. Give the size asked for.</l-en></p>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Les mots de la leçon</l-fr><l-en>6. The words of the lesson</l-en></h2>
+  <p><l-fr>Dis la définition, puis retourne la carte.</l-fr><l-en>Say the definition, then turn the card over.</l-en></p>
+  <div class="cartes" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#record"><l-fr>Un train de sept kilomètres</l-fr><l-en>A seven-kilometre train</l-en></a></li><li><a href="#fourmis"><l-fr>Des fourmis en chaîne</l-fr><l-en>Ants in a chain</l-en></a></li><li><a href="#remorque"><l-fr>Une remorque derrière l’auto</l-fr><l-en>A trailer behind the car</l-en></a></li></ul>
+
+<section class="notes" id="record">
+  <h2><l-fr>Un train de sept kilomètres</l-fr><l-en>A seven-kilometre train</l-en></h2>
+  <div class="fr"><p>Le 21 juin 2001, dans l’ouest de l’Australie, un train de minerai de fer de 682 wagons a parcouru 275 km. Il mesurait 7,3 km et avait une masse d’environ 99 700 tonnes. Une seule personne le conduisait.</p><p>Ses huit locomotives n’étaient pas toutes à l’avant : elles étaient réparties dans le train et commandées par radio. Si elles avaient toutes tiré de l’avant, le premier attelage aurait dû transmettre la force pour les 682 wagons. Malgré cela, un attelage défectueux a cédé dans une montée, et le train est resté immobile pendant plus de quatre heures.</p></div>
+  <div class="en"><p>On June 21, 2001, in Western Australia, an iron ore train of 682 wagons travelled 275 km. It was 7.3 km long and had a mass of about 99,700 tonnes. A single person was driving it.</p><p>Its eight locomotives were not all at the front: they were spread along the train and controlled by radio. If they had all pulled from the front, the first coupler would have had to pass on the force for all 682 wagons. Even so, a faulty coupler gave way on a climb, and the train stood still for more than four hours.</p></div>
+</section>
+<section class="notes" id="fourmis">
+  <h2><l-fr>Des fourmis en chaîne</l-fr><l-en>Ants in a chain</l-en></h2>
+  <div class="fr"><p>Quand des gens tirent sur une corde, chaque personne tire souvent un peu moins fort si l’équipe grandit. Les fourmis tisserandes font le contraire! En 2025, une équipe a mesuré leur force avec une feuille artificielle reliée à un capteur. Une fourmi seule tirait environ 59 fois son poids. Dans un groupe de quinze, chacune tirait environ 103 fois son poids.</p><p>Elles forment de petites chaînes. Celles de devant tirent sur la feuille, celles de derrière s’étirent et s’agrippent au sol pour garder la tension. La force ne se perd pas entre deux efforts.</p></div>
+  <div class="en"><p>When people pull on a rope, each person often pulls a little less as the team grows. Weaver ants do the opposite! In 2025, a team measured their force with an artificial leaf connected to a sensor. A single ant pulled about 59 times its weight. In a group of fifteen, each one pulled about 103 times its weight.</p><p>They form small chains. The ones at the front pull on the leaf, the ones at the back stretch out and grip the ground to keep the tension. The force is not lost between two efforts.</p></div>
+</section>
+<section class="notes" id="remorque">
+  <h2><l-fr>Une remorque derrière l’auto</l-fr><l-en>A trailer behind the car</l-en></h2>
+  <div class="fr"><p>L’attelage d’une remorque travaille dans les deux sens. Quand l’auto accélère, il tire la remorque. Quand l’auto freine, il doit la ralentir : une remorque lourde pousse alors l’auto vers l’avant.</p><p>C’est pourquoi, en Ontario, une remorque de 1 360 kg ou plus, charge comprise, doit avoir ses propres freins. Il faut aussi des chaînes de sécurité croisées sous l’attelage. Elles gardent la remorque attachée si la boule lâche.</p></div>
+  <div class="en"><p>The hitch of a trailer works both ways. When the car speeds up, it pulls the trailer. When the car brakes, it has to slow the trailer down: a heavy trailer then pushes the car forward.</p><p>This is why, in Ontario, a trailer of 1,360 kg or more, load included, must have its own brakes. Safety chains crossed under the hitch are required too. They keep the trailer attached if the ball comes loose.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.railwaygazette.com/news/2001/08/01/bhp-breaks-its-own-heaviest-train-record/"><l-fr>Railway Gazette : le record de 2001 (en anglais)</l-fr><l-en>Railway Gazette: the 2001 record</l-en></a></li><li><a href="https://www.guinnessworldrecords.com/world-records/62967-heaviest-freight-train"><l-fr>Guinness World Records : le train le plus lourd (en anglais)</l-fr><l-en>Guinness World Records: heaviest freight train</l-en></a></li><li><a href="https://www.nationalacademies.org/read/27807/chapter/5"><l-fr>Académies nationales des États-Unis : les longs trains de marchandises (en anglais)</l-fr><l-en>US National Academies: long freight trains</l-en></a></li><li><a href="https://www.mpg.de/25235848/ants-crack-the-secret-to-perfect-teamwork"><l-fr>Société Max-Planck : le travail d’équipe des fourmis tisserandes (en anglais)</l-fr><l-en>Max Planck Society: the teamwork of weaver ants</l-en></a></li><li><a href="https://www.scientificamerican.com/article/weaver-ants-form-complex-chains-to-pull-more-than-100-times-their-weight/"><l-fr>Scientific American : la force des fourmis tisserandes (en anglais)</l-fr><l-en>Scientific American: the force of weaver ants</l-en></a></li><li><a href="https://www.ontario.ca/fr/document/guide-officiel-de-lautomobiliste/remorquage"><l-fr>Guide officiel de l’automobiliste de l’Ontario : remorquage</l-fr><l-en>Official Ontario driver’s handbook: towing (in French)</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH3U : C1.1, C1.3, C2.1</l-fr><l-en>SPH3U curriculum (codes of the French document): C1.1, C1.3, C2.1</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="frottement.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Le frottement</l-fr><l-en>Friction</l-en></a>
+<a rel="next" href="travail.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Le travail d’une force</l-fr><l-en>The work done by a force</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physique, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph3u/blocs.html" data-title="Connected objects | SPH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Kinematics</a>
+<a data-to="index.html#C">Forces</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="speed, circuit, sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph3u/blocs.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physics, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
