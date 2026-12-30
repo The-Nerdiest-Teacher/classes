@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La vitesse d’une onde | SPH3U</title>
+<meta name="description" content="Une seule équation relie la vitesse, la fréquence et la longueur d’onde. Elle vaut pour une vague, un son, une corde et même la radio. Tu vas la trouver sur un quai avec une montre, puis découvrir laquelle de ces trois grandeurs n’a pas le choix.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="La vitesse d’une onde | SPH3U">
+<meta property="og:description" content="Une seule équation relie la vitesse, la fréquence et la longueur d’onde. Elle vaut pour une vague, un son, une corde et même la radio. Tu vas la trouver sur un quai avec une montre, puis découvrir laquelle de ces trois grandeurs n’a pas le choix.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ph3D.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ph3/equation/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/ph3/outils/c5.js" defer></script>
+<script src="../assets/ph3/outils/ondes.js" defer></script>
+<script src="../assets/ph3/equation/film.js" defer></script>
+<script src="../assets/ph3/equation/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph3u" data-lesson="equation" data-media="../ph3/equation/" data-world="ph3D">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Cinématique</a>
+<a href="index.html#C">Forces</a>
+<a href="index.html#D">Ondes</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="vitesse, circuit, son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph3u/equation.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Ondes sonores</l-fr><l-en>Sound waves</l-en></a></p>
+<h1><l-fr>La vitesse d’une onde</l-fr><l-en>The speed of a wave</l-en></h1>
+<p class="intro"><l-fr>Une seule équation relie la vitesse, la fréquence et la longueur d’onde. Elle vaut pour une vague, un son, une corde et même la radio. Tu vas la trouver sur un quai avec une montre, puis découvrir laquelle de ces trois grandeurs n’a pas le choix.</l-fr><l-en>A single equation links speed, frequency and wavelength. It works for a water wave, a sound, a rope and even radio. You will find it on a dock with a watch, then discover which of these three quantities has no choice.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : La vitesse d’une onde" data-en="Animated lesson: The speed of a wave">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">La vitesse d’une onde</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="La vitesse d’une onde"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#trois"><l-fr>Une équation, trois questions</l-fr><l-en>One equation, three questions</l-en></a></li><li><a href="#fixe"><l-fr>Qui fixe quoi</l-fr><l-en>What sets what</l-en></a></li><li><a href="#pieges"><l-fr>Quatre pièges</l-fr><l-en>Four traps</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Mesurer la vitesse d’une onde avec une règle et une montre.</l-fr><l-en>Measure the speed of a wave with a ruler and a watch.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Utiliser l’équation v = fλ et vérifier ses unités.</l-fr><l-en>Use the equation v = fλ and check its units.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Prédire ce que devient λ quand la fréquence change.</l-fr><l-en>Predict what happens to λ when the frequency changes.</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Dire ce que fixe la source et ce que fixe le milieu.</l-fr><l-en>Say what the source sets and what the medium sets.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Calculer la longueur d’onde d’un son dans l’air.</l-fr><l-en>Calculate the wavelength of a sound in air.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Convertir des kilohertz et des mégahertz avant de calculer.</l-fr><l-en>Convert kilohertz and megahertz before calculating.</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#c9efd9">1</button></td><td><l-fr>Une période, une longueur d’onde</l-fr><l-en>One period, one wavelength</l-en></td><td><l-fr>en une période T, l’onde avance de λ</l-fr><l-en>in one period T, the wave moves by λ</l-en></td><td><l-fr>v = 6,0 m ÷ 2,0 s = 3,0 m/s</l-fr><l-en>v = 6.0 m ÷ 2.0 s = 3.0 m/s</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>L’équation des ondes</l-fr><l-en>The wave equation</l-en></td><td>v = λ ÷ T</td><td>v = fλ</td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffe7ad">3</button></td><td><l-fr>Et si la main va plus vite?</l-fr><l-en>What if the hand goes faster?</l-en></td><td><l-fr>f double, λ diminue de moitié</l-fr><l-en>f doubles, λ is halved</l-en></td><td><l-fr>v ne change pas</l-fr><l-en>v does not change</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe7ad">4</button></td><td><l-fr>Qui décide quoi?</l-fr><l-en>What decides what?</l-en></td><td><l-fr>la source fixe f, le milieu fixe v</l-fr><l-en>the source sets f, the medium sets v</l-en></td><td>λ = v ÷ f</td></tr><tr><td><button type="button" data-voir="5" style="--c:#ddd2fb">5</button></td><td><l-fr>Le son dans l’air</l-fr><l-en>Sound in air</l-en></td><td><l-fr>v = 343 m/s dans l’air à 20 °C</l-fr><l-en>v = 343 m/s in air at 20 °C</l-en></td><td><l-fr>λ = 343 ÷ 440 = 0,780 m</l-fr><l-en>λ = 343 ÷ 440 = 0.780 m</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ddd2fb">6</button></td><td><l-fr>Du plus grave au plus aigu</l-fr><l-en>From the lowest to the highest</l-en></td><td><l-fr>20 Hz : 17 m · 20 000 Hz : 1,7 cm</l-fr><l-en>20 Hz: 17 m · 20,000 Hz: 1.7 cm</l-en></td><td><l-fr>ultrason de 2 MHz dans le corps : 0,77 mm</l-fr><l-en>2 MHz ultrasound in the body: 0.77 mm</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ddd2fb">7</button></td><td><l-fr>Même la radio</l-fr><l-en>Even radio</l-en></td><td><l-fr>100 MHz = 1,00 × 10<sup>8</sup> Hz</l-fr><l-en>100 MHz = 1.00 × 10<sup>8</sup> Hz</l-en></td><td><l-fr>λ = v ÷ f = 3,00 m</l-fr><l-en>λ = v ÷ f = 3.00 m</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="trois">
+  <h2><l-fr>Une équation, trois questions</l-fr><l-en>One equation, three questions</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>on cherche</th><th>on calcule</th><th>unités</th></tr></thead><tbody><tr><td>la vitesse</td><td>v = fλ</td><td>Hz × m = m/s</td></tr><tr><td>la longueur d’onde</td><td>λ = v ÷ f</td><td>m/s ÷ Hz = m</td></tr><tr><td>la fréquence</td><td>f = v ÷ λ</td><td>m/s ÷ m = Hz</td></tr></tbody></table></div><p>Si on te donne la période, calcule d’abord f = 1 ÷ T, ou utilise v = λ ÷ T.</p><p>Écris toujours la fréquence en hertz et la longueur en mètres avant de calculer : 1 kHz = 1 000 Hz, 1 MHz = 1 000 000 Hz, 1 cm = 0,01 m.</p></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>we want</th><th>we calculate</th><th>units</th></tr></thead><tbody><tr><td>the speed</td><td>v = fλ</td><td>Hz × m = m/s</td></tr><tr><td>the wavelength</td><td>λ = v ÷ f</td><td>m/s ÷ Hz = m</td></tr><tr><td>the frequency</td><td>f = v ÷ λ</td><td>m/s ÷ m = Hz</td></tr></tbody></table></div><p>If you are given the period, first calculate f = 1 ÷ T, or use v = λ ÷ T.</p><p>Always write the frequency in hertz and the length in metres before you calculate: 1 kHz = 1,000 Hz, 1 MHz = 1,000,000 Hz, 1 cm = 0.01 m.</p></div>
+</section>
+<section class="notes" id="fixe">
+  <h2><l-fr>Qui fixe quoi</l-fr><l-en>What sets what</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>si on change…</th><th>ce qui change</th><th>ce qui reste</th></tr></thead><tbody><tr><td>le rythme de la source</td><td>f et λ</td><td>v</td></tr><tr><td>le milieu</td><td>v et λ</td><td>f</td></tr><tr><td>l’amplitude</td><td>l’énergie</td><td>v, f et λ</td></tr></tbody></table></div><p>L’équation v = fλ se calcule dans tous les sens, mais elle ne dit pas ce qui cause quoi. Dans une corde donnée, augmenter f ne fait pas augmenter v : c’est λ qui diminue.</p><p>Quelques vitesses utiles : son dans l’air à 20 °C, 343 m/s. Son dans l’eau, environ 1 480 m/s. Ultrasons dans le corps, environ 1 540 m/s. Radio et lumière dans l’air ou dans le vide, 3,00 × 10<sup>8</sup> m/s.</p></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>if we change…</th><th>what changes</th><th>what stays</th></tr></thead><tbody><tr><td>the pace of the source</td><td>f and λ</td><td>v</td></tr><tr><td>the medium</td><td>v and λ</td><td>f</td></tr><tr><td>the amplitude</td><td>the energy</td><td>v, f and λ</td></tr></tbody></table></div><p>The equation v = fλ can be worked in any direction, but it does not say what causes what. In a given rope, raising f does not raise v: it is λ that gets smaller.</p><p>Some useful speeds: sound in air at 20 °C, 343 m/s. Sound in water, about 1,480 m/s. Ultrasound in the body, about 1,540 m/s. Radio and light in air or in a vacuum, 3.00 × 10<sup>8</sup> m/s.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Quatre pièges</l-fr><l-en>Four traps</l-en></h2>
+  <div class="fr"><ul><li>Diviser par f quand il faut multiplier. Vérifie avec les unités : le résultat doit être en m/s.</li><li>Oublier le préfixe. 2,0 MHz n’est pas 2,0 Hz : la réponse serait un million de fois trop grande.</li><li>Croire qu’un son fort ou aigu voyage plus vite. Dans le même air, tous les sons ont la même vitesse.</li><li>Compter les crêtes au lieu des intervalles. Dix crêtes de suite, c’est neuf périodes et neuf longueurs d’onde.</li></ul></div>
+  <div class="en"><ul><li>Dividing by f when you should multiply. Check with the units: the result must be in m/s.</li><li>Forgetting the prefix. 2.0 MHz is not 2.0 Hz: the answer would be a million times too large.</li><li>Thinking that a loud or high sound travels faster. In the same air, all sounds have the same speed.</li><li>Counting the crests instead of the gaps. Ten crests in a row make nine periods and nine wavelengths.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. La corde et la règle</l-fr><l-en>1. The rope and the ruler</l-en></a></li><li><a href="#ex2"><l-fr>2. Un son à ta taille</l-fr><l-en>2. A sound your size</l-en></a></li><li><a href="#ex3"><l-fr>3. Vitesse, fréquence ou longueur d’onde?</l-fr><l-en>3. Speed, frequency or wavelength?</l-en></a></li><li><a href="#ex4"><l-fr>4. Qu’est-ce qui change?</l-fr><l-en>4. What changes?</l-en></a></li><li><a href="#ex5"><l-fr>5. De la plus longue à la plus courte</l-fr><l-en>5. From the longest to the shortest</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Les mots de la leçon</l-fr><l-en>7. The words of the lesson</l-en></a></li><li><a href="#ex8"><l-fr>8. Explique avec tes mots</l-fr><l-en>8. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. La corde et la règle</l-fr><l-en>1. The rope and the ruler</l-en></h2>
+  <p><l-fr>Un appareil secoue une corde. Règle sa fréquence, prends une photo, mesure la longueur d’onde avec la règle, puis calcule la vitesse. Change ensuite la fréquence, puis la tension.</l-fr><l-en>A machine shakes a rope. Set its frequency, take a photo, measure the wavelength with the ruler, then calculate the speed. Next, change the frequency, then the tension.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Un son à ta taille</l-fr><l-en>2. A sound your size</l-en></h2>
+  <p><l-fr>Choisis un objet. Trouve la fréquence du son dont une longueur d’onde est aussi longue que lui dans l’air à 20 °C, puis écoute ce son.</l-fr><l-en>Choose an object. Find the frequency of the sound whose wavelength is as long as the object in air at 20 °C, then listen to that sound.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Vitesse, fréquence ou longueur d’onde?</l-fr><l-en>3. Speed, frequency or wavelength?</l-en></h2>
+  <p><l-fr>Écris ce qui est donné, isole ce que tu cherches, puis convertis les unités s’il le faut.</l-fr><l-en>Write what is given, isolate what you are looking for, then convert the units if needed.</l-en></p>
+  <div class="calcul" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Qu’est-ce qui change?</l-fr><l-en>4. What changes?</l-en></h2>
+  <p><l-fr>Demande-toi si on touche à la source, au milieu, ou à aucun des deux.</l-fr><l-en>Ask yourself whether the source is changed, the medium, or neither.</l-en></p>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. De la plus longue à la plus courte</l-fr><l-en>5. From the longest to the shortest</l-en></h2>
+  <p><l-fr>Range ces ondes selon leur longueur d’onde. Le son va à 343 m/s dans l’air et à 1 540 m/s dans le corps. La radio et le Wi-Fi vont à 3,00 × 10<sup>8</sup> m/s.</l-fr><l-en>Order these waves by wavelength. Sound travels at 343 m/s in air and at 1,540 m/s in the body. Radio and Wi-Fi travel at 3.00 × 10<sup>8</sup> m/s.</l-en></p>
+  <div class="ordre" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <p><l-fr>Décide, puis lis l’explication.</l-fr><l-en>Decide, then read the explanation.</l-en></p>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Les mots de la leçon</l-fr><l-en>7. The words of the lesson</l-en></h2>
+  <p><l-fr>Lis le mot, dis ce qu’il veut dire, puis retourne la carte.</l-fr><l-en>Read the word, say what it means, then turn the card.</l-en></p>
+  <div class="cartes" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Explique avec tes mots</l-fr><l-en>8. Explain in your own words</l-en></h2>
+  <p><l-fr>Écris ta réponse, puis compare-la.</l-fr><l-en>Write your answer, then compare it.</l-en></p>
+  <div class="ecrit" data-exercice="7"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#rorqual"><l-fr>Une voix plus longue qu’une baleine</l-fr><l-en>A voice longer than a whale</l-en></a></li><li><a href="#antennes"><l-fr>La taille d’une antenne</l-fr><l-en>The size of an antenna</l-en></a></li><li><a href="#chu"><l-fr>La station qui donnait l’heure</l-fr><l-en>The station that gave the time</l-en></a></li></ul>
+
+<section class="notes" id="rorqual">
+  <h2><l-fr>Une voix plus longue qu’une baleine</l-fr><l-en>A voice longer than a whale</l-en></h2>
+  <div class="fr"><p>Le rorqual commun, que l’on trouve aussi dans le golfe du Saint-Laurent, lance des appels d’environ 20 Hz. Dans la mer, le son avance d’à peu près 1 500 m chaque seconde. Son onde mesure donc 1 500 ÷ 20 = 75 m : trois fois la longueur de l’animal, qui atteint 24 m.</p><p>Pendant la guerre froide, la marine américaine écoutait l’océan pour repérer des sous-marins. Elle a entendu ces battements réguliers, et certains ont cru à un appareil soviétique. C’étaient des baleines.</p><p>À cette vitesse, un appel fait 5 400 km en une heure, assez pour traverser l’Atlantique. Les baleines s’écoutent-elles d’aussi loin? Personne ne l’a encore prouvé.</p></div>
+  <div class="en"><p>The fin whale, which is also found in the Gulf of St. Lawrence, makes calls of about 20 Hz. In the sea, sound travels roughly 1,500 m every second. So its wave is 1,500 ÷ 20 = 75 m long: three times the length of the animal, which can reach 24 m.</p><p>During the Cold War, the American navy listened to the ocean to find submarines. It heard these regular pulses, and some people thought they came from a Soviet device. They were whales.</p><p>At that speed, a call covers 5,400 km in one hour, enough to cross the Atlantic. Do whales listen to each other from so far away? Nobody has proved it yet.</p></div>
+</section>
+<section class="notes" id="antennes">
+  <h2><l-fr>La taille d’une antenne</l-fr><l-en>The size of an antenna</l-en></h2>
+  <div class="fr"><p>Une antenne toute simple, une tige, capte le mieux les ondes qui font deux fois sa longueur. La radio FM émet autour de 100 MHz : ses ondes mesurent 3 m, et l’antenne idéale fait environ 1,5 m. C’est à peu près une antenne télescopique complètement ouverte.</p><p>Un téléphone cellulaire peut utiliser 800 MHz. L’onde ne fait plus que 37,5 cm, et la moitié, moins de 19 cm, tient presque dans un appareil. Avec des antennes repliées ou plus courtes, tout entre dans ta poche.</p></div>
+  <div class="en"><p>A very simple antenna, a rod, best picks up waves that are twice its length. FM radio broadcasts around 100 MHz: its waves are 3 m long, and the ideal antenna is about 1.5 m. That is roughly a telescopic antenna when fully open.</p><p>A cellphone can use 800 MHz. The wave is then only 37.5 cm long, and half of that, less than 19 cm, almost fits in a phone. With folded or shorter antennas, everything goes into your pocket.</p></div>
+</section>
+<section class="notes" id="chu">
+  <h2><l-fr>La station qui donnait l’heure</l-fr><l-en>The station that gave the time</l-en></h2>
+  <div class="fr"><p>Au sud-ouest d’Ottawa, la station CHU du Conseil national de recherches a longtemps donné l’heure officielle du Canada par radio, jour et nuit, en français et en anglais. Elle émettait sur trois fréquences, et chacune avait sa propre antenne.</p><p>À 3 330 kHz, l’onde mesurait 3,00 × 10<sup>8</sup> ÷ (3,33 × 10<sup>6</sup>) = 90 m. À 14 670 kHz, elle faisait 20 m.</p><p>Les indicatifs CHU servaient à l’heure depuis 1938. La diffusion a pris fin le 22 juin 2026.</p></div>
+  <div class="en"><p>Southwest of Ottawa, the CHU station of the National Research Council long gave Canada’s official time by radio, day and night, in French and in English. It broadcast on three frequencies, and each one had its own antenna.</p><p>At 3,330 kHz, the wave was 3.00 × 10<sup>8</sup> ÷ (3.33 × 10<sup>6</sup>) = 90 m long. At 14,670 kHz, it was 20 m long.</p><p>The CHU call letters had been used for the time since 1938. The broadcast ended on June 22, 2026.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/physics/pages/13-2-wave-properties-speed-amplitude-frequency-and-period"><l-fr>OpenStax, Physics : vitesse, fréquence et longueur d’onde (en anglais)</l-fr><l-en>OpenStax, Physics: speed, frequency and wavelength</l-en></a></li><li><a href="https://openstax.org/books/physics/pages/14-1-speed-of-sound-frequency-and-wavelength"><l-fr>OpenStax, Physics : le son dans l’air (en anglais)</l-fr><l-en>OpenStax, Physics: sound in air</l-en></a></li><li><a href="https://www.nysora.com/fr/piquer/physique/"><l-fr>NYSORA : la physique des ultrasons</l-fr><l-en>NYSORA: the physics of ultrasound (in French)</l-en></a></li><li><a href="https://dosits.org/galleries/audio-gallery/marine-mammals/baleen-whales/fin-whale"><l-fr>Discovery of Sound in the Sea : le rorqual commun (en anglais)</l-fr><l-en>Discovery of Sound in the Sea: the fin whale</l-en></a></li><li><a href="https://thereader.mitpress.mit.edu/the-cold-wars-accidental-whale-observatory/"><l-fr>The MIT Press Reader : les baleines de la guerre froide (en anglais)</l-fr><l-en>The MIT Press Reader: the whales of the Cold War</l-en></a></li><li><a href="https://explainthatstuff.com/antennas.html"><l-fr>Explain that Stuff : les antennes (en anglais)</l-fr><l-en>Explain that Stuff: antennas</l-en></a></li><li><a href="https://nrc.canada.ca/en/certifications-evaluations-standards/canadas-official-time/nrc-shortwave-station-broadcasts-chu"><l-fr>Conseil national de recherches : la station CHU (en anglais)</l-fr><l-en>National Research Council: the CHU station</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH3U : D1.2, D2.3, D2.6</l-fr><l-en>SPH3U curriculum (codes of the French document): D1.2, D2.3, D2.6</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="ondes.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les ondes transportent l’énergie</l-fr><l-en>Waves carry energy</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physique, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph3u/equation.html" data-title="The speed of a wave | SPH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Kinematics</a>
+<a data-to="index.html#C">Forces</a>
+<a data-to="index.html#D">Waves</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="speed, circuit, sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph3u/equation.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physics, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
