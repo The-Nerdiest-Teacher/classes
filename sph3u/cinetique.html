@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’énergie cinétique | SPH3U</title>
+<meta name="description" content="Pousse un bobsleigh : ton travail devient de l’énergie de mouvement. Cette énergie dépend de la masse et, surtout, de la vitesse au carré. C’est pourquoi une auto deux fois plus rapide a besoin de quatre fois plus de distance pour freiner.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="L’énergie cinétique | SPH3U">
+<meta property="og:description" content="Pousse un bobsleigh : ton travail devient de l’énergie de mouvement. Cette énergie dépend de la masse et, surtout, de la vitesse au carré. C’est pourquoi une auto deux fois plus rapide a besoin de quatre fois plus de distance pour freiner.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ph3C.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ph3/cinetique/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/ph3/outils/b2.js" defer></script>
+<script src="../assets/ph3/outils/c2.js" defer></script>
+<script src="../assets/ph3/cinetique/film.js" defer></script>
+<script src="../assets/ph3/cinetique/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph3u" data-lesson="cinetique" data-media="../ph3/cinetique/" data-world="ph3C">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Cinématique</a>
+<a href="index.html#C">Forces</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="vitesse, circuit, son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph3u/cinetique.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Forces et énergie mécanique</l-fr><l-en>Forces and mechanical energy</l-en></a></p>
+<h1><l-fr>L’énergie cinétique</l-fr><l-en>Kinetic energy</l-en></h1>
+<p class="intro"><l-fr>Pousse un bobsleigh : ton travail devient de l’énergie de mouvement. Cette énergie dépend de la masse et, surtout, de la vitesse au carré. C’est pourquoi une auto deux fois plus rapide a besoin de quatre fois plus de distance pour freiner.</l-fr><l-en>Push a bobsled: your work becomes energy of motion. This energy depends on the mass and, above all, on the square of the speed. This is why a car going twice as fast needs four times the distance to brake.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : L’énergie cinétique" data-en="Animated lesson: Kinetic energy">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">L’énergie cinétique</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="L’énergie cinétique"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#formule"><l-fr>D’où vient ½ m v<sup>2</sup>?</l-fr><l-en>Where does ½ m v<sup>2</sup> come from?</l-en></a></li><li><a href="#marches"><l-fr>Chaque 5 m/s coûte plus cher</l-fr><l-en>Every 5 m/s costs more</l-en></a></li><li><a href="#pieges"><l-fr>Trois pièges dans les calculs</l-fr><l-en>Three traps in calculations</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Dire ce que devient le travail de la force résultante.</l-fr><l-en>Say what the work of the net force becomes.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Calculer une énergie cinétique.</l-fr><l-en>Calculate a kinetic energy.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Prévoir l’effet de la masse et de la vitesse.</l-fr><l-en>Predict the effect of the mass and of the speed.</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Relier le travail total au changement d’énergie cinétique.</l-fr><l-en>Link the total work to the change in kinetic energy.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Expliquer une distance de freinage avec l’énergie.</l-fr><l-en>Explain a braking distance with energy.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Comparer l’énergie d’objets très différents.</l-fr><l-en>Compare the energy of very different objects.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Où va le travail?</l-fr><l-en>Where does the work go?</l-en></td><td><l-fr>Le travail de la force résultante devient de l’énergie cinétique.</l-fr><l-en>The work of the net force becomes kinetic energy.</l-en></td><td><l-fr>L’énergie cinétique est l’énergie d’un objet en mouvement.</l-fr><l-en>Kinetic energy is the energy of an object in motion.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>La formule</l-fr><l-en>The formula</l-en></td><td><l-fr>E<sub>c</sub> = ½ m v<sup>2</sup></l-fr><l-en>E<sub>k</sub> = ½ m v<sup>2</sup></l-en></td><td><l-fr>La masse est en kilogrammes, la vitesse en mètres par seconde, l’énergie en joules.</l-fr><l-en>The mass is in kilograms, the speed in metres per second, the energy in joules.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ddd2fb">3</button></td><td><l-fr>La masse et la vitesse</l-fr><l-en>Mass and speed</l-en></td><td><l-fr>Deux fois plus de masse : deux fois plus d’énergie.</l-fr><l-en>Twice the mass: twice the energy.</l-en></td><td><l-fr>Deux fois plus vite : quatre fois plus d’énergie.</l-fr><l-en>Twice the speed: four times the energy.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffd9b8">4</button></td><td><l-fr>Aller encore plus vite</l-fr><l-en>Going even faster</l-en></td><td><l-fr>Travail total = énergie cinétique finale − énergie cinétique initiale</l-fr><l-en>Total work = final kinetic energy − initial kinetic energy</l-en></td><td><l-fr>Plus un objet va déjà vite, plus il est coûteux de le faire accélérer.</l-fr><l-en>The faster an object already goes, the more it costs to speed it up.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffd9b8">5</button></td><td><l-fr>Freiner</l-fr><l-en>Braking</l-en></td><td><l-fr>Freiner, c’est enlever de l’énergie cinétique, un peu à chaque mètre.</l-fr><l-en>Braking means removing kinetic energy, a little with every metre.</l-en></td><td><l-fr>Deux fois plus vite : quatre fois plus de distance.</l-fr><l-en>Twice the speed: four times the distance.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Petit, mais très rapide</l-fr><l-en>Small, but very fast</l-en></td><td><l-fr>Une très grande vitesse compte plus qu’une petite masse.</l-fr><l-en>A very high speed counts more than a small mass.</l-en></td><td><l-fr>L’énergie cinétique n’est pas un vecteur.</l-fr><l-en>Kinetic energy is not a vector.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="formule">
+  <h2><l-fr>D’où vient ½ m v<sup>2</sup>?</l-fr><l-en>Where does ½ m v<sup>2</sup> come from?</l-en></h2>
+  <div class="fr"><p>On pousse un objet de masse m, de l’arrêt, avec une force résultante constante.</p>
+<ol><li>Le travail : W = F Δd</li><li>La deuxième loi de Newton : F = m a, donc W = m a Δd</li><li>L’équation du mouvement, de l’arrêt : v<sup>2</sup> = 2 a Δd, donc a Δd = ½ v<sup>2</sup></li><li>On remplace : W = ½ m v<sup>2</sup></li></ol>
+<p>L’accélération et le déplacement ont disparu de la formule. Seules la masse et la vitesse comptent : peu importe si on a poussé fort sur une courte distance, ou doucement sur une longue.</p></div>
+  <div class="en"><p>We push an object of mass m, from rest, with a constant net force.</p>
+<ol><li>Work: W = F Δd</li><li>Newton’s second law: F = m a, so W = m a Δd</li><li>The equation of motion, from rest: v<sup>2</sup> = 2 a Δd, so a Δd = ½ v<sup>2</sup></li><li>We replace: W = ½ m v<sup>2</sup></li></ol>
+<p>The acceleration and the displacement are gone from the formula. Only the mass and the speed count: it does not matter whether we pushed hard over a short distance, or gently over a long one.</p></div>
+</section>
+<section class="notes" id="marches">
+  <h2><l-fr>Chaque 5 m/s coûte plus cher</l-fr><l-en>Every 5 m/s costs more</l-en></h2>
+  <div class="fr"><p>Voici le bobsleigh de 200 kg, avec une force résultante de 400 N.</p>
+<div class="defile"><table><tr><th>vitesse</th><th>énergie cinétique</th><th>distance de poussée</th></tr>
+<tr><td>0 m/s</td><td>0 J</td><td>0 m</td></tr>
+<tr><td>5 m/s</td><td>2 500 J</td><td>6,25 m</td></tr>
+<tr><td>10 m/s</td><td>10 000 J</td><td>25 m</td></tr>
+<tr><td>15 m/s</td><td>22 500 J</td><td>56,25 m</td></tr></table></div>
+<p>De 0 à 5 m/s, il faut 2 500 J. De 5 à 10 m/s, 7 500 J. De 10 à 15 m/s, 12 500 J. La force est la même, mais un objet rapide parcourt plus de mètres pendant qu’on le pousse : la force fait donc plus de travail.</p></div>
+  <div class="en"><p>Here is the 200 kg bobsled, with a net force of 400 N.</p>
+<div class="defile"><table><tr><th>speed</th><th>kinetic energy</th><th>pushing distance</th></tr>
+<tr><td>0 m/s</td><td>0 J</td><td>0 m</td></tr>
+<tr><td>5 m/s</td><td>2,500 J</td><td>6.25 m</td></tr>
+<tr><td>10 m/s</td><td>10,000 J</td><td>25 m</td></tr>
+<tr><td>15 m/s</td><td>22,500 J</td><td>56.25 m</td></tr></table></div>
+<p>From 0 to 5 m/s, it takes 2,500 J. From 5 to 10 m/s, 7,500 J. From 10 to 15 m/s, 12,500 J. The force is the same, but a fast object covers more metres while we push it: so the force does more work.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Trois pièges dans les calculs</l-fr><l-en>Three traps in calculations</l-en></h2>
+  <div class="fr"><ul><li>Convertis d’abord les km/h en m/s : on divise par 3,6. Avec 100 km/h, on calcule avec 27,8 m/s.</li><li>Mets seulement la vitesse au carré, pas la masse ni la moitié : ½ × 20 × 10<sup>2</sup> = 10 × 100.</li><li>Pour un changement de vitesse, soustrais les énergies, pas les vitesses. De 5 à 10 m/s, le changement est ½ m 10<sup>2</sup> − ½ m 5<sup>2</sup>, et non ½ m 5<sup>2</sup>.</li></ul></div>
+  <div class="en"><ul><li>First convert km/h to m/s: divide by 3.6. For 100 km/h, calculate with 27.8 m/s.</li><li>Square only the speed, not the mass or the half: ½ × 20 × 10<sup>2</sup> = 10 × 100.</li><li>For a change of speed, subtract the energies, not the speeds. From 5 to 10 m/s, the change is ½ m 10<sup>2</sup> − ½ m 5<sup>2</sup>, and not ½ m 5<sup>2</sup>.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. La piste de freinage</l-fr><l-en>1. The braking track</l-en></a></li><li><a href="#ex2"><l-fr>2. Autant d’énergie</l-fr><l-en>2. The same energy</l-en></a></li><li><a href="#ex3"><l-fr>3. Calcule</l-fr><l-en>3. Calculate</l-en></a></li><li><a href="#ex4"><l-fr>4. Du plus petit au plus grand</l-fr><l-en>4. From smallest to largest</l-en></a></li><li><a href="#ex5"><l-fr>5. Quel est le signe du travail total?</l-fr><l-en>5. What is the sign of the total work?</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. La piste de freinage</l-fr><l-en>1. The braking track</l-en></h2>
+  <p><l-fr>Choisis la vitesse, la masse et la route, puis freine. Chaque essai laisse un point sur le graphique. Prévois ensuite la distance à 120 km/h.</l-fr><l-en>Choose the speed, the mass and the road, then brake. Every trial leaves a point on the graph. Then predict the distance at 120 km/h.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Autant d’énergie</l-fr><l-en>2. The same energy</l-en></h2>
+  <p><l-fr>Trouve la vitesse qui donne au second objet la même énergie cinétique qu’au premier. Calcule d’abord, puis règle la vitesse et compare.</l-fr><l-en>Find the speed that gives the second object the same kinetic energy as the first. Calculate first, then set the speed and compare.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Calcule</l-fr><l-en>3. Calculate</l-en></h2>
+  <p><l-fr>Deux ou trois chiffres significatifs suffisent.</l-fr><l-en>Two or three significant digits are enough.</l-en></p>
+  <div class="calcul" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Du plus petit au plus grand</l-fr><l-en>4. From smallest to largest</l-en></h2>
+  <p><l-fr>Classe ces énergies cinétiques, de la plus petite à la plus grande.</l-fr><l-en>Put these kinetic energies in order, from the smallest to the largest.</l-en></p>
+  <div class="ordre" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Quel est le signe du travail total?</l-fr><l-en>5. What is the sign of the total work?</l-en></h2>
+  <p><l-fr>Demande-toi si la vitesse augmente, diminue ou ne change pas.</l-fr><l-en>Ask yourself whether the speed increases, decreases or does not change.</l-en></p>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <p><l-fr>Décide, puis lis l’explication.</l-fr><l-en>Decide, then read the explanation.</l-en></p>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#ecole"><l-fr>Trente devant l’école</l-fr><l-en>Thirty in front of the school</l-en></a></li><li><a href="#metro"><l-fr>Des freins qui font de l’électricité</l-fr><l-en>Brakes that make electricity</l-en></a></li><li><a href="#sudbury"><l-fr>Le coup qui a fait Sudbury</l-fr><l-en>The blow that made Sudbury</l-en></a></li></ul>
+
+<section class="notes" id="ecole">
+  <h2><l-fr>Trente devant l’école</l-fr><l-en>Thirty in front of the school</l-en></h2>
+  <div class="fr"><p>Deux autos roulent côte à côte, l’une à 30 km/h, l’autre à 50 km/h. Un ballon roule dans la rue. Les deux personnes au volant réagissent en 1,5 seconde, puis freinent à fond sur une route sèche.</p><p>La première auto s’arrête après 17 mètres : 12,5 mètres pour réagir et 4,5 mètres pour freiner. Au même endroit, la seconde n’a pas encore commencé à freiner. Elle passe à 50 km/h.</p></div>
+  <div class="en"><p>Two cars drive side by side, one at 30 km/h, the other at 50 km/h. A ball rolls into the street. Both people at the wheel react in 1.5 seconds, then brake as hard as they can on a dry road.</p><p>The first car stops after 17 metres: 12.5 metres to react and 4.5 metres to brake. At the same place, the second one has not even started to brake. It goes by at 50 km/h.</p></div>
+</section>
+<section class="notes" id="metro">
+  <h2><l-fr>Des freins qui font de l’électricité</l-fr><l-en>Brakes that make electricity</l-en></h2>
+  <div class="fr"><p>Les freins ordinaires chauffent, et l’énergie est perdue. Dans une auto électrique ou une rame de métro, le moteur peut travailler à l’envers : il ralentit les roues et produit de l’électricité.</p><p>Le métro de Toronto freine déjà ainsi. Mais cette électricité est perdue en chaleur si personne ne l’utilise au même moment. En 2022, la ville a annoncé un projet pilote pour la stocker et s’en servir plus tard.</p></div>
+  <div class="en"><p>Ordinary brakes heat up, and the energy is lost. In an electric car or a subway train, the motor can work in reverse: it slows the wheels and produces electricity.</p><p>The Toronto subway already brakes this way. But this electricity is lost as heat if nobody uses it at the same moment. In 2022, the city announced a pilot project to store it and use it later.</p></div>
+</section>
+<section class="notes" id="sudbury">
+  <h2><l-fr>Le coup qui a fait Sudbury</l-fr><l-en>The blow that made Sudbury</l-en></h2>
+  <div class="fr"><p>Il y a environ 1,85 milliard d’années, un corps céleste de 10 à 15 kilomètres a frappé l’endroit où se trouve Sudbury, en Ontario. Des roches ont été projetées à plus de 800 kilomètres. Les mines de nickel et de cuivre de la région exploitent les roches laissées par ce choc.</p><p>Estimons son énergie. Une boule de roche de 10 kilomètres a une masse d’environ 1,6 × 10<sup>15</sup> kg. À 20 kilomètres par seconde, son énergie cinétique est de 3 × 10<sup>23</sup> joules. En 2024, toute l’humanité a utilisé 5,9 × 10<sup>20</sup> joules : ce choc vaut cinq siècles de notre consommation.</p></div>
+  <div class="en"><p>About 1.85 billion years ago, an object 10 to 15 kilometres wide hit the place where Sudbury, Ontario, stands today. Rocks were thrown more than 800 kilometres away. The nickel and copper mines of the area work the rocks left by this impact.</p><p>Let us estimate its energy. A ball of rock 10 kilometres wide has a mass of about 1.6 × 10<sup>15</sup> kg. At 20 kilometres per second, its kinetic energy is 3 × 10<sup>23</sup> joules. In 2024, all of humanity used 5.9 × 10<sup>20</sup> joules: this impact is worth five centuries of our consumption.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://ssec.si.edu/stemvisions-blog/perfect-slide-science-bobsledding"><l-fr>Smithsonian : la science du bobsleigh (en anglais)</l-fr><l-en>Smithsonian: the science of bobsledding</l-en></a></li><li><a href="https://www.nasa.gov/odpo/faqs/"><l-fr>NASA : les débris en orbite (en anglais)</l-fr><l-en>NASA: orbital debris</l-en></a></li><li><a href="https://www.renewableenergyworld.com/?p=8079897491"><l-fr>Renewable Energy World : le métro de Toronto et le stockage d’énergie (en anglais)</l-fr><l-en>Renewable Energy World: the Toronto subway and energy storage</l-en></a></li><li><a href="https://science.nasa.gov/earth/earth-observatory/sudbury-impact-structure-148844/"><l-fr>NASA : la structure d’impact de Sudbury (en anglais)</l-fr><l-en>NASA: the Sudbury impact structure</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Sudbury_Basin"><l-fr>Wikipédia : le bassin de Sudbury (en anglais)</l-fr><l-en>Wikipedia: Sudbury Basin</l-en></a></li><li><a href="https://kpmg.com/xx/en/media/press-releases/2025/06/statistical-review-of-world-energy.html"><l-fr>KPMG et Energy Institute : l’énergie dans le monde en 2024 (en anglais)</l-fr><l-en>KPMG and Energy Institute: world energy in 2024</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH3U : C1.5, C2.6</l-fr><l-en>SPH3U curriculum (codes of the French document): C1.5, C2.6</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="travail.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Le travail d’une force</l-fr><l-en>The work done by a force</l-en></a>
+<a rel="next" href="pendule.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Le pendule au laboratoire</l-fr><l-en>The pendulum in the lab</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physique, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph3u/cinetique.html" data-title="Kinetic energy | SPH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Kinematics</a>
+<a data-to="index.html#C">Forces</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="speed, circuit, sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph3u/cinetique.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physics, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
