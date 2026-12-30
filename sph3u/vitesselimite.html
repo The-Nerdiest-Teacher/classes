@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tomber dans l’air | SPH3U</title>
+<meta name="description" content="Une personne saute d’un avion. Après une quinzaine de secondes, elle ne va plus de plus en plus vite. L’air la pousse vers le haut, et cette force grandit avec la vitesse jusqu’à égaler le poids.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Tomber dans l’air | SPH3U">
+<meta property="og:description" content="Une personne saute d’un avion. Après une quinzaine de secondes, elle ne va plus de plus en plus vite. L’air la pousse vers le haut, et cette force grandit avec la vitesse jusqu’à égaler le poids.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ph3C.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ph3/vitesselimite/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/ph3/outils/b4.js" defer></script>
+<script src="../assets/ph3/vitesselimite/film.js" defer></script>
+<script src="../assets/ph3/vitesselimite/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph3u" data-lesson="vitesselimite" data-media="../ph3/vitesselimite/" data-world="ph3C">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Cinématique</a>
+<a href="index.html#C">Forces</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="vitesse, circuit, son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph3u/vitesselimite.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Forces et énergie mécanique</l-fr><l-en>Forces and mechanical energy</l-en></a><l-fr>, en plus</l-fr><l-en>, extra</l-en></p>
+<h1><l-fr>Tomber dans l’air</l-fr><l-en>Falling through air</l-en></h1>
+<p class="intro"><l-fr>Une personne saute d’un avion. Après une quinzaine de secondes, elle ne va plus de plus en plus vite. L’air la pousse vers le haut, et cette force grandit avec la vitesse jusqu’à égaler le poids.</l-fr><l-en>A person jumps out of a plane. After about fifteen seconds, their speed stops growing. The air pushes them upward, and this force grows with the speed until it equals the weight.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Tomber dans l’air" data-en="Animated lesson: Falling through air">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Tomber dans l’air</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Tomber dans l’air"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#etapes"><l-fr>La chute, étape par étape</l-fr><l-en>The fall, step by step</l-en></a></li><li><a href="#facteurs"><l-fr>De quoi dépend la résistance de l’air?</l-fr><l-en>What does air resistance depend on?</l-en></a></li><li><a href="#video"><l-fr>Pourquoi semble-t-on remonter sur les vidéos?</l-fr><l-en>Why do people seem to go up in the videos?</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Dire de quoi dépend la résistance de l’air.</l-fr><l-en>Say what air resistance depends on.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Calculer la force résultante et l’accélération pendant une chute dans l’air.</l-fr><l-en>Calculate the net force and the acceleration during a fall through air.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Expliquer la vitesse limite avec les deux forces.</l-fr><l-en>Explain terminal velocity with the two forces.</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Lire une vitesse limite sur un graphique vitesse-temps.</l-fr><l-en>Read a terminal velocity on a velocity–time graph.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Expliquer ce que fait un parachute.</l-fr><l-en>Explain what a parachute does.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Comparer la chute d’objets de masse et de taille différentes.</l-fr><l-en>Compare the fall of objects of different mass and size.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>La résistance de l’air</l-fr><l-en>Air resistance</l-en></td><td><l-fr>La résistance de l’air agit contre le mouvement.</l-fr><l-en>Air resistance acts against the motion.</l-en></td><td><l-fr>Elle grandit vite avec la vitesse : deux fois plus vite, quatre fois plus de résistance.</l-fr><l-en>It grows quickly with the speed: twice as fast, four times the resistance.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>La force résultante diminue</l-fr><l-en>The net force shrinks</l-en></td><td><l-fr>La force résultante est le poids moins la résistance de l’air.</l-fr><l-en>The net force is the weight minus the air resistance.</l-en></td><td><l-fr>Quand elle diminue, l’accélération diminue aussi.</l-fr><l-en>When it shrinks, the acceleration shrinks too.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>La vitesse limite</l-fr><l-en>Terminal velocity</l-en></td><td><l-fr>À la vitesse limite, la résistance de l’air égale le poids.</l-fr><l-en>At terminal velocity, the air resistance equals the weight.</l-en></td><td><l-fr>La force résultante est nulle, mais la chute continue.</l-fr><l-en>The net force is zero, but the fall goes on.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ddd2fb">4</button></td><td><l-fr>Le graphique</l-fr><l-en>The graph</l-en></td><td><l-fr>La courbe commence comme une chute libre, puis elle se couche.</l-fr><l-en>The curve starts like a free fall, then it levels off.</l-en></td><td><l-fr>Une pente nulle veut dire une accélération nulle.</l-fr><l-en>A slope of zero means an acceleration of zero.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffd9b8">5</button></td><td><l-fr>Le parachute s’ouvre</l-fr><l-en>The parachute opens</l-en></td><td><l-fr>Une force contre le mouvement ralentit, elle ne renverse pas la vitesse d’un coup.</l-fr><l-en>A force against the motion slows you down, it does not reverse the velocity at once.</l-en></td><td><l-fr>Sous le parachute, une nouvelle vitesse limite s’installe.</l-fr><l-en>Under the parachute, a new terminal velocity sets in.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Lourd ou léger?</l-fr><l-en>Heavy or light?</l-en></td><td><l-fr>Même forme et plus de masse : une vitesse limite plus grande.</l-fr><l-en>Same shape and more mass: a larger terminal velocity.</l-en></td><td><l-fr>Quatre fois plus lourd, deux fois plus vite.</l-fr><l-en>Four times heavier, twice as fast.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Petit ou grand?</l-fr><l-en>Small or large?</l-en></td><td><l-fr>Plus un objet est petit, plus l’air compte pour lui.</l-fr><l-en>The smaller an object is, the more the air matters to it.</l-en></td><td><l-fr>Sans air, il n’y a pas de vitesse limite.</l-fr><l-en>Without air, there is no terminal velocity.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="etapes">
+  <h2><l-fr>La chute, étape par étape</l-fr><l-en>The fall, step by step</l-en></h2>
+  <div class="fr"><p>Personne et équipement : 80 kg, donc un poids de 784 N.</p>
+<div class="defile"><table><tr><th>vitesse</th><th>résistance de l’air</th><th>accélération</th></tr>
+<tr><td>0 m/s</td><td>0 N</td><td>784 ÷ 80 = 9,8 m/s<sup>2</sup></td></tr>
+<tr><td>27 m/s</td><td>196 N</td><td>588 ÷ 80 = 7,35 m/s<sup>2</sup></td></tr>
+<tr><td>40 m/s</td><td>430 N</td><td>354 ÷ 80 = 4,4 m/s<sup>2</sup></td></tr>
+<tr><td>54 m/s</td><td>784 N</td><td>0 m/s<sup>2</sup></td></tr></table></div>
+<p>La vitesse augmente pendant toute cette partie de la chute, même quand l’accélération diminue. Une accélération plus petite ne veut pas dire qu’on ralentit : on gagne seulement moins de vitesse à chaque seconde.</p></div>
+  <div class="en"><p>Person and equipment: 80 kg, so a weight of 784 N.</p>
+<div class="defile"><table><tr><th>speed</th><th>air resistance</th><th>acceleration</th></tr>
+<tr><td>0 m/s</td><td>0 N</td><td>784 ÷ 80 = 9.8 m/s<sup>2</sup></td></tr>
+<tr><td>27 m/s</td><td>196 N</td><td>588 ÷ 80 = 7.35 m/s<sup>2</sup></td></tr>
+<tr><td>40 m/s</td><td>430 N</td><td>354 ÷ 80 = 4.4 m/s<sup>2</sup></td></tr>
+<tr><td>54 m/s</td><td>784 N</td><td>0 m/s<sup>2</sup></td></tr></table></div>
+<p>The speed grows during this whole part of the fall, even while the acceleration decreases. A smaller acceleration does not mean slowing down: you only gain less speed every second.</p></div>
+</section>
+<section class="notes" id="facteurs">
+  <h2><l-fr>De quoi dépend la résistance de l’air?</l-fr><l-en>What does air resistance depend on?</l-en></h2>
+  <div class="fr"><div class="defile"><table><tr><th>si on change…</th><th>la résistance devient…</th></tr>
+<tr><td>la vitesse : deux fois plus grande</td><td>quatre fois plus grande</td></tr>
+<tr><td>la surface vue de face : deux fois plus grande</td><td>deux fois plus grande</td></tr>
+<tr><td>l’air : deux fois plus dense</td><td>deux fois plus grande</td></tr>
+<tr><td>la forme : arrondie et allongée</td><td>plus petite</td></tr></table></div>
+<p>C’est pourquoi une personne qui tombe à plat atteint environ 55 m/s, et environ 90 m/s la tête en bas, les bras serrés. Son poids n’a pas changé, mais elle présente moins de surface à l’air.</p>
+<p>La résistance de l’air s’appelle aussi la <b>traînée</b>.</p></div>
+  <div class="en"><div class="defile"><table><tr><th>if we change…</th><th>the resistance becomes…</th></tr>
+<tr><td>the speed: twice as large</td><td>four times larger</td></tr>
+<tr><td>the area facing the air: twice as large</td><td>twice as large</td></tr>
+<tr><td>the air: twice as dense</td><td>twice as large</td></tr>
+<tr><td>the shape: rounded and long</td><td>smaller</td></tr></table></div>
+<p>This is why a person who falls flat reaches about 55 m/s, and about 90 m/s head down with their arms held in. Their weight has not changed, but they show less area to the air.</p>
+<p>Air resistance is also called <b>drag</b>.</p></div>
+</section>
+<section class="notes" id="video">
+  <h2><l-fr>Pourquoi semble-t-on remonter sur les vidéos?</l-fr><l-en>Why do people seem to go up in the videos?</l-en></h2>
+  <div class="fr"><p>Dans beaucoup de vidéos, une personne ouvre son parachute et semble bondir vers le haut. En fait, elle n’a jamais cessé de descendre. La personne qui filme tombe encore à 54 m/s, et l’autre seulement à 20 m/s : vue de la caméra, elle s’éloigne vers le haut.</p>
+<p>C’est une question de vitesse relative, comme une auto qui freine sur l’autoroute et semble reculer quand on la dépasse.</p></div>
+  <div class="en"><p>In many videos, a person opens their parachute and seems to leap upward. In fact, they never stopped going down. The person filming is still falling at 54 m/s, and the other one at only 20 m/s: seen from the camera, they move away upward.</p>
+<p>It is a matter of relative velocity, like a car that brakes on the highway and seems to go backward when you pass it.</p></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Ouvre le parachute à temps</l-fr><l-en>1. Open the parachute in time</l-en></a></li><li><a href="#ex2"><l-fr>2. L’expérience des filtres à café</l-fr><l-en>2. The coffee filter experiment</l-en></a></li><li><a href="#ex3"><l-fr>3. Le saut, dans l’ordre</l-fr><l-en>3. The jump, in order</l-en></a></li><li><a href="#ex4"><l-fr>4. Petite ou grande vitesse limite?</l-fr><l-en>4. Small or large terminal velocity?</l-en></a></li><li><a href="#ex5"><l-fr>5. Calcule</l-fr><l-en>5. Calculate</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Ouvre le parachute à temps</l-fr><l-en>1. Open the parachute in time</l-en></h2>
+  <p><l-fr>Un mannequin d’essai de 80 kg tombe de 1 500 m. Choisis sa position et l’altitude d’ouverture, puis largue-le. Il doit toucher le sol à 6 m/s ou moins. Défi : l’ouvrir le plus bas possible.</l-fr><l-en>An 80 kg test dummy falls from 1,500 m. Choose its position and the opening altitude, then drop it. It must touch the ground at 6 m/s or less. Challenge: open it as low as possible.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. L’expérience des filtres à café</l-fr><l-en>2. The coffee filter experiment</l-en></h2>
+  <p><l-fr>Emboîte de 1 à 6 filtres et lâche-les de 2 mètres. Un détecteur mesure leur vitesse limite. Prévois ensuite celle de 9 filtres.</l-fr><l-en>Nest 1 to 6 filters and drop them from 2 metres. A sensor measures their terminal velocity. Then predict the one for 9 filters.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Le saut, dans l’ordre</l-fr><l-en>3. The jump, in order</l-en></h2>
+  <p><l-fr>Remets les étapes dans l’ordre.</l-fr><l-en>Put the steps in order.</l-en></p>
+  <div class="ordre" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Petite ou grande vitesse limite?</l-fr><l-en>4. Small or large terminal velocity?</l-en></h2>
+  <p><l-fr>Pense au poids et à la surface de chaque objet.</l-fr><l-en>Think of the weight and the area of each object.</l-en></p>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Calcule</l-fr><l-en>5. Calculate</l-en></h2>
+  <p><l-fr>Prends g = 9,8 N/kg.</l-fr><l-en>Use g = 9.8 N/kg.</l-en></p>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <p><l-fr>Décide, puis lis l’explication.</l-fr><l-en>Decide, then read the explanation.</l-en></p>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#stratosphere"><l-fr>Plus vite que le son</l-fr><l-en>Faster than sound</l-en></a></li><li><a href="#souris"><l-fr>Une souris dans un puits de mine</l-fr><l-en>A mouse down a mine shaft</l-en></a></li><li><a href="#peloton"><l-fr>Au milieu du peloton</l-fr><l-en>In the middle of the peloton</l-en></a></li><li><a href="#essence"><l-fr>Le prix de la vitesse</l-fr><l-en>The price of speed</l-en></a></li></ul>
+
+<section class="notes" id="stratosphere">
+  <h2><l-fr>Plus vite que le son</l-fr><l-en>Faster than sound</l-en></h2>
+  <div class="fr"><p>Le 14 octobre 2012, Felix Baumgartner a sauté d’une capsule accrochée à un ballon, à près de 39 km au-dessus du Nouveau-Mexique. À cette altitude, l’air est très mince. Il faut donc aller beaucoup plus vite pour que sa résistance égale le poids : la vitesse a atteint 1 357 km/h, plus que celle du son.</p><p>Plus bas, l’air devient plus dense et il pousse plus fort. La vitesse a diminué toute seule, bien avant l’ouverture du parachute.</p></div>
+  <div class="en"><p>On October 14, 2012, Felix Baumgartner jumped from a capsule hanging from a balloon, nearly 39 km above New Mexico. At that altitude, the air is very thin. So you have to go much faster for its resistance to equal the weight: the speed reached 1,357 km/h, more than the speed of sound.</p><p>Lower down, the air gets denser and pushes harder. The speed decreased on its own, long before the parachute opened.</p></div>
+</section>
+<section class="notes" id="souris">
+  <h2><l-fr>Une souris dans un puits de mine</l-fr><l-en>A mouse down a mine shaft</l-en></h2>
+  <div class="fr"><p>En 1926, le biologiste J. B. S. Haldane a écrit un texte célèbre sur la taille des animaux. Selon lui, une souris peut tomber dans un puits de mine de 900 mètres et s’en tirer avec un petit choc. Un rat n’y survivrait pas, un cheval encore moins.</p><p>Un animal dix fois plus petit dans toutes les directions a cent fois moins de surface, mais mille fois moins de poids. Pour son poids, il a donc dix fois plus de surface, et l’air le freine beaucoup mieux.</p></div>
+  <div class="en"><p>In 1926, the biologist J. B. S. Haldane wrote a famous essay on the size of animals. According to him, a mouse can fall down a 900-metre mine shaft and get away with a slight shock. A rat would not survive, and a horse even less.</p><p>An animal ten times smaller in every direction has a hundred times less surface, but a thousand times less weight. For its weight, it therefore has ten times more surface, and the air slows it much better.</p></div>
+</section>
+<section class="notes" id="peloton">
+  <h2><l-fr>Au milieu du peloton</l-fr><l-en>In the middle of the peloton</l-en></h2>
+  <div class="fr"><p>À vélo sur le plat, l’air est ce qui freine le plus. Une équipe européenne a étudié un peloton de 121 cyclistes, avec des simulations et des modèles réduits dans une soufflerie. Au milieu et à l’arrière, la résistance de l’air n’est plus que de 5 à 10 % de celle qu’affronte une personne seule.</p><p>À 54 km/h dans le peloton, l’effort contre l’air ressemble à celui d’une promenade en solo à environ 15 km/h.</p></div>
+  <div class="en"><p>On a bicycle on flat ground, the air is what slows you the most. A European team studied a peloton of 121 cyclists, with simulations and scale models in a wind tunnel. In the middle and at the back, the air resistance is only 5 to 10% of what a lone rider faces.</p><p>At 54 km/h in the peloton, the effort against the air is like that of a solo ride at about 15 km/h.</p></div>
+</section>
+<section class="notes" id="essence">
+  <h2><l-fr>Le prix de la vitesse</l-fr><l-en>The price of speed</l-en></h2>
+  <div class="fr"><p>La résistance de l’air se paie aussi à la pompe. Selon Ressources naturelles Canada, une auto qui roule à 120 km/h consomme environ 20 % plus de carburant qu’à 100 km/h. Sur un trajet de 25 km, on gagne à peine plus de deux minutes.</p><p>Un porte-bagages vide freine aussi l’auto. Le même ministère conseille de l’enlever quand il ne sert pas.</p></div>
+  <div class="en"><p>You also pay for air resistance at the pump. According to Natural Resources Canada, a car driving at 120 km/h uses about 20% more fuel than at 100 km/h. On a 25 km trip, you save barely more than two minutes.</p><p>An empty rack slows the car down too. The same department advises removing it when it is not in use.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://nasa.gov/aeronautics/aeronautics-stem/bga/falling-object-with-air-resistance"><l-fr>NASA : un objet qui tombe avec la résistance de l’air (en anglais)</l-fr><l-en>NASA: falling object with air resistance</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Terminal_velocity"><l-fr>Wikipédia : la vitesse limite (en anglais)</l-fr><l-en>Wikipedia: terminal velocity</l-en></a></li><li><a href="https://fai.org/node/193240"><l-fr>Fédération aéronautique internationale : le saut de 2012 (en anglais)</l-fr><l-en>World Air Sports Federation: the 2012 jump</l-en></a></li><li><a href="https://hypertextbook.com/facts/2007/EvanKaplan.shtml"><l-fr>The Physics Factbook : la vitesse des gouttes de pluie (en anglais)</l-fr><l-en>The Physics Factbook: speed of a falling raindrop</l-en></a></li><li><a href="https://www.marxists.org/archive/haldane/works/1920s/right-size.htm"><l-fr>J. B. S. Haldane, « On Being the Right Size » (en anglais)</l-fr><l-en>J. B. S. Haldane, “On Being the Right Size”</l-en></a></li><li><a href="https://cursor.tue.nl/en/news/2018/juni/week-4/a-cyclist-in-a-peloton-experiences-considerably-less-air-resistance-than-assumed"><l-fr>Université de technologie d’Eindhoven : l’air dans un peloton (en anglais)</l-fr><l-en>Eindhoven University of Technology: the air in a peloton</l-en></a></li><li><a href="https://ressources-naturelles.canada.ca/efficacite-energetique/efficacite-energetique-transports-carburants-remplacement/vehicules-personnels/techniques-de-conduite-ecoenergetique/21039"><l-fr>Ressources naturelles Canada : conduite écoénergétique</l-fr><l-en>Natural Resources Canada: fuel-efficient driving (in French)</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH3U : C1.1, C1.3</l-fr><l-en>SPH3U curriculum (codes of the French document): C1.1, C1.3</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="pendule.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Le pendule au laboratoire</l-fr><l-en>The pendulum in the lab</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physique, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph3u/vitesselimite.html" data-title="Falling through air | SPH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Kinematics</a>
+<a data-to="index.html#C">Forces</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="speed, circuit, sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph3u/vitesselimite.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physics, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
