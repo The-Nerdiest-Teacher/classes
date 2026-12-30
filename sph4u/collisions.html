@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les collisions élastiques et inélastiques | SPH4U</title>
+<meta name="description" content="Certains objets rebondissent, d’autres restent collés. Vois ce qui se conserve dans chaque choc, et apprends à reconnaître un choc élastique avec des mesures.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Les collisions élastiques et inélastiques | SPH4U">
+<meta property="og:description" content="Certains objets rebondissent, d’autres restent collés. Vois ce qui se conserve dans chaque choc, et apprends à reconnaître un choc élastique avec des mesures.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyC.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/phy/collisions/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/phy/outils/physique.js" defer></script>
+<script src="../assets/phy/outils/energie.js" defer></script>
+<script src="../assets/phy/outils/dynamique.js" defer></script>
+<script src="../assets/ph3/outils/c5.js" defer></script>
+<script src="../assets/ph3/outils/b4.js" defer></script>
+<script src="../assets/phy/collisions/film.js" defer></script>
+<script src="../assets/phy/collisions/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph4u" data-lesson="collisions" data-media="../phy/collisions/" data-world="phyC">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Dynamique</a>
+<a href="index.html#C">Énergie</a>
+<a href="index.html#E">Lumière</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph4u/collisions.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Énergie et quantité de mouvement</l-fr><l-en>Energy and momentum</l-en></a></p>
+<h1><l-fr>Les collisions élastiques et inélastiques</l-fr><l-en>Elastic and inelastic collisions</l-en></h1>
+<p class="intro"><l-fr>Certains objets rebondissent, d’autres restent collés. Vois ce qui se conserve dans chaque choc, et apprends à reconnaître un choc élastique avec des mesures.</l-fr><l-en>Some objects bounce, others stick together. See what is conserved in each collision, and learn to recognize an elastic collision from measurements.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Les collisions élastiques et inélastiques" data-en="Animated lesson: Elastic and inelastic collisions">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Les collisions élastiques et inélastiques</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Les collisions élastiques et inélastiques"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#formules"><l-fr>Trois sortes de chocs</l-fr><l-en>Three kinds of collisions</l-en></a></li><li><a href="#methode"><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></a></li><li><a href="#erreurs"><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>dire ce qui distingue un choc élastique d’un choc inélastique</l-fr><l-en>say what sets an elastic collision apart from an inelastic one</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>expliquer où est l’énergie pendant un choc élastique</l-fr><l-en>explain where the energy is during an elastic collision</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>trouver la vitesse de deux objets qui restent collés</l-fr><l-en>find the speed of two objects that stick together</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>calculer l’énergie cinétique perdue, en joules et en pourcentage</l-fr><l-en>calculate the kinetic energy lost, in joules and as a percentage</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>classer un choc à partir de mesures</l-fr><l-en>classify a collision from measurements</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Le choc élastique</l-fr><l-en>The elastic collision</l-en></td><td><l-fr>Choc élastique : l’énergie cinétique totale est la même avant et après.</l-fr><l-en>Elastic collision: the total kinetic energy is the same before and after.</l-en></td><td><l-fr>Avec deux masses égales, les deux objets échangent leurs vitesses.</l-fr><l-en>With two equal masses, the two objects swap their velocities.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Pendant le choc</l-fr><l-en>During the collision</l-en></td><td><l-fr>Pendant un choc élastique, une partie de l’énergie cinétique devient de l’énergie élastique, puis revient.</l-fr><l-en>During an elastic collision, part of the kinetic energy becomes elastic energy, then comes back.</l-en></td><td><l-fr>Entre des aimants, elle est en réserve dans le champ magnétique.</l-fr><l-en>Between magnets, it is stored in the magnetic field.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffe0c8">3</button></td><td><l-fr>Rester collés</l-fr><l-en>Sticking together</l-en></td><td><l-fr>Choc inélastique : une partie de l’énergie cinétique devient une autre forme d’énergie.</l-fr><l-en>Inelastic collision: part of the kinetic energy becomes another form of energy.</l-en></td><td><l-fr>Parfaitement inélastique : les objets restent ensemble. C’est là que la perte est la plus grande.</l-fr><l-en>Perfectly inelastic: the objects stay together. This is where the loss is greatest.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe0c8">4</button></td><td><l-fr>Des wagons qui s’accrochent</l-fr><l-en>Rail cars that couple</l-en></td><td>m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub> = (m<sub>1</sub> + m<sub>2</sub>)v′</td><td><l-fr>Si le deuxième objet est arrêté, il reste la fraction m<sub>1</sub> ÷ (m<sub>1</sub> + m<sub>2</sub>) de l’énergie cinétique : ici, un tiers.</l-fr><l-en>If the second object is at rest, the fraction m<sub>1</sub> ÷ (m<sub>1</sub> + m<sub>2</sub>) of the kinetic energy remains: here, one third.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#f8dcf3">5</button></td><td><l-fr>Le test</l-fr><l-en>The test</l-en></td><td><l-fr>Vérifie d’abord p : si elle n’est pas conservée, revois tes mesures ou ton système.</l-fr><l-en>Check p first: if it is not conserved, look again at your measurements or your system.</l-en></td><td><l-fr>Compare ensuite les énergies cinétiques totales. (2,25 − 1,71) ÷ 2,25 = 0,24</l-fr><l-en>Then compare the total kinetic energies. (2.25 − 1.71) ÷ 2.25 = 0.24</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#f8dcf3">6</button></td><td><l-fr>Le berceau de Newton</l-fr><l-en>Newton’s cradle</l-en></td><td><l-fr>Deux billes à v : p = 2mv et E<sub>c</sub> = mv<sup>2</sup>.</l-fr><l-en>Two balls at v: p = 2mv and E<sub>k</sub> = mv<sup>2</sup>.</l-en></td><td><l-fr>Une bille à 2v : p = 2mv, mais E<sub>c</sub> = ½m(2v)<sup>2</sup> = 2mv<sup>2</sup>.</l-fr><l-en>One ball at 2v: p = 2mv, but E<sub>k</sub> = ½m(2v)<sup>2</sup> = 2mv<sup>2</sup>.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#f8dcf3">7</button></td><td><l-fr>Rebondir ou s’écraser?</l-fr><l-en>Bounce or crumple?</l-en></td><td><l-fr>Rebondir double presque l’impulsion reçue. S’arrêter la réduit au minimum.</l-fr><l-en>Bouncing nearly doubles the impulse received. Stopping keeps it to a minimum.</l-en></td><td><l-fr>En se pliant, la tôle fait aussi durer le choc : la force est plus petite.</l-fr><l-en>By bending, the metal also makes the collision last longer: the force is smaller.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="formules">
+  <h2><l-fr>Trois sortes de chocs</l-fr><l-en>Three kinds of collisions</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>Choc</th><th>Quantité de mouvement</th><th>Énergie cinétique</th><th>Exemple</th></tr></thead><tbody><tr><th>élastique</th><td>conservée</td><td>conservée</td><td>deux aimants qui se repoussent</td></tr><tr><th>inélastique</th><td>conservée</td><td>une partie est perdue</td><td>une balle de tennis au sol</td></tr><tr><th>parfaitement inélastique</th><td>conservée</td><td>la perte est la plus grande possible</td><td>deux wagons qui s’accrochent</td></tr></tbody></table></div><p>Toujours : <b>m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub> = m<sub>1</sub>v<sub>1</sub>′ + m<sub>2</sub>v<sub>2</sub>′</b>.</p><p>Si le choc est élastique, en plus : <b>½m<sub>1</sub>v<sub>1</sub><sup>2</sup> + ½m<sub>2</sub>v<sub>2</sub><sup>2</sup> = ½m<sub>1</sub>v<sub>1</sub>′<sup>2</sup> + ½m<sub>2</sub>v<sub>2</sub>′<sup>2</sup></b>.</p><p>Si les objets restent ensemble : <b>m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub> = (m<sub>1</sub> + m<sub>2</sub>)v′</b>.</p></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>Collision</th><th>Momentum</th><th>Kinetic energy</th><th>Example</th></tr></thead><tbody><tr><th>elastic</th><td>conserved</td><td>conserved</td><td>two magnets that repel</td></tr><tr><th>inelastic</th><td>conserved</td><td>part of it is lost</td><td>a tennis ball on the floor</td></tr><tr><th>perfectly inelastic</th><td>conserved</td><td>the loss is as great as possible</td><td>two rail cars that couple</td></tr></tbody></table></div><p>Always: <b>m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub> = m<sub>1</sub>v<sub>1</sub>′ + m<sub>2</sub>v<sub>2</sub>′</b>.</p><p>If the collision is elastic, also: <b>½m<sub>1</sub>v<sub>1</sub><sup>2</sup> + ½m<sub>2</sub>v<sub>2</sub><sup>2</sup> = ½m<sub>1</sub>v<sub>1</sub>′<sup>2</sup> + ½m<sub>2</sub>v<sub>2</sub>′<sup>2</sup></b>.</p><p>If the objects stay together: <b>m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub> = (m<sub>1</sub> + m<sub>2</sub>)v′</b>.</p></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></h2>
+  <div class="fr"><p>Un chariot A de 0,60 kg roule à 1,50 m/s et frappe un chariot B de 0,40 kg, arrêté. Après le choc, A roule à 0,50 m/s et B à 1,50 m/s, dans le même sens. Le choc est-il élastique?</p><ol><li><b>Vérifie p.</b> Avant : 0,60 × 1,50 = 0,90 kg·m/s. Après : 0,60 × 0,50 + 0,40 × 1,50 = 0,30 + 0,60 = 0,90 kg·m/s. Elle se conserve.</li><li><b>Calcule E<sub>c</sub> avant.</b> ½ × 0,60 × 1,50<sup>2</sup> = 0,675 J.</li><li><b>Calcule E<sub>c</sub> après.</b> ½ × 0,60 × 0,50<sup>2</sup> + ½ × 0,40 × 1,50<sup>2</sup> = 0,075 + 0,450 = 0,525 J.</li><li><b>Compare.</b> Il manque 0,150 J, soit 0,150 ÷ 0,675 = <b>22 %</b>.</li><li><b>Conclus.</b> Le choc est inélastique. Il n’est pas parfaitement inélastique, car les chariots se séparent.</li></ol></div>
+  <div class="en"><p>Cart A, 0.60 kg, rolls at 1.50 m/s and hits cart B, 0.40 kg, at rest. After the collision, A moves at 0.50 m/s and B at 1.50 m/s, in the same direction. Is the collision elastic?</p><ol><li><b>Check p.</b> Before: 0.60 × 1.50 = 0.90 kg·m/s. After: 0.60 × 0.50 + 0.40 × 1.50 = 0.30 + 0.60 = 0.90 kg·m/s. It is conserved.</li><li><b>Calculate E<sub>k</sub> before.</b> ½ × 0.60 × 1.50<sup>2</sup> = 0.675 J.</li><li><b>Calculate E<sub>k</sub> after.</b> ½ × 0.60 × 0.50<sup>2</sup> + ½ × 0.40 × 1.50<sup>2</sup> = 0.075 + 0.450 = 0.525 J.</li><li><b>Compare.</b> 0.150 J is missing, or 0.150 ÷ 0.675 = <b>22%</b>.</li><li><b>Conclude.</b> The collision is inelastic. It is not perfectly inelastic, because the carts separate.</li></ol></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>« Ça rebondit, donc c’est élastique. »</b> Non : il faut comparer les énergies cinétiques.</li><li><b>« Dans un choc inélastique, rien ne se conserve. »</b> La quantité de mouvement se conserve toujours, si le système est isolé.</li><li><b>Dire que l’énergie est détruite.</b> Elle change de forme : chaleur, son, déformation. L’énergie totale se conserve.</li><li><b>Utiliser la conservation de l’énergie cinétique quand les objets restent collés.</b> On trouve alors une vitesse trop grande.</li><li><b>Additionner les E<sub>c</sub> avec des signes.</b> Une énergie cinétique est toujours positive, même vers la gauche.</li></ul></div>
+  <div class="en"><ul><li><b>“It bounces, so it is elastic.”</b> No: you have to compare the kinetic energies.</li><li><b>“In an inelastic collision, nothing is conserved.”</b> Momentum is always conserved, if the system is isolated.</li><li><b>Saying that energy is destroyed.</b> It changes form: heat, sound, deformation. Total energy is conserved.</li><li><b>Using conservation of kinetic energy when the objects stick together.</b> You then find a speed that is too great.</li><li><b>Adding the E<sub>k</sub> with signs.</b> Kinetic energy is always positive, even to the left.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Le banc de collisions</l-fr><l-en>1. The collision track</l-en></a></li><li><a href="#ex2"><l-fr>2. Le berceau de Newton</l-fr><l-en>2. Newton’s cradle</l-en></a></li><li><a href="#ex3"><l-fr>3. Quelle sorte de choc?</l-fr><l-en>3. What kind of collision?</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Tester un choc au laboratoire</l-fr><l-en>5. Testing a collision in the lab</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Le banc de collisions</l-fr><l-en>1. The collision track</l-en></h2>
+  <p><l-fr>Choisis les masses, les vitesses et les pare-chocs. Réussis les trois défis écrits en bas.</l-fr><l-en>Choose the masses, the velocities and the bumpers. Complete the three challenges written at the bottom.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Le berceau de Newton</l-fr><l-en>2. Newton’s cradle</l-en></h2>
+  <p><l-fr>Choisis combien de billes tu lâches. Essaie ensuite une hypothèse : combien de billes repartent? Vérifie si les deux lois sont respectées.</l-fr><l-en>Choose how many balls you release. Then try a hypothesis: how many balls leave? Check whether both laws are obeyed.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Quelle sorte de choc?</l-fr><l-en>3. What kind of collision?</l-en></h2>
+  <p><l-fr>Classe chaque choc.</l-fr><l-en>Sort each collision.</l-en></p>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Tester un choc au laboratoire</l-fr><l-en>5. Testing a collision in the lab</l-en></h2>
+  <p><l-fr>Remets les étapes dans l’ordre.</l-fr><l-en>Put the steps back in order.</l-en></p>
+  <div class="ordre" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#air"><l-fr>Des milliards de chocs parfaits</l-fr><l-en>Billions of perfect collisions</l-en></a></li><li><a href="#triage"><l-fr>Trier les wagons avec une butte</l-fr><l-en>Sorting rail cars with a hump</l-en></a></li><li><a href="#berceau"><l-fr>Un berceau qui n’est pas parfait</l-fr><l-en>A cradle that is not perfect</l-en></a></li></ul>
+
+<section class="notes" id="air">
+  <h2><l-fr>Des milliards de chocs parfaits</l-fr><l-en>Billions of perfect collisions</l-en></h2>
+  <div class="fr"><p>Dans l’air de ta classe, une molécule d’azote file à environ 470 m/s. Elle en heurte une autre après 66 millionièmes de millimètre. Cela fait sept milliards de chocs par seconde!</p><p>Imagine que chaque choc perde un peu d’énergie, comme une balle de tennis. En une fraction de seconde, toutes les molécules ralentiraient et l’air tomberait au sol.</p><p>Cela n’arrive jamais. En moyenne, ces chocs ne perdent rien : ils sont élastiques. C’est même à cette échelle que « perdre » de l’énergie prend son sens. La chaleur d’une pâte écrasée, c’est l’agitation de ses propres molécules.</p></div>
+  <div class="en"><p>In the air of your classroom, a nitrogen molecule flies at about 470 m/s. It hits another one after 66 millionths of a millimetre. That makes seven billion collisions per second!</p><p>Imagine that each collision lost a little energy, like a tennis ball. In a fraction of a second, all the molecules would slow down and the air would fall to the floor.</p><p>This never happens. On average, these collisions lose nothing: they are elastic. It is at this scale that “losing” energy makes sense. The heat of squashed clay is the jiggling of its own molecules.</p></div>
+</section>
+<section class="notes" id="triage">
+  <h2><l-fr>Trier les wagons avec une butte</l-fr><l-en>Sorting rail cars with a hump</l-en></h2>
+  <div class="fr"><p>La gare de triage MacMillan, à Vaughan, mesure environ trois kilomètres sur un. Elle a ouvert en 1965. Plus d’un million de wagons y passent chaque année.</p><p>Une locomotive pousse les wagons en haut d’une petite butte. On les décroche, et ils redescendent seuls, sans moteur. Des aiguillages envoient chacun sur la bonne voie.</p><p>Au bout, il heurte les wagons déjà là et s’y accroche : c’est un choc parfaitement inélastique. S’il arrive trop vite, les marchandises s’abîment. Trop lentement, il ne s’accroche pas.</p></div>
+  <div class="en"><p>The MacMillan Yard in Vaughan is about three kilometres by one. It opened in 1965. More than a million rail cars pass through it every year.</p><p>A locomotive pushes the cars to the top of a small hump. They are uncoupled and roll down on their own, with no engine. Switches send each one onto the right track.</p><p>At the end, it hits the cars already there and couples to them: a perfectly inelastic collision. If it arrives too fast, the goods are damaged. Too slowly, it does not couple.</p></div>
+</section>
+<section class="notes" id="berceau">
+  <h2><l-fr>Un berceau qui n’est pas parfait</l-fr><l-en>A cradle that is not perfect</l-en></h2>
+  <div class="fr"><p>Le jouet porte le nom de Newton. Pourtant, c’est un abbé français, Edme Mariotte, qui a montré ces chocs le premier, au XVII<sup>e</sup> siècle. Newton le dit lui-même dans son grand livre.</p><p>Regarde un vrai berceau de près. Après le premier choc, toutes les billes bougent un peu. Après une minute, elles se balancent toutes ensemble.</p><p>Chaque « clic » que tu entends est de l’énergie qui s’en va. L’acier n’est pas parfaitement élastique, et l’air freine les billes.</p></div>
+  <div class="en"><p>The toy is named after Newton. Yet it was a French priest, Edme Mariotte, who first demonstrated these collisions, in the 17th century. Newton says so himself in his great book.</p><p>Look closely at a real cradle. After the first impact, all the balls move a little. After a minute, they all swing together.</p><p>Each “click” you hear is energy leaving. Steel is not perfectly elastic, and the air slows the balls down.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://demos.smu.ca/demos/mechanics/139-happy-sad-balls">Université Saint Mary’s, Halifax : les deux balles noires (en anglais)</a></li><li><a href="https://en.wikipedia.org/wiki/MacMillan_Yard">Wikipédia : la gare de triage MacMillan (en anglais)</a></li><li><a href="https://en.wikipedia.org/wiki/Newton%27s_cradle">Wikipédia : le berceau de Newton (en anglais)</a></li><li><a href="https://en.wikipedia.org/wiki/Mean_free_path">Wikipédia : le libre parcours moyen des molécules (en anglais)</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : ['C1.4', 'C2.1', 'C2.2']</l-fr><l-en>SPH4U curriculum (codes of the French document): ['C1.4', 'C2.1', 'C2.2']</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="conservation.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La conservation de la quantité de mouvement</l-fr><l-en>Conservation of momentum</l-en></a>
+<a rel="next" href="elastiques1d.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Les chocs élastiques de face</l-fr><l-en>Head-on elastic collisions</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph4u/collisions.html" data-title="Elastic and inelastic collisions | SPH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Dynamics</a>
+<a data-to="index.html#C">Energy</a>
+<a data-to="index.html#E">Light</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph4u/collisions.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

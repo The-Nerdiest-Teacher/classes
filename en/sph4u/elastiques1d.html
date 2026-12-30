@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Head-on elastic collisions | SPH4U</title>
+<meta name="description" content="A tennis ball flies higher than where it started, a neutron slows down in heavy water. Two laws and two formulas predict all these collisions.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<meta property="og:title" content="Head-on elastic collisions | SPH4U">
+<meta property="og:description" content="A tennis ball flies higher than where it started, a neutron slows down in heavy water. Two laws and two formulas predict all these collisions.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyC.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/phy/elastiques1d/lecon.js" defer></script>
+<script src="../../assets/ph3/outils/decor.js" defer></script>
+<script src="../../assets/phy/outils/physique.js" defer></script>
+<script src="../../assets/phy/outils/energie.js" defer></script>
+<script src="../../assets/ph3/outils/c5.js" defer></script>
+<script src="../../assets/ph3/outils/b4.js" defer></script>
+<script src="../../assets/phy/elastiques1d/film.js" defer></script>
+<script src="../../assets/phy/elastiques1d/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sph4u" data-lesson="elastiques1d" data-media="../phy/elastiques1d/" data-world="phyC">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Dynamics</a>
+<a href="index.html#C">Energy</a>
+<a href="index.html#E">Light</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sph4u/elastiques1d.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Énergie et quantité de mouvement</l-fr><l-en>Energy and momentum</l-en></a></p>
+<h1><l-fr>Les chocs élastiques de face</l-fr><l-en>Head-on elastic collisions</l-en></h1>
+<p class="intro"><l-fr>Une balle de tennis part plus haut que son point de départ, un neutron ralentit dans l’eau lourde. Deux lois et deux formules prédisent tous ces chocs.</l-fr><l-en>A tennis ball flies higher than where it started, a neutron slows down in heavy water. Two laws and two formulas predict all these collisions.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Les chocs élastiques de face" data-en="Animated lesson: Head-on elastic collisions">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Les chocs élastiques de face</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Les chocs élastiques de face"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#formules"><l-fr>D’où viennent les formules</l-fr><l-en>Where the formulas come from</l-en></a></li><li><a href="#methode"><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></a></li><li><a href="#erreurs"><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>dire quelles deux lois s’appliquent à un choc élastique</l-fr><l-en>say which two laws apply to an elastic collision</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>utiliser la vitesse d’approche et la vitesse de séparation</l-fr><l-en>use the speed of approach and the speed of separation</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>calculer les deux vitesses après un choc élastique de face</l-fr><l-en>calculate both velocities after a head-on elastic collision</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>prédire le résultat en comparant les masses</l-fr><l-en>predict the outcome by comparing the masses</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>expliquer comment on ralentit les neutrons d’un réacteur</l-fr><l-en>explain how the neutrons of a reactor are slowed down</l-en></span><button type="button" data-voir="8"><l-fr>Étape 8</l-fr><l-en>Step 8</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Deux vitesses à trouver</l-fr><l-en>Two velocities to find</l-en></td><td><l-fr>Choc de face : tout reste sur une même droite. Un sens est positif, l’autre est négatif.</l-fr><l-en>Head-on collision: everything stays on one line. One direction is positive, the other is negative.</l-en></td><td><l-fr>Ces deux équations ne valent ensemble que si le choc est élastique.</l-fr><l-en>These two equations hold together only if the collision is elastic.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Se séparer aussi vite</l-fr><l-en>Moving apart just as fast</l-en></td><td><l-fr>v<sub>1</sub> + v<sub>1</sub>′ = v<sub>2</sub>′, ou encore : v<sub>1</sub> = v<sub>2</sub>′ − v<sub>1</sub>′</l-fr><l-en>v<sub>1</sub> + v<sub>1</sub>′ = v<sub>2</sub>′, or: v<sub>1</sub> = v<sub>2</sub>′ − v<sub>1</sub>′</l-en></td><td><l-fr>S’ils se séparent plus lentement qu’ils ne s’approchaient, le choc est inélastique.</l-fr><l-en>If they move apart more slowly than they approached, the collision is inelastic.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Les deux formules</l-fr><l-en>The two formulas</l-en></td><td>v<sub>1</sub>′ = (m<sub>1</sub> − m<sub>2</sub>) ÷ (m<sub>1</sub> + m<sub>2</sub>) × v<sub>1</sub></td><td>v<sub>2</sub>′ = 2m<sub>1</sub> ÷ (m<sub>1</sub> + m<sub>2</sub>) × v<sub>1</sub></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe0c8">4</button></td><td><l-fr>Deux masses égales</l-fr><l-en>Two equal masses</l-en></td><td><l-fr>Masses égales, cible arrêtée : v<sub>1</sub>′ = 0 et v<sub>2</sub>′ = v<sub>1</sub>.</l-fr><l-en>Equal masses, target at rest: v<sub>1</sub>′ = 0 and v<sub>2</sub>′ = v<sub>1</sub>.</l-en></td><td><l-fr>Si la cible bouge déjà, les deux objets échangent leurs vitesses.</l-fr><l-en>If the target is already moving, the two objects swap their velocities.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe0c8">5</button></td><td><l-fr>Lourd contre léger</l-fr><l-en>Heavy hits light</l-en></td><td><l-fr>Si m<sub>1</sub> est beaucoup plus grande que m<sub>2</sub> : v<sub>1</sub>′ ≈ v<sub>1</sub> et v<sub>2</sub>′ ≈ 2v<sub>1</sub>.</l-fr><l-en>If m<sub>1</sub> is much greater than m<sub>2</sub>: v<sub>1</sub>′ ≈ v<sub>1</sub> and v<sub>2</sub>′ ≈ 2v<sub>1</sub>.</l-en></td><td><l-fr>Un vrai choc de golf n’est pas tout à fait élastique : la balle part à environ 1,5 fois la vitesse du bâton.</l-fr><l-en>A real golf shot is not perfectly elastic: the ball leaves at about 1.5 times the speed of the club.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffe0c8">6</button></td><td><l-fr>Léger contre lourd</l-fr><l-en>Light hits heavy</l-en></td><td><l-fr>Si m<sub>1</sub> est beaucoup plus petite que m<sub>2</sub> : v<sub>1</sub>′ ≈ −v<sub>1</sub> et v<sub>2</sub>′ ≈ 0.</l-fr><l-en>If m<sub>1</sub> is much smaller than m<sub>2</sub>: v<sub>1</sub>′ ≈ −v<sub>1</sub> and v<sub>2</sub>′ ≈ 0.</l-en></td><td><l-fr>p<sub>2</sub>′ ≈ 2m<sub>1</sub>v<sub>1</sub>, mais E<sub>c2</sub>′ ≈ 0.</l-fr><l-en>p<sub>2</sub>′ ≈ 2m<sub>1</sub>v<sub>1</sub>, but E<sub>k2</sub>′ ≈ 0.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#d3f0dc">7</button></td><td><l-fr>Les balles empilées</l-fr><l-en>The stacked balls</l-en></td><td><l-fr>Pour une cible qui bouge, raisonne avec la vitesse d’approche.</l-fr><l-en>For a moving target, think in terms of the speed of approach.</l-en></td><td><l-fr>En vrai, les balles perdent de l’énergie : le bond est moins haut, mais il surprend toujours.</l-fr><l-en>In reality, the balls lose energy: the bounce is lower, but always surprising.</l-en></td></tr><tr><td><button type="button" data-voir="8" style="--c:#d3f0dc">8</button></td><td><l-fr>Ralentir un neutron</l-fr><l-en>Slowing down a neutron</l-en></td><td><l-fr>Part de l’énergie donnée dans un choc de face : 4m<sub>1</sub>m<sub>2</sub> ÷ (m<sub>1</sub> + m<sub>2</sub>)<sup>2</sup></l-fr><l-en>Fraction of the energy given in a head-on collision: 4m<sub>1</sub>m<sub>2</sub> ÷ (m<sub>1</sub> + m<sub>2</sub>)<sup>2</sup></l-en></td><td><l-fr>Elle est la plus grande quand les masses sont égales : 100 %.</l-fr><l-en>It is greatest when the masses are equal: 100%.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="formules">
+  <h2><l-fr>D’où viennent les formules</l-fr><l-en>Where the formulas come from</l-en></h2>
+  <div class="fr"><p>La cible est arrêtée. On écrit les deux lois et on place chaque objet de son côté :</p><p><b>m<sub>1</sub>(v<sub>1</sub> − v<sub>1</sub>′) = m<sub>2</sub>v<sub>2</sub>′</b>, puis <b>m<sub>1</sub>(v<sub>1</sub><sup>2</sup> − v<sub>1</sub>′<sup>2</sup>) = m<sub>2</sub>v<sub>2</sub>′<sup>2</sup></b>.</p><p>Or v<sub>1</sub><sup>2</sup> − v<sub>1</sub>′<sup>2</sup> = (v<sub>1</sub> − v<sub>1</sub>′)(v<sub>1</sub> + v<sub>1</sub>′). On divise la seconde par la première. Il reste <b>v<sub>1</sub> + v<sub>1</sub>′ = v<sub>2</sub>′</b>.</p><p>On remplace v<sub>2</sub>′ dans la première, et on isole :</p><p><b>v<sub>1</sub>′ = (m<sub>1</sub> − m<sub>2</sub>) ÷ (m<sub>1</sub> + m<sub>2</sub>) × v<sub>1</sub></b> et <b>v<sub>2</sub>′ = 2m<sub>1</sub> ÷ (m<sub>1</sub> + m<sub>2</sub>) × v<sub>1</sub></b>.</p><div class="defile"><table><thead><tr><th>Masses</th><th>v<sub>1</sub>′</th><th>v<sub>2</sub>′</th><th>Exemple</th></tr></thead><tbody><tr><th>m<sub>1</sub> bien plus grande</th><td>≈ v<sub>1</sub></td><td>≈ 2v<sub>1</sub></td><td>bâton de golf, balle</td></tr><tr><th>m<sub>1</sub> = m<sub>2</sub></th><td>0</td><td>v<sub>1</sub></td><td>deux pierres de curling</td></tr><tr><th>m<sub>1</sub> bien plus petite</th><td>≈ −v<sub>1</sub></td><td>≈ 0</td><td>balle, mur</td></tr></tbody></table></div><p>Si la cible bouge déjà à v<sub>2</sub>, place-toi dans son référentiel : remplace v<sub>1</sub> par v<sub>1</sub> − v<sub>2</sub>, calcule, puis ajoute v<sub>2</sub> aux deux réponses.</p></div>
+  <div class="en"><p>The target is at rest. Write both laws and put each object on its own side:</p><p><b>m<sub>1</sub>(v<sub>1</sub> − v<sub>1</sub>′) = m<sub>2</sub>v<sub>2</sub>′</b>, then <b>m<sub>1</sub>(v<sub>1</sub><sup>2</sup> − v<sub>1</sub>′<sup>2</sup>) = m<sub>2</sub>v<sub>2</sub>′<sup>2</sup></b>.</p><p>Now v<sub>1</sub><sup>2</sup> − v<sub>1</sub>′<sup>2</sup> = (v<sub>1</sub> − v<sub>1</sub>′)(v<sub>1</sub> + v<sub>1</sub>′). Divide the second by the first. What remains is <b>v<sub>1</sub> + v<sub>1</sub>′ = v<sub>2</sub>′</b>.</p><p>Substitute v<sub>2</sub>′ into the first, and isolate:</p><p><b>v<sub>1</sub>′ = (m<sub>1</sub> − m<sub>2</sub>) ÷ (m<sub>1</sub> + m<sub>2</sub>) × v<sub>1</sub></b> and <b>v<sub>2</sub>′ = 2m<sub>1</sub> ÷ (m<sub>1</sub> + m<sub>2</sub>) × v<sub>1</sub></b>.</p><div class="defile"><table><thead><tr><th>Masses</th><th>v<sub>1</sub>′</th><th>v<sub>2</sub>′</th><th>Example</th></tr></thead><tbody><tr><th>m<sub>1</sub> much greater</th><td>≈ v<sub>1</sub></td><td>≈ 2v<sub>1</sub></td><td>golf club, ball</td></tr><tr><th>m<sub>1</sub> = m<sub>2</sub></th><td>0</td><td>v<sub>1</sub></td><td>two curling stones</td></tr><tr><th>m<sub>1</sub> much smaller</th><td>≈ −v<sub>1</sub></td><td>≈ 0</td><td>ball, wall</td></tr></tbody></table></div><p>If the target is already moving at v<sub>2</sub>, step into its frame of reference: replace v<sub>1</sub> with v<sub>1</sub> − v<sub>2</sub>, calculate, then add v<sub>2</sub> to both answers.</p></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></h2>
+  <div class="fr"><p>Un chariot A de 0,40 kg roule à 2,5 m/s vers la droite. Il frappe un chariot B de 0,60 kg, arrêté. Le choc est élastique. Trouve les deux vitesses après le choc.</p><ol><li><b>Choisis un sens positif.</b> La droite est positive : v<sub>1</sub> = +2,5 m/s.</li><li><b>Prédis.</b> A est plus léger que B : il devrait rebondir.</li><li><b>Calcule v<sub>1</sub>′.</b> (0,40 − 0,60) ÷ 1,00 × 2,5 = <b>−0,50 m/s</b>. Le signe confirme la prédiction.</li><li><b>Calcule v<sub>2</sub>′.</b> 2 × 0,40 ÷ 1,00 × 2,5 = <b>+2,0 m/s</b>.</li><li><b>Vérifie l’écart.</b> 2,0 − (−0,50) = 2,5 m/s, comme à l’approche.</li><li><b>Vérifie p.</b> Avant : 0,40 × 2,5 = 1,0 kg·m/s. Après : 0,40 × (−0,50) + 0,60 × 2,0 = 1,0 kg·m/s.</li></ol></div>
+  <div class="en"><p>Cart A, 0.40 kg, rolls to the right at 2.5 m/s. It hits cart B, 0.60 kg, at rest. The collision is elastic. Find both velocities after the collision.</p><ol><li><b>Choose a positive direction.</b> Right is positive: v<sub>1</sub> = +2.5 m/s.</li><li><b>Predict.</b> A is lighter than B: it should bounce back.</li><li><b>Calculate v<sub>1</sub>′.</b> (0.40 − 0.60) ÷ 1.00 × 2.5 = <b>−0.50 m/s</b>. The sign confirms the prediction.</li><li><b>Calculate v<sub>2</sub>′.</b> 2 × 0.40 ÷ 1.00 × 2.5 = <b>+2.0 m/s</b>.</li><li><b>Check the difference.</b> 2.0 − (−0.50) = 2.5 m/s, the same as the approach.</li><li><b>Check p.</b> Before: 0.40 × 2.5 = 1.0 kg·m/s. After: 0.40 × (−0.50) + 0.60 × 2.0 = 1.0 kg·m/s.</li></ol></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Utiliser ces formules pour un choc inélastique.</b> Elles supposent que l’énergie cinétique se conserve.</li><li><b>Les utiliser quand la cible bouge.</b> Il faut d’abord changer de référentiel.</li><li><b>Inverser m<sub>1</sub> et m<sub>2</sub>.</b> m<sub>1</sub> est toujours l’objet qui arrive.</li><li><b>Perdre le signe moins.</b> Une vitesse négative veut dire que l’objet repart en arrière.</li><li><b>Croire qu’un objet très lourd donne une vitesse aussi grande qu’on veut.</b> La limite est 2v<sub>1</sub>.</li></ul></div>
+  <div class="en"><ul><li><b>Using these formulas for an inelastic collision.</b> They assume that kinetic energy is conserved.</li><li><b>Using them when the target is moving.</b> You must first change the frame of reference.</li><li><b>Swapping m<sub>1</sub> and m<sub>2</sub>.</b> m<sub>1</sub> is always the object that arrives.</li><li><b>Losing the minus sign.</b> A negative velocity means that the object goes backward.</li><li><b>Believing that a very heavy object can give any speed you like.</b> The limit is 2v<sub>1</sub>.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Changer les masses</l-fr><l-en>1. Changing the masses</l-en></a></li><li><a href="#ex2"><l-fr>2. Ralentir un neutron</l-fr><l-en>2. Slowing down a neutron</l-en></a></li><li><a href="#ex3"><l-fr>3. Et après le choc?</l-fr><l-en>3. And after the collision?</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Résoudre un choc élastique</l-fr><l-en>5. Solving an elastic collision</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Changer les masses</l-fr><l-en>1. Changing the masses</l-en></h2>
+  <p><l-fr>Lance la boule bleue sur la boule orange et compare les vitesses. Trouve ensuite la masse demandée sous l’image.</l-fr><l-en>Send the blue ball into the orange one and compare the velocities. Then find the mass asked for below the picture.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Ralentir un neutron</l-fr><l-en>2. Slowing down a neutron</l-en></h2>
+  <p><l-fr>Choisis un matériau et envoie un neutron rapide. Combien de chocs faut-il pour le ralentir?</l-fr><l-en>Choose a material and send in a fast neutron. How many collisions does it take to slow it down?</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Et après le choc?</l-fr><l-en>3. And after the collision?</l-en></h2>
+  <p><l-fr>Les chocs sont élastiques et de face, la cible est arrêtée. Que fait l’objet qui arrive?</l-fr><l-en>The collisions are elastic and head-on, and the target is at rest. What does the arriving object do?</l-en></p>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Résoudre un choc élastique</l-fr><l-en>5. Solving an elastic collision</l-en></h2>
+  <p><l-fr>Remets les étapes dans l’ordre.</l-fr><l-en>Put the steps back in order.</l-en></p>
+  <div class="ordre" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#fronde"><l-fr>Un choc élastique avec Jupiter</l-fr><l-en>An elastic collision with Jupiter</l-en></a></li><li><a href="#candu"><l-fr>L’invention canadienne : le CANDU</l-fr><l-en>A Canadian invention: the CANDU</l-en></a></li><li><a href="#golf"><l-fr>Un bâton plus lourd?</l-fr><l-en>A heavier club?</l-en></a></li></ul>
+
+<section class="notes" id="fronde">
+  <h2><l-fr>Un choc élastique avec Jupiter</l-fr><l-en>An elastic collision with Jupiter</l-en></h2>
+  <div class="fr"><p>Lance une balle de ping-pong à 20 km/h vers une raquette qui vient vers elle à 20 km/h. Elles s’approchent à 40, se séparent à 40, et la balle repart à 60.</p><p>Une sonde spatiale fait pareil avec une planète, sans y toucher. La gravité la retourne, et elle repart avec la vitesse v + 2V, où V est la vitesse de la planète. C’est la fronde gravitationnelle.</p><p>Voyager 2 a pris sa vitesse de cette façon, auprès de Jupiter puis de Saturne. Jupiter a ralenti aussi, mais sa masse est si grande que personne ne pourrait le mesurer.</p></div>
+  <div class="en"><p>Hit a ping-pong ball at 20 km/h toward a paddle that comes at it at 20 km/h. They approach at 40, move apart at 40, and the ball leaves at 60.</p><p>A space probe does the same with a planet, without touching it. Gravity turns it around, and it leaves with speed v + 2V, where V is the speed of the planet. This is the gravitational slingshot.</p><p>Voyager 2 picked up its speed this way, near Jupiter and then Saturn. Jupiter slowed down too, but its mass is so great that nobody could measure it.</p></div>
+</section>
+<section class="notes" id="candu">
+  <h2><l-fr>L’invention canadienne : le CANDU</l-fr><l-en>A Canadian invention: the CANDU</l-en></h2>
+  <div class="fr"><p>Un neutron rapide sort d’un noyau d’uranium à environ 20 000 km/s. À cette vitesse, il traverse presque toujours le combustible sans rien casser. Ralenti à 2 km/s, il peut briser un autre noyau et continuer la réaction.</p><p>Il faut environ 18 chocs avec de l’hydrogène, 25 avec du deutérium, 115 avec du carbone, et plus de 2 000 avec de l’uranium!</p><p>L’hydrogène semble gagner. Mais il capture souvent les neutrons, alors que le deutérium les laisse repartir. Grâce à l’eau lourde, le CANDU fonctionne avec de l’uranium naturel, sans l’enrichir. En 2024, le nucléaire a produit 48,7 % de l’électricité de l’Ontario.</p></div>
+  <div class="en"><p>A fast neutron comes out of a uranium nucleus at about 20,000 km/s. At that speed, it almost always crosses the fuel without breaking anything. Slowed to 2 km/s, it can split another nucleus and keep the reaction going.</p><p>It takes about 18 collisions with hydrogen, 25 with deuterium, 115 with carbon, and more than 2,000 with uranium!</p><p>Hydrogen seems to win. But it often captures the neutrons, while deuterium lets them go. Thanks to heavy water, the CANDU runs on natural uranium, without enriching it. In 2024, nuclear energy produced 48.7% of Ontario’s electricity.</p></div>
+</section>
+<section class="notes" id="golf">
+  <h2><l-fr>Un bâton plus lourd?</l-fr><l-en>A heavier club?</l-en></h2>
+  <div class="fr"><p>Avec une tête de 200 grammes, la balle de golf peut partir à 1,63 fois la vitesse du bâton. Pourquoi ne pas doubler la masse de la tête?</p><p>Avec 400 grammes, le rapport monte à 1,79 seulement : 10 % de mieux. Mais personne ne peut faire tourner un bâton deux fois plus lourd aussi vite. On y perdrait.</p><p>C’est la limite de 2 qui le veut. Passé une certaine masse, la vitesse du bâton compte plus que sa masse.</p></div>
+  <div class="en"><p>With a 200-gram head, the golf ball can leave at 1.63 times the speed of the club. Why not double the mass of the head?</p><p>With 400 grams, the ratio rises to only 1.79: 10% better. But nobody can swing a club twice as heavy just as fast. You would lose out.</p><p>The limit of 2 is the reason. Beyond a certain mass, the speed of the club matters more than its mass.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.sfu.ca/physics/demos/demos-experiments/double-ball-drop-surrey.html">Université Simon Fraser : les deux balles empilées (en anglais)</a></li><li><a href="https://ww.nuceng.ca/canteach-rev2/library/20040708.pdf">CANDU Fundamentals : ralentir les neutrons (en anglais)</a></li><li><a href="https://www.statcan.gc.ca/o1/en/plus/8487-nuclear-energy-canada-past-present-and-future">Statistique Canada : l’énergie nucléaire (en anglais)</a></li><li><a href="https://pwg.gsfc.nasa.gov/stargaze/Stostars.htm">NASA : la fronde gravitationnelle et la balle de ping-pong (en anglais)</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : ['C2.3']</l-fr><l-en>SPH4U curriculum (codes of the French document): ['C2.3']</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="collisions.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les collisions élastiques et inélastiques</l-fr><l-en>Elastic and inelastic collisions</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sph4u/elastiques1d.html" data-title="Les chocs élastiques de face | SPH4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Dynamique</a>
+<a data-to="index.html#C">Énergie</a>
+<a data-to="index.html#E">Lumière</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sph4u/elastiques1d.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
