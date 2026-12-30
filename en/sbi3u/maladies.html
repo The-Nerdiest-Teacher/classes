@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When a gene is changed | SBI3U</title>
+<meta name="description" content="A few letters of DNA can be enough to make someone ill. This lesson follows five diseases, from the changed letter to the body, and shows how they are found and how they are treated.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/bi3/maladies/lecon.js" defer></script>
+<script src="../../assets/bi3/outils/commun.js" defer></script>
+<script src="../../assets/bi3/outils/heredite.js" defer></script>
+<script src="../../assets/bi3/outils/nature.js" defer></script>
+<script src="../../assets/bi3/maladies/film.js" defer></script>
+<script src="../../assets/bi3/maladies/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sbi3u" data-lesson="maladies" data-media="../bi3/maladies/" data-world="bi3D">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Diversity</a>
+<a href="index.html#D">Genetics</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mitosis, heart, evolution"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sbi3u/maladies.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Continuité génétique</l-fr><l-en>Genetic processes</l-en></a></p>
+<h1><l-fr>Quand un gène est changé</l-fr><l-en>When a gene is changed</l-en></h1>
+<p class="intro"><l-fr>Quelques lettres d’ADN peuvent suffire à rendre malade. Cette leçon suit cinq maladies, de la lettre changée jusqu’au corps, et montre comment on les trouve et comment on les soigne.</l-fr><l-en>A few letters of DNA can be enough to make someone ill. This lesson follows five diseases, from the changed letter to the body, and shows how they are found and how they are treated.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Quand un gène est changé" data-en="Animated lesson: When a gene is changed">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Quand un gène est changé</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Quand un gène est changé"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#tableau"><l-fr>Cinq maladies en un tableau</l-fr><l-en>Five diseases in one table</l-en></a></li><li><a href="#effets"><l-fr>Quatre effets d’une seule lettre</l-fr><l-en>Four effects of a single letter</l-en></a></li><li><a href="#couple"><l-fr>Un problème résolu</l-fr><l-en>A worked problem</l-en></a></li><li><a href="#soigner"><l-fr>Quatre façons de soigner</l-fr><l-en>Four ways to treat</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Expliquer comment un changement de lettres change une protéine.</l-fr><l-en>Explain how a change of letters changes a protein.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Relier la drépanocytose à un seul acide aminé.</l-fr><l-en>Link sickle cell disease to a single amino acid.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Dire pourquoi un allèle peut protéger et rendre malade.</l-fr><l-en>Say why an allele can both protect and make people ill.</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Décrire l’effet de la fibrose kystique sur les cellules, puis sur le corps.</l-fr><l-en>Describe the effect of cystic fibrosis on cells, then on the body.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Expliquer pourquoi un décalage de la lecture a tant d’effet.</l-fr><l-en>Explain why a shift in the reading has such a large effect.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Comparer une maladie dominante et une maladie récessive.</l-fr><l-en>Compare a dominant disease and a recessive disease.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#e3dbf8">1</button></td><td><l-fr>Des mots de trois lettres</l-fr><l-en>Words of three letters</l-en></td><td><l-fr>Trois lettres d’ADN font un codon, et un codon donne un acide aminé de la protéine.</l-fr><l-en>Three letters of DNA make a codon, and a codon gives one amino acid of the protein.</l-en></td><td><l-fr>Chaque personne porte environ 70 mutations nouvelles, absentes chez ses parents. La plupart passent inaperçues.</l-fr><l-en>Each person carries about 70 new mutations that their parents did not have. Most go unnoticed.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffd9c2">2</button></td><td><l-fr>Une lettre remplacée</l-fr><l-en>One letter replaced</l-en></td><td><l-fr>Une seule lettre changée suffit à déformer des milliards de globules rouges.</l-fr><l-en>A single changed letter is enough to deform billions of red blood cells.</l-en></td><td><l-fr>Plus de 6500 personnes vivent avec cette maladie au Canada. Depuis 2006, l’Ontario la cherche chez les nouveau-nés.</l-fr><l-en>More than 6,500 people live with this disease in Canada. Since 2006, Ontario has looked for it in newborns.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffd9c2">3</button></td><td><l-fr>Un allèle qui protège aussi</l-fr><l-en>An allele that also protects</l-en></td><td><l-fr>Un seul allèle protège du paludisme grave; deux allèles rendent malade.</l-fr><l-en>One allele protects against severe malaria; two alleles make a person ill.</l-en></td><td><l-fr>Un allèle n’est pas bon ou mauvais en soi : tout dépend du milieu et du nombre de copies.</l-fr><l-en>An allele is not good or bad in itself: it all depends on the environment and on the number of copies.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffd9c2">4</button></td><td><l-fr>Trois lettres en moins</l-fr><l-en>Three letters missing</l-en></td><td><l-fr>Trois lettres en moins font un mot en moins, sans décaler la suite.</l-fr><l-en>Three missing letters make one missing word, without shifting the rest.</l-en></td><td><l-fr>Au Canada, 4571 personnes vivent avec la fibrose kystique. La moitié des bébés nés aujourd’hui avec cette maladie devraient dépasser 64 ans.</l-fr><l-en>In Canada, 4,571 people live with cystic fibrosis. Half of the babies born with it today are expected to live beyond 64 years.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffd9c2">5</button></td><td><l-fr>Quatre lettres de trop</l-fr><l-en>Four letters too many</l-en></td><td><l-fr>Quatre lettres de trop décalent la lecture : la protéine est coupée, et l’enzyme manque.</l-fr><l-en>Four extra letters shift the reading: the protein is cut short, and the enzyme is missing.</l-en></td><td><l-fr>Les parents portent chacun un allèle changé et sont en bonne santé. Cette maladie est plus fréquente dans les familles juives ashkénazes et dans l’est du Québec.</l-fr><l-en>Each parent carries one changed allele and is healthy. This disease is more common in Ashkenazi Jewish families and in eastern Quebec.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#d3dcf5">6</button></td><td><l-fr>Un mot répété</l-fr><l-en>A repeated word</l-en></td><td><l-fr>Un mot répété trop de fois donne une protéine trop longue. Un seul allèle suffit pour tomber malade.</l-fr><l-en>A word repeated too many times gives a protein that is too long. One allele is enough to become ill.</l-en></td><td><l-fr>Au Canada, environ une personne sur 7000 vit avec cette maladie.</l-fr><l-en>In Canada, about one person in 7,000 lives with this disease.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="tableau">
+  <h2><l-fr>Cinq maladies en un tableau</l-fr><l-en>Five diseases in one table</l-en></h2>
+  <div class="fr"><p>Pour chaque maladie, suis la même route : le chromosome, le gène, la protéine, le corps, les soins.</p><div class="defile"><table><thead><tr><th>Maladie</th><th>Chromosome et gène</th><th>Ce qui change</th><th>Dans le corps</th><th>Allèles changés</th><th>Soins</th></tr></thead><tbody><tr><th>drépanocytose</th><td>11, HBB</td><td>un A remplacé par un T</td><td>des fibres d’hémoglobine, des globules raides, des vaisseaux bloqués</td><td>deux</td><td>transfusions, hydroxyurée, greffe de moelle osseuse, thérapie génique</td></tr><tr><th>fibrose kystique</th><td>7, CFTR</td><td>le plus souvent, trois lettres en moins</td><td>un mucus épais dans les poumons et le pancréas</td><td>deux</td><td>physiothérapie, enzymes, antibiotiques, médicament qui aide le canal</td></tr><tr><th>maladie de Tay-Sachs</th><td>15, HEXA</td><td>souvent, quatre lettres de trop</td><td>une graisse s’accumule dans les neurones</td><td>deux</td><td>soins de confort; pas encore de traitement qui guérit</td></tr><tr><th>phénylcétonurie</th><td>12, PAH</td><td>plusieurs changements possibles</td><td>un acide aminé, la phénylalanine, s’accumule et abîme le cerveau</td><td>deux</td><td>régime pauvre en protéines, dès les premiers jours et pour la vie</td></tr><tr><th>maladie de Huntington</th><td>4, HTT</td><td>CAG répété 40 fois ou plus</td><td>des neurones s’abîment peu à peu</td><td>un seul</td><td>soins pour les signes; une thérapie génique à l’essai</td></tr></tbody></table></div><p>Dans une trisomie, aucune lettre ne change : c’est le nombre de chromosomes qui n’est pas habituel. C’est le sujet de la leçon <em>Un chromosome de plus ou de moins</em>.</p></div>
+  <div class="en"><p>For each disease, follow the same path: the chromosome, the gene, the protein, the body, the treatment.</p><div class="defile"><table><thead><tr><th>Disease</th><th>Chromosome and gene</th><th>What changes</th><th>In the body</th><th>Changed alleles</th><th>Treatment</th></tr></thead><tbody><tr><th>sickle cell disease</th><td>11, HBB</td><td>one A replaced by a T</td><td>fibres of hemoglobin, stiff cells, blocked vessels</td><td>two</td><td>transfusions, hydroxyurea, bone marrow transplant, gene therapy</td></tr><tr><th>cystic fibrosis</th><td>7, CFTR</td><td>most often, three letters missing</td><td>thick mucus in the lungs and the pancreas</td><td>two</td><td>physiotherapy, enzymes, antibiotics, medicine that helps the channel</td></tr><tr><th>Tay-Sachs disease</th><td>15, HEXA</td><td>often, four extra letters</td><td>a fat builds up in nerve cells</td><td>two</td><td>comfort care; no cure yet</td></tr><tr><th>phenylketonuria</th><td>12, PAH</td><td>several changes are possible</td><td>an amino acid, phenylalanine, builds up and damages the brain</td><td>two</td><td>low-protein diet, from the first days and for life</td></tr><tr><th>Huntington disease</th><td>4, HTT</td><td>CAG repeated 40 times or more</td><td>nerve cells are slowly damaged</td><td>one</td><td>care for the signs; a gene therapy is being tested</td></tr></tbody></table></div><p>In a trisomy, no letter changes: it is the number of chromosomes that is not the usual one. This is the topic of the lesson <em>One chromosome more or less</em>.</p></div>
+</section>
+<section class="notes" id="effets">
+  <h2><l-fr>Quatre effets d’une seule lettre</l-fr><l-en>Four effects of a single letter</l-en></h2>
+  <div class="fr"><p>Avec quatre lettres, on peut écrire 64 mots de trois lettres. Mais il n’y a que 20 acides aminés : plusieurs mots veulent donc dire la même chose, et trois mots disent « arrête ».</p><p>Voici trois mots du gène de l’hémoglobine : CCT GAG GAG. Ils donnent Pro, Glu, Glu, des abréviations d’acides aminés. Change une seule lettre du deuxième mot.</p><div class="defile"><table><thead><tr><th>Changement</th><th>Lecture</th><th>Chaîne</th><th>Effet</th></tr></thead><tbody><tr><td>aucun</td><td>CCT GAG GAG</td><td>Pro, Glu, Glu</td><td>la protéine habituelle</td></tr><tr><td>GAG devient GAA</td><td>CCT GAA GAG</td><td>Pro, Glu, Glu</td><td>aucun : GAA veut aussi dire Glu</td></tr><tr><td>GAG devient GTG</td><td>CCT GTG GAG</td><td>Pro, Val, Glu</td><td>un acide aminé change : c’est la drépanocytose</td></tr><tr><td>GAG devient TAG</td><td>CCT TAG</td><td>Pro, arrêt</td><td>la chaîne s’arrête : la protéine est trop courte</td></tr><tr><td>le premier G disparaît</td><td>CCT AGG AG…</td><td>Pro, Arg, …</td><td>toute la suite est décalée</td></tr></tbody></table></div><p>Une seule lettre peut donc ne rien changer, changer un peu ou tout changer. Cela dépend de la lettre et de l’endroit.</p></div>
+  <div class="en"><p>With four letters, you can write 64 words of three letters. But there are only 20 amino acids: so several words mean the same thing, and three words say “stop”.</p><p>Here are three words of the hemoglobin gene: CCT GAG GAG. They give Pro, Glu, Glu, short names of amino acids. Change a single letter of the second word.</p><div class="defile"><table><thead><tr><th>Change</th><th>Reading</th><th>Chain</th><th>Effect</th></tr></thead><tbody><tr><td>none</td><td>CCT GAG GAG</td><td>Pro, Glu, Glu</td><td>the usual protein</td></tr><tr><td>GAG becomes GAA</td><td>CCT GAA GAG</td><td>Pro, Glu, Glu</td><td>none: GAA also means Glu</td></tr><tr><td>GAG becomes GTG</td><td>CCT GTG GAG</td><td>Pro, Val, Glu</td><td>one amino acid changes: this is sickle cell disease</td></tr><tr><td>GAG becomes TAG</td><td>CCT TAG</td><td>Pro, stop</td><td>the chain stops: the protein is too short</td></tr><tr><td>the first G disappears</td><td>CCT AGG AG…</td><td>Pro, Arg, …</td><td>everything after it shifts</td></tr></tbody></table></div><p>So a single letter can change nothing, change a little or change everything. It depends on the letter and on the place.</p></div>
+</section>
+<section class="notes" id="couple">
+  <h2><l-fr>Un problème résolu</l-fr><l-en>A worked problem</l-en></h2>
+  <div class="fr"><p><strong>Le problème.</strong> Au Canada, environ une personne sur 25 porte un allèle changé du gène CFTR, sans être malade. On prend un couple au hasard. Quelle est la probabilité que son premier enfant ait la fibrose kystique?</p><p><strong>1. Les deux parents.</strong> Il faut que les deux portent l’allèle : 1/25 × 1/25 = 1/625.</p><p><strong>2. L’enfant.</strong> Si les deux le portent, le carré Aa × Aa donne 1/4 d’enfants aa.</p><p><strong>3. Le tout.</strong> On multiplie : 1/625 × 1/4 = 1/2500, soit 4 sur 10 000.</p><p><strong>Vérifie.</strong> Les médecins comptent environ une naissance sur 3600. C’est du même ordre, mais un peu moins : la part de 1 sur 25 est arrondie, elle change d’un groupe à l’autre, et des couples connaissent leur risque avant d’avoir un enfant.</p><p><strong>À toi.</strong> L’un des parents sait déjà qu’il porte l’allèle. Refais le calcul : tu devrais trouver 1/100.</p></div>
+  <div class="en"><p><strong>The problem.</strong> In Canada, about one person in 25 carries a changed allele of the CFTR gene without being ill. Take a couple at random. What is the probability that their first child has cystic fibrosis?</p><p><strong>1. The two parents.</strong> Both must carry the allele: 1/25 × 1/25 = 1/625.</p><p><strong>2. The child.</strong> If both carry it, the Aa × Aa square gives 1/4 of aa children.</p><p><strong>3. Altogether.</strong> Multiply: 1/625 × 1/4 = 1/2,500, or 4 in 10,000.</p><p><strong>Check.</strong> Doctors count about one birth in 3,600. It is the same order of size, but a little less: the share of 1 in 25 is rounded, it changes from one group to another, and some couples know their risk before having a child.</p><p><strong>Your turn.</strong> One of the parents already knows that they carry the allele. Do the calculation again: you should find 1/100.</p></div>
+</section>
+<section class="notes" id="soigner">
+  <h2><l-fr>Quatre façons de soigner</l-fr><l-en>Four ways to treat</l-en></h2>
+  <div class="fr"><ul><li><strong>Éviter ce qui s’accumule.</strong> Dans la phénylcétonurie, l’enfant mange très peu de protéines et boit une préparation spéciale. Son cerveau se développe bien.</li><li><strong>Apporter ce qui manque.</strong> Des capsules d’enzymes aident à digérer dans la fibrose kystique. Une transfusion apporte des globules rouges habituels dans la drépanocytose.</li><li><strong>Aider la protéine.</strong> Depuis 2021, un médicament aide le canal de la fibrose kystique à se plier et à s’ouvrir. Dans l’année qui suit, les séjours à l’hôpital ont baissé de 65 % au Canada.</li><li><strong>Changer des cellules.</strong> Une greffe remplace la moelle osseuse par celle d’une autre personne. Une thérapie génique modifie les cellules de la personne elle-même.</li></ul><p>Aucune de ces façons ne change les ovules ou les spermatozoïdes : l’allèle peut encore être transmis.</p></div>
+  <div class="en"><ul><li><strong>Avoid what builds up.</strong> In phenylketonuria, the child eats very little protein and drinks a special formula. Their brain develops well.</li><li><strong>Bring what is missing.</strong> Capsules of enzymes help digestion in cystic fibrosis. A transfusion brings usual red blood cells in sickle cell disease.</li><li><strong>Help the protein.</strong> Since 2021, a medicine helps the cystic fibrosis channel fold and open. In the year that follows, hospital stays went down by 65% in Canada.</li><li><strong>Change cells.</strong> A transplant replaces the bone marrow with that of another person. A gene therapy changes the person’s own cells.</li></ul><p>None of these ways changes the eggs or the sperm: the allele can still be passed on.</p></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Change une lettre</l-fr><l-en>1. Change a letter</l-en></a></li><li><a href="#ex2"><l-fr>2. Le canal et le mucus</l-fr><l-en>2. The channel and the mucus</l-en></a></li><li><a href="#ex3"><l-fr>3. Avec et sans paludisme</l-fr><l-en>3. With and without malaria</l-en></a></li><li><a href="#ex4"><l-fr>4. La lecture se décale-t-elle?</l-fr><l-en>4. Does the reading shift?</l-en></a></li><li><a href="#ex5"><l-fr>5. De la lettre au souffle court</l-fr><l-en>5. From the letter to being out of breath</l-en></a></li><li><a href="#ex6"><l-fr>6. Chaque maladie et sa trace</l-fr><l-en>6. Each disease and its trace</l-en></a></li><li><a href="#ex7"><l-fr>7. Des lettres et des naissances</l-fr><l-en>7. Letters and births</l-en></a></li><li><a href="#ex8"><l-fr>8. Vrai ou faux?</l-fr><l-en>8. True or false?</l-en></a></li><li><a href="#ex9"><l-fr>9. Complète le texte</l-fr><l-en>9. Fill in the text</l-en></a></li><li><a href="#ex10"><l-fr>10. Avec tes mots</l-fr><l-en>10. In your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Change une lettre</l-fr><l-en>1. Change a letter</l-en></h2>
+  <p><l-fr>Voici le vrai début du gène de l’hémoglobine. Touche une lettre pour la remplacer, ou choisis d’en enlever ou d’en ajouter une. La chaîne d’acides aminés se refait aussitôt. Réussis les quatre défis.</l-fr><l-en>Here is the real beginning of the hemoglobin gene. Touch a letter to replace it, or choose to remove or add one. The chain of amino acids is made again at once. Complete the four challenges.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Le canal et le mucus</l-fr><l-en>2. The channel and the mucus</l-en></h2>
+  <p><l-fr>Change la part des canaux qui fonctionnent. Regarde le mucus : à partir de combien de canaux avance-t-il bien? Explique ensuite pourquoi une personne qui porte un seul allèle changé va bien.</l-fr><l-en>Change the share of channels that work. Look at the mucus: how many channels does it take for it to move well? Then explain why a person who carries only one changed allele is healthy.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Avec et sans paludisme</l-fr><l-en>3. With and without malaria</l-en></h2>
+  <p><l-fr>Deux villages commencent avec la même part d’allèles changés, l’un avec paludisme et l’autre sans. Fais passer les générations. Vers quelle part l’allèle va-t-il dans chaque village?</l-fr><l-en>Two villages start with the same share of changed alleles, one with malaria and the other without. Let the generations go by. What share does the allele reach in each village?</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. La lecture se décale-t-elle?</l-fr><l-en>4. Does the reading shift?</l-en></h2>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. De la lettre au souffle court</l-fr><l-en>5. From the letter to being out of breath</l-en></h2>
+  <div class="ordre" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Chaque maladie et sa trace</l-fr><l-en>6. Each disease and its trace</l-en></h2>
+  <div class="associer" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Des lettres et des naissances</l-fr><l-en>7. Letters and births</l-en></h2>
+  <div class="calcul" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Vrai ou faux?</l-fr><l-en>8. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="7"></div>
+</section>
+<section class="notes" id="ex9">
+  <h2><l-fr>9. Complète le texte</l-fr><l-en>9. Fill in the text</l-en></h2>
+  <div class="trous" data-exercice="8"></div>
+</section>
+<section class="notes" id="ex10">
+  <h2><l-fr>10. Avec tes mots</l-fr><l-en>10. In your own words</l-en></h2>
+  <div class="ecrit" data-exercice="9"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#savoir"><l-fr>Savoir ou ne pas savoir</l-fr><l-en>To know or not to know</l-en></a></li><li><a href="#victoria"><l-fr>La première personne traitée</l-fr><l-en>The first person treated</l-en></a></li><li><a href="#lait"><l-fr>Une mutation qui aide</l-fr><l-en>A mutation that helps</l-en></a></li></ul>
+
+<section class="notes" id="savoir">
+  <h2><l-fr>Savoir ou ne pas savoir</l-fr><l-en>To know or not to know</l-en></h2>
+  <div class="fr"><p>Un parent a la maladie de Huntington. Son enfant, devenu adulte, a une chance sur deux d’avoir reçu l’allèle. Une prise de sang peut le dire avec certitude, des années avant les premiers signes.</p><p>Au Canada, ce test est offert aux adultes, après plusieurs rencontres avec une personne qui fait du conseil génétique. En Colombie-Britannique, environ un adulte à risque sur quatre le demande.</p><p>Certains veulent savoir pour choisir leurs études, leur travail ou le moment d’avoir des enfants. D’autres préfèrent vivre sans cette réponse. La Société Huntington du Canada rappelle que cette décision est personnelle, et elle accompagne les familles dans les deux cas.</p><p>La recherche avance. Une thérapie génique est à l’essai : chez 12 personnes suivies pendant trois ans, la maladie a avancé environ quatre fois moins vite. C’est encourageant, mais 12 personnes, c’est encore très peu.</p></div>
+  <div class="en"><p>A parent has Huntington disease. Their child, now an adult, has one chance in two of having received the allele. A blood test can tell for certain, years before the first signs.</p><p>In Canada, this test is offered to adults, after several meetings with a genetic counsellor. In British Columbia, about one adult at risk in four asks for it.</p><p>Some want to know in order to choose their studies, their work or when to have children. Others prefer to live without this answer. The Huntington Society of Canada points out that this decision is personal, and it supports families in both cases.</p><p>Research is moving forward. A gene therapy is being tested: in 12 people followed for three years, the disease progressed about four times more slowly. This is encouraging, but 12 people is still very few.</p></div>
+</section>
+<section class="notes" id="victoria">
+  <h2><l-fr>La première personne traitée</l-fr><l-en>The first person treated</l-en></h2>
+  <div class="fr"><p>Victoria Gray vit au Mississippi et a la drépanocytose depuis sa naissance. Le 2 juillet 2019, à 34 ans, elle devient la première personne traitée par une nouvelle thérapie génique contre cette maladie.</p><p>L’idée est surprenante : on ne répare pas la lettre changée. Avant la naissance, un bébé fabrique une autre hémoglobine, qui ne forme pas de fibres. Son gène s’éteint ensuite. La thérapie coupe un interrupteur de l’ADN, et ce gène se rallume.</p><p>Le traitement est lourd. On prélève des cellules de la moelle osseuse, on les modifie en laboratoire, puis une chimiothérapie leur fait de la place avant leur retour. Pendant les quatre années suivantes, Victoria Gray n’a plus eu de crise de douleur.</p><p>Le Canada a permis cette thérapie le 23 septembre 2024, à partir de 12 ans. En 2026, les provinces négociaient encore son prix.</p></div>
+  <div class="en"><p>Victoria Gray lives in Mississippi and has had sickle cell disease since birth. On July 2, 2019, at 34, she became the first person treated with a new gene therapy for this disease.</p><p>The idea is surprising: the changed letter is not repaired. Before birth, a baby makes another hemoglobin, which does not form fibres. Its gene then switches off. The therapy cuts a switch in the DNA, and this gene turns on again.</p><p>The treatment is demanding. Cells are taken from the bone marrow and changed in a laboratory, then chemotherapy makes room for them before they are returned. During the next four years, Victoria Gray had no more pain crises.</p><p>Canada authorized this therapy on September 23, 2024, from age 12. In 2026, the provinces were still negotiating its price.</p></div>
+</section>
+<section class="notes" id="lait">
+  <h2><l-fr>Une mutation qui aide</l-fr><l-en>A mutation that helps</l-en></h2>
+  <div class="fr"><p>Tous les bébés digèrent le lait grâce à une enzyme, la lactase. Chez la plupart des gens, cette enzyme diminue après l’enfance. Environ 65 % des humains digèrent donc mal le lait à l’âge adulte.</p><p>Chez d’autres, une seule lettre a changé, pas dans le gène de la lactase, mais dans un interrupteur placé tout près. Le gène reste allumé toute la vie. Un seul allèle suffit.</p><p>Cet allèle est fréquent chez les peuples qui boivent du lait frais depuis longtemps : dans le nord de l’Europe, seulement 5 % des adultes digèrent mal le lait. Là encore, le milieu, ici la nourriture, décide si une mutation est utile.</p></div>
+  <div class="en"><p>All babies digest milk thanks to an enzyme, lactase. In most people, this enzyme decreases after childhood. So about 65% of humans digest milk poorly as adults.</p><p>In others, a single letter has changed, not in the lactase gene, but in a switch placed very close to it. The gene stays on for life. One allele is enough.</p><p>This allele is common in peoples who have been drinking fresh milk for a long time: in northern Europe, only 5% of adults digest milk poorly. Here again, the environment, in this case food, decides whether a mutation is useful.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.ontario.ca/page/newborn-screening"><l-fr>Ontario, le dépistage néonatal (en anglais)</l-fr><l-en>Ontario, newborn screening</l-en></a></li><li><a href="https://www.newbornscreening.on.ca/en/screening/diseases-screened/screening-history/"><l-fr>Dépistage néonatal Ontario, l’histoire du dépistage (en anglais)</l-fr><l-en>Newborn Screening Ontario, screening history</l-en></a></li><li><a href="https://www.newbornscreening.on.ca/en/screening/screening-faq/"><l-fr>Dépistage néonatal Ontario, questions fréquentes (en anglais)</l-fr><l-en>Newborn Screening Ontario, frequently asked questions</l-en></a></li><li><a href="https://www.newbornscreening.on.ca/en/results/screen-positive-results/disease-information/phenylketonuria-pku/"><l-fr>Dépistage néonatal Ontario, la phénylcétonurie (en anglais)</l-fr><l-en>Newborn Screening Ontario, phenylketonuria</l-en></a></li><li><a href="https://medlineplus.gov/genetics/condition/phenylketonuria"><l-fr>MedlinePlus, la phénylcétonurie (en anglais)</l-fr><l-en>MedlinePlus, phenylketonuria</l-en></a></li><li><a href="https://lmu.pressbooks.pub/conceptsinbiology/?p=722"><l-fr>Concepts in Biology, les codons et les mutations (en anglais)</l-fr><l-en>Concepts in Biology, codons and mutations</l-en></a></li><li><a href="https://elifesciences.org/digests/46922/new-mutations-at-different-speeds"><l-fr>eLife, environ 70 nouvelles mutations par personne (en anglais)</l-fr><l-en>eLife, about 70 new mutations per person</l-en></a></li><li><a href="https://medlineplus.gov/genetics/gene/hbb"><l-fr>MedlinePlus, le gène HBB (en anglais)</l-fr><l-en>MedlinePlus, the HBB gene</l-en></a></li><li><a href="https://web.pdx.edu/~newmanl/betaglobin.pdf"><l-fr>Portland State University, le texte du gène de la bêta-globine (en anglais)</l-fr><l-en>Portland State University, the text of the beta-globin gene</l-en></a></li><li><a href="https://www.harvardhealth.org/diseases-and-conditions/sickle-cell-anemia-a-to-z"><l-fr>Harvard Health, la drépanocytose (en anglais)</l-fr><l-en>Harvard Health, sickle cell anemia</l-en></a></li><li><a href="https://www.uottawa.ca/faculty-social-sciences/news-all/sickle-cell-disease-researchers-community-advocates-winning-senate-battle-transformative"><l-fr>Université d’Ottawa, la drépanocytose au Canada (en anglais)</l-fr><l-en>University of Ottawa, sickle cell disease in Canada</l-en></a></li><li><a href="https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SBD1739203842068"><l-fr>Santé Canada, l’autorisation de Casgevy (en anglais)</l-fr><l-en>Health Canada, the authorization of Casgevy</l-en></a></li><li><a href="https://www.npr.org/sections/health-shots/2023/12/25/1219342935/sickle-cell-patients-journey-leads-to-landmark-approval-of-gene-editing-treatmen"><l-fr>NPR, le traitement de Victoria Gray (2023, en anglais)</l-fr><l-en>NPR, Victoria Gray’s treatment (2023)</l-en></a></li><li><a href="https://notjustyou.ca/feed/gene-therapy-casgevy-canada"><l-fr>Not Just You, l’accès à Casgevy au Canada (2026, en anglais)</l-fr><l-en>Not Just You, access to Casgevy in Canada (2026)</l-en></a></li><li><a href="https://wellcome.org/press-release/global-map-sickle-cell-gene-confirms-malaria-hypothesis"><l-fr>Wellcome, la carte mondiale de l’allèle et le paludisme (en anglais)</l-fr><l-en>Wellcome, the world map of the allele and malaria</l-en></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3404513"><l-fr>Taylor et coll. (2012), l’hémoglobine et le paludisme grave (en anglais)</l-fr><l-en>Taylor et al. (2012), hemoglobin and severe malaria</l-en></a></li><li><a href="https://medlineplus.gov/genetics/gene/cftr"><l-fr>MedlinePlus, le gène CFTR (en anglais)</l-fr><l-en>MedlinePlus, the CFTR gene</l-en></a></li><li><a href="https://cusm.ca/sites/default/files/micro/m-respiratory/1_Un_petit_guide_de_la_fibrose_kystique_aout_2023.pdf"><l-fr>Centre universitaire de santé McGill, petit guide de la fibrose kystique</l-fr><l-en>McGill University Health Centre, a small guide to cystic fibrosis (in French)</l-en></a></li><li><a href="https://aboutkidshealth.ca/cystic-fibrosis-cf"><l-fr>AboutKidsHealth (SickKids), la fibrose kystique (en anglais)</l-fr><l-en>AboutKidsHealth (SickKids), cystic fibrosis</l-en></a></li><li><a href="https://cysticfibrosis.ca/news/canadian-cystic-fibrosis-registry2024annual-data-report"><l-fr>Fibrose kystique Canada, le registre de 2024 (en anglais)</l-fr><l-en>Cystic Fibrosis Canada, the 2024 registry</l-en></a></li><li><a href="https://origin.cysticfibrosis.ca/uploads/2022-Annual-Data-Report-WEB-AODA.pdf"><l-fr>Fibrose kystique Canada, le rapport de 2022 sur les allèles (en anglais)</l-fr><l-en>Cystic Fibrosis Canada, the 2022 report on alleles</l-en></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6515867"><l-fr>Étude sur la part de canaux nécessaire (2019, en anglais)</l-fr><l-en>A study of the share of channels that is needed (2019)</l-en></a></li><li><a href="https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SBD00553"><l-fr>Santé Canada, l’autorisation de Trikafta (en anglais)</l-fr><l-en>Health Canada, the authorization of Trikafta</l-en></a></li><li><a href="https://www.cihi.ca/en/impact-of-trikafta-on-individuals-living-with-cystic-fibrosis"><l-fr>Institut canadien d’information sur la santé, l’effet de Trikafta (en anglais)</l-fr><l-en>Canadian Institute for Health Information, the effect of Trikafta</l-en></a></li><li><a href="https://medlineplus.gov/genetics/condition/tay-sachs-disease"><l-fr>MedlinePlus, la maladie de Tay-Sachs (en anglais)</l-fr><l-en>MedlinePlus, Tay-Sachs disease</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Tay-Sachs"><l-fr>Wikipédia, les quatre lettres de trop de Tay-Sachs (en anglais)</l-fr><l-en>Wikipedia, the four extra letters in Tay-Sachs disease</l-en></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1914789"><l-fr>Mitchell et coll. (1996), vingt ans de dépistage dans les écoles de Montréal (en anglais)</l-fr><l-en>Mitchell et al. (1996), twenty years of screening in Montréal schools</l-en></a></li><li><a href="https://www.mcgill.ca/humangenetics/files/humangenetics/sillon_g_et_al._jgc4.1284_1.pdf"><l-fr>Université McGill, Tay-Sachs dans l’est du Québec (en anglais)</l-fr><l-en>McGill University, Tay-Sachs in eastern Quebec</l-en></a></li><li><a href="https://medlineplus.gov/genetics/condition/huntingtons-disease"><l-fr>MedlinePlus, la maladie de Huntington (en anglais)</l-fr><l-en>MedlinePlus, Huntington disease</l-en></a></li><li><a href="https://hsc.huntingtonsociety.ca/public/resources/hd-info-card.pdf"><l-fr>Société Huntington du Canada, fiche d’information (en anglais)</l-fr><l-en>Huntington Society of Canada, information card</l-en></a></li><li><a href="https://www.huntingtonsociety.ca/?p=24301"><l-fr>Société Huntington du Canada, les tests génétiques (en anglais)</l-fr><l-en>Huntington Society of Canada, genetic testing</l-en></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3548262"><l-fr>Étude sur la part des adultes qui demandent le test (en anglais)</l-fr><l-en>A study of the share of adults who ask for the test</l-en></a></li><li><a href="https://huntingtonsdiseasenews.com/news/gene-therapy-amt-130-slows-huntingtons-progression-75-percent/"><l-fr>Huntington’s Disease News, une thérapie génique à l’essai (en anglais)</l-fr><l-en>Huntington’s Disease News, a gene therapy being tested</l-en></a></li><li><a href="https://medlineplus.gov/genetics/condition/lactose-intolerance"><l-fr>MedlinePlus, digérer le lait à l’âge adulte (en anglais)</l-fr><l-en>MedlinePlus, digesting milk as an adult</l-en></a></li><li><a href="https://www.naturalearthdata.com"><l-fr>Natural Earth, le contour des terres (domaine public; en anglais)</l-fr><l-en>Natural Earth, the outline of the land (public domain)</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI3U : D1.4, D2.4</l-fr><l-en>SBI3U curriculum (codes of the French document): D1.4, D2.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="nondisjonction.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Un chromosome de plus ou de moins</l-fr><l-en>One chromosome more or less</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biology, Grade 11</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sbi3u/maladies.html" data-title="Quand un gène est changé | SBI3U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Biodiversité</a>
+<a data-to="index.html#D">Génétique</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mitose, cœur, évolution"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sbi3u/maladies.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biologie, 11<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
