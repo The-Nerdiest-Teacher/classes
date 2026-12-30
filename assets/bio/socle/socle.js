@@ -54,14 +54,26 @@ function dessine(t) {
 }
 /* labels too long for the map of the steps: smaller, on two lines, so that the map never covers the buttons beside it */
 function serrer(large) { const m = $('#carte'); m.classList.remove('serre'); if (large) m.classList.toggle('serre', m.scrollWidth > m.clientWidth + 1); }
+const petit = () => boite.classList.contains('haut') || boite.classList.contains('mini');
+/* on a phone, the title of the active steps is whole and may cover its neighbours: those it touches are hidden */
+function couvrir() {
+  const T = BLOCS.map(([b]) => b.firstChild), a = T.find(h => h.parentNode.classList.contains('ici')), r = a && petit() ? a.getBoundingClientRect() : null;
+  for (const h of T) { const q = h.getBoundingClientRect(); h.classList.toggle('couvert', !!r && h !== a && q.right > r.left && q.left < r.right); }
+}
+/* on a phone, a long sentence is smaller, so that it stays between the film and the buttons; if that is not enough, the note above it is hidden */
+function ajuster() {
+  const c = $('#phrase'), b = $('#bande'), e = $('#pari'); c.classList.remove('petite'); b.classList.remove('seule'); if (!petit()) return;
+  const trop = () => c.offsetHeight > b.clientHeight - (e.hidden ? 0 : e.offsetTop + e.offsetHeight) + 1;
+  if (trop()) { c.classList.add('petite'); if (!e.hidden && trop()) b.classList.add('seule'); }
+}
 function taille() {
   const haut = innerWidth / innerHeight < 1.02; boite.classList.toggle('haut', haut); const q = boite.getBoundingClientRect();
   boite.classList.toggle('court', !haut && q.width < 930); boite.classList.toggle('mini', !haut && q.width < 760); boite.classList.toggle('icones', !haut && q.width < 620);
   boite.style.setProperty('--u', (haut ? Math.max(.86, Math.min(q.width / 390, q.height / 780)) : Math.min(q.width / 1920, q.height / 1080)) + 'px');
-  serrer(!haut && q.width >= 760);
+  serrer(!haut && q.width >= 760); couvrir();
   const s = $('#scene').getBoundingClientRect(), w = Math.max(50, Math.round(s.width)), h = Math.max(50, Math.round(s.height)), k = Math.min(finesse, devicePixelRatio || 1, 2300 / w);
   if (D.W !== w || D.H !== h || D.k !== k) { D.toile.width = Math.round(w * k); D.toile.height = Math.round(h * k); D.regle(w, h, k); D.cache.clear(); }
-  peindre();
+  peindre(); ajuster();
 }
 
 /* ---- caption: a long one is cut at the end of a sentence, so that each line makes sense ---- */
@@ -115,9 +127,10 @@ function peindre() {
   dessine(t); const s = sceneDe(t);
   if (s.id !== ici) { ici = s.id; const n = NUMERO(ici); $('#num').hidden = !n; $('#num').textContent = n ? ici : ''; $('#nom').innerHTML = signe(LG === 'en' ? s.titre : typo(s.titre)); D.toile.setAttribute('aria-label', (n ? LG === 'en' ? `Step ${ici}: ` : `Étape ${ici} : ` : '') + s.titre); phrase = null; }
   let i = 0; s.beats.forEach((b, j) => { if (t >= b.t0 + (j ? .02 : .25)) i = j; });
-  if (i !== phrase) { phrase = i; const c = $('#phrase'); c.innerHTML = riche(lignes(s.beats[i].txt)); c.classList.remove('entre'); void c.offsetWidth; c.classList.add('entre'); }
+  if (i !== phrase) { phrase = i; const c = $('#phrase'); c.innerHTML = riche(lignes(s.beats[i].txt)); c.classList.remove('entre'); void c.offsetWidth; c.classList.add('entre'); ajuster(); }
   const pos = ORDRE.indexOf(ici); for (const k in STOP) { const b = STOP[k], p = ORDRE.findIndex(x => String(x) === k), q = (p < pos ? 'fait ' : '') + (p === pos ? 'ici' : ''); if (b.className !== q.trim()) b.className = q.trim(); p === pos ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); b.lastChild.classList.toggle('vu', p <= pos); }
-  for (const [b, l] of BLOCS) b.classList.toggle('ici', l.includes(ici)); pari();
+  let change = false; for (const [b, l] of BLOCS) { const oui = l.includes(ici); if (b.classList.contains('ici') !== oui) { b.classList.toggle('ici', oui); change = true; } }
+  if (change) couvrir(); pari();
 }
 function boutons() { $('#lireT').innerHTML = joue ? 'Pause' : t >= TOTAL - .1 ? bi('Revoir', 'Replay') : commence ? bi('Continuer', 'Continue') : bi('Lecture', 'Play'); $('#ico').setAttribute('d', joue ? 'M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z' : 'M7 4.5v15l12.5-7.5z'); $('#lire').classList.toggle('appel', ouverte === 1); }
 
@@ -126,8 +139,8 @@ const PREDIS = LECON.scenes.filter(s => s.predis).map(s => ({ id: s.id, ...s.pre
 for (const p of PREDIS) for (const l in FILMS) { const F = FILMS[l], a = F.SC[p.id].beats[p.avant].t0, z = F.at(p.id, p.vu[0], p.vu[1]), T = F.TEXTE.flatMap(s => s.beats).map(b => b.t0); p.quand[l] = [a, z, Math.min(F.SC[p.id].t1, T.find(x => x > z + 2.5) || 1e9)]; }
 function pari() {
   const e = $('#pari'), q = PREDIS.find(p => { const [a, , z] = p.quand[LG]; return PARIS[p.id] != null && t >= a && t < z; }), c = q ? q.id + '_' + PARIS[q.id] + (t >= q.quand[LG][1]) : '';
-  if ((e.dataset.c || '') === c) return; e.dataset.c = c; e.hidden = !q; $('#bande').classList.toggle('note', !!q); if (!q) return;
-  const i = PARIS[q.id], vu = t >= q.quand[LG][1], ok = i === q.bon; e.className = 'pari' + (vu ? ok ? ' ok' : ' non' : ''); e.innerHTML = (vu ? ok ? bi('Bien vu\u00a0:', 'Well spotted:') : bi('Surprise! Réponse\u00a0:', 'Surprise! Answer:') : bi('Ta prédiction\u00a0:', 'Your prediction:')) + ' ' + deux(q.choix[vu ? q.bon : i]);
+  if ((e.dataset.c || '') === c) return; e.dataset.c = c; e.hidden = !q; $('#bande').classList.toggle('note', !!q); if (!q) return ajuster();
+  const i = PARIS[q.id], vu = t >= q.quand[LG][1], ok = i === q.bon; e.className = 'pari' + (vu ? ok ? ' ok' : ' non' : ''); e.innerHTML = (vu ? ok ? bi('Bien vu\u00a0:', 'Well spotted:') : bi('Surprise! Réponse\u00a0:', 'Surprise! Answer:') : bi('Ta prédiction\u00a0:', 'Your prediction:')) + ' ' + deux(q.choix[vu ? q.bon : i]); ajuster();
 }
 /* called by the clock: true when the lesson has to stop here to ask for a prediction */
 function predire(avant) {

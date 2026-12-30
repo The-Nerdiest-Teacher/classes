@@ -16,7 +16,7 @@ const LECON = {
       ['On ne peut pas {compter}compter ses ions un par un.', 'We cannot {compter}count its ions one by one.'],
       ['Mais on peut les {neutre}neutraliser, goutte par goutte.', 'But we can {neutre}neutralize them, drop by drop.']
     ] },
-    { id: 1, titre: ['Le montage', 'The setup'], tag: ['une solution connue, une inconnue', 'one known solution, one unknown'], phrases: [
+    { id: 1, titre: ['Le montage', 'The setup'], tag: ['connue et inconnue', 'known and unknown'], phrases: [
       ['La {burette}burette contient du NaOH. Sa concentration est {connue}connue.', 'The {burette}burette contains NaOH. Its concentration is {connue}known.'],
       ['L’{erlen}erlenmeyer contient 20,0 mL de l’acide {inconnu}inconnu.', 'The {erlen}flask contains 20.0 mL of the {inconnu}unknown acid.'],
       ['On y ajoute quelques gouttes d’un {indic}indicateur coloré.', 'We add a few drops of a colour {indic}indicator.']

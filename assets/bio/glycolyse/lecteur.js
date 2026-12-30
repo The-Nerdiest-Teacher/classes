@@ -65,8 +65,12 @@ function parler(l){if(l===LG||!FILMS[l])return;const s=SC[sceneDe(t).id],jouait=
 
 /* ---- what the page shows at time t ---- */
 const signe=s=>s.replace(/⁺/g,'<sup>+</sup>').replace(/⁻/g,'<sup>−</sup>').replace(/₂/g,'<sub>2</sub>');
+/* on a phone held sideways, a long sentence is smaller, so that it stays between the film and the buttons */
+function ajuster(){const c=$('#phrase'),b=c.parentNode,e=$('#pari'),n=b.classList.contains('note');c.style.cssText='';b.style.paddingTop='';if(e)e.style.display='';if(boite.classList.contains('haut')||boite.offsetWidth>=800)return;
+ const trop=()=>c.offsetHeight>b.clientHeight-(n?18:0)+1;if(!trop())return;c.style.cssText='font-size:12.5px;line-height:1.2';if(n&&trop()){e.style.display='none';b.style.paddingTop='0'}}
+addEventListener('resize',()=>setTimeout(ajuster,60));
 function peindre(){draw(t);const s=sceneDe(t);if(s.id!==ici){ici=s.id;const n=numero(ici);$('#num').hidden=!n;$('#num').textContent=n?ici:'';$('#nom').innerHTML=signe(s.titre);toile.setAttribute('aria-label',(n?LG==='en'?`Step ${ici}: `:`Étape ${ici} : `:'')+s.titre);phrase=-1;prechauffe()}
- let i=0;s.beats.forEach((b,j)=>{if(t>=b.t0+(j?.02:.25))i=j});const p=ici+'_'+i;if(p!==phrase){phrase=p;const c=$('#phrase');c.innerHTML=riche(lignes(s.beats[i].txt));c.classList.remove('entre');void c.offsetWidth;c.classList.add('entre')}
+ let i=0;s.beats.forEach((b,j)=>{if(t>=b.t0+(j?.02:.25))i=j});const p=ici+'_'+i;if(p!==phrase){phrase=p;const c=$('#phrase');c.innerHTML=riche(lignes(s.beats[i].txt));c.classList.remove('entre');void c.offsetWidth;c.classList.add('entre');ajuster()}
  const pos=ORDRE.indexOf(ici);for(const k in STOP){const b=STOP[k],id=isNaN(k)?k:+k,q=(ORDRE.indexOf(id)<pos?'fait ':'')+(id===ici?'ici ':'')+(id>4&&id<11?'double':'');if(b.className!==q.trim())b.className=q.trim();if(id===ici)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');if(TAGS[k])b.lastChild.classList.toggle('vu',t>=TAGS[k][3]())}
  const mot={investir:'investir|invest',couper:'couper|split',recolter:'récolter|harvest'};for(const b of document.querySelectorAll('.bloc'))b.classList.toggle('ici',b.liste.includes(ici)||(ici==='m'&&b.k==='recolter')||(ici==='plan'&&!!mot[b.k]&&t>at('plan',0,mot[b.k],-.25)))}
 /* prepares the pictures of the enzymes of this step and of the next one */

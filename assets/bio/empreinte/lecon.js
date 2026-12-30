@@ -65,7 +65,7 @@ const LECON = {
       question: { q: ['À quoi sert surtout un programme de surveillance?', 'What is a monitoring program mainly for?'],
         choix: [['À nourrir les animaux en hiver', 'Feeding animals in winter'], ['À remplacer les aires protégées', 'Replacing protected areas'], ['À voir un déclin assez tôt pour agir', 'Seeing a decline early enough to act']], bon: 2,
         oui: ['Oui! Et à vérifier ensuite si les mesures fonctionnent.', 'Yes! And then checking whether the measures work.'], non: ['Pas tout à fait. Que sait-on quand on compte la même population chaque année?', 'Not quite. What do you learn by counting the same population every year?'] } },
-    { id: 7, titre: ['Trois leviers', 'Three levers'], tag: ['le nombre, la consommation, la technologie', 'numbers, consumption, technology'], phrases: [
+    { id: 7, titre: ['Trois leviers', 'Three levers'], tag: ['nombre, usage, technique', 'number, use, technology'], phrases: [
       ['Notre effet dépend de trois choses : le {nombre}nombre de personnes, ce que chacun {consomme}consomme, et la {techno}technologie.', 'Our effect depends on three things: the {nombre}number of people, what each one {consomme}consumes, and {techno}technology.'],
       ['La technologie agit dans les deux {sens}sens. Un {chalutier}chalutier peut vider la mer. Une {eolienne}éolienne remplace du charbon.', 'Technology works both {sens}ways. A {chalutier}trawler can empty the sea. A wind {eolienne}turbine replaces coal.'],
       ['En Ontario, environ la {moitie}moitié de l’empreinte vient de ce que tu {manges}manges, de ta maison, de tes déplacements et de tes achats.', 'In Ontario, about {moitie}half of the footprint comes from what you {manges}eat, your home, your travel and your purchases.'],

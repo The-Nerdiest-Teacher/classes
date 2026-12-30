@@ -8,7 +8,7 @@ const LECON = {
   blocs: [
     [['Des solides peu solubles', 'Slightly soluble solids'], '#ffe6b8', [1, 2, 3, 4]],
     [['Le sang, un tampon', 'Blood, a buffer'], '#ffd3cf', [5, 6]],
-    [['Un gaz dissous', 'A dissolved gas'], '#cfe0ff', [7]]
+    [['Un gaz', 'A gas'], '#cfe0ff', [7]]
   ],
   scenes: [
     { id: 0, titre: ['L’équilibre en médecine', 'Equilibrium in medicine'], phrases: [
@@ -38,7 +38,7 @@ const LECON = {
     ],
       ligne: [['Ca²⁺ + C₂O₄²⁻ ⇌ CaC₂O₄(s)', 'Ca²⁺ + C₂O₄²⁻ ⇌ CaC₂O₄(s)'], ['Q > K~ps~ : le calcul grossit. Q < K~ps~ : il ne se forme pas.', 'Q > K~sp~: the stone grows. Q < K~sp~: it does not form.']],
       question: { q: ['Le volume d’urine double. Que devient Q = [Ca²⁺][C₂O₄²⁻]?', 'The volume of urine doubles. What happens to Q = [Ca²⁺][C₂O₄²⁻]?'], choix: [['il ne change pas', 'it does not change'], ['il est divisé par 2', 'it is divided by 2'], ['il est divisé par 4', 'it is divided by 4']], bon: 2, oui: ['Oui! Chaque concentration est divisée par 2.', 'Yes! Each concentration is divided by 2.'], non: [['Pas tout à fait. Les deux concentrations baissent.', 'Not quite. Both concentrations drop.'], ['Pas tout à fait. Il y a deux concentrations à diviser.', 'Not quite. There are two concentrations to divide.'], 0] } },
-    { id: 4, titre: ['Le sulfate de baryum', 'Barium sulfate'], tag: ['toxique, mais presque pas dissous', 'toxic, but hardly dissolved'], phrases: [
+    { id: 4, titre: ['Le sulfate de baryum', 'Barium sulfate'], tag: ['presque pas dissous', 'hardly dissolved'], phrases: [
       ['Les ions {baryum}baryum sont toxiques.', '{baryum}Barium ions are toxic.'],
       ['Pourtant, on en fait {boire}boire avant une {radio}radiographie, sous forme de sulfate.', 'Yet patients {boire}drink some before an {radio}X-ray, as barium sulfate.'],
       ['Ce sulfate est si peu soluble que presque {aucun}aucun ion ne passe dans l’eau.', 'This sulfate is so insoluble that almost {aucun}no ions go into the water.']
