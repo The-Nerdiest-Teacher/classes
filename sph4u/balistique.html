@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le pendule balistique | SPH4U</title>
+<meta name="description" content="Une bille trop rapide pour un chronomètre, un bloc suspendu et une règle : avec deux lois, l’une après l’autre, on retrouve sa vitesse.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Le pendule balistique | SPH4U">
+<meta property="og:description" content="Une bille trop rapide pour un chronomètre, un bloc suspendu et une règle : avec deux lois, l’une après l’autre, on retrouve sa vitesse.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyC.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/phy/balistique/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/phy/outils/physique.js" defer></script>
+<script src="../assets/phy/outils/energie.js" defer></script>
+<script src="../assets/phy/outils/dynamique.js" defer></script>
+<script src="../assets/ph3/outils/b2.js" defer></script>
+<script src="../assets/ph3/outils/c5.js" defer></script>
+<script src="../assets/phy/balistique/film.js" defer></script>
+<script src="../assets/phy/balistique/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph4u" data-lesson="balistique" data-media="../phy/balistique/" data-world="phyC">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Dynamique</a>
+<a href="index.html#C">Énergie</a>
+<a href="index.html#E">Lumière</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, laser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph4u/balistique.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Énergie et quantité de mouvement</l-fr><l-en>Energy and momentum</l-en></a></p>
+<h1><l-fr>Le pendule balistique</l-fr><l-en>The ballistic pendulum</l-en></h1>
+<p class="intro"><l-fr>Une bille trop rapide pour un chronomètre, un bloc suspendu et une règle : avec deux lois, l’une après l’autre, on retrouve sa vitesse.</l-fr><l-en>A ball too fast for a stopwatch, a hanging block and a ruler: with two laws, one after the other, we find its speed.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Le pendule balistique" data-en="Animated lesson: The ballistic pendulum">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Le pendule balistique</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Le pendule balistique"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#formules"><l-fr>Les formules</l-fr><l-en>The formulas</l-en></a></li><li><a href="#methode"><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></a></li><li><a href="#erreurs"><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Décrire un pendule balistique et ce qu’il mesure.</l-fr><l-en>Describe a ballistic pendulum and what it measures.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Dire quelle loi convient à chaque étape, et pourquoi.</l-fr><l-en>Say which law fits each stage, and why.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Appliquer la conservation de la quantité de mouvement au choc.</l-fr><l-en>Apply conservation of momentum to the collision.</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Appliquer la conservation de l’énergie à la remontée.</l-fr><l-en>Apply conservation of energy to the swing.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Trouver la vitesse d’une bille à partir d’une hauteur.</l-fr><l-en>Find the speed of a ball from a height.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Calculer l’énergie perdue pendant le choc.</l-fr><l-en>Calculate the energy lost during the collision.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>Trouver la hauteur à partir d’un angle ou d’une corde.</l-fr><l-en>Find the height from an angle or a chord.</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li><li><span><l-fr>Estimer la vitesse d’une voiture à partir de ses traces.</l-fr><l-en>Estimate the speed of a car from its marks.</l-en></span><button type="button" data-voir="8"><l-fr>Étape 8</l-fr><l-en>Step 8</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffe6b8">1</button></td><td><l-fr>L’appareil</l-fr><l-en>The device</l-en></td><td><l-fr>m = 0,0650 kg, M = 0,250 kg et h = 0,080 m. On cherche v, la vitesse de la bille.</l-fr><l-en>m = 0.0650 kg, M = 0.250 kg and h = 0.080 m. We are looking for v, the speed of the ball.</l-en></td><td><l-fr>On suppose que la tige est légère. La hauteur h est celle du centre de masse.</l-fr><l-en>The rod is assumed to be light. The height h is that of the centre of mass.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffe6b8">2</button></td><td><l-fr>Deux étapes</l-fr><l-en>Two stages</l-en></td><td><l-fr>Le choc dure environ 7 ms : le bloc n’avance que de 4 mm. La remontée dure 0,28 s.</l-fr><l-en>The collision lasts about 7 ms: the block moves only 4 mm. The swing lasts 0.28 s.</l-en></td><td><l-fr>Pendant la remontée, la tension et le poids sont des forces extérieures : le système n’est plus isolé.</l-fr><l-en>During the swing, the tension and the weight are outside forces: the system is no longer isolated.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Le choc</l-fr><l-en>The collision</l-en></td><td><l-fr>(m + M) ÷ m = 0,315 ÷ 0,0650 = 4,85, donc v = 4,85 × V</l-fr><l-en>(m + M) ÷ m = 0.315 ÷ 0.0650 = 4.85, so v = 4.85 × V</l-en></td><td><l-fr>C’est un choc parfaitement inélastique : les deux objets repartent ensemble.</l-fr><l-en>It is a perfectly inelastic collision: the two objects leave together.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>La remontée</l-fr><l-en>The swing</l-en></td><td><l-fr>½(m + M)V<sup>2</sup> = (m + M)gh, donc V = √(2 × 9,8 × 0,080) = 1,25 m/s</l-fr><l-en>½(m + M)V<sup>2</sup> = (m + M)gh, so V = √(2 × 9.8 × 0.080) = 1.25 m/s</l-en></td><td><l-fr>Ce V est la vitesse juste après le choc, et non celle de la bille.</l-fr><l-en>This V is the speed just after the collision, not that of the ball.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#cfe0ff">5</button></td><td><l-fr>À rebours</l-fr><l-en>Working backward</l-en></td><td><l-fr>v = (m + M) ÷ m × √(2gh) = 4,846 × 1,252 = 6,07 m/s</l-fr><l-en>v = (m + M) ÷ m × √(2gh) = 4.846 × 1.252 = 6.07 m/s</l-en></td><td><l-fr>Garde tous les chiffres dans ta calculatrice, et arrondis seulement à la fin.</l-fr><l-en>Keep all the digits in your calculator, and round only at the end.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffd9d5">6</button></td><td><l-fr>Le piège</l-fr><l-en>The trap</l-en></td><td><l-fr>E<sub>c</sub> avant : ½ × 0,0650 × 6,07<sup>2</sup> = 1,20 J. Après : ½ × 0,315 × 1,252<sup>2</sup> = 0,247 J.</l-fr><l-en>E<sub>k</sub> before: ½ × 0.0650 × 6.07<sup>2</sup> = 1.20 J. After: ½ × 0.315 × 1.252<sup>2</sup> = 0.247 J.</l-en></td><td><l-fr>La part qui reste vaut m ÷ (m + M) = 0,0650 ÷ 0,315 = 21 %.</l-fr><l-en>The share that is left is m ÷ (m + M) = 0.0650 ÷ 0.315 = 21%.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#d3f0df">7</button></td><td><l-fr>Trouver la hauteur</l-fr><l-en>Finding the height</l-en></td><td><l-fr>h = L(1 − cos θ) = 0,300 × (1 − cos 42,8°) = 0,300 × 0,266 = 0,080 m</l-fr><l-en>h = L(1 − cos θ) = 0.300 × (1 − cos 42.8°) = 0.300 × 0.266 = 0.080 m</l-en></td><td><l-fr>Avec la corde c : h = c<sup>2</sup> ÷ 2L = 0,219<sup>2</sup> ÷ 0,600 = 0,080 m</l-fr><l-en>With the chord c: h = c<sup>2</sup> ÷ 2L = 0.219<sup>2</sup> ÷ 0.600 = 0.080 m</l-en></td></tr><tr><td><button type="button" data-voir="8" style="--c:#d3f0df">8</button></td><td><l-fr>Des traces à la vitesse</l-fr><l-en>From marks to speed</l-en></td><td><l-fr>½V<sup>2</sup> = μgd, donc V = √(2 × 0,70 × 9,8 × 12) = 12,8 m/s</l-fr><l-en>½V<sup>2</sup> = μgd, so V = √(2 × 0.70 × 9.8 × 12) = 12.8 m/s</l-en></td><td><l-fr>v = 2 400 ÷ 1 400 × 12,8 = 22 m/s, soit 79 km/h. μ = 0,70 est une valeur courante pour des roues bloquées sur l’asphalte.</l-fr><l-en>v = 2,400 ÷ 1,400 × 12.8 = 22 m/s, or 79 km/h. μ = 0.70 is a common value for locked wheels on asphalt.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="formules">
+  <h2><l-fr>Les formules</l-fr><l-en>The formulas</l-en></h2>
+  <div class="fr"><table><tr><th>Étape</th><th>Équation</th></tr><tr><td>Le choc</td><td>mv = (m + M)V</td></tr><tr><td>La remontée</td><td>½(m + M)V<sup>2</sup> = (m + M)gh, donc V = √(2gh)</td></tr><tr><td>La vitesse de la bille</td><td>v = (m + M) ÷ m × √(2gh)</td></tr><tr><td>La hauteur, avec l’angle</td><td>h = L(1 − cos θ)</td></tr><tr><td>La hauteur, avec la corde de l’arc</td><td>h = c<sup>2</sup> ÷ 2L</td></tr><tr><td>La part d’énergie cinétique qui reste après le choc</td><td>m ÷ (m + M)</td></tr><tr><td>Une glissade sur le plat, après un choc</td><td>V = √(2μgd)</td></tr></table><p>m est la masse de la bille et M, celle du bloc. v est la vitesse avant le choc et V, la vitesse juste après. L va de l’axe au centre de masse.</p></div>
+  <div class="en"><table><tr><th>Stage</th><th>Equation</th></tr><tr><td>The collision</td><td>mv = (m + M)V</td></tr><tr><td>The swing</td><td>½(m + M)V<sup>2</sup> = (m + M)gh, so V = √(2gh)</td></tr><tr><td>The speed of the ball</td><td>v = (m + M) ÷ m × √(2gh)</td></tr><tr><td>The height, from the angle</td><td>h = L(1 − cos θ)</td></tr><tr><td>The height, from the chord of the arc</td><td>h = c<sup>2</sup> ÷ 2L</td></tr><tr><td>The share of kinetic energy left after the collision</td><td>m ÷ (m + M)</td></tr><tr><td>A slide on level ground, after a collision</td><td>V = √(2μgd)</td></tr></table><p>m is the mass of the ball and M is that of the block. v is the speed before the collision and V is the speed just after it. L goes from the pivot to the centre of mass.</p></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></h2>
+  <div class="fr"><p>Une boule de pâte à modeler de 40,0 g frappe un bloc de bois de 460 g, suspendu à des fils de 1,20 m, et y reste collée. Les fils s’écartent de 15,0°. Trouve la vitesse de la boule, puis l’énergie perdue pendant le choc.</p><ol><li><b>Trouve la hauteur.</b> h = L(1 − cos θ) = 1,20 × (1 − cos 15,0°) = 0,0409 m.</li><li><b>Utilise l’énergie pour la remontée.</b> V = √(2gh) = √(2 × 9,8 × 0,0409) = 0,895 m/s.</li><li><b>Utilise la quantité de mouvement pour le choc.</b> v = (m + M)V ÷ m = 0,500 × 0,895 ÷ 0,0400 = <b>11,2 m/s</b>.</li><li><b>Compare les énergies cinétiques.</b> Avant : ½ × 0,0400 × 11,2<sup>2</sup> = 2,50 J. Après : ½ × 0,500 × 0,895<sup>2</sup> = 0,20 J.</li><li><b>Calcule la perte.</b> 2,50 − 0,20 = <b>2,30 J</b>, soit 92 % de l’énergie.</li><li><b>Vérifie.</b> La part perdue doit être M ÷ (m + M) = 460 ÷ 500 = 92 %. C’est juste.</li></ol></div>
+  <div class="en"><p>A 40.0 g ball of modelling clay hits a 460 g block of wood that hangs from 1.20 m strings, and sticks to it. The strings swing out by 15.0°. Find the speed of the ball, then the energy lost during the collision.</p><ol><li><b>Find the height.</b> h = L(1 − cos θ) = 1.20 × (1 − cos 15.0°) = 0.0409 m.</li><li><b>Use energy for the swing.</b> V = √(2gh) = √(2 × 9.8 × 0.0409) = 0.895 m/s.</li><li><b>Use momentum for the collision.</b> v = (m + M)V ÷ m = 0.500 × 0.895 ÷ 0.0400 = <b>11.2 m/s</b>.</li><li><b>Compare the kinetic energies.</b> Before: ½ × 0.0400 × 11.2<sup>2</sup> = 2.50 J. After: ½ × 0.500 × 0.895<sup>2</sup> = 0.20 J.</li><li><b>Calculate the loss.</b> 2.50 − 0.20 = <b>2.30 J</b>, or 92% of the energy.</li><li><b>Check.</b> The share lost must be M ÷ (m + M) = 460 ÷ 500 = 92%. It is right.</li></ol></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Utiliser l’énergie du début à la fin.</b> Pendant le choc, une grande partie devient de la chaleur.</li><li><b>Utiliser la quantité de mouvement du début à la fin.</b> En haut, elle est nulle : la tige et le poids l’ont changée.</li><li><b>Oublier la bille après le choc.</b> La masse qui monte est m + M.</li><li><b>Confondre v et V.</b> v est la vitesse de la bille, V celle de l’ensemble juste après.</li><li><b>Mesurer h à partir de la table.</b> La hauteur part du point le plus bas du pendule.</li></ul></div>
+  <div class="en"><ul><li><b>Using energy from start to finish.</b> During the collision, a large part of it becomes heat.</li><li><b>Using momentum from start to finish.</b> At the top, it is zero: the rod and the weight have changed it.</li><li><b>Forgetting the ball after the collision.</b> The mass that rises is m + M.</li><li><b>Mixing up v and V.</b> v is the speed of the ball, V is that of the two just after.</li><li><b>Measuring h from the table.</b> The height starts at the lowest point of the pendulum.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Trois crans, trois vitesses</l-fr><l-en>1. Three settings, three speeds</l-en></a></li><li><a href="#ex2"><l-fr>2. Trois dossiers d’accident</l-fr><l-en>2. Three crash files</l-en></a></li><li><a href="#ex3"><l-fr>3. Un pendule pour chaque balle</l-fr><l-en>3. A pendulum for every ball</l-en></a></li><li><a href="#ex4"><l-fr>4. Quelle loi pour cette étape?</l-fr><l-en>4. Which law for this stage?</l-en></a></li><li><a href="#ex5"><l-fr>5. À toi de calculer</l-fr><l-en>5. Your turn to calculate</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Trois crans, trois vitesses</l-fr><l-en>1. Three settings, three speeds</l-en></h2>
+  <p><l-fr>Choisis un cran et une masse, puis tire. Lis l’angle sur le rapporteur, et trouve la vitesse de la bille.</l-fr><l-en>Choose a setting and a mass, then fire. Read the angle on the protractor, and find the speed of the ball.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Trois dossiers d’accident</l-fr><l-en>2. Three crash files</l-en></h2>
+  <p><l-fr>Mesure les traces, calcule la vitesse avant le choc, puis rejoue l’accident. Les deux véhicules doivent s’arrêter au bout des traces.</l-fr><l-en>Measure the marks, calculate the speed before the crash, then replay it. The two vehicles must stop at the end of the marks.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Un pendule pour chaque balle</l-fr><l-en>3. A pendulum for every ball</l-en></h2>
+  <p><l-fr>Un bloc trop léger passe par-dessus son axe. Un bloc trop lourd bouge à peine. Trouve un pendule qui donne la vitesse à 3 % près.</l-fr><l-en>A block that is too light goes over its pivot. A block that is too heavy hardly moves. Find a pendulum that gives the speed to within 3%.</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Quelle loi pour cette étape?</l-fr><l-en>4. Which law for this stage?</l-en></h2>
+  <p><l-fr>Cherche d’abord s’il y a un choc, puis s’il y a du frottement.</l-fr><l-en>First look for a collision, then look for friction.</l-en></p>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. À toi de calculer</l-fr><l-en>5. Your turn to calculate</l-en></h2>
+  <p><l-fr>Prends g = 9,8 m/s<sup>2</sup>. Demande-toi d’abord dans quelle étape tu es.</l-fr><l-en>Use g = 9.8 m/s<sup>2</sup>. First ask yourself which stage you are in.</l-en></p>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <p><l-fr>Décide, puis lis l’explication.</l-fr><l-en>Decide, then read the explanation.</l-en></p>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#robins"><l-fr>Robins et son ruban</l-fr><l-en>Robins and the ribbon</l-en></a></li><li><a href="#boulet"><l-fr>Un boulet dans un bloc d’orme</l-fr><l-en>A cannonball in a block of elm</l-en></a></li><li><a href="#chronographe"><l-fr>Et aujourd’hui?</l-fr><l-en>What about today?</l-en></a></li><li><a href="#memoire"><l-fr>La mémoire de la voiture</l-fr><l-en>The memory of the car</l-en></a></li></ul>
+
+<section class="notes" id="robins">
+  <h2><l-fr>Robins et son ruban</l-fr><l-en>Robins and the ribbon</l-en></h2>
+  <div class="fr"><p>Benjamin Robins décrit son pendule en 1742 : une plaque de fer au bout d’un bras, couverte d’une planche qui retient les balles. Le tout pèse 56 livres, soit 25,5 kg.</p><p>Un ruban est attaché en bas et passe entre deux mâchoires. Quand le pendule recule, il tire le ruban, qui ne revient pas. Dans un essai, 17 pouces et quart de ruban, soit 44 cm, suffisent pour trouver la vitesse d’une balle de 38 g : 1 641 pieds par seconde, ou 500 m/s.</p><p>La balle frappait plus bas que le centre de masse, et le calcul en tenait mal compte. En 1743, une correction est lue devant la Royal Society, à Londres : 1 668 pieds par seconde, ou 508 m/s.</p></div>
+  <div class="en"><p>Benjamin Robins describes the pendulum in 1742: an iron plate at the end of an arm, covered with a board that holds the balls. The whole thing weighs 56 pounds, or 25.5 kg.</p><p>A ribbon is attached at the bottom and passes between two jaws. When the pendulum swings back, it pulls the ribbon, which does not return. In one trial, 17 and a quarter inches of ribbon, or 44 cm, are enough to find the speed of a 38 g ball: 1,641 feet per second, or 500 m/s.</p><p>The ball was hitting lower than the centre of mass, and the calculation did not account for it properly. In 1743, a correction is read before the Royal Society, in London: 1,668 feet per second, or 508 m/s.</p></div>
+</section>
+<section class="notes" id="boulet">
+  <h2><l-fr>Un boulet dans un bloc d’orme</l-fr><l-en>A cannonball in a block of elm</l-en></h2>
+  <div class="fr"><p>En 1775, à Woolwich, en Angleterre, Charles Hutton construit un pendule bien plus gros : un bloc d’orme de 149 kg. Des boulets de fer d’environ 0,49 kg le frappent à 279 m/s.</p><p>Fais le calcul de la leçon. Le bloc part à 0,49 × 279 ÷ 149,5 = 0,91 m/s, et il monte d’environ 4 cm.</p><p>Il reste 0,49 ÷ 149,5 = 0,3 % de l’énergie du boulet. Tout le reste chauffe et déchire le bois. Avec l’énergie seule, l’erreur serait énorme : on trouverait 16 m/s au lieu de 279.</p></div>
+  <div class="en"><p>In 1775, in Woolwich, England, Charles Hutton builds a much larger pendulum: a 149 kg block of elm. Iron cannonballs of about 0.49 kg hit it at 279 m/s.</p><p>Do the calculation of the lesson. The block starts at 0.49 × 279 ÷ 149.5 = 0.91 m/s, and it rises about 4 cm.</p><p>What is left is 0.49 ÷ 149.5 = 0.3% of the energy of the cannonball. All the rest heats and tears the wood. With energy alone, the error would be huge: we would find 16 m/s instead of 279.</p></div>
+</section>
+<section class="notes" id="chronographe">
+  <h2><l-fr>Et aujourd’hui?</l-fr><l-en>What about today?</l-en></h2>
+  <div class="fr"><p>Au début du 19<sup>e</sup> siècle, l’officier français Grobert fait traverser à la balle deux disques de papier, montés sur le même axe qui tourne. Entre les deux, l’axe a le temps de tourner un peu. Le décalage des trous donne la durée.</p><p>Aujourd’hui, on utilise un chronographe : deux capteurs de lumière à une distance connue. Si 30 cm sont franchis en 0,60 ms, la vitesse est 0,30 ÷ 0,00060 = 500 m/s.</p><p>Le pendule balistique, lui, est resté dans les laboratoires des écoles. Il ne mesure pas un temps, mais une quantité de mouvement.</p></div>
+  <div class="en"><p>At the start of the 19th century, the French officer Grobert has the ball pass through two paper disks mounted on the same turning axle. Between the two, the axle has time to turn a little. The shift between the holes gives the time.</p><p>Today, we use a chronograph: two light sensors a known distance apart. If 30 cm are crossed in 0.60 ms, the speed is 0.30 ÷ 0.00060 = 500 m/s.</p><p>As for the ballistic pendulum, it has stayed in school laboratories. It does not measure a time, but a momentum.</p></div>
+</section>
+<section class="notes" id="memoire">
+  <h2><l-fr>La mémoire de la voiture</l-fr><l-en>The memory of the car</l-en></h2>
+  <div class="fr"><p>Les traces ne disent pas tout. Beaucoup de voitures gardent aussi en mémoire leur vitesse, la position de l’accélérateur et le freinage pendant les cinq secondes avant un choc.</p><p>En 2024, la Cour d’appel de l’Ontario a accepté cette preuve dans une cause venue de Brampton. Les juges ont aussi regardé si la police avait le droit de prendre l’appareil sans mandat.</p><p>Le calcul avec les traces garde toute son utilité : il permet de vérifier la machine, et il fonctionne aussi pour un vélo ou une vieille voiture.</p></div>
+  <div class="en"><p>Marks do not tell everything. Many cars also keep a record of their speed, the position of the accelerator and the braking during the five seconds before a crash.</p><p>In 2024, the Court of Appeal for Ontario accepted this evidence in a case from Brampton. The judges also looked at whether the police had the right to take the recorder without a warrant.</p><p>The calculation from the marks is still useful: it can check the machine, and it also works for a bicycle or an old car.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://en.wikipedia.org/wiki/Ballistic_pendulum">Wikipédia : le pendule balistique (en anglais)</a></li><li><a href="https://www.arc.id.au/RobinsOnBallistics.html">Les calculs de Robins, refaits et corrigés (en anglais)</a></li><li><a href="https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-106313/">Charles Hutton, Philosophical Transactions, 1778 (en anglais)</a></li><li><a href="https://en.wikipedia.org/wiki/Gun_chronograph">Wikipédia : le chronographe balistique (en anglais)</a></li><li><a href="https://plaintiffmagazine.com/recent-issues/item/auto-accident-reconstruction-the-basics-you-must-know">Plaintiff Magazine : reconstituer un accident (en anglais)</a></li><li><a href="https://www.lawtimesnews.com/practice-areas/personal-injury/ontario-court-of-appeal-admits-event-data-recorder-evidence-in-car-accident-case/388250">Law Times : la mémoire d’une voiture comme preuve (en anglais)</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : ['C1.4', 'C2.1', 'C2.2', 'C2.3', 'C3.1']</l-fr><l-en>SPH4U curriculum (codes of the French document): ['C1.4', 'C2.1', 'C2.2', 'C2.3', 'C3.1']</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="protection.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les équipements de protection</l-fr><l-en>Safety equipment</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph4u/balistique.html" data-title="The ballistic pendulum | SPH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Dynamics</a>
+<a data-to="index.html#C">Energy</a>
+<a data-to="index.html#E">Light</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, laser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph4u/balistique.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
