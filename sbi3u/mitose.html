@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une cellule en fait deux | SBI3U</title>
+<meta name="description" content="Tes 46 chromosomes doivent arriver au complet dans chaque nouvelle cellule. Voici comment une cellule s’y prend.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/bi3/mitose/lecon.js" defer></script>
+<script src="../assets/bi3/outils/commun.js" defer></script>
+<script src="../assets/bi3/outils/heredite.js" defer></script>
+<script src="../assets/bi3/mitose/film.js" defer></script>
+<script src="../assets/bi3/mitose/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sbi3u" data-lesson="mitose" data-media="../bi3/mitose/" data-world="bi3D">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Biodiversité</a>
+<a href="index.html#D">Génétique</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mitose, évolution, bactérie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sbi3u/mitose.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Continuité génétique</l-fr><l-en>Genetic processes</l-en></a></p>
+<h1><l-fr>Une cellule en fait deux</l-fr><l-en>One cell makes two</l-en></h1>
+<p class="intro"><l-fr>Tes 46 chromosomes doivent arriver au complet dans chaque nouvelle cellule. Voici comment une cellule s’y prend.</l-fr><l-en>Your 46 chromosomes must all reach each new cell. Here is how a cell does it.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Une cellule en fait deux" data-en="Animated lesson: One cell makes two">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Une cellule en fait deux</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Une cellule en fait deux"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#tableau"><l-fr>Les phases en un tableau</l-fr><l-en>The phases in a table</l-en></a></li><li><a href="#compterchrom"><l-fr>Chromosome ou chromatide?</l-fr><l-en>Chromosome or chromatid?</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer pourquoi l’ADN est copié avant la division</l-fr><l-en>explain why DNA is copied before division</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>reconnaître la prophase et la métaphase</l-fr><l-en>recognize prophase and metaphase</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>décrire l’anaphase et la télophase, et compter les chromosomes</l-fr><l-en>describe anaphase and telophase, and count the chromosomes</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>donner trois rôles de la mitose dans ton corps</l-fr><l-en>give three uses of mitosis in your body</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>calculer la durée d’une phase à partir de cellules comptées</l-fr><l-en>calculate how long a phase lasts from counted cells</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfc6f5">1</button></td><td><l-fr>Copier d’abord</l-fr><l-en>Copy first</l-en></td><td><l-fr>Pendant l’interphase, la cellule copie son ADN.</l-fr><l-en>During interphase, the cell copies its DNA.</l-en></td><td><l-fr>Chaque chromosome est alors fait de deux chromatides sœurs, identiques.</l-fr><l-en>Each chromosome is then made of two identical sister chromatids.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#f7c2dc">2</button></td><td><l-fr>S’aligner au milieu</l-fr><l-en>Line up in the middle</l-en></td><td><l-fr>Prophase : les chromosomes se resserrent et l’enveloppe du noyau se défait.</l-fr><l-en>Prophase: the chromosomes tighten and the envelope of the nucleus breaks up.</l-en></td><td><l-fr>Métaphase : les chromosomes sont alignés au milieu, tenus des deux côtés.</l-fr><l-en>Metaphase: the chromosomes are lined up in the middle, held from both sides.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#f7c2dc">3</button></td><td><l-fr>Séparer, puis refermer</l-fr><l-en>Separate, then close</l-en></td><td><l-fr>Anaphase : les chromatides sœurs se séparent et partent de chaque côté.</l-fr><l-en>Anaphase: the sister chromatids separate and move to each side.</l-en></td><td><l-fr>Télophase : deux noyaux se reforment. La cellule se coupe en deux cellules pareilles.</l-fr><l-en>Telophase: two nuclei form again. The cell splits into two identical cells.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#c5e8d2">4</button></td><td><l-fr>Grandir, remplacer, réparer</l-fr><l-en>Grow, replace, repair</l-en></td><td><l-fr>La mitose sert à grandir, à remplacer les cellules usées et à réparer.</l-fr><l-en>Mitosis is used to grow, to replace worn cells and to repair.</l-en></td><td><l-fr>Une division sans contrôle peut donner une tumeur.</l-fr><l-en>Division without control can give a tumour.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#c5e8d2">5</button></td><td><l-fr>Une photo donne le temps</l-fr><l-en>A picture gives the time</l-en></td><td><l-fr>La part des cellules dans une phase donne la part du temps que dure cette phase.</l-fr><l-en>The share of the cells in a phase gives the share of the time this phase lasts.</l-en></td><td><l-fr>Dans cette racine : 92 % des cellules en interphase, donc 92 % du cycle.</l-fr><l-en>In this root: 92% of the cells in interphase, so 92% of the cycle.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="tableau">
+  <h2><l-fr>Les phases en un tableau</l-fr><l-en>The phases in a table</l-en></h2>
+  <div class="fr"><div class="defile"><table class="compare"><thead><tr><th scope="col">Phase</th><th scope="col">Ce que l’on voit</th><th scope="col">Chromosomes dans la cellule (humain)</th></tr></thead><tbody>
+<tr><th scope="row">Interphase</th><td>un noyau rond, des fils déroulés ; l’ADN se copie</td><td>46, puis 46 en double (92 chromatides)</td></tr>
+<tr><th scope="row">Prophase</th><td>des chromosomes courts et épais ; l’enveloppe du noyau se défait</td><td>46 en double</td></tr>
+<tr><th scope="row">Métaphase</th><td>les chromosomes sur une ligne, au milieu</td><td>46 en double</td></tr>
+<tr><th scope="row">Anaphase</th><td>deux groupes qui s’éloignent, en forme de V</td><td>92 simples : 46 de chaque côté</td></tr>
+<tr><th scope="row">Télophase</th><td>deux noyaux qui se reforment ; la cellule se pince</td><td>46 simples dans chaque noyau</td></tr></tbody></table></div><p>La coupure de la cellule elle-même s’appelle la <b>cytocinèse</b>. Dans une plante, la cellule ne se pince pas : une nouvelle paroi se construit au milieu.</p></div>
+  <div class="en"><div class="defile"><table class="compare"><thead><tr><th scope="col">Phase</th><th scope="col">What you see</th><th scope="col">Chromosomes in the cell (human)</th></tr></thead><tbody>
+<tr><th scope="row">Interphase</th><td>a round nucleus, unwound threads; the DNA is copied</td><td>46, then 46 doubled (92 chromatids)</td></tr>
+<tr><th scope="row">Prophase</th><td>short, thick chromosomes; the envelope of the nucleus breaks up</td><td>46 doubled</td></tr>
+<tr><th scope="row">Metaphase</th><td>the chromosomes in a line, in the middle</td><td>46 doubled</td></tr>
+<tr><th scope="row">Anaphase</th><td>two V-shaped groups moving apart</td><td>92 single: 46 on each side</td></tr>
+<tr><th scope="row">Telophase</th><td>two nuclei forming again; the cell pinches</td><td>46 single in each nucleus</td></tr></tbody></table></div><p>The splitting of the cell itself is called <b>cytokinesis</b>. In a plant, the cell does not pinch: a new wall is built in the middle.</p></div>
+</section>
+<section class="notes" id="compterchrom">
+  <h2><l-fr>Chromosome ou chromatide?</l-fr><l-en>Chromosome or chromatid?</l-en></h2>
+  <div class="fr"><p>Compte les centromères : le nombre de centromères est le nombre de chromosomes.</p><ul><li>Un fil simple avec son centromère : <b>1 chromosome</b>, 1 molécule d’ADN.</li><li>Deux fils attachés au même centromère (forme de X) : <b>1 chromosome</b>, fait de 2 chromatides, donc 2 molécules d’ADN.</li><li>À l’anaphase, les deux chromatides se séparent. Chacune a son centromère : cela fait <b>2 chromosomes</b>.</li></ul><p>C’est pour cela que le nombre double pendant un court moment, à l’anaphase, avant que la cellule se coupe en deux.</p></div>
+  <div class="en"><p>Count the centromeres: the number of centromeres is the number of chromosomes.</p><ul><li>A single thread with its centromere: <b>1 chromosome</b>, 1 molecule of DNA.</li><li>Two threads attached at the same centromere (X shape): <b>1 chromosome</b>, made of 2 chromatids, so 2 molecules of DNA.</li><li>In anaphase, the two chromatids separate. Each one has its own centromere: that makes <b>2 chromosomes</b>.</li></ul><p>This is why the number doubles for a short moment, in anaphase, before the cell splits in two.</p></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Reconnais la phase</l-fr><l-en>1. Recognize the phase</l-en></a></li><li><a href="#ex2"><l-fr>2. Combien de temps dure chaque phase?</l-fr><l-en>2. How long does each phase last?</l-en></a></li><li><a href="#ex3"><l-fr>3. Dans l’ordre</l-fr><l-en>3. In order</l-en></a></li><li><a href="#ex4"><l-fr>4. Une cellule en métaphase</l-fr><l-en>4. A cell in metaphase</l-en></a></li><li><a href="#ex5"><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></a></li><li><a href="#ex6"><l-fr>6. Cellules et divisions</l-fr><l-en>6. Cells and divisions</l-en></a></li><li><a href="#ex7"><l-fr>7. Explique</l-fr><l-en>7. Explain</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Reconnais la phase</l-fr><l-en>1. Recognize the phase</l-en></h2>
+  <p><l-fr>Voici douze cellules d’une racine d’oignon. Une cellule est encadrée. Choisis sa phase. Tu peux toucher une autre cellule pour commencer par elle.</l-fr><l-en>Here are twelve cells from an onion root. One cell is framed. Choose its phase. You can touch another cell to start with that one.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Combien de temps dure chaque phase?</l-fr><l-en>2. How long does each phase last?</l-en></h2>
+  <p><l-fr>Fais compter 100 cellules par l’ordinateur, plusieurs fois, puis 1 000, puis 10 000. Regarde comment les durées calculées changent. Les proportions viennent d’un vrai comptage.</l-fr><l-en>Let the computer count 100 cells, several times, then 1,000, then 10,000. Watch how the calculated times change. The proportions come from a real count.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Dans l’ordre</l-fr><l-en>3. In order</l-en></h2>
+  <div class="ordre" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Une cellule en métaphase</l-fr><l-en>4. A cell in metaphase</l-en></h2>
+  <div class="nommer" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Cellules et divisions</l-fr><l-en>6. Cells and divisions</l-en></h2>
+  <div class="calcul" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Explique</l-fr><l-en>7. Explain</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#vitesses"><l-fr>330 milliards de cellules par jour</l-fr><l-en>330 billion cells a day</l-en></a></li><li><a href="#controle_"><l-fr>Des points de contrôle</l-fr><l-en>Checkpoints</l-en></a></li></ul>
+
+<section class="notes" id="vitesses">
+  <h2><l-fr>330 milliards de cellules par jour</l-fr><l-en>330 billion cells a day</l-en></h2>
+  <div class="fr"><p>Chaque jour, ton corps remplace environ 330 milliards de cellules, soit à peu près 1 % du total. Ce sont surtout des globules rouges et des cellules de l’intestin.</p><ul><li>Une cellule qui tapisse l’intestin vit moins d’une semaine.</li><li>Un globule rouge circule environ 120 jours. Il n’a pas de noyau : il ne se divise pas. Ce sont des cellules de la moelle des os qui en fabriquent.</li><li>La plupart des neurones ne sont jamais remplacés. C’est une raison pour laquelle une blessure à la tête peut laisser des traces : porte un casque.</li></ul></div>
+  <div class="en"><p>Every day, your body replaces about 330 billion cells, or roughly 1% of the total. They are mostly red blood cells and cells of the intestine.</p><ul><li>A cell that lines the intestine lives less than a week.</li><li>A red blood cell travels for about 120 days. It has no nucleus: it does not divide. Cells in the bone marrow make new ones.</li><li>Most neurons are never replaced. This is one reason why a head injury can have lasting effects: wear a helmet.</li></ul></div>
+</section>
+<section class="notes" id="controle_">
+  <h2><l-fr>Des points de contrôle</l-fr><l-en>Checkpoints</l-en></h2>
+  <div class="fr"><p>Avant de copier son ADN, puis avant de se diviser, la cellule vérifie que tout est prêt. Elle vérifie aussi, à la métaphase, que chaque chromosome est tenu des deux côtés. S’il y a un problème, elle attend ou elle meurt.</p><p>Dans un cancer, plusieurs gènes qui commandent ces contrôles sont changés. La cellule se divise alors même quand l’ADN est abîmé. La fumée du tabac et les rayons ultraviolets du soleil causent certains de ces changements : c’est une bonne raison de ne pas fumer et de protéger sa peau.</p></div>
+  <div class="en"><p>Before copying its DNA, and again before dividing, the cell checks that everything is ready. In metaphase, it also checks that each chromosome is held from both sides. If there is a problem, it waits or it dies.</p><p>In a cancer, several genes that run these checks are changed. The cell then divides even when its DNA is damaged. Tobacco smoke and ultraviolet light from the sun cause some of these changes: a good reason not to smoke and to protect your skin.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://open.lib.umn.edu/humanbiology2e/chapter/6-1-the-cell-cycle/"><l-fr>Human Biology, 2nd ed., University of Minnesota, The Cell Cycle (phases, fuseau, points de contrôle; en anglais)</l-fr><l-en>Human Biology, 2nd ed., University of Minnesota, The Cell Cycle (phases, spindle, checkpoints)</l-en></a></li><li><a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112260"><l-fr>BioNumbers, durée des phases du cycle d’une cellule humaine, d’après Cooper et Hausman (en anglais)</l-fr><l-en>BioNumbers, length of the phases of the cycle of a human cell, from Cooper and Hausman</l-en></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5101310"><l-fr>Özkul et coll., Cytotechnology, 2016 (10 000 cellules de racines d’oignon comptées; tableau 1, 24 h, sans produit; en anglais)</l-fr><l-en>Özkul et al., Cytotechnology, 2016 (10,000 onion root cells counted; table 1, 24 h, no chemical)</l-en></a></li><li><a href="https://biology.arizona.edu/cell_bio/activities/cell_cycle/assignment.html"><l-fr>The Biology Project, University of Arizona, Online Onion Root Tips (calcul de la durée des phases; en anglais)</l-fr><l-en>The Biology Project, University of Arizona, Online Onion Root Tips (calculating the length of the phases)</l-en></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4882309"><l-fr>Rittié, Journal of Cell Communication and Signaling, 2016 (renouvellement de la peau, fermeture d’une plaie; en anglais)</l-fr><l-en>Rittié, Journal of Cell Communication and Signaling, 2016 (renewal of the skin, closing of a wound)</l-en></a></li><li><a href="https://www.scientificamerican.com/article/our-bodies-replace-billions-of-cells-every-day/"><l-fr>Scientific American, Our Bodies Replace Billions of Cells Every Day (en anglais)</l-fr><l-en>Scientific American, Our Bodies Replace Billions of Cells Every Day</l-en></a></li><li><a href="https://cancer.ca/fr/cancer-information/what-is-cancer/what-causes-cancer"><l-fr>Société canadienne du cancer, facteurs de risque (tabagisme, soleil)</l-fr><l-en>Canadian Cancer Society, risk factors (smoking, sun)</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI3U : D1.1, D2.1</l-fr><l-en>SBI3U curriculum (codes of the French document): D1.1, D2.1</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="chromosomes.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>ADN, gènes et chromosomes</l-fr><l-en>DNA, genes and chromosomes</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biologie, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sbi3u/mitose.html" data-title="One cell makes two | SBI3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Diversity</a>
+<a data-to="index.html#D">Genetics</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mitosis, evolution, bacteria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sbi3u/mitose.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biology, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

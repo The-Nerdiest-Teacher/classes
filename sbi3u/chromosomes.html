@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADN, gènes et chromosomes | SBI3U</title>
+<meta name="description" content="Ta cire d’oreilles est humide ou sèche. La réponse est écrite dans le noyau de tes cellules, sur le chromosome 16.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/bi3/chromosomes/lecon.js" defer></script>
+<script src="../assets/bi3/outils/commun.js" defer></script>
+<script src="../assets/bi3/outils/heredite.js" defer></script>
+<script src="../assets/bi3/chromosomes/film.js" defer></script>
+<script src="../assets/bi3/chromosomes/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sbi3u" data-lesson="chromosomes" data-media="../bi3/chromosomes/" data-world="bi3D">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Biodiversité</a>
+<a href="index.html#D">Génétique</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mitose, évolution, bactérie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sbi3u/chromosomes.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Continuité génétique</l-fr><l-en>Genetic processes</l-en></a></p>
+<h1><l-fr>ADN, gènes et chromosomes</l-fr><l-en>DNA, genes and chromosomes</l-en></h1>
+<p class="intro"><l-fr>Ta cire d’oreilles est humide ou sèche. La réponse est écrite dans le noyau de tes cellules, sur le chromosome 16.</l-fr><l-en>Your earwax is wet or dry. The answer is written in the nucleus of your cells, on chromosome 16.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : ADN, gènes et chromosomes" data-en="Animated lesson: DNA, genes and chromosomes">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">ADN, gènes et chromosomes</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="ADN, gènes et chromosomes"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#poupees"><l-fr>Du plus grand au plus petit</l-fr><l-en>From largest to smallest</l-en></a></li><li><a href="#genophen"><l-fr>Génotype et phénotype</l-fr><l-en>Genotype and phenotype</l-en></a></li><li><a href="#formex"><l-fr>Quand un chromosome a-t-il la forme d’un X?</l-fr><l-en>When does a chromosome look like an X?</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>comparer la longueur de l’ADN d’une cellule et la taille du noyau</l-fr><l-en>compare the length of the DNA of a cell with the size of the nucleus</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>décrire comment un fil d’ADN devient un chromosome</l-fr><l-en>describe how a thread of DNA becomes a chromosome</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>expliquer ce que sont un gène et un locus</l-fr><l-en>explain what a gene and a locus are</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>lire un caryotype humain et y reconnaître une paire</l-fr><l-en>read a human karyotype and recognize a pair</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>distinguer gène et allèle, génotype et phénotype</l-fr><l-en>tell apart gene and allele, genotype and phenotype</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfc6f5">1</button></td><td><l-fr>Des fils très longs</l-fr><l-en>Very long threads</l-en></td><td><l-fr>Le noyau contient 46 fils d’ADN : environ 2 m en tout.</l-fr><l-en>The nucleus contains 46 threads of DNA: about 2 m in all.</l-en></td><td><l-fr>Le noyau, lui, mesure environ 0,01 mm.</l-fr><l-en>The nucleus itself is about 0.01 mm wide.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfc6f5">2</button></td><td><l-fr>Un fil enroulé</l-fr><l-en>A wound thread</l-en></td><td><l-fr>Un chromosome est un long fil d’ADN enroulé autour de protéines.</l-fr><l-en>A chromosome is a long thread of DNA wound around proteins.</l-en></td><td><l-fr>En forme de X, il est fait de deux copies identiques, tenues au centromère.</l-fr><l-en>When X-shaped, it is made of two identical copies, held at the centromere.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffd9a0">3</button></td><td><l-fr>Un gène, un endroit</l-fr><l-en>One gene, one place</l-en></td><td><l-fr>Un gène est un morceau d’ADN qui contient une instruction.</l-fr><l-en>A gene is a piece of DNA that holds one instruction.</l-en></td><td><l-fr>Sa place sur le chromosome s’appelle son locus.</l-fr><l-en>Its place on the chromosome is called its locus.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#f7c2dc">4</button></td><td><l-fr>Vingt-trois paires</l-fr><l-en>Twenty-three pairs</l-en></td><td><l-fr>46 chromosomes : 23 paires. Dans chacune, un vient de la mère et un du père.</l-fr><l-en>46 chromosomes: 23 pairs. In each one, one comes from the mother and one from the father.</l-en></td><td><l-fr>Deux chromosomes homologues portent les mêmes gènes, aux mêmes places.</l-fr><l-en>Two homologous chromosomes carry the same genes, at the same places.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#f7c2dc">5</button></td><td><l-fr>Deux versions d’un gène</l-fr><l-en>Two versions of a gene</l-en></td><td><l-fr>Deux allèles sont deux versions du même gène.</l-fr><l-en>Two alleles are two versions of the same gene.</l-en></td><td><l-fr>Le génotype est ce qui est écrit. Le phénotype est ce que l’on observe.</l-fr><l-en>The genotype is what is written. The phenotype is what can be observed.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="poupees">
+  <h2><l-fr>Du plus grand au plus petit</l-fr><l-en>From largest to smallest</l-en></h2>
+  <div class="fr"><div class="defile"><table class="compare"><thead><tr><td></td><th scope="col">C’est quoi?</th><th scope="col">Combien chez toi?</th></tr></thead><tbody>
+<tr><th scope="row">Noyau</th><td>la boule qui contient l’ADN d’une cellule</td><td>un par cellule, sauf exceptions (un globule rouge n’en a pas)</td></tr>
+<tr><th scope="row">Chromosome</th><td>un très long fil d’ADN enroulé autour de protéines</td><td>46 par noyau, soit 23 paires</td></tr>
+<tr><th scope="row">Gène</th><td>un morceau du fil qui contient une instruction</td><td>environ 20 000 qui donnent des protéines</td></tr>
+<tr><th scope="row">Allèle</th><td>une version d’un gène</td><td>deux par gène : un sur chaque chromosome de la paire</td></tr>
+<tr><th scope="row">Paire de bases</th><td>un barreau de l’échelle : A avec T, ou C avec G</td><td>environ 6 milliards par noyau</td></tr></tbody></table></div><p>Tout l’ADN d’un ensemble de 23 chromosomes s’appelle le <b>génome</b>.</p></div>
+  <div class="en"><div class="defile"><table class="compare"><thead><tr><td></td><th scope="col">What is it?</th><th scope="col">How many in you?</th></tr></thead><tbody>
+<tr><th scope="row">Nucleus</th><td>the ball that holds the DNA of a cell</td><td>one per cell, with exceptions (a red blood cell has none)</td></tr>
+<tr><th scope="row">Chromosome</th><td>a very long thread of DNA wound around proteins</td><td>46 per nucleus, or 23 pairs</td></tr>
+<tr><th scope="row">Gene</th><td>a piece of the thread that holds one instruction</td><td>about 20,000 that give proteins</td></tr>
+<tr><th scope="row">Allele</th><td>one version of a gene</td><td>two per gene: one on each chromosome of the pair</td></tr>
+<tr><th scope="row">Base pair</th><td>one rung of the ladder: A with T, or C with G</td><td>about 6 billion per nucleus</td></tr></tbody></table></div><p>All the DNA of one set of 23 chromosomes is called the <b>genome</b>.</p></div>
+</section>
+<section class="notes" id="genophen">
+  <h2><l-fr>Génotype et phénotype</l-fr><l-en>Genotype and phenotype</l-en></h2>
+  <div class="fr"><div class="defile"><table class="compare"><thead><tr><th scope="col">Génotype (ce qui est écrit)</th><th scope="col">Les deux allèles</th><th scope="col">Phénotype (ce que l’on observe)</th></tr></thead><tbody>
+<tr><th scope="row">HH</th><td>pareils : la personne est <b>homozygote</b></td><td>cire humide</td></tr>
+<tr><th scope="row">Hh</th><td>différents : la personne est <b>hétérozygote</b></td><td>cire humide</td></tr>
+<tr><th scope="row">hh</th><td>pareils : la personne est <b>homozygote</b></td><td>cire sèche</td></tr></tbody></table></div><p>Le phénotype ne dépend pas toujours des gènes seuls. La couleur de la peau change avec le soleil, et la taille dépend aussi de l’alimentation pendant l’enfance. Pour la cire d’oreilles, un seul gène suffit presque à tout décider.</p></div>
+  <div class="en"><div class="defile"><table class="compare"><thead><tr><th scope="col">Genotype (what is written)</th><th scope="col">The two alleles</th><th scope="col">Phenotype (what can be observed)</th></tr></thead><tbody>
+<tr><th scope="row">WW</th><td>alike: the person is <b>homozygous</b></td><td>wet earwax</td></tr>
+<tr><th scope="row">Ww</th><td>different: the person is <b>heterozygous</b></td><td>wet earwax</td></tr>
+<tr><th scope="row">ww</th><td>alike: the person is <b>homozygous</b></td><td>dry earwax</td></tr></tbody></table></div><p>The phenotype does not always depend on genes alone. Skin colour changes with sunlight, and height also depends on food during childhood. For earwax, a single gene decides almost everything.</p></div>
+</section>
+<section class="notes" id="formex">
+  <h2><l-fr>Quand un chromosome a-t-il la forme d’un X?</l-fr><l-en>When does a chromosome look like an X?</l-en></h2>
+  <div class="fr"><p>La plupart du temps, tes chromosomes sont déroulés dans le noyau et ne ressemblent pas à des X. On n’y voit qu’un nuage de fils, la <b>chromatine</b>.</p><p>Avant de se diviser, la cellule copie chacun de ses 46 fils. Les deux copies, appelées <b>chromatides sœurs</b>, restent attachées au centromère, puis elles se resserrent. C’est à ce moment-là que l’on prend les photos des caryotypes, et c’est pourquoi on dessine souvent des X.</p><p>Un chromosome en X compte pour <b>un</b> chromosome. On compte les centromères, pas les bras.</p></div>
+  <div class="en"><p>Most of the time, your chromosomes are unwound inside the nucleus and do not look like X shapes at all. You would only see a cloud of threads, called <b>chromatin</b>.</p><p>Before it divides, the cell copies each of its 46 threads. The two copies, called <b>sister chromatids</b>, stay attached at the centromere and then tighten up. This is when photos for karyotypes are taken, and this is why chromosomes are often drawn as an X.</p><p>An X-shaped chromosome counts as <b>one</b> chromosome. You count the centromeres, not the arms.</p></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Termine le caryotype</l-fr><l-en>1. Finish the karyotype</l-en></a></li><li><a href="#ex2"><l-fr>2. Une paire de chromosomes</l-fr><l-en>2. A pair of chromosomes</l-en></a></li><li><a href="#ex3"><l-fr>3. Du plus grand au plus petit</l-fr><l-en>3. From largest to smallest</l-en></a></li><li><a href="#ex4"><l-fr>4. Chaque mot et son sens</l-fr><l-en>4. Each word and its meaning</l-en></a></li><li><a href="#ex5"><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></a></li><li><a href="#ex6"><l-fr>6. Des chromosomes en chiffres</l-fr><l-en>6. Chromosomes in numbers</l-en></a></li><li><a href="#ex7"><l-fr>7. Complète le texte</l-fr><l-en>7. Fill in the text</l-en></a></li><li><a href="#ex8"><l-fr>8. Explique</l-fr><l-en>8. Explain</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Termine le caryotype</l-fr><l-en>1. Finish the karyotype</l-en></h2>
+  <p><l-fr>Un ordinateur a déjà classé presque tous les chromosomes d’une cellule. Il en reste neuf. Compare la longueur, la place du centromère et les bandes, puis glisse chacun à côté de son homologue.</l-fr><l-en>A computer has already sorted almost all the chromosomes of a cell. Nine are left. Compare the length, the place of the centromere and the bands, then drag each one next to its homologue.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Une paire de chromosomes</l-fr><l-en>2. A pair of chromosomes</l-en></h2>
+  <div class="nommer" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Du plus grand au plus petit</l-fr><l-en>3. From largest to smallest</l-en></h2>
+  <div class="ordre" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Chaque mot et son sens</l-fr><l-en>4. Each word and its meaning</l-en></h2>
+  <div class="associer" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Des chromosomes en chiffres</l-fr><l-en>6. Chromosomes in numbers</l-en></h2>
+  <div class="calcul" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Complète le texte</l-fr><l-en>7. Fill in the text</l-en></h2>
+  <div class="trous" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Explique</l-fr><l-en>8. Explain</l-en></h2>
+  <div class="ecrit" data-exercice="7"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#nombre"><l-fr>Plus de chromosomes, plus compliqué?</l-fr><l-en>More chromosomes, more complicated?</l-en></a></li><li><a href="#quarantesix"><l-fr>Trente ans d’erreur : 48 ou 46?</l-fr><l-en>Thirty years of error: 48 or 46?</l-en></a></li><li><a href="#bandes"><l-fr>À quoi servent les bandes?</l-fr><l-en>What are the bands for?</l-en></a></li></ul>
+
+<section class="notes" id="nombre">
+  <h2><l-fr>Plus de chromosomes, plus compliqué?</l-fr><l-en>More chromosomes, more complicated?</l-en></h2>
+  <div class="fr"><p>Non. Le chien en a 78, le chimpanzé et la pomme de terre en ont 48 tous les deux, l’humain 46 et le pois 14. Une petite fougère des tropiques, <i>Ophioglossum reticulatum</i>, détient le record avec environ 1 440.</p><p>Le nombre de chromosomes dépend de l’histoire d’une espèce. Avec le temps, deux chromosomes peuvent se souder, un chromosome peut se casser, et tout l’ensemble peut même être doublé. Ce qui compte pour l’organisme, ce sont les gènes, pas le nombre de fils sur lesquels ils sont répartis.</p></div>
+  <div class="en"><p>No. Dogs have 78, chimpanzees and potatoes both have 48, humans 46 and peas 14. A small tropical fern, <i>Ophioglossum reticulatum</i>, holds the record with about 1,440.</p><p>The number of chromosomes depends on the history of a species. Over time, two chromosomes can join, one chromosome can break, and the whole set can even be doubled. What matters for the organism is the genes, not the number of threads they are spread over.</p></div>
+</section>
+<section class="notes" id="quarantesix">
+  <h2><l-fr>Trente ans d’erreur : 48 ou 46?</l-fr><l-en>Thirty years of error: 48 or 46?</l-en></h2>
+  <div class="fr"><p>Dans les années 1920, le biologiste Theophilus Painter compte les chromosomes humains sur des coupes très minces, où tout se chevauche. Il annonce 48. Pendant plus de trente ans, les livres répètent ce nombre, et des gens qui en voient 46 pensent s’être trompés.</p><p>À la fin de décembre 1955, en Suède, Joe Hin Tjio examine en pleine nuit des cellules gonflées d’eau, où les chromosomes sont bien séparés. Il en compte 46, puis recommence sur plus de 250 cellules. L’article paraît en janvier 1956 avec Albert Levan. Une meilleure méthode, et la patience de recompter, ont corrigé tous les manuels.</p></div>
+  <div class="en"><p>In the 1920s, the biologist Theophilus Painter counted human chromosomes on very thin slices, where everything overlaps. He announced 48. For more than thirty years, books repeated this number, and people who saw 46 thought they had made a mistake.</p><p>At the end of December 1955, in Sweden, Joe Hin Tjio was looking in the middle of the night at cells swollen with water, where the chromosomes are well separated. He counted 46, then did it again on more than 250 cells. The paper came out in January 1956 with Albert Levan. A better method, and the patience to count again, corrected every textbook.</p></div>
+</section>
+<section class="notes" id="bandes">
+  <h2><l-fr>À quoi servent les bandes?</l-fr><l-en>What are the bands for?</l-en></h2>
+  <div class="fr"><p>Beaucoup de chromosomes ont presque la même longueur. Pour les reconnaître, on les trempe dans un colorant, le Giemsa. Des bandes foncées et pâles apparaissent, toujours aux mêmes endroits : chaque chromosome a son motif, un peu comme un code-barres.</p><p>Les bandes servent aussi d’adresse. Le gène ABCC11 est en <b>16q12.1</b> : chromosome 16, grand bras (q), bande 12.1. Le petit bras se note p, pour « petit ».</p></div>
+  <div class="en"><p>Many chromosomes have almost the same length. To recognize them, they are soaked in a dye called Giemsa. Dark and light bands appear, always at the same places: each chromosome has its own pattern, a little like a bar code.</p><p>The bands also work as an address. The ABCC11 gene is at <b>16q12.1</b>: chromosome 16, long arm (q), band 12.1. The short arm is written p, from the French word “petit”.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://medlineplus.gov/genetics/understanding/basics/howmanychromosomes"><l-fr>MedlinePlus Genetics, How many chromosomes do people have? (46 chromosomes, 23 paires; en anglais)</l-fr><l-en>MedlinePlus Genetics, How many chromosomes do people have?</l-en></a></li><li><a href="https://medlineplus.gov/genetics/understanding/basics/gene/"><l-fr>MedlinePlus Genetics, What is a gene? (nombre de gènes, allèles; en anglais)</l-fr><l-en>MedlinePlus Genetics, What is a gene? (number of genes, alleles)</l-en></a></li><li><a href="https://www.nature.com/scitable/topicpage/dna-packaging-nucleosomes-and-chromatin-310"><l-fr>Scitable by Nature Education, DNA Packaging (2 m d’ADN par cellule, taille du noyau; en anglais)</l-fr><l-en>Scitable by Nature Education, DNA Packaging (2 m of DNA per cell, size of the nucleus)</l-en></a></li><li><a href="https://www.genome.gov/about-genomics/fact-sheets/chromosomes-fact-sheet"><l-fr>NHGRI, Chromosomes Fact Sheet (centromère, nombre de chromosomes du chien; en anglais)</l-fr><l-en>NHGRI, Chromosomes Fact Sheet (centromere, number of chromosomes of the dog)</l-en></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/4991899"><l-fr>Sender, Fuchs et Milo, 2016 (30 000 milliards de cellules; en anglais)</l-fr><l-en>Sender, Fuchs and Milo, 2016 (30 trillion cells)</l-en></a></li><li><a href="https://frontiersin.org/articles/10.3389/fgene.2012.00306/full"><l-fr>Frontiers in Genetics, 2012 (gène ABCC11 et cire d’oreilles; en anglais)</l-fr><l-en>Frontiers in Genetics, 2012 (ABCC11 gene and earwax)</l-en></a></li><li><a href="https://www.thetech.org/ask-a-geneticist/ask257"><l-fr>The Tech Interactive, Ask a Geneticist (chromosomes du chimpanzé et de la pomme de terre; en anglais)</l-fr><l-en>The Tech Interactive, Ask a Geneticist (chromosomes of chimpanzees and potatoes)</l-en></a></li><li><a href="https://www.guinnessworldrecords.com/world-records/most-chromosomes"><l-fr>Guinness World Records, Most chromosomes (la fougère aux 1 440 chromosomes; en anglais)</l-fr><l-en>Guinness World Records, Most chromosomes (the fern with 1,440 chromosomes)</l-en></a></li><li><a href="https://sciencehistory.org/stories/magazine/joe-hin-tjio-counts-chromosomes"><l-fr>Science History Institute, Joe Hin Tjio Counts Chromosomes (en anglais)</l-fr><l-en>Science History Institute, Joe Hin Tjio Counts Chromosomes</l-en></a></li><li><a href="https://mun.ca/biology/scarr/Giemsa_bands.html"><l-fr>Memorial University of Newfoundland, Giemsa bands (en anglais)</l-fr><l-en>Memorial University of Newfoundland, Giemsa bands</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI3U : D1.2, D2.4</l-fr><l-en>SBI3U curriculum (codes of the French document): D1.2, D2.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="next" href="mitose.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Une cellule en fait deux</l-fr><l-en>One cell makes two</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biologie, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sbi3u/chromosomes.html" data-title="DNA, genes and chromosomes | SBI3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Diversity</a>
+<a data-to="index.html#D">Genetics</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mitosis, evolution, bacteria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sbi3u/chromosomes.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biology, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
