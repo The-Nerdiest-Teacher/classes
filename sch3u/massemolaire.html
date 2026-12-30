@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La masse molaire | SCH3U</title>
+<meta name="description" content="Un ballon d’hélium monte, un ballon de dioxyde de carbone tombe. La masse d’une mole de chaque gaz explique pourquoi, et elle se calcule avec le tableau périodique.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ch3/massemolaire/lecon.js" defer></script>
+<script src="../assets/chi/outils/molecules.js" defer></script>
+<script src="../assets/chi/outils/chimie.js" defer></script>
+<script src="../assets/ch3/outils/commun.js" defer></script>
+<script src="../assets/ch3/outils/nombres.js" defer></script>
+<script src="../assets/ch3/outils/mesures.js" defer></script>
+<script src="../assets/ch3/outils/quantites.js" defer></script>
+<script src="../assets/chi/outils/structure.js" defer></script>
+<script src="../assets/ch3/outils/decor.js" defer></script>
+<script src="../assets/ch3/outils/gaz.js" defer></script>
+<script src="../assets/ch3/massemolaire/film.js" defer></script>
+<script src="../assets/ch3/massemolaire/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sch3u" data-lesson="massemolaire" data-media="../ch3/massemolaire/" data-world="ch3D">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Matière et liaisons</a>
+<a href="index.html#C">Réactions</a>
+<a href="index.html#D">Quantités</a>
+<a href="index.html#E">Solutions</a>
+<a href="index.html#F">Gaz et atmosphère</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mole, gaz, acide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sch3u/massemolaire.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Quantités et réactions chimiques</l-fr><l-en>Quantities in chemical reactions</l-en></a></p>
+<h1><l-fr>La masse molaire</l-fr><l-en>Molar mass</l-en></h1>
+<p class="intro"><l-fr>Un ballon d’hélium monte, un ballon de dioxyde de carbone tombe. La masse d’une mole de chaque gaz explique pourquoi, et elle se calcule avec le tableau périodique.</l-fr><l-en>A helium balloon rises, a carbon dioxide balloon falls. The mass of one mole of each gas explains why, and the periodic table lets us calculate it.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : La masse molaire" data-en="Animated lesson: Molar mass">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">La masse molaire</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="La masse molaire"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#methode"><l-fr>La méthode, pas à pas</l-fr><l-en>The method, step by step</l-en></a></li><li><a href="#meme"><l-fr>Pourquoi le même nombre?</l-fr><l-en>Why the same number?</l-en></a></li><li><a href="#precision"><l-fr>Combien de décimales garder?</l-fr><l-en>How many decimal places?</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common traps</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer le lien entre la masse d’un atome (u) et la masse molaire (g/mol)</l-fr><l-en>explain the link between the mass of an atom (u) and molar mass (g/mol)</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>lire la masse molaire d’un élément dans le tableau périodique</l-fr><l-en>read the molar mass of an element in the periodic table</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>calculer la masse molaire d’un composé</l-fr><l-en>calculate the molar mass of a compound</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>compter les atomes d’une formule qui a des parenthèses</l-fr><l-en>count the atoms in a formula with parentheses</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>calculer la masse molaire d’un hydrate</l-fr><l-en>calculate the molar mass of a hydrate</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>comparer des moles de substances différentes</l-fr><l-en>compare moles of different substances</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>prédire si un gaz est plus léger ou plus lourd que l’air</l-fr><l-en>predict whether a gas is lighter or heavier than air</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Des unités aux grammes</l-fr><l-en>From units to grams</l-en></td><td><l-fr>Un atome : 12,01 u. Une mole d’atomes : 12,01 g.</l-fr><l-en>One atom: 12.01 u. One mole of atoms: 12.01 g.</l-en></td><td><l-fr>Masse molaire : la masse d’une mole, en g/mol.</l-fr><l-en>Molar mass: the mass of one mole, in g/mol.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Lire le tableau périodique</l-fr><l-en>Reading the periodic table</l-en></td><td><l-fr>La masse molaire d’un élément est sa masse atomique, en g/mol.</l-fr><l-en>The molar mass of an element is its atomic mass, in g/mol.</l-en></td><td><l-fr>H<sub>2</sub>, N<sub>2</sub>, O<sub>2</sub>, F<sub>2</sub>, Cl<sub>2</sub>, Br<sub>2</sub> et I<sub>2</sub> : deux atomes par molécule.</l-fr><l-en>H<sub>2</sub>, N<sub>2</sub>, O<sub>2</sub>, F<sub>2</sub>, Cl<sub>2</sub>, Br<sub>2</sub> and I<sub>2</sub>: two atoms per molecule.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffe3a1">3</button></td><td><l-fr>Additionner les atomes</l-fr><l-en>Adding up the atoms</l-en></td><td><l-fr>Nombre d’atomes × masse atomique, pour chaque élément, puis la somme.</l-fr><l-en>Number of atoms × atomic mass, for each element, then the sum.</l-en></td><td><l-fr>H<sub>2</sub>O : 2 × 1,01 + 16,00 = 18,02 g/mol.</l-fr><l-en>H<sub>2</sub>O: 2 × 1.01 + 16.00 = 18.02 g/mol.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe3a1">4</button></td><td><l-fr>Les parenthèses</l-fr><l-en>Parentheses</l-en></td><td><l-fr>L’indice après une parenthèse multiplie chaque atome du groupe.</l-fr><l-en>The subscript after a parenthesis multiplies every atom in the group.</l-en></td><td><l-fr>(SO<sub>4</sub>)<sub>3</sub> : 3 S et 3 × 4 = 12 O.</l-fr><l-en>(SO<sub>4</sub>)<sub>3</sub>: 3 S and 3 × 4 = 12 O.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe3a1">5</button></td><td><l-fr>Les hydrates</l-fr><l-en>Hydrates</l-en></td><td><l-fr>Le point d’un hydrate se lit « avec » : on additionne l’eau.</l-fr><l-en>The dot in a hydrate reads “with”: we add the water.</l-en></td><td><l-fr>Une mole de CuSO<sub>4</sub>·5H<sub>2</sub>O contient 90,10 g d’eau.</l-fr><l-en>One mole of CuSO<sub>4</sub>·5H<sub>2</sub>O holds 90.10 g of water.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Des moles légères, des moles lourdes</l-fr><l-en>Light moles, heavy moles</l-en></td><td><l-fr>Autant de molécules, mais des masses très différentes.</l-fr><l-en>The same number of molecules, but very different masses.</l-en></td><td><l-fr>Plus la molécule est grosse, plus sa mole est lourde.</l-fr><l-en>The bigger the molecule, the heavier its mole.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Retour aux ballons</l-fr><l-en>Back to the balloons</l-en></td><td><l-fr>Moins de 29 g/mol : plus léger que l’air. Plus de 29 g/mol : plus lourd.</l-fr><l-en>Below 29 g/mol: lighter than air. Above 29 g/mol: heavier.</l-en></td><td><l-fr>Deux ballons pareils contiennent autant de particules : seule leur masse change.</l-fr><l-en>Two identical balloons hold the same number of particles: only their mass differs.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>La méthode, pas à pas</l-fr><l-en>The method, step by step</l-en></h2>
+  <div class="fr"><ol><li>Écris la formule et compte les atomes de chaque élément.</li><li>Multiplie chaque nombre par la masse lue dans le tableau.</li><li>Additionne, puis écris l’unité : g/mol.</li></ol><p><b>Exemple : (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>, un engrais.</b> Il y a 2 N, 8 H, 1 S et 4 O.</p><p class="eq">2 × 14,01 + 8 × 1,01 + 32,07 + 4 × 16,00</p><p class="eq">= 28,02 + 8,08 + 32,07 + 64,00</p><p class="eq">= 132,17 g/mol</p></div>
+  <div class="en"><ol><li>Write the formula and count the atoms of each element.</li><li>Multiply each number by the mass read in the table.</li><li>Add, then write the unit: g/mol.</li></ol><p><b>Example: (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>, a fertilizer.</b> There are 2 N, 8 H, 1 S and 4 O.</p><p class="eq">2 × 14.01 + 8 × 1.01 + 32.07 + 4 × 16.00</p><p class="eq">= 28.02 + 8.08 + 32.07 + 64.00</p><p class="eq">= 132.17 g/mol</p></div>
+</section>
+<section class="notes" id="meme">
+  <h2><l-fr>Pourquoi le même nombre?</l-fr><l-en>Why the same number?</l-en></h2>
+  <div class="fr"><p>Une unité de masse atomique, 1 u, vaut 1,66 × 10<sup>−24</sup> g. Multiplions-la par la constante d’Avogadro :</p><p class="eq">1,66 × 10<sup>−24</sup> g × 6,02 × 10<sup>23</sup> = 1,00 g</p><p>Une mole de particules de 1 u a donc une masse de 1 g. Une mole de particules de 12,01 u a une masse de 12,01 g, et ainsi de suite.</p><p>La mole relie deux mondes : celui des atomes, en u, et celui de la balance, en grammes.</p></div>
+  <div class="en"><p>One atomic mass unit, 1 u, is worth 1.66 × 10<sup>−24</sup> g. Multiply it by Avogadro’s constant:</p><p class="eq">1.66 × 10<sup>−24</sup> g × 6.02 × 10<sup>23</sup> = 1.00 g</p><p>So one mole of particles of 1 u has a mass of 1 g. One mole of particles of 12.01 u has a mass of 12.01 g, and so on.</p><p>The mole connects two worlds: that of atoms, in u, and that of the balance, in grams.</p></div>
+</section>
+<section class="notes" id="precision">
+  <h2><l-fr>Combien de décimales garder?</l-fr><l-en>How many decimal places?</l-en></h2>
+  <div class="fr"><p>Dans ce cours, on lit les masses du tableau avec deux décimales : H, 1,01; C, 12,01; O, 16,00. En additionnant, on garde donc deux décimales : 18,02 g/mol pour l’eau.</p><p>D’autres tableaux donnent plus de décimales. Ta réponse peut alors différer un peu à la fin : ce n’est pas une erreur.</p></div>
+  <div class="en"><p>In this course, we read the masses in the table with two decimal places: H, 1.01; C, 12.01; O, 16.00. When we add, we therefore keep two decimal places: 18.02 g/mol for water.</p><p>Other tables give more decimal places. Your answer may then differ slightly at the end: that is not a mistake.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common traps</l-en></h2>
+  <div class="fr"><ul><li><b>Prendre le numéro atomique.</b> Pour le fer, 26 compte les protons. La masse est 55,85.</li><li><b>Oublier le groupe.</b> Dans Ca(NO<sub>3</sub>)<sub>2</sub>, il y a 2 N et 6 O, pas 1 N et 3 O.</li><li><b>Oublier les molécules à deux atomes.</b> Le dichlore est Cl<sub>2</sub> : 70,90 g/mol.</li><li><b>Multiplier au point d’un hydrate.</b> Le point veut dire « avec ».</li><li><b>Confondre g et g/mol.</b> 18,02 g est une masse. 18,02 g/mol dit : 18,02 g pour chaque mole.</li></ul></div>
+  <div class="en"><ul><li><b>Using the atomic number.</b> For iron, 26 counts the protons. The mass is 55.85.</li><li><b>Forgetting the group.</b> In Ca(NO<sub>3</sub>)<sub>2</sub>, there are 2 N and 6 O, not 1 N and 3 O.</li><li><b>Forgetting two-atom molecules.</b> Chlorine gas is Cl<sub>2</sub>: 70.90 g/mol.</li><li><b>Multiplying at the dot of a hydrate.</b> The dot means “with”.</li><li><b>Mixing up g and g/mol.</b> 18.02 g is a mass. 18.02 g/mol says: 18.02 g for each mole.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Compte les atomes</l-fr><l-en>1. Count the atoms</l-en></a></li><li><a href="#ex2"><l-fr>2. Monte ou tombe?</l-fr><l-en>2. Rise or fall?</l-en></a></li><li><a href="#ex3"><l-fr>3. Autant de masses molaires que tu veux</l-fr><l-en>3. As many molar masses as you like</l-en></a></li><li><a href="#ex4"><l-fr>4. De la plus légère à la plus lourde</l-fr><l-en>4. From lightest to heaviest</l-en></a></li><li><a href="#ex5"><l-fr>5. Quelle unité?</l-fr><l-en>5. Which unit?</l-en></a></li><li><a href="#ex6"><l-fr>6. À la main</l-fr><l-en>6. By hand</l-en></a></li><li><a href="#ex7"><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></a></li><li><a href="#ex8"><l-fr>8. Les mots de la leçon</l-fr><l-en>8. The words of the lesson</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Compte les atomes</l-fr><l-en>1. Count the atoms</l-en></h2>
+  <p><l-fr>Règle le nombre d’atomes de chaque élément pour qu’il corresponde à la formule. Quand tout est juste, la masse molaire apparaît.</l-fr><l-en>Set the number of atoms of each element to match the formula. When everything is right, the molar mass appears.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Monte ou tombe?</l-fr><l-en>2. Rise or fall?</l-en></h2>
+  <p><l-fr>Choisis un gaz, trouve sa masse molaire, puis prédis ce que fera le ballon dans l’air (29 g/mol).</l-fr><l-en>Choose a gas, find its molar mass, then predict what the balloon will do in air (29 g/mol).</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Autant de masses molaires que tu veux</l-fr><l-en>3. As many molar masses as you like</l-en></h2>
+  <p><l-fr>Calcule la masse molaire, avec deux décimales. Si tu fais une erreur courante, le message te dira laquelle.</l-fr><l-en>Calculate the molar mass, with two decimal places. If you make a common mistake, the message will tell you which one.</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. De la plus légère à la plus lourde</l-fr><l-en>4. From lightest to heaviest</l-en></h2>
+  <p><l-fr>Place ces moles en ordre, de la plus petite masse à la plus grande.</l-fr><l-en>Put these moles in order, from the smallest mass to the largest.</l-en></p>
+  <div class="ordre" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Quelle unité?</l-fr><l-en>5. Which unit?</l-en></h2>
+  <p><l-fr>Choisis l’unité qui convient à chaque grandeur.</l-fr><l-en>Choose the unit that fits each quantity.</l-en></p>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. À la main</l-fr><l-en>6. By hand</l-en></h2>
+  <p><l-fr>H : 1,01; C : 12,01; N : 14,01; O : 16,00; Na : 22,99; Mg : 24,31; S : 32,07; Cl : 35,45; Ca : 40,08</l-fr><l-en>H: 1.01; C: 12.01; N: 14.01; O: 16.00; Na: 22.99; Mg: 24.31; S: 32.07; Cl: 35.45; Ca: 40.08</l-en></p>
+  <div class="calcul" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Les mots de la leçon</l-fr><l-en>8. The words of the lesson</l-en></h2>
+  <div class="cartes" data-exercice="7"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#detecteur"><l-fr>Où placer un détecteur de gaz?</l-fr><l-en>Where should a gas detector go?</l-en></a></li><li><a href="#proteine"><l-fr>Peser une seule sorte de molécule</l-fr><l-en>Weighing one kind of molecule</l-en></a></li><li><a href="#humide"><l-fr>L’air humide est plus léger</l-fr><l-en>Humid air is lighter</l-en></a></li></ul>
+
+<section class="notes" id="detecteur">
+  <h2><l-fr>Où placer un détecteur de gaz?</l-fr><l-en>Where should a gas detector go?</l-en></h2>
+  <div class="fr"><p>Compare la masse molaire du gaz à celle de l’air, 29 g/mol.</p><table><tr><th>Gaz</th><th>Où?</th></tr><tr><td>méthane, 16 g/mol</td><td>près du plafond</td></tr><tr><td>propane, 44 g/mol</td><td>près du plancher</td></tr><tr><td>monoxyde de carbone, 28 g/mol</td><td>à hauteur des yeux : il se mélange à l’air</td></tr></table><p>Travail sécuritaire NB prévient que le propane peut s’accumuler dans les endroits bas : sous-sols, fosses, tranchées. Le propane n’a pas d’odeur. Le fournisseur y ajoute un produit qui sent le chou pourri.</p><p>Tu sens le gaz? L’Association canadienne du gaz conseille de sortir tout de suite, sans toucher à un interrupteur ni à un téléphone, puis d’appeler de l’extérieur.</p></div>
+  <div class="en"><p>Compare the molar mass of the gas with that of air, 29 g/mol.</p><table><tr><th>Gas</th><th>Where?</th></tr><tr><td>methane, 16 g/mol</td><td>near the ceiling</td></tr><tr><td>propane, 44 g/mol</td><td>near the floor</td></tr><tr><td>carbon monoxide, 28 g/mol</td><td>at eye level: it mixes with the air</td></tr></table><p>WorkSafeNB warns that propane can collect in low places: basements, pits, trenches. Propane has no smell. The supplier adds a product that smells like rotten cabbage.</p><p>Do you smell gas? The Canadian Gas Association advises leaving right away, without touching a switch or a phone, then calling from outside.</p></div>
+</section>
+<section class="notes" id="proteine">
+  <h2><l-fr>Peser une seule sorte de molécule</l-fr><l-en>Weighing one kind of molecule</l-en></h2>
+  <div class="fr"><p>Comment connaît-on la masse molaire d’une protéine géante? On ne connaît pas toujours sa formule à l’avance.</p><p>En 1988, le chimiste John Fenn publie une solution. Il pulvérise la protéine en fines gouttelettes chargées. L’eau s’évapore, et il reste des protéines nues, chargées, qui volent. Un spectromètre de masse les trie alors selon leur masse et leur charge. Fenn a partagé le prix Nobel de chimie en 2002.</p><p>La spectrométrie de masse sert aujourd’hui au contrôle du dopage, des aliments et de l’environnement.</p></div>
+  <div class="en"><p>How do we know the molar mass of a giant protein? Its formula is not always known in advance.</p><p>In 1988, the chemist John Fenn published a solution. He sprayed the protein as fine charged droplets. The water evaporates, leaving bare, charged proteins in flight. A mass spectrometer then sorts them by their mass and charge. Fenn shared the Nobel Prize in Chemistry in 2002.</p><p>Mass spectrometry is now used in doping tests, food control and environmental analysis.</p></div>
+</section>
+<section class="notes" id="humide">
+  <h2><l-fr>L’air humide est plus léger</l-fr><l-en>Humid air is lighter</l-en></h2>
+  <div class="fr"><p>On dit souvent d’un jour humide que « l’air est lourd ». C’est le contraire!</p><p>L’eau en vapeur a une masse molaire de 18,02 g/mol. Quand elle prend la place d’une partie du diazote (28,02 g/mol) et du dioxygène (32,00 g/mol), la moyenne baisse. À la même température et à la même pression, l’air humide est donc un peu moins dense que l’air sec.</p></div>
+  <div class="en"><p>On a humid day, people often say that “the air is heavy”. It is the opposite!</p><p>Water vapour has a molar mass of 18.02 g/mol. When it takes the place of some of the nitrogen (28.02 g/mol) and oxygen (32.00 g/mol), the average drops. At the same temperature and pressure, humid air is therefore a little less dense than dry air.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://engineeringtoolbox.com/molecular-mass-air-d_679.html">Engineering ToolBox : Molecular mass of air</a></li><li><a href="https://chem.libretexts.org/Courses/American_River_College/Chemistry_305_(S21_Zarzana)/Introductory_Chemistry_(Zarzana)/05%3A_Molecules_and_Compounds/5.11%3A_Formula_Mass-_The_Mass_of_a_Molecule_or_Formula_Unit">LibreTexts : Formula Mass</a></li><li><a href="https://omlc.org/spectra/hemoglobin/hemostruct/">Oregon Medical Laser Center : Structure of hemoglobin</a></li><li><a href="https://www.co2meter.com/blogs/news/gas-safety-alarm-mounting-height-chart">CO2Meter : Gas alarm mounting height chart</a></li><li><a href="https://www.worksafenb.ca/safety-talk/en/10-propane.html">Travail sécuritaire NB : Propane</a></li><li><a href="https://www.cga.ca/natural-gas-safety/safety-at-home">Association canadienne du gaz : Natural gas safety at home</a></li><li><a href="https://www.kva.se/app/uploads/2002/10/popkeen02rev19.pdf">Académie royale des sciences de Suède : Nobel de chimie 2002</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH3U : D1.3, D2.3, D2.7</l-fr><l-en>SCH3U curriculum (codes of the French document): D1.3, D2.3, D2.7</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="mole.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La mole</l-fr><l-en>The mole</l-en></a>
+<a rel="next" href="conversions.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Moles, masses et particules</l-fr><l-en>Moles, masses and particles</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chimie, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sch3u/massemolaire.html" data-title="Molar mass | SCH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Matter and bonding</a>
+<a data-to="index.html#C">Reactions</a>
+<a data-to="index.html#D">Quantities</a>
+<a data-to="index.html#E">Solutions</a>
+<a data-to="index.html#F">Gases and atmosphere</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mole, gas, acid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sch3u/massemolaire.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chemistry, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

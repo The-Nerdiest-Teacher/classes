@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moles, masses et particules | SCH3U</title>
+<meta name="description" content="Une balance donne des grammes. Pour savoir combien de molécules il y a, on passe par les moles, et les unités indiquent le chemin.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ch3/conversions/lecon.js" defer></script>
+<script src="../assets/chi/outils/molecules.js" defer></script>
+<script src="../assets/chi/outils/chimie.js" defer></script>
+<script src="../assets/ch3/outils/commun.js" defer></script>
+<script src="../assets/ch3/outils/nombres.js" defer></script>
+<script src="../assets/ch3/outils/mesures.js" defer></script>
+<script src="../assets/ch3/outils/quantites.js" defer></script>
+<script src="../assets/ch3/outils/decor.js" defer></script>
+<script src="../assets/chi/outils/organique.js" defer></script>
+<script src="../assets/ch3/conversions/film.js" defer></script>
+<script src="../assets/ch3/conversions/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sch3u" data-lesson="conversions" data-media="../ch3/conversions/" data-world="ch3D">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Matière et liaisons</a>
+<a href="index.html#C">Réactions</a>
+<a href="index.html#D">Quantités</a>
+<a href="index.html#E">Solutions</a>
+<a href="index.html#F">Gaz et atmosphère</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mole, gaz, acide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sch3u/conversions.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Quantités et réactions chimiques</l-fr><l-en>Quantities in chemical reactions</l-en></a></p>
+<h1><l-fr>Moles, masses et particules</l-fr><l-en>Moles, masses and particles</l-en></h1>
+<p class="intro"><l-fr>Une balance donne des grammes. Pour savoir combien de molécules il y a, on passe par les moles, et les unités indiquent le chemin.</l-fr><l-en>A balance gives grams. To find out how many molecules there are, we go through moles, and the units show the way.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Moles, masses et particules" data-en="Animated lesson: Moles, masses and particles">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Moles, masses et particules</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Moles, masses et particules"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#methode"><l-fr>La méthode, pas à pas</l-fr><l-en>The method, step by step</l-en></a></li><li><a href="#facteurs"><l-fr>La même chose avec des facteurs de conversion</l-fr><l-en>The same thing with conversion factors</l-en></a></li><li><a href="#touches"><l-fr>Les bonnes touches</l-fr><l-en>The right keys</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common traps</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>calculer une quantité en moles à partir d’une masse</l-fr><l-en>calculate an amount in moles from a mass</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>utiliser les unités pour vérifier un calcul</l-fr><l-en>use units to check a calculation</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>calculer la masse à peser pour obtenir une quantité en moles</l-fr><l-en>calculate the mass to weigh for an amount in moles</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>passer de la masse au nombre de particules en deux étapes</l-fr><l-en>go from mass to the number of particles in two steps</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>entrer un nombre en notation scientifique dans une calculatrice</l-fr><l-en>enter a number in scientific notation on a calculator</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>convertir les milligrammes avant de calculer</l-fr><l-en>convert milligrams before calculating</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>calculer la masse d’un nombre connu de particules</l-fr><l-en>calculate the mass of a known number of particles</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>De la masse aux moles</l-fr><l-en>From mass to moles</l-en></td><td>n = m ÷ M</td><td><l-fr>On cherche combien de fois la masse molaire entre dans la masse.</l-fr><l-en>We ask how many times the molar mass fits into the mass.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Les unités guident le calcul</l-fr><l-en>Units guide the calculation</l-en></td><td>g ÷ (g/mol) = mol</td><td><l-fr>Si l’unité finale n’est pas la bonne, l’opération ne l’est pas non plus.</l-fr><l-en>If the final unit is wrong, so is the operation.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Des moles à la masse</l-fr><l-en>From moles to mass</l-en></td><td>m = n × M</td><td><l-fr>C’est le calcul à faire avant chaque pesée au laboratoire.</l-fr><l-en>This is the calculation to do before weighing anything in the lab.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe3a1">4</button></td><td><l-fr>En deux étapes</l-fr><l-en>In two steps</l-en></td><td><l-fr>Masse, puis moles, puis particules : ÷ M, puis × N<sub>A</sub>.</l-fr><l-en>Mass, then moles, then particles: ÷ M, then × N<sub>A</sub>.</l-en></td><td><l-fr>La mole est le carrefour de tous ces calculs.</l-fr><l-en>The mole is the crossroads of all these calculations.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe3a1">5</button></td><td><l-fr>Les très grands nombres à la calculatrice</l-fr><l-en>Very large numbers on a calculator</l-en></td><td><l-fr>Avec EE ou EXP, 6,02 × 10<sup>23</sup> se tape 6,02 EE 23.</l-fr><l-en>With EE or EXP, 6.02 × 10<sup>23</sup> is typed 6.02 EE 23.</l-en></td><td><l-fr>Une estimation rapide attrape les réponses impossibles.</l-fr><l-en>A quick estimate catches impossible answers.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Attention aux milligrammes</l-fr><l-en>Watch out for milligrams</l-en></td><td><l-fr>mg ÷ 1 000 = g, puis g ÷ M = mol</l-fr><l-en>mg ÷ 1,000 = g, then g ÷ M = mol</l-en></td><td><l-fr>Oublier cette étape donne une réponse 1 000 fois trop grande.</l-fr><l-en>Forgetting this step gives an answer 1,000 times too large.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Des particules à la masse</l-fr><l-en>From particles to mass</l-en></td><td><l-fr>Particules, puis moles, puis masse : ÷ N<sub>A</sub>, puis × M.</l-fr><l-en>Particles, then moles, then mass: ÷ N<sub>A</sub>, then × M.</l-en></td><td><l-fr>Le calcul atteint ce que la balance ne voit pas.</l-fr><l-en>The calculation reaches what the balance cannot see.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>La méthode, pas à pas</l-fr><l-en>The method, step by step</l-en></h2>
+  <div class="fr"><ol><li>Écris ce que tu connais, avec son unité.</li><li>Trace le chemin : masse, moles, particules.</li><li>Convertis en grammes si la masse est en mg ou en kg.</li><li>À chaque étape, vérifie que les unités s’annulent.</li><li>Estime : plus ou moins d’une mole?</li></ol><p><b>Exemple : combien de molécules y a-t-il dans 5,00 g de CO<sub>2</sub>?</b></p><p class="eq">n = 5,00 g ÷ 44,01 g/mol = 0,1136 mol</p><p class="eq">N = 0,1136 × 6,02 × 10<sup>23</sup> = 6,84 × 10<sup>22</sup> molécules</p><p>5 g, c’est bien moins que 44 g : on attend moins de 6,02 × 10<sup>23</sup> molécules. La réponse est raisonnable.</p></div>
+  <div class="en"><ol><li>Write what you know, with its unit.</li><li>Trace the path: mass, moles, particles.</li><li>Convert to grams if the mass is in mg or kg.</li><li>At each step, check that the units cancel.</li><li>Estimate: more or less than one mole?</li></ol><p><b>Example: how many molecules are in 5.00 g of CO<sub>2</sub>?</b></p><p class="eq">n = 5.00 g ÷ 44.01 g/mol = 0.1136 mol</p><p class="eq">N = 0.1136 × 6.02 × 10<sup>23</sup> = 6.84 × 10<sup>22</sup> molecules</p><p>5 g is much less than 44 g: we expect fewer than 6.02 × 10<sup>23</sup> molecules. The answer is reasonable.</p></div>
+</section>
+<section class="notes" id="facteurs">
+  <h2><l-fr>La même chose avec des facteurs de conversion</l-fr><l-en>The same thing with conversion factors</l-en></h2>
+  <div class="fr"><p>« 1 mol de CO<sub>2</sub> = 44,01 g » permet d’écrire une fraction qui vaut 1. On la place pour que les grammes s’annulent :</p><p class="eq">5,00 g × (1 mol / 44,01 g) = 0,1136 mol</p><p>Si on l’écrivait à l’envers, il resterait des g<sup>2</sup>/mol. Les deux méthodes font la même division : choisis celle que tu préfères.</p></div>
+  <div class="en"><p>“1 mol of CO<sub>2</sub> = 44.01 g” lets us write a fraction equal to 1. We place it so that the grams cancel:</p><p class="eq">5.00 g × (1 mol / 44.01 g) = 0.1136 mol</p><p>Written the other way up, it would leave g<sup>2</sup>/mol. Both methods do the same division: choose the one you prefer.</p></div>
+</section>
+<section class="notes" id="touches">
+  <h2><l-fr>Les bonnes touches</l-fr><l-en>The right keys</l-en></h2>
+  <div class="fr"><p>Cherche une touche <b>EE</b>, <b>EXP</b> ou <b>×10ˣ</b> : elle veut dire « fois dix à la puissance ». Pour 6,02 × 10<sup>23</sup>, tape 6,02 EE 23, sans le signe ×.</p><p>Ta calculatrice n’a pas cette touche? Mets le nombre entre parenthèses :</p><p class="eq">1,204 × 10<sup>24</sup> ÷ (6,02 × 10<sup>23</sup>) = 2,00</p><p>À l’écran, « 2E46 » ou « 2ᴇ46 » veut dire 2 × 10<sup>46</sup>.</p></div>
+  <div class="en"><p>Look for a key marked <b>EE</b>, <b>EXP</b> or <b>×10ˣ</b>: it means “times ten to the power”. For 6.02 × 10<sup>23</sup>, type 6.02 EE 23, without the × sign.</p><p>No such key on your calculator? Put the number in parentheses:</p><p class="eq">1.204 × 10<sup>24</sup> ÷ (6.02 × 10<sup>23</sup>) = 2.00</p><p>On the screen, “2E46” or “2ᴇ46” means 2 × 10<sup>46</sup>.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common traps</l-en></h2>
+  <div class="fr"><ul><li><b>Diviser à l’envers.</b> n = m ÷ M, et non M ÷ m. Une masse plus petite que la masse molaire donne moins d’une mole.</li><li><b>Oublier les milligrammes.</b> 250 mg = 0,250 g.</li><li><b>Sauter les moles.</b> Multiplier des grammes par 6,02 × 10<sup>23</sup> ne veut rien dire.</li><li><b>Arrondir trop tôt.</b> Garde un ou deux chiffres de plus jusqu’à la fin.</li><li><b>Accepter une réponse impossible.</b> 0,3 atome ou 10<sup>46</sup> moles : recommence.</li></ul></div>
+  <div class="en"><ul><li><b>Dividing the wrong way round.</b> n = m ÷ M, not M ÷ m. A mass smaller than the molar mass gives less than one mole.</li><li><b>Forgetting the milligrams.</b> 250 mg = 0.250 g.</li><li><b>Skipping the moles.</b> Multiplying grams by 6.02 × 10<sup>23</sup> means nothing.</li><li><b>Rounding too early.</b> Keep one or two extra digits until the end.</li><li><b>Accepting an impossible answer.</b> 0.3 atoms or 10<sup>46</sup> moles: start again.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Trouve le chemin</l-fr><l-en>1. Find the way</l-en></a></li><li><a href="#ex2"><l-fr>2. Pèse la bonne quantité</l-fr><l-en>2. Weigh the right amount</l-en></a></li><li><a href="#ex3"><l-fr>3. Autant de problèmes que tu veux</l-fr><l-en>3. As many problems as you like</l-en></a></li><li><a href="#ex4"><l-fr>4. Quelle opération?</l-fr><l-en>4. Which operation?</l-en></a></li><li><a href="#ex5"><l-fr>5. Combien d’atomes dans 500 mg de cuivre?</l-fr><l-en>5. How many atoms in 500 mg of copper?</l-en></a></li><li><a href="#ex6"><l-fr>6. À la main</l-fr><l-en>6. By hand</l-en></a></li><li><a href="#ex7"><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></a></li><li><a href="#ex8"><l-fr>8. En quelques mots</l-fr><l-en>8. In a few words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Trouve le chemin</l-fr><l-en>1. Find the way</l-en></h2>
+  <p><l-fr>Choisis l’opération qui te rapproche du but. Regarde ce que deviennent les unités. Il y a toujours un autre trajet.</l-fr><l-en>Choose the operation that brings you closer to the goal. Watch what happens to the units. There is always another trip.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Pèse la bonne quantité</l-fr><l-en>2. Weigh the right amount</l-en></h2>
+  <p><l-fr>On te demande des moles, mais ta balance montre des grammes. Calcule d’abord, puis verse la poudre.</l-fr><l-en>You are asked for moles, but your balance shows grams. Calculate first, then pour the powder.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Autant de problèmes que tu veux</l-fr><l-en>3. As many problems as you like</l-en></h2>
+  <p><l-fr>Garde 3 chiffres significatifs. Pour écrire 1,20 × 10<sup>24</sup>, tu peux taper 1,20e24 ou 1,20 × 10^24.</l-fr><l-en>Keep 3 significant digits. To write 1.20 × 10<sup>24</sup>, you can type 1.20e24 or 1.20 × 10^24.</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Quelle opération?</l-fr><l-en>4. Which operation?</l-en></h2>
+  <p><l-fr>Choisis l’opération à faire pour chaque question. M est la masse molaire et N<sub>A</sub>, la constante d’Avogadro.</l-fr><l-en>Choose the operation for each question. M is the molar mass and N<sub>A</sub> is Avogadro’s constant.</l-en></p>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Combien d’atomes dans 500 mg de cuivre?</l-fr><l-en>5. How many atoms in 500 mg of copper?</l-en></h2>
+  <p><l-fr>Place les étapes en ordre.</l-fr><l-en>Put the steps in order.</l-en></p>
+  <div class="ordre" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. À la main</l-fr><l-en>6. By hand</l-en></h2>
+  <p><l-fr>Garde trois chiffres significatifs.</l-fr><l-en>Keep three significant digits.</l-en></p>
+  <div class="calcul" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. En quelques mots</l-fr><l-en>8. In a few words</l-en></h2>
+  <div class="ecrit" data-exercice="7"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#anneau"><l-fr>Compter les atomes d’une bague</l-fr><l-en>Counting the atoms in a ring</l-en></a></li><li><a href="#nano"><l-fr>Pourquoi cette ligne d’or est-elle rouge?</l-fr><l-en>Why is this gold line red?</l-en></a></li><li><a href="#sel"><l-fr>Du sodium au sel</l-fr><l-en>From sodium to salt</l-en></a></li></ul>
+
+<section class="notes" id="anneau">
+  <h2><l-fr>Compter les atomes d’une bague</l-fr><l-en>Counting the atoms in a ring</l-en></h2>
+  <div class="fr"><p>Une bague de 5,00 g en or à 18 carats contient 75 % d’or, soit 3,75 g : 1,15 × 10<sup>22</sup> atomes d’or.</p><p>Imagine une machine qui en compterait un milliard par seconde. Il lui faudrait 1,15 × 10<sup>13</sup> secondes, soit environ 360 000 ans! Avec une balance et la masse molaire, on y arrive en une minute.</p></div>
+  <div class="en"><p>A 5.00 g ring made of 18-karat gold is 75% gold, or 3.75 g: 1.15 × 10<sup>22</sup> gold atoms.</p><p>Imagine a machine that counts a billion of them every second. It would need 1.15 × 10<sup>13</sup> seconds, or about 360,000 years! With a balance and the molar mass, it takes a minute.</p></div>
+</section>
+<section class="notes" id="nano">
+  <h2><l-fr>Pourquoi cette ligne d’or est-elle rouge?</l-fr><l-en>Why is this gold line red?</l-en></h2>
+  <div class="fr"><p>Dans un test rapide, on utilise des billes d’or larges de 10 à 100 nm. À cette taille, la lumière fait osciller ensemble les électrons du métal. Les billes absorbent alors surtout la lumière verte, et on les voit rouges.</p><p>Des anticorps fixés sur les billes les retiennent à la ligne du test si le virus est présent. Quand beaucoup de billes s’accumulent, une ligne apparaît.</p><p>Un seul milligramme d’or suffit pour fabriquer beaucoup de billes de 10 nm :</p><p class="eq">1,0 × 10<sup>−3</sup> g ÷ (1,0 × 10<sup>−17</sup> g) = 1,0 × 10<sup>14</sup> billes</p></div>
+  <div class="en"><p>A rapid test uses balls of gold 10 to 100 nm wide. At that size, light makes the electrons of the metal swing together. The balls then absorb mostly green light, and we see them as red.</p><p>Antibodies attached to the balls hold them at the test line if the virus is present. When many balls gather, a line appears.</p><p>A single milligram of gold is enough to make a great many 10 nm balls:</p><p class="eq">1.0 × 10<sup>−3</sup> g ÷ (1.0 × 10<sup>−17</sup> g) = 1.0 × 10<sup>14</sup> balls</p></div>
+</section>
+<section class="notes" id="sel">
+  <h2><l-fr>Du sodium au sel</l-fr><l-en>From sodium to salt</l-en></h2>
+  <div class="fr"><p>L’étiquette d’un aliment donne la masse de sodium, pas celle du sel. Les moles font le lien : une mole de NaCl contient une mole d’ions Na<sup>+</sup>.</p><p>La limite de 0,100 mol de sodium correspond donc à 0,100 mol de NaCl :</p><p class="eq">0,100 mol × 58,44 g/mol = 5,84 g de sel</p><p>Santé Canada recommande plutôt 1 500 mg de sodium par jour à la plupart des gens. En 2017, 58 % des Canadiens dépassaient la limite conseillée.</p></div>
+  <div class="en"><p>A food label gives the mass of sodium, not of salt. Moles make the link: one mole of NaCl holds one mole of Na<sup>+</sup> ions.</p><p>The limit of 0.100 mol of sodium is therefore the same as 0.100 mol of NaCl:</p><p class="eq">0.100 mol × 58.44 g/mol = 5.84 g of salt</p><p>Health Canada recommends 1,500 mg of sodium a day for most people. In 2017, 58% of Canadians went over the recommended limit.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/10%3A_The_Mole/10.05%3A_Conversions_Between_Mass_and_Number_of_Particles">LibreTexts : Conversions Between Mass and Number of Particles</a></li><li><a href="https://www.canada.ca/en/health-canada/services/publications/food-nutrition/sodium-intake-canadians-2017.html">Santé Canada : Sodium Intake of Canadians in 2017</a></li><li><a href="https://nanocomposix.com/kb/gold/physical-properties">nanoComposix : Gold nanoparticles, physical properties</a></li><li><a href="https://nanocomposix.com/pages/introduction-to-gold-nanoparticles">nanoComposix : Introduction to gold nanoparticles</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8769796">PubMed Central : Gold nanoparticles in rapid tests for COVID-19</a></li><li><a href="https://alpha.chem.umb.edu/chemistry/ch115/sevian/documents/assignments/CalculatorPractice.pdf">Université du Massachusetts à Boston : Calculator practice</a></li><li><a href="https://www.asc.ohio-state.edu/zellmer.1/chem1220/faq/scinot.htm">Université d’État de l’Ohio : Scientific notation on a calculator</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH3U : D2.3, D1.3, D2.7</l-fr><l-en>SCH3U curriculum (codes of the French document): D2.3, D1.3, D2.7</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="massemolaire.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La masse molaire</l-fr><l-en>Molar mass</l-en></a>
+<a rel="next" href="pourcentage.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Le pourcentage massique</l-fr><l-en>Percentage composition</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chimie, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sch3u/conversions.html" data-title="Moles, masses and particles | SCH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Matter and bonding</a>
+<a data-to="index.html#C">Reactions</a>
+<a data-to="index.html#D">Quantities</a>
+<a data-to="index.html#E">Solutions</a>
+<a data-to="index.html#F">Gases and atmosphere</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mole, gas, acid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sch3u/conversions.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chemistry, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
