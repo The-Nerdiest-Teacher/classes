@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The dichotomous key | SBI3U</title>
+<meta name="description" content="You have a leaf in your hand and you want the name of the tree. Comparing it with two thousand species, one by one, is impossible. A key does something else: it asks a question with two answers, and each answer throws away half the pile. Three or four questions later, one name is left. It is the simplest tool in field biology, and it fits on one page.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/bi3/cle/lecon.js" defer></script>
+<script src="../../assets/bi3/outils/commun.js" defer></script>
+<script src="../../assets/bi3/outils/vivant.js" defer></script>
+<script src="../../assets/bi3/outils/nature.js" defer></script>
+<script src="../../assets/bi3/cle/film.js" defer></script>
+<script src="../../assets/bi3/cle/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sbi3u" data-lesson="cle" data-media="../bi3/cle/" data-world="bi3B">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Diversity</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mitosis, evolution, bacteria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sbi3u/cle.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Biodiversité</l-fr><l-en>Diversity of living things</l-en></a></p>
+<h1><l-fr>La clé dichotomique</l-fr><l-en>The dichotomous key</l-en></h1>
+<p class="intro"><l-fr>Tu as une feuille dans la main et tu veux le nom de l’arbre. Comparer avec deux mille espèces, une par une, est impossible. Une clé fait autre chose : elle pose une question à deux réponses, et chaque réponse jette la moitié de la pile. Trois ou quatre questions plus tard, il ne reste qu’un nom. C’est l’outil le plus simple de la biologie de terrain, et il tient sur une page.</l-fr><l-en>You have a leaf in your hand and you want the name of the tree. Comparing it with two thousand species, one by one, is impossible. A key does something else: it asks a question with two answers, and each answer throws away half the pile. Three or four questions later, one name is left. It is the simplest tool in field biology, and it fits on one page.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : La clé dichotomique" data-en="Animated lesson: The dichotomous key">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">La clé dichotomique</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="La clé dichotomique"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#cles"><l-fr>La clé des six arbres</l-fr><l-en>The key to the six trees</l-en></a></li><li><a href="#bonmauvais"><l-fr>Bon caractère, mauvais caractère</l-fr><l-en>Good character, poor character</l-en></a></li><li><a href="#combien"><l-fr>Combien de questions?</l-fr><l-en>How many questions?</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer comment une clé écarte la moitié des espèces à chaque question</l-fr><l-en>explain how a key throws away half the species at each question</l-en></span><button type="button" data-voir="0"><l-fr>Revoir</l-fr><l-en>Watch</l-en></button></li><li><span><l-fr>suivre une clé dichotomique jusqu’à un nom</l-fr><l-en>follow a dichotomous key down to a name</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>distinguer un bon caractère d’un mauvais</l-fr><l-en>tell a good character from a poor one</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>dire combien de questions il faut pour 8 ou 16 espèces</l-fr><l-en>say how many questions it takes for 8 or 16 species</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>construire une clé pour quelques espèces, et la faire tester</l-fr><l-en>build a key for a few species, and have it tested</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>nommer trois limites d’une clé</l-fr><l-en>name three limits of a key</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>dire ce qu’est un code-barres ADN et d’où il vient</l-fr><l-en>say what a DNA barcode is and where it comes from</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="0" style="--c:#cfd8f5">0</button></td><td><l-fr>Écarter la moitié</l-fr><l-en>Throwing half away</l-en></td><td><l-fr>Une question à deux réponses, et la moitié de la pile part.</l-fr><l-en>One question with two answers, and half the pile is gone.</l-en></td><td><l-fr>« Dichotomique » veut dire « coupé en deux ».</l-fr><l-en>“Dichotomous” means “cut in two”.</l-en></td></tr><tr><td><button type="button" data-voir="1" style="--c:#cfd8f5">1</button></td><td><l-fr>Lire une clé</l-fr><l-en>Reading a key</l-en></td><td><l-fr>Chaque couplet : deux lignes, a et b, et où aller ensuite.</l-fr><l-en>Each couplet: two lines, a and b, and where to go next.</l-en></td><td><l-fr>On arrive à un numéro, ou à un nom.</l-fr><l-en>You land on a number, or on a name.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe3b8">2</button></td><td><l-fr>Le bon caractère</l-fr><l-en>The right character</l-en></td><td><l-fr>On compte et on décrit ; on ne se fie pas à la couleur.</l-fr><l-en>Count and describe; do not trust colour.</l-en></td><td><l-fr>Grand, petit, joli : ces mots ne servent pas dans une clé.</l-fr><l-en>Big, small, pretty: those words are no use in a key.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe3b8">3</button></td><td><l-fr>Couper la pile en deux</l-fr><l-en>Cutting the pile in two</l-en></td><td><l-fr>Huit espèces, trois questions ; seize espèces, quatre.</l-fr><l-en>Eight species, three questions; sixteen species, four.</l-en></td><td><l-fr>Une question qui laisse 1 et 7 ne fait presque rien.</l-fr><l-en>A question that leaves 1 and 7 does almost nothing.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffd08a">4</button></td><td><l-fr>Construire une clé</l-fr><l-en>Building a key</l-en></td><td><l-fr>Couper, écrire le couplet, recommencer dans chaque moitié.</l-fr><l-en>Cut, write the couplet, start again inside each half.</l-en></td><td><l-fr>Une clé se teste sur quelqu’un qui ne l’a pas écrite.</l-fr><l-en>A key is tested on someone who did not write it.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffd08a">5</button></td><td><l-fr>Ce qu’une clé ne peut pas faire</l-fr><l-en>What a key cannot do</l-en></td><td><l-fr>Jeunes, pièces manquantes, variation, espèces absentes de la liste.</l-fr><l-en>Young ones, missing parts, variation, species not on the list.</l-en></td><td><l-fr>Une clé répond toujours, même quand elle a tort.</l-fr><l-en>A key always answers, even when it is wrong.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#f6cfc9">6</button></td><td><l-fr>Du papier à l’ADN</l-fr><l-en>From paper to DNA</l-en></td><td><l-fr>Le papier, la photo et l’ADN répondent à la même question.</l-fr><l-en>Paper, photo and DNA answer the same question.</l-en></td><td><l-fr>Le code-barres de la vie est né en Ontario, en 2003.</l-fr><l-en>The barcode of life was born in Ontario, in 2003.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="cles">
+  <h2><l-fr>La clé des six arbres</l-fr><l-en>The key to the six trees</l-en></h2>
+  <div class="fr"><div class="defile"><table class="compare">
+      <thead><tr><th>Couplet</th><th>Ce que tu vois</th><th>Va à</th></tr></thead>
+      <tbody>
+      <tr><td>1a</td><td>des aiguilles</td><td>2</td></tr>
+      <tr><td>1b</td><td>une feuille large et plate</td><td>3</td></tr>
+      <tr><td>2a</td><td>les aiguilles sont groupées en paquets</td><td><strong>le pin blanc</strong></td></tr>
+      <tr><td>2b</td><td>les aiguilles sont seules sur le rameau</td><td><strong>l’épinette blanche</strong></td></tr>
+      <tr><td>3a</td><td>plusieurs folioles sur une même tige</td><td><strong>le frêne blanc</strong></td></tr>
+      <tr><td>3b</td><td>la feuille est d’une seule pièce</td><td>4</td></tr>
+      <tr><td>4a</td><td>le bord est découpé en lobes</td><td>5</td></tr>
+      <tr><td>4b</td><td>le bord est denté, sans lobes</td><td><strong>le bouleau à papier</strong></td></tr>
+      <tr><td>5a</td><td>les nervures partent toutes d’un même point</td><td><strong>l’érable à sucre</strong></td></tr>
+      <tr><td>5b</td><td>les lobes se suivent le long d’une nervure centrale</td><td><strong>le chêne rouge</strong></td></tr>
+      </tbody></table></div></div>
+  <div class="en"><div class="defile"><table class="compare">
+      <thead><tr><th>Couplet</th><th>What you see</th><th>Go to</th></tr></thead>
+      <tbody>
+      <tr><td>1a</td><td>needles</td><td>2</td></tr>
+      <tr><td>1b</td><td>a wide, flat leaf</td><td>3</td></tr>
+      <tr><td>2a</td><td>the needles are in bundles</td><td><strong>white pine</strong></td></tr>
+      <tr><td>2b</td><td>the needles are single on the twig</td><td><strong>white spruce</strong></td></tr>
+      <tr><td>3a</td><td>several leaflets on one stalk</td><td><strong>white ash</strong></td></tr>
+      <tr><td>3b</td><td>the leaf is a single piece</td><td>4</td></tr>
+      <tr><td>4a</td><td>the edge is cut into lobes</td><td>5</td></tr>
+      <tr><td>4b</td><td>the edge is toothed, with no lobes</td><td><strong>paper birch</strong></td></tr>
+      <tr><td>5a</td><td>the veins all start from one point</td><td><strong>sugar maple</strong></td></tr>
+      <tr><td>5b</td><td>the lobes follow one central vein</td><td><strong>red oak</strong></td></tr>
+      </tbody></table></div></div>
+</section>
+<section class="notes" id="bonmauvais">
+  <h2><l-fr>Bon caractère, mauvais caractère</l-fr><l-en>Good character, poor character</l-en></h2>
+  <div class="fr"><div class="defile"><table class="compare">
+      <thead><tr><th>Ça marche</th><th>Pourquoi</th><th>Ça ne marche pas</th><th>Pourquoi</th></tr></thead>
+      <tbody>
+      <tr><td>compter (5 pétales, 8 pattes)</td><td>un nombre ne se discute pas</td><td>la couleur</td><td>elle varie dans l’espèce</td></tr>
+      <tr><td>la forme du bord, des nervures</td><td>elle se décrit avec des mots précis</td><td>« grand » ou « petit »</td><td>sans référence, ça ne veut rien dire</td></tr>
+      <tr><td>la position (opposées, alternes)</td><td>elle se voit sur n’importe quel rameau</td><td>la beauté, l’odeur « bizarre »</td><td>chacun la juge autrement</td></tr>
+      <tr><td>ce qui se voit toute l’année</td><td>la clé sert aussi en hiver</td><td>les fleurs seulement</td><td>elles durent une semaine ou deux</td></tr>
+      </tbody></table></div></div>
+  <div class="en"><div class="defile"><table class="compare">
+      <thead><tr><th>Works</th><th>Why</th><th>Does not work</th><th>Why</th></tr></thead>
+      <tbody>
+      <tr><td>counting (5 petals, 8 legs)</td><td>a number is not up for debate</td><td>colour</td><td>it varies inside the species</td></tr>
+      <tr><td>the shape of the edge, of the veins</td><td>it can be described with sharp words</td><td>“big” or “small”</td><td>with no reference it means nothing</td></tr>
+      <tr><td>position (opposite, alternate)</td><td>it shows on any twig</td><td>beauty, a “strange” smell</td><td>everyone judges it differently</td></tr>
+      <tr><td>what shows all year</td><td>the key works in winter too</td><td>flowers only</td><td>they last a week or two</td></tr>
+      </tbody></table></div></div>
+</section>
+<section class="notes" id="combien">
+  <h2><l-fr>Combien de questions?</l-fr><l-en>How many questions?</l-en></h2>
+  <div class="fr"><div class="defile"><table class="compare">
+      <thead><tr><th>Espèces dans la clé</th><th>Questions, si chaque coupe est égale</th><th>Questions, si chaque coupe enlève une seule espèce</th></tr></thead>
+      <tbody>
+      <tr><td>4</td><td>2</td><td>3</td></tr>
+      <tr><td>8</td><td>3</td><td>7</td></tr>
+      <tr><td>16</td><td>4</td><td>15</td></tr>
+      <tr><td>64</td><td>6</td><td>63</td></tr>
+      <tr><td>1 024</td><td>10</td><td>1 023</td></tr>
+      </tbody></table></div></div>
+  <div class="en"><div class="defile"><table class="compare">
+      <thead><tr><th>Species in the key</th><th>Questions, if each cut is even</th><th>Questions, if each cut removes one species</th></tr></thead>
+      <tbody>
+      <tr><td>4</td><td>2</td><td>3</td></tr>
+      <tr><td>8</td><td>3</td><td>7</td></tr>
+      <tr><td>16</td><td>4</td><td>15</td></tr>
+      <tr><td>64</td><td>6</td><td>63</td></tr>
+      <tr><td>1,024</td><td>10</td><td>1,023</td></tr>
+      </tbody></table></div></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Suis la clé jusqu’au nom</l-fr><l-en>1. Follow the key to the name</l-en></a></li><li><a href="#ex2"><l-fr>2. Quelle question poser en premier?</l-fr><l-en>2. Which question to ask first?</l-en></a></li><li><a href="#ex3"><l-fr>3. Reconnaître les six feuilles</l-fr><l-en>3. Recognizing the six leaves</l-en></a></li><li><a href="#ex4"><l-fr>4. Deux espèces, beaucoup de couleurs</l-fr><l-en>4. Two species, many colours</l-en></a></li><li><a href="#ex5"><l-fr>5. Bon caractère ou mauvais caractère?</l-fr><l-en>5. Good character or poor character?</l-en></a></li><li><a href="#ex6"><l-fr>6. Chaque ligne et son arbre</l-fr><l-en>6. Each line and its tree</l-en></a></li><li><a href="#ex7"><l-fr>7. Construire une clé, dans l’ordre</l-fr><l-en>7. Building a key, in order</l-en></a></li><li><a href="#ex8"><l-fr>8. Compter les questions</l-fr><l-en>8. Counting the questions</l-en></a></li><li><a href="#ex9"><l-fr>9. Vrai ou faux?</l-fr><l-en>9. True or false?</l-en></a></li><li><a href="#ex10"><l-fr>10. Explique</l-fr><l-en>10. Explain</l-en></a></li><li><a href="#ex11"><l-fr>11. Les mots de la leçon</l-fr><l-en>11. The words of the lesson</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Suis la clé jusqu’au nom</l-fr><l-en>1. Follow the key to the name</l-en></h2>
+  <p><l-fr>Un échantillon t’est donné. À chaque couplet, choisis la ligne qui lui correspond. Compte tes questions : en faut-il toujours le même nombre?</l-fr><l-en>You are given a specimen. At each couplet, choose the line that fits it. Count your questions: is it always the same number?</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Quelle question poser en premier?</l-fr><l-en>2. Which question to ask first?</l-en></h2>
+  <p><l-fr>Huit espèces, quatre questions possibles. Choisis la première, puis la deuxième, et regarde la taille du plus gros paquet qui reste.</l-fr><l-en>Eight species, four possible questions. Choose the first, then the second, and watch the size of the biggest pile that is left.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Reconnaître les six feuilles</l-fr><l-en>3. Recognizing the six leaves</l-en></h2>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Deux espèces, beaucoup de couleurs</l-fr><l-en>4. Two species, many colours</l-en></h2>
+  <div class="trierphotos" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Bon caractère ou mauvais caractère?</l-fr><l-en>5. Good character or poor character?</l-en></h2>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Chaque ligne et son arbre</l-fr><l-en>6. Each line and its tree</l-en></h2>
+  <div class="associer" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Construire une clé, dans l’ordre</l-fr><l-en>7. Building a key, in order</l-en></h2>
+  <div class="ordre" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Compter les questions</l-fr><l-en>8. Counting the questions</l-en></h2>
+  <div class="calcul" data-exercice="7"></div>
+</section>
+<section class="notes" id="ex9">
+  <h2><l-fr>9. Vrai ou faux?</l-fr><l-en>9. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="8"></div>
+</section>
+<section class="notes" id="ex10">
+  <h2><l-fr>10. Explique</l-fr><l-en>10. Explain</l-en></h2>
+  <div class="ecrit" data-exercice="9"></div>
+</section>
+<section class="notes" id="ex11">
+  <h2><l-fr>11. Les mots de la leçon</l-fr><l-en>11. The words of the lesson</l-en></h2>
+  <div class="cartes" data-exercice="10"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#motcle"><l-fr>Pourquoi deux réponses, et pas trois</l-fr><l-en>Why two answers, and not three</l-en></a></li><li><a href="#guelph"><l-fr>Le code-barres de la vie est né en Ontario</l-fr><l-en>The barcode of life was born in Ontario</l-en></a></li><li><a href="#terrain"><l-fr>Ce qu’un bon carnet de terrain contient</l-fr><l-en>What a good field notebook holds</l-en></a></li></ul>
+
+<section class="notes" id="motcle">
+  <h2><l-fr>Pourquoi deux réponses, et pas trois</l-fr><l-en>Why two answers, and not three</l-en></h2>
+  <div class="fr"><p>« Dichotomique » vient du grec : <em>dikha</em>, en deux, et <em>temnein</em>, couper. Une clé dichotomique coupe donc en deux, encore et encore.</p>
+      <p>On pourrait écrire des clés à trois ou quatre choix, et il en existe. Mais deux choix ont un avantage : la question devient une question fermée, qui a une réponse claire. « Des aiguilles ou une feuille plate? » se tranche vite. « Aiguilles, feuille plate, écaille ou rien? » demande déjà de comparer quatre descriptions à la fois, et la fatigue fait les erreurs.</p>
+      <p>Le gain de vitesse, lui, vient du découpage, pas du nombre de choix : avec deux choix bien placés, dix questions suffisent pour plus de mille espèces. C’est exactement ce que fait ton cerveau quand tu cherches un mot dans un dictionnaire : tu ouvres au milieu, tu regardes la lettre, et tu jettes la moitié du livre.</p></div>
+  <div class="en"><p>“Dichotomous” comes from Greek: <em>dikha</em>, in two, and <em>temnein</em>, to cut. So a dichotomous key cuts in two, again and again.</p>
+      <p>Keys with three or four choices could be written, and some exist. But two choices have an advantage: the question becomes a closed question, with a clear answer. “Needles or a flat leaf?” is settled fast. “Needles, flat leaf, scale or nothing?” already means comparing four descriptions at once, and tiredness is what makes mistakes.</p>
+      <p>The gain in speed comes from the cutting, not from the number of choices: with two well-placed choices, ten questions are enough for more than a thousand species. It is exactly what your brain does when you look for a word in a dictionary: you open it in the middle, look at the letter, and throw half the book away.</p></div>
+</section>
+<section class="notes" id="guelph">
+  <h2><l-fr>Le code-barres de la vie est né en Ontario</l-fr><l-en>The barcode of life was born in Ontario</l-en></h2>
+  <div class="fr"><p>En 2003, Paul Hebert et son équipe de l’Université de Guelph ont proposé une idée simple : lire toujours le même court bout d’ADN chez tous les animaux, et s’en servir comme d’un code à barres pour reconnaître l’espèce.</p>
+      <p>La base de données qui les rassemble, BOLD, est hébergée à Guelph, à l’Institut de la biodiversité de l’Ontario. En dix ans, elle contenait des codes pour 500 000 espèces et plus de quatre millions de séquences.</p>
+      <p>À quoi ça sert, concrètement? À reconnaître une larve, un fragment, un bout de patte, là où aucune clé ne fonctionne. À repérer tôt une espèce envahissante, avant qu’elle coûte des milliards aux forêts et à l’agriculture. Et à vérifier ce qu’on nous vend : des relevés menés en 2011 ont trouvé que de 10 à 50 % des produits de poisson étaient mal étiquetés.</p>
+      <p>Le code-barres ne remplace pas la clé : il répond à la même question avec un autre outil, et il échoue aussi, par exemple quand deux espèces très proches partagent presque la même séquence.</p></div>
+  <div class="en"><p>In 2003, Paul Hebert and his team at the University of Guelph proposed a simple idea: read the same short piece of DNA in every animal, and use it as a barcode to recognize the species.</p>
+      <p>The database that gathers them, BOLD, is hosted at Guelph, at the Biodiversity Institute of Ontario. Within ten years it held codes for 500,000 species and more than four million sequences.</p>
+      <p>What is it for, in practice? For recognizing a larva, a fragment, a piece of a leg, where no key works at all. For spotting an invasive species early, before it costs forestry and farming billions. And for checking what is being sold to us: surveys in 2011 found that 10 to 50% of fish products were mislabelled.</p>
+      <p>The barcode does not replace the key: it answers the same question with another tool, and it fails too, for instance when two very close species share almost the same sequence.</p></div>
+</section>
+<section class="notes" id="terrain">
+  <h2><l-fr>Ce qu’un bon carnet de terrain contient</l-fr><l-en>What a good field notebook holds</l-en></h2>
+  <div class="fr"><p>Une identification qui ne s’écrit pas se perd. Sur le terrain, quatre choses se notent avant de chercher le nom : la date, l’endroit (le plus précis possible), ce que tu vois autour (sol, lumière, voisins), et les caractères que tu as utilisés.</p>
+      <p>Ce dernier point est le plus souvent oublié, et c’est le plus utile. Écrire « feuille composée, 7 folioles, feuilles opposées » permet à quelqu’un d’autre, ou à toi dans six mois, de vérifier ton chemin. Écrire seulement « frêne » ne permet rien du tout.</p>
+      <p>Une photo aide, si elle montre ce qui sert à décider : la feuille entière à plat, le bord de près, le rameau avec deux feuilles pour voir leur position, et un objet connu à côté pour l’échelle. Et si le doute reste, on écrit le doute : « frêne, probable ; je n’ai pas vu le bourgeon ».</p></div>
+  <div class="en"><p>An identification that is not written down is lost. In the field, four things are noted before looking for the name: the date, the place (as precisely as possible), what is around (soil, light, neighbours), and the characters you used.</p>
+      <p>That last point is the one most often skipped, and the most useful. Writing “compound leaf, 7 leaflets, leaves opposite” lets someone else, or you in six months, check your path. Writing only “ash” lets nobody check anything.</p>
+      <p>A photo helps, if it shows what decides: the whole leaf laid flat, the edge close up, the twig with two leaves to show their position, and a known object beside it for scale. And if doubt remains, write the doubt: “ash, probably; I did not see the bud”.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.uoguelph.ca/research/sites/default/files/public/ten_things_dna_barcoding_v2.pdf"><l-fr>Université de Guelph, « 10 things to know about DNA barcoding »</l-fr><l-en>University of Guelph, “10 things to know about DNA barcoding”</l-en></a></li><li><a href="https://openstax.org/books/biology-2e/pages/20-1-organizing-life-on-earth"><l-fr>OpenStax, Biology 2e, 20.1 : classer le vivant</l-fr><l-en>OpenStax, Biology 2e, 20.1: organizing life on Earth</l-en></a></li><li><a href="https://www.inaturalist.org/photos/545512637"><l-fr>Photo de Dominic (Necturus maculosus, CC BY 4.0), détourée, iNaturalist</l-fr><l-en>Photo by Dominic (Necturus maculosus, CC BY 4.0), cut out, iNaturalist</l-en></a></li><li><a href="https://www.inaturalist.org/"><l-fr>Photos dans le domaine public (CC0), iNaturalist : Aidan Hamilton, Aleksandra Pogorzelska, Allan Harris, Andrew Cunnington, Carter Dorscht, empressmoth, Erin Springinotic, hhkaaks, Jason Thompson, lightbed, Lynn Harper, Philip Precey, Sarah Adamson, tasty_y</l-fr><l-en>Photos in the public domain (CC0), iNaturalist: Aidan Hamilton, Aleksandra Pogorzelska, Allan Harris, Andrew Cunnington, Carter Dorscht, empressmoth, Erin Springinotic, hhkaaks, Jason Thompson, lightbed, Lynn Harper, Philip Precey, Sarah Adamson, tasty_y</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI3U : B2.3</l-fr><l-en>SBI3U curriculum (codes of the French document): B2.3</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="vertebres.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les vertébrés</l-fr><l-en>Vertebrates</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biology, Grade 11</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sbi3u/cle.html" data-title="La clé dichotomique | SBI3U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Biodiversité</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mitose, évolution, bactérie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sbi3u/cle.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biologie, 11<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
