@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading an equation in moles | SCH3U</title>
+<meta name="description" content="A balanced equation is a recipe. It tells how many moles are needed, and how many moles are made.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/ch3/rapports/lecon.js" defer></script>
+<script src="../../assets/chi/outils/molecules.js" defer></script>
+<script src="../../assets/chi/outils/chimie.js" defer></script>
+<script src="../../assets/ch3/outils/commun.js" defer></script>
+<script src="../../assets/ch3/outils/nombres.js" defer></script>
+<script src="../../assets/ch3/outils/mesures.js" defer></script>
+<script src="../../assets/ch3/outils/quantites.js" defer></script>
+<script src="../../assets/ch3/outils/reactions.js" defer></script>
+<script src="../../assets/ch3/outils/decor.js" defer></script>
+<script src="../../assets/ch3/outils/gaz.js" defer></script>
+<script src="../../assets/ch3/rapports/film.js" defer></script>
+<script src="../../assets/ch3/rapports/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sch3u" data-lesson="rapports" data-media="../ch3/rapports/" data-world="ch3D">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Matter and bonding</a>
+<a href="index.html#C">Reactions</a>
+<a href="index.html#D">Quantities</a>
+<a href="index.html#E">Solutions</a>
+<a href="index.html#F">Gases and atmosphere</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mole, gas, acid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sch3u/rapports.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Quantités et réactions chimiques</l-fr><l-en>Quantities in chemical reactions</l-en></a></p>
+<h1><l-fr>Lire une équation en moles</l-fr><l-en>Reading an equation in moles</l-en></h1>
+<p class="intro"><l-fr>Une équation équilibrée est une recette. Elle dit combien de moles il faut, et combien de moles on obtient.</l-fr><l-en>A balanced equation is a recipe. It tells how many moles are needed, and how many moles are made.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Lire une équation en moles" data-en="Animated lesson: Reading an equation in moles">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Lire une équation en moles</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Lire une équation en moles"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#methode"><l-fr>La méthode</l-fr><l-en>The method</l-en></a></li><li><a href="#lectures"><l-fr>Une équation, trois lectures</l-fr><l-en>One equation, three readings</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common traps</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer en quoi une équation ressemble à une recette</l-fr><l-en>explain how an equation is like a recipe</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>lire les coefficients en molécules et en moles</l-fr><l-en>read the coefficients in molecules and in moles</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>écrire un rapport molaire dans le bon sens</l-fr><l-en>write a mole ratio the right way up</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>calculer une quantité de réactif à partir d’une quantité de produit</l-fr><l-en>calculate an amount of reactant from an amount of product</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>comparer les rapports de plusieurs équations</l-fr><l-en>compare the ratios of several equations</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>dire ce qui est conservé dans une réaction, et ce qui peut changer</l-fr><l-en>say what is conserved in a reaction, and what can change</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Une recette</l-fr><l-en>A recipe</l-en></td><td><l-fr>1 cadre + 2 roues → 1 vélo</l-fr><l-en>1 frame + 2 wheels → 1 bicycle</l-en></td><td><l-fr>Une seule quantité suffit pour calculer toutes les autres.</l-fr><l-en>One amount is enough to calculate all the others.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Des molécules aux moles</l-fr><l-en>From molecules to moles</l-en></td><td>2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O</td><td><l-fr>2 mol de H<sub>2</sub> et 1 mol de O<sub>2</sub> donnent 2 mol de H<sub>2</sub>O.</l-fr><l-en>2 mol of H<sub>2</sub> and 1 mol of O<sub>2</sub> give 2 mol of H<sub>2</sub>O.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffe3a1">3</button></td><td><l-fr>Le rapport molaire</l-fr><l-en>The mole ratio</l-en></td><td><l-fr>n cherché = n connu × coefficient cherché ÷ coefficient connu</l-fr><l-en>n wanted = n known × coefficient wanted ÷ coefficient known</l-en></td><td>10 mol × 1 ÷ 2 = 5 mol</td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe3a1">4</button></td><td><l-fr>Dans l’autre sens aussi</l-fr><l-en>The other way round too</l-en></td><td><l-fr>50 mol de NH<sub>3</sub> × 3 ÷ 2 = 75 mol de H<sub>2</sub></l-fr><l-en>50 mol of NH<sub>3</sub> × 3 ÷ 2 = 75 mol of H<sub>2</sub></l-en></td><td><l-fr>50 mol de NH<sub>3</sub> × 1 ÷ 2 = 25 mol de N<sub>2</sub></l-fr><l-en>50 mol of NH<sub>3</sub> × 1 ÷ 2 = 25 mol of N<sub>2</sub></l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe3a1">5</button></td><td><l-fr>Un antiacide</l-fr><l-en>An antacid</l-en></td><td><l-fr>Mg(OH)<sub>2</sub> + 2 HCl → MgCl<sub>2</sub> + 2 H<sub>2</sub>O : 1 mol pour 2 mol</l-fr><l-en>Mg(OH)<sub>2</sub> + 2 HCl → MgCl<sub>2</sub> + 2 H<sub>2</sub>O: 1 mol for 2 mol</l-en></td><td><l-fr>NaHCO<sub>3</sub> + HCl → NaCl + H<sub>2</sub>O + CO<sub>2</sub> : 1 mol pour 1 mol</l-fr><l-en>NaHCO<sub>3</sub> + HCl → NaCl + H<sub>2</sub>O + CO<sub>2</sub>: 1 mol for 1 mol</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Les grammes ne suivent pas</l-fr><l-en>Grams do not follow</l-en></td><td><l-fr>4,04 g + 32,00 g = 36,04 g : la masse est conservée.</l-fr><l-en>4.04 g + 32.00 g = 36.04 g: mass is conserved.</l-en></td><td><l-fr>3 mol → 2 mol : le nombre de moles peut changer.</l-fr><l-en>3 mol → 2 mol: the number of moles can change.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>La méthode</l-fr><l-en>The method</l-en></h2>
+  <div class="fr"><p><b>Exemple : combien de moles de dioxygène faut-il pour brûler 0,80 mol d’éthane?</b></p><p class="eq">2 C<sub>2</sub>H<sub>6</sub> + 7 O<sub>2</sub> → 4 CO<sub>2</sub> + 6 H<sub>2</sub>O</p><ol><li><b>Vérifier que l’équation est équilibrée.</b> 4 C, 12 H et 14 O de chaque côté.</li><li><b>Repérer ce qu’on connaît et ce qu’on cherche.</b> On connaît C<sub>2</sub>H<sub>6</sub> (coefficient 2). On cherche O<sub>2</sub> (coefficient 7).</li><li><b>Écrire le rapport, ce qu’on cherche en haut.</b> 7 mol de O<sub>2</sub> pour 2 mol de C<sub>2</sub>H<sub>6</sub></li><li><b>Multiplier.</b> 0,80 × 7 ÷ 2 = 2,8 mol de O<sub>2</sub></li><li><b>Vérifier.</b> 7 est plus grand que 2 : il faut bien plus de dioxygène que d’éthane.</li></ol></div>
+  <div class="en"><p><b>Example: how many moles of oxygen are needed to burn 0.80 mol of ethane?</b></p><p class="eq">2 C<sub>2</sub>H<sub>6</sub> + 7 O<sub>2</sub> → 4 CO<sub>2</sub> + 6 H<sub>2</sub>O</p><ol><li><b>Check that the equation is balanced.</b> 4 C, 12 H and 14 O on each side.</li><li><b>Find what we know and what we want.</b> We know C<sub>2</sub>H<sub>6</sub> (coefficient 2). We want O<sub>2</sub> (coefficient 7).</li><li><b>Write the ratio, with what we want on top.</b> 7 mol of O<sub>2</sub> for 2 mol of C<sub>2</sub>H<sub>6</sub></li><li><b>Multiply.</b> 0.80 × 7 ÷ 2 = 2.8 mol of O<sub>2</sub></li><li><b>Check.</b> 7 is larger than 2: more oxygen than ethane is indeed needed.</li></ol></div>
+</section>
+<section class="notes" id="lectures">
+  <h2><l-fr>Une équation, trois lectures</l-fr><l-en>One equation, three readings</l-en></h2>
+  <div class="fr"><p class="eq">N<sub>2</sub> + 3 H<sub>2</sub> → 2 NH<sub>3</sub></p><ul><li><b>En molécules.</b> 1 molécule de N<sub>2</sub> et 3 molécules de H<sub>2</sub> donnent 2 molécules de NH<sub>3</sub>.</li><li><b>En moles.</b> 1 mol de N<sub>2</sub> et 3 mol de H<sub>2</sub> donnent 2 mol de NH<sub>3</sub>.</li><li><b>En grammes.</b> 28,02 g de N<sub>2</sub> et 6,06 g de H<sub>2</sub> donnent 34,08 g de NH<sub>3</sub>.</li></ul><p>Les deux premières lectures utilisent les coefficients. Pour la troisième, on multiplie chaque coefficient par la masse molaire : 3 × 2,02 = 6,06 g.</p><p>Pour des gaz à la même température et à la même pression, les coefficients donnent aussi le rapport des <b>volumes</b>. Tu verras pourquoi dans le chapitre sur les gaz.</p></div>
+  <div class="en"><p class="eq">N<sub>2</sub> + 3 H<sub>2</sub> → 2 NH<sub>3</sub></p><ul><li><b>In molecules.</b> 1 molecule of N<sub>2</sub> and 3 molecules of H<sub>2</sub> give 2 molecules of NH<sub>3</sub>.</li><li><b>In moles.</b> 1 mol of N<sub>2</sub> and 3 mol of H<sub>2</sub> give 2 mol of NH<sub>3</sub>.</li><li><b>In grams.</b> 28.02 g of N<sub>2</sub> and 6.06 g of H<sub>2</sub> give 34.08 g of NH<sub>3</sub>.</li></ul><p>The first two readings use the coefficients. For the third, each coefficient is multiplied by the molar mass: 3 × 2.02 = 6.06 g.</p><p>For gases at the same temperature and pressure, the coefficients also give the ratio of the <b>volumes</b>. You will see why in the unit on gases.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common traps</l-en></h2>
+  <div class="fr"><ul><li><b>Une équation non équilibrée.</b> Avec H<sub>2</sub> + O<sub>2</sub> → H<sub>2</sub>O, tous les calculs seraient faux.</li><li><b>Le rapport à l’envers.</b> Écris les unités avec leur formule : mol de H<sub>2</sub>, mol de O<sub>2</sub>. Si elles ne s’annulent pas, retourne le rapport.</li><li><b>Un coefficient lu en grammes.</b> 2 g de H<sub>2</sub> ne réagissent pas avec 1 g de O<sub>2</sub>.</li><li><b>Un 1 oublié.</b> Quand il n’y a pas de coefficient, c’est 1.</li><li><b>L’indice pris pour le coefficient.</b> Dans 2 H<sub>2</sub>O, le rapport utilise le 2 de devant.</li></ul></div>
+  <div class="en"><ul><li><b>An unbalanced equation.</b> With H<sub>2</sub> + O<sub>2</sub> → H<sub>2</sub>O, all the calculations would be wrong.</li><li><b>The ratio upside down.</b> Write the units with their formula: mol of H<sub>2</sub>, mol of O<sub>2</sub>. If they do not cancel out, turn the ratio over.</li><li><b>A coefficient read in grams.</b> 2 g of H<sub>2</sub> do not react with 1 g of O<sub>2</sub>.</li><li><b>A forgotten 1.</b> When there is no coefficient, it is 1.</li><li><b>The subscript taken for the coefficient.</b> In 2 H<sub>2</sub>O, the ratio uses the 2 in front.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Règle toutes les quantités</l-fr><l-en>1. Set all the amounts</l-en></a></li><li><a href="#ex2"><l-fr>2. Dans quel sens?</l-fr><l-en>2. Which way up?</l-en></a></li><li><a href="#ex3"><l-fr>3. Autant de calculs que tu veux</l-fr><l-en>3. As many calculations as you like</l-en></a></li><li><a href="#ex4"><l-fr>4. Conservé, ou pas toujours?</l-fr><l-en>4. Conserved, or not always?</l-en></a></li><li><a href="#ex5"><l-fr>5. Les étapes du calcul</l-fr><l-en>5. The steps of the calculation</l-en></a></li><li><a href="#ex6"><l-fr>6. Des moles aux moles</l-fr><l-en>6. From moles to moles</l-en></a></li><li><a href="#ex7"><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></a></li><li><a href="#ex8"><l-fr>8. Les mots de la leçon</l-fr><l-en>8. The words of the lesson</l-en></a></li><li><a href="#ex9"><l-fr>9. Explique</l-fr><l-en>9. Explain</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Règle toutes les quantités</l-fr><l-en>1. Set all the amounts</l-en></h2>
+  <p><l-fr>Une quantité est donnée, en bleu. Règle les autres pour que toute la recette soit juste.</l-fr><l-en>One amount is given, in blue. Set the others so that the whole recipe is right.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Dans quel sens?</l-fr><l-en>2. Which way up?</l-en></h2>
+  <p><l-fr>Choisis le rapport molaire qui donne ce qu’on cherche.</l-fr><l-en>Choose the mole ratio that gives what we want.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Autant de calculs que tu veux</l-fr><l-en>3. As many calculations as you like</l-en></h2>
+  <p><l-fr>Écris le nombre et son unité, ou le nombre seul. Trois chiffres significatifs.</l-fr><l-en>Write the number with its unit, or the number alone. Three significant digits.</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Conservé, ou pas toujours?</l-fr><l-en>4. Conserved, or not always?</l-en></h2>
+  <p><l-fr>Compare l’avant et l’après d’une réaction.</l-fr><l-en>Compare before and after a reaction.</l-en></p>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Les étapes du calcul</l-fr><l-en>5. The steps of the calculation</l-en></h2>
+  <p><l-fr>Combien de moles d’eau se forment quand on brûle 0,50 mol de propane? Place les étapes en ordre.</l-fr><l-en>How many moles of water form when 0.50 mol of propane burns? Put the steps in order.</l-en></p>
+  <div class="ordre" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Des moles aux moles</l-fr><l-en>6. From moles to moles</l-en></h2>
+  <p><l-fr>Réaction : 4 Fe + 3 O<sub>2</sub> → 2 Fe<sub>2</sub>O<sub>3</sub>.</l-fr><l-en>Reaction: 4 Fe + 3 O<sub>2</sub> → 2 Fe<sub>2</sub>O<sub>3</sub>.</l-en></p>
+  <div class="calcul" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Les mots de la leçon</l-fr><l-en>8. The words of the lesson</l-en></h2>
+  <div class="cartes" data-exercice="7"></div>
+</section>
+<section class="notes" id="ex9">
+  <h2><l-fr>9. Explique</l-fr><l-en>9. Explain</l-en></h2>
+  <div class="ecrit" data-exercice="8"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#coussin"><l-fr>Le coussin gonflable</l-fr><l-en>The airbag</l-en></a></li><li><a href="#catalyseur"><l-fr>Le pot catalytique</l-fr><l-en>The catalytic converter</l-en></a></li></ul>
+
+<section class="notes" id="coussin">
+  <h2><l-fr>Le coussin gonflable</l-fr><l-en>The airbag</l-en></h2>
+  <div class="fr"><p>Les premiers coussins gonflables contenaient un solide, l’azoture de sodium. Au choc, il se décompose en une fraction de seconde :</p><p class="eq">2 NaN<sub>3</sub> → 2 Na + 3 N<sub>2</sub></p><p>Avec 130 g de ce solide, soit 2,00 mol, le rapport molaire donne le reste :</p><ul><li>2,00 × 3 ÷ 2 = 3,00 mol de diazote</li><li>à 0 °C et 101,3 kPa, 3,00 × 22,4 = 67 L de gaz</li></ul><p>L’azoture de sodium est très toxique. La plupart des fabricants utilisent maintenant un autre solide, le nitrate de guanidine. Une mole de ce solide donne 3 moles de vapeur d’eau et 2 moles de diazote.</p><p>À toi : combien de moles de gaz obtient-on avec 0,50 mol de nitrate de guanidine?</p></div>
+  <div class="en"><p>The first airbags held a solid, sodium azide. In a crash, it breaks down in a fraction of a second:</p><p class="eq">2 NaN<sub>3</sub> → 2 Na + 3 N<sub>2</sub></p><p>With 130 g of this solid, or 2.00 mol, the mole ratio gives the rest:</p><ul><li>2.00 × 3 ÷ 2 = 3.00 mol of nitrogen</li><li>at 0 °C and 101.3 kPa, 3.00 × 22.4 = 67 L of gas</li></ul><p>Sodium azide is very toxic. Most makers now use another solid, guanidine nitrate. One mole of this solid gives 3 moles of water vapour and 2 moles of nitrogen.</p><p>Your turn: how many moles of gas come from 0.50 mol of guanidine nitrate?</p></div>
+</section>
+<section class="notes" id="catalyseur">
+  <h2><l-fr>Le pot catalytique</l-fr><l-en>The catalytic converter</l-en></h2>
+  <div class="fr"><p>Sous une voiture à essence, le pot catalytique transforme des gaz toxiques. Le monoxyde de carbone y brûle :</p><p class="eq">2 CO + O<sub>2</sub> → 2 CO<sub>2</sub></p><p>Il débarrasse aussi les gaz du monoxyde d’azote :</p><p class="eq">2 CO + 2 NO → 2 CO<sub>2</sub> + N<sub>2</sub></p><p>La première réaction demande du dioxygène, la deuxième demande du monoxyde de carbone. Trop d’air, et le NO passe. Pas assez d’air, et le CO passe. Une sonde mesure donc le dioxygène dans les gaz, et l’ordinateur du moteur corrige sans cesse le mélange d’air et d’essence pour rester près du bon rapport.</p><p>À toi : combien de moles de dioxygène faut-il pour brûler 3,0 mol de monoxyde de carbone?</p></div>
+  <div class="en"><p>Under a gasoline car, the catalytic converter changes toxic gases. Carbon monoxide burns in it:</p><p class="eq">2 CO + O<sub>2</sub> → 2 CO<sub>2</sub></p><p>It also removes nitrogen monoxide from the gases:</p><p class="eq">2 CO + 2 NO → 2 CO<sub>2</sub> + N<sub>2</sub></p><p>The first reaction needs oxygen, the second needs carbon monoxide. Too much air, and NO gets through. Not enough air, and CO gets through. So a sensor measures the oxygen in the gases, and the engine computer keeps correcting the mixture of air and gasoline to stay close to the right ratio.</p><p>Your turn: how many moles of oxygen are needed to burn 3.0 mol of carbon monoxide?</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/chemistry-atoms-first-2e/pages/7-3-reaction-stoichiometry">OpenStax : Reaction Stoichiometry</a></li><li><a href="https://www.chemguide.co.uk/14to16/largescale/ammonia.html">Chemguide : Manufacturing ammonia, the Haber Process</a></li><li><a href="https://teachchemistry.org/pdf/2021/11/23/14/57/21/53524b03-0cd7-468a-91d5-9688ef155ba7/the-story-behind-defective-airbags.pdf">American Chemical Society, ChemMatters : The story behind defective airbags</a></li><li><a href="https://www.pharmachoice.com/?p=71375">PharmaChoice : comprimés de 311 mg d’hydroxyde de magnésium</a></li><li><a href="https://chemguide.co.uk/physical/catalysis/introduction.html">Chemguide : Types of catalysis</a></li><li><a href="https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_%28Physical_and_Theoretical_Chemistry%29/Kinetics/07%3A_Case_Studies-_Kinetics/7.01%3A_Catalytic_Converters">LibreTexts : Catalytic Converters</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH3U : D1.4, D2.4, D3.1</l-fr><l-en>SCH3U curriculum (codes of the French document): D1.4, D2.4, D3.1</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="moleculaire.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>De la formule empirique à la formule moléculaire</l-fr><l-en>From empirical to molecular formula</l-en></a>
+<a rel="next" href="stoechiometrie.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Les calculs stœchiométriques</l-fr><l-en>Stoichiometry calculations</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chemistry, Grade 11</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sch3u/rapports.html" data-title="Lire une équation en moles | SCH3U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Matière et liaisons</a>
+<a data-to="index.html#C">Réactions</a>
+<a data-to="index.html#D">Quantités</a>
+<a data-to="index.html#E">Solutions</a>
+<a data-to="index.html#F">Gaz et atmosphère</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mole, gaz, acide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sch3u/rapports.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chimie, 11<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

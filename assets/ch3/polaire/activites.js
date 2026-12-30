@@ -33,7 +33,7 @@ const ACTIVITES = {
     const S = S3.labo(root, 18, 4.6, [10, 5.6], (D_, t) => {
       T = t; const v = D_.v, y = .1; if (V.m === 'mol') { Ch.mol3(V.cle, 0, y, { z: v ? 2.0 : 1.35, ry: t * .55, rx: .25 }); return; }
       const n = V.L.length, w = v ? 2.7 : 2.35, X = n === 4 ? (v ? [-3.95, -1.6, 1.6, 3.95].map(q => q * .98) : [-6.6, -3.6, 3.6, 6.6]) : (v ? [-2.2, 2.2] : [-2.2, 2.2]); V.L.forEach((s, i) => { const q = n === 4 && v ? 1.75 : w; Ma.carreau(St.Z(s), X[i], y, q, 1, { nom: false, masse: PO_N(PO_EN(s)), c: s === 'H' ? '#eef1f7' : undefined }); }); if (n === 4) { D.big(S3.mot('ou', 'or'), 0, y, v ? .5 : .62, 1, { w: 600, c: '#6b7690', note: false }); for (const k of [0, 2]) D.ligne([[X[k] + (v ? .95 : 1.28), y], [X[k + 1] - (v ? .95 : 1.28), y]], INK, .07, 1); } else D.ligne([[X[0] + w / 2 + .12, y], [X[1] - w / 2 - .12, y]], INK, .09, 1);
-    }, { bas: 1 });
+    }, { bas: 1, tel: 1 });
     const pris = (L_, n, k) => L_[Math.floor(hasard(n * 7 + k) * L_.length) % L_.length], ordre = (p, n) => ['Na', 'K', 'Mg'].includes(p[0]) || hasard(n * 5 + 2) < .5 ? p : [p[1], p[0]], melee = (C, bon, n) => { const O = C.map((c, i) => [hasard(n * 13 + i * 3 + 1), i]).sort((a, b) => a[0] - b[0]).map(q => q[1]); return { choix: O.map(i => C[i][0]), non: O.map(i => C[i][1] || ['', '']), bon: O.indexOf(bon) }; };
     S3.tirage(S.z, n => {
       const k = [0, 1, 2, 4, 3][n % 5];

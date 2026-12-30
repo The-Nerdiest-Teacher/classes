@@ -21,20 +21,26 @@ const S3 = {
   sci(v, d = 2) { if (!v) return '0'; let e = Math.floor(Math.log10(Math.abs(v)) + 1e-12), m = v / 10 ** e; if (Math.abs(+m.toFixed(d)) >= 10) { m /= 10; e++; } return this.nb(m, d) + '\u00a0×\u00a010' + this.exp(e); },
   sig(v, s = 3) { if (!v) return '0'; let e = Math.floor(Math.log10(Math.abs(v)) + 1e-12); if (Math.abs(+(v / 10 ** e).toFixed(s - 1)) >= 10) e++; return e < -3 || e > 4 || e > s ? this.sci(v, s - 1) : this.nb(v, Math.max(0, s - 1 - e)); },
   pc: (v, d = 0) => S3.nb(v, d) + (LG === 'en' ? '%' : '\u00a0%'),                                    // 63 % or 63%
+  /* numbers in the questions of activites.js. S3.vg('1.5 g') = '1,5 g' (French text made from English numbers). S3.T(1.5, 3) = '1.50': s significant digits, English way. S3.lire('51,2 %') = 51.2: the number that was typed. S3.pres(a, b, k): a is b within the part k. S3.rep(51.17, '%') = every way of writing it with 3 digits, one more or less in the last one, for the rep of S3.saisie */
+  vg(s) { return String(s).replace(/(\d)\.(\d)/g, '$1,$2'); },
+  T(x, s = 3) { const q = +x.toPrecision(s), a = Math.abs(q); return a >= 10 ** s || (a && a < 1e-4) ? String(q) : q.toPrecision(s); },
+  lire(s) { const m = String(s).replace(/[\s\u00a0\u202f]/g, '').match(/-?\d*[.,]?\d+(?:e[+-]?\d+)?/i); return m ? parseFloat(m[0].replace(',', '.')) : NaN; },
+  pres(a, b, k = .012) { return Math.abs(a - b) <= Math.abs(b) * k; },
+  rep(x, u, s = 3) { const d = 10 ** (Math.floor(Math.log10(Math.abs(x))) - s + 1), T = [...new Set([-1, 0, 1].flatMap(k => { const y = +x.toPrecision(s) + k * d; return [S3.T(y, s), String(+S3.T(y, s))]; }))].flatMap(q => u ? [q, q + ' ' + u, q + u] : [q]); return [T.map(q => q.replace('.', ',')), T]; },
 
   /* ================= a written calculation =================
      S3.calc(['n =', ['m', 'M'], '=', ['12,0 <g>', '40,31 <g>/mol'], '= 0,298 mol'], x, y, .6, al, { k: i => opacity of the part i, barre: 0 to 1 })
-     A part is a text or a fraction [top, bottom]. <g> = a unit that gets crossed out when o.barre goes from 0 to 1 (a number, or i => number). '|' starts a new line, '¦' only on a phone.
-     o.c = { 4: GREEN } colour of a part, o.larg = width allowed (a long calculation is made smaller: cut it with ¦), o.al = 'left': x is the left edge. Gives back the places [[x, y, half width], ...] */
+     A part is a text or a fraction [top, bottom]. <g> = a unit that gets crossed out when o.barre goes from 0 to 1 (a number, or (i, j) => number, j = 1 for the bottom of a fraction). '|' starts a new line, '¦' only on a phone.
+     o.c = { 4: GREEN } colour of a part, o.larg = width allowed (a long calculation is made smaller: cut it with ¦), o.inter = more room between the lines, o.al = 'left': x is the left edge. Gives back the places [[x, y, half width], ...] */
   calc(parts, x, y, size = .6, al = 1, o = {}) {
     if (al < .01) return []; const b = D.bords, gauche = o.al === 'left', larg = o.larg || (gauche ? b.r - x - .3 : Math.min(b.r - x, x - b.l) * 2 - .5), R = [[]]; let n = 0;
     for (const p of parts) { if (p === '|' || (p === '¦' && D.v)) R.push([]); else if (p !== '¦') R[R.length - 1].push([p, n++]); }
     const nu = s => s.replace(/[<>]/g, ''), l = (s, e) => D.width(nu(s), e * D.u, 650) / D.u, lp = (p, e) => Array.isArray(p) ? Math.max(l(p[0], e), l(p[1], e)) + .3 * e : l(p, e), tout = (q, e) => q.reduce((a, [p], i) => a + lp(p, e) + (i ? .34 * e : 0), 0);
-    const e = Math.min(size, ...R.filter(q => q.length).map(q => size * larg / tout(q, size))), H = R.map(q => (q.some(([p]) => Array.isArray(p)) ? 2.8 : 1.6) * e), lu = [], K = i => o.k ? cl(o.k(i)) : 1, bar = i => typeof o.barre === 'function' ? o.barre(i) : o.barre || 0; let Y = y + H.reduce((a, h) => a + h, 0) / 2;
+    const e = Math.min(size, ...R.filter(q => q.length).map(q => size * larg / tout(q, size))), H = R.map(q => ((q.some(([p]) => Array.isArray(p)) ? 2.8 : 1.6) + (o.inter || 0)) * e), lu = [], K = i => o.k ? cl(o.k(i)) : 1, bar = (i, j = 0) => typeof o.barre === 'function' ? o.barre(i, j) : o.barre || 0; let Y = y + H.reduce((a, h) => a + h, 0) / 2;
     const mot = (s, cx, cy, a, c, k) => { let X = cx - l(s, e) / 2; for (const q of s.split(/(<[^>]*>)/).filter(Boolean)) { const m = nu(q), w = l(m, e); D.big(m, X + w / 2, cy, e, a, { c, w: 650, note: false }); if (q[0] === '<' && k > 0) D.ligne([[X - .06 * e, cy - .38 * e], [L(X - .06 * e, X + w + .06 * e, k), L(cy - .38 * e, cy + .38 * e, k)]], RED, .085 * e, a); X += w; } };
     R.forEach((q, r) => {
       const cy = Y - H[r] / 2, X0 = gauche ? x : x - tout(q, e) / 2; let X = X0; Y -= H[r];
-      for (const [p, i] of q) { const w = lp(p, e), a = al * K(i), c = (o.c && o.c[i]) || INK, cx = X + w / 2; lu[i] = [cx, cy, w / 2]; X += w + .34 * e; if (a < .01) continue; if (Array.isArray(p)) { mot(p[0], cx, cy + .70 * e, a, c, bar(i)); D.ligne([[cx - w / 2, cy], [cx + w / 2, cy]], c, .07 * e, a); mot(p[1], cx, cy - .72 * e, a, c, bar(i)); } else mot(p, cx, cy, a, c, bar(i)); }
+      for (const [p, i] of q) { const w = lp(p, e), a = al * K(i), c = (o.c && o.c[i]) || INK, cx = X + w / 2; lu[i] = [cx, cy, w / 2]; X += w + .34 * e; if (a < .01) continue; if (Array.isArray(p)) { mot(p[0], cx, cy + .70 * e, a, c, bar(i, 0)); D.ligne([[cx - w / 2, cy], [cx + w / 2, cy]], c, .07 * e, a); mot(p[1], cx, cy - .72 * e, a, c, bar(i, 1)); } else mot(p, cx, cy, a, c, bar(i)); }
       if (al > .5) { const v = q.filter(([, i]) => K(i) > .5); if (v.length) { const g = lu[v[0][1]], d = lu[v[v.length - 1][1]]; D.boites.push({ s: 'calcul ' + v.map(([p]) => Array.isArray(p) ? p.join('/') : p).join(' '), m: 1, x: D.X(g[0] - g[2]), y: D.Y(cy + H[r] * .46), w: (d[0] + d[2] - g[0] + g[2]) * D.u, h: H[r] * .92 * D.u, px: e * D.u }); } }
     });
     return lu;
@@ -117,11 +123,11 @@ const S3 = {
 
   /* ================= for activites.js =================
      const S = S3.labo(root, 18, 8, [10, 11], (d, t, dt) => { ... }, o): S.z = zone of the sliders (Ch.curseur(S.z, ...)), S.rang = zone of the buttons, S.d = the canvas (S.d.peindre(), S.d.v on a phone), S.dit(fr, en) = the sentence under the picture,
-     S.bouton(fr, en, f, 'clair'). o.fixe = 1: drawn only when S.d.peindre() is called, o.but = [fr, en] a line above, o.bas = 1: picture first, sliders under it. Give the draw function values that exist: it can be called before the sliders are made */
+     S.bouton(fr, en, f, 'clair'). o.fixe = 1: drawn only when S.d.peindre() is called, o.but = [fr, en] a line above, o.bas = 1: picture first, sliders under it, o.tel = 1: needed when the phone picture is wider than 1.35 times its height (without it, it is drawn small, with the units of the computer, and d.v is false). Give the draw function values that exist: it can be called before the sliders are made */
   labo(root, w, h, tel, f, o = {}) {
-    root.innerHTML = ''; const but = el('p', 'commandes'), z = el('div', 'reglages'), rang = el('div', 'choixs'), c = el('canvas'), p = el('p', 'effet'); let dernier = ''; p.setAttribute('role', 'status'); c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Simulation');
+    const petit = o.tel && matchMedia('(max-width:640px)').matches; if (petit) [w, h] = tel; root.innerHTML = ''; const but = el('p', 'commandes'), z = el('div', 'reglages'), rang = el('div', 'choixs'), c = el('canvas'), p = el('p', 'effet'); let dernier = ''; p.setAttribute('role', 'status'); c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Simulation');
     root.append(...(o.but ? [but] : []), ...(o.bas ? [c, z, rang, p] : [z, rang, c, p])); if (o.but) but.innerHTML = deux(o.but); const S = { z, rang, c, but, p, dit(fr, en) { const s = deux([fr, en ?? fr]); if (s !== dernier) { dernier = s; p.innerHTML = s; } }, bouton(fr, en, g, k = '') { const b = bouton(k, bi(fr, en), g); rang.append(b); return b; } };
-    if (o.fixe) { const T = tel && matchMedia('(max-width:640px)').matches ? tel : [w, h]; c.style.aspectRatio = T[0] + ' / ' + T[1]; S.d = toile(c, w, h, d => Ch.sur(d, () => f(d, 0, 0)), tel); quandLangue(() => S.d.peindre()); } else S.d = Ch.anime(c, w, h, f, tel); return S;
+    if (o.fixe) { const T = tel && matchMedia('(max-width:640px)').matches ? tel : [w, h]; c.style.aspectRatio = T[0] + ' / ' + T[1]; S.d = toile(c, w, h, d => Ch.sur(d, () => f(d, 0, 0)), tel); quandLangue(() => S.d.peindre()); } else S.d = Ch.anime(c, w, h, f, tel); if (petit) Object.defineProperty(S.d, 'v', { get: () => true, set() {} }); return S;
   },
   ligne_(zone) { const q = el('p', 'commandes'); if (zone.lastElementChild && zone.lastElementChild.tagName === 'CANVAS') q.style.marginTop = '16px'; return q; },
   /* a number to find: S3.reponse(zone, ['n', 'n'], ['mol', 'mol'], () => right value, .02 (part of the value), () => [fr, en] the working, () => [fr, en] a hint). Gives back { vide(), montre(bool) } */

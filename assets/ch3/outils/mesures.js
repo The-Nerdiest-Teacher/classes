@@ -5,7 +5,7 @@ const Me = {
   C: { sur: '#1f55e0', est: '#c96a00', zero: '#8e99ae' },
 
   /* a number written the French way, in the language of the picture: Me.ecris('1 300,5 g') = 1,300.5 g in English */
-  ecris(s) { if (LG !== 'en') return s; const [a, b] = s.split(/,(?=\d)/); const A = a.replace(/(\d)[\s\u00a0\u202f](?=\d{3})/g, '$1,'); return b == null ? A : A + '.' + b; },
+  ecris(s) { return LG !== 'en' ? s : s.replace(/\d+(?:[\s\u00a0\u202f]\d{3})*(?:,\d+)?/g, m => { const [a, b] = m.split(','), A = a.replace(/[\s\u00a0\u202f]/g, ','); return b == null ? A : A + '.' + b; }); },
   /* a measurement digit by digit: Me.num('0,00621 kg', x, y, size, al): certain digits in blue, the estimated one in orange, zeros that do not count in grey. (x, y) = middle, or left edge with o.al = 'left'.
      o.n = how many digits count (without it, all those from the first one that is not a zero), o.est = 0: no estimated digit, o.sous = 0 to 1: a line under each digit that counts, o.nu = 0 to 1: everything in ink, o.k = i => opacity of the character i, o.w = weight, o.c = ink.
      Gives back the place of each character [[x, y, width, kind], ...]: kind = 'sur', 'est', 'zero', 'plus' (a digit too many) or 'mot' */

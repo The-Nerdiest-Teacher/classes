@@ -24,9 +24,9 @@ const ACTIVITES = {
   /* endless questions; the map above shows the way, and the answer once it is found */
   calculs(root) {
     let Q = null, fini = false; const S = S3.labo(root, 18, 4.2, [10, 4.4], d => {
-      if (!Q) return; const v = d.v, g = k => S3.sig(k, 3), nm = S3.mot(...Q.c.p), T = v ? 9.6 : 15; if (Q.sorte === 'n>a') Qu.carte({ x: 0, y: 0, w: T, tel: 0, size: v ? .34 : .5, A: 'a', B: 'b', entre: [], sort: ['N'], noms: { nA: S3.mot('mol de|', 'mol of|') + Q.c.f, nB: S3.mot('mol d’atomes|', 'mol of|') + Q.el + S3.mot('', ' atoms'), NB: S3.mot('atomes|', '') + Q.el + S3.mot('', '|atoms') }, ops: { 'nA>nB': '× ' + (fini ? Q.x : '?'), 'nB>NB': '× N~A~' }, val: { nA: g(Q.mol), nB: fini ? g(Q.mol * Q.x) : '?', NB: fini ? S3.sci(Q.N * Q.x, 2) : '?' }, pas: fini ? 2 : 0 });
+      if (!Q) return; const v = d.v, g = k => S3.sig(k, 3), nm = S3.mot(...Q.c.p), T = v ? 9.6 : 15; if (Q.sorte === 'n>a') Qu.carte({ x: 0, y: 0, w: T, tel: 0, size: v ? .32 : .5, A: 'a', B: 'b', entre: [], sort: ['N'], noms: { nA: S3.mot('mol de|', 'mol of|') + Q.c.f, nB: S3.mot('mol d’atomes|', 'mol of|') + Q.el + S3.mot('', ' atoms'), NB: S3.mot('atomes|', '') + Q.el + S3.mot('', '|atoms') }, ops: { 'nA>nB': '× ' + (fini ? Q.x : '?'), 'nB>NB': '× N~A~' }, val: { nA: g(Q.mol), nB: fini ? g(Q.mol * Q.x) : '?', NB: fini ? S3.sci(Q.N * Q.x, 2) : '?' }, pas: fini ? 2 : 0 });
       else { const a = Q.sorte === 'n>N'; Qu.carte({ x: 0, y: 0, w: T, tel: 0, size: v ? .42 : .56, gauche: [], noms: { n: S3.mot('n : moles', 'n: moles'), N: 'N' + S3.mot(' : ', ': ') + nm }, val: { n: a || fini ? g(Q.mol) + ' mol' : '?', N: !a || fini ? S3.sci(Q.N, 2) : '?' }, k: { [a ? 'N>n' : 'n>N']: 0 }, ops: fini ? {} : { 'n>N': '?', 'N>n': '?' }, chemin: a ? ['n', 'N'] : ['N', 'n'], pas: fini ? 1 : 0 }); }
-    }, { fixe: 1, bas: 1 }); S.p.remove(); S.rang.remove(); S.z.remove(); S.but.remove();
-    Qu.champs(root, n => Qu.probleme(n, ['n>N', 'N>n', 'n>a'], { min: .02, max: 8 }), { change(q) { Q = q; fini = false; S.d.peindre(); }, oui() { fini = true; S.d.peindre(); } });
+    }, { fixe: 1, bas: 1, tel: 1 }); S.p.remove(); S.rang.remove(); S.z.remove(); S.but.remove();
+    Qu.champs(root, n => Qu.probleme(n, ['n>N', 'N>n', 'n>a'], { min: .02, max: 8 }), { change(q) { Q = q; fini = false; S.d.peindre(); }, oui() { fini = true; S.d.peindre(); }, vu() { fini = true; S.d.peindre(); } });
   }
 };

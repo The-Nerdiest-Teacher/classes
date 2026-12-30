@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La formule empirique | SCH3U</title>
+<meta name="description" content="Avec des masses ou des pourcentages, on peut remonter jusqu’au plus petit rapport entre les atomes d’un composé.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ch3/empirique/lecon.js" defer></script>
+<script src="../assets/chi/outils/molecules.js" defer></script>
+<script src="../assets/chi/outils/chimie.js" defer></script>
+<script src="../assets/ch3/outils/commun.js" defer></script>
+<script src="../assets/ch3/outils/nombres.js" defer></script>
+<script src="../assets/ch3/outils/mesures.js" defer></script>
+<script src="../assets/ch3/outils/quantites.js" defer></script>
+<script src="../assets/ch3/outils/reactions.js" defer></script>
+<script src="../assets/ch3/empirique/film.js" defer></script>
+<script src="../assets/ch3/empirique/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sch3u" data-lesson="empirique" data-media="../ch3/empirique/" data-world="ch3D">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Matière et liaisons</a>
+<a href="index.html#C">Réactions</a>
+<a href="index.html#D">Quantités</a>
+<a href="index.html#E">Solutions</a>
+<a href="index.html#F">Gaz et atmosphère</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mole, gaz, acide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sch3u/empirique.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Quantités et réactions chimiques</l-fr><l-en>Quantities in chemical reactions</l-en></a></p>
+<h1><l-fr>La formule empirique</l-fr><l-en>Empirical formula</l-en></h1>
+<p class="intro"><l-fr>Avec des masses ou des pourcentages, on peut remonter jusqu’au plus petit rapport entre les atomes d’un composé.</l-fr><l-en>From masses or percentages, we can work back to the smallest ratio between the atoms of a compound.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : La formule empirique" data-en="Animated lesson: Empirical formula">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">La formule empirique</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="La formule empirique"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#methode"><l-fr>La méthode, pas à pas</l-fr><l-en>The method, step by step</l-en></a></li><li><a href="#multiplier"><l-fr>Par quel nombre multiplier?</l-fr><l-en>Which number to multiply by?</l-en></a></li><li><a href="#magnesium"><l-fr>Au laboratoire : l’oxyde de magnésium</l-fr><l-en>In the lab: magnesium oxide</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common traps</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>trouver la formule empirique d’une molécule</l-fr><l-en>find the empirical formula of a molecule</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>passer de deux masses à une formule</l-fr><l-en>go from two masses to a formula</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>diviser par le plus petit nombre de moles</l-fr><l-en>divide by the smallest number of moles</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>utiliser 100 g pour changer des pourcentages en masses</l-fr><l-en>use 100 g to turn percentages into masses</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>multiplier un rapport qui n’est pas entier</l-fr><l-en>multiply a ratio that is not whole</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>vérifier une formule en recalculant les pourcentages</l-fr><l-en>check a formula by calculating the percentages again</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Le plus petit rapport</l-fr><l-en>The smallest ratio</l-en></td><td><l-fr>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> devient CH<sub>2</sub>O : on divise tous les indices par le même nombre.</l-fr><l-en>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> becomes CH<sub>2</sub>O: divide all the subscripts by the same number.</l-en></td><td><l-fr>H<sub>2</sub>O reste H<sub>2</sub>O : 2 et 1 ne se simplifient pas.</l-fr><l-en>H<sub>2</sub>O stays H<sub>2</sub>O: 2 and 1 cannot be simplified.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>À partir de deux masses</l-fr><l-en>From two masses</l-en></td><td><l-fr>masse de chaque élément ÷ sa masse molaire = ses moles</l-fr><l-en>mass of each element ÷ its molar mass = its moles</l-en></td><td><l-fr>Le rapport des moles est aussi le rapport des atomes.</l-fr><l-en>The ratio of moles is also the ratio of atoms.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Diviser par le plus petit nombre</l-fr><l-en>Dividing by the smallest number</l-en></td><td><l-fr>Le plus petit nombre de moles devient 1.</l-fr><l-en>The smallest number of moles becomes 1.</l-en></td><td><l-fr>Deux oxydes du même métal ont deux rapports différents.</l-fr><l-en>Two oxides of the same metal have two different ratios.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe3a1">4</button></td><td><l-fr>À partir des pourcentages</l-fr><l-en>From percentages</l-en></td><td><l-fr>Dans 100 g, 40,0 % de calcium font 40,0 g de calcium.</l-fr><l-en>In 100 g, 40.0% calcium makes 40.0 g of calcium.</l-en></td><td><l-fr>Le rapport ne dépend pas de la masse choisie : 100 g est juste plus commode.</l-fr><l-en>The ratio does not depend on the mass chosen: 100 g is just handier.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe3a1">5</button></td><td><l-fr>Quand le rapport n’est pas entier</l-fr><l-en>When the ratio is not whole</l-en></td><td><l-fr>1,50 × 2 = 3; 1,33 × 3 ≈ 4; 1,67 × 3 ≈ 5; 1,25 × 4 = 5</l-fr><l-en>1.50 × 2 = 3; 1.33 × 3 ≈ 4; 1.67 × 3 ≈ 5; 1.25 × 4 = 5</l-en></td><td><l-fr>On n’arrondit que de très près : 1,02 devient 1, mais 1,50 ne devient ni 1 ni 2.</l-fr><l-en>Round only when it is very close: 1.02 becomes 1, but 1.50 becomes neither 1 nor 2.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Vérifier sa formule</l-fr><l-en>Checking the formula</l-en></td><td><l-fr>3 × 12,01 g ÷ 88,07 g × 100 % = 40,9 % de carbone</l-fr><l-en>3 × 12.01 g ÷ 88.07 g × 100% = 40.9% carbon</l-en></td><td><l-fr>La vraie molécule est deux fois plus grande : C<sub>6</sub>H<sub>8</sub>O<sub>6</sub>. C’est le sujet de la prochaine leçon.</l-fr><l-en>The real molecule is twice as large: C<sub>6</sub>H<sub>8</sub>O<sub>6</sub>. That is the topic of the next lesson.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>La méthode, pas à pas</l-fr><l-en>The method, step by step</l-en></h2>
+  <div class="fr"><p><b>Exemple : un composé contient 43,6 % de phosphore et 56,4 % d’oxygène.</b></p><ol><li><b>100 g.</b> 43,6 g de P et 56,4 g de O</li><li><b>Moles.</b> P : 43,6 ÷ 30,97 = 1,41 mol. O : 56,4 ÷ 16,00 = 3,53 mol</li><li><b>Diviser par le plus petit.</b> P : 1,41 ÷ 1,41 = 1,00. O : 3,53 ÷ 1,41 = 2,50</li><li><b>Multiplier, s’il le faut.</b> 1,00 × 2 = 2 et 2,50 × 2 = 5</li><li><b>Écrire.</b> P<sub>2</sub>O<sub>5</sub></li><li><b>Vérifier.</b> 2 × 30,97 ÷ 141,94 = 43,6 % de phosphore</li></ol><p>Garde trois chiffres jusqu’à la division. Si tu arrondis trop tôt, 2,50 peut devenir 2,57 ou 2,33.</p></div>
+  <div class="en"><p><b>Example: a compound is 43.6% phosphorus and 56.4% oxygen.</b></p><ol><li><b>100 g.</b> 43.6 g of P and 56.4 g of O</li><li><b>Moles.</b> P: 43.6 ÷ 30.97 = 1.41 mol. O: 56.4 ÷ 16.00 = 3.53 mol</li><li><b>Divide by the smallest.</b> P: 1.41 ÷ 1.41 = 1.00. O: 3.53 ÷ 1.41 = 2.50</li><li><b>Multiply, if needed.</b> 1.00 × 2 = 2 and 2.50 × 2 = 5</li><li><b>Write.</b> P<sub>2</sub>O<sub>5</sub></li><li><b>Check.</b> 2 × 30.97 ÷ 141.94 = 43.6% phosphorus</li></ol><p>Keep three digits until the division. If you round too early, 2.50 can turn into 2.57 or 2.33.</p></div>
+</section>
+<section class="notes" id="multiplier">
+  <h2><l-fr>Par quel nombre multiplier?</l-fr><l-en>Which number to multiply by?</l-en></h2>
+  <div class="fr"><p>Regarde ce qui suit la virgule, une fois la division faite.</p><table><thead><tr><th>On lit environ</th><th>On multiplie par</th></tr></thead><tbody><tr><td>,00</td><td>1 : c’est déjà entier</td></tr><tr><td>,50</td><td>2</td></tr><tr><td>,33 ou ,67</td><td>3</td></tr><tr><td>,25 ou ,75</td><td>4</td></tr><tr><td>,20 ,40 ,60 ou ,80</td><td>5</td></tr></tbody></table><p>On multiplie <b>tous</b> les nombres, même ceux qui sont déjà entiers.</p></div>
+  <div class="en"><p>Look at what follows the decimal point, once you have divided.</p><table><thead><tr><th>We read about</th><th>We multiply by</th></tr></thead><tbody><tr><td>.00</td><td>1: it is already whole</td></tr><tr><td>.50</td><td>2</td></tr><tr><td>.33 or .67</td><td>3</td></tr><tr><td>.25 or .75</td><td>4</td></tr><tr><td>.20 .40 .60 or .80</td><td>5</td></tr></tbody></table><p>Multiply <b>all</b> the numbers, even those that are already whole.</p></div>
+</section>
+<section class="notes" id="magnesium">
+  <h2><l-fr>Au laboratoire : l’oxyde de magnésium</l-fr><l-en>In the lab: magnesium oxide</l-en></h2>
+  <div class="fr"><ol><li>Frotte le ruban de magnésium avec du papier émeri, puis enroule-le sans le serrer.</li><li>Pèse le creuset avec son couvercle, puis avec le magnésium.</li><li>Chauffe. Soulève un peu le couvercle avec des pinces de temps en temps, pour laisser entrer l’air.</li><li>Quand plus rien ne change, laisse refroidir et pèse. Recommence jusqu’à masse constante.</li></ol><p><b>D’où viennent les écarts?</b> Si le couvercle reste fermé, il reste du métal gris : pas assez d’oxygène. S’il reste ouvert, une fumée blanche s’échappe : de l’oxyde est perdu. Dans les deux cas, le rapport trouvé est trop petit.</p><p>Certains protocoles ajoutent quelques gouttes d’eau, au cas où le magnésium aurait aussi réagi avec l’azote de l’air. Des essais publiés par l’Université de Waterloo n’en ont pas trouvé.</p><p>Ne regarde jamais directement du magnésium qui brûle.</p></div>
+  <div class="en"><ol><li>Rub the magnesium ribbon with emery paper, then coil it loosely.</li><li>Weigh the crucible with its lid, then with the magnesium.</li><li>Heat. Lift the lid a little with tongs from time to time, to let air in.</li><li>When nothing changes any more, let it cool and weigh it. Repeat until the mass is constant.</li></ol><p><b>Where do the differences come from?</b> If the lid stays closed, some grey metal is left: not enough oxygen. If it stays open, white smoke escapes: oxide is lost. Either way, the ratio found is too small.</p><p>Some procedures add a few drops of water, in case the magnesium also reacted with the nitrogen in the air. Tests published by the University of Waterloo found none.</p><p>Never look directly at burning magnesium.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common traps</l-en></h2>
+  <div class="fr"><ul><li><b>Lire la formule dans les grammes.</b> 40 g, 12 g et 48 g ne donnent pas Ca<sub>40</sub>C<sub>12</sub>O<sub>48</sub>. Il faut passer aux moles.</li><li><b>Arrondir 1,50.</b> On multiplie tout par 2.</li><li><b>Ne multiplier qu’un seul nombre.</b> Le rapport changerait.</li><li><b>Prendre 32,00 g/mol pour l’oxygène.</b> Dans un composé, on compte des atomes O, pas des molécules O<sub>2</sub> : 16,00 g/mol.</li><li><b>Prendre la masse de l’oxyde pour celle de l’oxygène.</b> La masse d’oxygène est la différence entre l’oxyde et le métal.</li></ul></div>
+  <div class="en"><ul><li><b>Reading the formula in the grams.</b> 40 g, 12 g and 48 g do not give Ca<sub>40</sub>C<sub>12</sub>O<sub>48</sub>. We have to change to moles.</li><li><b>Rounding 1.50.</b> Multiply everything by 2.</li><li><b>Multiplying just one number.</b> The ratio would change.</li><li><b>Using 32.00 g/mol for oxygen.</b> In a compound, we count O atoms, not O<sub>2</sub> molecules: 16.00 g/mol.</li><li><b>Taking the mass of the oxide for that of the oxygen.</b> The mass of oxygen is the difference between the oxide and the metal.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Fais tomber juste</l-fr><l-en>1. Make it land on whole numbers</l-en></a></li><li><a href="#ex2"><l-fr>2. Le creuset et son couvercle</l-fr><l-en>2. The crucible and its lid</l-en></a></li><li><a href="#ex3"><l-fr>3. Autant de formules que tu veux</l-fr><l-en>3. As many formulas as you like</l-en></a></li><li><a href="#ex4"><l-fr>4. Peut-on simplifier?</l-fr><l-en>4. Can it be simplified?</l-en></a></li><li><a href="#ex5"><l-fr>5. Des pourcentages à la formule</l-fr><l-en>5. From percentages to the formula</l-en></a></li><li><a href="#ex6"><l-fr>6. Une étape à la fois</l-fr><l-en>6. One step at a time</l-en></a></li><li><a href="#ex7"><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></a></li><li><a href="#ex8"><l-fr>8. Les mots de la leçon</l-fr><l-en>8. The words of the lesson</l-en></a></li><li><a href="#ex9"><l-fr>9. Explique</l-fr><l-en>9. Explain</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Fais tomber juste</l-fr><l-en>1. Make it land on whole numbers</l-en></h2>
+  <p><l-fr>Après la division, certains rapports ne sont pas entiers. Choisis un multiplicateur : tous les points doivent tomber sur des nombres entiers.</l-fr><l-en>After dividing, some ratios are not whole. Choose a multiplier: all the dots must land on whole numbers.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Le creuset et son couvercle</l-fr><l-en>2. The crucible and its lid</l-en></h2>
+  <p><l-fr>Choisis la masse de magnésium et ce que tu fais du couvercle. Pèse, puis trouve combien de moles d’oxygène vont avec une mole de magnésium.</l-fr><l-en>Choose the mass of magnesium and what you do with the lid. Weigh it, then find how many moles of oxygen go with one mole of magnesium.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Autant de formules que tu veux</l-fr><l-en>3. As many formulas as you like</l-en></h2>
+  <p><l-fr>Trouve la formule empirique. Écris Fe2O3 pour Fe<sub>2</sub>O<sub>3</sub>. Si tu te trompes, une colonne du tableau se remplit pour t’aider.</l-fr><l-en>Find the empirical formula. Write Fe2O3 for Fe<sub>2</sub>O<sub>3</sub>. If you make a mistake, one column of the table fills in to help you.</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Peut-on simplifier?</l-fr><l-en>4. Can it be simplified?</l-en></h2>
+  <p><l-fr>Cette formule est-elle déjà empirique, ou peut-on diviser ses indices?</l-fr><l-en>Is this formula already empirical, or can its subscripts be divided?</l-en></p>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Des pourcentages à la formule</l-fr><l-en>5. From percentages to the formula</l-en></h2>
+  <p><l-fr>Place les étapes en ordre.</l-fr><l-en>Put the steps in order.</l-en></p>
+  <div class="ordre" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Une étape à la fois</l-fr><l-en>6. One step at a time</l-en></h2>
+  <p><l-fr>Garde trois chiffres significatifs. H : 1,01; C : 12,01; O : 16,00; Na : 22,99; Mg : 24,31</l-fr><l-en>Keep three significant digits. H: 1.01; C: 12.01; O: 16.00; Na: 22.99; Mg: 24.31</l-en></p>
+  <div class="calcul" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Les mots de la leçon</l-fr><l-en>8. The words of the lesson</l-en></h2>
+  <div class="cartes" data-exercice="7"></div>
+</section>
+<section class="notes" id="ex9">
+  <h2><l-fr>9. Explique</l-fr><l-en>9. Explain</l-en></h2>
+  <div class="ecrit" data-exercice="8"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#dalton"><l-fr>HO ou H<sub>2</sub>O?</l-fr><l-en>HO or H<sub>2</sub>O?</l-en></a></li><li><a href="#ceramique"><l-fr>La céramique 1-2-3</l-fr><l-en>The 1-2-3 ceramic</l-en></a></li></ul>
+
+<section class="notes" id="dalton">
+  <h2><l-fr>HO ou H<sub>2</sub>O?</l-fr><l-en>HO or H<sub>2</sub>O?</l-en></h2>
+  <div class="fr"><p>En 1808, John Dalton écrit que l’eau est faite d’un atome d’hydrogène et d’un atome d’oxygène : HO. Pourtant, il avait mesuré les masses.</p><p>Son problème : personne ne connaissait encore la masse des atomes. L’eau contient 8 g d’oxygène pour 1 g d’hydrogène. Si un atome d’oxygène pèse 8 fois un atome d’hydrogène, la formule est HO. S’il pèse 16 fois plus, elle est H<sub>2</sub>O. Dalton a choisi la formule la plus simple.</p><p>En 1811, Amedeo Avogadro propose une idée pour trancher : des volumes égaux de gaz contiennent autant de molécules. Stanislao Cannizzaro en tire un système complet en 1858, et H<sub>2</sub>O finit par s’imposer.</p><p>À toi : avec 11,2 % de H et 88,8 % de O, trouve la formule en prenant O = 8, puis O = 16.</p></div>
+  <div class="en"><p>In 1808, John Dalton wrote that water is made of one hydrogen atom and one oxygen atom: HO. And yet he had measured the masses.</p><p>His problem: nobody knew the mass of atoms yet. Water holds 8 g of oxygen for 1 g of hydrogen. If an oxygen atom weighs 8 times a hydrogen atom, the formula is HO. If it weighs 16 times as much, it is H<sub>2</sub>O. Dalton chose the simplest formula.</p><p>In 1811, Amedeo Avogadro proposed an idea that could settle it: equal volumes of gases contain the same number of molecules. Stanislao Cannizzaro turned it into a complete system in 1858, and H<sub>2</sub>O won in the end.</p><p>Your turn: with 11.2% H and 88.8% O, find the formula with O = 8, then with O = 16.</p></div>
+</section>
+<section class="notes" id="ceramique">
+  <h2><l-fr>La céramique 1-2-3</l-fr><l-en>The 1-2-3 ceramic</l-en></h2>
+  <div class="fr"><p>Au début de 1987, des équipes de l’Alabama et du Texas refroidissent une céramique avec de l’azote liquide, à 77 K (−196 °C). Elle conduit alors le courant sans aucune résistance. Jusque-là, il fallait de l’hélium liquide, bien plus froid et bien plus cher.</p><p>Son surnom vient de sa formule empirique : elle contient 1 yttrium pour 2 baryums et 3 cuivres.</p><p>À toi : l’analyse de 6,66 g de cette céramique donne 0,889 g de Y (88,91 g/mol), 2,75 g de Ba (137,33 g/mol), 1,91 g de Cu et 1,12 g de O. Retrouve la formule complète, avec l’indice de l’oxygène.</p></div>
+  <div class="en"><p>In early 1987, teams from Alabama and Texas cooled a ceramic with liquid nitrogen, to 77 K (−196 °C). It then carried current with no resistance at all. Until then, liquid helium was needed, which is much colder and much more expensive.</p><p>Its nickname comes from its empirical formula: it holds 1 yttrium for 2 bariums and 3 coppers.</p><p>Your turn: the analysis of 6.66 g of this ceramic gives 0.889 g of Y (88.91 g/mol), 2.75 g of Ba (137.33 g/mol), 1.91 g of Cu and 1.12 g of O. Find the complete formula, with the subscript of oxygen.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/10%3A_The_Mole/10.12%3A_Determining_Empirical_Formulas">CK-12 et LibreTexts : Determining Empirical Formulas</a></li><li><a href="https://openstax.org/books/chemistry-atoms-first/pages/6-2-determining-empirical-and-molecular-formulas">OpenStax, Chemistry: Atoms First : Determining Empirical and Molecular Formulas</a></li><li><a href="https://edu.rsc.org/experiment/the-change-in-mass-when-magnesium-burns/718.article">Royal Society of Chemistry : The change in mass when magnesium burns</a></li><li><a href="https://www.webassign.net/sample/ucsclgc1ed1/lab_2/manual.html">Université de Californie à Santa Cruz : Determination of the Empirical Formula of Magnesium Oxide</a></li><li><a href="https://uwaterloo.ca/centre-advanced-science-education/news/magnesium-nitride-formed-combustion-magnesium">Université de Waterloo, Chem 13 News : Is magnesium nitride formed in the combustion of magnesium?</a></li><li><a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C50817">NIST Chemistry WebBook : Ascorbic acid</a></li><li><a href="https://sites.pitt.edu/~jdnorton/papers/material_large/chapters_Mar_6_2021/11_Atomic_weights.pdf">John D. Norton, Université de Pittsburgh : Atomic Weights (2021)</a></li><li><a href="https://www.aps.org/publications/apsnews/200307/prl-2.cfm">American Physical Society : Superconductivity at 93K in a New Mixed-Phase Y-Ba-Cu-O Compound System</a></li><li><a href="https://www.ch.ic.ac.uk/rzepa/mim/century/html/ybco_text.htm">Imperial College London : Yttrium Barium Copper Oxide</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH3U : D2.2, D1.2, D1.1</l-fr><l-en>SCH3U curriculum (codes of the French document): D2.2, D1.2, D1.1</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="hydrate.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Le pourcentage d’eau d’un hydrate</l-fr><l-en>Percentage of water in a hydrate</l-en></a>
+<a rel="next" href="moleculaire.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>De la formule empirique à la formule moléculaire</l-fr><l-en>From empirical to molecular formula</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chimie, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sch3u/empirique.html" data-title="Empirical formula | SCH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Matter and bonding</a>
+<a data-to="index.html#C">Reactions</a>
+<a data-to="index.html#D">Quantities</a>
+<a data-to="index.html#E">Solutions</a>
+<a data-to="index.html#F">Gases and atmosphere</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mole, gas, acid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sch3u/empirique.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chemistry, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
