@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesurer g au laboratoire | SPH3U</title>
+<meta name="description" content="On fait tomber une balle, puis une règle à bandes noires. Laquelle donne la meilleure valeur de g, et comment savoir si on peut s’y fier?">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Mesurer g au laboratoire | SPH3U">
+<meta property="og:description" content="On fait tomber une balle, puis une règle à bandes noires. Laquelle donne la meilleure valeur de g, et comment savoir si on peut s’y fier?">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ph3B.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ph3/mesurerg/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/ph3/outils/b4.js" defer></script>
+<script src="../assets/ph3/mesurerg/film.js" defer></script>
+<script src="../assets/ph3/mesurerg/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph3u" data-lesson="mesurerg" data-media="../ph3/mesurerg/" data-world="ph3B">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Cinématique</a>
+<a href="index.html#C">Forces</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="vitesse, son, friction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph3u/mesurerg.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Cinématique</l-fr><l-en>Kinematics</l-en></a></p>
+<h1><l-fr>Mesurer g au laboratoire</l-fr><l-en>Measuring g in the lab</l-en></h1>
+<p class="intro"><l-fr>On fait tomber une balle, puis une règle à bandes noires. Laquelle donne la meilleure valeur de g, et comment savoir si on peut s’y fier?</l-fr><l-en>We drop a ball, then a ruler with black bands. Which one gives the better value of g, and how do we know if we can trust it?</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Mesurer g au laboratoire" data-en="Animated lesson: Measuring g in the lab">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Mesurer g au laboratoire</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Mesurer g au laboratoire"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#methodes"><l-fr>Comparer les méthodes</l-fr><l-en>Comparing the methods</l-en></a></li><li><a href="#resultat"><l-fr>Écrire le résultat d’une mesure</l-fr><l-en>Writing the result of a measurement</l-en></a></li><li><a href="#erreurs"><l-fr>Erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>calculer g à partir d’une hauteur et d’une durée de chute</l-fr><l-en>calculate g from a height and a time of fall</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>expliquer pourquoi le retard de la main fausse une chute courte</l-fr><l-en>explain why the delay of the hand ruins a short fall</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>décrire ce que mesurent une porte photoélectrique et une règle à bandes noires</l-fr><l-en>describe what a photogate and a ruler with black bands measure</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>trouver g avec la pente d’un graphique vitesse-temps</l-fr><l-en>find g from the slope of a velocity–time graph</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>calculer et interpréter un pourcentage d’erreur</l-fr><l-en>calculate and interpret a percent error</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li><li><span><l-fr>distinguer une erreur aléatoire d’une erreur systématique</l-fr><l-en>tell a random error from a systematic error</l-en></span><button type="button" data-voir="8"><l-fr>Étape 8</l-fr><l-en>Step 8</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffd0e4">1</button></td><td><l-fr>Une balle et un chronomètre</l-fr><l-en>A ball and a stopwatch</l-en></td><td><l-fr>Une hauteur et une durée suffisent pour calculer g.</l-fr><l-en>A height and a time are enough to calculate g.</l-en></td><td><l-fr>g = 2Δd ÷ (Δt)<sup>2</sup>, pour une balle lâchée du repos.</l-fr><l-en>g = 2Δd ÷ (Δt)<sup>2</sup>, for a ball dropped from rest.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffd0e4">2</button></td><td><l-fr>Le retard de la main</l-fr><l-en>The hand is late</l-en></td><td><l-fr>Le doigt appuie environ 0,2 s après ce que l’œil a vu.</l-fr><l-en>The finger presses about 0.2 s after what the eye has seen.</l-en></td><td><l-fr>Sur une chute courte, ce retard fausse complètement la valeur de g.</l-fr><l-en>In a short fall, this delay ruins the value of g.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffd0e4">3</button></td><td><l-fr>De plus haut, plusieurs fois</l-fr><l-en>From higher up, many times</l-en></td><td><l-fr>Une longue chute rend le retard petit par rapport à la durée.</l-fr><l-en>A long fall makes the delay small compared with the time.</l-en></td><td><l-fr>On fait plusieurs essais et on utilise la moyenne.</l-fr><l-en>We do several trials and use the mean.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>La porte photoélectrique</l-fr><l-en>The photogate</l-en></td><td><l-fr>L’ordinateur note l’instant où chaque bande coupe le rayon.</l-fr><l-en>The computer records the instant when each band blocks the beam.</l-en></td><td><l-fr>Aucune main ne mesure plus le temps.</l-fr><l-en>No hand measures the time any more.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#cfe0ff">5</button></td><td><l-fr>Des durées aux vitesses</l-fr><l-en>From times to speeds</l-en></td><td><l-fr>Vitesse moyenne : 0,050 m divisé par la durée entre deux bandes.</l-fr><l-en>Average speed: 0.050 m divided by the time between two bands.</l-en></td><td><l-fr>Sept intervalles donnent sept vitesses pour une seule chute.</l-fr><l-en>Seven intervals give seven speeds for a single drop.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#cfe0ff">6</button></td><td><l-fr>La pente donne g</l-fr><l-en>The slope gives g</l-en></td><td><l-fr>La droite tient compte de tous les points à la fois.</l-fr><l-en>The line takes all the points into account at once.</l-en></td><td><l-fr>La pente du graphique vitesse-temps de la chute est g.</l-fr><l-en>The slope of the velocity–time graph of the fall is g.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ffe7ad">7</button></td><td><l-fr>Le pourcentage d’erreur</l-fr><l-en>Percent error</l-en></td><td><l-fr>Pourcentage d’erreur : l’écart divisé par la valeur acceptée, fois 100 %.</l-fr><l-en>Percent error: the difference divided by the accepted value, times 100%.</l-en></td><td><l-fr>Un résultat se juge aussi à la dispersion des essais.</l-fr><l-en>A result is also judged by the spread of the trials.</l-en></td></tr><tr><td><button type="button" data-voir="8" style="--c:#ffe7ad">8</button></td><td><l-fr>Deux sortes d’erreurs</l-fr><l-en>Two kinds of error</l-en></td><td><l-fr>L’erreur aléatoire disperse les valeurs, l’erreur systématique les décale toutes.</l-fr><l-en>A random error spreads the values, a systematic error shifts them all.</l-en></td><td><l-fr>Faire plus d’essais aide contre la première, pas contre la seconde.</l-fr><l-en>More trials help against the first, not against the second.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="methodes">
+  <h2><l-fr>Comparer les méthodes</l-fr><l-en>Comparing the methods</l-en></h2>
+  <div class="fr"><p>Les deux méthodes mesurent la même chose, mais elles ne méritent pas la même confiance. Les valeurs sont celles de la leçon.</p><div class="defile"><table><thead><tr><th></th><th>À la main, 2,0 m</th><th>Porte photoélectrique</th></tr></thead><tbody><tr><td>On mesure</td><td>une seule durée</td><td>huit instants</td></tr><tr><td>g vient de</td><td>2Δd ÷ (Δt)<sup>2</sup></td><td>la pente de v en fonction de t</td></tr><tr><td>Valeurs de g (m/s<sup>2</sup>)</td><td>de 7,1 à 14,8</td><td>de 9,62 à 9,81</td></tr><tr><td>Ce qui gêne</td><td>le retard de la main</td><td>un frottement, une règle penchée</td></tr></tbody></table></div><p>Lâcher la balle de plus haut ne supprime pas le retard de la main. Il devient seulement petit par rapport à la durée. De très haut, un autre problème apparaît : la balle va vite et l’air la freine.</p></div>
+  <div class="en"><p>Both methods measure the same thing, but they do not deserve the same trust. The values are those of the lesson.</p><div class="defile"><table><thead><tr><th></th><th>By hand, 2.0 m</th><th>Photogate</th></tr></thead><tbody><tr><td>We measure</td><td>a single time</td><td>eight instants</td></tr><tr><td>g comes from</td><td>2Δd ÷ (Δt)<sup>2</sup></td><td>the slope of v against t</td></tr><tr><td>Values of g (m/s<sup>2</sup>)</td><td>7.1 to 14.8</td><td>9.62 to 9.81</td></tr><tr><td>What gets in the way</td><td>the delay of the hand</td><td>rubbing, a tilted ruler</td></tr></tbody></table></div><p>Dropping the ball from higher up does not remove the delay of the hand. It only becomes small compared with the time. From very high up, another problem appears: the ball goes fast and the air slows it down.</p></div>
+</section>
+<section class="notes" id="resultat">
+  <h2><l-fr>Écrire le résultat d’une mesure</l-fr><l-en>Writing the result of a measurement</l-en></h2>
+  <div class="fr"><ol><li>Fais au moins cinq essais et garde tous les résultats, même celui qui dérange.</li><li>Calcule la moyenne et garde autant de décimales que les mesures : 9,70, et non 9,704.</li><li>Donne la dispersion : la plus petite et la plus grande valeur, ou l’écart de chaque côté de la moyenne.</li><li>Calcule le pourcentage d’erreur : l’écart avec la valeur acceptée, sans signe, divisé par la valeur acceptée, fois 100 %.</li><li>Nomme une cause possible et dis si elle rend g trop grand ou trop petit.</li></ol><p>Dans la leçon : 9,62, 9,74, 9,69, 9,81 et 9,66 m/s<sup>2</sup>. La moyenne est 9,70 m/s<sup>2</sup>, les valeurs vont de 9,62 à 9,81 et le pourcentage d’erreur est 0,10 ÷ 9,8 = 1,0 %.</p></div>
+  <div class="en"><ol><li>Do at least five trials and keep all the results, even the one that does not fit.</li><li>Calculate the mean and keep as many decimals as the measurements: 9.70, not 9.704.</li><li>Give the spread: the smallest and the largest value, or the difference on each side of the mean.</li><li>Calculate the percent error: the difference from the accepted value, without its sign, divided by the accepted value, times 100%.</li><li>Name a possible cause and say whether it makes g too large or too small.</li></ol><p>In the lesson: 9.62, 9.74, 9.69, 9.81 and 9.66 m/s<sup>2</sup>. The mean is 9.70 m/s<sup>2</sup>, the values go from 9.62 to 9.81 and the percent error is 0.10 ÷ 9.8 = 1.0%.</p></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li>Écrire « erreur humaine ». Cela n’explique rien : quel geste, et quel effet sur le résultat?</li><li>Croire qu’un chronomètre qui affiche les millièmes est plus exact. La main, elle, a toujours le même retard.</li><li>Recopier tous les chiffres de la calculatrice. 9,70416 n’est pas plus exact que 9,70.</li><li>Relier les points un à un au lieu de tracer une seule droite.</li><li>Croire qu’un très bon résultat prouve la méthode. Avec la main aussi, un essai peut tomber sur 9,8 par hasard.</li><li>Effacer l’essai qui dérange. On l’explique ou on le garde.</li></ul></div>
+  <div class="en"><ul><li>Writing “human error”. It explains nothing: which gesture, and what effect on the result?</li><li>Believing that a stopwatch showing thousandths is more exact. The hand still has the same delay.</li><li>Copying all the digits of the calculator. 9.70416 is not more exact than 9.70.</li><li>Joining the points one by one instead of drawing a single line.</li><li>Believing that one very good result proves the method. By hand too, a trial can land on 9.8 by luck.</li><li>Erasing the trial that does not fit. Explain it or keep it.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Le laboratoire virtuel</l-fr><l-en>1. The virtual lab</l-en></a></li><li><a href="#ex2"><l-fr>2. Trace la meilleure droite</l-fr><l-en>2. Draw the best line</l-en></a></li><li><a href="#ex3"><l-fr>3. Le montage</l-fr><l-en>3. The setup</l-en></a></li><li><a href="#ex4"><l-fr>4. Le protocole</l-fr><l-en>4. The procedure</l-en></a></li><li><a href="#ex5"><l-fr>5. Aléatoire ou systématique?</l-fr><l-en>5. Random or systematic?</l-en></a></li><li><a href="#ex6"><l-fr>6. Calcule</l-fr><l-en>6. Calculate</l-en></a></li><li><a href="#ex7"><l-fr>7. Écris une conclusion</l-fr><l-en>7. Write a conclusion</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Le laboratoire virtuel</l-fr><l-en>1. The virtual lab</l-en></h2>
+  <p><l-fr>Fais cinq essais à la main et calcule g avec le temps moyen. Change la hauteur, puis passe à la porte photoélectrique : compare les deux rangées de points.</l-fr><l-en>Do five trials by hand and calculate g from the mean time. Change the height, then switch to the photogate: compare the two rows of dots.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Trace la meilleure droite</l-fr><l-en>2. Draw the best line</l-en></h2>
+  <p><l-fr>Règle les deux bouts de la droite pour qu’elle passe le plus près possible des sept points. Lis ensuite sa pente.</l-fr><l-en>Set the two ends of the line so that it passes as close as possible to the seven points. Then read its slope.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Le montage</l-fr><l-en>3. The setup</l-en></h2>
+  <p><l-fr>La règle est prête à tomber. Nomme les parties du montage.</l-fr><l-en>The ruler is ready to drop. Name the parts of the setup.</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Le protocole</l-fr><l-en>4. The procedure</l-en></h2>
+  <p><l-fr>Remets les étapes de l’expérience dans l’ordre.</l-fr><l-en>Put the steps of the experiment back in order.</l-en></p>
+  <div class="ordre" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Aléatoire ou systématique?</l-fr><l-en>5. Random or systematic?</l-en></h2>
+  <p><l-fr>Demande-toi si l’écart change à chaque essai ou s’il pousse toujours du même côté.</l-fr><l-en>Ask yourself whether the error changes with every trial or always pushes the same way.</l-en></p>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Calcule</l-fr><l-en>6. Calculate</l-en></h2>
+  <p><l-fr>La valeur acceptée est 9,8 m/s<sup>2</sup>.</l-fr><l-en>The accepted value is 9.8 m/s<sup>2</sup>.</l-en></p>
+  <div class="calcul" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Écris une conclusion</l-fr><l-en>7. Write a conclusion</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#gravimetre"><l-fr>Une chute mesurée au milliardième</l-fr><l-en>A fall measured to one part in a billion</l-en></a></li><li><a href="#kilogramme"><l-fr>La fonte des neiges et le kilogramme</l-fr><l-en>Melting snow and the kilogram</l-en></a></li></ul>
+
+<section class="notes" id="gravimetre">
+  <h2><l-fr>Une chute mesurée au milliardième</l-fr><l-en>A fall measured to one part in a billion</l-en></h2>
+  <div class="fr"><p>Un gravimètre absolu fait la même expérience que toi, avec d’autres moyens. Dans un tube où l’on a fait le vide, un petit réflecteur tombe en chute libre. Un rayon laser suit sa position et une horloge atomique mesure le temps. Le modèle FG5 donne g à environ un milliardième près. À cette précision, monter l’appareil de 3 mm change déjà le résultat.</p><p>La gravité dépend aussi de ce qui se trouve sous nos pieds. Quand une nappe d’eau souterraine se remplit, il y a un peu plus de masse dans le sol et g augmente très légèrement. Des équipes reviennent mesurer aux mêmes endroits pour savoir si une réserve d’eau se vide ou se remplit, sans creuser un seul puits de plus.</p></div>
+  <div class="en"><p>An absolute gravimeter does the same experiment as you, with other means. In a tube with the air pumped out, a small reflector falls freely. A laser beam follows its position and an atomic clock measures the time. The FG5 model gives g to about one part in a billion. At this precision, raising the instrument by 3 mm already changes the result.</p><p>Gravity also depends on what lies under our feet. When groundwater fills up, there is a little more mass in the ground and g rises very slightly. Teams come back to measure at the same places to find out whether a water reserve is emptying or filling, without drilling one more well.</p></div>
+</section>
+<section class="notes" id="kilogramme">
+  <h2><l-fr>La fonte des neiges et le kilogramme</l-fr><l-en>Melting snow and the kilogram</l-en></h2>
+  <div class="fr"><p>Au Conseil national de recherches du Canada, une balance de Kibble compare le poids d’une masse à une force électromagnétique. Pour passer du poids à la masse, il faut connaître g à l’endroit exact de la balance. L’appareil est si sensible que l’équipe a dû tenir compte de la position de la Lune et de l’eau que la fonte des neiges laisse dans le sol : les deux changent un peu g.</p><p>En 2017, cette balance a donné la mesure la plus précise jamais faite d’une constante de la physique, la constante de Planck, à 9,1 milliardièmes près. De telles mesures ont servi à redéfinir le kilogramme : il ne dépend plus d’un objet gardé dans un coffre.</p></div>
+  <div class="en"><p>At the National Research Council of Canada, a Kibble balance compares the weight of a mass with an electromagnetic force. To go from the weight to the mass, g must be known at the exact place of the balance. The instrument is so sensitive that the team had to take into account the position of the Moon and the water that melting snow leaves in the ground: both change g a little.</p><p>In 2017, this balance gave the most precise measurement ever made of a constant of physics, Planck’s constant, to 9.1 parts per billion. Measurements like this one were used to redefine the kilogram: it no longer depends on an object kept in a safe.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://itwebstg.fullerton.edu/physics/department/lab-schedules/lab_pages/mechanics/225-03-g-measurement-statistics/225-3-GravAndMeasStats-0823a.pdf"><l-fr>Université d’État de Californie à Fullerton : laboratoire de la règle à bandes noires</l-fr><l-en>California State University, Fullerton: the picket fence lab</l-en></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4374455"><l-fr>Frontiers in Human Neuroscience : le temps de réaction de 1 469 personnes</l-fr><l-en>Frontiers in Human Neuroscience: the reaction time of 1,469 people</l-en></a></li><li><a href="https://geodesy.noaa.gov/GRD/GRAVITY/ABSG.html"><l-fr>NOAA : le gravimètre absolu</l-fr><l-en>NOAA: the absolute gravity meter</l-en></a></li><li><a href="https://www.canada.ca/fr/conseil-national-recherches/nouvelles/2017/11/le_kilogramme_unpoidsquipeselourddanslabalance.html"><l-fr>Conseil national de recherches du Canada : la balance de Kibble</l-fr><l-en>National Research Council Canada: the Kibble balance</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH3U : B2.4, B2.5</l-fr><l-en>SPH3U curriculum (codes of the French document): B2.4, B2.5</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="chute.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La chute libre</l-fr><l-en>Free fall</l-en></a>
+<a rel="next" href="riviere.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Traverser une rivière</l-fr><l-en>Crossing a river</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physique, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph3u/mesurerg.html" data-title="Measuring g in the lab | SPH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Kinematics</a>
+<a data-to="index.html#C">Forces</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="speed, sound, friction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph3u/mesurerg.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physics, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
