@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les collisions en deux dimensions | SPH4U</title>
+<meta name="description" content="Au billard, au carrefour ou sur une table à coussin d’air, la quantité de mouvement se conserve en x et en y. Un angle suffit parfois pour savoir si le choc est élastique.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Les collisions en deux dimensions | SPH4U">
+<meta property="og:description" content="Au billard, au carrefour ou sur une table à coussin d’air, la quantité de mouvement se conserve en x et en y. Un angle suffit parfois pour savoir si le choc est élastique.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyC.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/phy/collisions2d/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/phy/outils/physique.js" defer></script>
+<script src="../assets/phy/outils/energie.js" defer></script>
+<script src="../assets/ph3/outils/b2.js" defer></script>
+<script src="../assets/ph3/outils/c5.js" defer></script>
+<script src="../assets/phy/collisions2d/film.js" defer></script>
+<script src="../assets/phy/collisions2d/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph4u" data-lesson="collisions2d" data-media="../phy/collisions2d/" data-world="phyC">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Dynamique</a>
+<a href="index.html#C">Énergie</a>
+<a href="index.html#E">Lumière</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph4u/collisions2d.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Énergie et quantité de mouvement</l-fr><l-en>Energy and momentum</l-en></a></p>
+<h1><l-fr>Les collisions en deux dimensions</l-fr><l-en>Collisions in two dimensions</l-en></h1>
+<p class="intro"><l-fr>Au billard, au carrefour ou sur une table à coussin d’air, la quantité de mouvement se conserve en x et en y. Un angle suffit parfois pour savoir si le choc est élastique.</l-fr><l-en>On a pool table, at an intersection or on an air table, momentum is conserved along x and along y. Sometimes one angle is enough to tell if the collision is elastic.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Les collisions en deux dimensions" data-en="Animated lesson: Collisions in two dimensions">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Les collisions en deux dimensions</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Les collisions en deux dimensions"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#formules"><l-fr>Les formules</l-fr><l-en>The formulas</l-en></a></li><li><a href="#methode"><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></a></li><li><a href="#erreurs"><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>additionner des quantités de mouvement avec des flèches</l-fr><l-en>add momenta with arrows</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>écrire la conservation de la quantité de mouvement sur deux axes</l-fr><l-en>write the conservation of momentum along two axes</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>calculer une vitesse et une direction après un choc</l-fr><l-en>calculate a velocity and its direction after a collision</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>décider, avec l’énergie ou avec un angle, si un choc est élastique</l-fr><l-en>decide, with energy or with an angle, whether a collision is elastic</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>analyser une photo de choc prise au labo</l-fr><l-en>analyze a photo of a collision taken in the lab</l-en></span><button type="button" data-voir="8"><l-fr>Étape 8</l-fr><l-en>Step 8</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#f6d9f0">1</button></td><td><l-fr>Une flèche à partager</l-fr><l-en>An arrow to share</l-en></td><td><l-fr><span class="vec">p</span><sub>A</sub> = <span class="vec">p</span><sub>A</sub>′ + <span class="vec">p</span><sub>B</sub>′ : une somme de flèches, pas de nombres.</l-fr><l-en><span class="vec">p</span><sub>A</sub> = <span class="vec">p</span><sub>A</sub>′ + <span class="vec">p</span><sub>B</sub>′: a sum of arrows, not of numbers.</l-en></td><td><l-fr>Sur un coussin d’air, le frottement est presque nul : le système est isolé.</l-fr><l-en>On a cushion of air, friction is almost zero: the system is isolated.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#f6d9f0">2</button></td><td><l-fr>Un axe à la fois</l-fr><l-en>One axis at a time</l-en></td><td><l-fr>En x : 1,50 = 0,96 + 0,54</l-fr><l-en>Along x: 1.50 = 0.96 + 0.54</l-en></td><td><l-fr>En y : 0 = 0,72 − 0,72</l-fr><l-en>Along y: 0 = 0.72 − 0.72</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#f6d9f0">3</button></td><td><l-fr>Trouver la vitesse qui manque</l-fr><l-en>Finding the missing velocity</l-en></td><td><l-fr>p<sub>B</sub>′ = √(0,54<sup>2</sup> + 0,72<sup>2</sup>) = 0,90 kg·m/s</l-fr><l-en>p<sub>B</sub>′ = √(0.54<sup>2</sup> + 0.72<sup>2</sup>) = 0.90 kg·m/s</l-en></td><td><l-fr>tan θ = 0,72 ÷ 0,54, donc θ = 53°</l-fr><l-en>tan θ = 0.72 ÷ 0.54, so θ = 53°</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>Et l’énergie?</l-fr><l-en>What about energy?</l-en></td><td><l-fr>½ × 0,50 × 3,0<sup>2</sup> = 2,25 J</l-fr><l-en>½ × 0.50 × 3.0<sup>2</sup> = 2.25 J</l-en></td><td><l-fr>½ × 0,50 × 2,4<sup>2</sup> + ½ × 0,50 × 1,8<sup>2</sup> = 1,44 + 0,81 J</l-fr><l-en>½ × 0.50 × 2.4<sup>2</sup> + ½ × 0.50 × 1.8<sup>2</sup> = 1.44 + 0.81 J</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#cfe0ff">5</button></td><td><l-fr>Pourquoi un angle droit</l-fr><l-en>Why a right angle</l-en></td><td><l-fr>Masses égales, cible arrêtée, choc élastique : 90° entre les deux trajectoires.</l-fr><l-en>Equal masses, target at rest, elastic collision: 90° between the two paths.</l-en></td><td><l-fr>Seule exception : le choc de face, où la première s’arrête.</l-fr><l-en>The only exception: the head-on collision, where the first one stops.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#cfe0ff">6</button></td><td><l-fr>Quand les masses diffèrent</l-fr><l-en>When the masses differ</l-en></td><td><l-fr>Choc élastique, cible plus légère : moins de 90°. Cible plus lourde : plus de 90°.</l-fr><l-en>Elastic collision, lighter target: less than 90°. Heavier target: more than 90°.</l-en></td><td><l-fr>Ici, les rondelles se touchent toujours au même endroit, un peu de côté.</l-fr><l-en>Here, the pucks always touch at the same spot, a little off centre.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ffe6c7">7</button></td><td><l-fr>Une collision au carrefour</l-fr><l-en>A crash at the intersection</l-en></td><td><span class="vec">v</span>′ = (m<sub>1</sub><span class="vec">v</span><sub>1</sub> + m<sub>2</sub><span class="vec">v</span><sub>2</sub>) ÷ (m<sub>1</sub> + m<sub>2</sub>)</td><td><l-fr>Les enquêteurs font ce calcul à l’envers : les traces donnent v′, puis les vitesses d’avant.</l-fr><l-en>Investigators do this calculation backward: the marks give v′, then the speeds before.</l-en></td></tr><tr><td><button type="button" data-voir="8" style="--c:#ffe6c7">8</button></td><td><l-fr>Lire une photo de choc</l-fr><l-en>Reading a photo of a collision</l-en></td><td><l-fr>v = distance entre deux images ÷ temps entre deux éclairs</l-fr><l-en>v = distance between two images ÷ time between two flashes</l-en></td><td><l-fr>Si les flèches ne se referment pas, cherche une force extérieure ou une erreur de mesure.</l-fr><l-en>If the arrows do not close, look for an outside force or a measuring error.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="formules">
+  <h2><l-fr>Les formules</l-fr><l-en>The formulas</l-en></h2>
+  <div class="fr"><table><tr><th>Ce qui se conserve</th><th>Écriture</th></tr><tr><td><b>p en x</b></td><td>m<sub>A</sub>v<sub>Ax</sub> + m<sub>B</sub>v<sub>Bx</sub> = m<sub>A</sub>v<sub>Ax</sub>′ + m<sub>B</sub>v<sub>Bx</sub>′</td></tr><tr><td><b>p en y</b></td><td>m<sub>A</sub>v<sub>Ay</sub> + m<sub>B</sub>v<sub>By</sub> = m<sub>A</sub>v<sub>Ay</sub>′ + m<sub>B</sub>v<sub>By</sub>′</td></tr><tr><td><b>E<sub>c</sub>, si le choc est élastique</b></td><td>½m<sub>A</sub>v<sub>A</sub><sup>2</sup> + ½m<sub>B</sub>v<sub>B</sub><sup>2</sup> = ½m<sub>A</sub>v<sub>A</sub>′<sup>2</sup> + ½m<sub>B</sub>v<sub>B</sub>′<sup>2</sup></td></tr></table><p>Pour décomposer : v<sub>x</sub> = v cos θ et v<sub>y</sub> = v sin θ, si θ part de l’axe des x.</p><p>Pour recomposer : v = √(v<sub>x</sub><sup>2</sup> + v<sub>y</sub><sup>2</sup>) et tan θ = v<sub>y</sub> ÷ v<sub>x</sub>.</p><p>Deux objets qui restent accrochés ont la même vitesse : <span class="vec">v</span>′ = (m<sub>A</sub><span class="vec">v</span><sub>A</sub> + m<sub>B</sub><span class="vec">v</span><sub>B</sub>) ÷ (m<sub>A</sub> + m<sub>B</sub>).</p></div>
+  <div class="en"><table><tr><th>What is conserved</th><th>Written as</th></tr><tr><td><b>p along x</b></td><td>m<sub>A</sub>v<sub>Ax</sub> + m<sub>B</sub>v<sub>Bx</sub> = m<sub>A</sub>v<sub>Ax</sub>′ + m<sub>B</sub>v<sub>Bx</sub>′</td></tr><tr><td><b>p along y</b></td><td>m<sub>A</sub>v<sub>Ay</sub> + m<sub>B</sub>v<sub>By</sub> = m<sub>A</sub>v<sub>Ay</sub>′ + m<sub>B</sub>v<sub>By</sub>′</td></tr><tr><td><b>E<sub>k</sub>, if the collision is elastic</b></td><td>½m<sub>A</sub>v<sub>A</sub><sup>2</sup> + ½m<sub>B</sub>v<sub>B</sub><sup>2</sup> = ½m<sub>A</sub>v<sub>A</sub>′<sup>2</sup> + ½m<sub>B</sub>v<sub>B</sub>′<sup>2</sup></td></tr></table><p>To find components: v<sub>x</sub> = v cos θ and v<sub>y</sub> = v sin θ, if θ starts from the x axis.</p><p>To put them back together: v = √(v<sub>x</sub><sup>2</sup> + v<sub>y</sub><sup>2</sup>) and tan θ = v<sub>y</sub> ÷ v<sub>x</sub>.</p><p>Two objects that stick together have the same velocity: <span class="vec">v</span>′ = (m<sub>A</sub><span class="vec">v</span><sub>A</sub> + m<sub>B</sub><span class="vec">v</span><sub>B</sub>) ÷ (m<sub>A</sub> + m<sub>B</sub>).</p></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></h2>
+  <div class="fr"><p>Une rondelle A de 0,30 kg glisse vers l’est à 4,0 m/s. Elle frappe une rondelle B de 0,20 kg, arrêtée. Après le choc, A part à 2,5 m/s, à 30° au nord de l’est. Trouve la vitesse de B. Le choc est-il élastique?</p><ol><li><b>Choisis les axes.</b> x vers l’est, y vers le nord.</li><li><b>Écris le total d’avant.</b> p<sub>x</sub> = 0,30 × 4,0 = 1,20 kg·m/s. p<sub>y</sub> = 0.</li><li><b>Décompose A après le choc.</b> p<sub>x</sub> = 0,75 × cos 30° = 0,650 kg·m/s. p<sub>y</sub> = 0,75 × sin 30° = 0,375 kg·m/s.</li><li><b>Trouve ce qui reste pour B.</b> p<sub>x</sub> = 1,20 − 0,650 = 0,550 kg·m/s. p<sub>y</sub> = 0 − 0,375 = −0,375 kg·m/s.</li><li><b>Recompose.</b> p = √(0,550<sup>2</sup> + 0,375<sup>2</sup>) = 0,666 kg·m/s. v = 0,666 ÷ 0,20 = <b>3,3 m/s</b>. tan θ = 0,375 ÷ 0,550, donc <b>34° au sud de l’est</b>.</li><li><b>Compare les énergies.</b> Avant : 2,40 J. Après : 0,94 + 1,11 = 2,05 J. Il manque 15 % : le choc est <b>inélastique</b>.</li></ol></div>
+  <div class="en"><p>Puck A, 0.30 kg, slides east at 4.0 m/s. It hits puck B, 0.20 kg, at rest. After the collision, A leaves at 2.5 m/s, 30° north of east. Find the velocity of B. Is the collision elastic?</p><ol><li><b>Choose the axes.</b> x toward the east, y toward the north.</li><li><b>Write the total before.</b> p<sub>x</sub> = 0.30 × 4.0 = 1.20 kg·m/s. p<sub>y</sub> = 0.</li><li><b>Find the components of A afterwards.</b> p<sub>x</sub> = 0.75 × cos 30° = 0.650 kg·m/s. p<sub>y</sub> = 0.75 × sin 30° = 0.375 kg·m/s.</li><li><b>Find what is left for B.</b> p<sub>x</sub> = 1.20 − 0.650 = 0.550 kg·m/s. p<sub>y</sub> = 0 − 0.375 = −0.375 kg·m/s.</li><li><b>Put it back together.</b> p = √(0.550<sup>2</sup> + 0.375<sup>2</sup>) = 0.666 kg·m/s. v = 0.666 ÷ 0.20 = <b>3.3 m/s</b>. tan θ = 0.375 ÷ 0.550, so <b>34° south of east</b>.</li><li><b>Compare the energies.</b> Before: 2.40 J. After: 0.94 + 1.11 = 2.05 J. 15% is missing: the collision is <b>inelastic</b>.</li></ol></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Additionner les grandeurs.</b> 1,20 + 0,90 ne fait pas 1,50. Ce sont des flèches : passe par les composantes.</li><li><b>Oublier un signe.</b> Une part vers le bas ou vers l’ouest est négative.</li><li><b>Diviser trop tôt.</b> On conserve mv, pas v. Si les masses diffèrent, on ne peut pas additionner les vitesses.</li><li><b>Décomposer l’énergie.</b> Elle n’a ni direction ni composantes.</li><li><b>Donner une vitesse sans sa direction.</b> Une réponse complète contient un angle et un axe : 34° au sud de l’est.</li></ul></div>
+  <div class="en"><ul><li><b>Adding up the sizes.</b> 1.20 + 0.90 does not make 1.50. These are arrows: use components.</li><li><b>Forgetting a sign.</b> A part pointing down or west is negative.</li><li><b>Dividing too soon.</b> We conserve mv, not v. If the masses differ, velocities cannot be added.</li><li><b>Splitting energy into components.</b> It has neither direction nor components.</li><li><b>Giving a velocity without its direction.</b> A complete answer has an angle and an axis: 34° south of east.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Entre la noire</l-fr><l-en>1. Sink the black ball</l-en></a></li><li><a href="#ex2"><l-fr>2. Élastique ou non? Mesure sur la photo</l-fr><l-en>2. Elastic or not? Measure on the photo</l-en></a></li><li><a href="#ex3"><l-fr>3. Reconstituer l’accident</l-fr><l-en>3. Reconstructing the crash</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Résoudre un choc en deux dimensions</l-fr><l-en>5. Solving a two-dimensional collision</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Entre la noire</l-fr><l-en>1. Sink the black ball</l-en></h2>
+  <p><l-fr>Règle la visée et frappe. Envoie la noire dans la poche dorée, puis compare les deux trajectoires.</l-fr><l-en>Set your aim and shoot. Send the black ball into the golden pocket, then compare the two paths.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Élastique ou non? Mesure sur la photo</l-fr><l-en>2. Elastic or not? Measure on the photo</l-en></h2>
+  <p><l-fr>Un éclair toutes les 0,10 s, un carreau tous les 10 cm. Mesure, calcule, puis décide.</l-fr><l-en>One flash every 0.10 s, one square every 10 cm. Measure, calculate, then decide.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Reconstituer l’accident</l-fr><l-en>3. Reconstructing the crash</l-en></h2>
+  <p><l-fr>L’épave s’est arrêtée sur la marque à la craie. Trouve les deux vitesses d’avant le choc. La limite est de 50 km/h.</l-fr><l-en>The wreck stopped on the chalk mark. Find both speeds before the crash. The limit is 50 km/h.</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Résoudre un choc en deux dimensions</l-fr><l-en>5. Solving a two-dimensional collision</l-en></h2>
+  <p><l-fr>Remets les étapes dans l’ordre.</l-fr><l-en>Put the steps back in order.</l-en></p>
+  <div class="ordre" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#bulles"><l-fr>Des billards invisibles</l-fr><l-en>Invisible pool tables</l-en></a></li><li><a href="#effet"><l-fr>La boule qui triche</l-fr><l-en>The ball that cheats</l-en></a></li><li><a href="#enquete"><l-fr>La physique au service de l’enquête</l-fr><l-en>Physics on the case</l-en></a></li></ul>
+
+<section class="notes" id="bulles">
+  <h2><l-fr>Des billards invisibles</l-fr><l-en>Invisible pool tables</l-en></h2>
+  <div class="fr"><p>Dans une chambre à bulles, une particule chargée laisse une ligne de bulles, comme un avion laisse une traînée. Des caméras photographient tout. L’appareil a été inventé en 1952.</p><p>Envoie un proton sur l’hydrogène du liquide. Si le proton est lent, les deux traces se séparent à 90°, comme au billard. Une image suffit pour savoir que les deux masses sont égales.</p><p>Près de la vitesse de la lumière, l’angle est un peu plus petit que 90°. Ce n’est pas de l’énergie perdue : c’est la relativité.</p><p>À Sudbury, à 2 km sous terre, le laboratoire SNOLAB utilise encore des chambres à bulles. L’expérience PICO y guette le choc d’une particule de matière sombre contre un noyau de fluor.</p></div>
+  <div class="en"><p>In a bubble chamber, a charged particle leaves a line of bubbles, the way a plane leaves a trail. Cameras photograph everything. The device was invented in 1952.</p><p>Send a proton into the hydrogen of the liquid. If the proton is slow, the two tracks separate at 90°, just like in pool. One picture is enough to know that the two masses are equal.</p><p>Near the speed of light, the angle is a little less than 90°. No energy is lost: this is relativity.</p><p>In Sudbury, 2 km underground, the SNOLAB laboratory still uses bubble chambers. There, the PICO experiment watches for a particle of dark matter hitting a fluorine nucleus.</p></div>
+</section>
+<section class="notes" id="effet">
+  <h2><l-fr>La boule qui triche</l-fr><l-en>The ball that cheats</l-en></h2>
+  <div class="fr"><p>Regarde bien une vraie partie de billard. La blanche part à 90° de l’autre, puis sa trajectoire se courbe. Pourquoi?</p><p>Elle tourne encore sur elle-même. En roulant vers l’avant, elle pousse sur le tapis, et le frottement la ramène vers sa direction de départ. L’angle final est plus petit que 90°.</p><p>Si on la frappe sous son centre, elle tourne vers l’arrière et l’angle dépasse 90°. Le frottement du tapis est une force extérieure : la règle de l’angle droit ne vaut que juste après le choc.</p></div>
+  <div class="en"><p>Watch a real game of pool closely. The white ball leaves at 90° from the other one, then its path curves. Why?</p><p>It is still spinning. When it rolls forward, it pushes on the cloth, and friction pulls it back toward its original direction. The final angle is less than 90°.</p><p>If it is struck below its centre, it spins backward and the angle goes beyond 90°. Friction from the cloth is an outside force: the right-angle rule only holds just after the collision.</p></div>
+</section>
+<section class="notes" id="enquete">
+  <h2><l-fr>La physique au service de l’enquête</l-fr><l-en>Physics on the case</l-en></h2>
+  <div class="fr"><p>Après une collision grave, des policiers formés en reconstitution mesurent tout : les débris, les entailles dans l’asphalte, les traces de pneus, la position des véhicules. Ils ajoutent des images de drone et les vidéos de témoins.</p><p>La longueur de la glissade donne la vitesse juste après le choc. La conservation de la quantité de mouvement, en x et en y, donne ensuite les vitesses d’avant.</p><p>Beaucoup d’autos gardent aussi une trace : un module enregistre la vitesse, les pédales et le volant pendant les 5 secondes qui précèdent le choc. On compare alors le calcul et l’enregistrement.</p></div>
+  <div class="en"><p>After a serious collision, police officers trained in reconstruction measure everything: debris, gouges in the asphalt, tire marks, the position of the vehicles. They add drone pictures and videos from witnesses.</p><p>The length of the slide gives the speed just after the crash. Conservation of momentum, along x and along y, then gives the speeds before it.</p><p>Many cars also keep a record: a module stores the speed, the pedals and the steering wheel during the 5 seconds before the crash. The calculation and the recording can then be compared.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://billiards.colostate.edu/bd_articles/2004/jan04.pdf">Université d’État du Colorado : la règle des 90° au billard (en anglais)</a></li><li><a href="https://hst-archive.web.cern.ch/archiv/HST2008/bubble_chambers/Momentum%20Conservation/Momentum%20conservation%20in%20pp%20elastic%20scattering.doc">CERN : un choc entre deux protons dans une chambre à bulles (en anglais)</a></li><li><a href="https://news.fnal.gov/2017/02/new-world-leading-limit-dark-matter-search-pico-experiment/">Fermilab : l’expérience PICO à SNOLAB (en anglais)</a></li><li><a href="https://londonpolice.ca/en/community/lps-in-focus-collision-reconstruction.aspx">Police de London (Ontario) : la reconstitution des collisions (en anglais)</a></li><li><a href="https://www.orilliamatters.com/local-news/the-science-behind-collision-reconstruction-1022215">OrilliaMatters : la science derrière les reconstitutions (en anglais)</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : ['C1.2', 'C2.1']</l-fr><l-en>SPH4U curriculum (codes of the French document): ['C1.2', 'C2.1']</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="elastiques1d.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les chocs élastiques de face</l-fr><l-en>Head-on elastic collisions</l-en></a>
+<a rel="next" href="explosion.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Les explosions et les fusées</l-fr><l-en>Explosions and rockets</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph4u/collisions2d.html" data-title="Collisions in two dimensions | SPH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Dynamics</a>
+<a data-to="index.html#C">Energy</a>
+<a data-to="index.html#E">Light</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph4u/collisions2d.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

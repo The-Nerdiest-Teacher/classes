@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explosions and rockets | SPH4U</title>
+<meta name="description" content="Fireworks and rockets follow the same law. The pieces fly off in every direction, but the sum of their momenta does not change.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<meta property="og:title" content="Explosions and rockets | SPH4U">
+<meta property="og:description" content="Fireworks and rockets follow the same law. The pieces fly off in every direction, but the sum of their momenta does not change.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyC.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/phy/explosion/lecon.js" defer></script>
+<script src="../../assets/ph3/outils/decor.js" defer></script>
+<script src="../../assets/phy/outils/physique.js" defer></script>
+<script src="../../assets/phy/outils/energie.js" defer></script>
+<script src="../../assets/phy/outils/dynamique.js" defer></script>
+<script src="../../assets/ph3/outils/c5.js" defer></script>
+<script src="../../assets/phy/explosion/film.js" defer></script>
+<script src="../../assets/phy/explosion/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sph4u" data-lesson="explosion" data-media="../phy/explosion/" data-world="phyC">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Dynamics</a>
+<a href="index.html#C">Energy</a>
+<a href="index.html#E">Light</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sph4u/explosion.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Énergie et quantité de mouvement</l-fr><l-en>Energy and momentum</l-en></a></p>
+<h1><l-fr>Les explosions et les fusées</l-fr><l-en>Explosions and rockets</l-en></h1>
+<p class="intro"><l-fr>Un feu d’artifice et une fusée suivent la même loi. Les morceaux partent dans tous les sens, mais la somme de leurs quantités de mouvement ne change pas.</l-fr><l-en>Fireworks and rockets follow the same law. The pieces fly off in every direction, but the sum of their momenta does not change.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Les explosions et les fusées" data-en="Animated lesson: Explosions and rockets">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Les explosions et les fusées</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Les explosions et les fusées"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#formules"><l-fr>Les formules</l-fr><l-en>The formulas</l-en></a></li><li><a href="#methode"><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></a></li><li><a href="#erreurs"><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Voir une explosion comme un choc inélastique passé à l’envers.</l-fr><l-en>See an explosion as an inelastic collision played in reverse.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Trouver la vitesse d’un morceau avec des flèches qui se referment.</l-fr><l-en>Find the velocity of a piece with arrows that close up.</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Prédire le trajet du centre de masse après une explosion.</l-fr><l-en>Predict the path of the centre of mass after an explosion.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Calculer la poussée d’une fusée et expliquer pourquoi son accélération augmente.</l-fr><l-en>Calculate the thrust of a rocket and explain why its acceleration increases.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#f6d9f0">1</button></td><td><l-fr>Une collision à l’envers</l-fr><l-en>A collision in reverse</l-en></td><td><l-fr>Ressort, poudre ou muscles : la poussée est interne, donc <span class="vec">p</span> total ne change pas.</l-fr><l-en>Spring, powder or muscles: the push is internal, so the total <span class="vec">p</span> does not change.</l-en></td><td><l-fr>Objet immobile au départ : <span class="vec">p</span><sub>A</sub>′ + <span class="vec">p</span><sub>B</sub>′ = 0</l-fr><l-en>Object at rest at first: <span class="vec">p</span><sub>A</sub>′ + <span class="vec">p</span><sub>B</sub>′ = 0</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#f6d9f0">2</button></td><td><l-fr>Qui part le plus vite?</l-fr><l-en>Which one leaves faster?</l-en></td><td><l-fr>m<sub>A</sub>v<sub>A</sub>′ = m<sub>B</sub>v<sub>B</sub>′ : 0,50 × 2,0 = 1,0 × 1,0</l-fr><l-en>m<sub>A</sub>v<sub>A</sub>′ = m<sub>B</sub>v<sub>B</sub>′: 0.50 × 2.0 = 1.0 × 1.0</l-en></td><td><l-fr>Énergie libérée : 1,0 J + 0,50 J = 1,5 J</l-fr><l-en>Energy released: 1.0 J + 0.50 J = 1.5 J</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#f6d9f0">3</button></td><td><l-fr>Trois morceaux</l-fr><l-en>Three pieces</l-en></td><td><l-fr><span class="vec">p</span><sub>1</sub> + <span class="vec">p</span><sub>2</sub> + <span class="vec">p</span><sub>3</sub> = 0 : bout à bout, on revient au point de départ.</l-fr><l-en><span class="vec">p</span><sub>1</sub> + <span class="vec">p</span><sub>2</sub> + <span class="vec">p</span><sub>3</sub> = 0: tip to tail, we come back to the start.</l-en></td><td><l-fr>p<sub>3</sub> = √(0,60<sup>2</sup> + 0,60<sup>2</sup>) = 0,85 kg·m/s ; v<sub>3</sub> = 0,85 ÷ 0,25 = 3,4 m/s</l-fr><l-en>p<sub>3</sub> = √(0.60<sup>2</sup> + 0.60<sup>2</sup>) = 0.85 kg·m/s; v<sub>3</sub> = 0.85 ÷ 0.25 = 3.4 m/s</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe6c7">4</button></td><td><l-fr>Pourquoi si rond?</l-fr><l-en>Why so round?</l-en></td><td><l-fr>Distance au centre = vitesse × temps : la même dans toutes les directions.</l-fr><l-en>Distance from the centre = speed × time: the same in every direction.</l-en></td><td><l-fr>La gravité fait descendre toute la boule, sans la déformer.</l-fr><l-en>Gravity pulls the whole ball down without changing its shape.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe6c7">5</button></td><td><l-fr>Le centre suit son chemin</l-fr><l-en>The centre keeps its path</l-en></td><td><l-fr><span class="vec">v</span> du centre de masse = <span class="vec">p</span> total ÷ masse totale : elle est la même juste avant et juste après.</l-fr><l-en><span class="vec">v</span> of the centre of mass = total <span class="vec">p</span> ÷ total mass: it is the same just before and just after.</l-en></td><td><l-fr>On néglige ici la résistance de l’air, qui freine beaucoup les vraies étoiles.</l-fr><l-en>Air resistance is ignored here. It slows real stars a lot.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#cfe0ff">6</button></td><td><l-fr>Une explosion qui dure</l-fr><l-en>An explosion that lasts</l-en></td><td><l-fr>F = (Δm ÷ Δt) × v des gaz : 2600 kg/s × 2600 m/s = 6,8 × 10<sup>6</sup> N</l-fr><l-en>F = (Δm ÷ Δt) × v of the gas: 2600 kg/s × 2600 m/s = 6.8 × 10<sup>6</sup> N</l-en></td><td><l-fr>La fusée pousse sur ses propres gaz, pas sur l’air. Elle marche encore mieux dans le vide.</l-fr><l-en>The rocket pushes on its own gas, not on the air. It works even better in a vacuum.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#cfe0ff">7</button></td><td><l-fr>De plus en plus légère</l-fr><l-en>Lighter and lighter</l-en></td><td><l-fr>a = (F − mg) ÷ m : F reste la même, m diminue, donc a augmente.</l-fr><l-en>a = (F − mg) ÷ m: F stays the same, m decreases, so a increases.</l-en></td><td><l-fr>Modèle simple : montée verticale, sans air. De 2,8 à 1,24 million de kilogrammes en 120 s.</l-fr><l-en>Simple model: straight up, no air. From 2.8 to 1.24 million kilograms in 120 s.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="formules">
+  <h2><l-fr>Les formules</l-fr><l-en>The formulas</l-en></h2>
+  <div class="fr"><table><thead><tr><th>Situation</th><th>Écriture</th></tr></thead><tbody><tr><th>Toute explosion</th><td><span class="vec">p</span><sub>total</sub> avant = <span class="vec">p</span><sub>total</sub> après</td></tr><tr><th>Objet immobile, deux morceaux</th><td>m<sub>A</sub>v<sub>A</sub>′ = m<sub>B</sub>v<sub>B</sub>′, en sens opposés</td></tr><tr><th>Objet immobile, trois morceaux</th><td><span class="vec">p</span><sub>1</sub> + <span class="vec">p</span><sub>2</sub> + <span class="vec">p</span><sub>3</sub> = 0</td></tr><tr><th>Centre de masse</th><td><span class="vec">v</span><sub>cm</sub> = <span class="vec">p</span><sub>total</sub> ÷ m<sub>totale</sub></td></tr><tr><th>Énergie libérée</th><td>E<sub>c</sub> après − E<sub>c</sub> avant</td></tr><tr><th>Poussée d’une fusée</th><td>F = (Δm ÷ Δt) × v<sub>gaz</sub></td></tr></tbody></table><p>v<sub>gaz</sub> est la vitesse des gaz par rapport à la fusée.</p></div>
+  <div class="en"><table><thead><tr><th>Situation</th><th>Equation</th></tr></thead><tbody><tr><th>Any explosion</th><td><span class="vec">p</span><sub>total</sub> before = <span class="vec">p</span><sub>total</sub> after</td></tr><tr><th>Object at rest, two pieces</th><td>m<sub>A</sub>v<sub>A</sub>′ = m<sub>B</sub>v<sub>B</sub>′, in opposite directions</td></tr><tr><th>Object at rest, three pieces</th><td><span class="vec">p</span><sub>1</sub> + <span class="vec">p</span><sub>2</sub> + <span class="vec">p</span><sub>3</sub> = 0</td></tr><tr><th>Centre of mass</th><td><span class="vec">v</span><sub>cm</sub> = <span class="vec">p</span><sub>total</sub> ÷ m<sub>total</sub></td></tr><tr><th>Energy released</th><td>E<sub>k</sub> after − E<sub>k</sub> before</td></tr><tr><th>Thrust of a rocket</th><td>F = (Δm ÷ Δt) × v<sub>gas</sub></td></tr></tbody></table><p>v<sub>gas</sub> is the speed of the gas relative to the rocket.</p></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></h2>
+  <div class="fr"><p>Un disque de 0,60 kg glisse vers l’est à 4,0 m/s sur une table à coussin d’air. Un ressort caché le sépare en deux. Un morceau de 0,20 kg part vers le nord à 6,0 m/s. Trouve la vitesse de l’autre morceau et l’énergie libérée par le ressort.</p><ol><li><b>Écris le total d’avant.</b> Le disque bougeait : p = 0,60 × 4,0 = 2,40 kg·m/s vers l’est.</li><li><b>Écris ce qu’emporte le premier morceau.</b> p<sub>1</sub> = 0,20 × 6,0 = 1,20 kg·m/s vers le nord.</li><li><b>Trouve ce qui reste.</b> En x : 2,40 − 0 = 2,40. En y : 0 − 1,20 = −1,20.</li><li><b>Recompose.</b> p<sub>2</sub> = √(2,40<sup>2</sup> + 1,20<sup>2</sup>) = 2,68 kg·m/s. tan θ = 1,20 ÷ 2,40, donc θ = 27°.</li><li><b>Divise par la masse.</b> v<sub>2</sub> = 2,68 ÷ 0,40 = <b>6,7 m/s, à 27° au sud de l’est</b>.</li><li><b>Compare les énergies.</b> Avant : 4,8 J. Après : 3,6 + 9,0 = 12,6 J. Le ressort a libéré <b>7,8 J</b>.</li></ol></div>
+  <div class="en"><p>A 0.60 kg disk slides east at 4.0 m/s on an air table. A hidden spring splits it in two. A 0.20 kg piece leaves toward the north at 6.0 m/s. Find the velocity of the other piece and the energy released by the spring.</p><ol><li><b>Write the total before.</b> The disk was moving: p = 0.60 × 4.0 = 2.40 kg·m/s east.</li><li><b>Write what the first piece carries.</b> p<sub>1</sub> = 0.20 × 6.0 = 1.20 kg·m/s north.</li><li><b>Find what is left.</b> Along x: 2.40 − 0 = 2.40. Along y: 0 − 1.20 = −1.20.</li><li><b>Put it back together.</b> p<sub>2</sub> = √(2.40<sup>2</sup> + 1.20<sup>2</sup>) = 2.68 kg·m/s. tan θ = 1.20 ÷ 2.40, so θ = 27°.</li><li><b>Divide by the mass.</b> v<sub>2</sub> = 2.68 ÷ 0.40 = <b>6.7 m/s, at 27° south of east</b>.</li><li><b>Compare the energies.</b> Before: 4.8 J. After: 3.6 + 9.0 = 12.6 J. The spring released <b>7.8 J</b>.</li></ol></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Donner la même vitesse aux morceaux.</b> C’est mv qui est égal, pas v. Le plus léger va plus vite.</li><li><b>Mettre zéro partout.</b> Si l’objet bougeait avant d’éclater, le total n’est pas nul.</li><li><b>Additionner les grandeurs.</b> Avec trois morceaux, on place des flèches bout à bout.</li><li><b>Croire que l’explosion crée de l’énergie.</b> Elle libère une énergie déjà là, chimique ou élastique.</li><li><b>Dire que la fusée pousse sur l’air.</b> Elle pousse sur ses gaz. L’air la freine.</li></ul></div>
+  <div class="en"><ul><li><b>Giving the pieces the same speed.</b> It is mv that is equal, not v. The lighter piece is faster.</li><li><b>Writing zero everywhere.</b> If the object was moving before it burst, the total is not zero.</li><li><b>Adding magnitudes.</b> With three pieces, arrows are placed tip to tail.</li><li><b>Thinking that the explosion creates energy.</b> It releases energy that was already there, chemical or elastic.</li><li><b>Saying that the rocket pushes on the air.</b> It pushes on its gas. Air slows it down.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Monte ton feu d’artifice</l-fr><l-en>1. Build your own firework</l-en></a></li><li><a href="#ex2"><l-fr>2. Referme les flèches</l-fr><l-en>2. Close the arrows</l-en></a></li><li><a href="#ex3"><l-fr>3. Atteindre l’espace</l-fr><l-en>3. Reaching space</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Le total est-il nul?</l-fr><l-en>5. Is the total zero?</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Monte ton feu d’artifice</l-fr><l-en>1. Build your own firework</l-en></h2>
+  <p><l-fr>Choisis la vitesse de départ, la durée de la mèche et le dessin. Fais éclater la coque au sommet, puis pendant la montée.</l-fr><l-en>Choose the launch speed, the length of the fuse and the pattern. Make the shell burst at the top, then on the way up.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Referme les flèches</l-fr><l-en>2. Close the arrows</l-en></h2>
+  <p><l-fr>Deux morceaux sont connus. Règle la direction et la vitesse du troisième, puis fais éclater la coque.</l-fr><l-en>Two pieces are known. Set the direction and the speed of the third one, then make the shell burst.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Atteindre l’espace</l-fr><l-en>3. Reaching space</l-en></h2>
+  <p><l-fr>L’espace commence à 100 km d’altitude. Règle ta fusée pour y arriver avec le moins de carburant possible.</l-fr><l-en>Space begins at an altitude of 100 km. Set up your rocket to get there with as little fuel as possible.</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Le total est-il nul?</l-fr><l-en>5. Is the total zero?</l-en></h2>
+  <p><l-fr>Quelle est la quantité de mouvement totale des morceaux, juste après la séparation?</l-fr><l-en>What is the total momentum of the pieces, just after they separate?</l-en></p>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#concours"><l-fr>Des feux d’artifice en compétition</l-fr><l-en>Fireworks in competition</l-en></a></li><li><a href="#implosion"><l-fr>Faire tomber un immeuble</l-fr><l-en>Bringing down a building</l-en></a></li><li><a href="#etages"><l-fr>Jeter ce qui ne sert plus</l-fr><l-en>Throwing away what is no longer needed</l-en></a></li></ul>
+
+<section class="notes" id="concours">
+  <h2><l-fr>Des feux d’artifice en compétition</l-fr><l-en>Fireworks in competition</l-en></h2>
+  <div class="fr"><p>Des pays s’affrontent à coups de feux d’artifice et de musique. Montréal organise un concours international depuis 1985, et Calgary, chaque été depuis 2003.</p><p>À Vancouver, le concours rapportait environ 260 millions de dollars par année à l’économie, pour un budget d’un peu plus de 3 millions. Il s’est pourtant arrêté après 2025, faute d’argent public.</p><p>Il y a aussi un prix pour l’environnement : de la fumée, des particules fines, des métaux qui donnent les couleurs, et du bruit qui désoriente les oiseaux. Des villes essaient donc les spectacles de drones.</p><p>Et toi, que recommanderais-tu à ta ville?</p></div>
+  <div class="en"><p>Countries compete with fireworks and music. Montréal has held an international competition since 1985, and Calgary every summer since 2003.</p><p>In Vancouver, the competition brought about 260 million dollars a year to the economy, on a budget of just over 3 million. Yet it stopped after 2025, for lack of public money.</p><p>There is also a price for the environment: smoke, fine particles, metals that give the colours, and noise that confuses birds. So some cities are trying drone shows.</p><p>What would you recommend to your city?</p></div>
+</section>
+<section class="notes" id="implosion">
+  <h2><l-fr>Faire tomber un immeuble</l-fr><l-en>Bringing down a building</l-en></h2>
+  <div class="fr"><p>Pour démolir une tour, on ne la fait pas voler en éclats. De petites charges coupent les colonnes du bas, l’une après l’autre, avec de très courts délais. C’est la gravité qui fait tout le reste.</p><p>L’énergie vient donc de la tour elle-même : E<sub>g</sub> = mgh. Un bon ordre des charges fait tomber les étages vers le centre, sans toucher les voisins.</p><p>Le 28 février 2018, en Ontario, les deux cheminées de la centrale au charbon de Nanticoke sont tombées. Elles mesuraient 198 m. À la place, il y a maintenant un parc solaire, construit avec les Six Nations de la rivière Grand.</p></div>
+  <div class="en"><p>To demolish a tower, nobody blows it to bits. Small charges cut the lower columns, one after another, with very short delays. Gravity does all the rest.</p><p>So the energy comes from the tower itself: E<sub>g</sub> = mgh. A good firing order makes the floors fall toward the centre, without touching the neighbours.</p><p>On February 28, 2018, in Ontario, the two chimneys of the Nanticoke coal plant came down. They were 198 m tall. In their place, there is now a solar farm, built with the Six Nations of the Grand River.</p></div>
+</section>
+<section class="notes" id="etages">
+  <h2><l-fr>Jeter ce qui ne sert plus</l-fr><l-en>Throwing away what is no longer needed</l-en></h2>
+  <div class="fr"><p>Un réservoir vide est une masse inutile. Il faut pourtant l’accélérer, comme le reste. Une fusée à étages s’en débarrasse en chemin.</p><p>Le premier étage de Saturn V la portait à environ 68 km d’altitude, puis il se détachait et tombait dans l’océan. Le deuxième faisait de même. Il ne restait que la partie la plus légère, et la même poussée comptait beaucoup plus.</p><p>Aujourd’hui, certaines fusées font mieux : leur premier étage revient se poser debout, prêt à repartir.</p></div>
+  <div class="en"><p>An empty tank is useless mass. Yet it must be accelerated like everything else. A rocket with stages gets rid of it along the way.</p><p>The first stage of Saturn V carried it to an altitude of about 68 km, then it separated and fell into the ocean. The second one did the same. Only the lightest part was left, and the same thrust counted for much more.</p><p>Today, some rockets do better: their first stage comes back and lands upright, ready to fly again.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v/">NASA : la fusée Saturn V (en anglais)</a></li><li><a href="https://www.aip.org/inside-science/firework-shapes-smiley-faces-hearts-and-stars-oh-my">American Institute of Physics : les formes des feux d’artifice (en anglais)</a></li><li><a href="https://en.wikipedia.org/wiki/Fireworks_competitions">Wikipédia : les compétitions de feux d’artifice (en anglais)</a></li><li><a href="https://dailyhive.com/vancouver/celebration-of-light-vancouver-fireworks-2026-cancelled">Daily Hive : la fin du concours de Vancouver (en anglais)</a></li><li><a href="https://www.protegez-vous.ca/chroniques/laure-patouillard/l-ombre-des-feux-d-artifice">Protégez-vous : l’ombre des feux d’artifice</a></li><li><a href="https://science.howstuffworks.com/building-implosion.htm">HowStuffWorks : les implosions d’immeubles (en anglais)</a></li><li><a href="https://newswire.ca/news-releases/nanticoke-gs-stacks-safely-demolished-675432033.html">Ontario Power Generation : les cheminées de Nanticoke (en anglais)</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : ['C1.2', 'C2.1', 'C3.1', 'C3.2']</l-fr><l-en>SPH4U curriculum (codes of the French document): ['C1.2', 'C2.1', 'C3.1', 'C3.2']</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="collisions2d.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les collisions en deux dimensions</l-fr><l-en>Collisions in two dimensions</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sph4u/explosion.html" data-title="Les explosions et les fusées | SPH4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Dynamique</a>
+<a data-to="index.html#C">Énergie</a>
+<a data-to="index.html#E">Lumière</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sph4u/explosion.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
