@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les lois de Kepler | SPH4U</title>
+<meta name="description" content="Une comète passe près du Soleil, puis on la perd de vue pendant 75 ans. Pourtant, on sait quand elle revient. Trois lois décrivent toutes les orbites, et elles permettent même de peser une planète.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Les lois de Kepler | SPH4U">
+<meta property="og:description" content="Une comète passe près du Soleil, puis on la perd de vue pendant 75 ans. Pourtant, on sait quand elle revient. Trois lois décrivent toutes les orbites, et elles permettent même de peser une planète.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyB.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/phy/kepler/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/phy/outils/physique.js" defer></script>
+<script src="../assets/phy/outils/dynamique.js" defer></script>
+<script src="../assets/phy/kepler/film.js" defer></script>
+<script src="../assets/phy/kepler/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph4u" data-lesson="kepler" data-media="../phy/kepler/" data-world="phyB">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Dynamique</a>
+<a href="index.html#E">Lumière</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph4u/kepler.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Dynamique</l-fr><l-en>Dynamics</l-en></a></p>
+<h1><l-fr>Les lois de Kepler</l-fr><l-en>Kepler’s laws</l-en></h1>
+<p class="intro"><l-fr>Une comète passe près du Soleil, puis on la perd de vue pendant 75 ans. Pourtant, on sait quand elle revient. Trois lois décrivent toutes les orbites, et elles permettent même de peser une planète.</l-fr><l-en>A comet passes near the Sun, then nobody sees it for 75 years. Yet we know when it comes back. Three laws describe every orbit, and they even let you weigh a planet.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Les lois de Kepler" data-en="Animated lesson: Kepler’s laws">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Les lois de Kepler</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Les lois de Kepler"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#facons"><l-fr>Deux façons d’utiliser la 3<sup>e</sup> loi</l-fr><l-en>Two ways to use the 3rd law</l-en></a></li><li><a href="#peser"><l-fr>Peser un astre, étape par étape</l-fr><l-en>Weighing a body, step by step</l-en></a></li><li><a href="#bouts"><l-fr>La vitesse aux deux bouts</l-fr><l-en>The speed at the two ends</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common traps</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>décrire la forme d’une orbite et la place du Soleil</l-fr><l-en>describe the shape of an orbit and the place of the Sun</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>prédire où une planète ou une comète va le plus vite</l-fr><l-en>predict where a planet or a comet goes fastest</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>expliquer ce changement de vitesse avec la force gravitationnelle</l-fr><l-en>explain this change of speed with the gravitational force</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>calculer une période ou une distance avec la troisième loi</l-fr><l-en>calculate a period or a distance with the third law</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>trouver la masse d’un astre à partir de ce qui tourne autour</l-fr><l-en>find the mass of a body from what goes around it</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#dbe4ff">1</button></td><td><l-fr>La forme d’une orbite</l-fr><l-en>The shape of an orbit</l-en></td><td><l-fr>Le point de l’orbite le plus proche du Soleil s’appelle le périhélie. Le plus éloigné s’appelle l’aphélie.</l-fr><l-en>The point of the orbit closest to the Sun is called perihelion. The farthest one is called aphelion.</l-en></td><td><l-fr>L’excentricité e dit à quel point l’ellipse est allongée : 0 pour un cercle, 0,017 pour la Terre, 0,967 pour Halley.</l-fr><l-en>The eccentricity e tells you how stretched the ellipse is: 0 for a circle, 0.017 for the Earth, 0.967 for Halley.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#dbe4ff">2</button></td><td><l-fr>Des aires égales</l-fr><l-en>Equal areas</l-en></td><td><l-fr>Aux deux bouts de l’orbite, la vitesse est perpendiculaire à la ligne. Les aires égales donnent alors r<sub>1</sub>v<sub>1</sub> = r<sub>2</sub>v<sub>2</sub>.</l-fr><l-en>At the two ends of the orbit, the velocity is perpendicular to the line. Equal areas then give r<sub>1</sub>v<sub>1</sub> = r<sub>2</sub>v<sub>2</sub>.</l-en></td><td><l-fr>Halley passe presque la moitié de son temps plus loin que Neptune, et seulement 78 jours plus près du Soleil que la Terre.</l-fr><l-en>Halley spends almost half of its time farther out than Neptune, and only 78 days closer to the Sun than the Earth is.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#dbe4ff">3</button></td><td><l-fr>Pourquoi la vitesse change</l-fr><l-en>Why the speed changes</l-en></td><td><l-fr>Kepler publie ses deux premières lois en 1609 et la troisième en 1619. Newton les explique en 1687, avec sa loi de la gravitation.</l-fr><l-en>Kepler published his first two laws in 1609 and the third in 1619. Newton explained them in 1687, with his law of gravitation.</l-en></td><td><l-fr>La partie de la force le long du chemin change la grandeur de la vitesse. L’autre partie change sa direction.</l-fr><l-en>The part of the force along the path changes how fast the comet goes. The other part changes its direction.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#fbe0c6">4</button></td><td><l-fr>Plus loin, plus long</l-fr><l-en>Farther takes longer</l-en></td><td><l-fr>La distance moyenne de la Terre au Soleil s’appelle l’unité astronomique : 1 UA = 1,50 × 10<sup>11</sup> m.</l-fr><l-en>The mean distance from the Earth to the Sun is called the astronomical unit: 1 AU = 1.50 × 10<sup>11</sup> m.</l-en></td><td><l-fr>Halley : r = (0,587 + 35,14) ÷ 2 = 17,86 UA. T<sup>2</sup> = 17,86<sup>3</sup> = 5 697, donc T = 75,5 ans. De février 1986, cela mène à l’été 2061.</l-fr><l-en>Halley: r = (0.587 + 35.14) ÷ 2 = 17.86 AU. T<sup>2</sup> = 17.86<sup>3</sup> = 5,697, so T = 75.5 years. From February 1986, this leads to the summer of 2061.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#fbe0c6">5</button></td><td><l-fr>D’où vient cette loi?</l-fr><l-en>Where does this law come from?</l-en></td><td><l-fr>F<sub>c</sub> = mv<sup>2</sup>/r et v = 2πr/T donnent F<sub>c</sub> = 4π<sup>2</sup>mr/T<sup>2</sup>.</l-fr><l-en>F<sub>c</sub> = mv<sup>2</sup>/r and v = 2πr/T give F<sub>c</sub> = 4π<sup>2</sup>mr/T<sup>2</sup>.</l-en></td><td><l-fr>Newton a montré que la même loi vaut pour une ellipse, si r est la moitié de sa longueur.</l-fr><l-en>Newton showed that the same law holds for an ellipse, if r is half its length.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd5">6</button></td><td><l-fr>Peser Jupiter</l-fr><l-en>Weighing Jupiter</l-en></td><td><l-fr>1,77 jour = 1,53 × 10<sup>5</sup> s. M = 4π<sup>2</sup> × (4,22 × 10<sup>8</sup>)<sup>3</sup> ÷ (6,67 × 10<sup>−11</sup> × (1,53 × 10<sup>5</sup>)<sup>2</sup>) = 1,9 × 10<sup>27</sup> kg.</l-fr><l-en>1.77 days = 1.53 × 10<sup>5</sup> s. M = 4π<sup>2</sup> × (4.22 × 10<sup>8</sup>)<sup>3</sup> ÷ (6.67 × 10<sup>−11</sup> × (1.53 × 10<sup>5</sup>)<sup>2</sup>) = 1.9 × 10<sup>27</sup> kg.</l-en></td><td><l-fr>Callisto, une autre lune, est à 1 883 000 km et met 16,7 jours. Elle donne la même masse.</l-fr><l-en>Callisto, another moon, is at 1,883,000 km and takes 16.7 days. It gives the same mass.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd5">7</button></td><td><l-fr>Une planète invisible</l-fr><l-en>An invisible planet</l-en></td><td><l-fr>En UA, en années et en masses du Soleil, la loi s’écrit r<sup>3</sup>/T<sup>2</sup> = M. Ici, r<sup>3</sup> = 1,6 × 2,48<sup>2</sup> = 9,8, donc r = 2,1 UA.</l-fr><l-en>In AU, years and solar masses, the law reads r<sup>3</sup>/T<sup>2</sup> = M. Here, r<sup>3</sup> = 1.6 × 2.48<sup>2</sup> = 9.8, so r = 2.1 AU.</l-en></td><td><l-fr>On suit l’étoile par la couleur de sa lumière : un peu plus bleue quand elle s’approche, un peu plus rouge quand elle s’éloigne.</l-fr><l-en>The star is followed through the colour of its light: slightly bluer when it comes closer, slightly redder when it moves away.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="facons">
+  <h2><l-fr>Deux façons d’utiliser la 3<sup>e</sup> loi</l-fr><l-en>Two ways to use the 3rd law</l-en></h2>
+  <div class="fr"><ul><li><b>Comparer.</b> Deux objets tournent autour du même astre : r<sub>1</sub><sup>3</sup>/T<sub>1</sub><sup>2</sup> = r<sub>2</sub><sup>3</sup>/T<sub>2</sub><sup>2</sup>. Choisis les unités que tu veux, les mêmes des deux côtés. Autour du Soleil, compare avec la Terre : r en UA, T en années, et la loi devient r<sup>3</sup> = T<sup>2</sup>.</li><li><b>Peser.</b> Tu cherches la masse de l’astre du centre : M = 4π<sup>2</sup>r<sup>3</sup>/GT<sup>2</sup>. Cette fois, r est en mètres et T en secondes, à cause de G.</li></ul><p><b>Exemple.</b> Cérès, le plus gros objet de la ceinture d’astéroïdes, tourne à 2,77 UA du Soleil.</p><p>T<sup>2</sup> = 2,77<sup>3</sup> = 21,3, donc T = 4,6 ans.</p></div>
+  <div class="en"><ul><li><b>Comparing.</b> Two objects go around the same body: r<sub>1</sub><sup>3</sup>/T<sub>1</sub><sup>2</sup> = r<sub>2</sub><sup>3</sup>/T<sub>2</sub><sup>2</sup>. Choose the units you like, the same on both sides. Around the Sun, compare with the Earth: r in AU, T in years, and the law becomes r<sup>3</sup> = T<sup>2</sup>.</li><li><b>Weighing.</b> You want the mass of the body at the centre: M = 4π<sup>2</sup>r<sup>3</sup>/GT<sup>2</sup>. This time, r is in metres and T in seconds, because of G.</li></ul><p><b>Example.</b> Ceres, the largest object in the asteroid belt, orbits 2.77 AU from the Sun.</p><p>T<sup>2</sup> = 2.77<sup>3</sup> = 21.3, so T = 4.6 years.</p></div>
+</section>
+<section class="notes" id="peser">
+  <h2><l-fr>Peser un astre, étape par étape</l-fr><l-en>Weighing a body, step by step</l-en></h2>
+  <div class="fr"><ol><li>Trouve un objet qui tourne autour de l’astre : une lune, un satellite, une planète.</li><li>Note sa distance r, de centre à centre, en mètres.</li><li>Note sa période T, en secondes. Un jour a 86 400 s.</li><li>Calcule M = 4π<sup>2</sup>r<sup>3</sup>/GT<sup>2</sup>.</li></ol><p><b>Exemple.</b> La Lune est à 3,84 × 10<sup>8</sup> m de la Terre et en fait le tour en 27,3 jours, soit 2,36 × 10<sup>6</sup> s.</p><p>M = 4π<sup>2</sup> × (3,84 × 10<sup>8</sup>)<sup>3</sup> ÷ (6,67 × 10<sup>−11</sup> × (2,36 × 10<sup>6</sup>)<sup>2</sup>) = 6,0 × 10<sup>24</sup> kg</p><p>C’est la masse de la Terre. Celle de la Lune n’apparaît nulle part.</p></div>
+  <div class="en"><ol><li>Find an object that goes around the body: a moon, a satellite, a planet.</li><li>Write down its distance r, from centre to centre, in metres.</li><li>Write down its period T, in seconds. One day has 86,400 s.</li><li>Calculate M = 4π<sup>2</sup>r<sup>3</sup>/GT<sup>2</sup>.</li></ol><p><b>Example.</b> The Moon is 3.84 × 10<sup>8</sup> m from the Earth and goes around it in 27.3 days, or 2.36 × 10<sup>6</sup> s.</p><p>M = 4π<sup>2</sup> × (3.84 × 10<sup>8</sup>)<sup>3</sup> ÷ (6.67 × 10<sup>−11</sup> × (2.36 × 10<sup>6</sup>)<sup>2</sup>) = 6.0 × 10<sup>24</sup> kg</p><p>This is the mass of the Earth. The mass of the Moon does not appear anywhere.</p></div>
+</section>
+<section class="notes" id="bouts">
+  <h2><l-fr>La vitesse aux deux bouts</l-fr><l-en>The speed at the two ends</l-en></h2>
+  <div class="fr"><p>Au point le plus proche et au point le plus éloigné, la vitesse est perpendiculaire à la ligne qui va au Soleil. En une petite durée Δt, la ligne balaie alors un triangle mince d’aire ½ × r × vΔt.</p><p>Comme les aires sont égales, r<sub>1</sub>v<sub>1</sub> = r<sub>2</sub>v<sub>2</sub>.</p><p><b>Exemple.</b> En janvier, la Terre passe à 147,1 millions de km du Soleil, à 30,3 km/s. En juillet, elle est à 152,1 millions de km.</p><p>v = 30,3 × 147,1 ÷ 152,1 = 29,3 km/s</p><p>Ailleurs sur l’orbite, la vitesse est de biais, et ce raccourci ne marche plus. La loi des aires, elle, reste vraie partout.</p></div>
+  <div class="en"><p>At the closest point and at the farthest point, the velocity is perpendicular to the line to the Sun. In a short time Δt, the line then sweeps out a thin triangle of area ½ × r × vΔt.</p><p>Since the areas are equal, r<sub>1</sub>v<sub>1</sub> = r<sub>2</sub>v<sub>2</sub>.</p><p><b>Example.</b> In January, the Earth passes 147.1 million km from the Sun, at 30.3 km/s. In July, it is 152.1 million km away.</p><p>v = 30.3 × 147.1 ÷ 152.1 = 29.3 km/s</p><p>Elsewhere on the orbit, the velocity is slanted, and this shortcut no longer works. The law of equal areas is still true everywhere.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common traps</l-en></h2>
+  <div class="fr"><ul><li><b>Placer le Soleil au centre de l’ellipse.</b> Il est à un foyer. L’autre foyer est vide.</li><li><b>Comparer Io avec une planète.</b> Io tourne autour de Jupiter, la planète autour du Soleil. r<sup>3</sup>/T<sup>2</sup> n’est le même que si l’astre du centre est le même.</li><li><b>Garder des jours ou des kilomètres avec G.</b> G est en mètres, en kilogrammes et en secondes.</li><li><b>Oublier l’exposant.</b> Si r double, T est multiplié par √8 = 2,8, pas par 2.</li><li><b>Chercher la masse de ce qui tourne.</b> Elle se simplifie. Une plume et une montagne auraient la même période sur la même orbite.</li></ul></div>
+  <div class="en"><ul><li><b>Placing the Sun at the centre of the ellipse.</b> It is at one focus. The other focus is empty.</li><li><b>Comparing Io with a planet.</b> Io goes around Jupiter, the planet goes around the Sun. r<sup>3</sup>/T<sup>2</sup> is the same only if the body at the centre is the same.</li><li><b>Keeping days or kilometres with G.</b> G is in metres, kilograms and seconds.</li><li><b>Forgetting the exponent.</b> If r doubles, T is multiplied by √8 = 2.8, not by 2.</li><li><b>Looking for the mass of what goes around.</b> It cancels. A feather and a mountain would have the same period on the same orbit.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Lance une comète</l-fr><l-en>1. Launch a comet</l-en></a></li><li><a href="#ex2"><l-fr>2. Les mots d’une orbite</l-fr><l-en>2. The words of an orbit</l-en></a></li><li><a href="#ex3"><l-fr>3. Quelle loi l’explique?</l-fr><l-en>3. Which law explains it?</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Pèse une planète inconnue</l-fr><l-en>5. Weigh an unknown planet</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Lance une comète</l-fr><l-en>1. Launch a comet</l-en></h2>
+  <p><l-fr>Choisis d’où part la comète et sa vitesse de départ, toujours perpendiculaire à la ligne du Soleil. Chaque couleur couvre un douzième de la période.</l-fr><l-en>Choose where the comet starts and its starting speed, always perpendicular to the line to the Sun. Each colour covers one twelfth of the period.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Les mots d’une orbite</l-fr><l-en>2. The words of an orbit</l-en></h2>
+  <p><l-fr>Trouve chaque partie de l’orbite.</l-fr><l-en>Find each part of the orbit.</l-en></p>
+  <div class="nommer" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Quelle loi l’explique?</l-fr><l-en>3. Which law explains it?</l-en></h2>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <p><l-fr>G = 6,67 × 10<sup>−11</sup> N·m<sup>2</sup>/kg<sup>2</sup>. 1 UA = 1,50 × 10<sup>11</sup> m. 1 an = 3,16 × 10<sup>7</sup> s.</l-fr><l-en>G = 6.67 × 10<sup>−11</sup> N·m<sup>2</sup>/kg<sup>2</sup>. 1 AU = 1.50 × 10<sup>11</sup> m. 1 year = 3.16 × 10<sup>7</sup> s.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Pèse une planète inconnue</l-fr><l-en>5. Weigh an unknown planet</l-en></h2>
+  <p><l-fr>Dans le télescope, une lune passe d’un côté à l’autre de sa planète. Mesure sa distance et sa période sur le graphique, puis calcule la masse de la planète.</l-fr><l-en>In the telescope, a moon goes from one side of its planet to the other. Measure its distance and its period on the graph, then calculate the mass of the planet.</l-en></p>
+  <div class="perso" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#printemps"><l-fr>Notre hiver est plus court</l-fr><l-en>Our winter is shorter</l-en></a></li><li><a href="#pari"><l-fr>Le pari d’Edmond Halley</l-fr><l-en>Edmond Halley’s bet</l-en></a></li><li><a href="#trounoir"><l-fr>Peser un trou noir</l-fr><l-en>Weighing a black hole</l-en></a></li><li><a href="#neossat"><l-fr>Un métier : suivre les astéroïdes</l-fr><l-en>A career: tracking asteroids</l-en></a></li></ul>
+
+<section class="notes" id="printemps">
+  <h2><l-fr>Notre hiver est plus court</l-fr><l-en>Our winter is shorter</l-en></h2>
+  <div class="fr"><p>Le 3 janvier 2027, la Terre passera à 147,1 millions de km du Soleil. En juillet, elle en sera à 152,1 millions de km. L’écart n’est que de 3 %, trop peu pour expliquer les saisons.</p><p>Mais la loi des aires a une conséquence que tu peux compter sur un calendrier. Comme la Terre avance plus vite en janvier, notre automne et notre hiver passent plus vite. De l’équinoxe de mars à celui de septembre, il y a environ 186 jours. De septembre à mars, il n’y en a que 179.</p></div>
+  <div class="en"><p>On January 3, 2027, the Earth will pass 147.1 million km from the Sun. In July, it will be 152.1 million km away. The difference is only 3%, too little to explain the seasons.</p><p>But the law of equal areas has a consequence you can count on a calendar. Since the Earth moves faster in January, our autumn and winter go by faster. From the March equinox to the September equinox, there are about 186 days. From September to March, there are only 179.</p></div>
+</section>
+<section class="notes" id="pari">
+  <h2><l-fr>Le pari d’Edmond Halley</l-fr><l-en>Edmond Halley’s bet</l-en></h2>
+  <div class="fr"><p>En 1705, Edmond Halley compare les comètes brillantes de 1531, de 1607 et de 1682. Leurs orbites se ressemblent, et elles sont espacées d’environ 75 ans. Et si c’était toujours la même?</p><p>Avec les lois de son ami Newton, il annonce qu’elle reviendra vers la fin de 1758. Il meurt en 1742, sans savoir s’il a raison. La comète réapparaît la nuit de Noël 1758. Depuis, elle porte son nom.</p><p>Elle avait déjà été vue bien avant lui : on la reconnaît sur la tapisserie de Bayeux, qui raconte la bataille de Hastings, en 1066.</p></div>
+  <div class="en"><p>In 1705, Edmond Halley compared the bright comets of 1531, 1607 and 1682. Their orbits looked alike, and they came about 75 years apart. What if it was always the same one?</p><p>With the laws of his friend Newton, he announced that it would return around the end of 1758. He died in 1742, without knowing if he was right. The comet appeared again on Christmas night 1758. It has carried his name ever since.</p><p>It had been seen long before him: you can recognize it on the Bayeux Tapestry, which tells the story of the Battle of Hastings, in 1066.</p></div>
+</section>
+<section class="notes" id="trounoir">
+  <h2><l-fr>Peser un trou noir</l-fr><l-en>Weighing a black hole</l-en></h2>
+  <div class="fr"><p>Au centre de notre galaxie, l’étoile S2 tourne autour de quelque chose qu’on ne voit pas. Deux équipes l’ont suivie pendant plus de vingt ans. Son orbite est une ellipse. La moitié de sa longueur est d’environ 1 030 UA, et sa période est de 16,1 ans.</p><p>En UA, en années et en masses du Soleil, M = r<sup>3</sup>/T<sup>2</sup> = 1 030<sup>3</sup> ÷ 16,1<sup>2</sup> = 4,2 millions.</p><p>S2 en est passée à 120 UA, à près de 3 % de la vitesse de la lumière, sans rien heurter. Quatre millions de Soleils dans si peu de place : seul un trou noir correspond à cette description. Reinhard Genzel et Andrea Ghez ont partagé le prix Nobel de physique 2020 pour ce travail, avec Roger Penrose.</p></div>
+  <div class="en"><p>At the centre of our galaxy, the star S2 goes around something nobody can see. Two teams followed it for more than twenty years. Its orbit is an ellipse. Half its length is about 1,030 AU, and its period is 16.1 years.</p><p>In AU, years and solar masses, M = r<sup>3</sup>/T<sup>2</sup> = 1,030<sup>3</sup> ÷ 16.1<sup>2</sup> = 4.2 million.</p><p>S2 passed 120 AU from it, at almost 3% of the speed of light, without hitting anything. Four million Suns in so little room: only a black hole fits this description. Reinhard Genzel and Andrea Ghez shared the 2020 Nobel Prize in Physics for this work, with Roger Penrose.</p></div>
+</section>
+<section class="notes" id="neossat">
+  <h2><l-fr>Un métier : suivre les astéroïdes</l-fr><l-en>A career: tracking asteroids</l-en></h2>
+  <div class="fr"><p>Le satellite canadien NEOSSat a la taille d’une valise. À environ 800 km d’altitude, ce télescope cherche des astéroïdes et des comètes près du Soleil, là où un télescope au sol est ébloui.</p><p>Quelques positions d’un astéroïde suffisent pour calculer son ellipse, puis pour savoir s’il croisera un jour la Terre. Des gens formés en physique, en mathématiques, en informatique ou en génie font ces calculs tous les jours.</p><p>Vérifie leur satellite avec la 3<sup>e</sup> loi : r = 6 380 + 800 = 7 180 km, et la masse de la Terre donne T = 101 minutes. L’Agence spatiale canadienne écrit 100 minutes.</p></div>
+  <div class="en"><p>The Canadian satellite NEOSSat is the size of a suitcase. From an altitude of about 800 km, this telescope looks for asteroids and comets near the Sun, where a telescope on the ground is dazzled.</p><p>A few positions of an asteroid are enough to calculate its ellipse, and then to know whether it will ever cross the Earth’s path. People trained in physics, mathematics, computer science or engineering do these calculations every day.</p><p>Check their satellite with the 3rd law: r = 6,380 + 800 = 7,180 km, and the mass of the Earth gives T = 101 minutes. The Canadian Space Agency writes 100 minutes.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://science.nasa.gov/solar-system/comets/1p-halley">NASA, la comète de Halley (en anglais)</a></li><li><a href="https://www.universetoday.com/articles/famed-halleys-comet-passes-aphelion-this-weekend">Universe Today, Halley au plus loin du Soleil en 2023 (en anglais)</a></li><li><a href="https://www.worldhistory.org/trans/fr/1-22266/edmond-halley/">World History Encyclopedia, Edmond Halley</a></li><li><a href="https://science.nasa.gov/solar-system/orbits-and-keplers-laws">NASA, les orbites et les lois de Kepler (en anglais)</a></li><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html">NASA, fiches des planètes (en anglais)</a></li><li><a href="https://d2pn8kiwq2w21t.cloudfront.net/documents/ss_jupitermoons.pdf">NASA, les quatre grandes lunes de Jupiter (en anglais)</a></li><li><a href="https://www.cbc.ca/news2/background/tech/space/planet-hunters.html">CBC, les chasseurs de planètes canadiens (en anglais)</a></li><li><a href="https://arxiv.org/abs/astro-ph/0305110v1">Hatzes et ses collègues, la planète de Gamma Cephei, 2003 (en anglais)</a></li><li><a href="https://www.imcce.fr/newsletter/medias/2026/01/docs/Perihelie_2026_plus.pdf">IMCCE, le périhélie de la Terre</a></li><li><a href="https://espacepourlavie.ca/sites/espacepourlavie.ca/files/distance_importance.pdf">Planétarium de Montréal, la distance de la Terre au Soleil et les saisons</a></li><li><a href="https://www.mpg.de/14692117/dance-around-the-heart-of-our-milky-way">Institut Max Planck, l’étoile S2 (en anglais)</a></li><li><a href="https://en.wikipedia.org/wiki/Sgr_A*">Wikipédia, Sagittarius A* (en anglais)</a></li><li><a href="https://www.asc-csa.gc.ca/eng/satellites/neossat/">Agence spatiale canadienne, NEOSSat (en anglais)</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : B2.5</l-fr><l-en>SPH4U curriculum (codes of the French document): B2.5</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="satellites.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les satellites</l-fr><l-en>Satellites</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph4u/kepler.html" data-title="Kepler’s laws | SPH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Dynamics</a>
+<a data-to="index.html#E">Light</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph4u/kepler.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

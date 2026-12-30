@@ -538,5 +538,37 @@ const Dy = {
     const rond = (r, a, b) => { const u = g.createRadialGradient(D.X(x), D.Y(y), 0, D.X(x), D.Y(y), r * D.u); u.addColorStop(0, a); u.addColorStop(1, b); g.fillStyle = u; g.beginPath(); g.arc(D.X(x), D.Y(y), r * D.u, 0, 7); g.fill(); };
     if (q < .995) { rond(R * .975, '#cdbfb2', '#b5a598'); for (let i = 0; i < 70; i++) { const r = R * (q + (.955 - q) * hasard(i + 3)), a = hasard(i + 47) * 6.283; if (r > R * q + .05) D.ball_(this.pt(x, y, r, a), .03 * R / 3, '#93826f', .55); } } if (q > .012) rond(R * .975 * q, '#e8a35c', '#c9702e');
     if (o.puits) { const w = .17 * R; D.plaque(x, y + R * .49, w, R * 1.06, '#fdf3e2', 1, 0); for (const e of [-1, 1]) D.ligne([[x + e * w / 2, y - .04 * R], [x + e * w / 2, y + R * 1.02]], '#6b3a1a', .05, 1); D.ligne([[x - w / 2, y - .04 * R], [x + w / 2, y - .04 * R]], '#6b3a1a', .05, 1); } return k => [x, y + k * R];
+  },
+  /* ================= Kepler's orbits =================
+     an ellipse with one focus at F = [x, y]: a = half its length in units, e = its eccentricity, q = direction of the closest point (radians), travelled counterclockwise (sens = -1: clockwise). M = the time in turns: 0 = closest point, .5 = farthest.
+     Gives { P(M): the place, pl(u): the place at the angle u seen from the centre, v(M): the velocity (1 = the speed on a circle of radius a), r(M): the distance to F in units of a, C: the centre, G: the other focus, b: half its width,
+     trace(al, { c, w, de, a, tirets }): the path, all of it or from the time de to the time a, aire(M0, M1, c, al): the area swept between two times } */
+  orbite(F, a, e, q = 0, sens = 1) {
+    const c = Math.cos(q), s = Math.sin(q), b = a * Math.sqrt(1 - e * e), TAU = 2 * Math.PI, tour = (x, y) => [x * c - y * sens * s, x * s + y * sens * c];
+    const E = M => { const n = Math.floor(M), m = (M - n) * TAU; let u = e < .8 ? m : Math.PI; for (let i = 0; i < 40; i++) { const d = (u - e * Math.sin(u) - m) / (1 - e * Math.cos(u)); u -= d; if (Math.abs(d) < 1e-9) break; } return u + n * TAU; };
+    const pl = u => { const p = tour(a * (Math.cos(u) - e), b * Math.sin(u)); return [F[0] + p[0], F[1] + p[1]]; }, arc = (u0, u1) => { const n = Math.max(2, Math.ceil(Math.abs(u1 - u0) * 26)); return Array.from({ length: n + 1 }, (_, i) => pl(L(u0, u1, i / n))); }, g = tour(-2 * a * e, 0);
+    return {
+      F, a, b, e, q, C: [F[0] + g[0] / 2, F[1] + g[1] / 2], G: [F[0] + g[0], F[1] + g[1]], P: M => pl(E(M)), pl, r: M => 1 - e * Math.cos(E(M)),
+      v: M => { const u = E(M), k = 1 / (1 - e * Math.cos(u)); return tour(-Math.sin(u) * k, b / a * Math.cos(u) * k); },
+      trace(al = 1, o = {}) { if (al < .01) return; const u0 = E(o.de ?? 0), u1 = o.a === undefined ? u0 + TAU : E(o.a); D.ligne(arc(u0, u1), o.c || '#c7d2ee', o.w || .06, al, { tirets: o.tirets, rond: 1 }); },
+      aire(M0, M1, c, al = 1) { if (al < .01 || M1 - M0 < 1e-4) return; D.ligne([F, ...arc(E(M0), E(M1))], c, 0, al, { ferme: 1, plein: c }); }
+    };
+  },
+  /* a comet, z = radius of the glow around it. o.S = where the Sun is (the tails point away from it), o.q = length of the tails (0 to 1) */
+  comete(x, y, z, o = {}) {
+    const S = o.S || [x - 1, y], q = o.q ?? 1, l = 2 + 9 * q; Dc.plume(x, y, z, { ...o, rot: Math.atan2(y - S[1], x - S[0]) }, (g, p) => {
+      const file = (c, f) => { const d = g.createLinearGradient(0, 0, l, 0); d.addColorStop(0, `rgba(${c},${.75 * Math.min(1, .25 + q)})`); d.addColorStop(1, `rgba(${c},0)`); g.fillStyle = d; g.beginPath(); f(); g.fill(); };
+      if (q > .01) { file('255,226,170', () => { g.moveTo(0, .62); g.quadraticCurveTo(l * .5, .75, l * .92, 2.5 * q + .5); g.quadraticCurveTo(l * .55, -.05, 0, -.5); }); file('140,196,255', () => { g.moveTo(0, .42); g.lineTo(l, .30); g.lineTo(l, -.55); g.lineTo(0, -.55); }); }
+      const h = g.createRadialGradient(0, 0, 0, 0, 0, 1); h.addColorStop(0, 'rgba(255,255,255,1)'); h.addColorStop(.35, 'rgba(214,236,255,.85)'); h.addColorStop(1, 'rgba(150,200,255,0)'); g.fillStyle = h; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(0, 0, .34, 0, 7); g.fill();
+    });
+  },
+  /* a pencil: its tip is at (x, y), z = its length, o.rot = the direction of its other end (radians) */
+  crayon(x, y, z, o = {}) { Dc.plume(x, y, z, o, (g, p) => { p('M0 0 L.16 .055 V-.055 Z', '#e9c796'); p('M0 0 L.05 .017 V-.017 Z', '#2b2f3c'); p('M.16 .055 H.88 V-.055 H.16 Z', ['#f2b632', '#c98612', .055, -.055]); p('M.16 .018 H.88', null, '#ffd97c', .012); p('M.88 .058 H.93 V-.058 H.88 Z', '#aab2c2'); p('M.93 .055 H.98 Q1 0 .98 -.055 H.93 Z', '#e07a86'); }); },
+  /* the dome of a big telescope: (x, y) = the middle of its base, z = units for its whole width. o.ouvert = 0 to 1: the slit opens */
+  dome(x, y, z, o = {}) {
+    const f = o.ouvert ?? 1; Dc.plume(x, y, z, o, (g, p) => {
+      p('M-.42 0 H.42 V.40 H-.42 Z', ['#dfe5ee', '#9fa9bd', 0, .4]); for (let i = -3; i < 4; i++) p(`M${i * .12 - .025} .10 h.05 v.16 h-.05 Z`, '#6d7890'); p('M-.5 .38 H.5 V.45 H-.5 Z', '#c3cbd9'); p('M-.48 .45 A.48 .48 0 0 0 .48 .45 Z', ['#ffffff', '#b4bed0', .93, .45]);
+      p(`M${-.06 - .05 * f} .45 L${-.05 - .04 * f} .925 L${.05 + .04 * f} .925 L${.06 + .05 * f} .45 Z`, f > .05 ? '#232a42' : '#d5dbe6'); if (f > .3) { p('M-.05 .45 L-.035 .84 L.035 .84 L.05 .45 Z', '#7f8ba6'); p('M-.045 .84 h.09 v.03 h-.09 Z', '#c9d3ea'); }
+    });
   }
 };
