@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ce qui fixe la vitesse d’une onde | SPH3U</title>
+<meta name="description" content="Un seul coup sur un long tuyau, et pourtant tu entends deux sons. La vitesse d’une onde ne dépend pas de la personne qui la crée, mais de ce que l’onde traverse : une corde, de l’air chaud ou froid, de l’eau, de l’acier. Tu vas voir pourquoi, puis mesurer la vitesse du son avec un canon.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Ce qui fixe la vitesse d’une onde | SPH3U">
+<meta property="og:description" content="Un seul coup sur un long tuyau, et pourtant tu entends deux sons. La vitesse d’une onde ne dépend pas de la personne qui la crée, mais de ce que l’onde traverse : une corde, de l’air chaud ou froid, de l’eau, de l’acier. Tu vas voir pourquoi, puis mesurer la vitesse du son avec un canon.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ph3D.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ph3/milieu/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/ph3/outils/c5.js" defer></script>
+<script src="../assets/ph3/outils/ondes.js" defer></script>
+<script src="../assets/ph3/milieu/film.js" defer></script>
+<script src="../assets/ph3/milieu/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph3u" data-lesson="milieu" data-media="../ph3/milieu/" data-world="ph3D">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Cinématique</a>
+<a href="index.html#C">Forces</a>
+<a href="index.html#D">Ondes</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="vitesse, circuit, son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph3u/milieu.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Ondes sonores</l-fr><l-en>Sound waves</l-en></a></p>
+<h1><l-fr>Ce qui fixe la vitesse d’une onde</l-fr><l-en>What sets the speed of a wave</l-en></h1>
+<p class="intro"><l-fr>Un seul coup sur un long tuyau, et pourtant tu entends deux sons. La vitesse d’une onde ne dépend pas de la personne qui la crée, mais de ce que l’onde traverse : une corde, de l’air chaud ou froid, de l’eau, de l’acier. Tu vas voir pourquoi, puis mesurer la vitesse du son avec un canon.</l-fr><l-en>A single knock on a long pipe, and yet you hear two sounds. The speed of a wave does not depend on the person who makes it, but on what the wave goes through: a rope, warm or cold air, water, steel. You will see why, then measure the speed of sound with a cannon.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Ce qui fixe la vitesse d’une onde" data-en="Animated lesson: What sets the speed of a wave">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Ce qui fixe la vitesse d’une onde</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Ce qui fixe la vitesse d’une onde"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#vitesses"><l-fr>Quelques vitesses du son</l-fr><l-en>Some speeds of sound</l-en></a></li><li><a href="#formules"><l-fr>Trois calculs</l-fr><l-en>Three calculations</l-en></a></li><li><a href="#pieges"><l-fr>Quatre pièges</l-fr><l-en>Four traps</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Expliquer pourquoi une corde tendue ou légère transmet une onde plus vite.</l-fr><l-en>Explain why a tight or light rope carries a wave faster.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Relier la vitesse d’une onde à la raideur et à la masse de la matière.</l-fr><l-en>Link the speed of a wave to the stiffness and the mass of matter.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Classer des milieux selon la vitesse du son.</l-fr><l-en>Rank media by the speed of sound.</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Calculer la vitesse du son dans l’air à partir de la température.</l-fr><l-en>Calculate the speed of sound in air from the temperature.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Expliquer pourquoi un tsunami ralentit et grandit près de la côte.</l-fr><l-en>Explain why a tsunami slows down and grows near the coast.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Prédire ce qui change quand une onde passe d’un milieu à un autre.</l-fr><l-en>Predict what changes when a wave goes from one medium to another.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#c9efd9">1</button></td><td><l-fr>Deux cordes</l-fr><l-en>Two ropes</l-en></td><td><l-fr>corde plus tendue : onde plus rapide</l-fr><l-en>tighter rope: faster wave</l-en></td><td><l-fr>corde plus lourde : onde plus lente</l-fr><l-en>heavier rope: slower wave</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#c9efd9">2</button></td><td><l-fr>Des billes et des ressorts</l-fr><l-en>Balls and springs</l-en></td><td><l-fr>milieu plus raide : v augmente</l-fr><l-en>stiffer medium: v goes up</l-en></td><td><l-fr>milieu plus lourd : v diminue</l-fr><l-en>heavier medium: v goes down</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Air, eau, acier</l-fr><l-en>Air, water, steel</l-en></td><td><l-fr>air : 343 m/s, eau : 1 480 m/s</l-fr><l-en>air: 343 m/s, water: 1,480 m/s</l-en></td><td><l-fr>acier : environ 5 900 m/s</l-fr><l-en>steel: about 5,900 m/s</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>L’air chaud et l’air froid</l-fr><l-en>Warm air and cold air</l-en></td><td><l-fr>v ≈ 331,3 + 0,606 T</l-fr><l-en>v ≈ 331.3 + 0.606 T</l-en></td><td><l-fr>ici, T est la température en °C</l-fr><l-en>here, T is the temperature in °C</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#c3ebf0">5</button></td><td><l-fr>Les vagues et le fond</l-fr><l-en>Water waves and the bottom</l-en></td><td><l-fr>très longue vague : v = √(gd)</l-fr><l-en>very long wave: v = √(gd)</l-en></td><td><l-fr>ici, d est la profondeur de l’eau</l-fr><l-en>here, d is the depth of the water</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ddd2fb">6</button></td><td><l-fr>D’un milieu à l’autre</l-fr><l-en>From one medium to another</l-en></td><td><l-fr>f ne change pas, v et λ changent</l-fr><l-en>f does not change, v and λ do</l-en></td><td><l-fr>440 Hz : 0,780 m dans l’air, 3,36 m dans l’eau</l-fr><l-en>440 Hz: 0.780 m in air, 3.36 m in water</l-en></td></tr><tr><td><button type="button" data-voir="bilan" style="--c:#ffd35c">bilan</button></td><td><l-fr>À retenir</l-fr><l-en>Summary</l-en></td><td><l-fr>le milieu fixe v</l-fr><l-en>the medium sets v</l-en></td><td><l-fr>la source fixe f</l-fr><l-en>the source sets f</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="vitesses">
+  <h2><l-fr>Quelques vitesses du son</l-fr><l-en>Some speeds of sound</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>milieu</th><th>vitesse</th></tr></thead><tbody><tr><td>air à −39 °C</td><td>308 m/s</td></tr><tr><td>air à 0 °C</td><td>331 m/s</td></tr><tr><td>air à 20 °C</td><td>343 m/s</td></tr><tr><td>hélium à 0 °C</td><td>965 m/s</td></tr><tr><td>eau à 20 °C</td><td>1 480 m/s</td></tr><tr><td>plomb</td><td>2 160 m/s</td></tr><tr><td>cuivre</td><td>4 660 m/s</td></tr><tr><td>acier</td><td>5 890 m/s</td></tr><tr><td>aluminium</td><td>6 320 m/s</td></tr></tbody></table></div><p>Compare le plomb et l’aluminium. Le plomb est mou et lourd, l’aluminium est raide et léger : le son y va presque trois fois plus vite.</p><p>Compare aussi l’air et l’hélium. Ces deux gaz se compriment aussi facilement l’un que l’autre, mais les particules d’hélium sont bien plus légères.</p></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>medium</th><th>speed</th></tr></thead><tbody><tr><td>air at −39 °C</td><td>308 m/s</td></tr><tr><td>air at 0 °C</td><td>331 m/s</td></tr><tr><td>air at 20 °C</td><td>343 m/s</td></tr><tr><td>helium at 0 °C</td><td>965 m/s</td></tr><tr><td>water at 20 °C</td><td>1,480 m/s</td></tr><tr><td>lead</td><td>2,160 m/s</td></tr><tr><td>copper</td><td>4,660 m/s</td></tr><tr><td>steel</td><td>5,890 m/s</td></tr><tr><td>aluminum</td><td>6,320 m/s</td></tr></tbody></table></div><p>Compare lead and aluminum. Lead is soft and heavy, aluminum is stiff and light: sound goes almost three times faster in it.</p><p>Compare air and helium too. These two gases are about as easy to squeeze as each other, but helium particles are much lighter.</p></div>
+</section>
+<section class="notes" id="formules">
+  <h2><l-fr>Trois calculs</l-fr><l-en>Three calculations</l-en></h2>
+  <div class="fr"><p><strong>Le son dans l’air.</strong> v = 331,3 + 0,606 T, où T est la température en degrés Celsius. À −20 °C : v = 331,3 + 0,606 × (−20) = 319 m/s. Attention : dans les autres leçons, T est une période.</p><p><strong>Une très longue vague.</strong> v = √(gd), où g = 9,8 m/s<sup>2</sup> et d est la profondeur. À 4 000 m de profondeur : v = √(9,8 × 4 000) = 198 m/s, soit 713 km/h. À 10 m : 9,9 m/s, soit 36 km/h.</p><p><strong>Un changement de milieu.</strong> La fréquence reste. Un la de 440 Hz mesure 343 ÷ 440 = 0,780 m dans l’air et 1 480 ÷ 440 = 3,36 m dans l’eau.</p></div>
+  <div class="en"><p><strong>Sound in air.</strong> v = 331.3 + 0.606 T, where T is the temperature in degrees Celsius. At −20 °C: v = 331.3 + 0.606 × (−20) = 319 m/s. Careful: in the other lessons, T is a period.</p><p><strong>A very long water wave.</strong> v = √(gd), where g = 9.8 m/s<sup>2</sup> and d is the depth. At a depth of 4,000 m: v = √(9.8 × 4,000) = 198 m/s, or 713 km/h. At 10 m: 9.9 m/s, or 36 km/h.</p><p><strong>A change of medium.</strong> The frequency stays. An A at 440 Hz measures 343 ÷ 440 = 0.780 m in air and 1,480 ÷ 440 = 3.36 m in water.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Quatre pièges</l-fr><l-en>Four traps</l-en></h2>
+  <div class="fr"><ul><li>Croire que le son va plus vite dans l’air parce que l’air est léger. L’air est surtout très facile à comprimer, et cela le ralentit beaucoup.</li><li>Croire qu’un cri arrive avant un murmure. Un son plus fort a une plus grande amplitude, pas une plus grande vitesse.</li><li>Croire que la fréquence change quand le son entre dans l’eau. La source la fixe une fois pour toutes.</li><li>Oublier l’aller-retour d’un écho. Le son parcourt deux fois la distance.</li></ul></div>
+  <div class="en"><ul><li>Thinking that sound is faster in air because air is light. Above all, air is very easy to squeeze, and that slows sound down a lot.</li><li>Thinking that a shout arrives before a whisper. A louder sound has a larger amplitude, not a greater speed.</li><li>Thinking that the frequency changes when sound enters water. The source sets it once and for all.</li><li>Forgetting that an echo goes there and back. The sound covers the distance twice.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Deux rangées de billes</l-fr><l-en>1. Two rows of balls</l-en></a></li><li><a href="#ex2"><l-fr>2. L’éclair et le bruit</l-fr><l-en>2. The flash and the bang</l-en></a></li><li><a href="#ex3"><l-fr>3. Calcule la vitesse ou la distance</l-fr><l-en>3. Calculate the speed or the distance</l-en></a></li><li><a href="#ex4"><l-fr>4. Plus vite ou moins vite?</l-fr><l-en>4. Faster or slower?</l-en></a></li><li><a href="#ex5"><l-fr>5. Du plus lent au plus rapide</l-fr><l-en>5. From the slowest to the fastest</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Les mots de la leçon</l-fr><l-en>7. The words of the lesson</l-en></a></li><li><a href="#ex8"><l-fr>8. Explique avec tes mots</l-fr><l-en>8. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Deux rangées de billes</l-fr><l-en>1. Two rows of balls</l-en></h2>
+  <p><l-fr>La rangée du haut ne change jamais. Règle la raideur des ressorts et la masse des billes de la rangée du bas, lance les deux impulsions, puis relève les trois défis.</l-fr><l-en>The top row never changes. Set the stiffness of the springs and the mass of the balls in the bottom row, start both pulses, then take on the three challenges.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. L’éclair et le bruit</l-fr><l-en>2. The flash and the bang</l-en></h2>
+  <p><l-fr>Fais comme les marins de 1825. Démarre ton chronomètre quand tu vois l’éclair du canon, arrête-le quand le son arrive, puis calcule la vitesse du son.</l-fr><l-en>Do as the sailors did in 1825. Start your stopwatch when you see the flash of the cannon, stop it when the sound arrives, then calculate the speed of sound.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Calcule la vitesse ou la distance</l-fr><l-en>3. Calculate the speed or the distance</l-en></h2>
+  <p><l-fr>Dans l’air, v = 331,3 + 0,606 T. Prends g = 9,8 m/s<sup>2</sup>.</l-fr><l-en>In air, v = 331.3 + 0.606 T. Use g = 9.8 m/s<sup>2</sup>.</l-en></p>
+  <div class="calcul" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Plus vite ou moins vite?</l-fr><l-en>4. Faster or slower?</l-en></h2>
+  <p><l-fr>Demande-toi d’abord si le milieu a changé.</l-fr><l-en>First ask yourself whether the medium has changed.</l-en></p>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Du plus lent au plus rapide</l-fr><l-en>5. From the slowest to the fastest</l-en></h2>
+  <p><l-fr>Range ces milieux selon la vitesse du son.</l-fr><l-en>Order these media by the speed of sound.</l-en></p>
+  <div class="ordre" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <p><l-fr>Décide, puis lis l’explication.</l-fr><l-en>Decide, then read the explanation.</l-en></p>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Les mots de la leçon</l-fr><l-en>7. The words of the lesson</l-en></h2>
+  <p><l-fr>Lis le mot, dis ce qu’il veut dire, puis retourne la carte.</l-fr><l-en>Read the word, say what it means, then turn the card.</l-en></p>
+  <div class="cartes" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Explique avec tes mots</l-fr><l-en>8. Explain in your own words</l-en></h2>
+  <p><l-fr>Écris ta réponse, puis compare-la.</l-fr><l-en>Write your answer, then compare it.</l-en></p>
+  <div class="ecrit" data-exercice="7"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#leman"><l-fr>Une cloche au fond du lac</l-fr><l-en>A bell under the lake</l-en></a></li><li><a href="#helium"><l-fr>La voix dans l’hélium</l-fr><l-en>The voice in helium</l-en></a></li><li><a href="#lac"><l-fr>Des voix par-dessus le lac</l-fr><l-en>Voices across the lake</l-en></a></li></ul>
+
+<section class="notes" id="leman">
+  <h2><l-fr>Une cloche au fond du lac</l-fr><l-en>A bell under the lake</l-en></h2>
+  <div class="fr"><p>En 1826, le physicien suisse Jean-Daniel Colladon mesure la vitesse du son dans l’eau du lac Léman. Deux bateaux se placent à environ 14 km l’un de l’autre. Du premier, on frappe une cloche de 65 kg plongée dans l’eau, et un mécanisme allume au même instant un éclair de poudre.</p><p>Sur le second bateau, Colladon démarre son chronomètre à l’éclair. Il l’arrête quand il entend la cloche, l’oreille contre un long cornet d’étain enfoncé dans le lac. L’attente dure presque dix secondes.</p><p>Résultat : 1 435 m/s dans une eau à 8 °C. La valeur admise aujourd’hui n’en diffère que de 3 m/s.</p></div>
+  <div class="en"><p>In 1826, the Swiss physicist Jean-Daniel Colladon measured the speed of sound in the water of Lake Geneva. Two boats took their places about 14 km apart. From the first one, a 65 kg bell hanging in the water was struck, and at the same instant a mechanism set off a flash of gunpowder.</p><p>On the second boat, Colladon started his stopwatch at the flash. He stopped it when he heard the bell, with his ear against a long tin horn pushed into the lake. The wait lasted almost ten seconds.</p><p>The result: 1,435 m/s in water at 8 °C. The value accepted today differs by only 3 m/s.</p></div>
+</section>
+<section class="notes" id="helium">
+  <h2><l-fr>La voix dans l’hélium</l-fr><l-en>The voice in helium</l-en></h2>
+  <div class="fr"><p>On croit souvent que l’hélium fait vibrer les cordes vocales plus vite. Il n’en est rien : elles gardent la même fréquence. Mais dans l’hélium, le son va à environ 1 000 m/s, presque trois fois plus vite que dans l’air.</p><p>Ta gorge et ta bouche renforcent certaines fréquences. Quand le son y va plus vite, ce sont des fréquences plus hautes qui sont renforcées. La note chantée est la même, mais son timbre devient celui d’un canard de dessin animé.</p><p>N’essaie pas avec une bonbonne : l’hélium y est sous une forte pression, et un gaz sans oxygène peut asphyxier.</p></div>
+  <div class="en"><p>Many people think that helium makes the vocal cords vibrate faster. It does not: they keep the same frequency. But in helium, sound goes at about 1,000 m/s, almost three times faster than in air.</p><p>Your throat and mouth make some frequencies stronger. When sound goes faster in them, higher frequencies are the ones made stronger. The note you sing is the same, but its timbre becomes that of a cartoon duck.</p><p>Do not try it with a tank: the helium in it is under high pressure, and a gas without oxygen can suffocate you.</p></div>
+</section>
+<section class="notes" id="lac">
+  <h2><l-fr>Des voix par-dessus le lac</l-fr><l-en>Voices across the lake</l-en></h2>
+  <div class="fr"><p>Tôt le matin, au bord d’un lac calme, on entend parfois parler des gens sur l’autre rive. L’air qui touche l’eau est resté froid, alors que l’air plus haut est déjà tiède.</p><p>Le haut de l’onde sonore avance donc un peu plus vite que le bas, et l’onde se courbe vers la surface. Des sons qui se seraient perdus dans le ciel redescendent vers toi.</p></div>
+  <div class="en"><p>Early in the morning, beside a calm lake, you can sometimes hear people talking on the other shore. The air that touches the water has stayed cold, while the air higher up is already warm.</p><p>The top of the sound wave therefore moves a little faster than the bottom, and the wave bends toward the surface. Sounds that would have been lost in the sky come back down to you.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/physics/pages/14-1-speed-of-sound-frequency-and-wavelength"><l-fr>OpenStax, Physics : la vitesse du son (en anglais)</l-fr><l-en>OpenStax, Physics: the speed of sound</l-en></a></li><li><a href="https://ims.evidentscientific.com/en/learn/ndt-tutorials/thickness-gauge/appendices-velocities"><l-fr>Evident : vitesses du son dans les matériaux (en anglais)</l-fr><l-en>Evident: sound velocities in materials</l-en></a></li><li><a href="https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-107839/"><l-fr>Philosophical Transactions : les mesures de Parry et Foster à Port Bowen (en anglais)</l-fr><l-en>Philosophical Transactions: the measurements of Parry and Foster at Port Bowen</l-en></a></li><li><a href="https://noaa.gov/jetstream/tsunamis/tsunami-propagation"><l-fr>NOAA : la propagation des tsunamis (en anglais)</l-fr><l-en>NOAA: how tsunamis travel</l-en></a></li><li><a href="https://institutions.ville-geneve.ch/fileadmin/user_upload/mhn/images/votre_visite/site_mhs/8_Colladon_2024.pdf"><l-fr>Musée d’histoire des sciences de Genève : Colladon (en anglais)</l-fr><l-en>Geneva Museum of the History of Science: Colladon</l-en></a></li><li><a href="https://dosits.org/people-and-sound/history-of-underwater-acoustics/the-first-studies-of-underwater-acoustics-the-1800s"><l-fr>Discovery of Sound in the Sea : les mesures de 1826 (en anglais)</l-fr><l-en>Discovery of Sound in the Sea: the measurements of 1826</l-en></a></li><li><a href="https://www.techno-science.net/fr/actualites/pourquoi-a-t-on-la-voix-aigue-lorsqu-on-inhale-de-l-helium-13296"><l-fr>Techno-Science : la voix et l’hélium</l-fr><l-en>Techno-Science: the voice and helium (in French)</l-en></a></li><li><a href="https://hyperphysics.gsu.edu/hbase/Sound/refrac.html"><l-fr>HyperPhysics : la réfraction du son (en anglais)</l-fr><l-en>HyperPhysics: refraction of sound</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH3U : D1.2, D2.1, D2.2</l-fr><l-en>SPH3U curriculum (codes of the French document): D1.2, D2.1, D2.2</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="equation.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La vitesse d’une onde</l-fr><l-en>The speed of a wave</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physique, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph3u/milieu.html" data-title="What sets the speed of a wave | SPH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Kinematics</a>
+<a data-to="index.html#C">Forces</a>
+<a data-to="index.html#D">Waves</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="speed, circuit, sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph3u/milieu.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physics, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
