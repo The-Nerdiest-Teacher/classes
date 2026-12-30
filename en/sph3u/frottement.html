@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friction | SPH3U</title>
+<meta name="description" content="A heavy crate refuses to move, then it suddenly goes. Friction adapts, reaches a limit, then drops. Two numbers are enough to calculate it.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<meta property="og:title" content="Friction | SPH3U">
+<meta property="og:description" content="A heavy crate refuses to move, then it suddenly goes. Friction adapts, reaches a limit, then drops. Two numbers are enough to calculate it.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ph3C.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/ph3/frottement/lecon.js" defer></script>
+<script src="../../assets/ph3/outils/decor.js" defer></script>
+<script src="../../assets/ph3/outils/b4.js" defer></script>
+<script src="../../assets/ph3/outils/c2.js" defer></script>
+<script src="../../assets/ph3/frottement/film.js" defer></script>
+<script src="../../assets/ph3/frottement/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sph3u" data-lesson="frottement" data-media="../ph3/frottement/" data-world="ph3C">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Kinematics</a>
+<a href="index.html#C">Forces</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="speed, circuit, sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sph3u/frottement.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Forces et énergie mécanique</l-fr><l-en>Forces and mechanical energy</l-en></a></p>
+<h1><l-fr>Le frottement</l-fr><l-en>Friction</l-en></h1>
+<p class="intro"><l-fr>Une lourde caisse refuse de bouger, puis elle part d’un coup. Le frottement s’adapte, atteint une limite, puis diminue. Deux nombres suffisent pour le calculer.</l-fr><l-en>A heavy crate refuses to move, then it suddenly goes. Friction adapts, reaches a limit, then drops. Two numbers are enough to calculate it.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Le frottement" data-en="Animated lesson: Friction">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Le frottement</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Le frottement"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#deux"><l-fr>Statique ou cinétique?</l-fr><l-en>Static or kinetic?</l-en></a></li><li><a href="#probleme"><l-fr>Résoudre un problème</l-fr><l-en>Solving a problem</l-en></a></li><li><a href="#valeurs"><l-fr>Quelques coefficients</l-fr><l-en>Some coefficients</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Distinguer le frottement statique et le frottement cinétique.</l-fr><l-en>Tell static friction from kinetic friction.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Calculer la traction qui fait partir un objet au repos.</l-fr><l-en>Calculate the pull that gets an object at rest moving.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Calculer le frottement pendant le glissement, puis l’accélération.</l-fr><l-en>Calculate friction during sliding, then the acceleration.</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Dire comment le frottement change avec la force normale.</l-fr><l-en>Tell how friction changes with the normal force.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Interpréter un coefficient de frottement.</l-fr><l-en>Interpret a coefficient of friction.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Expliquer pourquoi l’aire de contact ne compte presque pas.</l-fr><l-en>Explain why the contact area hardly matters.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffd9b8">1</button></td><td><l-fr>Un frottement qui s’adapte</l-fr><l-en>Friction that adapts</l-en></td><td><l-fr>Au repos, le frottement est égal à la traction et de sens contraire.</l-fr><l-en>At rest, friction is equal to the pull and in the opposite direction.</l-en></td><td><l-fr>Sans traction, il n’y a pas de frottement.</l-fr><l-en>Without a pull, there is no friction.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffd9b8">2</button></td><td><l-fr>La limite</l-fr><l-en>The limit</l-en></td><td><l-fr>La caisse part quand la traction dépasse la limite du frottement statique.</l-fr><l-en>The crate starts when the pull goes past the limit of static friction.</l-en></td><td><l-fr>Limite = coefficient statique × force normale.</l-fr><l-en>Limit = static coefficient × normal force.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffd9b8">3</button></td><td><l-fr>La caisse glisse</l-fr><l-en>The crate slides</l-en></td><td><l-fr>Pendant le glissement, le frottement est plus petit et presque constant.</l-fr><l-en>During sliding, friction is smaller and almost constant.</l-en></td><td><l-fr>Garder une caisse en mouvement est plus facile que la faire partir.</l-fr><l-en>Keeping a crate moving is easier than getting it started.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#c3ebf0">4</button></td><td><l-fr>La force normale</l-fr><l-en>The normal force</l-en></td><td><l-fr>Deux fois plus de force normale donne deux fois plus de frottement.</l-fr><l-en>Twice the normal force gives twice the friction.</l-en></td><td><l-fr>Le rapport des deux est le coefficient de frottement.</l-fr><l-en>The ratio of the two is the coefficient of friction.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#c3ebf0">5</button></td><td><l-fr>Le coefficient</l-fr><l-en>The coefficient</l-en></td><td><l-fr>Un coefficient décrit une paire de surfaces, et non un seul objet.</l-fr><l-en>A coefficient describes a pair of surfaces, not a single object.</l-en></td><td><l-fr>Plus il est petit, plus ça glisse.</l-fr><l-en>The smaller it is, the more things slide.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c3ebf0">6</button></td><td><l-fr>L’aire de contact</l-fr><l-en>The contact area</l-en></td><td><l-fr>L’aire de contact n’entre pas dans la formule du frottement.</l-fr><l-en>The contact area does not appear in the friction formula.</l-en></td><td><l-fr>Seules la force normale et la paire de surfaces comptent.</l-fr><l-en>Only the normal force and the pair of surfaces matter.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Un frottement utile</l-fr><l-en>Useful friction</l-en></td><td><l-fr>Le frottement empêche deux surfaces de glisser l’une sur l’autre.</l-fr><l-en>Friction keeps two surfaces from sliding over each other.</l-en></td><td><l-fr>C’est lui qui fait avancer les autos et les piétons.</l-fr><l-en>It is what moves cars and people forward.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="deux">
+  <h2><l-fr>Statique ou cinétique?</l-fr><l-en>Static or kinetic?</l-en></h2>
+  <div class="fr"><p>Avant de calculer un frottement, demande-toi toujours si l’objet glisse.</p>
+<div class="defile"><table><tr><th>l’objet</th><th>le frottement</th><th>la grandeur</th></tr>
+<tr><td>est au repos</td><td>statique</td><td>égale à la traction</td></tr>
+<tr><td>va partir</td><td>statique, à sa limite</td><td>F<sub>f</sub> = μ<sub>s</sub>F<sub>N</sub></td></tr>
+<tr><td>glisse</td><td>cinétique</td><td>F<sub>f</sub> = μ<sub>k</sub>F<sub>N</sub></td></tr></table></div>
+<p>μ est la lettre grecque « mu ». L’erreur la plus fréquente est de calculer μ<sub>s</sub>F<sub>N</sub> pour un objet au repos : cette valeur est la limite, et non le frottement. Une caisse que personne ne tire ne subit aucun frottement.</p>
+<p>Sur un plancher horizontal, si la traction est horizontale, la force normale est égale au poids : F<sub>N</sub> = mg.</p></div>
+  <div class="en"><p>Before you calculate friction, always ask yourself whether the object is sliding.</p>
+<div class="defile"><table><tr><th>the object</th><th>friction</th><th>its size</th></tr>
+<tr><td>is at rest</td><td>static</td><td>equal to the pull</td></tr>
+<tr><td>is about to start</td><td>static, at its limit</td><td>F<sub>f</sub> = μ<sub>s</sub>F<sub>N</sub></td></tr>
+<tr><td>slides</td><td>kinetic</td><td>F<sub>f</sub> = μ<sub>k</sub>F<sub>N</sub></td></tr></table></div>
+<p>μ is the Greek letter “mu”. The most common mistake is to calculate μ<sub>s</sub>F<sub>N</sub> for an object at rest: this value is the limit, not the friction. A crate that nobody pulls has no friction on it.</p>
+<p>On a horizontal floor, if the pull is horizontal, the normal force is equal to the weight: F<sub>N</sub> = mg.</p></div>
+</section>
+<section class="notes" id="probleme">
+  <h2><l-fr>Résoudre un problème</l-fr><l-en>Solving a problem</l-en></h2>
+  <div class="fr"><p>On tire avec 250 N une caisse de 40 kg au repos sur du bois (μ<sub>s</sub> = 0,50 et μ<sub>k</sub> = 0,30). Que fait-elle?</p>
+<ol><li>Force normale : F<sub>N</sub> = mg = 40 × 9,8 = 392 N.</li>
+<li>Limite : μ<sub>s</sub>F<sub>N</sub> = 0,50 × 392 = 196 N. La traction est plus grande : la caisse part.</li>
+<li>Elle glisse : F<sub>f</sub> = μ<sub>k</sub>F<sub>N</sub> = 0,30 × 392 = 118 N.</li>
+<li>Force résultante : 250 − 118 = 132 N.</li>
+<li>Accélération : a = 132 ÷ 40 = 3,3 m/s<sup>2</sup>.</li></ol>
+<p>Avec une traction de 160 N, on s’arrête à la deuxième ligne : 160 N est plus petit que 196 N. La caisse reste au repos, et le frottement vaut 160 N.</p></div>
+  <div class="en"><p>A 40 kg crate at rest on wood (μ<sub>s</sub> = 0.50 and μ<sub>k</sub> = 0.30) is pulled with 250 N. What does it do?</p>
+<ol><li>Normal force: F<sub>N</sub> = mg = 40 × 9.8 = 392 N.</li>
+<li>Limit: μ<sub>s</sub>F<sub>N</sub> = 0.50 × 392 = 196 N. The pull is larger: the crate starts.</li>
+<li>It slides: F<sub>f</sub> = μ<sub>k</sub>F<sub>N</sub> = 0.30 × 392 = 118 N.</li>
+<li>Net force: 250 − 118 = 132 N.</li>
+<li>Acceleration: a = 132 ÷ 40 = 3.3 m/s<sup>2</sup>.</li></ol>
+<p>With a pull of 160 N, we stop at the second line: 160 N is smaller than 196 N. The crate stays at rest, and friction is 160 N.</p></div>
+</section>
+<section class="notes" id="valeurs">
+  <h2><l-fr>Quelques coefficients</l-fr><l-en>Some coefficients</l-en></h2>
+  <div class="fr"><div class="defile"><table><tr><th>surfaces</th><th>μ<sub>s</sub></th><th>μ<sub>k</sub></th></tr>
+<tr><td>caoutchouc et béton sec</td><td>1,0</td><td>0,7</td></tr>
+<tr><td>caoutchouc et béton mouillé</td><td>0,5 à 0,7</td><td>0,3 à 0,5</td></tr>
+<tr><td>bois et bois</td><td>0,5</td><td>0,3</td></tr>
+<tr><td>acier et acier, à sec</td><td>0,6</td><td>0,3</td></tr>
+<tr><td>acier et acier, avec de l’huile</td><td>0,05</td><td>0,03</td></tr>
+<tr><td>souliers et glace</td><td>0,1</td><td>0,05</td></tr>
+<tr><td>acier et glace</td><td>0,4</td><td>0,02</td></tr>
+<tr><td>os dans une articulation</td><td>0,016</td><td>0,015</td></tr></table></div>
+<p>Ces valeurs sont approximatives : la poussière, l’humidité et la température les changent. Compare les deux lignes de l’acier : un peu d’huile divise le frottement par dix. Dans tes genoux, un liquide fait encore mieux.</p></div>
+  <div class="en"><div class="defile"><table><tr><th>surfaces</th><th>μ<sub>s</sub></th><th>μ<sub>k</sub></th></tr>
+<tr><td>rubber and dry concrete</td><td>1.0</td><td>0.7</td></tr>
+<tr><td>rubber and wet concrete</td><td>0.5 to 0.7</td><td>0.3 to 0.5</td></tr>
+<tr><td>wood and wood</td><td>0.5</td><td>0.3</td></tr>
+<tr><td>steel and steel, dry</td><td>0.6</td><td>0.3</td></tr>
+<tr><td>steel and steel, oiled</td><td>0.05</td><td>0.03</td></tr>
+<tr><td>shoes and ice</td><td>0.1</td><td>0.05</td></tr>
+<tr><td>steel and ice</td><td>0.4</td><td>0.02</td></tr>
+<tr><td>bones in a joint</td><td>0.016</td><td>0.015</td></tr></table></div>
+<p>These values are approximate: dust, moisture and temperature change them. Compare the two lines for steel: a little oil divides friction by ten. In your knees, a liquid does even better.</p></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Tire de plus en plus fort</l-fr><l-en>1. Pull harder and harder</l-en></a></li><li><a href="#ex2"><l-fr>2. Le laboratoire des briques</l-fr><l-en>2. The brick lab</l-en></a></li><li><a href="#ex3"><l-fr>3. Statique ou cinétique?</l-fr><l-en>3. Static or kinetic?</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></a></li><li><a href="#ex6"><l-fr>6. Les mots de la leçon</l-fr><l-en>6. The words of the lesson</l-en></a></li><li><a href="#ex7"><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Tire de plus en plus fort</l-fr><l-en>1. Pull harder and harder</l-en></h2>
+  <p><l-fr>Augmente la traction lentement et suis le point sur le graphique. Change la masse et les surfaces. Essaie ensuite le tapis mystère : trouve ses deux coefficients.</l-fr><l-en>Increase the pull slowly and follow the point on the graph. Change the mass and the surfaces. Then try the mystery mat: find its two coefficients.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Le laboratoire des briques</l-fr><l-en>2. The brick lab</l-en></h2>
+  <p><l-fr>Tire une ou plusieurs briques à vitesse constante : le dynamomètre indique alors le frottement cinétique. Change la face, le nombre de briques et la surface. Chaque essai ajoute un point.</l-fr><l-en>Pull one or more bricks at a constant speed: the spring scale then shows kinetic friction. Change the face, the number of bricks and the surface. Each trial adds a point.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Statique ou cinétique?</l-fr><l-en>3. Static or kinetic?</l-en></h2>
+  <p><l-fr>Demande-toi si les deux surfaces glissent l’une sur l’autre.</l-fr><l-en>Ask yourself whether the two surfaces slide over each other.</l-en></p>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <p><l-fr>Le plancher est horizontal, et on tire à l’horizontale. Prends g = 9,8 N/kg.</l-fr><l-en>The floor is horizontal, and we pull horizontally. Use g = 9.8 N/kg.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Les mots de la leçon</l-fr><l-en>6. The words of the lesson</l-en></h2>
+  <p><l-fr>Dis la définition, puis retourne la carte.</l-fr><l-en>Say the definition, then turn the card over.</l-en></p>
+  <div class="cartes" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#leonard"><l-fr>Les gribouillis de Léonard de Vinci</l-fr><l-en>Leonardo da Vinci’s scribbles</l-en></a></li><li><a href="#egypte"><l-fr>De l’eau sur le sable</l-fr><l-en>Water on the sand</l-en></a></li><li><a href="#curling"><l-fr>Balayer la glace</l-fr><l-en>Sweeping the ice</l-en></a></li></ul>
+
+<section class="notes" id="leonard">
+  <h2><l-fr>Les gribouillis de Léonard de Vinci</l-fr><l-en>Leonardo da Vinci’s scribbles</l-en></h2>
+  <div class="fr"><p>Dans un minuscule carnet de 1493, gardé dans un musée de Londres, Léonard de Vinci a dessiné à la craie rouge des rangées de blocs tirés par un poids suspendu à une poulie. C’est encore le montage des laboratoires d’école. Il avait déjà compris deux lois : le frottement est proportionnel à la charge, et il ne dépend pas de l’aire de contact.</p><p>Il n’a rien publié, et ces lois ont été redécouvertes deux siècles plus tard. Dans les années 1920, le directeur du musée a même qualifié cette page de notes « sans intérêt ». Un ingénieur de Cambridge, Ian Hutchings, a compris en 2016 ce qu’elle montrait vraiment.</p></div>
+  <div class="en"><p>In a tiny notebook from 1493, kept in a London museum, Leonardo da Vinci drew in red chalk some rows of blocks pulled by a weight hanging over a pulley. School labs still use this setup. He had already understood two laws: friction is proportional to the load, and it does not depend on the contact area.</p><p>He published nothing, and these laws were discovered again two centuries later. In the 1920s, the director of the museum even called the notes on this page “irrelevant”. An engineer from Cambridge, Ian Hutchings, understood in 2016 what it really showed.</p></div>
+</section>
+<section class="notes" id="egypte">
+  <h2><l-fr>De l’eau sur le sable</l-fr><l-en>Water on the sand</l-en></h2>
+  <div class="fr"><p>Sur le mur d’un tombeau égyptien, une peinture montre une immense statue tirée sur un traîneau. À l’avant, quelqu’un verse de l’eau sur le sable. Un rituel? En 2014, des physiciens de l’Université d’Amsterdam ont tiré un petit traîneau dans un bac de sable pour vérifier.</p><p>Avec la bonne quantité d’eau, la force de traction diminue de moitié. L’eau colle les grains entre eux, et le sable devient deux fois plus ferme. Il ne s’accumule plus devant le traîneau, qui glisse bien mieux.</p></div>
+  <div class="en"><p>On the wall of an Egyptian tomb, a painting shows a huge statue pulled on a sled. At the front, someone pours water on the sand. A ritual? In 2014, physicists at the University of Amsterdam pulled a small sled in a tray of sand to find out.</p><p>With the right amount of water, the pulling force drops by half. Water sticks the grains together, and the sand becomes twice as firm. It no longer piles up in front of the sled, which slides much better.</p></div>
+</section>
+<section class="notes" id="curling">
+  <h2><l-fr>Balayer la glace</l-fr><l-en>Sweeping the ice</l-en></h2>
+  <div class="fr"><p>Au curling, deux personnes balaient la glace juste devant une pierre de presque 20 kg. En frottant, elles réchauffent la surface et réduisent le coefficient de frottement. La pierre peut alors aller deux ou trois mètres plus loin, et sa trajectoire courbe moins.</p><p>La glace elle-même est préparée pour cela : on y vaporise des gouttelettes d’eau qui gèlent en petites bosses. La pierre ne repose que sur ces sommets.</p></div>
+  <div class="en"><p>In curling, two people sweep the ice just in front of a stone of almost 20 kg. By rubbing, they warm the surface and reduce the coefficient of friction. The stone can then go two or three metres further, and its path curls less.</p><p>The ice itself is prepared for this: droplets of water are sprayed on it and freeze into small bumps. The stone rests only on these tips.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://pressbooks.online.ucf.edu/osuniversityphysics/chapter/6-2-friction/"><l-fr>OpenStax, University Physics : le frottement et le tableau des coefficients (en anglais)</l-fr><l-en>OpenStax, University Physics: friction and the table of coefficients</l-en></a></li><li><a href="https://www.cam.ac.uk/research/news/study-reveals-leonardo-da-vincis-irrelevant-scribbles-mark-the-spot-where-he-first-recorded-the-laws"><l-fr>Université de Cambridge : les notes de Léonard de Vinci sur le frottement (en anglais)</l-fr><l-en>University of Cambridge: Leonardo da Vinci’s notes on friction</l-en></a></li><li><a href="https://iop.uva.nl/content/news/2014/00/prl-egyptian-pyramids.html"><l-fr>Université d’Amsterdam : le frottement sur le sable mouillé (en anglais)</l-fr><l-en>University of Amsterdam: friction on wet sand</l-en></a></li><li><a href="https://www.mcgill.ca/oss/article/technology-you-asked/why-do-curlers-sweep"><l-fr>Université McGill : pourquoi balayer au curling (en anglais)</l-fr><l-en>McGill University: why do curlers sweep</l-en></a></li><li><a href="https://worldcurling.org/about/curling/"><l-fr>World Curling : le curling expliqué (en anglais)</l-fr><l-en>World Curling: about curling</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH3U : C2.2</l-fr><l-en>SPH3U curriculum (codes of the French document): C2.2</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="poids.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Le poids et la force normale</l-fr><l-en>Weight and the normal force</l-en></a>
+<a rel="next" href="travail.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Le travail d’une force</l-fr><l-en>The work done by a force</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physics, Grade 11</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sph3u/frottement.html" data-title="Le frottement | SPH3U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Cinématique</a>
+<a data-to="index.html#C">Forces</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="vitesse, circuit, son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sph3u/frottement.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physique, 11<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
