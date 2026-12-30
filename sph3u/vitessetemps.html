@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le graphique vitesse-temps | SPH3U</title>
+<meta name="description" content="Un métro roule d’une station à la suivante, et sa vitesse trace une ligne. La pente de cette ligne donne l’accélération. L’aire sous la ligne donne le déplacement.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Le graphique vitesse-temps | SPH3U">
+<meta property="og:description" content="Un métro roule d’une station à la suivante, et sa vitesse trace une ligne. La pente de cette ligne donne l’accélération. L’aire sous la ligne donne le déplacement.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ph3B.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ph3/vitessetemps/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/ph3/outils/b1.js" defer></script>
+<script src="../assets/ph3/outils/b2.js" defer></script>
+<script src="../assets/ph3/vitessetemps/film.js" defer></script>
+<script src="../assets/ph3/vitessetemps/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph3u" data-lesson="vitessetemps" data-media="../ph3/vitessetemps/" data-world="ph3B">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Cinématique</a>
+<a href="index.html#C">Forces</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="vitesse, son, friction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph3u/vitessetemps.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Cinématique</l-fr><l-en>Kinematics</l-en></a></p>
+<h1><l-fr>Le graphique vitesse-temps</l-fr><l-en>The velocity–time graph</l-en></h1>
+<p class="intro"><l-fr>Un métro roule d’une station à la suivante, et sa vitesse trace une ligne. La pente de cette ligne donne l’accélération. L’aire sous la ligne donne le déplacement.</l-fr><l-en>A subway train runs from one station to the next, and its velocity draws a line. The slope of this line gives the acceleration. The area under it gives the displacement.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Le graphique vitesse-temps" data-en="Animated lesson: The velocity–time graph">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Le graphique vitesse-temps</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Le graphique vitesse-temps"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#deux"><l-fr>Deux graphiques, deux lectures</l-fr><l-en>Two graphs, two readings</l-en></a></li><li><a href="#aire"><l-fr>Calculer une aire</l-fr><l-en>Calculating an area</l-en></a></li><li><a href="#erreurs"><l-fr>Erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>lire un vecteur vitesse sur un graphique vitesse-temps</l-fr><l-en>read a velocity on a velocity–time graph</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>distinguer une ligne horizontale sur un graphique vitesse-temps et sur un graphique position-temps</l-fr><l-en>tell apart a flat line on a velocity–time graph and on a position–time graph</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>calculer une accélération, avec son signe, à partir de la pente</l-fr><l-en>calculate an acceleration, with its sign, from the slope</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>calculer un déplacement à partir de l’aire, avec des rectangles et des triangles</l-fr><l-en>calculate a displacement from the area, with rectangles and triangles</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>expliquer ce que veut dire une ligne sous l’axe et trouver le déplacement et la distance</l-fr><l-en>explain what a line below the axis means and find the displacement and the distance</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>passer d’un graphique position-temps à un graphique vitesse-temps, et l’inverse</l-fr><l-en>go from a position–time graph to a velocity–time graph, and back</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Des flèches debout</l-fr><l-en>Arrows standing up</l-en></td><td><l-fr>Axe horizontal : le temps t, en secondes. Axe vertical : le vecteur vitesse <span class="vec">v</span>, en m/s.</l-fr><l-en>Horizontal axis: the time t, in seconds. Vertical axis: the velocity <span class="vec">v</span>, in m/s.</l-en></td><td><l-fr>Ici, le sens positif est celui du voyage. Au plus vite, le métro fait 18 m/s, soit environ 65 km/h.</l-fr><l-en>Here, the positive direction is the direction of travel. At its fastest, the train goes 18 m/s, or about 65 km/h.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Une ligne horizontale</l-fr><l-en>A flat line</l-en></td><td><l-fr>Ligne horizontale sur un graphique vitesse-temps : la vitesse est constante, le mouvement est uniforme.</l-fr><l-en>Flat line on a velocity–time graph: the velocity is constant, the motion is uniform.</l-en></td><td><l-fr>Ligne horizontale sur un graphique position-temps : l’objet est immobile.</l-fr><l-en>Flat line on a position–time graph: the object is at rest.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffd9b8">3</button></td><td><l-fr>La pente, c’est l’accélération</l-fr><l-en>The slope is the acceleration</l-en></td><td><l-fr>Départ : <span class="vec">a</span> = pente = Δ<span class="vec">v</span> ÷ Δt = (18 m/s − 0 m/s) ÷ 20 s = 0,90 m/s<sup>2</sup></l-fr><l-en>Start: <span class="vec">a</span> = slope = Δ<span class="vec">v</span> ÷ Δt = (18 m/s − 0 m/s) ÷ 20 s = 0.90 m/s<sup>2</sup></l-en></td><td><l-fr>Freinage : <span class="vec">a</span> = (0 m/s − 18 m/s) ÷ (65 s − 50 s) = −1,2 m/s<sup>2</sup></l-fr><l-en>Braking: <span class="vec">a</span> = (0 m/s − 18 m/s) ÷ (65 s − 50 s) = −1.2 m/s<sup>2</sup></l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#c9efd9">4</button></td><td><l-fr>L’aire sous la ligne</l-fr><l-en>The area under the line</l-en></td><td><l-fr>Δ<span class="vec">d</span> = aire du rectangle = hauteur × largeur = 18 m/s × 30 s = 540 m</l-fr><l-en>Δ<span class="vec">d</span> = area of the rectangle = height × width = 18 m/s × 30 s = 540 m</l-en></td><td><l-fr>Cette aire ne se mesure pas en mètres carrés : la hauteur est en m/s et la largeur est en s.</l-fr><l-en>This area is not in square metres: the height is in m/s and the width is in s.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#c9efd9">5</button></td><td><l-fr>Quand la vitesse change</l-fr><l-en>When the velocity changes</l-en></td><td><l-fr>Départ : ½ × 20 s × 18 m/s = 180 m. Freinage : ½ × 15 s × 18 m/s = 135 m.</l-fr><l-en>Start: ½ × 20 s × 18 m/s = 180 m. Braking: ½ × 15 s × 18 m/s = 135 m.</l-en></td><td>Δ<span class="vec">d</span> = 180 m + 540 m + 135 m = 855 m</td></tr><tr><td><button type="button" data-voir="6" style="--c:#ddd2fb">6</button></td><td><l-fr>Sous l’axe</l-fr><l-en>Below the axis</l-en></td><td><l-fr>Δ<span class="vec">d</span> = (+9,0 m) + (−4,0 m) = +5,0 m : à 5 s, Kwame est 5,0 m plus loin que son départ, le long de la rampe.</l-fr><l-en>Δ<span class="vec">d</span> = (+9.0 m) + (−4.0 m) = +5.0 m: at 5 s, Kwame is 5.0 m from the start, along the ramp.</l-en></td><td><l-fr>Distance : 9,0 m + 4,0 m = 13,0 m. La pente de la ligne ne change pas : <span class="vec">a</span> = −2,0 m/s<sup>2</sup> du début à la fin.</l-fr><l-en>Distance: 9.0 m + 4.0 m = 13.0 m. The slope of the line does not change: <span class="vec">a</span> = −2.0 m/s<sup>2</sup> from beginning to end.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ddd2fb">7</button></td><td><l-fr>D’un graphique à l’autre</l-fr><l-en>From one graph to the other</l-en></td><td><l-fr>Pente du graphique position-temps : <span class="vec">v</span>. Pente du graphique vitesse-temps : <span class="vec">a</span>.</l-fr><l-en>Slope of the position–time graph: <span class="vec">v</span>. Slope of the velocity–time graph: <span class="vec">a</span>.</l-en></td><td><l-fr>Aire sous le graphique vitesse-temps : Δ<span class="vec">d</span>. Cette aire ne dit pas d’où l’on est parti.</l-fr><l-en>Area under the velocity–time graph: Δ<span class="vec">d</span>. This area does not say where the trip started.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="deux">
+  <h2><l-fr>Deux graphiques, deux lectures</l-fr><l-en>Two graphs, two readings</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th></th><th>position-temps</th><th>vitesse-temps</th></tr></thead><tbody><tr><td>hauteur</td><td>position <span class="vec">d</span></td><td>vecteur vitesse <span class="vec">v</span></td></tr><tr><td>pente</td><td>vecteur vitesse <span class="vec">v</span></td><td>accélération <span class="vec">a</span></td></tr><tr><td>aire</td><td>ne sert pas</td><td>déplacement Δ<span class="vec">d</span></td></tr><tr><td>ligne horizontale</td><td>immobile</td><td>vitesse constante</td></tr><tr><td>droite inclinée</td><td>vitesse constante</td><td>accélération constante</td></tr><tr><td>sous l’axe</td><td>de l’autre côté de l’origine</td><td>en route dans le sens négatif</td></tr><tr><td>croisement de deux lignes</td><td>même position</td><td>même vecteur vitesse</td></tr></tbody></table></div><p>Les deux graphiques se ressemblent, mais la même forme n’y raconte pas la même histoire. Commence toujours par lire l’axe vertical.</p></div>
+  <div class="en"><div class="defile"><table><thead><tr><th></th><th>position–time</th><th>velocity–time</th></tr></thead><tbody><tr><td>height</td><td>position <span class="vec">d</span></td><td>velocity <span class="vec">v</span></td></tr><tr><td>slope</td><td>velocity <span class="vec">v</span></td><td>acceleration <span class="vec">a</span></td></tr><tr><td>area</td><td>not used</td><td>displacement Δ<span class="vec">d</span></td></tr><tr><td>flat line</td><td>at rest</td><td>constant velocity</td></tr><tr><td>slanted straight line</td><td>constant velocity</td><td>constant acceleration</td></tr><tr><td>below the axis</td><td>on the other side of the origin</td><td>moving in the negative direction</td></tr><tr><td>crossing of two lines</td><td>same position</td><td>same velocity</td></tr></tbody></table></div><p>The two graphs look alike, but the same shape does not tell the same story. Always start by reading the vertical axis.</p></div>
+</section>
+<section class="notes" id="aire">
+  <h2><l-fr>Calculer une aire</l-fr><l-en>Calculating an area</l-en></h2>
+  <div class="fr"><ol><li>Repère l’instant du début et celui de la fin.</li><li>Découpe l’aire entre la ligne et l’axe du temps en rectangles et en triangles.</li><li>Rectangle : largeur × hauteur. Triangle : ½ × largeur × hauteur.</li><li>Donne un signe moins aux aires qui sont sous l’axe, puis additionne.</li></ol><p>Exemple : une auto passe de 4,0 m/s à 10,0 m/s en 3,0 s. Sous la ligne, il y a un rectangle de 3,0 s × 4,0 m/s = 12 m. Au-dessus, il y a un triangle de ½ × 3,0 s × 6,0 m/s = 9,0 m. Le déplacement est de 21 m.</p><p>La hauteur du triangle est le changement de vitesse, 6,0 m/s, et non la vitesse finale. On peut aussi vérifier avec la hauteur moyenne : (4,0 + 10,0) ÷ 2 = 7,0 m/s, et 7,0 m/s × 3,0 s = 21 m.</p></div>
+  <div class="en"><ol><li>Find the starting moment and the final moment.</li><li>Cut the area between the line and the time axis into rectangles and triangles.</li><li>Rectangle: width × height. Triangle: ½ × width × height.</li><li>Give a minus sign to the areas below the axis, then add.</li></ol><p>Example: a car goes from 4.0 m/s to 10.0 m/s in 3.0 s. Under the line, there is a rectangle of 3.0 s × 4.0 m/s = 12 m. On top of it, there is a triangle of ½ × 3.0 s × 6.0 m/s = 9.0 m. The displacement is 21 m.</p><p>The height of the triangle is the change in velocity, 6.0 m/s, not the final velocity. You can also check with the average height: (4.0 + 10.0) ÷ 2 = 7.0 m/s, and 7.0 m/s × 3.0 s = 21 m.</p></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li>Lire une ligne horizontale comme un arrêt. Un arrêt est une ligne à la hauteur zéro.</li><li>Calculer un triangle comme un rectangle, en oubliant le ½.</li><li>Quand la ligne ne part pas de zéro, ne compter que le triangle et oublier le rectangle dessous.</li><li>Croire que l’objet est revenu au départ quand la ligne touche l’axe. Sa vitesse est nulle, rien de plus.</li><li>Croire qu’une ligne qui descend veut toujours dire ralentir. Sous l’axe, l’objet va de plus en plus vite dans le sens négatif.</li><li>Écrire l’aire en m<sup>2</sup>. Des m/s multipliés par des s donnent des m.</li></ul></div>
+  <div class="en"><ul><li>Reading a flat line as a stop. A stop is a line at height zero.</li><li>Calculating a triangle like a rectangle, and forgetting the ½.</li><li>When the line does not start at zero, counting only the triangle and forgetting the rectangle under it.</li><li>Thinking that the object is back at the start when the line touches the axis. Its velocity is zero, nothing more.</li><li>Thinking that a line going down always means slowing down. Below the axis, the object goes faster and faster in the negative direction.</li><li>Writing the area in m<sup>2</sup>. Metres per second multiplied by seconds give metres.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Arrête le métro à la station</l-fr><l-en>1. Stop the train at the station</l-en></a></li><li><a href="#ex2"><l-fr>2. Deux graphiques pour un robot</l-fr><l-en>2. Two graphs for one robot</l-en></a></li><li><a href="#ex3"><l-fr>3. Une auto en ville</l-fr><l-en>3. A car in the city</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Lequel des deux graphiques?</l-fr><l-en>5. Which of the two graphs?</l-en></a></li><li><a href="#ex6"><l-fr>6. Trouver un déplacement</l-fr><l-en>6. Finding a displacement</l-en></a></li><li><a href="#ex7"><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></a></li><li><a href="#ex8"><l-fr>8. Raconte le graphique</l-fr><l-en>8. Tell the story of the graph</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Arrête le métro à la station</l-fr><l-en>1. Stop the train at the station</l-en></h2>
+  <p><l-fr>Construis le graphique du trajet : la vitesse maximale et la durée des trois parties. L’aire sous la ligne doit être égale à la distance de la station. Calcule-la avant de partir.</l-fr><l-en>Build the graph of the trip: the maximum velocity and the duration of the three parts. The area under the line must equal the distance to the station. Calculate it before the train leaves.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Deux graphiques pour un robot</l-fr><l-en>2. Two graphs for one robot</l-en></h2>
+  <p><l-fr>La ligne grise montre la position d’un robot de livraison. Choisis sa vitesse pour chaque intervalle de 5 s, jusqu’à ce que ta ligne verte recouvre la ligne grise.</l-fr><l-en>The grey line shows the position of a delivery robot. Choose its velocity for each 5 s interval, until your green line covers the grey line.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Une auto en ville</l-fr><l-en>3. A car in the city</l-en></h2>
+  <p><l-fr>Ce graphique vitesse-temps raconte 42 secondes de conduite. Que fait l’auto à chaque endroit?</l-fr><l-en>This velocity–time graph tells the story of 42 seconds of driving. What is the car doing at each place?</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <p><l-fr>Fais un petit croquis du graphique avant de calculer. Demande-toi chaque fois : pente ou aire?</l-fr><l-en>Make a small sketch of the graph before you calculate. Ask yourself each time: slope or area?</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Lequel des deux graphiques?</l-fr><l-en>5. Which of the two graphs?</l-en></h2>
+  <p><l-fr>Pour quel graphique chaque phrase est-elle vraie?</l-fr><l-en>For which graph is each sentence true?</l-en></p>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Trouver un déplacement</l-fr><l-en>6. Finding a displacement</l-en></h2>
+  <p><l-fr>On te donne un graphique vitesse-temps. Mets les étapes dans l’ordre.</l-fr><l-en>You are given a velocity–time graph. Put the steps in order.</l-en></p>
+  <div class="ordre" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Raconte le graphique</l-fr><l-en>8. Tell the story of the graph</l-en></h2>
+  <p><l-fr>Écris en phrases complètes, avec les mots pente, aire, accélération et déplacement.</l-fr><l-en>Write in full sentences, with the words slope, area, acceleration and displacement.</l-en></p>
+  <div class="ecrit" data-exercice="7"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#debout"><l-fr>Rester debout dans le métro</l-fr><l-en>Standing up in the subway</l-en></a></li><li><a href="#arret"><l-fr>Une seconde de retard, 18 mètres trop loin</l-fr><l-en>One second late, 18 metres too far</l-en></a></li><li><a href="#tranches"><l-fr>Des tranches de plus en plus fines</l-fr><l-en>Thinner and thinner slices</l-en></a></li></ul>
+
+<section class="notes" id="debout">
+  <h2><l-fr>Rester debout dans le métro</l-fr><l-en>Standing up in the subway</l-en></h2>
+  <div class="fr"><p>Pourquoi un métro ne démarre-t-il pas comme une auto de course? Parce que des gens y sont debout. Dans une étude sur la question, des personnes qui ne se tenaient à rien perdaient l’équilibre, en moyenne, vers 1,6 m/s<sup>2</sup>. En tenant une poignée suspendue, elles résistaient jusqu’à 2,3 m/s<sup>2</sup> environ. Avec une barre verticale, jusqu’à 2,6 m/s<sup>2</sup>. Les auteurs jugent raisonnable une limite entre 1,1 et 1,5 m/s<sup>2</sup>.</p><p>Les trains Toronto Rocket respectent cette idée : leur accélération est limitée à 0,9 m/s<sup>2</sup>, et leur freinage normal est de 1,35 m/s<sup>2</sup>. Sur le graphique, la limite est une pente à ne pas dépasser.</p><p>Il y a une autre règle, qu’on ne voit pas sur notre ligne aux coins pointus. L’accélération elle-même ne doit pas apparaître d’un seul coup, sinon tout le monde est surpris. Sur le graphique d’un vrai train, les coins sont arrondis.</p></div>
+  <div class="en"><p>Why doesn’t a subway train take off like a race car? Because people are standing in it. In a study on this question, people who were not holding on to anything lost their balance, on average, at about 1.6 m/s<sup>2</sup>. Holding a hanging strap, they could manage up to about 2.3 m/s<sup>2</sup>. With a vertical pole, up to 2.6 m/s<sup>2</sup>. The authors judge a limit between 1.1 and 1.5 m/s<sup>2</sup> to be reasonable.</p><p>The Toronto Rocket trains follow this idea: their acceleration is limited to 0.9 m/s<sup>2</sup>, and their normal braking is 1.35 m/s<sup>2</sup>. On the graph, the limit is a slope that must not be exceeded.</p><p>There is another rule, one that our line with its sharp corners does not show. The acceleration itself must not appear all at once, or everyone is caught by surprise. On the graph of a real train, the corners are rounded.</p></div>
+</section>
+<section class="notes" id="arret">
+  <h2><l-fr>Une seconde de retard, 18 mètres trop loin</l-fr><l-en>One second late, 18 metres too far</l-en></h2>
+  <div class="fr"><p>Pour s’arrêter, notre métro a besoin de 135 m : c’est l’aire du dernier triangle. Il doit donc commencer à freiner exactement 135 m avant le repère. S’il freine une seconde trop tard, une tranche de 1 s × 18 m/s s’ajoute à l’aire, et le train dépasse le repère de 18 m. Des portes s’ouvriraient dans le tunnel.</p><p>À Toronto, un ordinateur aide maintenant à faire ce calcul. En septembre 2022, la TTC a annoncé que toute la ligne 1 fonctionnait avec une conduite automatique : un système central règle la vitesse des trains et l’espace entre eux. Environ 2 000 balises installées le long de la voie font partie du système. Les trains peuvent alors rouler plus près les uns des autres, donc passer plus souvent.</p></div>
+  <div class="en"><p>To stop, our train needs 135 m: that is the area of the last triangle. So it must start braking exactly 135 m before the stopping mark. If it brakes one second too late, a slice of 1 s × 18 m/s is added to the area, and the train passes the mark by 18 m. Some doors would open inside the tunnel.</p><p>In Toronto, a computer now helps with this calculation. In September 2022, the TTC announced that all of Line 1 was running with automatic train control: a central system sets the speed of the trains and the space between them. About 2,000 beacons along the tracks are part of the system. Trains can then run closer together, and so come more often.</p></div>
+</section>
+<section class="notes" id="tranches">
+  <h2><l-fr>Des tranches de plus en plus fines</l-fr><l-en>Thinner and thinner slices</l-en></h2>
+  <div class="fr"><p>Couper une aire en morceaux simples est une très vieille idée. Archimède, dans l’Antiquité grecque, calculait déjà des aires courbes en les remplissant de formes de plus en plus petites, dont il connaissait l’aire exacte.</p><p>Avec des rectangles de plus en plus fins, l’erreur devient aussi petite qu’on veut. En mathématiques, le résultat vers lequel on se dirige s’appelle une intégrale. C’est utile en physique, car les vraies lignes ne sont pas toujours droites. Si la vitesse d’une auto trace une courbe, il n’y a plus de triangle à calculer, mais les tranches fonctionnent encore.</p><p>Essaie sur du papier quadrillé : trace une courbe, compte les carreaux sous la ligne, puis multiplie par ce que vaut un carreau. Un carreau de 1 s sur 2 m/s vaut 2 m.</p></div>
+  <div class="en"><p>Cutting an area into simple pieces is a very old idea. In ancient Greece, Archimedes already calculated curved areas by filling them with smaller and smaller shapes whose exact area he knew.</p><p>With thinner and thinner rectangles, the error becomes as small as you like. In mathematics, the result you are heading for is called an integral. It is useful in physics, because real lines are not always straight. If the velocity of a car draws a curve, there is no triangle left to calculate, but the slices still work.</p><p>Try it on graph paper: draw a curve, count the squares under the line, then multiply by what one square is worth. A square of 1 s by 2 m/s is worth 2 m.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/physics/pages/2-4-velocity-vs-time-graphs"><l-fr>OpenStax, Physics : les graphiques vitesse-temps (en anglais)</l-fr><l-en>OpenStax, Physics: velocity vs. time graphs</l-en></a></li><li><a href="https://link.springer.com/10.1007/s40864-015-0012-y"><l-fr>Powell et Palacín, 2015 : l’équilibre des passagers debout dans les trains (en anglais)</l-fr><l-en>Powell and Palacín, 2015: passenger stability in moving trains</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Toronto_Rocket"><l-fr>Wikipédia : les trains Toronto Rocket (en anglais)</l-fr><l-en>Wikipedia: Toronto Rocket</l-en></a></li><li><a href="https://www.ttc.ca/news/2022/September/TTCs-Line-1-now-running-on-an-ATC-signalling-system"><l-fr>TTC : la conduite automatique sur toute la ligne 1 (en anglais)</l-fr><l-en>TTC: automatic train control on all of Line 1</l-en></a></li><li><a href="https://openstax.org/books/calculus-volume-1/pages/5-1-approximating-areas"><l-fr>OpenStax, Calculus : approcher une aire avec des rectangles (en anglais)</l-fr><l-en>OpenStax, Calculus: approximating areas</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH3U : B2.3, B1.2, B1.3</l-fr><l-en>SPH3U curriculum (codes of the French document): B2.3, B1.2, B1.3</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="acceleration.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>L’accélération</l-fr><l-en>Acceleration</l-en></a>
+<a rel="next" href="chute.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>La chute libre</l-fr><l-en>Free fall</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physique, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph3u/vitessetemps.html" data-title="The velocity–time graph | SPH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Kinematics</a>
+<a data-to="index.html#C">Forces</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="speed, sound, friction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph3u/vitessetemps.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physics, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
