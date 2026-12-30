@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les équations du mouvement | SPH3U</title>
+<meta name="description" content="Un kart accélère pendant quatre secondes, et son graphique vitesse-temps forme un trapèze. En le découpant de plusieurs façons, tu y trouves les cinq équations du mouvement uniformément accéléré.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Les équations du mouvement | SPH3U">
+<meta property="og:description" content="Un kart accélère pendant quatre secondes, et son graphique vitesse-temps forme un trapèze. En le découpant de plusieurs façons, tu y trouves les cinq équations du mouvement uniformément accéléré.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ph3B.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ph3/equations/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/ph3/outils/b2.js" defer></script>
+<script src="../assets/ph3/equations/film.js" defer></script>
+<script src="../assets/ph3/equations/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph3u" data-lesson="equations" data-media="../ph3/equations/" data-world="ph3B">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Cinématique</a>
+<a href="index.html#C">Forces</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="vitesse, son, friction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph3u/equations.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Cinématique</l-fr><l-en>Kinematics</l-en></a></p>
+<h1><l-fr>Les équations du mouvement</l-fr><l-en>The equations of motion</l-en></h1>
+<p class="intro"><l-fr>Un kart accélère pendant quatre secondes, et son graphique vitesse-temps forme un trapèze. En le découpant de plusieurs façons, tu y trouves les cinq équations du mouvement uniformément accéléré.</l-fr><l-en>A go-kart speeds up for four seconds, and its velocity–time graph forms a trapezoid. By cutting it up in several ways, you find the five equations of uniformly accelerated motion.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Les équations du mouvement" data-en="Animated lesson: The equations of motion">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Les équations du mouvement</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Les équations du mouvement"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#cinq"><l-fr>Les cinq équations</l-fr><l-en>The five equations</l-en></a></li><li><a href="#choisir"><l-fr>Choisir, puis calculer</l-fr><l-en>Choose, then calculate</l-en></a></li><li><a href="#pieges"><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>trouver la vitesse finale à partir de la pente d’un graphique vitesse-temps</l-fr><l-en>find the final velocity from the slope of a velocity–time graph</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>montrer pourquoi la vitesse moyenne est à mi-chemin entre les deux vitesses quand l’accélération est constante</l-fr><l-en>show why the average velocity is halfway between the two velocities when the acceleration is constant</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>déduire du trapèze les trois équations du déplacement</l-fr><l-en>derive the three displacement equations from the trapezoid</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>éliminer le temps pour obtenir la cinquième équation</l-fr><l-en>eliminate time to get the fifth equation</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>choisir l’équation d’après la grandeur absente</l-fr><l-en>choose the equation from the missing quantity</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>reconnaître un mouvement où ces équations ne sont pas valables</l-fr><l-en>recognize a motion where these equations do not hold</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffd9b8">1</button></td><td><l-fr>La pente donne la vitesse à la fin</l-fr><l-en>The slope gives the velocity at the end</l-en></td><td><l-fr><span class="vec">v</span><sub>1</sub> : vecteur vitesse au début. <span class="vec">v</span><sub>2</sub> : vecteur vitesse à la fin. Δt : la durée. <span class="vec">a</span> : l’accélération, qui reste constante.</l-fr><l-en><span class="vec">v</span><sub>1</sub>: velocity at the start. <span class="vec">v</span><sub>2</sub>: velocity at the end. Δt: the time taken. <span class="vec">a</span>: the acceleration, which stays constant.</l-en></td><td><l-fr>5,0 m/s + 2,0 m/s<sup>2</sup> × 4,0 s = 13 m/s. C’est la définition de l’accélération, <span class="vec">a</span> = Δ<span class="vec">v</span> ÷ Δt, écrite autrement.</l-fr><l-en>5.0 m/s + 2.0 m/s<sup>2</sup> × 4.0 s = 13 m/s. This is the definition of acceleration, <span class="vec">a</span> = Δ<span class="vec">v</span> ÷ Δt, written another way.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#c9efd9">2</button></td><td><l-fr>Un trapèze devient un rectangle</l-fr><l-en>A trapezoid becomes a rectangle</l-en></td><td><l-fr>Vecteur vitesse moyen : <span class="vec">v</span><sub>moy</sub> = (<span class="vec">v</span><sub>1</sub> + <span class="vec">v</span><sub>2</sub>) ÷ 2. Déplacement : Δ<span class="vec">d</span> = <span class="vec">v</span><sub>moy</sub>Δt.</l-fr><l-en>Average velocity: <span class="vec">v</span><sub>av</sub> = (<span class="vec">v</span><sub>1</sub> + <span class="vec">v</span><sub>2</sub>) ÷ 2. Displacement: Δ<span class="vec">d</span> = <span class="vec">v</span><sub>av</sub>Δt.</l-en></td><td><l-fr>(5,0 + 13) ÷ 2 = 9,0 m/s, et 9,0 m/s × 4,0 s = 36 m.</l-fr><l-en>(5.0 + 13) ÷ 2 = 9.0 m/s, and 9.0 m/s × 4.0 s = 36 m.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#c9efd9">3</button></td><td><l-fr>Un rectangle et un triangle</l-fr><l-en>A rectangle and a triangle</l-en></td><td><l-fr>Rectangle : <span class="vec">v</span><sub>1</sub>Δt = 5,0 × 4,0 = 20 m. Triangle : ½ × Δt × <span class="vec">a</span>Δt = ½ × 4,0 × 8,0 = 16 m.</l-fr><l-en>Rectangle: <span class="vec">v</span><sub>1</sub>Δt = 5.0 × 4.0 = 20 m. Triangle: ½ × Δt × <span class="vec">a</span>Δt = ½ × 4.0 × 8.0 = 16 m.</l-en></td><td><l-fr>Dans ½<span class="vec">a</span>(Δt)<sup>2</sup>, le carré porte seulement sur Δt : multiplie d’abord la durée par elle-même.</l-fr><l-en>In ½<span class="vec">a</span>(Δt)<sup>2</sup>, only Δt is squared: multiply the time by itself first.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#c9efd9">4</button></td><td><l-fr>En partant d’en haut</l-fr><l-en>Starting from the top</l-en></td><td><l-fr>Grand rectangle : <span class="vec">v</span><sub>2</sub>Δt = 13 × 4,0 = 52 m. Le triangle au-dessus de la ligne est le même qu’à l’étape 3 : 16 m.</l-fr><l-en>Big rectangle: <span class="vec">v</span><sub>2</sub>Δt = 13 × 4.0 = 52 m. The triangle above the line is the same as in step 3: 16 m.</l-en></td><td><l-fr>Pour un objet qui s’arrête, <span class="vec">v</span><sub>2</sub> est nul. Il reste Δ<span class="vec">d</span> = −½<span class="vec">a</span>(Δt)<sup>2</sup>, positif, car <span class="vec">a</span> est négatif.</l-fr><l-en>For an object that stops, <span class="vec">v</span><sub>2</sub> is zero. What is left is Δ<span class="vec">d</span> = −½<span class="vec">a</span>(Δt)<sup>2</sup>, which is positive because <span class="vec">a</span> is negative.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ddd2fb">5</button></td><td><l-fr>Sans le temps</l-fr><l-en>Without time</l-en></td><td><l-fr>v<sub>2</sub><sup>2</sup> = v<sub>1</sub><sup>2</sup> + 2aΔd. Un carré perd le sens, alors on écrit cette équation sans flèches. Mais a et Δd gardent leur signe.</l-fr><l-en>v<sub>2</sub><sup>2</sup> = v<sub>1</sub><sup>2</sup> + 2aΔd. A square loses the direction, so we write this equation without arrows. But a and Δd keep their sign.</l-en></td><td><l-fr>5,0<sup>2</sup> + 2 × 2,0 × 36 = 25 + 144 = 169, et √169 = 13 m/s.</l-fr><l-en>5.0<sup>2</sup> + 2 × 2.0 × 36 = 25 + 144 = 169, and √169 = 13 m/s.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#cfe0ff">6</button></td><td><l-fr>Choisir la bonne équation</l-fr><l-en>Choosing the right equation</l-en></td><td><l-fr>La grandeur absente choisit l’équation : cherche celle qui n’est ni donnée ni demandée.</l-fr><l-en>The missing quantity picks the equation: look for the one that is neither given nor asked for.</l-en></td><td><l-fr>0<sup>2</sup> = 13<sup>2</sup> + 2 × (−5,0) × Δd, donc Δd = 169 ÷ 10 = 16,9 m, soit 17 m.</l-fr><l-en>0<sup>2</sup> = 13<sup>2</sup> + 2 × (−5.0) × Δd, so Δd = 169 ÷ 10 = 16.9 m, or 17 m.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#cfe0ff">7</button></td><td><l-fr>Seulement si <span class="vec">a</span> est constante</l-fr><l-en>Only if <span class="vec">a</span> is constant</l-en></td><td><l-fr>Avec une accélération qui varie, la vitesse moyenne n’est plus à mi-chemin entre <span class="vec">v</span><sub>1</sub> et <span class="vec">v</span><sub>2</sub>.</l-fr><l-en>With an acceleration that varies, the average velocity is no longer halfway between <span class="vec">v</span><sub>1</sub> and <span class="vec">v</span><sub>2</sub>.</l-en></td><td><l-fr>La vitesse à la fin d’une partie est la vitesse au début de la suivante.</l-fr><l-en>The velocity at the end of one part is the velocity at the start of the next.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="cinq">
+  <h2><l-fr>Les cinq équations</l-fr><l-en>The five equations</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>équation</th><th>sur le graphique</th><th>il manque</th></tr></thead><tbody><tr><td><span class="vec">v</span><sub>2</sub> = <span class="vec">v</span><sub>1</sub> + <span class="vec">a</span>Δt</td><td>la pente</td><td>Δ<span class="vec">d</span></td></tr><tr><td>Δ<span class="vec">d</span> = ½(<span class="vec">v</span><sub>1</sub> + <span class="vec">v</span><sub>2</sub>)Δt</td><td>le trapèze devenu rectangle</td><td><span class="vec">a</span></td></tr><tr><td>Δ<span class="vec">d</span> = <span class="vec">v</span><sub>1</sub>Δt + ½<span class="vec">a</span>(Δt)<sup>2</sup></td><td>petit rectangle plus triangle</td><td><span class="vec">v</span><sub>2</sub></td></tr><tr><td>Δ<span class="vec">d</span> = <span class="vec">v</span><sub>2</sub>Δt − ½<span class="vec">a</span>(Δt)<sup>2</sup></td><td>grand rectangle moins triangle</td><td><span class="vec">v</span><sub>1</sub></td></tr><tr><td>v<sub>2</sub><sup>2</sup> = v<sub>1</sub><sup>2</sup> + 2aΔd</td><td>la pente et l’aire ensemble</td><td>Δt</td></tr></tbody></table></div><p>Elles décrivent toutes le même mouvement, dit uniformément accéléré : l’accélération est constante. Si elle est nulle, les trois équations du déplacement deviennent Δ<span class="vec">d</span> = <span class="vec">v</span>Δt, celle du mouvement uniforme.</p></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>equation</th><th>on the graph</th><th>left out</th></tr></thead><tbody><tr><td><span class="vec">v</span><sub>2</sub> = <span class="vec">v</span><sub>1</sub> + <span class="vec">a</span>Δt</td><td>the slope</td><td>Δ<span class="vec">d</span></td></tr><tr><td>Δ<span class="vec">d</span> = ½(<span class="vec">v</span><sub>1</sub> + <span class="vec">v</span><sub>2</sub>)Δt</td><td>the trapezoid turned into a rectangle</td><td><span class="vec">a</span></td></tr><tr><td>Δ<span class="vec">d</span> = <span class="vec">v</span><sub>1</sub>Δt + ½<span class="vec">a</span>(Δt)<sup>2</sup></td><td>small rectangle plus triangle</td><td><span class="vec">v</span><sub>2</sub></td></tr><tr><td>Δ<span class="vec">d</span> = <span class="vec">v</span><sub>2</sub>Δt − ½<span class="vec">a</span>(Δt)<sup>2</sup></td><td>big rectangle minus triangle</td><td><span class="vec">v</span><sub>1</sub></td></tr><tr><td>v<sub>2</sub><sup>2</sup> = v<sub>1</sub><sup>2</sup> + 2aΔd</td><td>the slope and the area together</td><td>Δt</td></tr></tbody></table></div><p>They all describe the same motion, called uniformly accelerated: the acceleration is constant. If it is zero, the three displacement equations become Δ<span class="vec">d</span> = <span class="vec">v</span>Δt, the one for uniform motion.</p></div>
+</section>
+<section class="notes" id="choisir">
+  <h2><l-fr>Choisir, puis calculer</l-fr><l-en>Choose, then calculate</l-en></h2>
+  <div class="fr"><ol><li>Choisis le sens positif.</li><li>Écris les cinq grandeurs : <span class="vec">v</span><sub>1</sub>, <span class="vec">v</span><sub>2</sub>, <span class="vec">a</span>, Δt et Δ<span class="vec">d</span>. Note les valeurs données, avec leur signe et leur unité. Mets un point d’interrogation devant celle que tu cherches.</li><li>Repère celle qui n’est ni donnée ni demandée, et prends l’équation où elle manque.</li><li>Isole la grandeur cherchée, puis remplace les lettres par les valeurs.</li></ol><p>Exemple : sur une bretelle d’autoroute de 240 m, une auto passe de 14 m/s à 28 m/s. Quelle est son accélération? On connaît v<sub>1</sub>, v<sub>2</sub> et Δd, et on cherche a. La durée est absente : on prend v<sub>2</sub><sup>2</sup> = v<sub>1</sub><sup>2</sup> + 2aΔd.</p><p>On isole : a = (v<sub>2</sub><sup>2</sup> − v<sub>1</sub><sup>2</sup>) ÷ (2Δd) = (784 − 196) ÷ 480 = 1,2 m/s<sup>2</sup>.</p><p>On peut vérifier par un autre chemin. La vitesse moyenne est de 21 m/s, donc la durée est de 240 ÷ 21 = 11,4 s. Le gain de 14 m/s en 11,4 s donne bien 1,2 m/s<sup>2</sup>.</p></div>
+  <div class="en"><ol><li>Choose the positive direction.</li><li>Write down the five quantities: <span class="vec">v</span><sub>1</sub>, <span class="vec">v</span><sub>2</sub>, <span class="vec">a</span>, Δt and Δ<span class="vec">d</span>. Note the values you are given, with their sign and unit. Put a question mark beside the one you want.</li><li>Find the one that is neither given nor asked for, and take the equation where it is missing.</li><li>Isolate the quantity you want, then replace the letters with the values.</li></ol><p>Example: on a highway ramp 240 m long, a car goes from 14 m/s to 28 m/s. What is its acceleration? We know v<sub>1</sub>, v<sub>2</sub> and Δd, and we want a. The time is absent: we take v<sub>2</sub><sup>2</sup> = v<sub>1</sub><sup>2</sup> + 2aΔd.</p><p>We isolate: a = (v<sub>2</sub><sup>2</sup> − v<sub>1</sub><sup>2</sup>) ÷ (2Δd) = (784 − 196) ÷ 480 = 1.2 m/s<sup>2</sup>.</p><p>We can check it another way. The average velocity is 21 m/s, so the time is 240 ÷ 21 = 11.4 s. A gain of 14 m/s in 11.4 s does give 1.2 m/s<sup>2</sup>.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li>Mettre toute l’expression au carré. Dans ½<span class="vec">a</span>(Δt)<sup>2</sup>, seul Δt est au carré : ½ × 2,0 × 4,0<sup>2</sup> = 16, et non (½ × 2,0 × 4,0)<sup>2</sup>.</li><li>Oublier le signe. Si le sens positif est celui du mouvement, un freinage a une accélération négative.</li><li>Prendre la moyenne des deux vitesses pour n’importe quel trajet. Ce raccourci demande une accélération constante. Sinon, divise le déplacement par la durée.</li><li>Oublier la racine carrée à la fin de v<sub>2</sub><sup>2</sup> = v<sub>1</sub><sup>2</sup> + 2aΔd, ou diviser par a au lieu de 2a.</li><li>Laisser des km/h dans l’équation. Divise-les d’abord par 3,6 pour obtenir des m/s.</li></ul></div>
+  <div class="en"><ul><li>Squaring the whole expression. In ½<span class="vec">a</span>(Δt)<sup>2</sup>, only Δt is squared: ½ × 2.0 × 4.0<sup>2</sup> = 16, not (½ × 2.0 × 4.0)<sup>2</sup>.</li><li>Forgetting the sign. If the positive direction is the direction of motion, braking means a negative acceleration.</li><li>Taking the average of the two velocities for just any trip. This shortcut requires a constant acceleration. Otherwise, divide the displacement by the time.</li><li>Forgetting the square root at the end of v<sub>2</sub><sup>2</sup> = v<sub>1</sub><sup>2</sup> + 2aΔd, or dividing by a instead of 2a.</li><li>Leaving km/h in the equation. Divide them by 3.6 first to get m/s.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Trois défis pour un kart</l-fr><l-en>1. Three challenges for a go-kart</l-en></a></li><li><a href="#ex2"><l-fr>2. Quelle équation?</l-fr><l-en>2. Which equation?</l-en></a></li><li><a href="#ex3"><l-fr>3. Lis le trapèze</l-fr><l-en>3. Read the trapezoid</l-en></a></li><li><a href="#ex4"><l-fr>4. Refais la preuve</l-fr><l-en>4. Rebuild the proof</l-en></a></li><li><a href="#ex5"><l-fr>5. Calcule</l-fr><l-en>5. Calculate</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Trois défis pour un kart</l-fr><l-en>1. Three challenges for a go-kart</l-en></h2>
+  <p><l-fr>Règle la vitesse du début, l’accélération et la durée. Le rectangle vert et le triangle orange montrent d’où viennent les mètres. Fais le calcul sur papier avant de faire rouler le kart.</l-fr><l-en>Set the velocity at the start, the acceleration and the time. The green rectangle and the orange triangle show where the metres come from. Do the calculation on paper before you run the kart.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Quelle équation?</l-fr><l-en>2. Which equation?</l-en></h2>
+  <p><l-fr>Lis le problème et cherche la grandeur qui n’est ni donnée ni demandée. Choisis l’équation, puis calcule. L’accélération est toujours constante.</l-fr><l-en>Read the problem and look for the quantity that is neither given nor asked for. Choose the equation, then calculate. The acceleration is always constant.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Lis le trapèze</l-fr><l-en>3. Read the trapezoid</l-en></h2>
+  <p><l-fr>Voici le graphique vitesse-temps d’un kart qui accélère. Que représente chaque partie?</l-fr><l-en>Here is the velocity–time graph of a kart that is speeding up. What does each part represent?</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Refais la preuve</l-fr><l-en>4. Rebuild the proof</l-en></h2>
+  <p><l-fr>Remets dans l’ordre les étapes qui mènent à l’équation sans le temps.</l-fr><l-en>Put the steps that lead to the equation without time back in order.</l-en></p>
+  <div class="ordre" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Calcule</l-fr><l-en>5. Calculate</l-en></h2>
+  <p><l-fr>L’accélération est constante dans chaque problème. Commence par la liste des cinq grandeurs.</l-fr><l-en>The acceleration is constant in each problem. Start with the list of the five quantities.</l-en></p>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#babylone"><l-fr>Un trapèze vieux de 2 000 ans</l-fr><l-en>A trapezoid 2,000 years old</l-en></a></li><li><a href="#merton"><l-fr>La règle des calculateurs d’Oxford</l-fr><l-en>The rule of the Oxford Calculators</l-en></a></li><li><a href="#suvat"><l-fr>Les mêmes équations, d’autres lettres</l-fr><l-en>The same equations, other letters</l-en></a></li></ul>
+
+<section class="notes" id="babylone">
+  <h2><l-fr>Un trapèze vieux de 2 000 ans</l-fr><l-en>A trapezoid 2,000 years old</l-en></h2>
+  <div class="fr"><p>À Babylone, dans l’Irak d’aujourd’hui, des astronomes écrivaient leurs calculs sur des tablettes d’argile. Quatre de ces tablettes, qui datent d’une période allant de 350 à 50 avant notre ère, parlent de Jupiter et d’un trapèze.</p><p>Vue de la Terre, Jupiter avance un peu chaque jour devant les étoiles, mais pas toujours du même pas. Quand elle redevient visible le matin, elle avance de 0,200° par jour. Soixante jours plus tard, elle n’avance plus que de 0,158° par jour. Les astronomes ont calculé 60 × (0,200 + 0,158) ÷ 2. Ils ont trouvé 10,75°, le chemin de Jupiter en soixante jours.</p><p>C’est notre deuxième équation, avec des degrés au lieu de mètres. Personne ne comprenait à quoi servait ce trapèze, jusqu’à ce qu’un historien des sciences, Mathieu Ossendrijver, le relie à une cinquième tablette. La découverte a été publiée en 2016.</p></div>
+  <div class="en"><p>In Babylon, in present-day Iraq, astronomers wrote their calculations on clay tablets. Four of these tablets, dating from a period between 350 and 50 BCE, mention Jupiter and a trapezoid.</p><p>Seen from Earth, Jupiter moves a little each day in front of the stars, but not always at the same pace. When it becomes visible again in the morning, it moves 0.200° per day. Sixty days later, it moves only 0.158° per day. The astronomers calculated 60 × (0.200 + 0.158) ÷ 2. They found 10.75°, the path of Jupiter in sixty days.</p><p>This is our second equation, with degrees instead of metres. Nobody understood what this trapezoid was for, until a historian of science, Mathieu Ossendrijver, linked it to a fifth tablet. The discovery was published in 2016.</p></div>
+</section>
+<section class="notes" id="merton">
+  <h2><l-fr>La règle des calculateurs d’Oxford</l-fr><l-en>The rule of the Oxford Calculators</l-en></h2>
+  <div class="fr"><p>Au 14<sub>e</sub> siècle, au collège de Merton, à Oxford, un groupe de savants étudie le mouvement avec des nombres. On les surnomme les calculateurs. Ils énoncent une règle : un objet qui part du repos et accélère régulièrement parcourt la même distance qu’un objet qui garderait, pendant la même durée, la moitié de la vitesse finale.</p><p>En France, Nicole Oresme en donne une preuve avec un dessin : il compare des aires, comme tu l’as fait à l’étape 2. Il n’y a encore ni algèbre moderne ni chronomètre précis.</p><p>On attribue souvent cette règle à Galilée, qui s’en est servi plus de deux siècles plus tard pour étudier la chute des objets.</p></div>
+  <div class="en"><p>In the 14th century, at Merton College in Oxford, a group of scholars studied motion with numbers. They were nicknamed the Calculators. They stated a rule: an object that starts from rest and speeds up steadily covers the same distance as an object that keeps half of the final velocity for the same time.</p><p>In France, Nicole Oresme gave a proof with a drawing, by comparing areas, as you did in step 2. There was no modern algebra yet, and no precise stopwatch.</p><p>This rule is often credited to Galileo, who used it more than two centuries later to study falling objects.</p></div>
+</section>
+<section class="notes" id="suvat">
+  <h2><l-fr>Les mêmes équations, d’autres lettres</l-fr><l-en>The same equations, other letters</l-en></h2>
+  <div class="fr"><p>Dans une vidéo ou dans un livre d’un autre pays, les lettres peuvent changer. Au Royaume-Uni, on parle des équations SUVAT, d’après leurs cinq lettres. Voici comment t’y retrouver.</p><div class="defile"><table><thead><tr><th>grandeur</th><th>ici</th><th>SUVAT</th></tr></thead><tbody><tr><td>déplacement</td><td>Δ<span class="vec">d</span></td><td>s</td></tr><tr><td>vitesse au début</td><td><span class="vec">v</span><sub>1</sub></td><td>u</td></tr><tr><td>vitesse à la fin</td><td><span class="vec">v</span><sub>2</sub></td><td>v</td></tr><tr><td>accélération</td><td><span class="vec">a</span></td><td>a</td></tr><tr><td>durée</td><td>Δt</td><td>t</td></tr></tbody></table></div><p>Ailleurs, tu verras aussi v<sub>0</sub> ou v<sub>i</sub> pour la vitesse au début, et x pour la position. Avant de recopier une équation, demande-toi ce que veut dire chaque lettre.</p></div>
+  <div class="en"><p>In a video or a book from another country, the letters may change. In the United Kingdom, people talk about the SUVAT equations, after their five letters. Here is how to find your way.</p><div class="defile"><table><thead><tr><th>quantity</th><th>here</th><th>SUVAT</th></tr></thead><tbody><tr><td>displacement</td><td>Δ<span class="vec">d</span></td><td>s</td></tr><tr><td>velocity at the start</td><td><span class="vec">v</span><sub>1</sub></td><td>u</td></tr><tr><td>velocity at the end</td><td><span class="vec">v</span><sub>2</sub></td><td>v</td></tr><tr><td>acceleration</td><td><span class="vec">a</span></td><td>a</td></tr><tr><td>time taken</td><td>Δt</td><td>t</td></tr></tbody></table></div><p>Elsewhere, you will also see v<sub>0</sub> or v<sub>i</sub> for the velocity at the start, and x for the position. Before you copy an equation, ask yourself what each letter means.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://userpage.fu-berlin.de/ossendrijver/ossendrijver-2016-science-all.pdf"><l-fr>M. Ossendrijver, Science, 2016 : Jupiter et l’aire du trapèze à Babylone (en anglais)</l-fr><l-en>M. Ossendrijver, Science, 2016: Jupiter and the area of the trapezoid in Babylon</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Mean_speed_theorem"><l-fr>Wikipédia : la règle de la vitesse moyenne (en anglais)</l-fr><l-en>Wikipedia: Mean speed theorem</l-en></a></li><li><a href="https://www.merton.ox.ac.uk/sites/default/files/inline-files/The Merton Calculators.pdf"><l-fr>Merton College, Oxford : les calculateurs (en anglais)</l-fr><l-en>Merton College, Oxford: The Merton Calculators</l-en></a></li><li><a href="https://www.ncl.ac.uk/webtemplate/ask-assets/external/maths-resources/mechanics/kinematics/equations-of-motion.html"><l-fr>Université de Newcastle : les équations SUVAT (en anglais)</l-fr><l-en>Newcastle University: Equations of motion</l-en></a></li><li><a href="https://www.k1speed.ca/blog/how-fast-are-go-karts-k1-speed-cambridge/"><l-fr>K1 Speed Cambridge, en Ontario : la vitesse des karts électriques (en anglais)</l-fr><l-en>K1 Speed Cambridge, Ontario: how fast electric go-karts go</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH3U : B1.3, B2.6</l-fr><l-en>SPH3U curriculum (codes of the French document): B1.3, B2.6</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="vitessetemps.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Le graphique vitesse-temps</l-fr><l-en>The velocity–time graph</l-en></a>
+<a rel="next" href="chute.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>La chute libre</l-fr><l-en>Free fall</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physique, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph3u/equations.html" data-title="The equations of motion | SPH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Kinematics</a>
+<a data-to="index.html#C">Forces</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="speed, sound, friction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph3u/equations.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physics, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
