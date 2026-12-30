@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les forces et leur diagramme | SPH3U</title>
+<meta name="description" content="Deux équipes tirent de toutes leurs forces sur la même charrette, et elle ne bouge pas. Un dessin très simple, quelques flèches autour d’un point, explique pourquoi.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Les forces et leur diagramme | SPH3U">
+<meta property="og:description" content="Deux équipes tirent de toutes leurs forces sur la même charrette, et elle ne bouge pas. Un dessin très simple, quelques flèches autour d’un point, explique pourquoi.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ph3C.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ph3/forces/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/ph3/outils/c2.js" defer></script>
+<script src="../assets/ph3/outils/c4.js" defer></script>
+<script src="../assets/ph3/forces/film.js" defer></script>
+<script src="../assets/ph3/forces/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph3u" data-lesson="forces" data-media="../ph3/forces/" data-world="ph3C">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Cinématique</a>
+<a href="index.html#C">Forces</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="vitesse, circuit, son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph3u/forces.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Forces et énergie mécanique</l-fr><l-en>Forces and mechanical energy</l-en></a></p>
+<h1><l-fr>Les forces et leur diagramme</l-fr><l-en>Forces and free-body diagrams</l-en></h1>
+<p class="intro"><l-fr>Deux équipes tirent de toutes leurs forces sur la même charrette, et elle ne bouge pas. Un dessin très simple, quelques flèches autour d’un point, explique pourquoi.</l-fr><l-en>Two teams pull on the same cart with all their strength, and it does not move. A very simple drawing, a few arrows around a dot, explains why.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Les forces et leur diagramme" data-en="Animated lesson: Forces and free-body diagrams">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Les forces et leur diagramme</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Les forces et leur diagramme"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#forces"><l-fr>Reconnaître les forces</l-fr><l-en>Recognize the forces</l-en></a></li><li><a href="#kayak"><l-fr>Le kayak, avec les nombres</l-fr><l-en>The kayak, with the numbers</l-en></a></li><li><a href="#erreurs"><l-fr>Erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>représenter une force par une flèche à l’échelle</l-fr><l-en>represent a force with an arrow drawn to scale</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>nommer les forces et dire laquelle agit à distance</l-fr><l-en>name the forces and say which one acts at a distance</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>isoler un objet et dessiner son diagramme de forces</l-fr><l-en>isolate an object and draw its free-body diagram</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>donner à la force normale sa bonne direction</l-fr><l-en>give the normal force its right direction</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>expliquer pourquoi le mouvement n’est pas une force</l-fr><l-en>explain why motion is not a force</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>trouver la force résultante de deux forces</l-fr><l-en>find the net force of two forces</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffd0e4">1</button></td><td><l-fr>Une force est une flèche</l-fr><l-en>A force is an arrow</l-en></td><td><l-fr>Une force se mesure en newtons (N). 1 N, c’est environ le poids de 100 g.</l-fr><l-en>Force is measured in newtons (N). 1 N is about the weight of 100 g.</l-en></td><td><l-fr>Si personne et rien ne l’exerce, la force n’existe pas.</l-fr><l-en>If nobody and nothing exerts it, the force does not exist.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffd0e4">2</button></td><td><l-fr>Les sortes de forces</l-fr><l-en>The kinds of forces</l-en></td><td><l-fr>À distance : la gravité <span class="vec">F</span><sub>g</sub>. Par contact : la normale <span class="vec">F</span><sub>N</sub>, le frottement <span class="vec">F</span><sub>f</sub>, la tension <span class="vec">F</span><sub>T</sub>, la force appliquée <span class="vec">F</span><sub>a</sub>.</l-fr><l-en>At a distance: gravity <span class="vec">F</span><sub>g</sub>. By contact: the normal force <span class="vec">F</span><sub>N</sub>, friction <span class="vec">F</span><sub>f</sub>, tension <span class="vec">F</span><sub>T</sub>, the applied force <span class="vec">F</span><sub>a</sub>.</l-en></td><td><l-fr>Les aimants et les charges électriques agissent aussi à distance.</l-fr><l-en>Magnets and electric charges also act at a distance.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Isoler l’objet</l-fr><l-en>Isolate the object</l-en></td><td><l-fr>Un diagramme de forces montre un seul objet et les forces qui agissent sur lui.</l-fr><l-en>A free-body diagram shows one object and the forces that act on it.</l-en></td><td><l-fr>Les forces que l’objet exerce sur les autres n’y sont pas.</l-fr><l-en>The forces that the object exerts on other things are not in it.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>La méthode</l-fr><l-en>The method</l-en></td><td><l-fr>Contour, contacts, puis gravité : aucune force oubliée, aucune force inventée.</l-fr><l-en>Outline, contacts, then gravity: no force forgotten, no force made up.</l-en></td><td><l-fr>Ici, la corde soulève un peu le kayak : la normale est plus petite que le poids.</l-fr><l-en>Here, the rope lifts the kayak a little: the normal force is smaller than the weight.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ddd2fb">5</button></td><td><l-fr>Sur une pente</l-fr><l-en>On a slope</l-en></td><td><l-fr>La gravité est toujours verticale. La normale est toujours perpendiculaire à la surface.</l-fr><l-en>Gravity is always vertical. The normal force is always perpendicular to the surface.</l-en></td><td><l-fr>Sur une pente, la normale est plus petite que le poids.</l-fr><l-en>On a slope, the normal force is smaller than the weight.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ddd2fb">6</button></td><td><l-fr>Un ballon dans les airs</l-fr><l-en>A ball in the air</l-en></td><td><l-fr>Après le lancer, la gravité est la seule force, si l’on néglige l’air.</l-fr><l-en>After the throw, gravity is the only force, if we ignore the air.</l-en></td><td><l-fr>Le mouvement n’est pas une force : rien ne l’exerce.</l-fr><l-en>Motion is not a force: nothing exerts it.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ffe7ad">7</button></td><td><l-fr>La force résultante</l-fr><l-en>The net force</l-en></td><td><l-fr>Sur une même ligne, on ajoute ou on soustrait. À angle droit, on utilise Pythagore.</l-fr><l-en>Along one line, we add or subtract. At a right angle, we use Pythagoras.</l-en></td><td><l-fr>La résultante n’est pas une force de plus : elle remplace toutes les autres.</l-fr><l-en>The net force is not one more force: it replaces all the others.</l-en></td></tr><tr><td><button type="button" data-voir="8" style="--c:#ffe7ad">8</button></td><td><l-fr>Des forces équilibrées</l-fr><l-en>Balanced forces</l-en></td><td><l-fr>Résultante nulle : le mouvement ne change pas. Sinon, il change.</l-fr><l-en>Zero net force: the motion does not change. Otherwise, it changes.</l-en></td><td><l-fr>Des forces peuvent donc agir sans que rien ne bouge, si elles s’équilibrent.</l-fr><l-en>So forces can act without anything moving, if they balance.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="forces">
+  <h2><l-fr>Reconnaître les forces</l-fr><l-en>Recognize the forces</l-en></h2>
+  <div class="fr"><p>Chaque force a un auteur, un symbole et une direction que l’on peut prévoir.</p><div class="defile"><table><thead><tr><th>Force</th><th>Exercée par</th><th>Direction</th></tr></thead><tbody><tr><td>gravité <span class="vec">F</span><sub>g</sub></td><td>la Terre</td><td>verticale, vers le bas</td></tr><tr><td>normale <span class="vec">F</span><sub>N</sub></td><td>une surface</td><td>perpendiculaire à la surface</td></tr><tr><td>frottement <span class="vec">F</span><sub>f</sub></td><td>une surface</td><td>le long de la surface, contre le glissement</td></tr><tr><td>tension <span class="vec">F</span><sub>T</sub></td><td>une corde, un câble</td><td>le long de la corde, vers la corde</td></tr><tr><td>force appliquée <span class="vec">F</span><sub>a</sub></td><td>une main, un pied</td><td>celle de la poussée</td></tr><tr><td>résistance de l’air <span class="vec">F</span><sub>air</sub></td><td>l’air</td><td>contre le mouvement</td></tr></tbody></table></div><p>Le mot « normale » ne veut pas dire « ordinaire ». En mathématiques, une normale est une droite perpendiculaire à une surface.</p></div>
+  <div class="en"><p>Each force has something that exerts it, a symbol and a direction that can be predicted.</p><div class="defile"><table><thead><tr><th>Force</th><th>Exerted by</th><th>Direction</th></tr></thead><tbody><tr><td>gravity <span class="vec">F</span><sub>g</sub></td><td>the Earth</td><td>vertical, down</td></tr><tr><td>normal force <span class="vec">F</span><sub>N</sub></td><td>a surface</td><td>perpendicular to the surface</td></tr><tr><td>friction <span class="vec">F</span><sub>f</sub></td><td>a surface</td><td>along the surface, against the sliding</td></tr><tr><td>tension <span class="vec">F</span><sub>T</sub></td><td>a rope, a cable</td><td>along the rope, toward the rope</td></tr><tr><td>applied force <span class="vec">F</span><sub>a</sub></td><td>a hand, a foot</td><td>that of the push</td></tr><tr><td>air resistance <span class="vec">F</span><sub>air</sub></td><td>the air</td><td>against the motion</td></tr></tbody></table></div><p>The word “normal” does not mean “ordinary”. In mathematics, a normal is a line perpendicular to a surface.</p></div>
+</section>
+<section class="notes" id="kayak">
+  <h2><l-fr>Le kayak, avec les nombres</l-fr><l-en>The kayak, with the numbers</l-en></h2>
+  <div class="fr"><p>Le kayak a une masse de 20 kg. La corde tire avec 80 N, à 30° au-dessus du sable, et le kayak avance à vitesse constante. Que valent les deux autres forces?</p><ol><li>La gravité : F<sub>g</sub> = 20 × 9,8 = 196 N vers le bas.</li><li>La corde tire en partie vers l’avant et en partie vers le haut. On trouve les deux parties comme pour un déplacement : 80 × cos 30° = 69 N vers l’avant, et 80 × sin 30° = 40 N vers le haut.</li><li>En hauteur, le kayak ne bouge pas : les forces s’équilibrent. La normale et la corde portent ensemble les 196 N, donc F<sub>N</sub> = 196 − 40 = 156 N.</li><li>À l’horizontale, la vitesse est constante : les forces s’équilibrent aussi. Le frottement vaut donc 69 N vers l’arrière.</li></ol><p>Si l’on tirait plus fort, le frottement de glissement ne suivrait pas. La résultante pointerait vers l’avant, et le kayak prendrait de la vitesse.</p></div>
+  <div class="en"><p>The kayak has a mass of 20 kg. The rope pulls with 80 N, at 30° above the sand, and the kayak moves at constant speed. How large are the two other forces?</p><ol><li>Gravity: F<sub>g</sub> = 20 × 9.8 = 196 N, down.</li><li>The rope pulls partly forward and partly up. We find the two parts as we do for a displacement: 80 × cos 30° = 69 N forward, and 80 × sin 30° = 40 N up.</li><li>Vertically, the kayak does not move: the forces are balanced. The normal force and the rope hold up the 196 N together, so F<sub>N</sub> = 196 − 40 = 156 N.</li><li>Horizontally, the speed is constant: the forces are balanced too. So friction is 69 N backward.</li></ol><p>If we pulled harder, sliding friction would not follow. The net force would point forward, and the kayak would speed up.</p></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li>Dessiner une « force du mouvement ». Pose la question : qui l’exerce? Si tu ne trouves personne, efface-la.</li><li>Dessiner la normale toujours vers le haut. Sur une pente, elle penche, et contre un mur, elle est horizontale.</li><li>Croire que la normale est toujours égale au poids. C’est vrai seulement quand rien d’autre ne pousse ou ne tire en hauteur, sur un sol horizontal.</li><li>Mettre dans le même diagramme les forces sur deux objets. La force du livre sur la table va dans le diagramme de la table.</li><li>Ajouter la résultante aux autres forces. Elle est leur somme : on la dessine à part, ou d’une autre couleur.</li><li>Oublier l’échelle. Deux forces égales ont des flèches de la même longueur.</li></ul></div>
+  <div class="en"><ul><li>Drawing a “force of motion”. Ask yourself: what exerts it? If you find nothing, erase it.</li><li>Always drawing the normal force upward. On a slope, it leans, and against a wall, it is horizontal.</li><li>Believing that the normal force always equals the weight. This is true only when nothing else pushes or pulls vertically, on level ground.</li><li>Putting the forces on two objects in the same diagram. The force of the book on the table goes in the diagram of the table.</li><li>Adding the net force to the others. It is their sum: we draw it apart, or in another colour.</li><li>Forgetting the scale. Two equal forces have arrows of the same length.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Construis le diagramme</l-fr><l-en>1. Build the diagram</l-en></a></li><li><a href="#ex2"><l-fr>2. Équilibre l’anneau</l-fr><l-en>2. Balance the ring</l-en></a></li><li><a href="#ex3"><l-fr>3. À qui est ce diagramme?</l-fr><l-en>3. Whose diagram is this?</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. À distance, par contact, ou pas une force?</l-fr><l-en>5. At a distance, by contact, or not a force?</l-en></a></li><li><a href="#ex6"><l-fr>6. Dessine un diagramme dans l’ordre</l-fr><l-en>6. Draw a diagram in order</l-en></a></li><li><a href="#ex7"><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Construis le diagramme</l-fr><l-en>1. Build the diagram</l-en></h2>
+  <p><l-fr>Choisis une situation, puis une force. Touche la feuille quadrillée pour placer le bout de sa flèche, ou utilise les curseurs. Mets seulement les forces qui agissent vraiment, puis vérifie. Réussis les sept situations.</l-fr><l-en>Choose a situation, then a force. Touch the squared sheet to place the tip of its arrow, or use the sliders. Include only the forces that really act, then check. Get all seven situations right.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Équilibre l’anneau</l-fr><l-en>2. Balance the ring</l-en></h2>
+  <p><l-fr>Deux ficelles tirent sur un anneau retenu par une tige. Calcule la force d’une troisième ficelle pour que l’anneau reste au centre, règle-la, puis enlève la tige. Commence par la résultante des deux premières.</l-fr><l-en>Two strings pull on a ring held by a pin. Work out the force of a third string that keeps the ring in the centre, set it, then remove the pin. Start with the net force of the first two.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. À qui est ce diagramme?</l-fr><l-en>3. Whose diagram is this?</l-en></h2>
+  <p><l-fr>Chaque point représente un objet. Regarde le nombre de flèches, leur direction et leur longueur, puis trouve l’objet.</l-fr><l-en>Each dot stands for an object. Look at the number of arrows, their direction and their length, then find the object.</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <p><l-fr>Fais d’abord le diagramme de forces sur une feuille.</l-fr><l-en>First draw the free-body diagram on paper.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. À distance, par contact, ou pas une force?</l-fr><l-en>5. At a distance, by contact, or not a force?</l-en></h2>
+  <p><l-fr>Demande-toi chaque fois qui exerce la force.</l-fr><l-en>Each time, ask yourself what exerts the force.</l-en></p>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Dessine un diagramme dans l’ordre</l-fr><l-en>6. Draw a diagram in order</l-en></h2>
+  <p><l-fr>Suis la méthode du kayak.</l-fr><l-en>Follow the method of the kayak.</l-en></p>
+  <div class="ordre" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#pont"><l-fr>Un pont trop lourd</l-fr><l-en>A bridge that was too heavy</l-en></a></li><li><a href="#balance"><l-fr>Comment un pèse-personne sent ta force</l-fr><l-en>How a bathroom scale feels your force</l-en></a></li><li><a href="#idee"><l-fr>Une erreur très répandue</l-fr><l-en>A very common mistake</l-en></a></li></ul>
+
+<section class="notes" id="pont">
+  <h2><l-fr>Un pont trop lourd</l-fr><l-en>A bridge that was too heavy</l-en></h2>
+  <div class="fr"><p>Le pont de Québec traverse le Saint-Laurent avec une travée de 549 m entre ses deux piliers. C’est encore la plus longue du monde pour un pont de ce type. Pendant sa construction, des pièces d’acier ont commencé à plier. Le 29 août 1907, le côté sud s’est effondré. Au moins 75 des 86 personnes qui travaillaient dessus sont mortes, dont 33 ouvriers mohawks de Kahnawake.</p><p>L’enquête a montré que le poids réel du pont dépassait de beaucoup ce que ses pièces pouvaient porter. On avait allongé la travée, et les calculs de charge n’avaient pas suivi. La gravité était dans le diagramme, mais avec une flèche beaucoup trop courte. Le nouveau pont, beaucoup plus massif, a perdu sa partie centrale en 1916 pendant qu’on la soulevait, et 13 autres personnes sont mortes. Il a été achevé ensuite, et les trains l’utilisent toujours.</p></div>
+  <div class="en"><p>The Quebec Bridge crosses the St. Lawrence with a span of 549 m between its two main piers. It is still the longest in the world for a bridge of this type. While it was being built, some steel members began to bend. On August 29, 1907, the south side collapsed. At least 75 of the 86 people working on it died, including 33 Mohawk steelworkers from Kahnawake.</p><p>The inquiry showed that the real weight of the bridge was far more than its members could carry. The span had been made longer, and the load calculations had not followed. Gravity was in the diagram, but with an arrow that was much too short. The new bridge, far more massive, lost its centre section in 1916 while it was being lifted, and 13 more people died. It was then completed, and trains still use it.</p></div>
+</section>
+<section class="notes" id="balance">
+  <h2><l-fr>Comment un pèse-personne sent ta force</l-fr><l-en>How a bathroom scale feels your force</l-en></h2>
+  <div class="fr"><p>Un dynamomètre mesure une force avec un ressort : plus on tire, plus il s’allonge. Beaucoup de vieux pèse-personnes cachent aussi un ressort. Un modèle électronique contient plutôt de petites barres de métal. Quand tu montes dessus, elles plient un peu, beaucoup trop peu pour que tu le voies.</p><p>Sur chaque barre est collé un fil métallique très fin, plié en zigzag : une jauge de contrainte. Quand la barre plie, le fil s’étire et s’amincit, et le courant électrique y passe plus difficilement. Un petit circuit transforme ce changement en une tension électrique proportionnelle à la force, et l’écran affiche un nombre. L’appareil mesure donc une force, celle que tes pieds exercent sur lui, puis la convertit en kilogrammes. Les grues et les ponts sont surveillés avec les mêmes jauges.</p></div>
+  <div class="en"><p>A spring scale measures a force with a spring: the harder you pull, the longer it gets. Many old bathroom scales also hide a spring. An electronic model contains small metal bars instead. When you step on it, they bend a little, far too little for you to see.</p><p>A very thin metal wire, folded in a zigzag, is glued to each bar: a strain gauge. When the bar bends, the wire stretches and gets thinner, and electric current flows through it less easily. A small circuit turns this change into a voltage proportional to the force, and the screen shows a number. So the device measures a force, the one that your feet exert on it, and then converts it to kilograms. Cranes and bridges are monitored with the same gauges.</p></div>
+</section>
+<section class="notes" id="idee">
+  <h2><l-fr>Une erreur très répandue</l-fr><l-en>A very common mistake</l-en></h2>
+  <div class="fr"><p>As-tu pensé que le ballon gardait une force vers le haut après le lancer? Cette erreur est très répandue. Une étude faite dans une grande université américaine a posé la question à des centaines de personnes inscrites à un premier cours de physique. Avant le cours, 64 % voyaient une force vers le haut, de plus en plus petite pendant la montée. Après le cours, 50 % la voyaient encore.</p><p>L’idée paraît naturelle. Dans la vie de tous les jours, une chaise ou une valise s’arrête dès que l’on cesse de la pousser, et l’on croit que le mouvement a besoin d’une force pour durer. En réalité, c’est le frottement qui les arrête. Une seule question suffit pour repérer la force en trop : qui l’exerce? Après le lancer, les mains sont loin du ballon, et la vitesse n’est pas un objet qui pousse.</p></div>
+  <div class="en"><p>Did you think that the ball kept an upward force after the throw? This mistake is very common. A study at a large American university put the question to hundreds of people taking a first physics course. Before the course, 64% saw an upward force that gets smaller and smaller on the way up. After the course, 50% still saw it.</p><p>The idea seems natural. In everyday life, a chair or a suitcase stops as soon as we stop pushing it, and we come to believe that motion needs a force to last. In fact, friction is what stops them. One question is enough to spot the extra force: what exerts it? After the throw, the hands are far from the ball, and velocity is not an object that pushes.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://thecanadianencyclopedia.ca/en/article/quebec-bridge-disaster-feature"><l-fr>L’Encyclopédie canadienne : l’effondrement du pont de Québec</l-fr><l-en>The Canadian Encyclopedia: Quebec Bridge Disaster</l-en></a></li><li><a href="https://www.canada.ca/en/housing-infrastructure-communities/news/2021/04/the-history-of-the-quebec-bridge.html"><l-fr>Gouvernement du Canada : l’histoire du pont de Québec</l-fr><l-en>Government of Canada: the history of the Québec Bridge</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Quebec_Bridge"><l-fr>Wikipédia (en anglais) : le pont de Québec</l-fr><l-en>Wikipedia: Quebec Bridge</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Load_cell"><l-fr>Wikipédia (en anglais) : la cellule de charge et la jauge de contrainte</l-fr><l-en>Wikipedia: Load cell</l-en></a></li><li><a href="https://www.marineinsight.com/bollard-pull-everything-you-wanted-to-know/"><l-fr>Marine Insight : comment on mesure la traction d’un remorqueur (en anglais)</l-fr><l-en>Marine Insight: how the pull of a tug is measured</l-en></a></li><li><a href="https://arxiv.org/pdf/1307.7177"><l-fr>Maries et Singh : les idées fausses sur les forces, à l’université (en anglais)</l-fr><l-en>Maries and Singh: wrong ideas about forces at university</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH3U : C1.3, C2.7</l-fr><l-en>SPH3U curriculum (codes of the French document): C1.3, C2.7</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="galilee.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>De Galilée à Newton</l-fr><l-en>From Galileo to Newton</l-en></a>
+<a rel="next" href="deuxieme.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>La deuxième loi : F = ma</l-fr><l-en>The second law: F = ma</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physique, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph3u/forces.html" data-title="Forces and free-body diagrams | SPH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Kinematics</a>
+<a data-to="index.html#C">Forces</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="speed, circuit, sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph3u/forces.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physics, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
