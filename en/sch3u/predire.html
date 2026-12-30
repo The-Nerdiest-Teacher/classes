@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicting products | SCH3U</title>
+<meta name="description" content="Five types of reactions, one method. You learn to choose the type, to write the products with their states, to balance, and then to check in the lab.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/ch3/predire/lecon.js" defer></script>
+<script src="../../assets/chi/outils/molecules.js" defer></script>
+<script src="../../assets/chi/outils/chimie.js" defer></script>
+<script src="../../assets/ch3/outils/commun.js" defer></script>
+<script src="../../assets/ch3/outils/nombres.js" defer></script>
+<script src="../../assets/ch3/outils/reactions.js" defer></script>
+<script src="../../assets/ch3/outils/decor.js" defer></script>
+<script src="../../assets/ch3/outils/surete.js" defer></script>
+<script src="../../assets/ch3/predire/film.js" defer></script>
+<script src="../../assets/ch3/predire/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sch3u" data-lesson="predire" data-media="../ch3/predire/" data-world="ch3C">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Matter and bonding</a>
+<a href="index.html#C">Reactions</a>
+<a href="index.html#D">Quantities</a>
+<a href="index.html#E">Solutions</a>
+<a href="index.html#F">Gases and atmosphere</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mole, gas, acid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sch3u/predire.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Réactions chimiques</l-fr><l-en>Chemical reactions</l-en></a></p>
+<h1><l-fr>Prédire les produits</l-fr><l-en>Predicting products</l-en></h1>
+<p class="intro"><l-fr>Cinq types de réactions, une seule méthode. On apprend à choisir le type, à écrire les produits avec leurs états, à équilibrer, puis à vérifier au laboratoire.</l-fr><l-en>Five types of reactions, one method. You learn to choose the type, to write the products with their states, to balance, and then to check in the lab.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Prédire les produits" data-en="Animated lesson: Predicting products">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Prédire les produits</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Prédire les produits"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#questions"><l-fr>Le type en trois questions</l-fr><l-en>The type in three questions</l-en></a></li><li><a href="#produits"><l-fr>Les produits de chaque type</l-fr><l-en>The products of each type</l-en></a></li><li><a href="#etats"><l-fr>Trouver les états</l-fr><l-en>Finding the states</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Traps</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Choisir le type de réaction à partir des réactifs</l-fr><l-en>Choose the type of reaction from the reactants</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Prédire les produits d’une décomposition</l-fr><l-en>Predict the products of a decomposition</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Écrire la formule du produit d’une synthèse avec les charges</l-fr><l-en>Write the formula of the product of a synthesis with the charges</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Utiliser la série d’activités, et savoir écrire « aucune réaction »</l-fr><l-en>Use the activity series, and know when to write “no reaction”</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Trouver les états avec le tableau de solubilité</l-fr><l-en>Find the states with the solubility table</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Équilibrer une combustion dont le carburant contient de l’oxygène</l-fr><l-en>Balance a combustion whose fuel contains oxygen</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>Vérifier une prévision par une expérience</l-fr><l-en>Check a prediction with an experiment</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Trier les réactifs</l-fr><l-en>Sorting the reactants</l-en></td><td><l-fr>Un réactif : décomposition. Deux éléments : synthèse. Un élément et un composé : déplacement simple. Deux composés : déplacement double. C et H avec O<sub>2</sub> : combustion.</l-fr><l-en>One reactant: decomposition. Two elements: synthesis. An element and a compound: single displacement. Two compounds: double displacement. C and H with O<sub>2</sub>: combustion.</l-en></td><td><l-fr>Le type de la réaction se lit dans les réactifs. On peut donc l’écrire avant l’expérience.</l-fr><l-en>The type of the reaction can be read in the reactants. So we can write it before the experiment.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffe3a1">2</button></td><td><l-fr>Un seul réactif</l-fr><l-en>A single reactant</l-en></td><td>2 Ag<sub>2</sub>O(s) → 4 Ag(s) + O<sub>2</sub>(g).</td><td><l-fr>Un élément libéré reprend sa forme habituelle : un métal s’écrit seul, l’oxygène s’écrit O<sub>2</sub>.</l-fr><l-en>An element that is set free goes back to its usual form: a metal is written alone, oxygen is written O<sub>2</sub>.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffe3a1">3</button></td><td><l-fr>Deux éléments</l-fr><l-en>Two elements</l-en></td><td>2 Al(s) + 3 Br<sub>2</sub>(l) → 2 AlBr<sub>3</sub>(s).</td><td><l-fr>La formule vient des charges et ne change plus. Pour équilibrer, on ne touche qu’aux coefficients.</l-fr><l-en>The formula comes from the charges and no longer changes. To balance, only the coefficients move.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe3a1">4</button></td><td><l-fr>Un élément et un composé</l-fr><l-en>An element and a compound</l-en></td><td>Mg(s) + NiSO<sub>4</sub>(aq) → MgSO<sub>4</sub>(aq) + Ni(s).</td><td><l-fr>« Aucune réaction » est une vraie prévision. La série d’activités la donne avant l’expérience.</l-fr><l-en>“No reaction” is a real prediction. The activity series gives it before the experiment.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe3a1">5</button></td><td><l-fr>Deux composés</l-fr><l-en>Two compounds</l-en></td><td>FeCl<sub>3</sub>(aq) + 3 NaOH(aq) → Fe(OH)<sub>3</sub>(s) + 3 NaCl(aq).</td><td><l-fr>Le tableau dit lequel des deux produits devient un solide, et s’il y en a un.</l-fr><l-en>The table tells which of the two products becomes a solid, and whether there is one.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffe3a1">6</button></td><td><l-fr>Un carburant et de l’air</l-fr><l-en>A fuel and air</l-en></td><td>C<sub>2</sub>H<sub>5</sub>OH(l) + 3 O<sub>2</sub>(g) → 2 CO<sub>2</sub>(g) + 3 H<sub>2</sub>O(g).</td><td><l-fr>On compte le dioxygène en dernier, sans oublier les atomes d’oxygène du carburant.</l-fr><l-en>Oxygen gas is counted last, without forgetting the oxygen atoms of the fuel.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>L’expérience décide</l-fr><l-en>The experiment decides</l-en></td><td><l-fr>Fe(s) + 2 HCl(aq) → FeCl<sub>2</sub>(aq) + H<sub>2</sub>(g), mais 2 Fe(s) + 3 Cl<sub>2</sub>(g) → 2 FeCl<sub>3</sub>(s).</l-fr><l-en>Fe(s) + 2 HCl(aq) → FeCl<sub>2</sub>(aq) + H<sub>2</sub>(g), but 2 Fe(s) + 3 Cl<sub>2</sub>(g) → 2 FeCl<sub>3</sub>(s).</l-en></td><td><l-fr>Pour le fer, le cuivre, l’étain ou le plomb, on cherche la charge dans la question, dans le réactif ou dans l’expérience.</l-fr><l-en>For iron, copper, tin or lead, we look for the charge in the question, in the reactant or in the experiment.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="questions">
+  <h2><l-fr>Le type en trois questions</l-fr><l-en>The type in three questions</l-en></h2>
+  <div class="fr"><ol><li><b>Un seul réactif?</b> C’est une décomposition.</li><li><b>Du dioxygène avec un composé de carbone et d’hydrogène?</b> C’est une combustion.</li><li><b>Combien d’éléments?</b> Deux : synthèse. Un : déplacement simple. Aucun : déplacement double.</li></ol><p>Un cas à part : un oxyde et de l’eau sont deux composés, mais ils s’unissent en un seul produit. C’est une synthèse.</p><p class="eq">CaO + H<sub>2</sub>O → Ca(OH)<sub>2</sub></p></div>
+  <div class="en"><ol><li><b>A single reactant?</b> It is a decomposition.</li><li><b>Oxygen with a compound of carbon and hydrogen?</b> It is a combustion.</li><li><b>How many elements?</b> Two: synthesis. One: single displacement. None: double displacement.</li></ol><p>A special case: an oxide and water are two compounds, but they join into a single product. It is a synthesis.</p><p class="eq">CaO + H<sub>2</sub>O → Ca(OH)<sub>2</sub></p></div>
+</section>
+<section class="notes" id="produits">
+  <h2><l-fr>Les produits de chaque type</l-fr><l-en>The products of each type</l-en></h2>
+  <div class="fr"><ul><li><b>Synthèse</b> : un seul composé. Un métal et un non-métal forment des ions, et les charges donnent la formule.</li><li><b>Décomposition</b> : les deux éléments. Un carbonate donne un oxyde et CO<sub>2</sub>, un hydroxyde donne un oxyde et H<sub>2</sub>O, un chlorate donne un chlorure et O<sub>2</sub>.</li><li><b>Déplacement simple</b> : l’élément le plus actif prend la place de l’autre, qui se retrouve seul.</li><li><b>Déplacement double</b> : les deux ions positifs échangent leurs ions négatifs.</li><li><b>Combustion complète</b> : CO<sub>2</sub> et H<sub>2</sub>O.</li></ul></div>
+  <div class="en"><ul><li><b>Synthesis</b>: a single compound. A metal and a non-metal form ions, and the charges give the formula.</li><li><b>Decomposition</b>: the two elements. A carbonate gives an oxide and CO<sub>2</sub>, a hydroxide gives an oxide and H<sub>2</sub>O, a chlorate gives a chloride and O<sub>2</sub>.</li><li><b>Single displacement</b>: the more active element takes the place of the other, which ends up alone.</li><li><b>Double displacement</b>: the two positive ions swap their negative ions.</li><li><b>Complete combustion</b>: CO<sub>2</sub> and H<sub>2</sub>O.</li></ul></div>
+</section>
+<section class="notes" id="etats">
+  <h2><l-fr>Trouver les états</l-fr><l-en>Finding the states</l-en></h2>
+  <div class="fr"><ul><li>Un métal est solide, sauf le mercure.</li><li>H<sub>2</sub>, N<sub>2</sub>, O<sub>2</sub>, F<sub>2</sub> et Cl<sub>2</sub> sont des gaz. Br<sub>2</sub> est liquide, I<sub>2</sub> est solide.</li><li>Un composé ionique est solide. Dans l’eau, on cherche dans le tableau de solubilité : (aq) s’il est soluble, (s) sinon.</li><li>Un acide de laboratoire est dissous dans l’eau : (aq).</li><li>L’eau est (g) dans une flamme et (l) dans un bécher.</li></ul></div>
+  <div class="en"><ul><li>A metal is solid, except mercury.</li><li>H<sub>2</sub>, N<sub>2</sub>, O<sub>2</sub>, F<sub>2</sub> and Cl<sub>2</sub> are gases. Br<sub>2</sub> is a liquid, I<sub>2</sub> is a solid.</li><li>An ionic compound is solid. In water, look in the solubility table: (aq) if it is soluble, (s) if not.</li><li>A laboratory acid is dissolved in water: (aq).</li><li>Water is (g) in a flame and (l) in a beaker.</li></ul></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Traps</l-en></h2>
+  <div class="fr"><ul><li><b>Recopier les anciens indices.</b> Al et CuCl<sub>2</sub> donnent AlCl<sub>3</sub>, pas AlCl<sub>2</sub>. Repars toujours des charges.</li><li><b>Écrire O, H ou Cl tout seuls.</b> Sept éléments vont par deux : H<sub>2</sub>, N<sub>2</sub>, O<sub>2</sub>, F<sub>2</sub>, Cl<sub>2</sub>, Br<sub>2</sub> et I<sub>2</sub>.</li><li><b>Changer un indice pour équilibrer.</b> H<sub>2</sub>O<sub>2</sub> n’est pas de l’eau. Seuls les coefficients changent.</li><li><b>Oublier de vérifier.</b> La série d’activités et le tableau de solubilité peuvent répondre « aucune réaction ».</li></ul></div>
+  <div class="en"><ul><li><b>Copying the old subscripts.</b> Al and CuCl<sub>2</sub> give AlCl<sub>3</sub>, not AlCl<sub>2</sub>. Always start again from the charges.</li><li><b>Writing O, H or Cl alone.</b> Seven elements go in pairs: H<sub>2</sub>, N<sub>2</sub>, O<sub>2</sub>, F<sub>2</sub>, Cl<sub>2</sub>, Br<sub>2</sub> and I<sub>2</sub>.</li><li><b>Changing a subscript to balance.</b> H<sub>2</sub>O<sub>2</sub> is not water. Only the coefficients change.</li><li><b>Forgetting to check.</b> The activity series and the solubility table can answer “no reaction”.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. La gare de triage</l-fr><l-en>1. The rail yard</l-en></a></li><li><a href="#ex2"><l-fr>2. Une prévision complète</l-fr><l-en>2. A complete prediction</l-en></a></li><li><a href="#ex3"><l-fr>3. Quel état?</l-fr><l-en>3. Which state?</l-en></a></li><li><a href="#ex4"><l-fr>4. Corriger une copie</l-fr><l-en>4. Marking a paper</l-en></a></li><li><a href="#ex5"><l-fr>5. De la question à la preuve</l-fr><l-en>5. From the question to the proof</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Avec tes mots</l-fr><l-en>7. In your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. La gare de triage</l-fr><l-en>1. The rail yard</l-en></h2>
+  <p><l-fr>Un train de réactifs attend. Choisis sa voie.</l-fr><l-en>A train of reactants is waiting. Choose its track.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Une prévision complète</l-fr><l-en>2. A complete prediction</l-en></h2>
+  <p><l-fr>Le type, les produits, un état, puis les coefficients. Le carnet se remplit à mesure.</l-fr><l-en>The type, the products, a state, then the coefficients. The notebook fills up as you go.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Quel état?</l-fr><l-en>3. Which state?</l-en></h2>
+  <p><l-fr>Où se trouve cette substance, et sous quelle forme?</l-fr><l-en>Where is this substance, and in what form?</l-en></p>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Corriger une copie</l-fr><l-en>4. Marking a paper</l-en></h2>
+  <p><l-fr>Quelqu’un a écrit ces équations. Touche ce qui est faux, ou dis que tout est juste.</l-fr><l-en>Someone wrote these equations. Tap what is wrong, or say that everything is right.</l-en></p>
+  <div class="perso" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. De la question à la preuve</l-fr><l-en>5. From the question to the proof</l-en></h2>
+  <p><l-fr>On mélange K<sub>2</sub>CO<sub>3</sub> et CaCl<sub>2</sub>, dissous dans l’eau. Remets la méthode en ordre.</l-fr><l-en>We mix K<sub>2</sub>CO<sub>3</sub> and CaCl<sub>2</sub>, dissolved in water. Put the method in order.</l-en></p>
+  <div class="ordre" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Avec tes mots</l-fr><l-en>7. In your own words</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#machine"><l-fr>Un logiciel qui prévoit les réactions</l-fr><l-en>Software that predicts reactions</l-en></a></li><li><a href="#xenon"><l-fr>Le gaz qui ne devait pas réagir</l-fr><l-en>The gas that was not supposed to react</l-en></a></li><li><a href="#metier"><l-fr>Technologue en chimie</l-fr><l-en>Chemical technologist</l-en></a></li></ul>
+
+<section class="notes" id="machine">
+  <h2><l-fr>Un logiciel qui prévoit les réactions</l-fr><l-en>Software that predicts reactions</l-en></h2>
+  <div class="fr"><p>En chimie organique, les règles sont trop nombreuses pour tenir dans un tableau. Des chercheurs ont donc entraîné un programme, le <b>Molecular Transformer</b>, avec environ 409&nbsp;000 réactions tirées de brevets. Il traite une réaction comme une phrase à traduire : les réactifs dans une langue, le produit dans l’autre.</p><p>Sur des réactions qu’il n’a jamais vues, sa première réponse est la bonne 9 fois sur 10. Sur 80 réactions proposées aussi à des chimistes, il a eu raison 87,5 % du temps, et la meilleure personne 76,5 %. Il se trompe surtout sur les réactions rares, et il ne dit pas pourquoi il a choisi sa réponse. On vérifie donc au laboratoire.</p></div>
+  <div class="en"><p>In organic chemistry, there are too many rules to fit in a table. So researchers trained a program, the <b>Molecular Transformer</b>, with about 409,000 reactions taken from patents. It treats a reaction like a sentence to translate: the reactants in one language, the product in the other.</p><p>On reactions it has never seen, its first answer is right 9 times out of 10. On 80 reactions also given to chemists, it was right 87.5% of the time, and the best person 76.5%. It is mostly wrong on rare reactions, and it does not say why it chose its answer. So we still check in the lab.</p></div>
+</section>
+<section class="notes" id="xenon">
+  <h2><l-fr>Le gaz qui ne devait pas réagir</l-fr><l-en>The gas that was not supposed to react</l-en></h2>
+  <div class="fr"><p>Pendant longtemps, la prévision était la même pour tous les gaz nobles : aucune réaction. En 1962, à l’Université de la Colombie-Britannique, Neil Bartlett vient de voir le composé PtF<sub>6</sub> arracher un électron à O<sub>2</sub>. Il compare deux nombres : il faut 1&nbsp;175 kJ/mol pour ioniser O<sub>2</sub>, et 1&nbsp;170 kJ/mol pour ioniser le xénon. Si le premier réagit, le second devrait réagir aussi.</p><p>Il met en contact du PtF<sub>6</sub>, un gaz rouge, et du xénon, sans couleur. Un solide jaune se forme : le premier composé d’un gaz noble. Une bonne comparaison avait battu une vieille règle.</p></div>
+  <div class="en"><p>For a long time, the prediction was the same for all noble gases: no reaction. In 1962, at the University of British Columbia, Neil Bartlett had just seen the compound PtF<sub>6</sub> tear an electron from O<sub>2</sub>. He compared two numbers: it takes 1,175 kJ/mol to ionize O<sub>2</sub>, and 1,170 kJ/mol to ionize xenon. If the first one reacts, the second should react too.</p><p>He brought together PtF<sub>6</sub>, a red gas, and xenon, which has no colour. A yellow solid formed: the first compound of a noble gas. A good comparison had beaten an old rule.</p></div>
+</section>
+<section class="notes" id="metier">
+  <h2><l-fr>Technologue en chimie</l-fr><l-en>Chemical technologist</l-en></h2>
+  <div class="fr"><p>Prévoir, essayer, mesurer : c’est le quotidien des <b>technologues en chimie</b>. Ces personnes préparent les expériences et les analyses, entretiennent les appareils, contrôlent la qualité des produits, de l’air ou de l’eau, et aident à mettre au point des médicaments.</p><p>On travaille dans un laboratoire, une usine, un hôpital ou un ministère. Au Québec, on y arrive surtout par un programme collégial, et la plupart de ces programmes se donnent en français.</p></div>
+  <div class="en"><p>Predicting, trying, measuring: this is the daily work of <b>chemical technologists</b>. They prepare experiments and analyses, look after the instruments, check the quality of products, air or water, and help to develop medicines.</p><p>They work in a laboratory, a factory, a hospital or a government department. In Quebec, most people get there through a college program, and most of these programs are given in French.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.physicsclassroom.com/Chemistry-Tutorial/Chemical-Reactions/Predicting-Products">The Physics Classroom, Predicting Products</a></li><li><a href="https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Book:_Introductory_Chemistry_Online_(Young)/05:_Chemical_Reactions/5.6:_Predicting_Products_from_Chemical_Reactions">LibreTexts, Predicting Products from Chemical Reactions</a></li><li><a href="https://en.wikipedia.org/wiki/Silver_oxide">Wikipedia, Silver oxide</a></li><li><a href="https://edu.rsc.org/experiments/reactions-of-chlorine-bromine-and-iodine-with-aluminium/1766.article">Royal Society of Chemistry, Reactions of chlorine, bromine and iodine with aluminium</a></li><li><a href="https://edu.rsc.org/experiments/halogen-reactions-with-iron-wool/804.article">Royal Society of Chemistry, Halogen reactions with iron wool</a></li><li><a href="https://chemguide.co.uk/14to16/rs/mandacids.html">Chemguide, Metals and acids</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/6764164">Schwaller et coll., Molecular Transformer (ACS Central Science, 2019)</a></li><li><a href="https://en.wikipedia.org/wiki/Xenon_hexafluoroplatinate">Wikipedia, Xenon hexafluoroplatinate</a></li><li><a href="https://www.quebec.ca/en/employment/learn-trade-occupation/exploring-trades-occupations/22100-chemical-technologists-and-technicians">Gouvernement du Québec, Technologues et techniciens en chimie</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH3U : C1.1, C2.2</l-fr><l-en>SCH3U curriculum (codes of the French document): C1.1, C2.2</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="neutralisation.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La neutralisation</l-fr><l-en>Neutralization</l-en></a>
+<a rel="next" href="depollution.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Des réactions pour dépolluer</l-fr><l-en>Reactions that clean up</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chemistry, Grade 11</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sch3u/predire.html" data-title="Prédire les produits | SCH3U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Matière et liaisons</a>
+<a data-to="index.html#C">Réactions</a>
+<a data-to="index.html#D">Quantités</a>
+<a data-to="index.html#E">Solutions</a>
+<a data-to="index.html#F">Gaz et atmosphère</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mole, gaz, acide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sch3u/predire.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chimie, 11<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

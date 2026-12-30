@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le feu et les poussières | SCH3U</title>
+<meta name="description" content="Pour éteindre un feu, il faut arrêter une réaction chimique. Tu vas voir pourquoi l’eau sauve un feu de bois et aggrave un feu d’huile, pourquoi le CO₂ nourrit un métal, et comment de la farine peut démolir un bâtiment.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ch3/feux/lecon.js" defer></script>
+<script src="../assets/chi/outils/molecules.js" defer></script>
+<script src="../assets/chi/outils/chimie.js" defer></script>
+<script src="../assets/ch3/outils/commun.js" defer></script>
+<script src="../assets/ch3/outils/nombres.js" defer></script>
+<script src="../assets/chi/outils/organique.js" defer></script>
+<script src="../assets/ch3/outils/decor.js" defer></script>
+<script src="../assets/ch3/outils/reactions.js" defer></script>
+<script src="../assets/ch3/outils/surete.js" defer></script>
+<script src="../assets/ch3/feux/film.js" defer></script>
+<script src="../assets/ch3/feux/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sch3u" data-lesson="feux" data-media="../ch3/feux/" data-world="ch3C">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Matière et liaisons</a>
+<a href="index.html#C">Réactions</a>
+<a href="index.html#D">Quantités</a>
+<a href="index.html#E">Solutions</a>
+<a href="index.html#F">Gaz et atmosphère</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mole, gaz, acide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sch3u/feux.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Réactions chimiques</l-fr><l-en>Chemical reactions</l-en></a></p>
+<h1><l-fr>Le feu et les poussières</l-fr><l-en>Fire and dust</l-en></h1>
+<p class="intro"><l-fr>Pour éteindre un feu, il faut arrêter une réaction chimique. Tu vas voir pourquoi l’eau sauve un feu de bois et aggrave un feu d’huile, pourquoi le CO<sub>2</sub> nourrit un métal, et comment de la farine peut démolir un bâtiment.</l-fr><l-en>To put out a fire, you have to stop a chemical reaction. You will see why water saves a wood fire and makes an oil fire worse, why CO<sub>2</sub> feeds a metal, and how flour can wreck a building.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Le feu et les poussières" data-en="Animated lesson: Fire and dust">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Le feu et les poussières</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Le feu et les poussières"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#agents"><l-fr>Quel agent pour quel feu?</l-fr><l-en>Which agent for which fire?</l-en></a></li><li><a href="#reactions"><l-fr>Les réactions en jeu</l-fr><l-en>The reactions at work</l-en></a></li><li><a href="#evab"><l-fr>Se servir d’un extincteur</l-fr><l-en>Using an extinguisher</l-en></a></li><li><a href="#poussiere"><l-fr>Cinq conditions pour une explosion</l-fr><l-en>Five conditions for an explosion</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Expliquer un feu avec le triangle du feu</l-fr><l-en>Explain a fire with the fire triangle</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Dire quel côté du triangle enlève chaque façon d’éteindre</l-fr><l-en>Tell which side of the triangle each method takes away</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Choisir l’extincteur d’après la classe du feu</l-fr><l-en>Choose the extinguisher from the class of the fire</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Expliquer pourquoi l’eau aggrave un feu d’huile</l-fr><l-en>Explain why water makes an oil fire worse</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Écrire la réaction d’un métal en feu avec le CO<sub>2</sub> ou l’eau</l-fr><l-en>Write the reaction of a burning metal with CO<sub>2</sub> or water</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Expliquer pourquoi une fine poussière peut exploser</l-fr><l-en>Explain why fine dust can explode</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>Prévenir le feu dans un tas de chiffons huileux</l-fr><l-en>Prevent a fire in a pile of oily rags</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Les trois côtés du feu</l-fr><l-en>The three sides of fire</l-en></td><td><l-fr>combustible, comburant, chaleur</l-fr><l-en>fuel, oxidizer, heat</l-en></td><td><l-fr>Un côté en moins, et le feu s’éteint.</l-fr><l-en>One side less, and the fire goes out.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Refroidir, étouffer, affamer</l-fr><l-en>Cool, smother, starve</l-en></td><td>2 NaHCO<sub>3</sub> → Na<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O + CO<sub>2</sub></td><td><l-fr>Chaque façon d’éteindre enlève un côté du triangle.</l-fr><l-en>Each way of putting out a fire takes away one side of the triangle.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Cinq classes de feux</l-fr><l-en>Five classes of fire</l-en></td><td><l-fr>A bois · B liquides · C électricité · D métaux · K huile</l-fr><l-en>A wood · B liquids · C electricity · D metals · K oil</l-en></td><td><l-fr>On lit l’étiquette avant d’en avoir besoin.</l-fr><l-en>Read the label before you need it.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe3a1">4</button></td><td><l-fr>De l’eau sur l’huile</l-fr><l-en>Water on oil</l-en></td><td><l-fr>1 mL d’eau → 1,7 L de vapeur</l-fr><l-en>1 mL of water → 1.7 L of steam</l-en></td><td><l-fr>Un couvercle, jamais d’eau.</l-fr><l-en>A lid, never water.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe3a1">5</button></td><td><l-fr>Un métal en feu</l-fr><l-en>A metal on fire</l-en></td><td>2 Mg + CO<sub>2</sub> → 2 MgO + C</td><td>Mg + H<sub>2</sub>O → MgO + H<sub>2</sub></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Une poussière qui explose</l-fr><l-en>Dust that explodes</l-en></td><td><l-fr>cube de 1 cm : 6 cm<sup>2</sup> · en grains de 0,1 mm : 600 cm<sup>2</sup></l-fr><l-en>1 cm cube: 6 cm<sup>2</sup> · cut into 0.1 mm grains: 600 cm<sup>2</sup></l-en></td><td><l-fr>Fine, en nuage et enfermée, la poussière explose.</l-fr><l-en>When it is fine, in a cloud and shut in, dust explodes.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Des chiffons qui s’échauffent</l-fr><l-en>Rags that heat up</l-en></td><td><l-fr>huile de lin + O<sub>2</sub> → huile durcie + chaleur</l-fr><l-en>linseed oil + O<sub>2</sub> → hardened oil + heat</l-en></td><td><l-fr>En tas, la chaleur s’accumule; étalée, elle se perd.</l-fr><l-en>In a pile, the heat builds up; spread out, it is lost.</l-en></td></tr><tr><td><button type="button" data-voir="8" style="--c:#c9efd9">8</button></td><td><l-fr>Dans la fumée</l-fr><l-en>Inside the smoke</l-en></td><td><l-fr>CO et HCN : deux gaz qui privent le corps de dioxygène</l-fr><l-en>CO and HCN: two gases that deprive the body of oxygen</l-en></td><td><l-fr>Bas, dehors, porte fermée, 911.</l-fr><l-en>Low, out, door closed, 911.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="agents">
+  <h2><l-fr>Quel agent pour quel feu?</l-fr><l-en>Which agent for which fire?</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>Le feu</th><th>On prend</th></tr></thead><tbody><tr><td><b>A</b><br>bois, papier, tissu</td><td>de l’eau ou de la poudre ABC</td></tr><tr><td><b>B</b><br>essence, solvant, propane</td><td>de la poudre ou du CO<sub>2</sub></td></tr><tr><td><b>C</b><br>appareil branché</td><td>de la poudre ou du CO<sub>2</sub>, jamais d’eau</td></tr><tr><td><b>D</b><br>magnésium, sodium</td><td>une poudre pour métaux ou du sable sec</td></tr><tr><td><b>K</b><br>huile de cuisine</td><td>un couvercle, ou un agent de classe K</td></tr></tbody></table></div><p>La poudre agit de plusieurs façons à la fois. Elle se décompose en absorbant de la chaleur, elle dégage du CO<sub>2</sub> et de la vapeur d’eau, et elle capte des morceaux de molécules dont la flamme a besoin pour continuer.</p></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>The fire</th><th>Use</th></tr></thead><tbody><tr><td><b>A</b><br>wood, paper, cloth</td><td>water or ABC powder</td></tr><tr><td><b>B</b><br>gasoline, solvent, propane</td><td>powder or CO<sub>2</sub></td></tr><tr><td><b>C</b><br>live equipment</td><td>powder or CO<sub>2</sub>, never water</td></tr><tr><td><b>D</b><br>magnesium, sodium</td><td>a powder for metals or dry sand</td></tr><tr><td><b>K</b><br>cooking oil</td><td>a lid, or a class K agent</td></tr></tbody></table></div><p>The powder works in several ways at once. It decomposes while absorbing heat, it gives off CO<sub>2</sub> and water vapour, and it captures bits of molecules that the flame needs to keep going.</p></div>
+</section>
+<section class="notes" id="reactions">
+  <h2><l-fr>Les réactions en jeu</l-fr><l-en>The reactions at work</l-en></h2>
+  <div class="fr"><p>Une décomposition aide à éteindre le feu :</p><p class="eq">2 NaHCO<sub>3</sub> → Na<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O + CO<sub>2</sub></p><p>Un déplacement simple le nourrit. Le magnésium est plus réactif que le carbone et que l’hydrogène, alors il prend leur place :</p><p class="eq">2 Mg + CO<sub>2</sub> → 2 MgO + C</p><p class="eq">Mg + H<sub>2</sub>O → MgO + H<sub>2</sub></p><p>Le dihydrogène formé brûle à son tour :</p><p class="eq">2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O</p><p>C’est aussi pour ça que l’eau et le CO<sub>2</sub> éteignent les autres feux : ce sont déjà des produits de combustion. Ils ne peuvent plus brûler, et seul un métal très réactif leur arrache encore leur oxygène.</p></div>
+  <div class="en"><p>A decomposition helps to put out the fire:</p><p class="eq">2 NaHCO<sub>3</sub> → Na<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O + CO<sub>2</sub></p><p>A single displacement feeds it. Magnesium is more reactive than carbon and hydrogen, so it takes their place:</p><p class="eq">2 Mg + CO<sub>2</sub> → 2 MgO + C</p><p class="eq">Mg + H<sub>2</sub>O → MgO + H<sub>2</sub></p><p>The hydrogen that forms burns in turn:</p><p class="eq">2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O</p><p>This is also why water and CO<sub>2</sub> put out other fires: they are already products of combustion. They can no longer burn, and only a very reactive metal can still tear their oxygen away.</p></div>
+</section>
+<section class="notes" id="evab">
+  <h2><l-fr>Se servir d’un extincteur</l-fr><l-en>Using an extinguisher</l-en></h2>
+  <div class="fr"><p>Un extincteur à poudre se vide en 10 à 25 secondes. On ne combat un feu que s’il est petit, que tout le monde est prévenu et que la sortie est derrière soi. À l’école, c’est l’adulte qui décide.</p><ol><li><b>Enlever</b> la goupille.</li><li><b>Viser</b> la base du feu, là où est le combustible.</li><li><b>Appuyer</b> sur la poignée.</li><li><b>Balayer</b> de gauche à droite, jusqu’à ce que tout soit éteint.</li></ol><p>Les premières lettres donnent EVAB. Ensuite, on surveille : des braises peuvent reprendre.</p></div>
+  <div class="en"><p>A powder extinguisher empties in 10 to 25 seconds. Only fight a fire if it is small, everyone has been warned and the exit is behind you. At school, the adult decides.</p><ol><li><b>Pull</b> the pin.</li><li><b>Aim</b> at the base of the fire, where the fuel is.</li><li><b>Squeeze</b> the handle.</li><li><b>Sweep</b> from side to side until everything is out.</li></ol><p>The first letters spell PASS. Then keep watching: embers can start up again.</p></div>
+</section>
+<section class="notes" id="poussiere">
+  <h2><l-fr>Cinq conditions pour une explosion</l-fr><l-en>Five conditions for an explosion</l-en></h2>
+  <div class="fr"><p>Le triangle du feu devient un pentagone. Pour qu’une poussière explose, il faut :</p><ul><li>une poussière <b>combustible</b> et fine : des grains de moins de 0,5 mm;</li><li>un <b>comburant</b> : l’air suffit;</li><li>une <b>étincelle</b> ou une pièce surchauffée;</li><li>un <b>nuage</b> assez épais : environ 50 g de farine par mètre cube d’air;</li><li>un <b>espace fermé</b>, où la pression peut monter.</li></ul><p>Sans espace fermé, le nuage s’embrase en un éclair, mais les murs tiennent.</p><div class="defile"><table><thead><tr><th>Côté des grains</th><th>Surface totale</th></tr></thead><tbody><tr><td>1 cm</td><td>6 cm<sup>2</sup></td></tr><tr><td>1 mm</td><td>60 cm<sup>2</sup></td></tr><tr><td>0,1 mm</td><td>600 cm<sup>2</sup></td></tr><tr><td>0,01 mm</td><td>6 000 cm<sup>2</sup></td></tr></tbody></table></div><p>Chaque ligne part du même cube de 1 cm. On ne change pas la quantité de matière, seulement la surface qui touche l’air.</p></div>
+  <div class="en"><p>The fire triangle becomes a pentagon. For dust to explode, you need:</p><ul><li>a <b>combustible</b>, fine dust: grains smaller than 0.5 mm;</li><li>an <b>oxidizer</b>: air is enough;</li><li>a <b>spark</b> or an overheated part;</li><li>a thick enough <b>cloud</b>: about 50 g of flour per cubic metre of air;</li><li>a <b>closed space</b>, where the pressure can rise.</li></ul><p>Without a closed space, the cloud flares up in a flash, but the walls hold.</p><div class="defile"><table><thead><tr><th>Side of the grains</th><th>Total surface</th></tr></thead><tbody><tr><td>1 cm</td><td>6 cm<sup>2</sup></td></tr><tr><td>1 mm</td><td>60 cm<sup>2</sup></td></tr><tr><td>0.1 mm</td><td>600 cm<sup>2</sup></td></tr><tr><td>0.01 mm</td><td>6,000 cm<sup>2</sup></td></tr></tbody></table></div><p>Each row starts from the same 1 cm cube. The amount of matter does not change, only the surface that touches the air.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Confondre combustible et comburant.</b> Le combustible brûle; le comburant le fait brûler.</li><li><b>Croire que le CO<sub>2</sub> éteint tout.</b> Il nourrit un feu de magnésium.</li><li><b>Porter une poêle en feu dehors.</b> L’air attise la flamme, et l’huile coule sur les mains.</li><li><b>Ouvrir les fenêtres pour chasser la fumée.</b> On fait aussi entrer du dioxygène.</li><li><b>Croire qu’un solvant s’échauffe comme l’huile de lin.</b> Un solvant s’évapore : le danger vient de ses vapeurs, qui s’enflamment à la première étincelle.</li><li><b>Balayer une fine poussière.</b> Le balai la remet en nuage. On l’aspire avec un appareil conçu pour ça, ou on la mouille.</li></ul></div>
+  <div class="en"><ul><li><b>Mixing up fuel and oxidizer.</b> The fuel burns; the oxidizer makes it burn.</li><li><b>Thinking that CO<sub>2</sub> puts out everything.</b> It feeds a magnesium fire.</li><li><b>Carrying a burning pan outside.</b> The air fans the flame, and the oil spills on your hands.</li><li><b>Opening windows to clear the smoke.</b> This also lets oxygen in.</li><li><b>Thinking that a solvent heats up like linseed oil.</b> A solvent evaporates: the danger comes from its vapours, which ignite at the first spark.</li><li><b>Sweeping up fine dust.</b> The broom turns it back into a cloud. Use a vacuum made for this job, or wet it.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Le bon geste</l-fr><l-en>1. The right move</l-en></a></li><li><a href="#ex2"><l-fr>2. La poussière</l-fr><l-en>2. The dust</l-en></a></li><li><a href="#ex3"><l-fr>3. Une nuit dans l’atelier</l-fr><l-en>3. A night in the workshop</l-en></a></li><li><a href="#ex4"><l-fr>4. Quel côté du triangle?</l-fr><l-en>4. Which side of the triangle?</l-en></a></li><li><a href="#ex5"><l-fr>5. La poêle en feu</l-fr><l-en>5. The burning pan</l-en></a></li><li><a href="#ex6"><l-fr>6. Équilibrer</l-fr><l-en>6. Balance</l-en></a></li><li><a href="#ex7"><l-fr>7. Quelques calculs</l-fr><l-en>7. A few calculations</l-en></a></li><li><a href="#ex8"><l-fr>8. Vrai ou faux</l-fr><l-en>8. True or false</l-en></a></li><li><a href="#ex9"><l-fr>9. Explique</l-fr><l-en>9. Explain</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Le bon geste</l-fr><l-en>1. The right move</l-en></h2>
+  <p><l-fr>Huit feux t’attendent. Pour chacun, choisis ce que tu fais, et regarde ce qui se passe.</l-fr><l-en>Eight fires are waiting for you. For each one, choose what you do, and watch what happens.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. La poussière</l-fr><l-en>2. The dust</l-en></h2>
+  <p><l-fr>Règle la grosseur des grains et la quantité de poussière dans l’air, puis fais une étincelle. Trouve une façon de rendre la pièce sûre.</l-fr><l-en>Set the size of the grains and the amount of dust in the air, then make a spark. Find a way to make the room safe.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Une nuit dans l’atelier</l-fr><l-en>3. A night in the workshop</l-en></h2>
+  <p><l-fr>Choisis combien de chiffons huileux tu laisses, comment tu les laisses et la température de l’atelier. Ensuite, laisse passer la nuit.</l-fr><l-en>Choose how many oily rags you leave, how you leave them and the temperature of the workshop. Then let the night go by.</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Quel côté du triangle?</l-fr><l-en>4. Which side of the triangle?</l-en></h2>
+  <p><l-fr>Chaque geste enlève surtout un côté du triangle du feu. Lequel?</l-fr><l-en>Each action mostly takes away one side of the fire triangle. Which one?</l-en></p>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. La poêle en feu</l-fr><l-en>5. The burning pan</l-en></h2>
+  <p><l-fr>Mets les gestes dans le bon ordre.</l-fr><l-en>Put the actions in the right order.</l-en></p>
+  <div class="ordre" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Équilibrer</l-fr><l-en>6. Balance</l-en></h2>
+  <p><l-fr>Trouve les coefficients.</l-fr><l-en>Find the coefficients.</l-en></p>
+  <div class="equation" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Quelques calculs</l-fr><l-en>7. A few calculations</l-en></h2>
+  <p><l-fr>Un cube a six faces.</l-fr><l-en>A cube has six faces.</l-en></p>
+  <div class="calcul" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Vrai ou faux</l-fr><l-en>8. True or false</l-en></h2>
+  <div class="vraifaux" data-exercice="7"></div>
+</section>
+<section class="notes" id="ex9">
+  <h2><l-fr>9. Explique</l-fr><l-en>9. Explain</l-en></h2>
+  <div class="ecrit" data-exercice="8"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#silos"><l-fr>Les silos de Thunder Bay</l-fr><l-en>The grain elevators of Thunder Bay</l-en></a></li><li><a href="#lithium"><l-fr>Les batteries au lithium</l-fr><l-en>Lithium batteries</l-en></a></li><li><a href="#mousses"><l-fr>Des mousses qui restent</l-fr><l-en>Foams that never leave</l-en></a></li></ul>
+
+<section class="notes" id="silos">
+  <h2><l-fr>Les silos de Thunder Bay</l-fr><l-en>The grain elevators of Thunder Bay</l-en></h2>
+  <div class="fr"><p>Le grain des Prairies passe par le lac Supérieur depuis plus d’un siècle. Dans les silos de Port Arthur, aujourd’hui Thunder Bay, sa poussière a explosé plusieurs fois.</p><p>Le 7 août 1945, l’explosion du silo Pool 5 a éventré le bâtiment. Le 24 septembre 1952, à midi, celle du silo 4A a tué quatre personnes. Une bonne partie de l’équipe mangeait dehors, ce qui a évité un bilan plus lourd.</p><p>Après ces explosions, l’industrie a formé un groupe permanent pour étudier la poussière de grain. Aujourd’hui, on l’aspire à la source, on surveille la chaleur des pièces qui tournent, et on évite les surfaces où elle se dépose.</p></div>
+  <div class="en"><p>Grain from the Prairies has travelled through Lake Superior for more than a century. In the elevators of Port Arthur, now Thunder Bay, its dust has exploded several times.</p><p>On August 7, 1945, the explosion of the Pool 5 elevator tore the building open. On September 24, 1952, at noon, the one at elevator 4A killed four people. Many workers were outside for lunch, which kept the toll from being higher.</p><p>After these explosions, the industry set up a permanent group to study grain dust. Today, the dust is drawn off where it forms, the heat of moving parts is monitored, and surfaces where it could settle are avoided.</p></div>
+</section>
+<section class="notes" id="lithium">
+  <h2><l-fr>Les batteries au lithium</l-fr><l-en>Lithium batteries</l-en></h2>
+  <div class="fr"><p>Le 9 septembre 2026, le Service d’incendie de Toronto avait déjà compté 97 incidents de batteries au lithium-ion depuis janvier, contre 91 pour toute l’année 2025. Les vélos et les trottinettes électriques sont en cause dans la plupart des cas.</p><p>Une batterie abîmée ou mal chargée s’échauffe. Vers 80 à 120 °C, une mince couche protectrice se décompose et dégage encore de la chaleur. Vers 120 à 150 °C, la membrane qui sépare les deux électrodes fond. Au-dessus, l’une des électrodes libère du dioxygène.</p><p>Regarde le triangle : la batterie contient son combustible, son comburant et sa source de chaleur. L’étouffer ne suffit donc pas. Le mieux est de prévenir : une batterie certifiée, le bon chargeur, et jamais de recharge devant la sortie.</p></div>
+  <div class="en"><p>By September 9, 2026, Toronto Fire Services had already counted 97 lithium-ion battery incidents since January, compared with 91 for all of 2025. Electric bikes and scooters are involved in most cases.</p><p>A battery that is damaged or badly charged heats up. At about 80 to 120 °C, a thin protective layer decomposes and gives off even more heat. At about 120 to 150 °C, the membrane that separates the two electrodes melts. Above that, one of the electrodes releases oxygen.</p><p>Look at the triangle: the battery holds its own fuel, its own oxidizer and its own source of heat. So smothering it is not enough. Prevention works best: a certified battery, the right charger, and never charging in front of the exit.</p></div>
+</section>
+<section class="notes" id="mousses">
+  <h2><l-fr>Des mousses qui restent</l-fr><l-en>Foams that never leave</l-en></h2>
+  <div class="fr"><p>Sur l’essence en feu, l’eau seule coule sous le liquide. Les pompiers des aéroports y étendent donc une mousse, qui flotte et bloque l’air. Pendant des décennies, ces mousses ont contenu des PFAS, des molécules où des atomes de fluor entourent une chaîne de carbone.</p><p>La liaison entre le carbone et le fluor est si solide que ces molécules ne se dégradent presque pas : on les retrouve dans l’eau potable et dans le sang. En mars 2025, le gouvernement du Canada a conclu que cette famille est nocive. En septembre 2025, il a proposé d’interdire d’abord les mousses à incendie qui en contiennent encore.</p><p>Les pompiers sont les premiers touchés. Le Centre international de recherche sur le cancer classe leur exposition au travail parmi les causes reconnues de cancer : suie, gaz de combustion, mousses et amiante. Bien laver la peau et la tenue après chaque feu fait maintenant partie du métier.</p></div>
+  <div class="en"><p>On burning gasoline, water alone sinks under the liquid. So airport firefighters cover it with a foam, which floats and blocks the air. For decades, these foams contained PFAS, molecules in which fluorine atoms surround a carbon chain.</p><p>The bond between carbon and fluorine is so strong that these molecules hardly break down: they are found in drinking water and in blood. In March 2025, the Government of Canada concluded that this family is harmful. In September 2025, it proposed to ban first the firefighting foams that still contain them.</p><p>Firefighters are the first affected. The International Agency for Research on Cancer classifies their exposure at work among the known causes of cancer: soot, combustion gases, foams and asbestos. Washing skin and gear well after each fire is now part of the job.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.ccohs.ca/oshanswers/safety_haz/fire_extinguishers.html">CCOHS, Fire extinguishers: portable</a></li><li><a href="https://www.cchst.ca/oshanswers/safety_haz/fire_extinguishers.pdf">CCHST, Extincteurs portatifs</a></li><li><a href="https://www.ontario.ca/document/fire-safety-guidebook/cooking-fire-safety">Ontario, Cooking fire safety</a></li><li><a href="https://edu.rsc.org/experiments/fat-pan-fires-and-the-conditions-for-combustion/709.article">Royal Society of Chemistry, Fat-pan fire</a></li><li><a href="https://www.scienceabc.com/eyeopeners/does-water-make-a-grease-fire-worse-why.html">ScienceABC, Why water makes a grease fire worse</a></li><li><a href="https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1986.pdf">NIST, Ignition of cooking oil on stoves</a></li><li><a href="https://www.nist.gov/document/r9302952pdf">NIST, How fire suppressants work</a></li><li><a href="https://en.wikipedia.org/wiki/Sodium_bicarbonate">Wikipedia, Sodium bicarbonate</a></li><li><a href="https://chemistry.ucsd.edu/undergraduate/teaching-labs/demos/demo15.html">UC San Diego, Combustion of magnesium in CO₂</a></li><li><a href="https://www.ccohs.ca/oshanswers/chemicals/combustible_dust.html">CCOHS, Combustible dust</a></li><li><a href="https://edu.rsc.org/resources/the-cornflour-bomb/1774.article">Royal Society of Chemistry, The cornflour bomb</a></li><li><a href="https://hsa.ie/topics/atex/atex_delivery_guide/dust">HSA Ireland, Dust explosions</a></li><li><a href="https://www.powderprocess.net/Safety/Dust_Explosion_Concentration.html">PowderProcess, Explosible concentrations</a></li><li><a href="https://www.worksafebc.com/en/resources/health-safety/incident-investigation-report-summaries/explosion-and-fire-at-sawmill-in-burns-lake?lang=en">WorkSafeBC, Burns Lake sawmill</a></li><li><a href="https://www.worksafebc.com/en/resources/health-safety/incident-investigation-report-summaries/explosion-and-fire-at-sawmill-in-prince-george?lang=en">WorkSafeBC, Prince George sawmill</a></li><li><a href="https://www.netnewsledger.com/?p=16120">NetNewsLedger, Thunder Bay elevator explosion</a></li><li><a href="https://www.thunderbaymuseum.com/?p=25590">Thunder Bay Museum, Pool 5 after the explosion</a></li><li><a href="https://api.drum.lib.umd.edu/server/api/core/bitstreams/13dbae23-e39b-416f-a50d-dc087619d035/content">University of Maryland, Self-heating of linseed oil on cotton</a></li><li><a href="https://www.fireandemergency.nz/assets/Documents/Heads-up/Heads-Up-023-Hazards-of-Linseed-Oil.pdf">Fire and Emergency New Zealand, Hazards of linseed oil</a></li><li><a href="https://strathcona.ca/your-property-utilities/garbage-and-recycling/what-items-go-where/disposing-oily-rags">Strathcona County, Disposing of oily rags</a></li><li><a href="https://statcan.gc.ca/o1/en/plus/1968-key-numbers-unintentional-fire-related-deaths-and-how-most-are-preventable">Statistics Canada, Fire-related deaths</a></li><li><a href="https://www.draeger.com/Content/Documents/Products/toxic-twins-wp-9103690-en-us.pdf">Dräger, CO and HCN in smoke</a></li><li><a href="https://publications.iarc.who.int/Book-And-Report-Series/Iarc-Monographs-On-The-Identification-Of-Carcinogenic-Hazards-To-Humans/Occupational-Exposure-As-A-Firefighter-2023">IARC, Occupational exposure as a firefighter</a></li><li><a href="https://www.canada.ca/en/environment-climate-change/news/2025/09/canada-proposes-actions-to-address-forever-chemicals-in-firefighting-foams.html">Government of Canada, PFAS in firefighting foams</a></li><li><a href="https://globalnews.ca/news/12052551/toronto-lithium-ion-battery-fires-september-2026/">Global News, Battery fires in Toronto, September 2026</a></li><li><a href="https://www.sandia.gov/app/uploads/sites/163/2026/06/T1_Johnson_Nathan_Tutorial_260513-v3.pdf">Sandia National Laboratories, Thermal runaway</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH3U : C3.1, C3.2</l-fr><l-en>SCH3U curriculum (codes of the French document): C3.1, C3.2</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="securite.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Manipuler et éliminer sans danger</l-fr><l-en>Handling and disposing safely</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chimie, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sch3u/feux.html" data-title="Fire and dust | SCH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Matter and bonding</a>
+<a data-to="index.html#C">Reactions</a>
+<a data-to="index.html#D">Quantities</a>
+<a data-to="index.html#E">Solutions</a>
+<a data-to="index.html#F">Gases and atmosphere</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mole, gas, acid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sch3u/feux.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chemistry, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
