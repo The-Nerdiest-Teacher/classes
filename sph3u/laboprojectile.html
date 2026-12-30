@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un tir au laboratoire | SPH3U</title>
+<meta name="description" content="Un lanceur à ressort, une bille d’acier et une boîte. Peut-on calculer où poser la boîte avant même de tirer?">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Un tir au laboratoire | SPH3U">
+<meta property="og:description" content="Un lanceur à ressort, une bille d’acier et une boîte. Peut-on calculer où poser la boîte avant même de tirer?">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ph3B.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ph3/laboprojectile/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/ph3/outils/b4.js" defer></script>
+<script src="../assets/ph3/laboprojectile/film.js" defer></script>
+<script src="../assets/ph3/laboprojectile/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph3u" data-lesson="laboprojectile" data-media="../ph3/laboprojectile/" data-world="ph3B">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Cinématique</a>
+<a href="index.html#C">Forces</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="vitesse, son, friction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph3u/laboprojectile.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Cinématique</l-fr><l-en>Kinematics</l-en></a></p>
+<h1><l-fr>Un tir au laboratoire</l-fr><l-en>A shot in the lab</l-en></h1>
+<p class="intro"><l-fr>Un lanceur à ressort, une bille d’acier et une boîte. Peut-on calculer où poser la boîte avant même de tirer?</l-fr><l-en>A spring launcher, a steel ball and a box. Can we calculate where to put the box before we even shoot?</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Un tir au laboratoire" data-en="Animated lesson: A shot in the lab">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Un tir au laboratoire</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Un tir au laboratoire"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#calculs"><l-fr>Les deux calculs, côte à côte</l-fr><l-en>The two calculations, side by side</l-en></a></li><li><a href="#experience"><l-fr>Préparer une expérience comme celle-ci</l-fr><l-en>Planning an experiment like this one</l-en></a></li><li><a href="#erreurs"><l-fr>Les erreurs à éviter</l-fr><l-en>Mistakes to avoid</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>monter une expérience qui mesure la portée d’un projectile en toute sécurité</l-fr><l-en>set up an experiment that measures the range of a projectile safely</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>répéter une mesure et utiliser la moyenne</l-fr><l-en>repeat a measurement and use the mean</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>trouver la vitesse de départ d’un projectile avec sa portée et son temps de vol</l-fr><l-en>find the starting velocity of a projectile from its range and its time of flight</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>prédire la portée d’un tir incliné</l-fr><l-en>predict the range of a shot at an angle</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>comparer une prédiction et une mesure avec un pourcentage d’écart</l-fr><l-en>compare a prediction and a measurement with a percent difference</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>chercher la cause d’un décalage et la vérifier avec une autre méthode</l-fr><l-en>look for the cause of a shift and check it with another method</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Un tir plus simple</l-fr><l-en>A simpler shot</l-en></td><td><l-fr>Tir horizontal : au départ, la vitesse n’a pas de composante verticale.</l-fr><l-en>Horizontal shot: at the start, the velocity has no vertical component.</l-en></td><td><l-fr>La portée se mesure à partir du point situé sous la sortie, et non à partir de la table.</l-fr><l-en>The range is measured from the point below the exit, not from the table.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Cinq marques</l-fr><l-en>Five marks</l-en></td><td><l-fr>Cinq portées, de 1,60 m à 1,65 m. Moyenne : 1,62 m.</l-fr><l-en>Five ranges, from 1.60 m to 1.65 m. Mean: 1.62 m.</l-en></td><td><l-fr>On garde tous les tirs, et on utilise la moyenne dans les calculs.</l-fr><l-en>We keep every shot, and we use the mean in the calculations.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>La vitesse de la bille</l-fr><l-en>The velocity of the ball</l-en></td><td><l-fr>La verticale donne le temps : la hauteur vaut ½ g(Δt)<sup>2</sup>, donc Δt = 0,44 s.</l-fr><l-en>The vertical direction gives the time: the height is ½ g(Δt)<sup>2</sup>, so Δt = 0.44 s.</l-en></td><td><l-fr>L’horizontale donne la vitesse : v = 1,62 ÷ 0,44 = 3,7 m/s.</l-fr><l-en>The horizontal direction gives the velocity: v = 1.62 ÷ 0.44 = 3.7 m/s.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#c9efd9">4</button></td><td><l-fr>Prédire le tir à 30 degrés</l-fr><l-en>Predicting the shot at 30 degrees</l-en></td><td><l-fr>v<sub>iy</sub> = 1,85 m/s vers le haut, v<sub>fy</sub> = 4,7 m/s vers le bas, donc Δt = 6,55 ÷ 9,8 = 0,67 s.</l-fr><l-en>v<sub>iy</sub> = 1.85 m/s upward, v<sub>fy</sub> = 4.7 m/s downward, so Δt = 6.55 ÷ 9.8 = 0.67 s.</l-en></td><td><l-fr>Portée prédite : 3,2 × 0,67 = 2,14 m.</l-fr><l-en>Predicted range: 3.2 × 0.67 = 2.14 m.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#c9efd9">5</button></td><td><l-fr>Dix tirs</l-fr><l-en>Ten shots</l-en></td><td><l-fr>Prédiction : 2,14 m. Moyenne des dix tirs : 2,08 m.</l-fr><l-en>Prediction: 2.14 m. Mean of the ten shots: 2.08 m.</l-en></td><td><l-fr>Pourcentage d’écart : 0,06 ÷ 2,14 × 100 % = 2,8 %.</l-fr><l-en>Percent difference: 0.06 ÷ 2.14 × 100% = 2.8%.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffd9b8">6</button></td><td><l-fr>Pourquoi trop court?</l-fr><l-en>Why too short?</l-en></td><td><l-fr>Des marques étalées autour de leur moyenne : c’est le hasard.</l-fr><l-en>Marks spread around their mean: this is chance.</l-en></td><td><l-fr>Des marques toutes décalées du même côté : il y a une cause à trouver.</l-fr><l-en>Marks all shifted to the same side: there is a cause to find.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ffd9b8">7</button></td><td><l-fr>La vidéo répond</l-fr><l-en>The video answers</l-en></td><td><l-fr>Avec la portée et le temps de vol : v<sub>x</sub> = 2,08 ÷ 0,67 = 3,1 m/s.</l-fr><l-en>From the range and the time of flight: v<sub>x</sub> = 2.08 ÷ 0.67 = 3.1 m/s.</l-en></td><td><l-fr>Vitesse de départ : v = v<sub>x</sub> ÷ cos 30° = 3,6 m/s.</l-fr><l-en>Starting velocity: v = v<sub>x</sub> ÷ cos 30° = 3.6 m/s.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="calculs">
+  <h2><l-fr>Les deux calculs, côte à côte</l-fr><l-en>The two calculations, side by side</l-en></h2>
+  <div class="fr"><p>Le premier tir sert à trouver la vitesse. Le deuxième utilise cette vitesse pour prédire une portée. La sortie est à 0,95 m du sol dans les deux cas.</p>
+<div class="defile"><table><tr><th></th><th>tir horizontal</th><th>tir à 30°</th></tr>
+<tr><td>on connaît</td><td>portée : 1,62 m</td><td>vitesse : 3,7 m/s</td></tr>
+<tr><td>v<sub>iy</sub></td><td>0</td><td>3,7 × sin 30° = 1,85 m/s</td></tr>
+<tr><td>v<sub>fy</sub>, vers le bas</td><td>√(2 × 9,8 × 0,95) = 4,3 m/s</td><td>√(1,85<sup>2</sup> + 2 × 9,8 × 0,95) = 4,7 m/s</td></tr>
+<tr><td>Δt</td><td>4,3 ÷ 9,8 = 0,44 s</td><td>(1,85 + 4,7) ÷ 9,8 = 0,67 s</td></tr>
+<tr><td>on trouve</td><td>1,62 ÷ 0,44 = 3,7 m/s</td><td>3,2 × 0,67 = 2,14 m</td></tr></table></div>
+<p>Avec une vidéo, on n’a pas besoin de la hauteur. La portée et le temps de vol donnent v<sub>x</sub>, puis v = v<sub>x</sub> ÷ cos θ.</p></div>
+  <div class="en"><p>The first shot is used to find the velocity. The second one uses this velocity to predict a range. The exit is 0.95 m above the floor in both cases.</p>
+<div class="defile"><table><tr><th></th><th>horizontal shot</th><th>shot at 30°</th></tr>
+<tr><td>we know</td><td>range: 1.62 m</td><td>velocity: 3.7 m/s</td></tr>
+<tr><td>v<sub>iy</sub></td><td>0</td><td>3.7 × sin 30° = 1.85 m/s</td></tr>
+<tr><td>v<sub>fy</sub>, downward</td><td>√(2 × 9.8 × 0.95) = 4.3 m/s</td><td>√(1.85<sup>2</sup> + 2 × 9.8 × 0.95) = 4.7 m/s</td></tr>
+<tr><td>Δt</td><td>4.3 ÷ 9.8 = 0.44 s</td><td>(1.85 + 4.7) ÷ 9.8 = 0.67 s</td></tr>
+<tr><td>we find</td><td>1.62 ÷ 0.44 = 3.7 m/s</td><td>3.2 × 0.67 = 2.14 m</td></tr></table></div>
+<p>With a video, we do not need the height. The range and the time of flight give v<sub>x</sub>, then v = v<sub>x</sub> ÷ cos θ.</p></div>
+</section>
+<section class="notes" id="experience">
+  <h2><l-fr>Préparer une expérience comme celle-ci</l-fr><l-en>Planning an experiment like this one</l-en></h2>
+  <div class="fr"><ol><li>Pose une question précise : à quelle distance tombe la bille si le lanceur est incliné à 30°?</li><li>Change une seule chose à la fois. Ici, c’est l’angle.</li><li>Garde tout le reste pareil : la même bille, le même cran du ressort, la même hauteur de sortie.</li><li>Décide comment tu mesures. La portée va du fil à plomb au milieu de la marque.</li><li>Fais plusieurs tirs et écris toutes les valeurs, même celle qui dérange.</li><li>Écris ta prédiction avant de tirer.</li><li>Compare avec un pourcentage d’écart : l’écart divisé par la prédiction, fois 100 %.</li></ol>
+<p>Pour la sécurité : des lunettes pour toute la salle, personne devant le lanceur, et jamais un œil devant le canon. Pour savoir si la bille est chargée, on regarde par les fentes sur le côté.</p></div>
+  <div class="en"><ol><li>Ask a precise question: how far does the ball land if the launcher is tilted at 30°?</li><li>Change only one thing at a time. Here, it is the angle.</li><li>Keep everything else the same: the same ball, the same notch of the spring, the same exit height.</li><li>Decide how you measure. The range goes from the plumb line to the middle of the mark.</li><li>Shoot several times and write down every value, even the one that does not fit.</li><li>Write your prediction before you shoot.</li><li>Compare with a percent difference: the difference divided by the prediction, times 100%.</li></ol>
+<p>For safety: glasses for everyone in the room, nobody in front of the launcher, and never an eye in front of the barrel. To know whether the ball is loaded, look through the slots on the side.</p></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Les erreurs à éviter</l-fr><l-en>Mistakes to avoid</l-en></h2>
+  <div class="fr"><ul><li>Mesurer la portée à partir du bord de la table. Le ruban commence sous la sortie du lanceur.</li><li>Garder seulement le tir le plus long, ou celui qui arrange.</li><li>Réutiliser 0,44 s pour le tir à 30°. La bille monte d’abord, donc le vol dure plus longtemps.</li><li>Multiplier 3,7 m/s par le temps du vol incliné. Seule la composante horizontale, 3,2 m/s, fait avancer la bille.</li><li>Déplacer la boîte après le premier tir, puis dire que la prédiction était bonne.</li><li>Écrire « l’expérience est ratée ». Un écart de 3 % est un résultat, et sa cause est intéressante.</li><li>Compter les images au lieu des intervalles. De l’image 0 à l’image 20, il y a 20 intervalles, mais 21 images.</li></ul></div>
+  <div class="en"><ul><li>Measuring the range from the edge of the table. The tape starts below the exit of the launcher.</li><li>Keeping only the longest shot, or the one that suits you.</li><li>Using 0.44 s again for the shot at 30°. The ball goes up first, so the flight lasts longer.</li><li>Multiplying 3.7 m/s by the time of the tilted flight. Only the horizontal component, 3.2 m/s, moves the ball forward.</li><li>Moving the box after the first shot, then saying that the prediction was right.</li><li>Writing “the experiment failed”. A difference of 3% is a result, and its cause is interesting.</li><li>Counting the frames instead of the intervals. From frame 0 to frame 20, there are 20 intervals, but 21 frames.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Trouve la vitesse du lanceur</l-fr><l-en>1. Find the velocity of the launcher</l-en></a></li><li><a href="#ex2"><l-fr>2. Pose la boîte au bon endroit</l-fr><l-en>2. Put the box in the right place</l-en></a></li><li><a href="#ex3"><l-fr>3. Le montage</l-fr><l-en>3. The setup</l-en></a></li><li><a href="#ex4"><l-fr>4. Du premier tir à la conclusion</l-fr><l-en>4. From the first shot to the conclusion</l-en></a></li><li><a href="#ex5"><l-fr>5. Changer, mesurer ou garder pareil?</l-fr><l-en>5. Change, measure or keep the same?</l-en></a></li><li><a href="#ex6"><l-fr>6. Calcule</l-fr><l-en>6. Calculate</l-en></a></li><li><a href="#ex7"><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></a></li><li><a href="#ex8"><l-fr>8. Écris comme au laboratoire</l-fr><l-en>8. Write as in the lab</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Trouve la vitesse du lanceur</l-fr><l-en>1. Find the velocity of the launcher</l-en></h2>
+  <p><l-fr>Choisis le cran du ressort et la hauteur, puis tire plusieurs fois à l’horizontale. Lis les marques sur le ruban et calcule la vitesse de la bille.</l-fr><l-en>Choose the notch of the spring and the height, then shoot horizontally several times. Read the marks on the tape and calculate the velocity of the ball.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Pose la boîte au bon endroit</l-fr><l-en>2. Put the box in the right place</l-en></h2>
+  <p><l-fr>À l’horizontale, ce lanceur donne 3,7 m/s, et la sortie est à 0,95 m du sol. Choisis un angle, prédis la portée, pose la boîte et tire.</l-fr><l-en>Horizontally, this launcher gives 3.7 m/s, and the exit is 0.95 m above the floor. Choose an angle, predict the range, place the box and shoot.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Le montage</l-fr><l-en>3. The setup</l-en></h2>
+  <p><l-fr>Tout est prêt pour le tir à 30 degrés. Nomme les parties du montage.</l-fr><l-en>Everything is ready for the shot at 30 degrees. Name the parts of the setup.</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Du premier tir à la conclusion</l-fr><l-en>4. From the first shot to the conclusion</l-en></h2>
+  <p><l-fr>Remets les étapes de l’expérience dans l’ordre.</l-fr><l-en>Put the steps of the experiment back in order.</l-en></p>
+  <div class="ordre" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Changer, mesurer ou garder pareil?</l-fr><l-en>5. Change, measure or keep the same?</l-en></h2>
+  <p><l-fr>Une équipe veut savoir comment l’angle du lanceur change la portée. Que fait-elle de chaque grandeur?</l-fr><l-en>A team wants to know how the angle of the launcher changes the range. What does it do with each quantity?</l-en></p>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Calcule</l-fr><l-en>6. Calculate</l-en></h2>
+  <p><l-fr>Un autre lanceur est posé plus haut. Prends g = 9,8 m/s<sup>2</sup> et néglige l’air.</l-fr><l-en>Another launcher is placed higher up. Use g = 9.8 m/s<sup>2</sup> and ignore the air.</l-en></p>
+  <div class="calcul" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Écris comme au laboratoire</l-fr><l-en>8. Write as in the lab</l-en></h2>
+  <div class="ecrit" data-exercice="7"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#galilee"><l-fr>Galilée, une table et des billes</l-fr><l-en>Galileo, a table and some balls</l-en></a></li><li><a href="#ruisseau"><l-fr>Une auto par-dessus un ruisseau</l-fr><l-en>A car over a creek</l-en></a></li><li><a href="#mannequin"><l-fr>Un mannequin avant l’artiste</l-fr><l-en>A dummy before the performer</l-en></a></li><li><a href="#tartaglia"><l-fr>45 degrés, pour une mauvaise raison</l-fr><l-en>45 degrees, for the wrong reason</l-en></a></li></ul>
+
+<section class="notes" id="galilee">
+  <h2><l-fr>Galilée, une table et des billes</l-fr><l-en>Galileo, a table and some balls</l-en></h2>
+  <div class="fr"><p>Vers 1608, Galilée fait une expérience qui ressemble à celle de la leçon. Une bille roule sur une rampe, passe sur une petite tablette horizontale, puis tombe de la table. Elle part à l’horizontale, et la chute dure toujours autant.</p><p>Il lâche une première bille d’une hauteur de 300 <i>punti</i>, une petite unité de son époque. Elle touche le sol à une distance de 800 <i>punti</i>. Avec ce tir, il calcule les autres. Pour une bille lâchée de 600 <i>punti</i>, sa feuille de calcul donne 1131, et la mesure donne 1172.</p><p>L’écart est de 3,6 %, à peine plus que le nôtre. Cette feuille existe encore, avec ses dessins et ses multiplications.</p></div>
+  <div class="en"><p>Around 1608, Galileo did an experiment much like the one in this lesson. A ball rolls down a ramp, crosses a small horizontal shelf, then falls off the table. It leaves horizontally, and the fall always lasts the same time.</p><p>He let a first ball go from a height of 300 <i>punti</i>, a small unit of his time. It hit the floor at a distance of 800 <i>punti</i>. From this shot, he calculated the others. For a ball released from 600 <i>punti</i>, his sheet of calculations gives 1131, and the measurement gives 1172.</p><p>The difference is 3.6%, barely more than ours. This sheet still exists, with its drawings and its multiplications.</p></div>
+</section>
+<section class="notes" id="ruisseau">
+  <h2><l-fr>Une auto par-dessus un ruisseau</l-fr><l-en>A car over a creek</l-en></h2>
+  <div class="fr"><p>Après un accident, des spécialistes calculent parfois la vitesse d’une auto comme on calcule celle de la bille. Dans un cas publié en 2002, une auto a quitté une route de gravier dans un virage. Elle a volé par-dessus un ruisseau et frappé l’autre rive, 2,53 m plus bas et à 13,6 m du bord.</p><p>C’est un tir horizontal. Une chute de 2,53 m dure 0,72 s, et 13,6 m en 0,72 s font 18,9 m/s, soit 68 km/h. Les traces de freinage ont ensuite donné la vitesse avant le virage : 76 km/h.</p><p>La conductrice portait sa ceinture. Elle s’en est tirée avec des bleus et des entorses.</p></div>
+  <div class="en"><p>After an accident, experts sometimes calculate the speed of a car the way we calculate the velocity of the ball. In a case published in 2002, a car left a gravel road in a turn. It flew over a creek and hit the other bank, 2.53 m lower and 13.6 m from the edge.</p><p>This is a horizontal shot. A fall of 2.53 m lasts 0.72 s, and 13.6 m in 0.72 s makes 18.9 m/s, or 68 km/h. The skid marks then gave the speed before the turn: 76 km/h.</p><p>The driver was wearing a seat belt and got away with bruises and sprains.</p></div>
+</section>
+<section class="notes" id="mannequin">
+  <h2><l-fr>Un mannequin avant l’artiste</l-fr><l-en>A dummy before the performer</l-en></h2>
+  <div class="fr"><p>Au cirque, le numéro du boulet humain est un vrai tir de projectile, avec un filet pour cible. Il a été breveté par un artiste qui a grandi en Ontario, William Leonard Hunt, dit le Grand Farini. Le canon ne contient pas de poudre : c’est un ressort ou de l’air comprimé qui pousse.</p><p>Avant le spectacle, l’équipe tire un mannequin lesté et regarde où il tombe. C’est notre tir d’essai, en plus grand. Un jour, le mannequin avait pris l’eau, et il était plus lourd que d’habitude. L’équipe a réglé le canon pour lui, et l’artiste est passé au-delà des coussins.</p><p>Pour qu’un essai serve à prédire la suite, il faut garder les mêmes conditions.</p></div>
+  <div class="en"><p>In the circus, the human cannonball act is a real projectile shot, with a net as the target. It was patented by a performer who grew up in Ontario, William Leonard Hunt, known as the Great Farini. There is no gunpowder in the cannon: a spring or compressed air does the pushing.</p><p>Before the show, the crew shoots a weighted dummy and sees where it lands. This is our test shot, on a larger scale. One day, the dummy had soaked up water and was heavier than usual. The crew set the cannon for it, and the performer flew past the airbags.</p><p>For a trial to predict what comes next, the conditions must stay the same.</p></div>
+</section>
+<section class="notes" id="tartaglia">
+  <h2><l-fr>45 degrés, pour une mauvaise raison</l-fr><l-en>45 degrees, for the wrong reason</l-en></h2>
+  <div class="fr"><p>Au 16<sup>e</sup> siècle, le mathématicien italien Niccolò Tartaglia affirme qu’un boulet de canon va le plus loin à 45 degrés. C’est vrai sur un terrain plat et sans air. Pourtant, le raisonnement qui l’a mené là était faux.</p><p>Il comprend aussi que la trajectoire est courbe partout. Mais dans son livre de 1537, pour la pratique, il la dessine en trois morceaux : une ligne droite, un arc, puis une chute toute droite.</p><p>Pour notre lanceur, posé à 95 cm du sol, 45 degrés n’est même pas le meilleur angle. Le calcul donne environ 33 degrés, parce que la bille tombe plus bas que son point de départ.</p></div>
+  <div class="en"><p>In the 16th century, the Italian mathematician Niccolò Tartaglia claimed that a cannonball goes farthest at 45 degrees. This is true on level ground and without air. Yet the reasoning that led him there was wrong.</p><p>He also understood that the path is curved everywhere. But in his book of 1537, for practical use, he drew it in three pieces: a straight line, an arc, then a fall straight down.</p><p>For our launcher, 95 cm above the floor, 45 degrees is not even the best angle. The calculation gives about 33 degrees, because the ball lands lower than its starting point.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://cdn.pasco.com/product_document/Projectile-Launcher-ME-6800-Manual.pdf"><l-fr>PASCO : le manuel d’un lanceur de projectiles</l-fr><l-en>PASCO: the manual of a projectile launcher</l-en></a></li><li><a href="https://perso.ens-lyon.fr/isabelle.safa/content/MP/vrac/berroir_bup2010.pdf"><l-fr>Bulletin de l’union des physiciens, 2010 : erreurs aléatoires et systématiques</l-fr><l-en>Bulletin de l’union des physiciens, 2010: random and systematic errors (in French)</l-en></a></li><li><a href="https://jse.amstat.org/v3n1/datasets.dickey.html"><l-fr>Journal of Statistics Education, 1995 : les mesures de Galilée</l-fr><l-en>Journal of Statistics Education, 1995: Galileo’s measurements</l-en></a></li><li><a href="https://www.mpiwg-berlin.mpg.de/Galileo_Prototype/HTML/F116_V/F116_V.HTM"><l-fr>Institut Max-Planck d’histoire des sciences : la feuille de calcul de Galilée</l-fr><l-en>Max Planck Institute for the History of Science: Galileo’s sheet of calculations</l-en></a></li><li><a href="https://www.designnews.com/automotive/case-airborne-amy"><l-fr>Design News, 2002 : la vitesse d’une auto qui a quitté la route</l-fr><l-en>Design News, 2002: the speed of a car that left the road</l-en></a></li><li><a href="https://www.thecanadianencyclopedia.ca/en/article/the-great-farini"><l-fr>L’Encyclopédie canadienne : le Grand Farini</l-fr><l-en>The Canadian Encyclopedia: The Great Farini</l-en></a></li><li><a href="https://entertainment.howstuffworks.com/arts/circus-arts/human-cannonball.htm"><l-fr>HowStuffWorks : le boulet humain</l-fr><l-en>HowStuffWorks: the human cannonball</l-en></a></li><li><a href="https://mathshistory.st-andrews.ac.uk/DSB/Tartaglia.pdf"><l-fr>Université de St Andrews : Tartaglia</l-fr><l-en>University of St Andrews: Tartaglia</l-en></a></li><li><a href="https://www.mhs.ox.ac.uk/geometry/cat1.html"><l-fr>Musée d’histoire des sciences d’Oxford : la géométrie de la guerre</l-fr><l-en>History of Science Museum, Oxford: The Geometry of War</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH3U : B2.8, B2.7</l-fr><l-en>SPH3U curriculum (codes of the French document): B2.8, B2.7</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="projectile.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Un projectile lancé en angle</l-fr><l-en>A projectile thrown at an angle</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physique, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph3u/laboprojectile.html" data-title="A shot in the lab | SPH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Kinematics</a>
+<a data-to="index.html#C">Forces</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="speed, sound, friction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph3u/laboprojectile.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physics, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
