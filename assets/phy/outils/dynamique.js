@@ -428,6 +428,64 @@ const Dy = {
     D.ball_([x, y], .15, '#7fa3bf', al); D.ball_([x, y], .10, '#e9f3fa', al); D.ball_([x, y], .04, '#3b4256', al); D.ligne([[x, y], b], '#3b4256', .05, al * (o.t ?? 1)); this.bouchon(...b, s, q, { al, c: o.c });
     if (o.v > .05) this.fl(b, q + Math.PI / 2, o.v, Dc.C.v, al, .2); if (o.F > .05) this.fl(b, q + Math.PI, o.F, Dc.C.T, al, .26); return b;
   },
+  /* ================= gravitation: apple tree, observatory, asteroids, Cavendish =================
+     an apple tree, z = units for one metre (4.6 m tall), (x, y) = the foot. o.sans = 1: the apple of the lowest branch is gone. Gives back the place of that apple */
+  pommier(x, y, z, o = {}) {
+    const F = [[-1.35, 2.55, .72], [1.30, 2.60, .74], [-.55, 2.35, .62], [.55, 2.30, .62], [-1.05, 3.25, .80], [1.0, 3.30, .82], [0, 3.0, .86], [-.45, 3.85, .74], [.50, 3.88, .72], [0, 4.15, .50]], P = [[-1.62, 2.55], [-1.02, 2.25], [-.62, 3.02], [-1.22, 3.42], [-.10, 2.62], [.42, 3.32], [.88, 2.58], [1.42, 3.12], [-.38, 4.02], [.62, 4.02], [1.08, 3.72], [.05, 3.62]];
+    Dc.plume(x, y, z, o, (g, p) => {
+      p('M-.30 0 C-.16 .10 -.15 .5 -.15 1.1 C-.18 1.6 -.62 1.95 -1.12 2.4 L-.98 2.52 C-.55 2.2 -.2 2.0 -.02 1.75 C.1 2.05 .5 2.3 1.0 2.62 L1.12 2.48 C.7 2.1 .22 1.8 .17 1.1 C.16 .5 .18 .10 .34 0 Z', ['#8a6242', '#5f4129', 2.4, 0]); p('M1.0 2.5 C1.3 2.42 1.62 2.30 1.86 2.12', null, '#6f4c31', .06);
+      for (const [a, b, r] of F) { g.fillStyle = '#3f8a3c'; g.beginPath(); g.arc(a, b, r, 0, 7); g.fill(); } for (const [a, b, r] of F) { g.fillStyle = '#58a84b'; g.beginPath(); g.arc(a - .06, b + .10, r * .82, 0, 7); g.fill(); } for (const [a, b, r] of F) { g.fillStyle = '#74bf5e'; g.beginPath(); g.arc(a - .16, b + .22, r * .42, 0, 7); g.fill(); }
+      for (const [a, b, q] of [[1.62, 2.24, .3], [1.78, 2.22, -.5], [1.50, 2.38, .9]]) { g.save(); g.translate(a, b); g.rotate(q); g.fillStyle = '#58a84b'; g.beginPath(); g.ellipse(0, 0, .15, .07, 0, 0, 7); g.fill(); g.restore(); }
+    });
+    for (const [a, b] of P) this.pomme(x + a * z, y + b * z, .115 * z, o.al ?? 1); const q = [x + 1.86 * z, y + 1.93 * z]; if (!o.sans) this.pomme(...q, .115 * z, o.al ?? 1); return q;
+  },
+  /* a science building with two observatory domes on the roof, about 26 m by 15 m, z = units for one metre, (x, y) = the middle of its foot. o.nuit = 1: lights in the windows */
+  observatoire(x, y, z, o = {}) {
+    Dc.plume(x, y, z, o, (g, p) => {
+      for (const [a, r, q] of [[-5.6, 2.7, .5], [3.4, 2.1, .62]]) { p(`M${a - r * .96} 10.6 H${a + r * .96} V${11.9} H${a - r * .96} Z`, ['#dfe4ec', '#aeb7c7', 12, 10.6]); p(`M${a - r} 11.9 A${r} ${r} 0 0 0 ${a + r} 11.9 Z`, ['#ffffff', '#c6cedb', 11.9 + r, 11.9]); p(`M${a + r * (q - .17)} 11.9 L${a + r * (q - .20)} ${11.9 + r * .93 * Math.sqrt(1 - (q - .2) ** 2)} L${a + r * (q + .02)} ${11.9 + r * .97 * Math.sqrt(1 - q * q)} L${a + r * (q + .06)} 11.9 Z`, '#4b5468'); }
+      p('M-13 0 H13 V10.8 H-13 Z', ['#c9b8a4', '#a8947d', 10.8, 0]); p('M-13.3 10.3 H13.3 V11 H-13.3 Z', '#8d7b67'); for (let j = 0; j < 3; j++) for (let i = 0; i < 9; i++) { if (j === 0 && i === 4) continue; p(`M${-12 + i * 2.75} ${1.2 + j * 3.1} h1.9 v1.7 h-1.9 Z`, o.nuit && hasard(i * 5 + j * 17 + 3) > .35 ? '#ffe39a' : '#5f7391'); } p('M-1.0 0 H.9 V2.6 H-1.0 Z', '#3a4358');
+    });
+  },
+  /* a rock in space with a few craters, r = its radius in units; o.n = another shape, o.rot, o.c = its colour */
+  asteroide(x, y, r, o = {}) {
+    const n = o.n || 1, c = o.c || '#9a8f86', N = 13, R = i => 1 + .24 * (hasard((i % N) + n * 31) - .5), P = Array.from({ length: N }, (_, i) => { const a = i / N * 2 * Math.PI; return [R(i) * Math.cos(a), R(i) * Math.sin(a)]; });
+    Dc.plume(x, y, r, { al: o.al ?? 1, rot: o.rot || 0 }, (g, p) => {
+      const M = P.map((q, i) => { const s = P[(i + 1) % N]; return [(q[0] + s[0]) / 2, (q[1] + s[1]) / 2]; }), tr = `M${M[N - 1].join(' ')} ` + P.map((q, i) => `Q${q.join(' ')} ${M[i].join(' ')}`).join(' ') + ' Z'; p(tr, [clair(c, .25), sombre(c, .38), 1, -1]);
+      for (const [a, b, k] of [[-.38, .32, .22], [.30, .42, .13], [.12, -.18, .27], [-.42, -.36, .15], [.56, -.08, .12], [.02, .66, .08]]) { const e = .8 + .5 * hasard(n * 7 + k * 100); g.fillStyle = sombre(c, .34); g.beginPath(); g.ellipse(a, b, k * e, k * e * .86, 0, 0, 7); g.fill(); g.fillStyle = sombre(c, .14); g.beginPath(); g.ellipse(a + .03, b - .035, k * e * .82, k * e * .68, 0, 0, 7); g.fill(); }
+    });
+  },
+  /* Cavendish's torsion balance in perspective, z = units for one metre of rod drawn large, (x, y) = the middle of the rod. q = angle of the rod (radians, counterclockwise from above), g = where the large balls stand, in radians ahead of the small ones (nothing: no large balls), al.
+     The distances are drawn larger than in the real one. Gives back { fil: [top], p1, p2 (small balls, right and left), g1, g2, rayon } */
+  cavendish(x, y, z, o = {}) {
+    const al = o.al ?? 1, q = o.q || 0, R = z, k = .36, H = o.h ?? 1.35 * z, P = (r, a, h = 0) => [x + r * Math.cos(a), y + r * k * Math.sin(a) + h], T = [x, y + H], rp = .055 * z, rg = .20 * z, q0 = o.q0 ?? q, p1 = P(R, q), p2 = P(R, q + Math.PI), g1 = o.g == null ? null : P(R, q0 + o.g), g2 = o.g == null ? null : P(R, q0 + o.g + Math.PI), ag = o.ag ?? 1, bas = -.16 * z;
+    /* the frame: a beam on two posts */
+    if (o.cadre !== 0) { for (const s of [-1, 1]) D.ligne([[x + s * 1.38 * z, y - .78 * z], [x + s * 1.38 * z, y + H + .10 * z]], '#8a6242', .10 * z, al); D.ligne([[x - 1.48 * z, y + H + .10 * z], [x + 1.48 * z, y + H + .10 * z]], '#75512f', .13 * z, al); D.plaque(x, y + H + .02 * z, .16 * z, .10 * z, '#59607a', al, .02); }
+    const gros = (g, a) => { if (!g || ag < .01) return; D.ligne([[g[0], y + H + .04 * z], [g[0], g[1] + rg]], '#8a93a8', .018 * z, al * ag); D.ball('#7d879c', ...g, rg, al * ag); }, petit = c => { D.ball('#aab3c6', ...c, rp * 1.25, al); };
+    const F = [[g1, q0 + (o.g || 0)], [g2, q0 + (o.g || 0) + Math.PI]]; for (const [g, a] of F) if (Math.sin(a) > 0) gros(g, a);
+    if (o.tour) D.ligne(Array.from({ length: 61 }, (_, i) => P(R, i / 60 * 2 * Math.PI)), '#8a93a8', .04, al * o.tour, { tirets: 1 }); if (o.avant != null) D.ligne([P(R, o.avant), P(R, o.avant + Math.PI)], '#8a93a8', .05, al * (o.aa ?? 1), { tirets: 1 });
+    const arr = Math.sin(q) > 0 ? p1 : p2, dev = arr === p1 ? p2 : p1; petit(arr); D.ligne([p2, p1], '#b98a55', .050 * z, al, { rond: 1 }); D.ligne([[p2[0], p2[1] + .012 * z], [p1[0], p1[1] + .012 * z]], '#d9b07a', .018 * z, al, { rond: 1 });
+    /* the wire; it shows its twist by small turns when o.tord > 0 */
+    D.ligne([T, [x, y]], '#3b4256', .022 * z, al); if (o.tord > .01) for (let i = 1; i < 9; i++) { const h = y + H * i / 9; D.ligne([[x - .05 * z, h - .03 * z * o.tord], [x + .05 * z, h + .03 * z * o.tord]], '#c9187a', .022 * z, al * o.tord); } D.ball('#59607a', x, y, .045 * z, al);
+    petit(dev); for (const [g, a] of F) if (Math.sin(a) <= 0) gros(g, a); return { fil: T, p1, p2, g1, g2, rp: rp * 1.25, rg };
+  },
+  /* the same balance from above, R = half the rod in units: q = angle of the rod, q0 = angle before the large balls came, g = angle of the large balls from q0, F = length of the arrows on the small balls. Gives back { p1, p2, g1, g2 } */
+  cavendishHaut(x, y, R, o = {}) {
+    const al = o.al ?? 1, q = o.q || 0, q0 = o.q0 || 0, P = (r, a) => this.pt(x, y, r, a), p1 = P(R, q), p2 = P(R, q + Math.PI), G = o.g == null ? [] : [P(R, q0 + o.g), P(R, q0 + o.g + Math.PI)], ag = o.ag ?? 1, rg = o.rg ?? .24 * R, rp = o.rp ?? .075 * R;
+    if (Math.abs(q - q0) > .01) { D.ligne([P(R, q0), P(R, q0 + Math.PI)], '#8a93a8', .05, al, { tirets: 1 }); this.arc(x, y, R * .42, q0, q, '#c9187a', .08, al); } for (const c of G) D.ball('#7d879c', ...c, rg, al * ag);
+    D.ligne([p2, p1], '#b98a55', .05 * R, al, { rond: 1 }); D.ball('#59607a', x, y, .045 * R, al); for (const p of [p1, p2]) D.ball('#aab3c6', ...p, rp, al);
+    if (o.F > .05) [[p1, G[0]], [p2, G[1]]].forEach(([p, c]) => { const a = Math.atan2(c[1] - p[1], c[0] - p[0]); this.fl(p, a, o.F, Dc.C.Fg, al, .2); }); return { p1, p2, g1: G[0], g2: G[1] };
+  },
+  /* a magnifying glass, r = its radius in units; f draws what is seen in it, around (0, 0). o.rot = direction of the handle (radians) */
+  loupe(x, y, r, f, o = {}) {
+    const al = o.al ?? 1, a = o.rot ?? -.9, A = this.pt(x, y, r * 1.06, a), B = this.pt(x, y, r * 1.32, a), E = this.pt(x, y, r * 2.05, a); D.ligne([A, B], '#8a93a8', r * .13, al); D.ligne([B, E], '#5b3a24', r * .24, al, { rond: 1 }); D.ball_([x, y], r * 1.12, '#59607a', al); D.ball_([x, y], r * 1.04, '#c9d0dc', al); D.groupe(al, () => D.coupe(() => { D.g.beginPath(); D.g.arc(D.X(x), D.Y(y), r * D.u, 0, 7); }, () => { D.monde(x, y, 1, f); })); D.ligne(Array.from({ length: 12 }, (_, i) => this.pt(x, y, r * .86, 1.9 + i * .07)), '#ffffff', r * .05, al * .8, { rond: 1 });
+  },
+  /* a grain of sand, r = its radius in units */
+  grain(x, y, r, o = {}) { Dc.plume(x, y, r, o, (g, p) => { p('M-1 -.1 L-.78 .62 L-.1 1 L.62 .82 L1 .12 L.80 -.58 L.18 -.95 L-.60 -.80 Z', ['#f0d28c', '#c08f45', 1, -1]); p('M-.78 .62 L-.1 1 L.10 .30 L-.42 .10 Z', '#fbe9bd'); p('M.10 .30 L.62 .82 L1 .12 L.44 -.10 Z', '#e4be72'); p('M-.42 .10 L.10 .30 L.44 -.10 L.18 -.95 L-.60 -.80 Z', '#d3a656'); }); },
+  /* a kitchen scale, z = its width in units, (x, y) = the middle of the plate, on which something can stand. s = what the screen says */
+  pesee(x, y, z, s, o = {}) {
+    const al = o.al ?? 1; Dc.plume(x, y, z, o, (g, p) => { p('M-.42 -.05 L-.34 -.12 H.34 L.42 -.05 Z', '#8a93a8'); p('M-.5 0 C-.5 -.05 -.45 -.07 -.4 -.07 H.4 C.45 -.07 .5 -.05 .5 0 Z', ['#f1f4f9', '#b9c1d0', 0, -.07]); p('M-.36 -.12 H.36 L.46 -.47 C.47 -.51 .45 -.53 .42 -.53 H-.42 C-.45 -.53 -.47 -.51 -.46 -.47 Z', ['#e4483a', '#a92a20', -.12, -.53]); });
+    Dc.ecran(s, x, y - .33 * z, al, o.size || .5);
+  },
   /* ================= small helpers for circles, angles in radians =================
      the place at the distance r from (x, y) in the direction q */
   pt: (x, y, r, q) => [x + r * Math.cos(q), y + r * Math.sin(q)],
