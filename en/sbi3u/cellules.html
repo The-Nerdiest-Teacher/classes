@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>With or without a nucleus | SBI3U</title>
+<meta name="description" content="All cells look somewhat alike. But some are a single room, and others are a house full of rooms. And a virus is neither.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/bi3/cellules/lecon.js" defer></script>
+<script src="../../assets/bi3/outils/commun.js" defer></script>
+<script src="../../assets/bi3/outils/vivant.js" defer></script>
+<script src="../../assets/bi3/outils/nature.js" defer></script>
+<script src="../../assets/bi3/cellules/film.js" defer></script>
+<script src="../../assets/bi3/cellules/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sbi3u" data-lesson="cellules" data-media="../bi3/cellules/" data-world="bi3B">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Diversity</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mitosis, evolution, bacteria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sbi3u/cellules.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Biodiversité</l-fr><l-en>Diversity of living things</l-en></a></p>
+<h1><l-fr>Avec ou sans noyau</l-fr><l-en>With or without a nucleus</l-en></h1>
+<p class="intro"><l-fr>Toutes les cellules se ressemblent un peu. Mais certaines sont une seule pièce, et d’autres, une maison pleine de pièces. Et un virus n’est ni l’un ni l’autre.</l-fr><l-en>All cells look somewhat alike. But some are a single room, and others are a house full of rooms. And a virus is neither.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Avec ou sans noyau" data-en="Animated lesson: With or without a nucleus">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Avec ou sans noyau</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Avec ou sans noyau"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#tableau"><l-fr>Procaryote, eucaryote, virus : le tableau</l-fr><l-en>Prokaryote, eukaryote, virus: the table</l-en></a></li><li><a href="#organites"><l-fr>Les organites et leur travail</l-fr><l-en>The organelles and their jobs</l-en></a></li><li><a href="#erreurs"><l-fr>Trois erreurs fréquentes</l-fr><l-en>Three common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>reconnaître une cellule procaryote et une cellule eucaryote</l-fr><l-en>recognize a prokaryotic cell and a eukaryotic cell</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>dire à quoi servent le noyau, les ribosomes, le réticulum, le Golgi, les lysosomes et les mitochondries</l-fr><l-en>say what the nucleus, ribosomes, endoplasmic reticulum, Golgi, lysosomes and mitochondria are for</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>expliquer pourquoi une grande cellule a besoin d’organites</l-fr><l-en>explain why a large cell needs organelles</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>donner les indices de l’endosymbiose</l-fr><l-en>give the clues that point to endosymbiosis</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>comparer le matériel génétique, l’énergie et les organites d’une cellule et d’un virus</l-fr><l-en>compare the genetic material, energy and organelles of a cell and a virus</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="0" style="--c:#ffd35c">0</button></td><td><l-fr>Dans ta joue</l-fr><l-en>Inside your cheek</l-en></td><td><l-fr>Ta joue porte deux sortes de cellules : les tiennes et des bactéries.</l-fr><l-en>Your cheek carries two kinds of cells: your own and bacteria.</l-en></td><td><l-fr>Une cellule de ta joue a un noyau bien visible.</l-fr><l-en>A cell from your cheek has a clearly visible nucleus.</l-en></td></tr><tr><td><button type="button" data-voir="1" style="--c:#ffd35c">1</button></td><td><l-fr>Une patinoire, un but, une rondelle</l-fr><l-en>A rink, a net, a puck</l-en></td><td><l-fr>Cellule de ta joue : environ 80 µm. Bactérie : environ 2 µm. Virus de la grippe : environ 0,1 µm.</l-fr><l-en>Cell from your cheek: about 80 µm. Bacterium: about 2 µm. Flu virus: about 0.1 µm.</l-en></td><td><l-fr>1 µm, un micromètre, est un millième de millimètre.</l-fr><l-en>1 µm, one micrometre, is a thousandth of a millimetre.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#a9dcd6">2</button></td><td><l-fr>Une seule pièce</l-fr><l-en>A single room</l-en></td><td><l-fr>Procaryote : une seule pièce, un anneau d’ADN, des ribosomes, une membrane.</l-fr><l-en>Prokaryotic: a single room, a ring of DNA, ribosomes, a membrane.</l-en></td><td><l-fr>Une bactérie fait son énergie sur sa membrane.</l-fr><l-en>A bacterium makes its energy on its membrane.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#a9dcd6">3</button></td><td><l-fr>Une maison pleine de pièces</l-fr><l-en>A house full of rooms</l-en></td><td><l-fr>Eucaryote : l’ADN dans un noyau, et des organites entourés d’une membrane.</l-fr><l-en>Eukaryotic: DNA in a nucleus, and organelles wrapped in a membrane.</l-en></td><td><l-fr>Trajet d’une protéine : réticulum, Golgi, puis son adresse.</l-fr><l-en>Path of a protein: endoplasmic reticulum, Golgi, then its address.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffd08a">4</button></td><td><l-fr>Pourquoi des pièces?</l-fr><l-en>Why have rooms?</l-en></td><td><l-fr>Quand une cellule grossit, son volume augmente plus vite que sa surface.</l-fr><l-en>When a cell grows, its volume increases faster than its surface.</l-en></td><td><l-fr>Les mitochondries ajoutent de la surface à l’intérieur.</l-fr><l-en>Mitochondria add surface on the inside.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffd08a">5</button></td><td><l-fr>Une cellule dans une cellule</l-fr><l-en>A cell inside a cell</l-en></td><td><l-fr>Endosymbiose : une cellule vit à l’intérieur d’une autre, et les deux y gagnent.</l-fr><l-en>Endosymbiosis: one cell lives inside another, and both benefit.</l-en></td><td><l-fr>Les mitochondries et les chloroplastes sont d’anciennes bactéries.</l-fr><l-en>Mitochondria and chloroplasts are former bacteria.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#f7b3bd">6</button></td><td><l-fr>Et le virus?</l-fr><l-en>What about the virus?</l-en></td><td><l-fr>Un virus a des gènes, mais ni ribosomes, ni organites, ni énergie à lui.</l-fr><l-en>A virus has genes, but no ribosomes, no organelles and no energy of its own.</l-en></td><td><l-fr>Il se fait copier par une cellule.</l-fr><l-en>It gets copied by a cell.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="tableau">
+  <h2><l-fr>Procaryote, eucaryote, virus : le tableau</l-fr><l-en>Prokaryote, eukaryote, virus: the table</l-en></h2>
+  <div class="fr"><div class="defile"><table class="compare"><thead><tr><td></td><th scope="col">Cellule procaryote</th><th scope="col">Cellule eucaryote</th><th scope="col">Virus</th></tr></thead><tbody>
+<tr><th scope="row">Taille</th><td>0,5 à 5 µm</td><td>10 à 100 µm</td><td>0,02 à 0,3 µm</td></tr>
+<tr><th scope="row">Matériel génétique</th><td>un anneau d’ADN, parfois de petits anneaux en plus, les plasmides</td><td>plusieurs fils d’ADN : les chromosomes</td><td>de l’ADN ou de l’ARN</td></tr>
+<tr><th scope="row">Noyau</th><td>non</td><td>oui</td><td>non</td></tr>
+<tr><th scope="row">Ribosomes</th><td>oui</td><td>oui, un peu plus gros</td><td>non</td></tr>
+<tr><th scope="row">Organites entourés d’une membrane</th><td>non</td><td>oui</td><td>non</td></tr>
+<tr><th scope="row">Énergie</th><td>sur la membrane de la cellule</td><td>dans les mitochondries</td><td>aucune</td></tr>
+<tr><th scope="row">Multiplication</th><td>la cellule se divise en deux</td><td>la cellule se divise en deux, après avoir réparti ses chromosomes</td><td>une cellule fabrique les copies</td></tr>
+<tr><th scope="row">Exemples</th><td>bactéries, archées</td><td>protistes, mycètes, végétaux, animaux</td><td>grippe, rhume, phages</td></tr></tbody></table></div></div>
+  <div class="en"><div class="defile"><table class="compare"><thead><tr><td></td><th scope="col">Prokaryotic cell</th><th scope="col">Eukaryotic cell</th><th scope="col">Virus</th></tr></thead><tbody>
+<tr><th scope="row">Size</th><td>0.5 to 5 µm</td><td>10 to 100 µm</td><td>0.02 to 0.3 µm</td></tr>
+<tr><th scope="row">Genetic material</th><td>one ring of DNA, sometimes with small extra rings, the plasmids</td><td>several threads of DNA: the chromosomes</td><td>DNA or RNA</td></tr>
+<tr><th scope="row">Nucleus</th><td>no</td><td>yes</td><td>no</td></tr>
+<tr><th scope="row">Ribosomes</th><td>yes</td><td>yes, slightly larger</td><td>no</td></tr>
+<tr><th scope="row">Organelles wrapped in a membrane</th><td>no</td><td>yes</td><td>no</td></tr>
+<tr><th scope="row">Energy</th><td>on the membrane of the cell</td><td>in the mitochondria</td><td>none</td></tr>
+<tr><th scope="row">Multiplying</th><td>the cell divides in two</td><td>the cell divides in two, after sharing out its chromosomes</td><td>a cell makes the copies</td></tr>
+<tr><th scope="row">Examples</th><td>bacteria, archaea</td><td>protists, fungi, plants, animals</td><td>flu, cold, phages</td></tr></tbody></table></div></div>
+</section>
+<section class="notes" id="organites">
+  <h2><l-fr>Les organites et leur travail</l-fr><l-en>The organelles and their jobs</l-en></h2>
+  <div class="fr"><div class="defile"><table class="compare"><thead><tr><th scope="col">Organite</th><th scope="col">Son travail</th><th scope="col">Où en trouver beaucoup</th></tr></thead><tbody>
+<tr><th scope="row">Noyau</th><td>garde l’ADN et en fait des copies de travail</td><td>un seul, d’habitude</td></tr>
+<tr><th scope="row">Réticulum endoplasmique</th><td>reçoit et plie les protéines fabriquées par les ribosomes posés sur lui</td><td>dans une cellule qui exporte des protéines, comme celles du pancréas</td></tr>
+<tr><th scope="row">Appareil de Golgi</th><td>trie les protéines, les emballe et les envoie</td><td>dans les mêmes cellules</td></tr>
+<tr><th scope="row">Lysosome</th><td>digère les déchets et les vieux organites</td><td>dans un globule blanc qui avale des bactéries</td></tr>
+<tr><th scope="row">Mitochondrie</th><td>tire l’énergie de la nourriture, avec l’oxygène</td><td>dans un muscle, le foie</td></tr>
+<tr><th scope="row">Chloroplaste</th><td>fabrique du sucre avec la lumière</td><td>dans une feuille, jamais chez un animal</td></tr>
+<tr><th scope="row">Grande vacuole</th><td>garde de l’eau et tient la cellule bien gonflée</td><td>dans une cellule végétale</td></tr></tbody></table></div><p>Une cellule végétale a aussi des mitochondries. Ses chloroplastes fabriquent du sucre, et ses mitochondries s’en servent, le jour comme la nuit.</p></div>
+  <div class="en"><div class="defile"><table class="compare"><thead><tr><th scope="col">Organelle</th><th scope="col">Its job</th><th scope="col">Where there are many</th></tr></thead><tbody>
+<tr><th scope="row">Nucleus</th><td>holds the DNA and makes working copies of it</td><td>usually only one</td></tr>
+<tr><th scope="row">Endoplasmic reticulum</th><td>receives and folds the proteins made by the ribosomes that sit on it</td><td>in a cell that exports proteins, such as those of the pancreas</td></tr>
+<tr><th scope="row">Golgi apparatus</th><td>sorts proteins, wraps them and sends them</td><td>in the same cells</td></tr>
+<tr><th scope="row">Lysosome</th><td>digests waste and old organelles</td><td>in a white blood cell that swallows bacteria</td></tr>
+<tr><th scope="row">Mitochondrion</th><td>draws energy from food, with oxygen</td><td>in muscle, in the liver</td></tr>
+<tr><th scope="row">Chloroplast</th><td>makes sugar with light</td><td>in a leaf, never in an animal</td></tr>
+<tr><th scope="row">Large vacuole</th><td>stores water and keeps the cell firm</td><td>in a plant cell</td></tr></tbody></table></div><p>A plant cell has mitochondria too. Its chloroplasts make sugar, and its mitochondria use it, day and night.</p></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Trois erreurs fréquentes</l-fr><l-en>Three common mistakes</l-en></h2>
+  <div class="fr"><div class="defile"><table class="compare"><thead><tr><th scope="col">On entend</th><th scope="col">En fait</th></tr></thead><tbody>
+<tr><th scope="row">« Une bactérie n’a pas d’ADN, puisqu’elle n’a pas de noyau. »</th><td>Elle a de l’ADN, en anneau, au milieu de la cellule. C’est l’enveloppe du noyau qui lui manque.</td></tr>
+<tr><th scope="row">« Les ribosomes sont des organites comme les autres. »</th><td>Un ribosome n’a pas de membrane autour de lui. C’est pourquoi on en trouve aussi chez les procaryotes.</td></tr>
+<tr><th scope="row">« Toutes tes cellules ont un noyau. »</th><td>Presque toutes. Tes globules rouges ont perdu le leur en mûrissant, ce qui laisse plus de place pour transporter l’oxygène. Ils viennent quand même d’une cellule eucaryote.</td></tr></tbody></table></div></div>
+  <div class="en"><div class="defile"><table class="compare"><thead><tr><th scope="col">What people say</th><th scope="col">In fact</th></tr></thead><tbody>
+<tr><th scope="row">“A bacterium has no DNA, since it has no nucleus.”</th><td>It has DNA, in a ring, in the middle of the cell. What it lacks is the envelope of the nucleus.</td></tr>
+<tr><th scope="row">“Ribosomes are organelles like the others.”</th><td>A ribosome has no membrane around it. That is why prokaryotes have them too.</td></tr>
+<tr><th scope="row">“All of your cells have a nucleus.”</th><td>Almost all. Your red blood cells lost theirs as they matured, which leaves more room to carry oxygen. They still come from a eukaryotic cell.</td></tr></tbody></table></div></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Du grain de sel au ribosome</l-fr><l-en>1. From a grain of salt to a ribosome</l-en></a></li><li><a href="#ex2"><l-fr>2. Les pièces de la cellule</l-fr><l-en>2. The rooms of the cell</l-en></a></li><li><a href="#ex3"><l-fr>3. Nourris une grosse cellule</l-fr><l-en>3. Feed a large cell</l-en></a></li><li><a href="#ex4"><l-fr>4. Qui a quoi?</l-fr><l-en>4. Who has what?</l-en></a></li><li><a href="#ex5"><l-fr>5. À chaque pièce son travail</l-fr><l-en>5. Every room has its job</l-en></a></li><li><a href="#ex6"><l-fr>6. Des cellules en chiffres</l-fr><l-en>6. Cells in numbers</l-en></a></li><li><a href="#ex7"><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></a></li><li><a href="#ex8"><l-fr>8. Explique</l-fr><l-en>8. Explain</l-en></a></li><li><a href="#ex9"><l-fr>9. Les mots de la leçon</l-fr><l-en>9. The words of the lesson</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Du grain de sel au ribosome</l-fr><l-en>1. From a grain of salt to a ribosome</l-en></h2>
+  <p><l-fr>Avance lentement. Quand disparaît ce que tu peux voir à l’œil nu? Quand le microscope de l’école ne suffit-il plus?</l-fr><l-en>Move slowly. When does everything you can see with the naked eye disappear? When is a school microscope no longer enough?</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Les pièces de la cellule</l-fr><l-en>2. The rooms of the cell</l-en></h2>
+  <div class="nommer" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Nourris une grosse cellule</l-fr><l-en>3. Feed a large cell</l-en></h2>
+  <p><l-fr>Fais grossir la cellule jusqu’à 20 micromètres. Puis ajoute des mitochondries. Combien en faut-il pour qu’elle ait autant d’énergie qu’une bactérie?</l-fr><l-en>Grow the cell to 20 micrometres. Then add mitochondria. How many does it need to have as much energy as a bacterium?</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Qui a quoi?</l-fr><l-en>4. Who has what?</l-en></h2>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. À chaque pièce son travail</l-fr><l-en>5. Every room has its job</l-en></h2>
+  <div class="associer" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Des cellules en chiffres</l-fr><l-en>6. Cells in numbers</l-en></h2>
+  <div class="calcul" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Explique</l-fr><l-en>8. Explain</l-en></h2>
+  <div class="ecrit" data-exercice="7"></div>
+</section>
+<section class="notes" id="ex9">
+  <h2><l-fr>9. Les mots de la leçon</l-fr><l-en>9. The words of the lesson</l-en></h2>
+  <div class="cartes" data-exercice="8"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#geante"><l-fr>Une bactérie longue comme un cil</l-fr><l-en>A bacterium as long as an eyelash</l-en></a></li><li><a href="#salamandre"><l-fr>La salamandre qui héberge des algues</l-fr><l-en>The salamander that houses algae</l-en></a></li><li><a href="#sans"><l-fr>L’eucaryote qui a perdu ses mitochondries</l-fr><l-en>The eukaryote that lost its mitochondria</l-en></a></li></ul>
+
+<section class="notes" id="geante">
+  <h2><l-fr>Une bactérie longue comme un cil</l-fr><l-en>A bacterium as long as an eyelash</l-en></h2>
+  <div class="fr"><p>En 2009, dans une mangrove de la Guadeloupe, le biologiste Olivier Gros remarque de petits fils blancs sur des feuilles mortes. Il croit voir un champignon. C’est une bactérie, <i>Thiomargarita magnifica</i>, et chaque fil est une seule cellule. Elle mesure souvent près d’un centimètre : on la voit à l’œil nu.</p><p>Comment résout-elle le problème de la surface? Une énorme poche d’eau remplit son centre, et sa partie vivante n’est qu’une mince couche au bord. Elle garde aussi des centaines de milliers de copies de son ADN, un peu partout, dans de petits sacs entourés d’une membrane.</p><p>Elle n’a pas de noyau, mais elle range son ADN dans des sacs. Nos catégories sont utiles. La nature, elle, a toujours une exception prête.</p></div>
+  <div class="en"><p>In 2009, in a mangrove swamp in Guadeloupe, biologist Olivier Gros noticed thin white threads on dead leaves. He thought he was looking at a fungus. It was a bacterium, <i>Thiomargarita magnifica</i>, and each thread is a single cell. It is often close to a centimetre long: you can see it with the naked eye.</p><p>How does it solve the surface problem? A huge pocket of water fills its centre, and its living part is only a thin layer at the edge. It also keeps hundreds of thousands of copies of its DNA, spread all along, in small sacs wrapped in a membrane.</p><p>It has no nucleus, yet it stores its DNA in sacs. Our categories are useful. Nature always has an exception ready.</p></div>
+</section>
+<section class="notes" id="salamandre">
+  <h2><l-fr>La salamandre qui héberge des algues</l-fr><l-en>The salamander that houses algae</l-en></h2>
+  <div class="fr"><p>Au printemps, la salamandre maculée pond ses œufs dans les mares des forêts de l’Ontario et des Maritimes. Souvent, ces œufs sont verts. Une algue y pousse, et on le sait depuis plus d’un siècle.</p><p>En 2011, Ryan Kerney et son équipe, à l’Université Dalhousie de Halifax, ont regardé de plus près. Des algues vivent non seulement dans la gelée de l’œuf, mais dans les cellules mêmes de l’embryon. C’était la première fois qu’on voyait cela chez un vertébré, le groupe des animaux qui ont des vertèbres, dont toi.</p><p>L’algue reçoit un abri et les déchets de l’embryon, qui lui servent d’engrais. L’embryon reçoit de l’oxygène et grandit mieux. L’endosymbiose n’est pas seulement une vieille histoire.</p></div>
+  <div class="en"><p>In spring, the spotted salamander lays its eggs in the forest pools of Ontario and the Maritimes. These eggs are often green. An alga grows there, and people have known this for more than a century.</p><p>In 2011, Ryan Kerney and his team at Dalhousie University in Halifax took a closer look. Algae live not only in the jelly of the egg, but inside the very cells of the embryo. It was the first time this had been seen in a vertebrate, the group of animals with a backbone, which includes you.</p><p>The alga gets shelter and the waste of the embryo, which works as fertilizer. The embryo gets oxygen and grows better. Endosymbiosis is not only an old story.</p></div>
+</section>
+<section class="notes" id="sans">
+  <h2><l-fr>L’eucaryote qui a perdu ses mitochondries</l-fr><l-en>The eukaryote that lost its mitochondria</l-en></h2>
+  <div class="fr"><p>On a longtemps pensé qu’aucun eucaryote ne pouvait vivre sans mitochondries. En 2016, une équipe qui comptait un chercheur de l’Université Dalhousie a trouvé une exception dans l’intestin d’un chinchilla : <i>Monocercomonoides</i>, un être d’une seule cellule, avec un noyau et un Golgi, mais pas la moindre mitochondrie.</p><p>Il n’y a presque pas d’oxygène dans un intestin, et une mitochondrie y sert à peu de chose. Il restait pourtant un travail que seule la mitochondrie savait faire : assembler de petits groupes de fer et de soufre, dont toute cellule a besoin. Les gènes de cet organisme montrent qu’il a emprunté une autre façon de le faire à des bactéries. Ses mitochondries sont alors devenues inutiles, et il les a perdues.</p></div>
+  <div class="en"><p>For a long time, people thought that no eukaryote could live without mitochondria. In 2016, a team that included a researcher from Dalhousie University found an exception in the gut of a chinchilla: <i>Monocercomonoides</i>, a one-celled being with a nucleus and a Golgi, but not a single mitochondrion.</p><p>There is almost no oxygen in a gut, so a mitochondrion is of little use there. Still, one job was left that only the mitochondrion could do: putting together small clusters of iron and sulphur that every cell needs. The genes of this organism show that it borrowed another way of doing it from bacteria. Its mitochondria then became useless, and it lost them.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www2.mrc-lmb.cam.ac.uk/groups/M4S/humancheek.php"><l-fr>Laboratoire de biologie moléculaire de Cambridge : des cellules de joue et leurs bactéries au microscope</l-fr><l-en>MRC Laboratory of Molecular Biology, Cambridge: cheek cells and their bacteria under the microscope</l-en></a></li><li><a href="https://ora.it.com/cell-size/what-is-the-size-of-a-human-cheek-cell"><l-fr>La taille d’une cellule de joue</l-fr><l-en>The size of a cheek cell</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Ice_hockey_rink"><l-fr>Wikipédia : les dimensions d’une patinoire et d’un but</l-fr><l-en>Wikipedia: the dimensions of a rink and a net</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Influenza_A_virus"><l-fr>Wikipédia : le virus de la grippe, 80 à 120 nanomètres</l-fr><l-en>Wikipedia: the influenza virus, 80 to 120 nanometres</l-en></a></li><li><a href="https://openstax.org/books/biology-ap-courses-2e/pages/4-1-studying-cells"><l-fr>OpenStax : ce que montrent les microscopes</l-fr><l-en>OpenStax: what microscopes can show</l-en></a></li><li><a href="https://openstax.org/books/concepts-biology/pages/3-2-comparing-prokaryotic-and-eukaryotic-cells"><l-fr>OpenStax : comparer les cellules procaryotes et eucaryotes</l-fr><l-en>OpenStax: comparing prokaryotic and eukaryotic cells</l-en></a></li><li><a href="https://ecmdb.ca/e_coli_stats"><l-fr>Université de l’Alberta : E. coli en chiffres, dont 20 000 ribosomes</l-fr><l-en>University of Alberta: E. coli in numbers, including 20,000 ribosomes</l-en></a></li><li><a href="https://www.genome.gov/25520386/online-education-kit-1997-e-coli-genome-sequenced/"><l-fr>Institut national de recherche sur le génome humain : le génome d’E. coli</l-fr><l-en>National Human Genome Research Institute: the genome of E. coli</l-en></a></li><li><a href="https://www.thetech.org/ask-a-geneticist/articles/2017/two-genomes-cell/"><l-fr>The Tech Interactive : 6 milliards de lettres et 46 chromosomes par cellule</l-fr><l-en>The Tech Interactive: 6 billion letters and 46 chromosomes in each cell</l-en></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2107575"><l-fr>Weibel et ses collègues, 1969 : les mitochondries du foie de rat, comptées et mesurées</l-fr><l-en>Weibel and colleagues, 1969: the mitochondria of rat liver, counted and measured</l-en></a></li><li><a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=105783"><l-fr>BioNumbers : 1 665 mitochondries par cellule de foie</l-fr><l-en>BioNumbers: 1,665 mitochondria per liver cell</l-en></a></li><li><a href="https://undsci.berkeley.edu/cells-within-cells-an-extraordinary-claim-with-extraordinary-evidence/the-community-reacts/"><l-fr>Université de Californie à Berkeley : comment l’article de Lynn Margulis a été reçu</l-fr><l-en>University of California, Berkeley: how Lynn Margulis’s paper was received</l-en></a></li><li><a href="https://openstax.org/books/concepts-biology/pages/13-2-eukaryotic-origins"><l-fr>OpenStax : l’origine des eucaryotes et les indices de l’endosymbiose</l-fr><l-en>OpenStax: the origin of eukaryotes and the clues for endosymbiosis</l-en></a></li><li><a href="https://medlineplus.gov/genetics/chromosome/mitochondrial-dna"><l-fr>MedlinePlus : l’ADN des mitochondries</l-fr><l-en>MedlinePlus: mitochondrial DNA</l-en></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6474222"><l-fr>La paramécie verte et ses algues</l-fr><l-en>The green paramecium and its algae</l-en></a></li><li><a href="https://newscenter.lbl.gov/2022/06/23/giant-bacteria/"><l-fr>Laboratoire national Lawrence Berkeley : la bactérie géante</l-fr><l-en>Lawrence Berkeley National Laboratory: the giant bacterium</l-en></a></li><li><a href="https://www.dal.ca/news/2011/04/05/algae_invasion.html"><l-fr>Université Dalhousie : des algues dans les cellules d’une salamandre</l-fr><l-en>Dalhousie University: algae in the cells of a salamander</l-en></a></li><li><a href="https://www.cbc.ca/news/science/mitochondria-eukaryote-1.3579238"><l-fr>CBC : un eucaryote sans mitochondries</l-fr><l-en>CBC: a eukaryote without mitochondria</l-en></a></li><li><a href="https://www.inaturalist.org/photos/288316663"><l-fr>Photo de Zihao Wang (Paramecium, CC BY 4.0), détourée, iNaturalist</l-fr><l-en>Photo by Zihao Wang (Paramecium, CC BY 4.0), cut out, iNaturalist</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI3U : B1.2, B2.4</l-fr><l-en>SBI3U curriculum (codes of the French document): B1.2, B2.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="arbre.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>L’arbre du vivant</l-fr><l-en>The tree of life</l-en></a>
+<a rel="next" href="virus.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Les virus</l-fr><l-en>Viruses</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biology, Grade 11</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sbi3u/cellules.html" data-title="Avec ou sans noyau | SBI3U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Biodiversité</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mitose, évolution, bactérie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sbi3u/cellules.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biologie, 11<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
