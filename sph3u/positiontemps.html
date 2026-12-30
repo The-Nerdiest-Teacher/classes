@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le graphique position-temps | SPH3U</title>
+<meta name="description" content="Quelqu’un marche devant un capteur, et une ligne se dessine. On apprend à lire cette ligne, à trouver une vitesse dans sa pente et à éviter le piège le plus courant : y voir un dessin du chemin.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Le graphique position-temps | SPH3U">
+<meta property="og:description" content="Quelqu’un marche devant un capteur, et une ligne se dessine. On apprend à lire cette ligne, à trouver une vitesse dans sa pente et à éviter le piège le plus courant : y voir un dessin du chemin.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ph3B.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ph3/positiontemps/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/ph3/outils/b1.js" defer></script>
+<script src="../assets/ph3/outils/b2.js" defer></script>
+<script src="../assets/ph3/positiontemps/film.js" defer></script>
+<script src="../assets/ph3/positiontemps/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph3u" data-lesson="positiontemps" data-media="../ph3/positiontemps/" data-world="ph3B">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Cinématique</a>
+<a href="index.html#C">Forces</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="vitesse, son, friction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph3u/positiontemps.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Cinématique</l-fr><l-en>Kinematics</l-en></a></p>
+<h1><l-fr>Le graphique position-temps</l-fr><l-en>The position–time graph</l-en></h1>
+<p class="intro"><l-fr>Quelqu’un marche devant un capteur, et une ligne se dessine. On apprend à lire cette ligne, à trouver une vitesse dans sa pente et à éviter le piège le plus courant : y voir un dessin du chemin.</l-fr><l-en>Someone walks in front of a sensor, and a line draws itself. Learn to read this line, to find a velocity in its slope and to avoid the most common trap: seeing it as a picture of the path.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Le graphique position-temps" data-en="Animated lesson: The position–time graph">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Le graphique position-temps</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Le graphique position-temps"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#lire"><l-fr>Ce que dit la ligne</l-fr><l-en>What the line says</l-en></a></li><li><a href="#pente"><l-fr>Calculer une pente</l-fr><l-en>Calculating a slope</l-en></a></li><li><a href="#erreurs"><l-fr>Erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer comment un capteur de mouvement trace un graphique position-temps</l-fr><l-en>explain how a motion sensor draws a position–time graph</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>lire sur le graphique quand une personne s’éloigne, s’arrête ou revient</l-fr><l-en>read on the graph when a person moves away, stops or comes back</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>ne pas confondre le graphique avec un dessin du chemin</l-fr><l-en>not mistake the graph for a picture of the path</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>calculer un vecteur vitesse, avec son signe, à partir de la pente d’une droite</l-fr><l-en>calculate a velocity, with its sign, from the slope of a straight line</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>trouver un vecteur vitesse moyen avec une sécante et un vecteur vitesse instantané avec une tangente</l-fr><l-en>find an average velocity with a secant and an instantaneous velocity with a tangent</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li><li><span><l-fr>dire ce que signifie le croisement de deux lignes</l-fr><l-en>say what the crossing of two lines means</l-en></span><button type="button" data-voir="8"><l-fr>Étape 8</l-fr><l-en>Step 8</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#c9efd9">1</button></td><td><l-fr>Un point à chaque instant</l-fr><l-en>A dot at every moment</l-en></td><td><l-fr>Axe horizontal : le temps t, en secondes. Axe vertical : la position <span class="vec">d</span>, en mètres.</l-fr><l-en>Horizontal axis: the time t, in seconds. Vertical axis: the position <span class="vec">d</span>, in metres.</l-en></td><td><l-fr>Ici, le capteur est l’origine (0 m) et le sens positif s’éloigne de lui.</l-fr><l-en>Here, the sensor is the origin (0 m) and the positive direction points away from it.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#c9efd9">2</button></td><td><l-fr>Monter, rester, descendre</l-fr><l-en>Up, flat, down</l-en></td><td><l-fr>La ligne monte : on s’éloigne de l’origine. Elle est horizontale : on est immobile. Elle descend : on revient vers l’origine.</l-fr><l-en>The line goes up: moving away from the origin. It is flat: standing still. It goes down: coming back toward the origin.</l-en></td><td><l-fr>Pour lire une position, on monte de l’instant choisi jusqu’à la ligne, puis on va à gauche jusqu’à l’axe.</l-fr><l-en>To read a position, go up from the chosen time to the line, then left to the axis.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#c9efd9">3</button></td><td><l-fr>Une colline sur le graphique</l-fr><l-en>A hill on the graph</l-en></td><td><l-fr>Au sommet de la ligne, Mei est au point le plus éloigné du capteur : 4,2 m, à 3 s.</l-fr><l-en>At the top of the line, Mei is at the farthest point from the sensor: 4.2 m, at 3 s.</l-en></td><td><l-fr>Le graphique ne montre ni les virages ni les montées du terrain. Il montre seulement où l’on est, d’un instant à l’autre.</l-fr><l-en>The graph shows neither the bends nor the climbs of the ground. It only shows where you are, from one moment to the next.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>La pente de la ligne</l-fr><l-en>The slope of the line</l-en></td><td><l-fr>pente = Δ<span class="vec">d</span> ÷ Δt = (4,0 m − 1,0 m) ÷ (2,0 s − 0 s) = 1,5 m/s</l-fr><l-en>slope = Δ<span class="vec">d</span> ÷ Δt = (4.0 m − 1.0 m) ÷ (2.0 s − 0 s) = 1.5 m/s</l-en></td><td><l-fr>Une pente a des unités : des mètres divisés par des secondes donnent des m/s.</l-fr><l-en>A slope has units: metres divided by seconds give m/s.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#cfe0ff">5</button></td><td><l-fr>Une pente négative</l-fr><l-en>A negative slope</l-en></td><td><l-fr><span class="vec">v</span> = Δ<span class="vec">d</span> ÷ Δt = (1,0 m − 4,0 m) ÷ 3,0 s = −1,0 m/s</l-fr><l-en><span class="vec">v</span> = Δ<span class="vec">d</span> ÷ Δt = (1.0 m − 4.0 m) ÷ 3.0 s = −1.0 m/s</l-en></td><td><l-fr>Pente positive : on va dans le sens positif. Pente nulle : on est immobile. Pente négative : on va dans le sens négatif.</l-fr><l-en>Positive slope: moving in the positive direction. Zero slope: standing still. Negative slope: moving in the negative direction.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffd9b8">6</button></td><td><l-fr>Quand la ligne se courbe</l-fr><l-en>When the line bends</l-en></td><td><l-fr><span class="vec">v</span><sub>moy</sub> = pente de la sécante = (5,5 m − 1,0 m) ÷ 3,0 s = 1,5 m/s</l-fr><l-en><span class="vec">v</span><sub>av</sub> = slope of the secant = (5.5 m − 1.0 m) ÷ 3.0 s = 1.5 m/s</l-en></td><td><l-fr>Ligne droite : la vitesse est constante, le mouvement est uniforme. Ligne courbe : la vitesse change.</l-fr><l-en>Straight line: the velocity is constant, the motion is uniform. Curved line: the velocity is changing.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ffd9b8">7</button></td><td><l-fr>De la sécante à la tangente</l-fr><l-en>From secant to tangent</l-en></td><td><l-fr>À 2,0 s : <span class="vec">v</span> = pente de la tangente = (5,0 m − 1,0 m) ÷ (3,0 s − 1,0 s) = 2,0 m/s</l-fr><l-en>At 2.0 s: <span class="vec">v</span> = slope of the tangent = (5.0 m − 1.0 m) ÷ (3.0 s − 1.0 s) = 2.0 m/s</l-en></td><td><l-fr>Pour calculer cette pente, on lit deux points éloignés sur la tangente, et non sur la courbe.</l-fr><l-en>To calculate this slope, read two points far apart on the tangent, not on the curve.</l-en></td></tr><tr><td><button type="button" data-voir="8" style="--c:#ddd2fb">8</button></td><td><l-fr>Quand deux lignes se croisent</l-fr><l-en>When two lines cross</l-en></td><td><l-fr>Noor : 6,0 m/s × 20 s = 120 m. Kai : 60 m + 3,0 m/s × 20 s = 120 m.</l-fr><l-en>Noor: 6.0 m/s × 20 s = 120 m. Kai: 60 m + 3.0 m/s × 20 s = 120 m.</l-en></td><td><l-fr>Un croisement dit où et quand on se rencontre. Pour comparer les vitesses, on compare les pentes.</l-fr><l-en>A crossing tells where and when two people meet. To compare velocities, compare the slopes.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="lire">
+  <h2><l-fr>Ce que dit la ligne</l-fr><l-en>What the line says</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>La ligne</th><th>Le mouvement</th><th><span class="vec">v</span></th></tr></thead><tbody><tr><td>droite qui monte</td><td>s’éloigner, à vitesse constante</td><td>positif, constant</td></tr><tr><td>horizontale</td><td>rester immobile</td><td>nul</td></tr><tr><td>droite qui descend</td><td>revenir, à vitesse constante</td><td>négatif, constant</td></tr><tr><td>monte, de plus en plus raide</td><td>s’éloigner en accélérant</td><td>positif, grandit</td></tr><tr><td>monte, de plus en plus plate</td><td>s’éloigner en ralentissant</td><td>positif, diminue</td></tr><tr><td>sommet</td><td>faire demi-tour</td><td>nul un instant</td></tr></tbody></table></div><p>Le tableau suppose que le sens positif s’éloigne de l’origine et que la position est positive. Si la ligne passe sous l’axe du temps, la personne est de l’autre côté de l’origine.</p></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>The line</th><th>The motion</th><th><span class="vec">v</span></th></tr></thead><tbody><tr><td>straight, going up</td><td>moving away at constant velocity</td><td>positive, constant</td></tr><tr><td>flat</td><td>standing still</td><td>zero</td></tr><tr><td>straight, going down</td><td>coming back at constant velocity</td><td>negative, constant</td></tr><tr><td>going up, steeper and steeper</td><td>moving away and speeding up</td><td>positive, growing</td></tr><tr><td>going up, flatter and flatter</td><td>moving away and slowing down</td><td>positive, shrinking</td></tr><tr><td>top</td><td>turning around</td><td>zero for an instant</td></tr></tbody></table></div><p>The table assumes that the positive direction points away from the origin and that the position is positive. If the line goes below the time axis, the person is on the other side of the origin.</p></div>
+</section>
+<section class="notes" id="pente">
+  <h2><l-fr>Calculer une pente</l-fr><l-en>Calculating a slope</l-en></h2>
+  <div class="fr"><ol><li>Choisis deux points de la droite, loin l’un de l’autre : la lecture est plus précise.</li><li>Lis le temps et la position de chaque point.</li><li>Calcule Δ<span class="vec">d</span> = position d’arrivée − position de départ, puis Δt.</li><li>Divise : <span class="vec">v</span> = Δ<span class="vec">d</span> ÷ Δt. Garde le signe et écris l’unité.</li></ol><p>Exemple : une droite passe par 9,0 m à 2,0 s et par 3,0 m à 5,0 s. Δ<span class="vec">d</span> = 3,0 − 9,0 = −6,0 m et Δt = 3,0 s, donc <span class="vec">v</span> = −2,0 m/s. La personne revient vers l’origine à 2,0 m/s.</p><p>Si la ligne est courbe, tout dépend de ce qu’on cherche. Pour le vecteur vitesse moyen entre deux instants, calcule la pente de la sécante. Pour le vecteur vitesse à un seul instant, trace d’abord la tangente, puis lis deux points sur cette tangente.</p></div>
+  <div class="en"><ol><li>Choose two points on the straight line, far from each other: the reading is more precise.</li><li>Read the time and the position of each point.</li><li>Calculate Δ<span class="vec">d</span> = final position − initial position, then Δt.</li><li>Divide: <span class="vec">v</span> = Δ<span class="vec">d</span> ÷ Δt. Keep the sign and write the unit.</li></ol><p>Example: a straight line goes through 9.0 m at 2.0 s and 3.0 m at 5.0 s. Δ<span class="vec">d</span> = 3.0 − 9.0 = −6.0 m and Δt = 3.0 s, so <span class="vec">v</span> = −2.0 m/s. The person is coming back toward the origin at 2.0 m/s.</p><p>If the line is curved, it all depends on what you are looking for. For the average velocity between two moments, calculate the slope of the secant. For the velocity at a single moment, draw the tangent first, then read two points on this tangent.</p></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li>Voir une montagne ou un virage dans la ligne. L’axe horizontal est le temps, et non le chemin.</li><li>Diviser la position par le temps, d ÷ t, au lieu de Δ<span class="vec">d</span> ÷ Δt. Les deux ne sont égaux que si la ligne part de zéro.</li><li>Croire qu’une ligne plus haute veut dire une personne plus rapide. Plus haute veut dire plus loin de l’origine.</li><li>Croire qu’au croisement de deux lignes les vitesses sont égales. Ce sont les positions qui le sont.</li><li>Oublier le signe d’une pente qui descend.</li><li>Pour une tangente, lire les deux points sur la courbe : on obtient alors la pente d’une sécante.</li></ul></div>
+  <div class="en"><ul><li>Seeing a mountain or a turn in the line. The horizontal axis is time, not the path.</li><li>Dividing the position by the time, d ÷ t, instead of Δ<span class="vec">d</span> ÷ Δt. The two are equal only if the line starts at zero.</li><li>Thinking that a higher line means a faster person. Higher means farther from the origin.</li><li>Thinking that the velocities are equal where two lines cross. It is the positions that are equal.</li><li>Forgetting the sign of a slope that goes down.</li><li>For a tangent, reading the two points on the curve: that gives the slope of a secant.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Refais cette ligne</l-fr><l-en>1. Walk this line</l-en></a></li><li><a href="#ex2"><l-fr>2. Rapproche les deux points</l-fr><l-en>2. Bring the two points together</l-en></a></li><li><a href="#ex3"><l-fr>3. Une sortie à vélo</l-fr><l-en>3. A bike ride</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Que fait la vitesse?</l-fr><l-en>5. What is the velocity doing?</l-en></a></li><li><a href="#ex6"><l-fr>6. Du plus lent au plus rapide</l-fr><l-en>6. From slowest to fastest</l-en></a></li><li><a href="#ex7"><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></a></li><li><a href="#ex8"><l-fr>8. Raconte la ligne</l-fr><l-en>8. Tell the story of the line</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Refais cette ligne</l-fr><l-en>1. Walk this line</l-en></h2>
+  <p><l-fr>La ligne grise est le modèle. Choisis la vitesse de la personne au bon moment pour que sa ligne verte suive le modèle. Ensuite, essaie sans voir le modèle, avec seulement l’histoire.</l-fr><l-en>The grey line is the model. Choose the person’s velocity at the right moment so that their green line follows the model. Then try without seeing the model, with only the story.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Rapproche les deux points</l-fr><l-en>2. Bring the two points together</l-en></h2>
+  <p><l-fr>Une personne démarre à vélo. Trouve son vecteur vitesse à 1,0 s, à 2,0 s et à 3,0 s. Rapproche le deuxième point du premier et regarde vers quel nombre va la pente.</l-fr><l-en>Someone starts off on a bike. Find their velocity at 1.0 s, at 2.0 s and at 3.0 s. Bring the second point closer to the first one and see which number the slope is heading for.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Une sortie à vélo</l-fr><l-en>3. A bike ride</l-en></h2>
+  <p><l-fr>Ce graphique raconte une heure de vélo. L’origine est la maison. Que se passe-t-il à chaque endroit?</l-fr><l-en>This graph tells the story of one hour on a bike. The origin is home. What is happening at each place?</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <p><l-fr>Fais un petit croquis de la ligne avant de calculer. Écris le signe moins quand il en faut un.</l-fr><l-en>Make a small sketch of the line before you calculate. Write the minus sign when there is one.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Que fait la vitesse?</l-fr><l-en>5. What is the velocity doing?</l-en></h2>
+  <p><l-fr>Chaque phrase décrit une ligne sur un graphique position-temps. Classe-la.</l-fr><l-en>Each sentence describes a line on a position–time graph. Sort it.</l-en></p>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Du plus lent au plus rapide</l-fr><l-en>6. From slowest to fastest</l-en></h2>
+  <p><l-fr>Chaque ligne est droite. Trouve sa pente. Le signe ne compte pas pour savoir qui est le plus rapide.</l-fr><l-en>Each line is straight. Find its slope. The sign does not matter when you want to know which is fastest.</l-en></p>
+  <div class="ordre" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Raconte la ligne</l-fr><l-en>8. Tell the story of the line</l-en></h2>
+  <p><l-fr>Écris en phrases complètes, avec les mots position, vecteur vitesse, immobile et origine.</l-fr><l-en>Write in full sentences, with the words position, velocity, at rest and origin.</l-en></p>
+  <div class="ecrit" data-exercice="7"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#trains"><l-fr>Des trains dessinés sur papier</l-fr><l-en>Trains drawn on paper</l-en></a></li><li><a href="#echo"><l-fr>Mesurer avec un écho</l-fr><l-en>Measuring with an echo</l-en></a></li><li><a href="#bolt"><l-fr>Le 100 mètres d’Usain Bolt en cinq pentes</l-fr><l-en>Usain Bolt’s 100 metres in five slopes</l-en></a></li></ul>
+
+<section class="notes" id="trains">
+  <h2><l-fr>Des trains dessinés sur papier</l-fr><l-en>Trains drawn on paper</l-en></h2>
+  <div class="fr"><p>Dans les années 1840, l’ingénieur Charles Ibry préparait les horaires de la ligne de chemin de fer entre Paris et Le Havre. Une liste d’heures ne montre pas facilement si deux trains vont se rencontrer. Il a donc tracé un graphique : l’heure vers la droite, les gares de bas en haut, et une ligne inclinée pour chaque train.</p><p>Tout s’y lit d’un coup d’œil. Plus la ligne est raide, plus le train est rapide. Un palier est un arrêt en gare. Et deux lignes qui se croisent sont deux trains au même endroit au même moment : il faut qu’une gare ou une deuxième voie se trouve exactement là, sinon on change l’horaire. Le physiologiste Étienne-Jules Marey a ensuite fait connaître ces graphiques, qui portent souvent son nom. On s’en sert encore aujourd’hui pour préparer les horaires.</p></div>
+  <div class="en"><p>In the 1840s, the engineer Charles Ibry was planning the timetables of the railway line between Paris and Le Havre. A list of times does not easily show whether two trains are going to meet. So he drew a graph: the time of day to the right, the stations from bottom to top, and a slanted line for each train.</p><p>Everything can be seen at a glance. The steeper the line, the faster the train. A flat part is a stop at a station. And two lines that cross are two trains at the same place at the same moment: there must be a station or a second track exactly there, or else the timetable has to change. The physiologist Étienne-Jules Marey later made these graphs famous, and they often bear his name. They are still used today to plan timetables.</p></div>
+</section>
+<section class="notes" id="echo">
+  <h2><l-fr>Mesurer avec un écho</l-fr><l-en>Measuring with an echo</l-en></h2>
+  <div class="fr"><p>Le capteur de la leçon émet des ultrasons, des sons trop aigus pour nous. À 3,0 m, le son fait un aller et retour de 6,0 m. Dans l’air, il avance d’environ 343 m à chaque seconde : l’écho revient après 0,017 s. L’ordinateur fait le calcul à l’envers, d = v × Δt ÷ 2, et il le refait plusieurs fois par seconde.</p><p>Ce capteur a ses limites. Trop près, à moins de 15 cm, l’écho arrive avant que l’appareil soit prêt à écouter. Au-delà de 6 m, il est trop faible. Le son s’étale aussi en cône, si bien qu’une chaise ou une table sur le côté peut répondre à la place de la personne. Si ta ligne fait soudain un saut au laboratoire, cherche cet objet, écarte-le et recommence. Tenir un grand carton plat devant soi aide aussi : il renvoie mieux le son qu’un chandail.</p></div>
+  <div class="en"><p>The sensor in the lesson sends out ultrasound, sounds too high for us to hear. At 3.0 m, the sound makes a round trip of 6.0 m. In air, it travels about 343 m every second: the echo comes back after 0.017 s. The computer does the calculation backwards, d = v × Δt ÷ 2, and does it again several times per second.</p><p>This sensor has its limits. Too close, at less than 15 cm, the echo arrives before the device is ready to listen. Beyond 6 m, it is too weak. The sound also spreads out in a cone, so a chair or a table to the side may answer instead of the person. If your line suddenly jumps in the lab, look for that object, move it away and start again. Holding a large flat piece of cardboard in front of you also helps: it reflects sound better than a sweater.</p></div>
+</section>
+<section class="notes" id="bolt">
+  <h2><l-fr>Le 100 mètres d’Usain Bolt en cinq pentes</l-fr><l-en>Usain Bolt’s 100 metres in five slopes</l-en></h2>
+  <div class="fr"><p>Le 16 août 2009, à Berlin, Usain Bolt a couru le 100 m en 9,58 s. Des chercheurs ont mesuré son temps pour chaque tranche de 20 m. On obtient cinq sécantes, donc cinq vitesses moyennes :</p><div class="defile"><table><thead><tr><th>Position</th><th>Δt (s)</th><th>Pente (m/s)</th></tr></thead><tbody><tr><td>0 à 20 m</td><td>2,88</td><td>6,9</td></tr><tr><td>20 à 40 m</td><td>1,75</td><td>11,4</td></tr><tr><td>40 à 60 m</td><td>1,66</td><td>12,0</td></tr><tr><td>60 à 80 m</td><td>1,63</td><td>12,3</td></tr><tr><td>80 à 100 m</td><td>1,66</td><td>12,0</td></tr></tbody></table></div><p>La ligne se courbe au début, puis elle devient presque droite. Même le coureur le plus rapide de l’histoire ralentit un peu à la fin. La pente entre le départ et l’arrivée, 100 m ÷ 9,58 s, n’est que de 10,4 m/s : le départ coûte cher.</p></div>
+  <div class="en"><p>On August 16, 2009, in Berlin, Usain Bolt ran the 100 m in 9.58 s. Researchers measured his time for each 20 m section. This gives five secants, so five average velocities:</p><div class="defile"><table><thead><tr><th>Position</th><th>Δt (s)</th><th>Slope (m/s)</th></tr></thead><tbody><tr><td>0 to 20 m</td><td>2.88</td><td>6.9</td></tr><tr><td>20 to 40 m</td><td>1.75</td><td>11.4</td></tr><tr><td>40 to 60 m</td><td>1.66</td><td>12.0</td></tr><tr><td>60 to 80 m</td><td>1.63</td><td>12.3</td></tr><tr><td>80 to 100 m</td><td>1.66</td><td>12.0</td></tr></tbody></table></div><p>The line bends at the start, then becomes almost straight. Even the fastest runner in history slows down a little at the end. The slope from start to finish, 100 m ÷ 9.58 s, is only 10.4 m/s: the start is costly.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/college-physics-2e/pages/2-8-graphical-analysis-of-one-dimensional-motion"><l-fr>OpenStax, College Physics 2<sup>e</sup> : l’analyse graphique du mouvement</l-fr><l-en>OpenStax, College Physics 2<sup>e</sup>: graphical analysis of one-dimensional motion</l-en></a></li><li><a href="https://www.vernier.com/manuals/MD-BTD"><l-fr>Vernier : le guide du capteur de mouvement</l-fr><l-en>Vernier: motion detector user manual</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Charles_Ibry"><l-fr>Wikipédia : Charles Ibry et les graphiques de trains (en anglais)</l-fr><l-en>Wikipedia: Charles Ibry and train graphs</l-en></a></li><li><a href="https://courses.isds.tugraz.at/ivis/surveys/ss2025/ivis-ss2025-g3-survey-string-charts.pdf"><l-fr>Université technique de Graz : les graphiques de trains, hier et aujourd’hui (en anglais)</l-fr><l-en>Graz University of Technology: train graphs, past and present</l-en></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3661886/table/t4-jhk-36-149"><l-fr>Journal of Human Kinetics : les temps d’Usain Bolt par tranches de 20 m (en anglais)</l-fr><l-en>Journal of Human Kinetics: Usain Bolt’s times for each 20 m section</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH3U : B2.2, B1.2, B2.9</l-fr><l-en>SPH3U curriculum (codes of the French document): B2.2, B1.2, B2.9</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="vitesse.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Vitesse et vecteur vitesse</l-fr><l-en>Speed and velocity</l-en></a>
+<a rel="next" href="acceleration.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>L’accélération</l-fr><l-en>Acceleration</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physique, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph3u/positiontemps.html" data-title="The position–time graph | SPH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Kinematics</a>
+<a data-to="index.html#C">Forces</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="speed, sound, friction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph3u/positiontemps.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physics, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
