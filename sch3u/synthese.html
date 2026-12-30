@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La synthèse | SCH3U</title>
+<meta name="description" content="Prévoir le composé que forment deux éléments, écrire l’équation et suivre la masse.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ch3/synthese/lecon.js" defer></script>
+<script src="../assets/chi/outils/molecules.js" defer></script>
+<script src="../assets/chi/outils/chimie.js" defer></script>
+<script src="../assets/ch3/outils/commun.js" defer></script>
+<script src="../assets/ch3/outils/nombres.js" defer></script>
+<script src="../assets/ch3/outils/reactions.js" defer></script>
+<script src="../assets/ch3/outils/decor.js" defer></script>
+<script src="../assets/ch3/synthese/film.js" defer></script>
+<script src="../assets/ch3/synthese/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sch3u" data-lesson="synthese" data-media="../ch3/synthese/" data-world="ch3C">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Matière et liaisons</a>
+<a href="index.html#C">Réactions</a>
+<a href="index.html#D">Quantités</a>
+<a href="index.html#E">Solutions</a>
+<a href="index.html#F">Gaz et atmosphère</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mole, gaz, acide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sch3u/synthese.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Réactions chimiques</l-fr><l-en>Chemical reactions</l-en></a></p>
+<h1><l-fr>La synthèse</l-fr><l-en>Synthesis</l-en></h1>
+<p class="intro"><l-fr>Prévoir le composé que forment deux éléments, écrire l’équation et suivre la masse.</l-fr><l-en>Predict the compound that two elements form, write the equation and follow the mass.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : La synthèse" data-en="Animated lesson: Synthesis">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">La synthèse</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="La synthèse"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#methode"><l-fr>Prédire le produit, pas à pas</l-fr><l-en>Predicting the product, step by step</l-en></a></li><li><a href="#plusieurs"><l-fr>Quand plusieurs produits sont possibles</l-fr><l-en>When several products are possible</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer la différence entre un mélange et un composé</l-fr><l-en>explain the difference between a mixture and a compound</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>prédire la formule du composé que forment un métal et un non-métal</l-fr><l-en>predict the formula of the compound that a metal and a non-metal form</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>écrire correctement les sept éléments diatomiques</l-fr><l-en>write the seven diatomic elements correctly</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>équilibrer une réaction de synthèse</l-fr><l-en>balance a synthesis reaction</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>calculer la masse du produit ou d’un réactif</l-fr><l-en>calculate the mass of the product or of a reactant</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>prédire la formule d’une molécule simple faite de deux non-métaux</l-fr><l-en>predict the formula of a simple molecule made of two non-metals</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>reconnaître une synthèse à son produit unique</l-fr><l-en>recognize a synthesis by its single product</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffe3a1">1</button></td><td><l-fr>Deux éléments, un composé</l-fr><l-en>Two elements, one compound</l-en></td><td><l-fr>Fe + S → FeS : deux éléments, un seul composé.</l-fr><l-en>Fe + S → FeS: two elements, a single compound.</l-en></td><td><l-fr>Un composé n’a plus les propriétés de ses éléments.</l-fr><l-en>A compound no longer has the properties of its elements.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Les charges donnent la formule</l-fr><l-en>The charges give the formula</l-en></td><td><l-fr>Métal + non-métal → composé ionique.</l-fr><l-en>Metal + non-metal → ionic compound.</l-en></td><td><l-fr>Les charges des ions donnent la formule du produit.</l-fr><l-en>The charges of the ions give the formula of the product.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>La formule, puis les coefficients</l-fr><l-en>The formula, then the coefficients</l-en></td><td><l-fr>H<sub>2</sub>, N<sub>2</sub>, O<sub>2</sub>, F<sub>2</sub>, Cl<sub>2</sub>, Br<sub>2</sub> et I<sub>2</sub> : toujours deux atomes.</l-fr><l-en>H<sub>2</sub>, N<sub>2</sub>, O<sub>2</sub>, F<sub>2</sub>, Cl<sub>2</sub>, Br<sub>2</sub> and I<sub>2</sub>: always two atoms.</l-en></td><td><l-fr>D’abord la formule du produit, ensuite les coefficients.</l-fr><l-en>First the formula of the product, then the coefficients.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>La masse augmente</l-fr><l-en>The mass goes up</l-en></td><td><l-fr>Masse du produit = somme des masses des réactifs.</l-fr><l-en>Mass of the product = sum of the masses of the reactants.</l-en></td><td><l-fr>Un métal qui brûle gagne la masse du dioxygène.</l-fr><l-en>A metal that burns gains the mass of the oxygen.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#c9efd9">5</button></td><td><l-fr>Deux non-métaux</l-fr><l-en>Two non-metals</l-en></td><td><l-fr>Non-métal + non-métal → composé moléculaire.</l-fr><l-en>Non-metal + non-metal → molecular compound.</l-en></td><td><l-fr>Le nombre de liaisons donne la formule des molécules simples.</l-fr><l-en>The number of bonds gives the formula of simple molecules.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Un composé comme réactif</l-fr><l-en>A compound as a reactant</l-en></td><td><l-fr>2 SO<sub>2</sub> + O<sub>2</sub> → 2 SO<sub>3</sub> est aussi une synthèse.</l-fr><l-en>2 SO<sub>2</sub> + O<sub>2</sub> → 2 SO<sub>3</sub> is also a synthesis.</l-en></td><td><l-fr>Un seul produit : c’est une synthèse.</l-fr><l-en>A single product: it is a synthesis.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Prédire le produit, pas à pas</l-fr><l-en>Predicting the product, step by step</l-en></h2>
+  <div class="fr"><ol><li><b>Écris les réactifs.</b> Si l’élément est H<sub>2</sub>, N<sub>2</sub>, O<sub>2</sub>, F<sub>2</sub>, Cl<sub>2</sub>, Br<sub>2</sub> ou I<sub>2</sub>, mets l’indice 2. Les autres s’écrivent sans indice.</li><li><b>Un métal et un non-métal?</b> Trouve la charge de chaque ion et annule les charges.</li><li><b>Deux non-métaux?</b> Compte les liaisons que forme chaque atome.</li><li><b>Équilibre</b> l’équation sans toucher aux formules.</li></ol><p>Exemple : l’aluminium et le dibrome.</p><ul><li>Réactifs : Al et Br<sub>2</sub>.</li><li>Ions : Al<sup>3+</sup> et Br<sup>−</sup>. Il faut trois Br<sup>−</sup> pour un Al<sup>3+</sup>, donc AlBr<sub>3</sub>.</li><li>Équation : 2 Al + 3 Br<sub>2</sub> → 2 AlBr<sub>3</sub>.</li></ul><p>Attention : l’indice 2 de Br<sub>2</sub> ne passe pas dans le produit. Il décrit la molécule de dibrome, pas le composé.</p></div>
+  <div class="en"><ol><li><b>Write the reactants.</b> If the element is H<sub>2</sub>, N<sub>2</sub>, O<sub>2</sub>, F<sub>2</sub>, Cl<sub>2</sub>, Br<sub>2</sub> or I<sub>2</sub>, add the subscript 2. The others have no subscript.</li><li><b>A metal and a non-metal?</b> Find the charge of each ion and cancel the charges.</li><li><b>Two non-metals?</b> Count the bonds that each atom forms.</li><li><b>Balance</b> the equation without touching the formulas.</li></ol><p>Example: aluminum and bromine.</p><ul><li>Reactants: Al and Br<sub>2</sub>.</li><li>Ions: Al<sup>3+</sup> and Br<sup>−</sup>. It takes three Br<sup>−</sup> for one Al<sup>3+</sup>, so AlBr<sub>3</sub>.</li><li>Equation: 2 Al + 3 Br<sub>2</sub> → 2 AlBr<sub>3</sub>.</li></ul><p>Careful: the subscript 2 of Br<sub>2</sub> does not carry over to the product. It describes the bromine molecule, not the compound.</p></div>
+</section>
+<section class="notes" id="plusieurs">
+  <h2><l-fr>Quand plusieurs produits sont possibles</l-fr><l-en>When several products are possible</l-en></h2>
+  <div class="fr"><p>Certains métaux forment plus d’un ion. Le fer donne Fe<sup>2+</sup> ou Fe<sup>3+</sup>, le cuivre donne Cu<sup>+</sup> ou Cu<sup>2+</sup>. Les charges ne suffisent plus : il faut savoir lequel se forme. Dans un exercice, le nom du produit te le dit.</p><ul><li>Avec le soufre : sulfure de fer(II).<br>Fe + S → FeS</li><li>Avec le dichlore : chlorure de fer(III).<br>2 Fe + 3 Cl<sub>2</sub> → 2 FeCl<sub>3</sub></li><li>Avec le dioxygène : oxyde de fer(III).<br>4 Fe + 3 O<sub>2</sub> → 2 Fe<sub>2</sub>O<sub>3</sub></li></ul><p>La laine d’acier brûlée contient aussi un autre oxyde, Fe<sub>3</sub>O<sub>4</sub>, où se trouvent les deux ions du fer.</p><p>Même chose pour deux non-métaux. Quand le dioxygène ne manque pas, le carbone donne du dioxyde de carbone. Quand il manque, il donne du monoxyde de carbone.</p><p>C + O<sub>2</sub> → CO<sub>2</sub><br>2 C + O<sub>2</sub> → 2 CO</p><p>L’expérience tranche. C’est pour cela qu’on vérifie une prédiction au laboratoire.</p></div>
+  <div class="en"><p>Some metals form more than one ion. Iron gives Fe<sup>2+</sup> or Fe<sup>3+</sup>, copper gives Cu<sup>+</sup> or Cu<sup>2+</sup>. The charges are no longer enough: we must know which one forms. In an exercise, the name of the product tells you.</p><ul><li>With sulfur: iron(II) sulfide.<br>Fe + S → FeS</li><li>With chlorine: iron(III) chloride.<br>2 Fe + 3 Cl<sub>2</sub> → 2 FeCl<sub>3</sub></li><li>With oxygen: iron(III) oxide.<br>4 Fe + 3 O<sub>2</sub> → 2 Fe<sub>2</sub>O<sub>3</sub></li></ul><p>Burned steel wool also contains another oxide, Fe<sub>3</sub>O<sub>4</sub>, which holds both ions of iron.</p><p>The same goes for two non-metals. With plenty of oxygen, carbon gives carbon dioxide. When oxygen is lacking, it gives carbon monoxide.</p><p>C + O<sub>2</sub> → CO<sub>2</sub><br>2 C + O<sub>2</sub> → 2 CO</p><p>The experiment decides. This is why we check a prediction in the laboratory.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Copier l’indice 2 dans le produit.</b> Na + Cl<sub>2</sub> ne donne pas NaCl<sub>2</sub>. Le produit suit les charges : NaCl.</li><li><b>Écrire O, N ou Cl tout seul.</b> Dans l’air ou dans un flacon, ces éléments sont O<sub>2</sub>, N<sub>2</sub> et Cl<sub>2</sub>.</li><li><b>Changer une formule pour équilibrer.</b> On ne touche qu’aux coefficients.</li><li><b>Croire que tout ce qui brûle devient plus léger.</b> Un métal qui brûle garde son produit et gagne du dioxygène. Le bois, lui, perd ses gaz.</li><li><b>Garder le même nom pour la molécule et l’ion.</b> Cl<sub>2</sub> est le dichlore, un gaz toxique. Cl<sup>−</sup> est l’ion chlorure, celui du sel de table.</li></ul></div>
+  <div class="en"><ul><li><b>Copying the subscript 2 into the product.</b> Na + Cl<sub>2</sub> does not give NaCl<sub>2</sub>. The product follows the charges: NaCl.</li><li><b>Writing O, N or Cl alone.</b> In the air or in a bottle, these elements are O<sub>2</sub>, N<sub>2</sub> and Cl<sub>2</sub>.</li><li><b>Changing a formula to balance.</b> We change only the coefficients.</li><li><b>Thinking that everything that burns gets lighter.</b> A burning metal keeps its product and gains oxygen. Wood loses its gases.</li><li><b>Using the same word for the molecule and the ion.</b> Cl<sub>2</sub> is chlorine, a toxic gas. Cl<sup>−</sup> is the chloride ion, the one in table salt.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Choisis deux éléments</l-fr><l-en>1. Choose two elements</l-en></a></li><li><a href="#ex2"><l-fr>2. Le magnésium dans le creuset</l-fr><l-en>2. Magnesium in the crucible</l-en></a></li><li><a href="#ex3"><l-fr>3. Une étincelle dans le tube</l-fr><l-en>3. A spark in the tube</l-en></a></li><li><a href="#ex4"><l-fr>4. Des synthèses à équilibrer</l-fr><l-en>4. Syntheses to balance</l-en></a></li><li><a href="#ex5"><l-fr>5. Charges ou liaisons?</l-fr><l-en>5. Charges or bonds?</l-en></a></li><li><a href="#ex6"><l-fr>6. Les masses s’additionnent</l-fr><l-en>6. The masses add up</l-en></a></li><li><a href="#ex7"><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></a></li><li><a href="#ex8"><l-fr>8. Explique avec tes mots</l-fr><l-en>8. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Choisis deux éléments</l-fr><l-en>1. Choose two elements</l-en></h2>
+  <p><l-fr>Choisis un métal et un non-métal. Annule les charges pour trouver la formule, puis équilibre l’équation.</l-fr><l-en>Choose a metal and a non-metal. Cancel the charges to find the formula, then balance the equation.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Le magnésium dans le creuset</l-fr><l-en>2. Magnesium in the crucible</l-en></h2>
+  <p><l-fr>Chauffe et pèse jusqu’à ce que la masse ne change plus. Le couvercle protège tes yeux : la lumière du magnésium peut les blesser.</l-fr><l-en>Heat and weigh until the mass no longer changes. The lid protects your eyes: the light of burning magnesium can injure them.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Une étincelle dans le tube</l-fr><l-en>3. A spark in the tube</l-en></h2>
+  <p><l-fr>Mélange du dihydrogène et du dioxygène au-dessus de l’eau, puis déclenche l’étincelle. Ce mélange explose : à l’école, seul ton enseignant le fait.</l-fr><l-en>Mix hydrogen and oxygen over water, then set off the spark. This mixture explodes: at school, only your teacher does it.</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Des synthèses à équilibrer</l-fr><l-en>4. Syntheses to balance</l-en></h2>
+  <p><l-fr>Écris un coefficient devant chaque formule, même si c’est 1.</l-fr><l-en>Write a coefficient in front of each formula, even if it is 1.</l-en></p>
+  <div class="equation" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Charges ou liaisons?</l-fr><l-en>5. Charges or bonds?</l-en></h2>
+  <p><l-fr>Pour chaque couple d’éléments, choisis la façon de trouver la formule du produit.</l-fr><l-en>For each pair of elements, choose the way to find the formula of the product.</l-en></p>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Les masses s’additionnent</l-fr><l-en>6. The masses add up</l-en></h2>
+  <p><l-fr>Sers-toi de la conservation de la masse ou de l’équation.</l-fr><l-en>Use the conservation of mass or the equation.</l-en></p>
+  <div class="calcul" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Explique avec tes mots</l-fr><l-en>8. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="7"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#ammoniac"><l-fr>La synthèse qui nourrit la moitié du monde</l-fr><l-en>The synthesis that feeds half the world</l-en></a></li><li><a href="#train"><l-fr>De l’hydrogène dans le réservoir</l-fr><l-en>Hydrogen in the tank</l-en></a></li></ul>
+
+<section class="notes" id="ammoniac">
+  <h2><l-fr>La synthèse qui nourrit la moitié du monde</l-fr><l-en>The synthesis that feeds half the world</l-en></h2>
+  <div class="fr"><p>L’air contient 78 % de diazote, mais les plantes ne peuvent pas s’en servir. Ses deux atomes sont tenus par une liaison triple, très solide. Au début du 20<sup>e</sup> siècle, Fritz Haber et Carl Bosch ont trouvé comment la briser en grande quantité, avec du dihydrogène, un catalyseur de fer, une pression très élevée et une température de plus de 400 °C.</p><p>N<sub>2</sub> + 3 H<sub>2</sub> → 2 NH<sub>3</sub></p><p>L’ammoniac sert surtout à fabriquer des engrais. En 2025, le monde en a produit environ 160 millions de tonnes, comptées en azote, dont près de 4 millions au Canada. Selon les études, les engrais azotés de synthèse nourrissent de 40 % à 50 % de la population mondiale.</p><p>Cette synthèse a aussi un prix : le dihydrogène vient surtout du gaz naturel, et sa fabrication rejette du dioxyde de carbone.</p></div>
+  <div class="en"><p>Air contains 78% nitrogen, but plants cannot use it. Its two atoms are held by a triple bond, which is very strong. In the early 20th century, Fritz Haber and Carl Bosch found out how to break it on a large scale, with hydrogen, an iron catalyst, a very high pressure and a temperature above 400 °C.</p><p>N<sub>2</sub> + 3 H<sub>2</sub> → 2 NH<sub>3</sub></p><p>Ammonia is used mostly to make fertilizers. In 2025, the world produced about 160 million tonnes, counted as nitrogen, nearly 4 million of them in Canada. According to studies, synthetic nitrogen fertilizers feed 40% to 50% of the world’s population.</p><p>This synthesis also has a cost: the hydrogen comes mostly from natural gas, and making it releases carbon dioxide.</p></div>
+</section>
+<section class="notes" id="train">
+  <h2><l-fr>De l’hydrogène dans le réservoir</l-fr><l-en>Hydrogen in the tank</l-en></h2>
+  <div class="fr"><p>À l’été 2023, un train à hydrogène a transporté des passagers entre la chute Montmorency et Baie-Saint-Paul, dans Charlevoix, sur 90 km. C’était une première en Amérique du Nord.</p><p>Sur le toit, des réservoirs contiennent du dihydrogène. Dans la <b>pile à combustible</b>, il rencontre le dioxygène de l’air, sans flamme. Une membrane laisse passer les ions H<sup>+</sup>, mais pas les électrons. Ceux-ci doivent faire le tour par un fil : c’est le courant qui fait avancer le train.</p><p>2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O</p><p>Le train ne rejette que de la vapeur d’eau. Reste à savoir d’où vient le dihydrogène. S’il est fait à partir de gaz naturel, l’usine rejette du dioxyde de carbone. S’il est fait par électrolyse de l’eau avec de l’électricité renouvelable, il n’en rejette presque pas. L’électrolyse est la réaction inverse : tu la verras dans la prochaine leçon.</p></div>
+  <div class="en"><p>In the summer of 2023, a hydrogen train carried passengers between Montmorency Falls and Baie-Saint-Paul, in Charlevoix, over 90 km. It was a first in North America.</p><p>On the roof, tanks hold hydrogen gas. In the <b>fuel cell</b>, it meets oxygen from the air, without a flame. A membrane lets H<sup>+</sup> ions through, but not electrons. The electrons must go around through a wire: this is the current that moves the train.</p><p>2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O</p><p>The train releases only water vapour. The question is where the hydrogen comes from. If it is made from natural gas, the plant releases carbon dioxide. If it is made by the electrolysis of water with renewable electricity, almost none is released. Electrolysis is the reverse reaction: you will see it in the next lesson.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.alstom.com/fr/press-releases-news/2023/6/premiere-en-amerique-le-train-hydrogene-dalstom-entre-en-service-commercial-dans-charlevoix-au-quebec">Alstom : le train à hydrogène dans Charlevoix (2023)</a></li><li><a href="https://www.energy.gov/eere/fuelcells/fuel-cell-basics">U.S. Department of Energy: Fuel Cell Basics</a></li><li><a href="https://edu.rsc.org/experiments/the-combustion-of-iron-wool/717.article">RSC Education: The combustion of iron wool</a></li><li><a href="https://edu.rsc.org/resources/iron-and-sulfur-reaction/713.article">RSC Education: Iron and sulfur reaction</a></li><li><a href="https://edu.rsc.org/exhibition-chemistry/the-reaction-between-sodium-and-chlorine/4015463.article">RSC Education: The reaction between sodium and chlorine</a></li><li><a href="https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-nitrogen.pdf">USGS: Nitrogen (fixed), ammonia, 2026</a></li><li><a href="https://ourworldindata.org/how-many-people-does-synthetic-fertilizer-feed">Our World in Data: How many people does synthetic fertilizer feed?</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH3U : C1.2, C2.1, C2.2</l-fr><l-en>SCH3U curriculum (codes of the French document): C1.2, C2.1, C2.2</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="typesreactions.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les types de réactions</l-fr><l-en>Types of reactions</l-en></a>
+<a rel="next" href="decomposition.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>La décomposition</l-fr><l-en>Decomposition</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chimie, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sch3u/synthese.html" data-title="Synthesis | SCH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Matter and bonding</a>
+<a data-to="index.html#C">Reactions</a>
+<a data-to="index.html#D">Quantities</a>
+<a data-to="index.html#E">Solutions</a>
+<a data-to="index.html#F">Gases and atmosphere</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mole, gas, acid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sch3u/synthese.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chemistry, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

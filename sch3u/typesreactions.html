@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les types de réactions | SCH3U</title>
+<meta name="description" content="Cinq modèles pour classer presque toutes les réactions du cours, et une façon de prévoir le type à partir des réactifs.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ch3/typesreactions/lecon.js" defer></script>
+<script src="../assets/chi/outils/molecules.js" defer></script>
+<script src="../assets/chi/outils/chimie.js" defer></script>
+<script src="../assets/ch3/outils/commun.js" defer></script>
+<script src="../assets/ch3/outils/nombres.js" defer></script>
+<script src="../assets/ch3/outils/reactions.js" defer></script>
+<script src="../assets/ch3/outils/decor.js" defer></script>
+<script src="../assets/ch3/typesreactions/film.js" defer></script>
+<script src="../assets/ch3/typesreactions/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sch3u" data-lesson="typesreactions" data-media="../ch3/typesreactions/" data-world="ch3C">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Matière et liaisons</a>
+<a href="index.html#C">Réactions</a>
+<a href="index.html#D">Quantités</a>
+<a href="index.html#E">Solutions</a>
+<a href="index.html#F">Gaz et atmosphère</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mole, gaz, acide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sch3u/typesreactions.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Réactions chimiques</l-fr><l-en>Chemical reactions</l-en></a></p>
+<h1><l-fr>Les types de réactions</l-fr><l-en>Types of reactions</l-en></h1>
+<p class="intro"><l-fr>Cinq modèles pour classer presque toutes les réactions du cours, et une façon de prévoir le type à partir des réactifs.</l-fr><l-en>Five patterns to sort almost all the reactions of the course, and a way to predict the type from the reactants.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Les types de réactions" data-en="Animated lesson: Types of reactions">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Les types de réactions</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Les types de réactions"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#cinq"><l-fr>Les cinq types, avec un exemple</l-fr><l-en>The five types, with an example</l-en></a></li><li><a href="#prevoir"><l-fr>Prévoir le type à partir des réactifs</l-fr><l-en>Predicting the type from the reactants</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>dire si un changement est une réaction chimique</l-fr><l-en>say whether a change is a chemical reaction</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>reconnaître une synthèse et une décomposition</l-fr><l-en>recognize a synthesis and a decomposition</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>reconnaître un déplacement simple</l-fr><l-en>recognize a single displacement</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>reconnaître un déplacement double et un précipité</l-fr><l-en>recognize a double displacement and a precipitate</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>donner les produits de la combustion complète d’un hydrocarbure</l-fr><l-en>give the products of the complete combustion of a hydrocarbon</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>prévoir le type de réaction à partir des réactifs</l-fr><l-en>predict the type of reaction from the reactants</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffe3a1">1</button></td><td><l-fr>Les signes d’une réaction</l-fr><l-en>The signs of a reaction</l-en></td><td><l-fr>Une réaction forme au moins une nouvelle substance.</l-fr><l-en>A reaction forms at least one new substance.</l-en></td><td><l-fr>Un signe n’est qu’un indice. La preuve, c’est la nouvelle substance.</l-fr><l-en>A sign is only a clue. The proof is the new substance.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>La synthèse</l-fr><l-en>Synthesis</l-en></td><td><l-fr>Synthèse : A + B → AB.</l-fr><l-en>Synthesis: A + B → AB.</l-en></td><td><l-fr>Plusieurs réactifs, un seul produit.</l-fr><l-en>Several reactants, a single product.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>La décomposition</l-fr><l-en>Decomposition</l-en></td><td><l-fr>Décomposition : AB → A + B.</l-fr><l-en>Decomposition: AB → A + B.</l-en></td><td><l-fr>Un seul réactif, plusieurs produits.</l-fr><l-en>A single reactant, several products.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>Le déplacement simple</l-fr><l-en>Single displacement</l-en></td><td><l-fr>Déplacement simple : A + BC → AC + B.</l-fr><l-en>Single displacement: A + BC → AC + B.</l-en></td><td><l-fr>Un élément prend la place d’un autre dans un composé.</l-fr><l-en>One element takes the place of another in a compound.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#cfe0ff">5</button></td><td><l-fr>Le déplacement double</l-fr><l-en>Double displacement</l-en></td><td><l-fr>Déplacement double : AB + CD → AD + CB.</l-fr><l-en>Double displacement: AB + CD → AD + CB.</l-en></td><td><l-fr>Deux composés échangent leurs ions.</l-fr><l-en>Two compounds exchange their ions.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#cfe0ff">6</button></td><td><l-fr>La combustion</l-fr><l-en>Combustion</l-en></td><td><l-fr>Hydrocarbure + O<sub>2</sub> → CO<sub>2</sub> + H<sub>2</sub>O, quand le dioxygène ne manque pas.</l-fr><l-en>Hydrocarbon + O<sub>2</sub> → CO<sub>2</sub> + H<sub>2</sub>O, when there is enough oxygen.</l-en></td><td><l-fr>Une réaction peut appartenir à deux types à la fois.</l-fr><l-en>A reaction can belong to two types at once.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Les réactifs décident</l-fr><l-en>The reactants decide</l-en></td><td><l-fr>La nature des réactifs décide du type de réaction.</l-fr><l-en>The nature of the reactants decides the type of reaction.</l-en></td><td><l-fr>Pour chaque réactif, demande-toi : élément ou composé?</l-fr><l-en>For each reactant, ask yourself: element or compound?</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="cinq">
+  <h2><l-fr>Les cinq types, avec un exemple</l-fr><l-en>The five types, with an example</l-en></h2>
+  <div class="fr"><ul><li><b>Synthèse</b> : A + B → AB. Le fer et le soufre chauffés ensemble forment du sulfure de fer(II).<br>Fe + S → FeS</li><li><b>Décomposition</b> : AB → A + B. Le peroxyde d’hydrogène donne de l’eau et du dioxygène.<br>2 H<sub>2</sub>O<sub>2</sub> → 2 H<sub>2</sub>O + O<sub>2</sub></li><li><b>Déplacement simple</b> : A + BC → AC + B. Le cuivre prend la place de l’argent.<br>Cu + 2 AgNO<sub>3</sub> → Cu(NO<sub>3</sub>)<sub>2</sub> + 2 Ag</li><li><b>Déplacement double</b> : AB + CD → AD + CB. Le cuivre et le sodium échangent leurs ions négatifs.<br>CuSO<sub>4</sub> + 2 NaOH → Cu(OH)<sub>2</sub> + Na<sub>2</sub>SO<sub>4</sub></li><li><b>Combustion</b> : un combustible réagit avec le dioxygène. Le méthane d’une cuisinière donne du dioxyde de carbone et de l’eau.<br>CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O</li></ul><p>La neutralisation, entre un acide et une base, est un déplacement double dont un produit est l’eau : HCl + NaOH → NaCl + H<sub>2</sub>O. Une leçon lui est réservée plus loin.</p></div>
+  <div class="en"><ul><li><b>Synthesis</b>: A + B → AB. Iron and sulfur heated together form iron(II) sulfide.<br>Fe + S → FeS</li><li><b>Decomposition</b>: AB → A + B. Hydrogen peroxide gives water and oxygen.<br>2 H<sub>2</sub>O<sub>2</sub> → 2 H<sub>2</sub>O + O<sub>2</sub></li><li><b>Single displacement</b>: A + BC → AC + B. Copper takes the place of silver.<br>Cu + 2 AgNO<sub>3</sub> → Cu(NO<sub>3</sub>)<sub>2</sub> + 2 Ag</li><li><b>Double displacement</b>: AB + CD → AD + CB. Copper and sodium exchange their negative ions.<br>CuSO<sub>4</sub> + 2 NaOH → Cu(OH)<sub>2</sub> + Na<sub>2</sub>SO<sub>4</sub></li><li><b>Combustion</b>: a fuel reacts with oxygen. The methane of a gas stove gives carbon dioxide and water.<br>CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O</li></ul><p>Neutralization, between an acid and a base, is a double displacement with water as one of its products: HCl + NaOH → NaCl + H<sub>2</sub>O. It has its own lesson later on.</p></div>
+</section>
+<section class="notes" id="prevoir">
+  <h2><l-fr>Prévoir le type à partir des réactifs</l-fr><l-en>Predicting the type from the reactants</l-en></h2>
+  <div class="fr"><ol><li><b>Compte les réactifs.</b> S’il n’y en a qu’un, c’est une décomposition.</li><li><b>Cherche un combustible et O<sub>2</sub>.</b> Un hydrocarbure, un alcool ou un sucre avec du dioxygène : c’est une combustion.</li><li><b>Classe chaque réactif</b> : élément ou composé? Un élément n’a qu’un symbole dans sa formule, comme Zn, O<sub>2</sub> ou Cl<sub>2</sub>.</li><li><b>Deux éléments</b> : synthèse.</li><li><b>Un élément et un composé</b> : déplacement simple.</li><li><b>Deux composés ioniques en solution</b> : déplacement double.</li></ol><p>Exemple : Al(s) et CuCl<sub>2</sub>(aq). Il y a deux réactifs, et pas de combustible. Al est un élément, CuCl<sub>2</sub> est un composé. On prévoit un déplacement simple : l’aluminium prend la place du cuivre.</p><p>Cette méthode donne le type probable. Elle ne dit pas si la réaction a vraiment lieu. Pour cela, il faudra la série d’activité et le tableau de solubilité, dans les prochaines leçons.</p></div>
+  <div class="en"><ol><li><b>Count the reactants.</b> If there is only one, it is a decomposition.</li><li><b>Look for a fuel and O<sub>2</sub>.</b> A hydrocarbon, an alcohol or a sugar with oxygen: it is a combustion.</li><li><b>Sort each reactant</b>: element or compound? An element has only one symbol in its formula, such as Zn, O<sub>2</sub> or Cl<sub>2</sub>.</li><li><b>Two elements</b>: synthesis.</li><li><b>An element and a compound</b>: single displacement.</li><li><b>Two ionic compounds in solution</b>: double displacement.</li></ol><p>Example: Al(s) and CuCl<sub>2</sub>(aq). There are two reactants, and no fuel. Al is an element, CuCl<sub>2</sub> is a compound. We predict a single displacement: aluminum takes the place of copper.</p><p>This method gives the likely type. It does not say whether the reaction really happens. For that, you will need the activity series and the solubility table, in the next lessons.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Croire que des bulles prouvent une réaction.</b> Une boisson gazeuse qu’on ouvre fait des bulles, mais le dioxyde de carbone y était déjà dissous.</li><li><b>Croire qu’une synthèse part toujours de deux éléments.</b> CaO + H<sub>2</sub>O → Ca(OH)<sub>2</sub> est une synthèse, avec deux composés. Ce qui compte, c’est le produit unique.</li><li><b>Prendre O<sub>2</sub> ou Cl<sub>2</sub> pour un composé.</b> Leurs molécules ont deux atomes, mais d’un seul élément.</li><li><b>Mélanger les deux déplacements.</b> Dans un déplacement simple, un élément est seul de chaque côté de la flèche. Dans un déplacement double, il n’y a que des composés.</li><li><b>Unir deux ions positifs.</b> Chaque produit d’un déplacement double contient un ion positif et un ion négatif.</li><li><b>Oublier qu’une réaction peut avoir deux noms.</b> H<sub>2</sub> brûle dans O<sub>2</sub> et donne seulement de l’eau : combustion et synthèse.</li></ul></div>
+  <div class="en"><ul><li><b>Thinking that bubbles prove a reaction.</b> A soft drink makes bubbles when it is opened, but the carbon dioxide was already dissolved in it.</li><li><b>Thinking that a synthesis always starts from two elements.</b> CaO + H<sub>2</sub>O → Ca(OH)<sub>2</sub> is a synthesis, with two compounds. What counts is the single product.</li><li><b>Taking O<sub>2</sub> or Cl<sub>2</sub> for a compound.</b> Their molecules have two atoms, but of a single element.</li><li><b>Mixing up the two displacements.</b> In a single displacement, one element is alone on each side of the arrow. In a double displacement, there are only compounds.</li><li><b>Joining two positive ions.</b> Each product of a double displacement contains a positive ion and a negative ion.</li><li><b>Forgetting that a reaction can have two names.</b> H<sub>2</sub> burns in O<sub>2</sub> and gives only water: combustion and synthesis.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Quel type de réaction?</l-fr><l-en>1. Which type of reaction?</l-en></a></li><li><a href="#ex2"><l-fr>2. Nouvelle substance ou non?</l-fr><l-en>2. New substance or not?</l-en></a></li><li><a href="#ex3"><l-fr>3. À toi de choisir les réactifs</l-fr><l-en>3. You choose the reactants</l-en></a></li><li><a href="#ex4"><l-fr>4. Les réactifs seulement</l-fr><l-en>4. Only the reactants</l-en></a></li><li><a href="#ex5"><l-fr>5. Équilibre, puis nomme le type</l-fr><l-en>5. Balance, then name the type</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Quel type de réaction?</l-fr><l-en>1. Which type of reaction?</l-en></h2>
+  <p><l-fr>Lis l’équation et choisis le type. Le modèle joue ensuite la réaction avec les vrais noms.</l-fr><l-en>Read the equation and choose the type. The pattern then plays the reaction with the real names.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Nouvelle substance ou non?</l-fr><l-en>2. New substance or not?</l-en></h2>
+  <p><l-fr>Observe chaque changement et décide. La loupe montre ensuite les particules, avant et après.</l-fr><l-en>Watch each change and decide. The magnifier then shows the particles, before and after.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. À toi de choisir les réactifs</l-fr><l-en>3. You choose the reactants</l-en></h2>
+  <p><l-fr>Prends un ou deux réactifs sur l’étagère pour obtenir le type de réaction demandé.</l-fr><l-en>Take one or two reactants from the shelf to get the type of reaction asked for.</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Les réactifs seulement</l-fr><l-en>4. Only the reactants</l-en></h2>
+  <p><l-fr>Voici les réactifs. Quel type de réaction prévois-tu?</l-fr><l-en>Here are the reactants. Which type of reaction do you predict?</l-en></p>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Équilibre, puis nomme le type</l-fr><l-en>5. Balance, then name the type</l-en></h2>
+  <p><l-fr>Écris un coefficient devant chaque formule, même si c’est 1. Nomme ensuite le type avant de lire l’explication.</l-fr><l-en>Write a coefficient in front of each formula, even if it is 1. Then name the type before you read the explanation.</l-en></p>
+  <div class="equation" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#artifice"><l-fr>La chimie d’un feu d’artifice</l-fr><l-en>The chemistry of fireworks</l-en></a></li><li><a href="#chauffe"><l-fr>Deux chauffe-mains, une seule réaction</l-fr><l-en>Two hand warmers, only one reaction</l-en></a></li></ul>
+
+<section class="notes" id="artifice">
+  <h2><l-fr>La chimie d’un feu d’artifice</l-fr><l-en>The chemistry of fireworks</l-en></h2>
+  <div class="fr"><p>Un feu d’artifice contient des centaines de petites pastilles, les <b>étoiles</b>. Chacune est un point de lumière dans le ciel. Une étoile contient surtout trois choses.</p><ul><li><b>Un oxydant</b>, souvent le perchlorate de potassium. Chauffé, il se décompose et fournit le dioxygène : KClO<sub>4</sub> → KCl + 2 O<sub>2</sub>. L’étoile brûle donc sans attendre l’air.</li><li><b>Un combustible</b>, comme la poudre d’aluminium ou de magnésium. Le métal brûle vers 3000 °C et donne la lumière blanche.</li><li><b>Un sel métallique</b>, qui donne la couleur : le strontium pour le rouge, le baryum pour le vert, le cuivre pour le bleu, le sodium pour le jaune.</li></ul><p>La fusée monte grâce à la poudre noire, un mélange de nitrate de potassium, de charbon et de soufre (75 %, 15 % et 10 % de la masse).</p><p>Ces mélanges sont très dangereux : ils réagissent au moindre choc. Seules des personnes formées les fabriquent et les allument.</p></div>
+  <div class="en"><p>A firework holds hundreds of small pellets called <b>stars</b>. Each one is a point of light in the sky. A star contains three main things.</p><ul><li><b>An oxidizer</b>, often potassium perchlorate. When heated, it decomposes and supplies the oxygen: KClO<sub>4</sub> → KCl + 2 O<sub>2</sub>. So the star burns without waiting for the air.</li><li><b>A fuel</b>, such as powdered aluminum or magnesium. The metal burns at about 3000 °C and gives the white light.</li><li><b>A metal salt</b>, which gives the colour: strontium for red, barium for green, copper for blue, sodium for yellow.</li></ul><p>The rocket rises thanks to black powder, a mixture of potassium nitrate, charcoal and sulfur (75%, 15% and 10% by mass).</p><p>These mixtures are very dangerous: they can react at the slightest shock. Only trained people make them and light them.</p></div>
+</section>
+<section class="notes" id="chauffe">
+  <h2><l-fr>Deux chauffe-mains, une seule réaction</l-fr><l-en>Two hand warmers, only one reaction</l-en></h2>
+  <div class="fr"><p>Un <b>chauffe-mains jetable</b> contient de la poudre de fer, de l’eau, du sel, du charbon et un minéral, la vermiculite. Quand on ouvre l’emballage, l’air entre et le fer rouille. Une équation simplifiée est :</p><p>4 Fe + 3 O<sub>2</sub> + 6 H<sub>2</sub>O → 4 Fe(OH)<sub>3</sub></p><p>Trois réactifs, un seul produit : c’est une synthèse. Un clou qui rouille libère aussi de la chaleur, mais si lentement qu’on ne la sent pas. La poudre de fer offre bien plus de surface à l’air, et le sel accélère la réaction. Le sachet reste chaud pendant des heures. Quand tout le fer a réagi, il ne sert plus.</p><p>Le <b>chauffe-mains qui se recharge</b>, celui où on fait claquer une pastille de métal, contient une solution très concentrée d’acétate de sodium (éthanoate de sodium). La pastille déclenche la formation de cristaux, et la chaleur sort. Dans l’eau chaude, les cristaux se dissolvent et tout recommence. C’est la même substance avant et après : de la chaleur, un solide qui apparaît, mais pas de nouvelle substance.</p></div>
+  <div class="en"><p>A <b>disposable hand warmer</b> contains iron powder, water, salt, charcoal and a mineral called vermiculite. When the package is opened, air comes in and the iron rusts. A simplified equation is:</p><p>4 Fe + 3 O<sub>2</sub> + 6 H<sub>2</sub>O → 4 Fe(OH)<sub>3</sub></p><p>Three reactants, a single product: it is a synthesis. A rusting nail also releases heat, but so slowly that we do not feel it. Iron powder exposes far more surface to the air, and the salt speeds up the reaction. The pouch stays warm for hours. Once all the iron has reacted, it is used up.</p><p>The <b>rechargeable hand warmer</b>, the kind with a small metal disc that clicks, contains a very concentrated solution of sodium acetate (sodium ethanoate). The disc starts the formation of crystals, and heat comes out. In hot water, the crystals dissolve and everything starts again. It is the same substance before and after: heat, a solid that appears, but no new substance.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://chem.libretexts.org/Courses/Anoka-Ramsey_Community_College/Introduction_to_Chemistry/07%3A_Chemical_Reactions/7.02%3A_Evidence_of_a_Chemical_Reaction">LibreTexts: Evidence of a Chemical Reaction</a></li><li><a href="https://www.edu.gov.mb.ca/m12/frpub/ped/sn/dmo_s2/docs/rea_chi_annexes-16-30.pdf">Éducation Manitoba : les réactions chimiques, annexes 16 à 30</a></li><li><a href="https://www.chm.bris.ac.uk/webprojects1997/RebeccaH/">University of Bristol: The Chemistry of Fireworks</a></li><li><a href="https://www.pbs.org/wgbh/nova/article/fireworks-chemistry-colors">PBS Nova: The science of fireworks</a></li><li><a href="https://scienceinschool.org/wp-content/uploads/2012/03/issue21_fireworks_bgd_french.pdf">Science in School : la chimie des feux d’artifice</a></li><li><a href="https://labmuffin.com/air-activated-heat-packs-eye-masks-work/">Lab Muffin: How do air-activated heat packs work?</a></li><li><a href="https://theconversation.com/how-do-instant-heat-packs-work-a-chemist-explains-288396">The Conversation: How do instant heat packs work?</a></li><li><a href="https://chem.libretexts.org/Courses/Duke_University/CHEM_110_Honors_Writing_Projects/Duke_CHEM_110_Fall_2022:_Cox_and_Shorb/Thermochemistry_of_Hand_Warmers_in_Everyday_Life">LibreTexts: Thermochemistry of Hand Warmers</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH3U : C1.1, C2.1</l-fr><l-en>SCH3U curriculum (codes of the French document): C1.1, C2.1</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="equations.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Équilibrer une équation</l-fr><l-en>Balancing an equation</l-en></a>
+<a rel="next" href="synthese.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>La synthèse</l-fr><l-en>Synthesis</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chimie, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sch3u/typesreactions.html" data-title="Types of reactions | SCH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Matter and bonding</a>
+<a data-to="index.html#C">Reactions</a>
+<a data-to="index.html#D">Quantities</a>
+<a data-to="index.html#E">Solutions</a>
+<a data-to="index.html#F">Gases and atmosphere</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mole, gas, acid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sch3u/typesreactions.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chemistry, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

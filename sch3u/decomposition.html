@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La décomposition | SCH3U</title>
+<meta name="description" content="Prédire ce que donne un composé qui se brise, selon sa famille.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ch3/decomposition/lecon.js" defer></script>
+<script src="../assets/chi/outils/molecules.js" defer></script>
+<script src="../assets/chi/outils/chimie.js" defer></script>
+<script src="../assets/ch3/outils/commun.js" defer></script>
+<script src="../assets/ch3/outils/nombres.js" defer></script>
+<script src="../assets/ch3/outils/reactions.js" defer></script>
+<script src="../assets/ch3/outils/decor.js" defer></script>
+<script src="../assets/ch3/decomposition/film.js" defer></script>
+<script src="../assets/ch3/decomposition/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sch3u" data-lesson="decomposition" data-media="../ch3/decomposition/" data-world="ch3C">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Matière et liaisons</a>
+<a href="index.html#C">Réactions</a>
+<a href="index.html#D">Quantités</a>
+<a href="index.html#E">Solutions</a>
+<a href="index.html#F">Gaz et atmosphère</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mole, gaz, acide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sch3u/decomposition.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Réactions chimiques</l-fr><l-en>Chemical reactions</l-en></a></p>
+<h1><l-fr>La décomposition</l-fr><l-en>Decomposition</l-en></h1>
+<p class="intro"><l-fr>Prédire ce que donne un composé qui se brise, selon sa famille.</l-fr><l-en>Predict what a compound gives when it breaks apart, according to its family.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : La décomposition" data-en="Animated lesson: Decomposition">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">La décomposition</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="La décomposition"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#familles"><l-fr>Prédire selon la famille</l-fr><l-en>Predicting from the family</l-en></a></li><li><a href="#tests"><l-fr>Quel gaz est sorti?</l-fr><l-en>Which gas came out?</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>reconnaître une décomposition à son réactif unique</l-fr><l-en>recognize a decomposition by its single reactant</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>écrire la décomposition qui correspond à une synthèse</l-fr><l-en>write the decomposition that corresponds to a synthesis</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>nommer trois sources d’énergie qui brisent un composé</l-fr><l-en>name three sources of energy that break a compound</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>prédire les produits de la décomposition d’un carbonate</l-fr><l-en>predict the products of the decomposition of a carbonate</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>prédire les produits de la décomposition d’un hydroxyde ou d’un chlorate</l-fr><l-en>predict the products of the decomposition of a hydroxide or a chlorate</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>identifier le dioxyde de carbone et le dioxygène par un test</l-fr><l-en>identify carbon dioxide and oxygen with a test</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>expliquer le rôle d’un catalyseur</l-fr><l-en>explain the role of a catalyst</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffe3a1">1</button></td><td><l-fr>L’eau en deux gaz</l-fr><l-en>Water into two gases</l-en></td><td><l-fr>2 H<sub>2</sub>O → 2 H<sub>2</sub> + O<sub>2</sub> : un seul réactif, deux produits.</l-fr><l-en>2 H<sub>2</sub>O → 2 H<sub>2</sub> + O<sub>2</sub>: a single reactant, two products.</l-en></td><td><l-fr>Une décomposition est l’inverse d’une synthèse.</l-fr><l-en>A decomposition is the reverse of a synthesis.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffe3a1">2</button></td><td><l-fr>Il faut de l’énergie</l-fr><l-en>It takes energy</l-en></td><td><l-fr>Composé de deux éléments → les deux éléments.</l-fr><l-en>Compound of two elements → the two elements.</l-en></td><td><l-fr>L’énergie sert à briser les liaisons du composé.</l-fr><l-en>The energy is used to break the bonds of the compound.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Les carbonates</l-fr><l-en>Carbonates</l-en></td><td>CuCO<sub>3</sub> → CuO + CO<sub>2</sub></td><td><l-fr>Carbonate → oxyde du métal + dioxyde de carbone.</l-fr><l-en>Carbonate → oxide of the metal + carbon dioxide.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>Les hydroxydes</l-fr><l-en>Hydroxides</l-en></td><td>Cu(OH)<sub>2</sub> → CuO + H<sub>2</sub>O</td><td><l-fr>Hydroxyde → oxyde du métal + eau.</l-fr><l-en>Hydroxide → oxide of the metal + water.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#cfe0ff">5</button></td><td><l-fr>Les chlorates</l-fr><l-en>Chlorates</l-en></td><td>2 KClO<sub>3</sub> → 2 KCl + 3 O<sub>2</sub></td><td><l-fr>Chlorate → chlorure du métal + dioxygène.</l-fr><l-en>Chlorate → chloride of the metal + oxygen.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Le catalyseur</l-fr><l-en>The catalyst</l-en></td><td><l-fr>2 H<sub>2</sub>O<sub>2</sub> → 2 H<sub>2</sub>O + O<sub>2</sub>, avec MnO<sub>2</sub> sur la flèche.</l-fr><l-en>2 H<sub>2</sub>O<sub>2</sub> → 2 H<sub>2</sub>O + O<sub>2</sub>, with MnO<sub>2</sub> over the arrow.</l-en></td><td><l-fr>Un catalyseur accélère une réaction sans être consommé.</l-fr><l-en>A catalyst speeds up a reaction without being used up.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="familles">
+  <h2><l-fr>Prédire selon la famille</l-fr><l-en>Predicting from the family</l-en></h2>
+  <div class="fr"><p>Regarde l’ion négatif du composé : c’est lui qui donne le gaz.</p><ul><li><b>Deux éléments seulement</b> : le composé redonne ses éléments.<br>2 Ag<sub>2</sub>O → 4 Ag + O<sub>2</sub></li><li><b>Carbonate</b> : oxyde du métal et dioxyde de carbone.<br>ZnCO<sub>3</sub> → ZnO + CO<sub>2</sub></li><li><b>Hydrogénocarbonate</b> : carbonate, eau et dioxyde de carbone.<br>2 NaHCO<sub>3</sub> → Na<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O + CO<sub>2</sub></li><li><b>Hydroxyde</b> : oxyde du métal et eau.<br>Mg(OH)<sub>2</sub> → MgO + H<sub>2</sub>O</li><li><b>Chlorate</b> : chlorure du métal et dioxygène.<br>2 KClO<sub>3</sub> → 2 KCl + 3 O<sub>2</sub></li></ul><p>Le métal garde sa charge. Dans FeCO<sub>3</sub>, le fer est Fe<sup>2+</sup> : l’oxyde est donc FeO.</p><p>Tous les composés ne se brisent pas aussi facilement. À la flamme d’un brûleur, le carbonate et l’hydroxyde de sodium ou de potassium ne se décomposent pas.</p></div>
+  <div class="en"><p>Look at the negative ion of the compound: it is the one that gives the gas.</p><ul><li><b>Only two elements</b>: the compound gives back its elements.<br>2 Ag<sub>2</sub>O → 4 Ag + O<sub>2</sub></li><li><b>Carbonate</b>: oxide of the metal and carbon dioxide.<br>ZnCO<sub>3</sub> → ZnO + CO<sub>2</sub></li><li><b>Hydrogen carbonate</b>: carbonate, water and carbon dioxide.<br>2 NaHCO<sub>3</sub> → Na<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O + CO<sub>2</sub></li><li><b>Hydroxide</b>: oxide of the metal and water.<br>Mg(OH)<sub>2</sub> → MgO + H<sub>2</sub>O</li><li><b>Chlorate</b>: chloride of the metal and oxygen.<br>2 KClO<sub>3</sub> → 2 KCl + 3 O<sub>2</sub></li></ul><p>The metal keeps its charge. In FeCO<sub>3</sub>, iron is Fe<sup>2+</sup>, so the oxide is FeO.</p><p>Not all compounds break apart so easily. In the flame of a burner, the carbonate and the hydroxide of sodium or potassium do not decompose.</p></div>
+</section>
+<section class="notes" id="tests">
+  <h2><l-fr>Quel gaz est sorti?</l-fr><l-en>Which gas came out?</l-en></h2>
+  <div class="fr"><ul><li><b>Dioxyde de carbone</b> : on le fait passer dans l’eau de chaux, qui devient trouble.</li><li><b>Dioxygène</b> : une bûchette encore rouge se rallume.</li><li><b>Dihydrogène</b> : une bûchette allumée provoque un petit « pop ».</li><li><b>Vapeur d’eau</b> : elle se condense en gouttes sur une paroi froide.</li></ul><p>Au laboratoire, sors le tube de l’eau de chaux <b>avant</b> d’éteindre le brûleur. En refroidissant, le gaz se contracte. L’eau de chaux remonterait dans le tube brûlant, qui pourrait éclater.</p><p>La poudre verte vendue sous le nom de carbonate de cuivre contient aussi de l’hydroxyde. En plus du CO<sub>2</sub>, elle dégage donc un peu d’eau.</p></div>
+  <div class="en"><ul><li><b>Carbon dioxide</b>: we pass it through limewater, which turns cloudy.</li><li><b>Oxygen</b>: a glowing splint lights up again.</li><li><b>Hydrogen</b>: a burning splint makes a small “pop”.</li><li><b>Water vapour</b>: it condenses into drops on a cold surface.</li></ul><p>In the laboratory, take the tube out of the limewater <b>before</b> you turn off the burner. As it cools, the gas contracts. The limewater would be drawn up into the very hot tube, which could shatter.</p><p>The green powder sold as copper carbonate also contains hydroxide. So besides CO<sub>2</sub>, it gives off a little water.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Séparer les ions.</b> CaCO<sub>3</sub> ne donne pas Ca + CO<sub>3</sub>. Un groupe CO<sub>3</sub> ne se trouve pas seul dans un flacon.</li><li><b>Oublier l’indice 2.</b> Le gaz s’écrit O<sub>2</sub>, H<sub>2</sub>, N<sub>2</sub> ou Cl<sub>2</sub>, jamais O, H, N ou Cl.</li><li><b>Confondre décomposer et changer d’état.</b> L’eau qui bout reste de l’eau. Pour la décomposer, il faut briser ses liaisons.</li><li><b>Confondre chauffer et brûler.</b> Le carbonate de cuivre ne brûle pas : aucun dioxygène n’entre dans l’équation.</li><li><b>Écrire le catalyseur parmi les réactifs.</b> Il va sur la flèche.</li></ul></div>
+  <div class="en"><ul><li><b>Separating the ions.</b> CaCO<sub>3</sub> does not give Ca + CO<sub>3</sub>. A CO<sub>3</sub> group cannot be found alone in a bottle.</li><li><b>Forgetting the subscript 2.</b> The gas is written O<sub>2</sub>, H<sub>2</sub>, N<sub>2</sub> or Cl<sub>2</sub>, never O, H, N or Cl.</li><li><b>Confusing decomposing with changing state.</b> Boiling water is still water. To decompose it, its bonds must be broken.</li><li><b>Confusing heating with burning.</b> Copper carbonate does not burn: no oxygen enters the equation.</li><li><b>Writing the catalyst among the reactants.</b> It goes over the arrow.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Quatre poudres blanches</l-fr><l-en>1. Four white powders</l-en></a></li><li><a href="#ex2"><l-fr>2. Le solide qui reste</l-fr><l-en>2. The solid that is left</l-en></a></li><li><a href="#ex3"><l-fr>3. Le courant dans l’eau</l-fr><l-en>3. Current through water</l-en></a></li><li><a href="#ex4"><l-fr>4. Des décompositions à équilibrer</l-fr><l-en>4. Decompositions to balance</l-en></a></li><li><a href="#ex5"><l-fr>5. Quel gaz se dégage?</l-fr><l-en>5. Which gas is given off?</l-en></a></li><li><a href="#ex6"><l-fr>6. La masse qui part</l-fr><l-en>6. The mass that leaves</l-en></a></li><li><a href="#ex7"><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></a></li><li><a href="#ex8"><l-fr>8. Explique avec tes mots</l-fr><l-en>8. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Quatre poudres blanches</l-fr><l-en>1. Four white powders</l-en></h2>
+  <p><l-fr>Les étiquettes sont tombées. Chauffe chaque poudre, fais les tests, puis dis de quelle famille elle vient.</l-fr><l-en>The labels have come off. Heat each powder, run the tests, then say which family it comes from.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Le solide qui reste</l-fr><l-en>2. The solid that is left</l-en></h2>
+  <p><l-fr>Écris la formule du solide qui reste dans le tube. Les indices s’écrivent avec des chiffres ordinaires : Al2O3.</l-fr><l-en>Write the formula of the solid left in the tube. Write subscripts as ordinary digits: Al2O3.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Le courant dans l’eau</l-fr><l-en>3. Current through water</l-en></h2>
+  <p><l-fr>Fais passer le courant et lis les deux volumes. Prédis ensuite celui qui manque.</l-fr><l-en>Let the current flow and read the two volumes. Then predict the missing one.</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Des décompositions à équilibrer</l-fr><l-en>4. Decompositions to balance</l-en></h2>
+  <p><l-fr>Écris un coefficient devant chaque formule, même si c’est 1.</l-fr><l-en>Write a coefficient in front of each formula, even if it is 1.</l-en></p>
+  <div class="equation" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Quel gaz se dégage?</l-fr><l-en>5. Which gas is given off?</l-en></h2>
+  <p><l-fr>Regarde la famille de chaque composé.</l-fr><l-en>Look at the family of each compound.</l-en></p>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. La masse qui part</l-fr><l-en>6. The mass that leaves</l-en></h2>
+  <p><l-fr>La masse totale ne change pas.</l-fr><l-en>The total mass does not change.</l-en></p>
+  <div class="calcul" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Explique avec tes mots</l-fr><l-en>8. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="7"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#ciment"><l-fr>Le ciment et son dioxyde de carbone</l-fr><l-en>Cement and its carbon dioxide</l-en></a></li><li><a href="#coussin"><l-fr>Un coussin gonflé en 30 millièmes de seconde</l-fr><l-en>A bag inflated in 30 thousandths of a second</l-en></a></li></ul>
+
+<section class="notes" id="ciment">
+  <h2><l-fr>Le ciment et son dioxyde de carbone</l-fr><l-en>Cement and its carbon dioxide</l-en></h2>
+  <div class="fr"><p>Pour faire du ciment, on chauffe du calcaire, du CaCO<sub>3</sub>, avec de l’argile, dans un four à plus de 1200 °C.</p><p>CaCO<sub>3</sub> → CaO + CO<sub>2</sub></p><p>Le ciment cause environ 8 % des rejets mondiaux de dioxyde de carbone. À peu près 60 % de ce gaz ne vient pas du combustible du four : il sort du calcaire lui-même. Un four chauffé à l’électricité propre en rejetterait donc encore.</p><p>Pour réduire ces rejets, on remplace une partie du calcaire cuit par d’autres poudres, ou on capte le gaz à la sortie du four.</p></div>
+  <div class="en"><p>To make cement, limestone, CaCO<sub>3</sub>, is heated with clay in a kiln at more than 1,200 °C.</p><p>CaCO<sub>3</sub> → CaO + CO<sub>2</sub></p><p>Cement causes about 8% of the world’s carbon dioxide emissions. About 60% of this gas does not come from the fuel of the kiln: it comes out of the limestone itself. So a kiln heated with clean electricity would still release some.</p><p>To reduce these emissions, part of the fired limestone is replaced by other powders, or the gas is captured as it leaves the kiln.</p></div>
+</section>
+<section class="notes" id="coussin">
+  <h2><l-fr>Un coussin gonflé en 30 millièmes de seconde</l-fr><l-en>A bag inflated in 30 thousandths of a second</l-en></h2>
+  <div class="fr"><p>Lors d’un choc, un capteur envoie un signal électrique au volant. Dans les premiers coussins gonflables, il chauffait de l’azoture de sodium, un solide blanc.</p><p>2 NaN<sub>3</sub> → 2 Na + 3 N<sub>2</sub></p><p>Environ 130 g de solide donnaient 67 L de diazote en 0,03 seconde. Le sodium formé est dangereux. Le fabricant ajoutait donc d’autres solides qui le changeaient aussitôt en composés moins nocifs.</p><p>L’azoture de sodium est très toxique. La plupart des fabricants l’ont remplacé par le nitrate de guanidine, qui se décompose en donnant surtout du diazote et de la vapeur d’eau.</p></div>
+  <div class="en"><p>In a crash, a sensor sends an electric signal to the steering wheel. In the first airbags, it heated sodium azide, a white solid.</p><p>2 NaN<sub>3</sub> → 2 Na + 3 N<sub>2</sub></p><p>About 130 g of solid gave 67 L of nitrogen in 0.03 seconds. The sodium formed is dangerous. So the manufacturer added other solids that changed it at once into less harmful compounds.</p><p>Sodium azide is very toxic. Most manufacturers have replaced it with guanidine nitrate, which decomposes mostly into nitrogen and water vapour.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://skybrary.aero/articles/chemical-oxygen-generators">SKYbrary: Chemical Oxygen Generators</a></li><li><a href="https://edu.rsc.org/experiments/electrolysis-using-a-microscale-hoffman-apparatus/541.article">RSC Education: Electrolysis using a microscale Hoffman apparatus</a></li><li><a href="https://edu.rsc.org/resources/hydrogen-peroxide-decomposition/831.article">RSC Education: Hydrogen peroxide decomposition</a></li><li><a href="https://www.wri.org/update/laying-foundation-cement-and-concrete-decarbonization">World Resources Institute: Cement and concrete decarbonization</a></li><li><a href="https://www.scientificamerican.com/article/how-do-air-bags-work/">Scientific American: How do air bags work?</a></li><li><a href="https://teachchemistry.org/pdf/2021/11/23/14/57/21/53524b03-0cd7-468a-91d5-9688ef155ba7/the-story-behind-defective-airbags.pdf">ChemMatters (ACS): The story behind defective airbags</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH3U : C1.2, C2.1, C2.2</l-fr><l-en>SCH3U curriculum (codes of the French document): C1.2, C2.1, C2.2</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="synthese.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La synthèse</l-fr><l-en>Synthesis</l-en></a>
+<a rel="next" href="oxydes.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Les oxydes et l’eau</l-fr><l-en>Oxides and water</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chimie, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sch3u/decomposition.html" data-title="Decomposition | SCH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Matter and bonding</a>
+<a data-to="index.html#C">Reactions</a>
+<a data-to="index.html#D">Quantities</a>
+<a data-to="index.html#E">Solutions</a>
+<a data-to="index.html#F">Gases and atmosphere</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mole, gas, acid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sch3u/decomposition.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chemistry, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
