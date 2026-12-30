@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La quantité de mouvement | SPH4U</title>
+<meta name="description" content="Qu’est-ce qui est le plus dur à arrêter : une rondelle à 160 km/h ou un camion qui roule au pas? Apprends à calculer la quantité de mouvement, à l’additionner comme un vecteur et à la distinguer de l’énergie.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="La quantité de mouvement | SPH4U">
+<meta property="og:description" content="Qu’est-ce qui est le plus dur à arrêter : une rondelle à 160 km/h ou un camion qui roule au pas? Apprends à calculer la quantité de mouvement, à l’additionner comme un vecteur et à la distinguer de l’énergie.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyC.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/phy/quantite/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/phy/outils/physique.js" defer></script>
+<script src="../assets/phy/outils/energie.js" defer></script>
+<script src="../assets/ph3/outils/b1.js" defer></script>
+<script src="../assets/ph3/outils/b2.js" defer></script>
+<script src="../assets/phy/quantite/film.js" defer></script>
+<script src="../assets/phy/quantite/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph4u" data-lesson="quantite" data-media="../phy/quantite/" data-world="phyC">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Dynamique</a>
+<a href="index.html#C">Énergie</a>
+<a href="index.html#E">Lumière</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph4u/quantite.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Énergie et quantité de mouvement</l-fr><l-en>Energy and momentum</l-en></a></p>
+<h1><l-fr>La quantité de mouvement</l-fr><l-en>Momentum</l-en></h1>
+<p class="intro"><l-fr>Qu’est-ce qui est le plus dur à arrêter : une rondelle à 160 km/h ou un camion qui roule au pas? Apprends à calculer la quantité de mouvement, à l’additionner comme un vecteur et à la distinguer de l’énergie.</l-fr><l-en>What is harder to stop: a puck at 160 km/h or a truck at walking pace? Learn to calculate momentum, to add it as a vector and to tell it apart from energy.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : La quantité de mouvement" data-en="Animated lesson: Momentum">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">La quantité de mouvement</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="La quantité de mouvement"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#formules"><l-fr>Les formules et leurs lettres</l-fr><l-en>The formulas and their letters</l-en></a></li><li><a href="#methode"><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></a></li><li><a href="#erreurs"><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>calculer la quantité de mouvement d’un objet</l-fr><l-en>calculate the momentum of an object</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>donner son sens avec un signe ou une direction</l-fr><l-en>give its direction with a sign or an angle</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>additionner deux quantités de mouvement à angle droit</l-fr><l-en>add two momenta at right angles</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>additionner des vecteurs obliques avec leurs composantes</l-fr><l-en>add slanted vectors with their components</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>relier la force résultante à la variation de p</l-fr><l-en>relate the net force to the change in p</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>distinguer la quantité de mouvement de l’énergie cinétique</l-fr><l-en>tell momentum apart from kinetic energy</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#f8dcf3">1</button></td><td><l-fr>Masse fois vitesse</l-fr><l-en>Mass times velocity</l-en></td><td><l-fr><span class="vec">p</span> = m<span class="vec">v</span>, en kilogrammes-mètres par seconde (kg·m/s).</l-fr><l-en><span class="vec">p</span> = m<span class="vec">v</span>, in kilogram-metres per second (kg·m/s).</l-en></td><td><l-fr>Un objet arrêté n’a pas de quantité de mouvement.</l-fr><l-en>An object at rest has no momentum.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#f8dcf3">2</button></td><td><l-fr>Un vecteur</l-fr><l-en>A vector</l-en></td><td><l-fr>En ligne droite, un signe suffit pour donner le sens.</l-fr><l-en>Along a line, a sign is enough to give the direction.</l-en></td><td><l-fr>Le total d’un groupe est la somme des vecteurs, pas celle des grandeurs.</l-fr><l-en>The total for a group is the sum of the vectors, not of their sizes.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Bout à bout</l-fr><l-en>Tip to tail</l-en></td><td><l-fr>18 000 + 24 000 ne donne pas la réponse : les directions sont différentes.</l-fr><l-en>18,000 + 24,000 is not the answer: the directions are different.</l-en></td><td><l-fr>L’angle vient de la tangente : tan θ = 18 000 ÷ 24 000.</l-fr><l-en>The angle comes from the tangent: tan θ = 18,000 ÷ 24,000.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>Avec des composantes</l-fr><l-en>With components</l-en></td><td><l-fr>p<sub>x</sub> = p cos θ et p<sub>y</sub> = p sin θ, avec θ mesuré à partir de l’est.</l-fr><l-en>p<sub>x</sub> = p cos θ and p<sub>y</sub> = p sin θ, with θ measured from the east.</l-en></td><td><l-fr>Une colonne pour x, une colonne pour y : on ne les mélange jamais.</l-fr><l-en>One column for x, one column for y: they never mix.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffd9d3">5</button></td><td><l-fr>Combien de temps pour arrêter?</l-fr><l-en>How long to stop?</l-en></td><td><l-fr><span class="vec">F</span><sub>rés</sub> = Δ<span class="vec">p</span> ÷ Δt</l-fr><l-en><span class="vec">F</span><sub>net</sub> = Δ<span class="vec">p</span> ÷ Δt</l-en></td><td><l-fr>Si la masse ne change pas, Δp = mΔv, et on retrouve F<sub>rés</sub> = ma.</l-fr><l-en>If the mass does not change, Δp = mΔv, and this becomes F<sub>net</sub> = ma.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Même p, énergie différente</l-fr><l-en>Same p, different energy</l-en></td><td><l-fr>p est un vecteur. E<sub>c</sub> n’a pas de direction et n’est jamais négative.</l-fr><l-en>p is a vector. E<sub>k</sub> has no direction and is never negative.</l-en></td><td><l-fr>E<sub>c</sub> = p<sup>2</sup> ÷ 2m</l-fr><l-en>E<sub>k</sub> = p<sup>2</sup> ÷ 2m</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Temps ou distance?</l-fr><l-en>Time or distance?</l-en></td><td><l-fr>Force × durée = variation de p.</l-fr><l-en>Force × time = change in p.</l-en></td><td><l-fr>Force × distance = variation de E<sub>c</sub>.</l-fr><l-en>Force × distance = change in E<sub>k</sub>.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="formules">
+  <h2><l-fr>Les formules et leurs lettres</l-fr><l-en>The formulas and their letters</l-en></h2>
+  <div class="fr"><p>Quantité de mouvement : <b><span class="vec">p</span> = m<span class="vec">v</span></b>. Deuxième loi de Newton : <b><span class="vec">F</span><sub>rés</sub> = Δ<span class="vec">p</span> ÷ Δt</b>.</p><p>Lien avec l’énergie : <b>E<sub>c</sub> = p<sup>2</sup> ÷ 2m</b>.</p><div class="defile"><table><thead><tr><th>Lettre</th><th>Ce qu’elle mesure</th><th>Unité</th></tr></thead><tbody><tr><th><span class="vec">p</span></th><td>quantité de mouvement, un vecteur dans le sens de la vitesse</td><td>kg·m/s</td></tr><tr><th>m</th><td>masse</td><td>kilogramme (kg)</td></tr><tr><th><span class="vec">v</span></th><td>vitesse vectorielle</td><td>m/s</td></tr><tr><th>Δ<span class="vec">p</span></th><td>variation : <span class="vec">p</span><sub>2</sub> − <span class="vec">p</span><sub>1</sub></td><td>kg·m/s</td></tr><tr><th><span class="vec">F</span><sub>rés</sub></th><td>force résultante moyenne</td><td>newton (N)</td></tr><tr><th>Δt</th><td>durée</td><td>seconde (s)</td></tr></tbody></table></div><p>Un newton-seconde (N·s) est la même unité qu’un kg·m/s.</p><p>En deux dimensions : p<sub>x</sub> = p cos θ, p<sub>y</sub> = p sin θ, puis p = √(p<sub>x</sub><sup>2</sup> + p<sub>y</sub><sup>2</sup>) et tan θ = p<sub>y</sub> ÷ p<sub>x</sub>.</p></div>
+  <div class="en"><p>Momentum: <b><span class="vec">p</span> = m<span class="vec">v</span></b>. Newton’s second law: <b><span class="vec">F</span><sub>net</sub> = Δ<span class="vec">p</span> ÷ Δt</b>.</p><p>Link with energy: <b>E<sub>k</sub> = p<sup>2</sup> ÷ 2m</b>.</p><div class="defile"><table><thead><tr><th>Letter</th><th>What it measures</th><th>Unit</th></tr></thead><tbody><tr><th><span class="vec">p</span></th><td>momentum, a vector in the direction of the velocity</td><td>kg·m/s</td></tr><tr><th>m</th><td>mass</td><td>kilogram (kg)</td></tr><tr><th><span class="vec">v</span></th><td>velocity</td><td>m/s</td></tr><tr><th>Δ<span class="vec">p</span></th><td>change: <span class="vec">p</span><sub>2</sub> − <span class="vec">p</span><sub>1</sub></td><td>kg·m/s</td></tr><tr><th><span class="vec">F</span><sub>net</sub></th><td>average net force</td><td>newton (N)</td></tr><tr><th>Δt</th><td>time taken</td><td>second (s)</td></tr></tbody></table></div><p>One newton-second (N·s) is the same unit as one kg·m/s.</p><p>In two dimensions: p<sub>x</sub> = p cos θ, p<sub>y</sub> = p sin θ, then p = √(p<sub>x</sub><sup>2</sup> + p<sub>y</sub><sup>2</sup>) and tan θ = p<sub>y</sub> ÷ p<sub>x</sub>.</p></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></h2>
+  <div class="fr"><p>Un chien de 30 kg court vers l’est à 8,0 m/s. Un enfant à vélo (45 kg en tout) roule à 5,0 m/s, à 40° au sud de l’ouest. Quelle est leur quantité de mouvement totale? Quelle force moyenne arrêterait le chien en 1,5 s?</p><ol><li><b>Choisis les axes.</b> x vers l’est, y vers le nord.</li><li><b>Calcule les grandeurs.</b> Chien : 30 × 8,0 = 240 kg·m/s. Vélo : 45 × 5,0 = 225 kg·m/s.</li><li><b>Trouve les composantes.</b> Chien : (240 ; 0). Vélo : (−225 cos 40° ; −225 sin 40°) = (−172 ; −145).</li><li><b>Additionne les colonnes.</b> p<sub>x</sub> = 240 − 172 = 68. p<sub>y</sub> = −145.</li><li><b>Recompose.</b> p = √(68<sup>2</sup> + 145<sup>2</sup>) = <b>160 kg·m/s</b>, à tan<sup>−1</sup>(145 ÷ 68) = <b>65° au sud de l’est</b>.</li><li><b>La force.</b> F = Δp ÷ Δt = 240 ÷ 1,5 = <b>160 N</b>, vers l’ouest.</li></ol><p>Vérifie le bon sens : le total est plus petit que 240 + 225, car les deux vont presque en sens opposés.</p></div>
+  <div class="en"><p>A 30 kg dog runs east at 8.0 m/s. A child on a bike (45 kg in all) rides at 5.0 m/s, 40° south of west. What is their total momentum? What average force would stop the dog in 1.5 s?</p><ol><li><b>Choose the axes.</b> x to the east, y to the north.</li><li><b>Calculate the sizes.</b> Dog: 30 × 8.0 = 240 kg·m/s. Bike: 45 × 5.0 = 225 kg·m/s.</li><li><b>Find the components.</b> Dog: (240, 0). Bike: (−225 cos 40°, −225 sin 40°) = (−172, −145).</li><li><b>Add the columns.</b> p<sub>x</sub> = 240 − 172 = 68. p<sub>y</sub> = −145.</li><li><b>Put it back together.</b> p = √(68<sup>2</sup> + 145<sup>2</sup>) = <b>160 kg·m/s</b>, at tan<sup>−1</sup>(145 ÷ 68) = <b>65° south of east</b>.</li><li><b>The force.</b> F = Δp ÷ Δt = 240 ÷ 1.5 = <b>160 N</b>, to the west.</li></ol><p>Check that it makes sense: the total is smaller than 240 + 225, because the two go almost in opposite directions.</p></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Additionner les grandeurs.</b> 3 vers l’est et 4 vers le nord font 5, pas 7.</li><li><b>Oublier le signe d’un objet qui recule.</b> Sa vitesse est négative, donc sa quantité de mouvement aussi.</li><li><b>Laisser la vitesse en km/h.</b> Divise d’abord par 3,6.</li><li><b>Confondre p et E<sub>c</sub>.</b> p a une direction et suit la vitesse. E<sub>c</sub> n’en a pas et suit le carré de la vitesse.</li><li><b>Écrire la réponse en newtons.</b> p se donne en kg·m/s ou en N·s.</li></ul></div>
+  <div class="en"><ul><li><b>Adding the sizes.</b> 3 to the east and 4 to the north make 5, not 7.</li><li><b>Forgetting the sign of an object going backward.</b> Its velocity is negative, so its momentum is too.</li><li><b>Leaving the speed in km/h.</b> Divide by 3.6 first.</li><li><b>Mixing up p and E<sub>k</sub>.</b> p has a direction and follows the speed. E<sub>k</sub> has none and follows the square of the speed.</li><li><b>Giving the answer in newtons.</b> p is given in kg·m/s or in N·s.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Deux chariots, un seul frein</l-fr><l-en>1. Two carts, the same brake</l-en></a></li><li><a href="#ex2"><l-fr>2. Compose le total</l-fr><l-en>2. Build the total</l-en></a></li><li><a href="#ex3"><l-fr>3. Du plus petit p au plus grand</l-fr><l-en>3. From the smallest p to the greatest</l-en></a></li><li><a href="#ex4"><l-fr>4. Avec ou sans direction?</l-fr><l-en>4. With or without a direction?</l-en></a></li><li><a href="#ex5"><l-fr>5. Calcule</l-fr><l-en>5. Calculate</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Deux chariots, un seul frein</l-fr><l-en>1. Two carts, the same brake</l-en></h2>
+  <p><l-fr>Le même frottement ralentit les deux chariots. Règle le chariot du bas pour réussir chaque défi, puis lance.</l-fr><l-en>The same friction slows both carts. Set the lower cart to meet each challenge, then launch.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Compose le total</l-fr><l-en>2. Build the total</l-en></h2>
+  <p><l-fr>La première personne patine déjà. Choisis la vitesse et la direction de la deuxième pour obtenir la quantité de mouvement totale demandée.</l-fr><l-en>The first skater is already moving. Choose the speed and direction of the second one to get the total momentum asked for.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Du plus petit p au plus grand</l-fr><l-en>3. From the smallest p to the greatest</l-en></h2>
+  <p><l-fr>Multiplie dans ta tête, puis range.</l-fr><l-en>Multiply in your head, then put them in order.</l-en></p>
+  <div class="ordre" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Avec ou sans direction?</l-fr><l-en>4. With or without a direction?</l-en></h2>
+  <p><l-fr>Un vecteur a une grandeur et une direction. Un scalaire n’a qu’une valeur.</l-fr><l-en>A vector has a size and a direction. A scalar has only a value.</l-en></p>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Calcule</l-fr><l-en>5. Calculate</l-en></h2>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#cargo"><l-fr>Arrêter un cargo des Grands Lacs</l-fr><l-en>Stopping a Great Lakes freighter</l-en></a></li><li><a href="#train"><l-fr>Pourquoi un train ne peut pas t’éviter</l-fr><l-en>Why a train cannot avoid you</l-en></a></li><li><a href="#lumiere"><l-fr>La lumière pousse</l-fr><l-en>Light pushes</l-en></a></li></ul>
+
+<section class="notes" id="cargo">
+  <h2><l-fr>Arrêter un cargo des Grands Lacs</l-fr><l-en>Stopping a Great Lakes freighter</l-en></h2>
+  <div class="fr"><p>Les plus longs cargos des Grands Lacs mesurent plus de 300 mètres et transportent plus de 60 000 tonnes de minerai de fer. Ils avancent pourtant à la vitesse d’un vélo, environ 23 km/h.</p><p>À elle seule, la cargaison a près de 400 millions de kg·m/s. C’est la quantité de mouvement de 10 000 voitures sur l’autoroute! Il faut alors plus d’un kilomètre et demi pour s’arrêter.</p><p>À bord, on prépare donc chaque arrivée au port longtemps d’avance. Et près d’un de ces navires, un petit bateau doit toujours céder le passage.</p></div>
+  <div class="en"><p>The longest freighters on the Great Lakes are over 300 metres long and carry more than 60,000 tonnes of iron ore. Yet they move at the speed of a bicycle, about 23 km/h.</p><p>The cargo alone has nearly 400 million kg·m/s. That is the momentum of 10,000 cars on the highway! Stopping then takes more than a kilometre and a half.</p><p>So the crew prepares every arrival in port long in advance. And near one of these ships, a small boat should always give way.</p></div>
+</section>
+<section class="notes" id="train">
+  <h2><l-fr>Pourquoi un train ne peut pas t’éviter</l-fr><l-en>Why a train cannot avoid you</l-en></h2>
+  <div class="fr"><p>Un train de marchandises qui roule à 100 km/h a besoin d’environ deux kilomètres pour s’arrêter. Quand la personne aux commandes aperçoit quelqu’un sur les rails, il est déjà trop tard.</p><p>Un long train peut dépasser 10 000 tonnes. À 100 km/h, cela fait près de 300 millions de kg·m/s. Les freins serrent toutes les roues, mais l’acier glisse facilement sur l’acier : la force est petite pour une telle masse.</p><p>Le temps d’arrêt est Δp ÷ F. Avec une énorme quantité de mouvement et une force limitée, il se compte en minutes.</p></div>
+  <div class="en"><p>A freight train travelling at 100 km/h needs about two kilometres to stop. By the time the engineer sees someone on the tracks, it is already too late.</p><p>A long train can have a mass of more than 10,000 tonnes. At 100 km/h, that makes nearly 300 million kg·m/s. The brakes grip every wheel, but steel slides easily on steel: the force is small for such a mass.</p><p>The stopping time is Δp ÷ F. With a huge momentum and a limited force, it is counted in minutes.</p></div>
+</section>
+<section class="notes" id="lumiere">
+  <h2><l-fr>La lumière pousse</l-fr><l-en>Light pushes</l-en></h2>
+  <div class="fr"><p>La lumière n’a pas de masse, et pourtant elle a une quantité de mouvement. Pour elle, p = mv ne marche plus : il faut une formule du 20<sup>e</sup> siècle.</p><p>En 2019, le petit satellite LightSail 2 a déployé une voile brillante de 32 mètres carrés. En rebondissant dessus, la lumière du Soleil lui donnait une minuscule poussée, environ le poids d’un grain de riz.</p><p>Mais cette poussée ne s’arrête jamais. Force fois durée : après des semaines, l’orbite avait changé, sans une goutte de carburant. Le satellite a volé pendant près de trois ans et demi.</p></div>
+  <div class="en"><p>Light has no mass, and yet it has momentum. For light, p = mv no longer works: it takes a formula from the 20th century.</p><p>In 2019, the small satellite LightSail 2 unfolded a shiny sail of 32 square metres. As sunlight bounced off it, it gave the sail a tiny push, about the weight of a grain of rice.</p><p>But this push never stops. Force times time: after a few weeks, the orbit had changed, without a drop of fuel. The satellite flew for nearly three and a half years.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.marxists.org/reference/subject/philosophy/works/en/newton.htm">Newton : Principes mathématiques, deuxième loi (en anglais)</a></li><li><a href="https://www.worldatlas.com/bodies-of-water/how-long-it-takes-a-great-lakes-freighter-to-stop.html">WorldAtlas : How long it takes a Great Lakes freighter to stop</a></li><li><a href="https://www.operationlifesaver.ca/rail-safety-faq/">Opération Gareautrain : questions fréquentes</a></li><li><a href="https://www.planetary.org/lightsail">The Planetary Society : LightSail</a></li><li><a href="https://planetary.org/articles/lightsail-2-completes-mission">The Planetary Society : LightSail 2 completes its mission</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : ['C1.1', 'C1.2', 'C2.4']</l-fr><l-en>SPH4U curriculum (codes of the French document): ['C1.1', 'C1.2', 'C2.4']</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="pertes.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Le frottement et l’énergie thermique</l-fr><l-en>Friction and thermal energy</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph4u/quantite.html" data-title="Momentum | SPH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Dynamics</a>
+<a data-to="index.html#C">Energy</a>
+<a data-to="index.html#E">Light</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph4u/quantite.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
