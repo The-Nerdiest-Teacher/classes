@@ -1,0 +1,24 @@
+const ACTIVITES = {
+  /* a formula, and the two words of its name with an empty place in front of each: the student chooses the prefixes */
+  compose(root) {
+    const P = ['CO₂', 'N₂O₃', ['Ca²⁺', 'Br⁻'], 'SF₄', 'NO', 'P₂O₅', ['Al³⁺', 'O²⁻'], 'BF₃', 'S₂Cl₂', 'XeF₄', ['Mg²⁺', 'Cl⁻'], 'CO', 'N₂O₅', 'IF₇', ['Na⁺', 'O²⁻'], 'PCl₅', 'Cl₂O', 'CCl₄'], PR = [0, 1, 2, 3, 4, 5, 6, 7], V = { n: 0, a: -1, b: -1, ok: false };
+    const base = q => typeof q === 'string' ? (M => ({ E: M.E, X: Ma.ELEM[M.E[0][0]], Y: Ma.RACINE[M.E[1][0]], f: q, n: M.n }))(Ma.mol(q)) : (s => ({ E: null, X: Q3.ion(q[0]).n, Y: Q3.ion(q[1]).n, f: s.f, n: s.n, q }))(Q3.sel(...q)), colle = (p, w) => p === 'mono' && w[0] === 'o' ? 'mon' : p; let B = base(P[0]), suite;
+    const S = S3.labo(root, 18, 6.4, [10, 8.4], (d, t) => {
+      const v = d.v, k = LG === 'en' ? 1 : 0, ion = !B.E; if (zone.firstChild) zone.firstChild.style.order = k; const  [ex, ey] = ion ? ['', ''] : [B.E[0][0], B.E[1][0]], cx = ion ? '#1f55e0' : Ma.MOT[ex], cy = ion ? '#c2262e' : Ma.MOT[ey], T = i => i < 0 ? '…' : colle(Ma.PREF[i][k], i === V.b ? B.Y[k] : B.X[k]), X = [[V.a > 0 || V.a < 0 ? T(V.a) : '', Ma.COMPTE, 800], [B.X[k], cx, 700]], Y = [[V.b < 0 ? '…' : V.b ? colle(Ma.PREF[V.b][k], B.Y[k]) : '', Ma.COMPTE, 800], [B.Y[k], cy, 700]]; if (V.a > 0) X[0][0] = Ma.PREF[V.a][k];
+      if (ion) Ma.rangees(...B.q, V.ok ? Q3.sel(...B.q).a : 0, V.ok ? Q3.sel(...B.q).b : 0, -Math.max(Q3.sel(...B.q).a * Q3.ion(B.q[0]).q, 1) * .5, v ? 2.4 : 1.35, 1, V.ok ? 1 : 0, { fond: 0 }); else Ma.molecule(B.f, v ? 0 : -4.6, v ? 2.3 : .95, { z: v ? 1.0 : 1.05, ry: .7 * Math.sin(t * .5) });
+      const F = ion ? Ma.ecrit(...B.q) : Ma.ecritMol(B.f), xf = v ? 0 : ion ? (V.ok ? -5.2 : 0) : 3.6; D.mots(F, xf, v ? -.75 : ion && !V.ok ? .9 : 1.0, v ? 1.35 : 1.8, 1);
+      const vide = X[0][0] || /^[^aeiouyéh]/.test(B.X[0]), W = k ? [X[0], [X[1][0] + ' ', cx, 700], ...Y] : [...Y, [vide ? ' de ' : ' d’', INK, 700], ...X], l = D.width(W.map(q => q[0]).join(''), 100, 750) / 100; D.plaque(0, v ? -3.05 : -2.2, v ? 9.7 : 15.5, v ? 1.7 : 1.7, '#ffffff', 1, .14); D.mots(W.filter(q => q[0].trim() || q[0] === ' de '), 0, v ? -3.05 : -2.2, Math.min(v ? .72 : .98, (v ? 9.0 : 14.6) / l), 1);
+    }, { but: ['', ''], bas: 1 });
+    const zone = el('div'); S.z.before(zone); zone.style.cssText = 'display:grid;gap:10px;margin:14px 0';
+    const dire = () => {
+      V.ok = false; suite.style.display = 'none'; if (V.a < 0 || V.b < 0) return S.dit('Choisis un préfixe, ou « aucun », pour chaque mot.', 'Choose a prefix, or “none”, for each word.'); const M = B.n.map(q => q[0].toUpperCase() + q.slice(1));
+      if (!B.E) { if (V.a || V.b) return S.dit(`${Q3.ion(B.q[0]).f} est un métal : le composé est ionique, et les charges suffisent.`, `${Q3.ion(B.q[0]).f} is a metal: the compound is ionic, and the charges are enough.`); V.ok = true; suite.style.display = ''; return S.dit(`<b>Oui!</b> ${M[0]} : un composé ionique, sans préfixe.`, `<b>Yes!</b> ${M[1]}: an ionic compound, without a prefix.`); }
+      const [[x, i], [y, j]] = B.E; if (V.b !== j) return V.b ? S.dit(`Regarde l’indice de ${y} dans la formule.`, `Look at the subscript of ${y} in the formula.`) : S.dit(`Deux non-métaux : « ${B.Y[0]} » a toujours un préfixe.`, `Two non-metals: “${B.Y[1]}” always has a prefix.`); if (V.a === 1) return S.dit('Pour le premier élément de la formule, on n’écrit pas « mono ».', 'For the first element of the formula, we don’t write “mono”.'); if (V.a !== (i > 1 ? i : 0)) return S.dit(`Compte les atomes ${x} dans la formule.`, `Count the ${x} atoms in the formula.`); V.ok = true; suite.style.display = ''; S.dit(`<b>Oui!</b> ${B.f} : ${B.n[0]}.`, `<b>Yes!</b> ${B.f}: ${B.n[1]}.`);
+    };
+    const poser = n => { Object.assign(V, { n, a: -1, b: -1, ok: false }); B = base(P[n]); S.but.innerHTML = bi(`Quel est le nom de <b>${B.f}</b>?`, `What is the name of <b>${B.f}</b>?`); zone.innerHTML = ''; const C = PR.map(i => i ? Ma.PREF[i] : ['aucun', 'none']); [['Y', 'b'], ['X', 'a']].forEach(([w, k]) => { const d = el('div', 'rang'), e = el('span', '', bi('Devant <b>' + B[w][0] + '</b> :', 'In front of <b>' + B[w][1] + '</b>:')); d.style.alignItems = 'center'; e.style.minWidth = '10.5em'; d.append(e); zone.append(d); Ch.choix(d, C, -1, i => { V[k] = i; dire(); }).zone.style.margin = 0; }); dire(); };
+    suite = S.bouton('Un autre composé', 'Another compound', () => poser((V.n + 1) % P.length)); poser(0);
+  },
+
+  /* endless: molecules and salts mixed, from the name to the formula or the other way */
+  noms: root => Ma.nommeur(root, ['N₂O₄', ['Fe³⁺', 'O²⁻'], 'SF₆', 'CO', ['Ca²⁺', 'Cl⁻'], 'PCl₃', 'NO₂', ['NH₄⁺', 'Cl⁻'], 'SO₃', 'S₂Cl₂', ['Cu²⁺', 'S²⁻'], 'CF₄', 'P₄O₁₀', ['Al³⁺', 'F⁻'], 'N₂O', 'BrF₅', ['Na⁺', 'NO₃⁻'], 'SiF₄', 'N₂O₅', ['Zn²⁺', 'O²⁻'], 'SO₂', 'BF₃', ['Mg²⁺', 'OH⁻'], 'CCl₄', 'NCl₃', ['Sn⁴⁺', 'Cl⁻'], 'P₂O₅', 'XeF₂', ['K⁺', 'I⁻'], 'N₂O₃', 'IF₇', 'Cl₂O'])
+};
