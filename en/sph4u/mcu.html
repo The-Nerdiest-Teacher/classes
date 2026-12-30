@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turning is accelerating | SPH4U</title>
+<meta name="description" content="In the hammer throw, the world champions are Canadian. Their hammer turns at 28 m/s: why does it accelerate even when its speed no longer changes, and where does it go when it is released?">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<meta property="og:title" content="Turning is accelerating | SPH4U">
+<meta property="og:description" content="In the hammer throw, the world champions are Canadian. Their hammer turns at 28 m/s: why does it accelerate even when its speed no longer changes, and where does it go when it is released?">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyB.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/phy/mcu/lecon.js" defer></script>
+<script src="../../assets/ph3/outils/decor.js" defer></script>
+<script src="../../assets/phy/outils/physique.js" defer></script>
+<script src="../../assets/phy/outils/dynamique.js" defer></script>
+<script src="../../assets/phy/mcu/film.js" defer></script>
+<script src="../../assets/phy/mcu/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sph4u" data-lesson="mcu" data-media="../phy/mcu/" data-world="phyB">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Dynamics</a>
+<a href="index.html#E">Light</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sph4u/mcu.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Dynamique</l-fr><l-en>Dynamics</l-en></a></p>
+<h1><l-fr>Tourner, c’est accélérer</l-fr><l-en>Turning is accelerating</l-en></h1>
+<p class="intro"><l-fr>Au lancer du marteau, les championnes et les champions du monde sont canadiens. Leur marteau tourne à 28 m/s : pourquoi accélère-t-il même quand sa vitesse ne change plus, et où va-t-il quand on le lâche?</l-fr><l-en>In the hammer throw, the world champions are Canadian. Their hammer turns at 28 m/s: why does it accelerate even when its speed no longer changes, and where does it go when it is released?</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Tourner, c’est accélérer" data-en="Animated lesson: Turning is accelerating">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Tourner, c’est accélérer</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Tourner, c’est accélérer"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#demo"><l-fr>Une autre démonstration, avec des triangles</l-fr><l-en>Another proof, with triangles</l-en></a></li><li><a href="#choisir"><l-fr>Quelle formule choisir?</l-fr><l-en>Which formula?</l-en></a></li><li><a href="#exemple"><l-fr>Une éolienne de Chatham-Kent</l-fr><l-en>A wind turbine in Chatham-Kent</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>passer des tours par minute à la fréquence et à la période</l-fr><l-en>go from revolutions per minute to frequency and period</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>dessiner la vitesse et l’accélération d’un objet qui tourne</l-fr><l-en>draw the velocity and the acceleration of a turning object</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>démontrer que a = v<sup>2</sup> ÷ r</l-fr><l-en>derive a = v<sup>2</sup> ÷ r</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>choisir la bonne formule selon ce qui reste constant</l-fr><l-en>choose the right formula from what stays constant</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>prévoir le trajet d’un objet qu’on lâche</l-fr><l-en>predict the path of an object that is released</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#c6d4ff">1</button></td><td><l-fr>Un tour, une période</l-fr><l-en>One turn, one period</l-en></td><td><l-fr>La période est la même pour tout le manège. La vitesse, elle, augmente avec le rayon.</l-fr><l-en>The period is the same for the whole merry-go-round. The speed increases with the radius.</l-en></td><td><l-fr>Pour un nombre de tours par minute, divise par 60 : tu obtiens la fréquence en hertz.</l-fr><l-en>For a number of revolutions per minute, divide by 60: you get the frequency in hertz.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#c6d4ff">2</button></td><td><l-fr>La vitesse est tangente</l-fr><l-en>The velocity is tangent</l-en></td><td><l-fr>Le câble tirait vers le centre. Sans lui, le marteau garde sa vitesse : première loi de Newton.</l-fr><l-en>The wire was pulling towards the centre. Without it, the hammer keeps its velocity: Newton’s first law.</l-en></td><td><l-fr>Vu d’en haut, le trajet est une droite. Vu de côté, c’est une parabole.</l-fr><l-en>Seen from above, the path is a straight line. Seen from the side, it is a parabola.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffd9c2">3</button></td><td><l-fr>La vitesse change de direction</l-fr><l-en>The velocity changes direction</l-en></td><td><l-fr>Δ<span class="vec">v</span> = <span class="vec">v</span><sub>2</sub> − <span class="vec">v</span><sub>1</sub>. On trace les deux vecteurs à partir du même point, et Δ<span class="vec">v</span> relie leurs pointes.</l-fr><l-en>Δ<span class="vec">v</span> = <span class="vec">v</span><sub>2</sub> − <span class="vec">v</span><sub>1</sub>. Draw both vectors from the same point, and Δ<span class="vec">v</span> joins their tips.</l-en></td><td><l-fr>Elle est à angle droit avec la vitesse : elle change sa direction, jamais sa grandeur.</l-fr><l-en>It is at right angles to the velocity: it changes its direction, never its size.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffd9c2">4</button></td><td><l-fr>Combien vaut-elle?</l-fr><l-en>How large is it?</l-en></td><td><l-fr>v est à r ce que a est à v : la même construction, une fois de plus.</l-fr><l-en>v is to r what a is to v: the same construction, once more.</l-en></td><td><l-fr>28<sup>2</sup> ÷ 1,8 = 436 m/s<sup>2</sup>. Voilà pourquoi il faut tirer si fort.</l-fr><l-en>28<sup>2</sup> ÷ 1.8 = 436 m/s<sup>2</sup>. This is why the athlete has to pull so hard.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#cdebd6">5</button></td><td><l-fr>Plus loin, est-ce plus fort?</l-fr><l-en>Farther out, is it stronger?</l-en></td><td><l-fr>Même vitesse, rayon deux fois plus petit : accélération deux fois plus grande.</l-fr><l-en>Same speed, half the radius: twice the acceleration.</l-en></td><td><l-fr>Même période, rayon deux fois plus petit : accélération deux fois plus petite.</l-fr><l-en>Same period, half the radius: half the acceleration.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#cdebd6">6</button></td><td><l-fr>Des tours par minute</l-fr><l-en>Revolutions per minute</l-en></td><td><l-fr>Comme T = 1 ÷ f, la formule a = 4π<sup>2</sup>r ÷ T<sup>2</sup> devient a = 4π<sup>2</sup>r f<sup>2</sup>.</l-fr><l-en>Since T = 1 ÷ f, the formula a = 4π<sup>2</sup>r ÷ T<sup>2</sup> becomes a = 4π<sup>2</sup>r f<sup>2</sup>.</l-en></td><td><l-fr>Le linge ne sort pas : il ne passe pas par les trous. L’eau n’est pas « éjectée », elle n’est simplement plus retenue.</l-fr><l-en>The clothes stay in: they do not fit through the holes. The water is not “thrown out”, it is simply no longer held.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="demo">
+  <h2><l-fr>Une autre démonstration, avec des triangles</l-fr><l-en>Another proof, with triangles</l-en></h2>
+  <div class="fr"><ol><li>Entre deux instants proches, l’objet tourne d’un angle θ. Le rayon passe de <span class="vec">r</span><sub>1</sub> à <span class="vec">r</span><sub>2</sub>.</li><li>La vitesse reste perpendiculaire au rayon. Elle tourne donc du même angle θ.</li><li>Les triangles (<span class="vec">r</span><sub>1</sub>, <span class="vec">r</span><sub>2</sub>, Δ<span class="vec">r</span>) et (<span class="vec">v</span><sub>1</sub>, <span class="vec">v</span><sub>2</sub>, Δ<span class="vec">v</span>) ont deux côtés égaux et le même angle : ils sont semblables. Alors Δv ÷ v = Δr ÷ r.</li><li>Si l’angle est petit, la corde Δr est presque égale à l’arc : Δr = vΔt.</li><li>Donc Δv = v × vΔt ÷ r, et a = Δv ÷ Δt = v<sup>2</sup> ÷ r.</li></ol></div>
+  <div class="en"><ol><li>Between two close instants, the object turns through an angle θ. The radius goes from <span class="vec">r</span><sub>1</sub> to <span class="vec">r</span><sub>2</sub>.</li><li>The velocity stays perpendicular to the radius. So it turns through the same angle θ.</li><li>The triangles (<span class="vec">r</span><sub>1</sub>, <span class="vec">r</span><sub>2</sub>, Δ<span class="vec">r</span>) and (<span class="vec">v</span><sub>1</sub>, <span class="vec">v</span><sub>2</sub>, Δ<span class="vec">v</span>) have two equal sides and the same angle: they are similar. So Δv ÷ v = Δr ÷ r.</li><li>If the angle is small, the chord Δr is almost equal to the arc: Δr = vΔt.</li><li>So Δv = v × vΔt ÷ r, and a = Δv ÷ Δt = v<sup>2</sup> ÷ r.</li></ol></div>
+</section>
+<section class="notes" id="choisir">
+  <h2><l-fr>Quelle formule choisir?</l-fr><l-en>Which formula?</l-en></h2>
+  <div class="fr"><table><tr><th>Tu connais</th><th>Utilise</th></tr><tr><td>v et r</td><td>a = v<sup>2</sup> ÷ r</td></tr><tr><td>r et T</td><td>a = 4π<sup>2</sup>r ÷ T<sup>2</sup></td></tr><tr><td>r et f</td><td>a = 4π<sup>2</sup>r f<sup>2</sup></td></tr><tr><td>v et T</td><td>a = 2πv ÷ T</td></tr></table><p>C’est toujours la même accélération. Pour passer de l’une à l’autre, remplace v par 2πr ÷ T, et T par 1 ÷ f. Ne les apprends pas toutes : retiens a = v<sup>2</sup> ÷ r et v = 2πr ÷ T.</p></div>
+  <div class="en"><table><tr><th>You know</th><th>Use</th></tr><tr><td>v and r</td><td>a = v<sup>2</sup> ÷ r</td></tr><tr><td>r and T</td><td>a = 4π<sup>2</sup>r ÷ T<sup>2</sup></td></tr><tr><td>r and f</td><td>a = 4π<sup>2</sup>r f<sup>2</sup></td></tr><tr><td>v and T</td><td>a = 2πv ÷ T</td></tr></table><p>It is always the same acceleration. To go from one to another, replace v with 2πr ÷ T, and T with 1 ÷ f. Do not learn them all: remember a = v<sup>2</sup> ÷ r and v = 2πr ÷ T.</p></div>
+</section>
+<section class="notes" id="exemple">
+  <h2><l-fr>Une éolienne de Chatham-Kent</l-fr><l-en>A wind turbine in Chatham-Kent</l-en></h2>
+  <div class="fr"><p>Dans le sud-ouest de l’Ontario, les éoliennes de South Kent ont un rotor de 101 m de diamètre et tournent à 16 tours par minute au plus. Que valent la vitesse et l’accélération au bout d’une pale?</p><p><b>La période.</b> f = 16 ÷ 60 = 0,267 Hz, donc T = 3,75 s.</p><p><b>La vitesse.</b> r = 50,5 m. v = 2π × 50,5 ÷ 3,75 = 84,6 m/s, ou 305 km/h.</p><p><b>L’accélération.</b> a = 84,6<sup>2</sup> ÷ 50,5 = 142 m/s<sup>2</sup>, ou 14 fois g.</p><p><b>Au milieu de la pale.</b> Même période, rayon deux fois plus petit : 42,3 m/s et 71 m/s<sup>2</sup>. Pas besoin de tout refaire.</p></div>
+  <div class="en"><p>In southwestern Ontario, the South Kent wind turbines have a rotor 101 m in diameter and turn at 16 revolutions per minute at most. What are the speed and the acceleration at the tip of a blade?</p><p><b>The period.</b> f = 16 ÷ 60 = 0.267 Hz, so T = 3.75 s.</p><p><b>The speed.</b> r = 50.5 m. v = 2π × 50.5 ÷ 3.75 = 84.6 m/s, or 305 km/h.</p><p><b>The acceleration.</b> a = 84.6<sup>2</sup> ÷ 50.5 = 142 m/s<sup>2</sup>, or 14 times g.</p><p><b>In the middle of the blade.</b> Same period, half the radius: 42.3 m/s and 71 m/s<sup>2</sup>. No need to start over.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>« La vitesse est constante, donc a = 0. »</b> La grandeur est constante. La direction change, donc il y a une accélération.</li><li><b>« Une force pousse vers l’extérieur. »</b> Vu du sol, aucune. L’objet voudrait aller tout droit, et quelque chose le ramène vers le centre.</li><li><b>Prendre le diamètre pour le rayon.</b> Un rotor de 101 m a un rayon de 50,5 m.</li><li><b>Laisser des tours par minute dans la formule.</b> Divise d’abord par 60.</li><li><b>Oublier le carré.</b> a = v<sup>2</sup> ÷ r, et a = 4π<sup>2</sup>r ÷ T<sup>2</sup>.</li></ul></div>
+  <div class="en"><ul><li><b>“The speed is constant, so a = 0.”</b> The size is constant. The direction changes, so there is an acceleration.</li><li><b>“A force pushes outwards.”</b> Seen from the ground, there is none. The object would go straight, and something brings it back towards the centre.</li><li><b>Taking the diameter for the radius.</b> A 101 m rotor has a radius of 50.5 m.</li><li><b>Leaving revolutions per minute in the formula.</b> Divide by 60 first.</li><li><b>Forgetting the square.</b> a = v<sup>2</sup> ÷ r, and a = 4π<sup>2</sup>r ÷ T<sup>2</sup>.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Lâche le marteau</l-fr><l-en>1. Release the hammer</l-en></a></li><li><a href="#ex2"><l-fr>2. Démontre la formule</l-fr><l-en>2. Derive the formula</l-en></a></li><li><a href="#ex3"><l-fr>3. Calcule</l-fr><l-en>3. Calculate</l-en></a></li><li><a href="#ex4"><l-fr>4. Mesure une accélération</l-fr><l-en>4. Measure an acceleration</l-en></a></li><li><a href="#ex5"><l-fr>5. Que devient l’accélération?</l-fr><l-en>5. What happens to the acceleration?</l-en></a></li><li><a href="#ex6"><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Lâche le marteau</l-fr><l-en>1. Release the hammer</l-en></h2>
+  <p><l-fr>L’athlète tourne dans le sens contraire des aiguilles d’une montre. Où doit se trouver le marteau au moment du lâcher pour qu’il parte vers le terrain, à droite? Ensuite, change la vitesse et dépasse les 80,51 m de Camryn Rogers.</l-fr><l-en>The athlete turns counterclockwise. Where must the hammer be at the moment of release for it to leave towards the field, on the right? Then change the speed and beat Camryn Rogers’s 80.51 m.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Démontre la formule</l-fr><l-en>2. Derive the formula</l-en></h2>
+  <p><l-fr>Remets les étapes de la démonstration dans l’ordre.</l-fr><l-en>Put the steps of the proof in order.</l-en></p>
+  <div class="ordre" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Calcule</l-fr><l-en>3. Calculate</l-en></h2>
+  <p><l-fr>Commence toujours par la période ou la fréquence.</l-fr><l-en>Always start with the period or the frequency.</l-en></p>
+  <div class="calcul" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Mesure une accélération</l-fr><l-en>4. Measure an acceleration</l-en></h2>
+  <p><l-fr>Chronomètre le cheval rouge, lis son rayon sur la règle, puis calcule son accélération. Un seul tour, ou plusieurs? Pense à l’erreur que tu fais en appuyant.</l-fr><l-en>Time the red horse, read its radius on the ruler, then calculate its acceleration. One turn, or several? Think about the error you make when you press the button.</l-en></p>
+  <div class="perso" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Que devient l’accélération?</l-fr><l-en>5. What happens to the acceleration?</l-en></h2>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#marteau"><l-fr>Le Canada, pays du marteau</l-fr><l-en>Canada, land of the hammer</l-en></a></li><li><a href="#terre"><l-fr>Assis à Toronto, tu files à 1200 km/h</l-fr><l-en>Sitting in Toronto, you move at 1200 km/h</l-en></a></li></ul>
+
+<section class="notes" id="marteau">
+  <h2><l-fr>Le Canada, pays du marteau</l-fr><l-en>Canada, land of the hammer</l-en></h2>
+  <div class="fr"><p>Aux Jeux de Paris, en 2024, Camryn Rogers et Ethan Katzberg ont gagné l’or au lancer du marteau. Les deux viennent de la Colombie-Britannique. En 2025, à Tokyo, ils ont gardé leur titre de champions du monde, et Rogers a lancé à 80,51 m.</p><p>Le marteau des femmes a une masse de 4,00 kg, celui des hommes 7,26 kg. En filmant des lancers, des chercheurs ont mesuré le rayon du dernier tour, environ 1,8 m, et la vitesse au lâcher chez les meilleures lanceuses, de 25 à 29 m/s.</p><p>Sans l’air, un marteau lâché à 28 m/s et à 40° irait à 28<sup>2</sup> × sin 80° ÷ 9,8 = 79 m. Pour aller plus loin, il faut surtout de la vitesse : elle est au carré.</p></div>
+  <div class="en"><p>At the Paris Games in 2024, Camryn Rogers and Ethan Katzberg won gold in the hammer throw. Both come from British Columbia. In 2025, in Tokyo, they kept their world titles, and Rogers threw 80.51 m.</p><p>The women’s hammer has a mass of 4.00 kg, the men’s 7.26 kg. By filming throws, researchers measured the radius of the last turn, about 1.8 m, and the release speed of the best women throwers, 25 to 29 m/s.</p><p>Without air, a hammer released at 28 m/s and 40° would go 28<sup>2</sup> × sin 80° ÷ 9.8 = 79 m. To throw farther, speed matters most: it is squared.</p></div>
+</section>
+<section class="notes" id="terre">
+  <h2><l-fr>Assis à Toronto, tu files à 1200 km/h</l-fr><l-en>Sitting in Toronto, you move at 1200 km/h</l-en></h2>
+  <div class="fr"><p>La Terre fait un tour en 23 h 56 min, soit 86 164 s. À l’équateur, le rayon du cercle est celui de la Terre. À Toronto, à 43,7° de latitude, tu es plus près de l’axe : r = 6371 × cos 43,7° = 4606 km.</p><p>v = 2π × 4 606 000 ÷ 86 164 = 336 m/s, ou 1200 km/h. Et pourtant, a = v<sup>2</sup> ÷ r = 0,024 m/s<sup>2</sup> seulement : le rayon est si grand que la direction change très lentement. Voilà pourquoi tu ne sens rien.</p><p>Sauras-tu trouver la latitude où tu irais deux fois moins vite qu’à l’équateur? Cherche l’angle dont le cosinus vaut 0,5.</p></div>
+  <div class="en"><p>The Earth makes one turn in 23 h 56 min, or 86,164 s. At the equator, the radius of the circle is that of the Earth. In Toronto, at a latitude of 43.7°, you are closer to the axis: r = 6371 × cos 43.7° = 4606 km.</p><p>v = 2π × 4,606,000 ÷ 86,164 = 336 m/s, or 1200 km/h. And yet, a = v<sup>2</sup> ÷ r is only 0.024 m/s<sup>2</sup>: the radius is so large that the direction changes very slowly. This is why you feel nothing.</p><p>Can you find the latitude where you would move half as fast as at the equator? Look for the angle whose cosine is 0.5.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2024.1449465/full">Frontiers in Bioengineering, Rotation of the hammer and performance (2024)</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12491276">Kinematic analysis of the hammer throw in elite female athletes (2025)</a></li><li><a href="https://thecanadianencyclopedia.ca/en/article/camryn-rogers">The Canadian Encyclopedia, Camryn Rogers</a></li><li><a href="https://www.cbc.ca/lite/story/1.7633676">CBC Sports, Rogers repeats as world champion</a></li><li><a href="https://patternenergy.com/wp-content/uploads/2021/08/09_South_Kent_Wind_Turbine_Specification_Report.pdf">South Kent Wind, turbine specifications</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : B1.7</l-fr><l-en>SPH4U curriculum (codes of the French document): B1.7</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="nageur.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Nager dans un courant</l-fr><l-en>Swimming in a current</l-en></a>
+<a rel="next" href="satellites.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Les satellites</l-fr><l-en>Satellites</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sph4u/mcu.html" data-title="Tourner, c’est accélérer | SPH4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Dynamique</a>
+<a data-to="index.html#E">Lumière</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sph4u/mcu.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
