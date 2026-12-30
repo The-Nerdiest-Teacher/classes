@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connected objects | SPH4U</title>
+<meta name="description" content="A train, an elevator and its counterweight, a load on a pulley: a rope connects them, and a single method works for all of them.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<meta property="og:title" content="Connected objects | SPH4U">
+<meta property="og:description" content="A train, an elevator and its counterweight, a load on a pulley: a rope connects them, and a single method works for all of them.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyB.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/phy/poulies/lecon.js" defer></script>
+<script src="../../assets/ph3/outils/decor.js" defer></script>
+<script src="../../assets/phy/outils/physique.js" defer></script>
+<script src="../../assets/phy/outils/dynamique.js" defer></script>
+<script src="../../assets/phy/poulies/film.js" defer></script>
+<script src="../../assets/phy/poulies/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sph4u" data-lesson="poulies" data-media="../phy/poulies/" data-world="phyB">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Dynamics</a>
+<a href="index.html#E">Light</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sph4u/poulies.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Dynamique</l-fr><l-en>Dynamics</l-en></a></p>
+<h1><l-fr>Des objets reliés</l-fr><l-en>Connected objects</l-en></h1>
+<p class="intro"><l-fr>Un train, un ascenseur et son contrepoids, une charge au bout d’une poulie : une corde les relie, et une seule méthode suffit pour tous.</l-fr><l-en>A train, an elevator and its counterweight, a load on a pulley: a rope connects them, and a single method works for all of them.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Des objets reliés" data-en="Animated lesson: Connected objects">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Des objets reliés</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Des objets reliés"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#methode"><l-fr>La méthode en deux temps</l-fr><l-en>The two-stage method</l-en></a></li><li><a href="#exemple"><l-fr>Trois caisses en file</l-fr><l-en>Three crates in a row</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer pourquoi la tension est la même partout dans une corde légère</l-fr><l-en>explain why the tension is the same everywhere in a light rope</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>calculer la tension entre des wagons</l-fr><l-en>calculate the tension between train cars</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>prévoir le sens du mouvement de deux objets reliés</l-fr><l-en>predict which way two connected objects will move</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>calculer l’accélération et la tension d’un système</l-fr><l-en>calculate the acceleration and the tension in a system</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>expliquer le rôle d’un contrepoids et d’une poulie mobile</l-fr><l-en>explain the role of a counterweight and of a movable pulley</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffe7ad">1</button></td><td><l-fr>La tension</l-fr><l-en>Tension</l-en></td><td><l-fr>Une corde tire toujours. Elle ne pousse jamais.</l-fr><l-en>A rope always pulls. It never pushes.</l-en></td><td><l-fr>Une corde lourde ou une grosse poulie changeraient la tension. On les néglige ici.</l-fr><l-en>A heavy rope or a large pulley would change the tension. We neglect them here.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffe7ad">2</button></td><td><l-fr>Un petit train</l-fr><l-en>A short train</l-en></td><td><l-fr>Une tonne vaut 1 000 kg. 130 000 kg × 0,10 m/s<sup>2</sup> = 13 000 N.</l-fr><l-en>One tonne is 1000 kg. 130,000 kg × 0.10 m/s<sup>2</sup> = 13,000 N.</l-en></td><td><l-fr>Pour un attelage, le système à isoler est la partie du train qui le suit.</l-fr><l-en>For a coupler, the system to isolate is the part of the train that follows it.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffe7ad">3</button></td><td><l-fr>Un vrai train</l-fr><l-en>A real train</l-en></td><td><l-fr>Par wagon : 130 000 × 9,8 × (0,010 pour la pente + 0,0015 pour les roues) ≈ 15 000 N.</l-fr><l-en>Per car: 130,000 × 9.8 × (0.010 for the slope + 0.0015 for the wheels) ≈ 15,000 N.</l-en></td><td><l-fr>Un attelage courant est prévu pour environ 1,6 million de newtons.</l-fr><l-en>A common coupler is designed for about 1.6 million newtons.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#c6d4ff">4</button></td><td><l-fr>De quel côté?</l-fr><l-en>Which way?</l-en></td><td><l-fr>Caisse : mg sin 30° = 98 N, et F<sub>N</sub> = mg cos 30° = 170 N. Avec μ<sub>s</sub> = 0,25, le frottement donne 42 N au plus.</l-fr><l-en>Crate: mg sin 30° = 98 N, and F<sub>N</sub> = mg cos 30° = 170 N. With μ<sub>s</sub> = 0.25, friction gives 42 N at most.</l-en></td><td><l-fr>Trop léger, le seau remonte. Trop lourd, il descend. Entre les deux, le frottement change de sens au besoin.</l-fr><l-en>If it is too light, the bucket goes up. If it is too heavy, it goes down. In between, friction changes direction as needed.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#c6d4ff">5</button></td><td><l-fr>Le tout, puis une partie</l-fr><l-en>The whole, then one part</l-en></td><td><l-fr>147 − 98 − 34 = 15 N, avec μ<sub>k</sub> = 0,20. Puis 15 ÷ 35 = 0,43 m/s<sup>2</sup>.</l-fr><l-en>147 − 98 − 34 = 15 N, with μ<sub>k</sub> = 0.20. Then 15 ÷ 35 = 0.43 m/s<sup>2</sup>.</l-en></td><td><l-fr>Vérifie avec la caisse : 141 − 98 − 34 = 9 N, et 20 × 0,43 = 8,6 N.</l-fr><l-en>Check with the crate: 141 − 98 − 34 = 9 N, and 20 × 0.43 = 8.6 N.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd5">6</button></td><td><l-fr>Le contrepoids</l-fr><l-en>The counterweight</l-en></td><td><l-fr>Le contrepoids a la masse de la cabine vide, plus la moitié de la charge permise.</l-fr><l-en>The counterweight has the mass of the empty car, plus half of the load allowed.</l-en></td><td><l-fr>À vitesse constante, le moteur fournit (1 800 − 1 700) × 9,8 = 980 N.</l-fr><l-en>At constant speed, the motor supplies (1800 − 1700) × 9.8 = 980 N.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd5">7</button></td><td><l-fr>Deux brins, deux fois moins de force</l-fr><l-en>Two strands, half the force</l-en></td><td><l-fr>Compte les brins qui portent le système : ce nombre divise la force.</l-fr><l-en>Count the strands that carry the system: that number divides the force.</l-en></td><td><l-fr>Poids de la personne et du siège : 70 × 9,8 = 686 N.</l-fr><l-en>Weight of the person and the seat: 70 × 9.8 = 686 N.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>La méthode en deux temps</l-fr><l-en>The two-stage method</l-en></h2>
+  <div class="fr"><ol><li>Choisis un sens positif qui suit la corde : si le seau descend, la caisse monte la pente.</li><li><b>Le système entier.</b> Additionne les forces externes le long de la corde : poids, frottement, poussée. Laisse la tension de côté. Divise par la masse totale : tu as a.</li><li><b>Un seul objet.</b> Trace son diagramme avec toutes les forces, tension comprise. Écris F<sub>rés</sub> = ma avec sa masse à lui : tu as F<sub>T</sub>.</li><li><b>Vérifie</b> avec l’autre objet. Les deux tensions doivent être égales.</li></ol><p>On peut faire l’inverse : écrire une équation par objet, puis les additionner. La tension s’élimine toute seule.</p></div>
+  <div class="en"><ol><li>Choose a positive direction that follows the rope: if the bucket goes down, the crate goes up the slope.</li><li><b>The whole system.</b> Add the external forces along the rope: weight, friction, push. Leave the tension out. Divide by the total mass: you have a.</li><li><b>A single object.</b> Draw its diagram with all the forces, including the tension. Write F<sub>net</sub> = ma with its own mass: you have F<sub>T</sub>.</li><li><b>Check</b> with the other object. The two tensions must be equal.</li></ol><p>You can also do the opposite: write one equation per object, then add them. The tension cancels by itself.</p></div>
+</section>
+<section class="notes" id="exemple">
+  <h2><l-fr>Trois caisses en file</l-fr><l-en>Three crates in a row</l-en></h2>
+  <div class="fr"><p>Des caisses de 4,0 kg, 6,0 kg et 10 kg sont attachées en file sur un plancher, avec μ<sub>k</sub> = 0,20. On tire celle de 4,0 kg avec 60 N. Trouve l’accélération et les deux tensions.</p><p><b>Le système.</b> F<sub>f</sub> = 0,20 × 20 × 9,8 = 39,2 N. Donc a = (60 − 39,2) ÷ 20 = 1,04 m/s<sup>2</sup>.</p><p><b>Le dernier attelage.</b> Il tire la caisse de 10 kg : F<sub>T2</sub> = 10 × 1,04 + 0,20 × 98 = 10,4 + 19,6 = 30 N.</p><p><b>Le premier.</b> Il tire 16 kg : F<sub>T1</sub> = 16 × 1,04 + 0,20 × 156,8 = 16,6 + 31,4 = 48 N.</p><p><b>Vérification.</b> Sur la caisse de 4,0 kg : 60 − 48 − 7,8 = 4,2 N, et 4,0 × 1,04 = 4,2 N.</p><p>Les tensions sont dans le rapport des masses tirées, 10 à 16, avec ou sans frottement.</p></div>
+  <div class="en"><p>Crates of 4.0 kg, 6.0 kg and 10 kg are tied in a row on a floor, with μ<sub>k</sub> = 0.20. We pull the 4.0 kg one with 60 N. Find the acceleration and the two tensions.</p><p><b>The system.</b> F<sub>f</sub> = 0.20 × 20 × 9.8 = 39.2 N. So a = (60 − 39.2) ÷ 20 = 1.04 m/s<sup>2</sup>.</p><p><b>The last rope.</b> It pulls the 10 kg crate: F<sub>T2</sub> = 10 × 1.04 + 0.20 × 98 = 10.4 + 19.6 = 30 N.</p><p><b>The first one.</b> It pulls 16 kg: F<sub>T1</sub> = 16 × 1.04 + 0.20 × 156.8 = 16.6 + 31.4 = 48 N.</p><p><b>Check.</b> On the 4.0 kg crate: 60 − 48 − 7.8 = 4.2 N, and 4.0 × 1.04 = 4.2 N.</p><p>The tensions are in the ratio of the masses pulled, 10 to 16, with or without friction.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Dire que la tension vaut le poids suspendu.</b> C’est vrai seulement sans accélération.</li><li><b>Diviser par la masse d’un seul objet.</b> La force qui reste doit accélérer tout le système.</li><li><b>Mettre la tension dans l’équation du système entier.</b> Elle agit dans les deux sens et s’annule.</li><li><b>Prendre le frottement cinétique avant de savoir si ça bouge.</b> Compare d’abord avec la limite statique.</li><li><b>Compter un brin de trop.</b> Seuls comptent les brins qui touchent le système que tu isoles.</li></ul></div>
+  <div class="en"><ul><li><b>Saying that the tension equals the hanging weight.</b> That is true only without acceleration.</li><li><b>Dividing by the mass of a single object.</b> The force that is left has to accelerate the whole system.</li><li><b>Putting the tension in the equation of the whole system.</b> It acts both ways and cancels.</li><li><b>Using kinetic friction before knowing whether it moves.</b> First compare with the static limit.</li><li><b>Counting one strand too many.</b> Only the strands that touch the system you isolate count.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. La pente et le seau</l-fr><l-en>1. The slope and the bucket</l-en></a></li><li><a href="#ex2"><l-fr>2. Mets la méthode en ordre</l-fr><l-en>2. Put the method in order</l-en></a></li><li><a href="#ex3"><l-fr>3. Où placer les locomotives?</l-fr><l-en>3. Where should the locomotives go?</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></a></li><li><a href="#ex6"><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. La pente et le seau</l-fr><l-en>1. The slope and the bucket</l-en></h2>
+  <p><l-fr>Prévois le sens du mouvement, puis lâche. Défi : trouve la plus petite et la plus grande masse du seau pour lesquelles rien ne bouge.</l-fr><l-en>Predict which way it will move, then release. Challenge: find the smallest and the greatest mass of the bucket for which nothing moves.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Mets la méthode en ordre</l-fr><l-en>2. Put the method in order</l-en></h2>
+  <p><l-fr>Une caisse sur une table est reliée à une masse suspendue. On cherche la tension.</l-fr><l-en>A crate on a table is tied to a hanging mass. We want the tension.</l-en></p>
+  <div class="ordre" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Où placer les locomotives?</l-fr><l-en>3. Where should the locomotives go?</l-en></h2>
+  <p><l-fr>Un train de 142 wagons grimpe une pente de 1 % à vitesse constante. La première locomotive reste en avant. Place les trois autres pour que le plus chargé des attelages le soit le moins possible.</l-fr><l-en>A train of 142 cars climbs a 1% slope at constant speed. The first locomotive stays in front. Place the other three so that the most heavily loaded coupler carries as little as possible.</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <p><l-fr>Utilise g = 9,8 m/s<sup>2</sup>. Les cordes et les poulies sont légères et sans frottement.</l-fr><l-en>Use g = 9.8 m/s<sup>2</sup>. The ropes and pulleys are light and frictionless.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#potasse"><l-fr>La potasse traverse les Prairies</l-fr><l-en>Potash crosses the Prairies</l-en></a></li><li><a href="#funiculaire"><l-fr>Trois nombres qui se contredisent</l-fr><l-en>Three numbers that disagree</l-en></a></li><li><a href="#metier"><l-fr>Un métier : cordiste</l-fr><l-en>A career: rope access technician</l-en></a></li></ul>
+
+<section class="notes" id="potasse">
+  <h2><l-fr>La potasse traverse les Prairies</l-fr><l-en>Potash crosses the Prairies</l-en></h2>
+  <div class="fr"><p>La Saskatchewan fournit au monde une grande partie de sa potasse, un engrais. Elle roule vers l’océan dans de très longs trains. En 2008, le Canadien Pacifique a comparé deux façons de placer quatre locomotives.</p><p>Avec deux en avant et deux au milieu, un train tirait 124 wagons. Avec deux en avant, une au milieu et une à la fin, il en tirait 142, avec les mêmes quatre locomotives. Le train répartit mieux ses forces, prend mieux les courbes et use moins les rails. Une seule personne, à l’avant, commande toutes les locomotives par radio.</p></div>
+  <div class="en"><p>Saskatchewan supplies much of the world’s potash, a fertilizer. It rolls to the ocean in very long trains. In 2008, Canadian Pacific compared two ways of placing four locomotives.</p><p>With two in front and two in the middle, a train pulled 124 cars. With two in front, one in the middle and one at the end, it pulled 142, with the same four locomotives. The train shares its forces better, takes curves better and wears the rails less. A single person, in front, controls all the locomotives by radio.</p></div>
+</section>
+<section class="notes" id="funiculaire">
+  <h2><l-fr>Trois nombres qui se contredisent</l-fr><l-en>Three numbers that disagree</l-en></h2>
+  <div class="fr"><p>Le funiculaire du Vieux-Québec monte le long de la falaise depuis 1879. Des sites donnent sa fiche technique : voie de 64 m, hauteur de 59 m, angle de 45°. Vérifions.</p><p>Sur une pente de 45°, une voie de 64 m monte de 64 × sin 45° = 45 m, et non de 59 m. Pour monter de 59 m en 64 m, il faudrait un angle de 67°. Les trois nombres ne peuvent donc pas être vrais ensemble.</p><p>Lequel est faux? La physique ne le dit pas. Il faut mesurer : l’angle, par exemple, se lit sur une photo prise bien de côté.</p></div>
+  <div class="en"><p>The Old Quebec Funicular has climbed the cliff since 1879. Some websites give its data sheet: a track of 64 m, a height of 59 m, an angle of 45°. Let us check.</p><p>On a 45° slope, a 64 m track rises 64 × sin 45° = 45 m, not 59 m. To rise 59 m in 64 m, the angle would have to be 67°. So the three numbers cannot all be true.</p><p>Which one is wrong? Physics does not say. It has to be measured: the angle, for example, can be read on a photo taken squarely from the side.</p></div>
+</section>
+<section class="notes" id="metier">
+  <h2><l-fr>Un métier : cordiste</l-fr><l-en>A career: rope access technician</l-en></h2>
+  <div class="fr"><p>Pour inspecter un pont, laver les vitres d’une tour ou réparer une éolienne, on envoie des cordistes. Leur poids passe par une corde, et une seconde les protège. Pour lever une charge ou secourir un collègue, ces personnes montent un palan avec des poulies et comptent les brins : trois brins, trois fois moins de force, trois fois plus de corde.</p><p>Il faut avoir 18 ans, être en bonne forme et réussir une formation reconnue. La première peut durer une seule semaine. Aucune expérience de l’escalade n’est exigée.</p></div>
+  <div class="en"><p>To inspect a bridge, wash the windows of a tower or repair a wind turbine, rope access technicians are sent. Their weight hangs on one rope, and a second one protects them. To lift a load or rescue a colleague, they rig pulleys and count the strands: three strands, a third of the force, three times the rope.</p><p>You must be 18, be in good shape and pass a recognized course. The first one can take only a week. No climbing experience is required.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://okthepk.ca/dataCprSiding/cprNews/cpNews90/08090102.htm">CP, Test trains with distributed power (2008)</a></li><li><a href="https://alkrugarchive.github.io/rrfacts/drawbar.htm">Al Krug, Railroad facts and figures: couplers</a></li><li><a href="https://elevatorworld.com/article/elevators-tend-to-fall-upward-too">Elevator World, Elevators tend to fall upward, too</a></li><li><a href="https://www.funiculars.net/line.php?id=151">Funiculars.net, Old Quebec Funicular</a></li><li><a href="https://www.petzl.com/CA/en/Professional/News/2020-8-6/How-to-get-into-Rope-Access">Petzl, How to get into rope access</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : B1.2, B2.1</l-fr><l-en>SPH4U curriculum (codes of the French document): B1.2, B2.1</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="incline.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Le plan incliné</l-fr><l-en>The inclined plane</l-en></a>
+<a rel="next" href="referentiels.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Les référentiels</l-fr><l-en>Frames of reference</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sph4u/poulies.html" data-title="Des objets reliés | SPH4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Dynamique</a>
+<a data-to="index.html#E">Lumière</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sph4u/poulies.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
