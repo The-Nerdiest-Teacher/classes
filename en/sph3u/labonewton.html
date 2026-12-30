@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing the second law | SPH3U</title>
+<meta name="description" content="A cart, a string, a few small masses and a sensor: that is all it takes to test Newton’s second law. Follow the experiment from the setup to the conclusion, then run it yourself.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<meta property="og:title" content="Testing the second law | SPH3U">
+<meta property="og:description" content="A cart, a string, a few small masses and a sensor: that is all it takes to test Newton’s second law. Follow the experiment from the setup to the conclusion, then run it yourself.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ph3C.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/ph3/labonewton/lecon.js" defer></script>
+<script src="../../assets/ph3/outils/decor.js" defer></script>
+<script src="../../assets/ph3/outils/b4.js" defer></script>
+<script src="../../assets/ph3/outils/c2.js" defer></script>
+<script src="../../assets/ph3/labonewton/film.js" defer></script>
+<script src="../../assets/ph3/labonewton/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sph3u" data-lesson="labonewton" data-media="../ph3/labonewton/" data-world="ph3C">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Kinematics</a>
+<a href="index.html#C">Forces</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="speed, circuit, sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sph3u/labonewton.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Forces et énergie mécanique</l-fr><l-en>Forces and mechanical energy</l-en></a></p>
+<h1><l-fr>Vérifier la deuxième loi</l-fr><l-en>Testing the second law</l-en></h1>
+<p class="intro"><l-fr>Un chariot, un fil, quelques petites masses et un capteur : il n’en faut pas plus pour vérifier la deuxième loi de Newton. Suis l’expérience du montage jusqu’à la conclusion, puis fais-la à ton tour.</l-fr><l-en>A cart, a string, a few small masses and a sensor: that is all it takes to test Newton’s second law. Follow the experiment from the setup to the conclusion, then run it yourself.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Vérifier la deuxième loi" data-en="Animated lesson: Testing the second law">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Vérifier la deuxième loi</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Vérifier la deuxième loi"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#systeme"><l-fr>Quelle force, quelle masse?</l-fr><l-en>Which force, which mass?</l-en></a></li><li><a href="#pentes"><l-fr>Ce que disent les droites</l-fr><l-en>What the lines say</l-en></a></li><li><a href="#erreurs"><l-fr>Deux sortes d’erreurs</l-fr><l-en>Two kinds of errors</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Trouver la force qui accélère un chariot tiré par une masse suspendue.</l-fr><l-en>Find the force that accelerates a cart pulled by a hanging mass.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Choisir ce qu’on change, ce qu’on mesure et ce qu’on garde pareil.</l-fr><l-en>Choose what to change, what to measure and what to keep the same.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Lire l’accélération dans la pente d’un graphique de la vitesse.</l-fr><l-en>Read the acceleration in the slope of a velocity graph.</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Montrer que l’accélération est proportionnelle à la force.</l-fr><l-en>Show that acceleration is proportional to force.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Redresser une courbe pour reconnaître une relation inverse.</l-fr><l-en>Straighten a curve to recognize an inverse relation.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>Expliquer une droite qui ne passe pas par l’origine.</l-fr><l-en>Explain a line that does not go through the origin.</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Le montage</l-fr><l-en>The setup</l-en></td><td><l-fr>Le système, c’est le chariot et la masse suspendue : ils avancent ensemble.</l-fr><l-en>The system is the cart and the hanging mass: they move together.</l-en></td><td><l-fr>La force qui accélère tout le système est le poids de la masse suspendue.</l-fr><l-en>The force that accelerates the whole system is the weight of the hanging mass.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Une seule chose à la fois</l-fr><l-en>One thing at a time</l-en></td><td><l-fr>On change la force, on mesure l’accélération, on garde la même masse totale.</l-fr><l-en>We change the force, we measure the acceleration, we keep the same total mass.</l-en></td><td><l-fr>Si deux choses changent à la fois, on ne sait pas laquelle a compté.</l-fr><l-en>If two things change at once, we cannot tell which one mattered.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#c9efd9">3</button></td><td><l-fr>Mesurer l’accélération</l-fr><l-en>Measuring the acceleration</l-en></td><td><l-fr>La pente du graphique de la vitesse donne l’accélération.</l-fr><l-en>The slope of the velocity graph gives the acceleration.</l-en></td><td><l-fr>Répéter réduit l’effet des petits hasards de chaque essai.</l-fr><l-en>Repeating reduces the effect of the small chance errors of each run.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe7ad">4</button></td><td><l-fr>Changer la force</l-fr><l-en>Changing the force</l-en></td><td><l-fr>À masse constante, deux fois plus de force donne deux fois plus d’accélération.</l-fr><l-en>At constant mass, twice the force gives twice the acceleration.</l-en></td><td><l-fr>La pente du graphique de a selon F est l’inverse de la masse totale : 1 ÷ m.</l-fr><l-en>The slope of the graph of a against F is the inverse of the total mass: 1 ÷ m.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe7ad">5</button></td><td><l-fr>Changer la masse</l-fr><l-en>Changing the mass</l-en></td><td><l-fr>À force constante, plus la masse totale est grande, plus l’accélération est petite.</l-fr><l-en>At constant force, the larger the total mass, the smaller the acceleration.</l-en></td><td><l-fr>Relation inverse : quand l’une double, l’autre est divisée par deux.</l-fr><l-en>Inverse relation: when one doubles, the other is divided by two.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffe7ad">6</button></td><td><l-fr>Redresser la courbe</l-fr><l-en>Straightening the curve</l-en></td><td><l-fr>Une droite est facile à reconnaître : on choisit l’axe qui en donne une.</l-fr><l-en>A straight line is easy to recognize: we choose the axis that gives one.</l-en></td><td><l-fr>La pente du graphique de a selon 1 ÷ m est la force résultante.</l-fr><l-en>The slope of the graph of a against 1 ÷ m is the net force.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ffd9b8">7</button></td><td><l-fr>La droite rate l’origine</l-fr><l-en>The line misses the origin</l-en></td><td><l-fr>Le frottement enlève la même force à chaque essai : la droite descend sans changer de pente.</l-fr><l-en>Friction takes away the same force at each run: the line moves down without changing its slope.</l-en></td><td><l-fr>L’endroit où elle coupe l’axe des forces donne le frottement.</l-fr><l-en>The place where it crosses the force axis gives the friction.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="systeme">
+  <h2><l-fr>Quelle force, quelle masse?</l-fr><l-en>Which force, which mass?</l-en></h2>
+  <div class="fr"><p>Le chariot et la masse suspendue sont attachés : ils avancent avec la même accélération. On les traite comme un seul système. La force qui l’accélère est le poids de la masse suspendue, et la masse à accélérer est le <strong>total</strong> : chariot, plaques, petites masses et crochet.</p>
+<div class="defile"><table><tr><th>au crochet</th><th>force</th><th>accélération</th></tr>
+<tr><td>0,010 kg</td><td>0,098 N</td><td>0,16 m/s<sup>2</sup></td></tr>
+<tr><td>0,020 kg</td><td>0,196 N</td><td>0,33 m/s<sup>2</sup></td></tr>
+<tr><td>0,030 kg</td><td>0,294 N</td><td>0,49 m/s<sup>2</sup></td></tr>
+<tr><td>0,040 kg</td><td>0,392 N</td><td>0,65 m/s<sup>2</sup></td></tr>
+<tr><td>0,050 kg</td><td>0,490 N</td><td>0,82 m/s<sup>2</sup></td></tr></table></div>
+<p>Le total reste de 0,600 kg : ce qui quitte le chariot arrive au crochet.</p>
+<p>La tension du fil n’est pas égale au poids de la masse suspendue. Avec 0,050 kg au crochet, le fil accélère seulement le chariot : 0,550 × 0,82 = 0,45 N. C’est un peu moins que 0,49 N, et c’est normal : si les deux étaient égaux, la masse suspendue ne prendrait pas de vitesse.</p></div>
+  <div class="en"><p>The cart and the hanging mass are tied together: they move with the same acceleration. We treat them as a single system. The force that accelerates it is the weight of the hanging mass, and the mass to accelerate is the <strong>total</strong>: cart, slabs, small masses and hook.</p>
+<div class="defile"><table><tr><th>on the hook</th><th>force</th><th>acceleration</th></tr>
+<tr><td>0.010 kg</td><td>0.098 N</td><td>0.16 m/s<sup>2</sup></td></tr>
+<tr><td>0.020 kg</td><td>0.196 N</td><td>0.33 m/s<sup>2</sup></td></tr>
+<tr><td>0.030 kg</td><td>0.294 N</td><td>0.49 m/s<sup>2</sup></td></tr>
+<tr><td>0.040 kg</td><td>0.392 N</td><td>0.65 m/s<sup>2</sup></td></tr>
+<tr><td>0.050 kg</td><td>0.490 N</td><td>0.82 m/s<sup>2</sup></td></tr></table></div>
+<p>The total stays at 0.600 kg: what leaves the cart arrives on the hook.</p>
+<p>The tension in the string is not equal to the weight of the hanging mass. With 0.050 kg on the hook, the string accelerates only the cart: 0.550 × 0.82 = 0.45 N. That is a little less than 0.49 N, as it should be: if the two were equal, the hanging mass would not pick up speed.</p></div>
+</section>
+<section class="notes" id="pentes">
+  <h2><l-fr>Ce que disent les droites</l-fr><l-en>What the lines say</l-en></h2>
+  <div class="fr"><p>F<sub>rés</sub> = ma s’écrit aussi a = F<sub>rés</sub> ÷ m, ou encore a = F<sub>rés</sub> × (1 ÷ m). Chaque écriture annonce un graphique.</p>
+<div class="defile"><table><tr><th>graphique</th><th>forme</th><th>sens de la pente</th></tr>
+<tr><td>a selon F, total constant</td><td>droite par l’origine</td><td>1 ÷ m, en 1/kg</td></tr>
+<tr><td>a selon m, force constante</td><td>courbe qui descend</td><td>aucun nombre simple</td></tr>
+<tr><td>a selon 1 ÷ m, force constante</td><td>droite par l’origine</td><td>la force, en N</td></tr></table></div>
+<p>Exemple : la première droite passe par (0,49 N, 0,82 m/s<sup>2</sup>). Sa pente vaut 0,82 ÷ 0,49 = 1,67. La masse est l’inverse : 1 ÷ 1,67 = 0,60 kg. La balance donne 0,600 kg : l’expérience confirme la loi.</p>
+<p>Si la droite coupe l’axe des forces plus loin que zéro, le frottement retient le chariot. Au point de rencontre, le crochet tire juste assez pour l’équilibrer.</p></div>
+  <div class="en"><p>F<sub>net</sub> = ma can also be written a = F<sub>net</sub> ÷ m, or a = F<sub>net</sub> × (1 ÷ m). Each way of writing it announces a graph.</p>
+<div class="defile"><table><tr><th>graph</th><th>shape</th><th>meaning of the slope</th></tr>
+<tr><td>a against F, constant total</td><td>line through the origin</td><td>1 ÷ m, in 1/kg</td></tr>
+<tr><td>a against m, constant force</td><td>curve going down</td><td>no simple number</td></tr>
+<tr><td>a against 1 ÷ m, constant force</td><td>line through the origin</td><td>the force, in N</td></tr></table></div>
+<p>Example: the first line goes through (0.49 N, 0.82 m/s<sup>2</sup>). Its slope is 0.82 ÷ 0.49 = 1.67. The mass is the inverse: 1 ÷ 1.67 = 0.60 kg. The balance reads 0.600 kg: the experiment confirms the law.</p>
+<p>If the line crosses the force axis farther than zero, friction is holding the cart back. At the crossing point, the hook pulls just hard enough to balance it.</p></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Deux sortes d’erreurs</l-fr><l-en>Two kinds of errors</l-en></h2>
+  <div class="fr"><p>Aucune mesure n’est exacte, mais toutes les erreurs ne se ressemblent pas.</p>
+<ul><li><strong>Les erreurs dues au hasard</strong> vont tantôt dans un sens, tantôt dans l’autre : la main qui lâche le chariot, le capteur qui hésite. Trois essais et une moyenne les réduisent. Sur le graphique, les points sont un peu au-dessus ou un peu au-dessous de la droite.</li>
+<li><strong>Les erreurs qui vont toujours dans le même sens</strong> ne disparaissent pas avec la moyenne : un rail poussiéreux, un rail un peu penché, une balance mal réglée. Toute la droite se déplace.</li></ul>
+<p>Dans une conclusion, on répond à la question, on donne les nombres (la pente et la masse), on compare avec la balance en pourcentage, puis on nomme la source d’erreur la plus probable et un moyen de la réduire.</p>
+<p>Exemple d’écart : la pente donne 0,612 kg, la balance 0,600 kg. L’écart est de 0,012 ÷ 0,600 = 2,0 %.</p></div>
+  <div class="en"><p>No measurement is exact, but not all errors are alike.</p>
+<ul><li><strong>Errors due to chance</strong> go sometimes one way, sometimes the other: the hand that releases the cart, the sensor that hesitates. Three runs and a mean reduce them. On the graph, the points lie a little above or a little below the line.</li>
+<li><strong>Errors that always go the same way</strong> do not disappear with the mean: a dusty track, a track that is slightly tilted, a balance that is badly set. The whole line shifts.</li></ul>
+<p>In a conclusion, answer the question, give the numbers (the slope and the mass), compare with the balance as a percentage, then name the most likely source of error and a way to reduce it.</p>
+<p>Example of a difference: the slope gives 0.612 kg, the balance 0.600 kg. The difference is 0.012 ÷ 0.600 = 2.0%.</p></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Fais l’expérience</l-fr><l-en>1. Run the experiment</l-en></a></li><li><a href="#ex2"><l-fr>2. Efface le frottement avec des cales</l-fr><l-en>2. Cancel friction with shims</l-en></a></li><li><a href="#ex3"><l-fr>3. Nomme le montage</l-fr><l-en>3. Name the setup</l-en></a></li><li><a href="#ex4"><l-fr>4. De la question à la conclusion</l-fr><l-en>4. From the question to the conclusion</l-en></a></li><li><a href="#ex5"><l-fr>5. Changer, mesurer ou garder pareil?</l-fr><l-en>5. Change, measure or keep the same?</l-en></a></li><li><a href="#ex6"><l-fr>6. Calcule</l-fr><l-en>6. Calculate</l-en></a></li><li><a href="#ex7"><l-fr>7. Écris comme au laboratoire</l-fr><l-en>7. Write as in the lab</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Fais l’expérience</l-fr><l-en>1. Run the experiment</l-en></h2>
+  <p><l-fr>Partie A : change la force du crochet. Partie B : change la masse du chariot. Lâche le chariot à chaque réglage, puis tourne la droite pour qu’elle suive les points. Que dit sa pente?</l-fr><l-en>Part A: change the force of the hook. Part B: change the mass of the cart. Release the cart at each setting, then turn the line so that it follows the points. What does its slope say?</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Efface le frottement avec des cales</l-fr><l-en>2. Cancel friction with shims</l-en></h2>
+  <p><l-fr>Ce rail freine le chariot. Glisse des cales sous le rail, puis donne un petit élan : quand la vitesse ne change plus, la pente du rail compense le frottement. Refais alors les cinq mesures. Où passe la droite?</l-fr><l-en>This track slows the cart down. Slip shims under the track, then give a small push: when the velocity no longer changes, the tilt of the track makes up for friction. Then take the five measurements again. Where does the line go?</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Nomme le montage</l-fr><l-en>3. Name the setup</l-en></h2>
+  <p><l-fr>À quoi sert chaque partie?</l-fr><l-en>What is each part for?</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. De la question à la conclusion</l-fr><l-en>4. From the question to the conclusion</l-en></h2>
+  <p><l-fr>Remets les étapes de la partie A dans l’ordre.</l-fr><l-en>Put the steps of part A back in order.</l-en></p>
+  <div class="ordre" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Changer, mesurer ou garder pareil?</l-fr><l-en>5. Change, measure or keep the same?</l-en></h2>
+  <p><l-fr>Dans la partie B, on cherche comment l’accélération dépend de la masse. Que fait-on de chaque grandeur?</l-fr><l-en>In part B, we look for how acceleration depends on mass. What do we do with each quantity?</l-en></p>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Calcule</l-fr><l-en>6. Calculate</l-en></h2>
+  <p><l-fr>Cherche la force, puis la masse totale. On néglige le frottement, sauf quand la question en parle.</l-fr><l-en>Look for the force, then the total mass. Friction is ignored, unless the question mentions it.</l-en></p>
+  <div class="calcul" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Écris comme au laboratoire</l-fr><l-en>7. Write as in the lab</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#atwood"><l-fr>Une chute au ralenti, en 1784</l-fr><l-en>A fall in slow motion, in 1784</l-en></a></li><li><a href="#minuscule"><l-fr>F = ma, même pour presque rien</l-fr><l-en>F = ma, even for almost nothing</l-en></a></li></ul>
+
+<section class="notes" id="atwood">
+  <h2><l-fr>Une chute au ralenti, en 1784</l-fr><l-en>A fall in slow motion, in 1784</l-en></h2>
+  <div class="fr"><p>Au 18e siècle, on n’a ni capteur ni caméra. Pour vérifier les lois de Newton devant ses élèves de Cambridge, le mathématicien George Atwood construit en 1784 une machine toute simple : deux masses égales, un fil et une poulie. Elles s’équilibrent. Il suffit alors de poser un petit poids d’un côté pour que l’ensemble parte, très lentement.</p><p>C’est la même idée que notre crochet : une petite force pour une grande masse. Avec deux masses de 0,50 kg et un petit poids de 0,010 kg, l’accélération est de 0,098 ÷ 1,010, soit 0,097 m/s<sup>2</sup> : cent fois moins qu’en chute libre. Une horloge à balancier suffit pour la mesurer. Des écoles en achetaient encore au 19e siècle. Une machine française du Science Museum de Londres mesure près de 2,5 m de haut.</p></div>
+  <div class="en"><p>In the 18th century, there were no sensors and no cameras. To demonstrate Newton’s laws to students in Cambridge, the mathematician George Atwood built a very simple machine in 1784: two equal masses, a string and a pulley. They balance each other. Then a small weight placed on one side is enough to set everything moving, very slowly.</p><p>It is the same idea as our hook: a small force for a large mass. With two masses of 0.50 kg and a small weight of 0.010 kg, the acceleration is 0.098 ÷ 1.010, or 0.097 m/s<sup>2</sup>: a hundred times less than in free fall. A pendulum clock is enough to measure it. Schools were still buying these machines in the 19th century. A French one at the Science Museum in London stands almost 2.5 m tall.</p></div>
+</section>
+<section class="notes" id="minuscule">
+  <h2><l-fr>F = ma, même pour presque rien</l-fr><l-en>F = ma, even for almost nothing</l-en></h2>
+  <div class="fr"><p>La loi tient-elle encore quand l’accélération est minuscule? La question est sérieuse : certaines étoiles au bord des galaxies semblent ne pas suivre les calculs. En 2007, une équipe de l’Université de Washington a publié sa réponse. Elle a suspendu un poids de 70 g à un fil de tungstène long d’un mètre et plus fin qu’un cheveu, puis elle l’a laissé tourner lentement dans un sens et dans l’autre.</p><p>La loi F = ma tient jusqu’à 0,000 000 000 000 05 m/s<sup>2</sup>. Avec cette accélération, un objet parti du repos avancerait de 0,2 mm en une journée entière. C’était mille fois plus petit que dans les essais précédents.</p></div>
+  <div class="en"><p>Does the law still hold when the acceleration is tiny? The question is serious: some stars at the edge of galaxies do not seem to follow the calculations. In 2007, a team at the University of Washington published its answer. It hung a 70 g weight from a tungsten wire one metre long and thinner than a hair, then let it turn slowly back and forth.</p><p>The law F = ma holds down to 0.000 000 000 000 05 m/s<sup>2</sup>. With this acceleration, an object starting from rest would move 0.2 mm in a whole day. That was a thousand times smaller than in earlier tests.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://collection.sciencemuseumgroup.org.uk/objects/co8691334/opened-disk-from-atwood-machine-atwood-machine"><l-fr>Science Museum Group : une machine d’Atwood de Breton Frères (en anglais)</l-fr><l-en>Science Museum Group: an Atwood machine by Breton Frères</l-en></a></li><li><a href="https://physicsworld.com/a/new-lower-limit-set-for-newtons-law/"><l-fr>Physics World : une nouvelle limite pour la loi de Newton (en anglais)</l-fr><l-en>Physics World: new lower limit set for Newton’s law</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH3U : C2.1</l-fr><l-en>SPH3U curriculum (codes of the French document): C2.1</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="deuxieme.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La deuxième loi : F = ma</l-fr><l-en>The second law: F = ma</l-en></a>
+<a rel="next" href="poids.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Le poids et la force normale</l-fr><l-en>Weight and the normal force</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physics, Grade 11</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sph3u/labonewton.html" data-title="Vérifier la deuxième loi | SPH3U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Cinématique</a>
+<a data-to="index.html#C">Forces</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="vitesse, circuit, son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sph3u/labonewton.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physique, 11<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
