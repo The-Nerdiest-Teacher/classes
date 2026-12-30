@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lire un arbre généalogique | SBI3U</title>
+<meta name="description" content="Une maladie du cœur à Terre-Neuve, la cire d’oreilles, une famille royale : trois arbres, et une même façon de les lire.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/bi3/pedigree/lecon.js" defer></script>
+<script src="../assets/bi3/outils/commun.js" defer></script>
+<script src="../assets/bi3/outils/heredite.js" defer></script>
+<script src="../assets/bi3/outils/nature.js" defer></script>
+<script src="../assets/bi3/pedigree/film.js" defer></script>
+<script src="../assets/bi3/pedigree/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sbi3u" data-lesson="pedigree" data-media="../bi3/pedigree/" data-world="bi3D">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Biodiversité</a>
+<a href="index.html#D">Génétique</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mitose, cœur, évolution"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sbi3u/pedigree.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Continuité génétique</l-fr><l-en>Genetic processes</l-en></a></p>
+<h1><l-fr>Lire un arbre généalogique</l-fr><l-en>Reading a pedigree</l-en></h1>
+<p class="intro"><l-fr>Une maladie du cœur à Terre-Neuve, la cire d’oreilles, une famille royale : trois arbres, et une même façon de les lire.</l-fr><l-en>A heart disease in Newfoundland, earwax, a royal family: three pedigrees, and one way to read them.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Lire un arbre généalogique" data-en="Animated lesson: Reading a pedigree">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Lire un arbre généalogique</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Lire un arbre généalogique"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#symboles"><l-fr>Les symboles</l-fr><l-en>The symbols</l-en></a></li><li><a href="#questions"><l-fr>Les indices qui prouvent</l-fr><l-en>The clues that prove something</l-en></a></li><li><a href="#probleme"><l-fr>Un problème résolu</l-fr><l-en>A worked problem</l-en></a></li><li><a href="#compter"><l-fr>Ce que disent 1081 enfants</l-fr><l-en>What 1,081 children tell</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Lire les symboles d’un arbre et raconter la famille qu’il montre.</l-fr><l-en>Read the symbols of a pedigree and tell the story of the family it shows.</l-en></span><button type="button" data-voir="0"><l-fr>Revoir</l-fr><l-en>Watch</l-en></button></li><li><span><l-fr>Prouver qu’un caractère est récessif avec trois personnes.</l-fr><l-en>Prove that a trait is recessive with three people.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Prouver qu’un caractère est dominant avec trois personnes.</l-fr><l-en>Prove that a trait is dominant with three people.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Dire si un gène peut être sur le X.</l-fr><l-en>Say whether a gene can be on the X.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Écrire les génotypes d’une famille, et laisser un point d’interrogation quand il le faut.</l-fr><l-en>Write the genotypes of a family, and leave a question mark when needed.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Expliquer comment un arbre mène à un gène et à un traitement.</l-fr><l-en>Explain how a pedigree leads to a gene and to a treatment.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#e3dbf8">1</button></td><td><l-fr>Caché chez les parents</l-fr><l-en>Hidden in the parents</l-en></td><td><l-fr>Deux parents ne montrent pas le caractère, un de leurs enfants le montre : il est récessif.</l-fr><l-en>Two parents do not show the trait, one of their children does: it is recessive.</l-en></td><td><l-fr>Chaque parent est porteur : il a un allèle récessif, caché par un allèle dominant.</l-fr><l-en>Each parent is a carrier: they have a recessive allele, hidden by a dominant allele.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#e3dbf8">2</button></td><td><l-fr>Les couleurs inversées</l-fr><l-en>The colours swapped</l-en></td><td><l-fr>Deux parents montrent le caractère, un de leurs enfants ne le montre pas : il est dominant.</l-fr><l-en>Two parents show the trait, one of their children does not: it is dominant.</l-en></td><td><l-fr>La famille et le gène n’ont pas changé. Tout dépend du caractère que l’on colorie.</l-fr><l-en>The family and the gene have not changed. It all depends on which trait is coloured in.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#d3dcf5">3</button></td><td><l-fr>Retour à Terre-Neuve</l-fr><l-en>Back to Newfoundland</l-en></td><td><l-fr>Une personne atteinte transmet l’allèle dominant à la moitié de ses enfants, en moyenne, filles ou fils.</l-fr><l-en>An affected person passes the dominant allele on to half of their children, on average, daughters or sons.</l-en></td><td><l-fr>Quand un caractère dominant passe d’un père à son fils, le chromosome X est éliminé.</l-fr><l-en>When a dominant trait passes from a father to his son, the X chromosome is ruled out.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#d3dcf5">4</button></td><td><l-fr>Les descendants de Victoria</l-fr><l-en>The descendants of Victoria</l-en></td><td><l-fr>Un caractère récessif lié au X touche surtout des garçons, nés de mères qui ne le montrent pas.</l-fr><l-en>An X-linked recessive trait mostly affects boys, born to mothers who do not show it.</l-en></td><td><l-fr>Un homme atteint ne le transmet pas à ses fils, mais toutes ses filles sont porteuses.</l-fr><l-en>An affected man does not pass it on to his sons, but all his daughters are carriers.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe2c2">5</button></td><td><l-fr>Écrire les génotypes</l-fr><l-en>Writing the genotypes</l-en></td><td><l-fr>On commence par les personnes qui montrent le caractère récessif, puis on suit chaque allèle.</l-fr><l-en>We start with the people who show the recessive trait, then follow each allele.</l-en></td><td><l-fr>H? veut dire HH ou Hh : l’arbre ne permet pas de choisir.</l-fr><l-en>W? means WW or Ww: the pedigree does not let us choose.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffe2c2">6</button></td><td><l-fr>De l’arbre au gène</l-fr><l-en>From the pedigree to the gene</l-en></td><td><l-fr>On compare l’ADN des personnes atteintes et non atteintes, et on cherche ce que seules les premières partagent.</l-fr><l-en>The DNA of affected and unaffected people is compared, to find what only the affected ones share.</l-en></td><td><l-fr>L’arbre sert encore après la découverte du gène : il dit à qui proposer le test.</l-fr><l-en>The pedigree is still useful after the gene is found: it tells who should be offered the test.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="symboles">
+  <h2><l-fr>Les symboles</l-fr><l-en>The symbols</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>Symbole</th><th>Ce qu’il veut dire</th></tr></thead><tbody><tr><td><svg viewBox="0 0 30 30" width="34" height="34" style="width:34px;height:34px;vertical-align:middle" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="#fff" stroke="#3a3357" stroke-width="2"/></svg> <svg viewBox="0 0 30 30" width="34" height="34" style="width:34px;height:34px;vertical-align:middle" aria-hidden="true"><rect x="5" y="5" width="20" height="20" rx="1.5" fill="#fff" stroke="#3a3357" stroke-width="2"/></svg></td><td>une femme, un homme</td></tr><tr><td><svg viewBox="0 0 30 30" width="34" height="34" style="width:34px;height:34px;vertical-align:middle" aria-hidden="true"><path d="M15 2 28 15 15 28 2 15Z" fill="#fff" stroke="#3a3357" stroke-width="2"/></svg></td><td>une personne dont le sexe n’est pas précisé</td></tr><tr><td><svg viewBox="0 0 30 30" width="34" height="34" style="width:34px;height:34px;vertical-align:middle" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="#4b2f96" stroke="#3a3357" stroke-width="2"/></svg> <svg viewBox="0 0 30 30" width="34" height="34" style="width:34px;height:34px;vertical-align:middle" aria-hidden="true"><rect x="5" y="5" width="20" height="20" rx="1.5" fill="#4b2f96" stroke="#3a3357" stroke-width="2"/></svg></td><td>une personne qui montre le caractère étudié; pour une maladie, on dit une personne atteinte</td></tr><tr><td><svg viewBox="0 0 30 30" width="34" height="34" style="width:34px;height:34px;vertical-align:middle" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="#fff" stroke="#3a3357" stroke-width="2"/><circle cx="15" cy="15" r="3.6" fill="#4b2f96"/></svg></td><td>une personne porteuse : elle a l’allèle, mais ne le montre pas</td></tr><tr><td><svg viewBox="0 0 30 30" width="34" height="34" style="width:34px;height:34px;vertical-align:middle" aria-hidden="true"><rect x="5" y="5" width="20" height="20" rx="1.5" fill="#fff" stroke="#3a3357" stroke-width="2"/><path d="M3 28 27 2" stroke="#3a3357" stroke-width="2"/></svg></td><td>une personne décédée</td></tr><tr><td>I, II, III</td><td>les générations, de la plus ancienne à la plus jeune</td></tr><tr><td>II-3</td><td>la troisième personne de la deuxième génération, en comptant de gauche à droite</td></tr></tbody></table></div><p>Les frères et sœurs se suivent du plus vieux, à gauche, au plus jeune, à droite. Une personne qui entre dans la famille par un couple n’a pas de trait au-dessus d’elle.</p></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>Symbol</th><th>What it means</th></tr></thead><tbody><tr><td><svg viewBox="0 0 30 30" width="34" height="34" style="width:34px;height:34px;vertical-align:middle" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="#fff" stroke="#3a3357" stroke-width="2"/></svg> <svg viewBox="0 0 30 30" width="34" height="34" style="width:34px;height:34px;vertical-align:middle" aria-hidden="true"><rect x="5" y="5" width="20" height="20" rx="1.5" fill="#fff" stroke="#3a3357" stroke-width="2"/></svg></td><td>a woman, a man</td></tr><tr><td><svg viewBox="0 0 30 30" width="34" height="34" style="width:34px;height:34px;vertical-align:middle" aria-hidden="true"><path d="M15 2 28 15 15 28 2 15Z" fill="#fff" stroke="#3a3357" stroke-width="2"/></svg></td><td>a person whose sex is not specified</td></tr><tr><td><svg viewBox="0 0 30 30" width="34" height="34" style="width:34px;height:34px;vertical-align:middle" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="#4b2f96" stroke="#3a3357" stroke-width="2"/></svg> <svg viewBox="0 0 30 30" width="34" height="34" style="width:34px;height:34px;vertical-align:middle" aria-hidden="true"><rect x="5" y="5" width="20" height="20" rx="1.5" fill="#4b2f96" stroke="#3a3357" stroke-width="2"/></svg></td><td>a person who shows the trait being studied; for a disease, we say an affected person</td></tr><tr><td><svg viewBox="0 0 30 30" width="34" height="34" style="width:34px;height:34px;vertical-align:middle" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="#fff" stroke="#3a3357" stroke-width="2"/><circle cx="15" cy="15" r="3.6" fill="#4b2f96"/></svg></td><td>a carrier: a person who has the allele, but does not show it</td></tr><tr><td><svg viewBox="0 0 30 30" width="34" height="34" style="width:34px;height:34px;vertical-align:middle" aria-hidden="true"><rect x="5" y="5" width="20" height="20" rx="1.5" fill="#fff" stroke="#3a3357" stroke-width="2"/><path d="M3 28 27 2" stroke="#3a3357" stroke-width="2"/></svg></td><td>a person who has died</td></tr><tr><td>I, II, III</td><td>the generations, from the oldest to the youngest</td></tr><tr><td>II-3</td><td>the third person of the second generation, counting from left to right</td></tr></tbody></table></div><p>Brothers and sisters go from the oldest, on the left, to the youngest, on the right. A person who joins the family through a couple has no line above them.</p></div>
+</section>
+<section class="notes" id="questions">
+  <h2><l-fr>Les indices qui prouvent</l-fr><l-en>The clues that prove something</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>Ce que tu vois</th><th>Ce que cela prouve</th><th>Pourquoi</th></tr></thead><tbody><tr><td>Un enfant montre le caractère, ses deux parents ne le montrent pas.</td><td><strong>récessif</strong></td><td>Un allèle dominant se verrait chez le parent qui l’a donné.</td></tr><tr><td>Deux parents montrent le caractère, un enfant ne le montre pas.</td><td><strong>dominant</strong></td><td>Des parents qui n’ont que des allèles récessifs ne peuvent rien donner d’autre.</td></tr><tr><td>Le caractère est récessif. Une fille le montre, mais pas son père.</td><td><strong>pas sur le X</strong></td><td>Son père lui a donné son seul X : il le montrerait aussi.</td></tr><tr><td>Le caractère est dominant. Un père et son fils le montrent, mais pas la mère.</td><td><strong>pas sur le X</strong></td><td>Un père donne son Y à ses fils.</td></tr></tbody></table></div><p>Si tu ne trouves aucun de ces indices, plusieurs réponses restent possibles. Un caractère rare qui touche surtout des garçons, sans jamais passer d’un père à son fils, est probablement sur le X. C’est un bon soupçon, pas une preuve.</p></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>What you see</th><th>What it proves</th><th>Why</th></tr></thead><tbody><tr><td>A child shows the trait, both parents do not.</td><td><strong>recessive</strong></td><td>A dominant allele would show in the parent who gave it.</td></tr><tr><td>Two parents show the trait, one child does not.</td><td><strong>dominant</strong></td><td>Parents who have only recessive alleles have nothing else to give.</td></tr><tr><td>The trait is recessive. A daughter shows it, but not her father.</td><td><strong>not on the X</strong></td><td>Her father gave her his only X: he would show it too.</td></tr><tr><td>The trait is dominant. A father and his son show it, but not the mother.</td><td><strong>not on the X</strong></td><td>A father gives his Y to his sons.</td></tr></tbody></table></div><p>If you find none of these clues, several answers remain possible. A rare trait that mostly affects boys, without ever passing from a father to his son, is probably on the X. This is a good suspicion, not a proof.</p></div>
+</section>
+<section class="notes" id="probleme">
+  <h2><l-fr>Un problème résolu</l-fr><l-en>A worked problem</l-en></h2>
+  <div class="fr"><p><svg viewBox="0 0 207 168" width="207" style="width:207px;max-width:100%;height:auto" role="img" aria-label="Arbre : deux parents non atteints, une fille atteinte, un fils et une fille non atteints"><path d="M88 30H150V30" fill="none" stroke="#3a3357" stroke-width="2"/><path d="M119 30V76" stroke="#3a3357" stroke-width="2"/><path d="M119 76H57V122" fill="none" stroke="#3a3357" stroke-width="2"/><path d="M119 76H119V122" fill="none" stroke="#3a3357" stroke-width="2"/><path d="M119 76H181V122" fill="none" stroke="#3a3357" stroke-width="2"/><rect x="73" y="15" width="30" height="30" rx="2" fill="#fff" stroke="#3a3357" stroke-width="2"/><text x="88" y="63" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1633">I-1</text><circle cx="150" cy="30" r="16" fill="#fff" stroke="#3a3357" stroke-width="2"/><text x="150" y="63" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1633">I-2</text><circle cx="57" cy="122" r="16" fill="#4b2f96" stroke="#3a3357" stroke-width="2"/><text x="57" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1633">II-1</text><rect x="104" y="107" width="30" height="30" rx="2" fill="#fff" stroke="#3a3357" stroke-width="2"/><text x="119" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1633">II-2</text><circle cx="181" cy="122" r="16" fill="#fff" stroke="#3a3357" stroke-width="2"/><text x="181" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1633">II-3</text></svg></p><p><strong>Le problème.</strong> II-1 a une maladie rare. Son frère, II-2, ne l’a pas. Il se demande s’il porte l’allèle.</p><p><strong>1. Dominant ou récessif?</strong> II-1 est atteinte, ses parents ne le sont pas : la maladie est récessive.</p><p><strong>2. Sur le X?</strong> Si c’était le cas, le père de II-1 lui aurait donné son seul X, et il serait atteint. Il ne l’est pas : le gène est sur un autre chromosome.</p><p><strong>3. Les génotypes sûrs.</strong> II-1 est aa. Ses parents sont donc tous les deux Aa.</p><p><strong>4. Et II-2?</strong> Le carré de Aa × Aa donne AA, Aa, Aa et aa. Il n’est pas atteint : on enlève la case aa. Il reste trois cases, et deux sont Aa. La probabilité qu’il porte l’allèle est de <strong>2/3</strong>, et non de 1/2.</p><p><strong>5. Et ses enfants?</strong> Si leur mère est Aa, un enfant est aa une fois sur quatre, à condition que II-2 soit Aa : 2/3 × 1/4 = 1/6. Si leur mère n’a pas l’allèle, aucun enfant ne sera atteint.</p></div>
+  <div class="en"><p><svg viewBox="0 0 207 168" width="207" style="width:207px;max-width:100%;height:auto" role="img" aria-label="Pedigree: two unaffected parents, an affected daughter, an unaffected son and an unaffected daughter"><path d="M88 30H150V30" fill="none" stroke="#3a3357" stroke-width="2"/><path d="M119 30V76" stroke="#3a3357" stroke-width="2"/><path d="M119 76H57V122" fill="none" stroke="#3a3357" stroke-width="2"/><path d="M119 76H119V122" fill="none" stroke="#3a3357" stroke-width="2"/><path d="M119 76H181V122" fill="none" stroke="#3a3357" stroke-width="2"/><rect x="73" y="15" width="30" height="30" rx="2" fill="#fff" stroke="#3a3357" stroke-width="2"/><text x="88" y="63" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1633">I-1</text><circle cx="150" cy="30" r="16" fill="#fff" stroke="#3a3357" stroke-width="2"/><text x="150" y="63" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1633">I-2</text><circle cx="57" cy="122" r="16" fill="#4b2f96" stroke="#3a3357" stroke-width="2"/><text x="57" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1633">II-1</text><rect x="104" y="107" width="30" height="30" rx="2" fill="#fff" stroke="#3a3357" stroke-width="2"/><text x="119" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1633">II-2</text><circle cx="181" cy="122" r="16" fill="#fff" stroke="#3a3357" stroke-width="2"/><text x="181" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1633">II-3</text></svg></p><p><strong>The problem.</strong> II-1 has a rare disease. Her brother, II-2, does not. He wonders whether he carries the allele.</p><p><strong>1. Dominant or recessive?</strong> II-1 is affected, her parents are not: the disease is recessive.</p><p><strong>2. On the X?</strong> If it were, II-1’s father would have given her his only X, and he would be affected. He is not: the gene is on another chromosome.</p><p><strong>3. The certain genotypes.</strong> II-1 is aa. So both of her parents are Aa.</p><p><strong>4. And II-2?</strong> The square of Aa × Aa gives AA, Aa, Aa and aa. He is not affected: we remove the aa box. Three boxes are left, and two of them are Aa. The probability that he carries the allele is <strong>2/3</strong>, not 1/2.</p><p><strong>5. And his children?</strong> If their mother is Aa, a child is aa one time in four, provided that II-2 is Aa: 2/3 × 1/4 = 1/6. If their mother does not have the allele, no child will be affected.</p></div>
+</section>
+<section class="notes" id="compter">
+  <h2><l-fr>Ce que disent 1081 enfants</l-fr><l-en>What 1,081 children tell</l-en></h2>
+  <div class="fr"><p>Au Japon, une étude publiée en 1962 a noté la cire d’oreilles de nombreuses familles. Voici les enfants, selon la cire de leurs parents.</p><div class="defile"><table><thead><tr><th>Les parents</th><th>Enfants à la cire humide</th><th>Enfants à la cire sèche</th></tr></thead><tbody><tr><th>humide × humide</th><td>35</td><td>12</td></tr><tr><th>humide × sèche</th><td>205</td><td>195</td></tr><tr><th>sèche × sèche</th><td>0</td><td>634</td></tr></tbody></table></div><p>Deux parents à la cire humide ont eu 12 enfants à la cire sèche : l’allèle h se cache, il est récessif. La part est de 12 sur 47, soit 26 %, tout près du quart que prévoit Hh × Hh.</p><p>Quand un seul parent a la cire sèche, 195 enfants sur 400 l’ont aussi : presque la moitié, comme Hh × hh. Et deux parents à la cire sèche n’ont jamais eu d’enfant à la cire humide.</p></div>
+  <div class="en"><p>In Japan, a study published in 1962 recorded the earwax of many families. Here are the children, according to the earwax of their parents.</p><div class="defile"><table><thead><tr><th>The parents</th><th>Children with wet earwax</th><th>Children with dry earwax</th></tr></thead><tbody><tr><th>wet × wet</th><td>35</td><td>12</td></tr><tr><th>wet × dry</th><td>205</td><td>195</td></tr><tr><th>dry × dry</th><td>0</td><td>634</td></tr></tbody></table></div><p>Two parents with wet earwax had 12 children with dry earwax: the w allele hides, it is recessive. The share is 12 out of 47, or 26%, very close to the quarter that Ww × Ww predicts.</p><p>When only one parent has dry earwax, 195 children out of 400 have it too: almost half, like Ww × ww. And two parents with dry earwax never had a child with wet earwax.</p></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. L’enquête</l-fr><l-en>1. The investigation</l-en></a></li><li><a href="#ex2"><l-fr>2. Des familles au hasard</l-fr><l-en>2. Families by chance</l-en></a></li><li><a href="#ex3"><l-fr>3. Du texte à l’arbre</l-fr><l-en>3. From text to pedigree</l-en></a></li><li><a href="#ex4"><l-fr>4. Que prouve cet indice?</l-fr><l-en>4. What does this clue prove?</l-en></a></li><li><a href="#ex5"><l-fr>5. Les symboles</l-fr><l-en>5. The symbols</l-en></a></li><li><a href="#ex6"><l-fr>6. Prévoir pour une famille</l-fr><l-en>6. Predicting for a family</l-en></a></li><li><a href="#ex7"><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></a></li><li><a href="#ex8"><l-fr>8. Face à un arbre inconnu</l-fr><l-en>8. Facing an unknown pedigree</l-en></a></li><li><a href="#ex9"><l-fr>9. Avec tes mots</l-fr><l-en>9. In your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. L’enquête</l-fr><l-en>1. The investigation</l-en></h2>
+  <p><l-fr>Choisis une famille, puis une hypothèse. Touche les personnes pour changer leur génotype, jusqu’à ce que chaque enfant soit possible. Si rien ne marche, dis-le : une hypothèse impossible est éliminée. Dans certaines familles, il reste plus d’une réponse.</l-fr><l-en>Choose a family, then a hypothesis. Tap the people to change their genotype, until every child is possible. If nothing works, say so: an impossible hypothesis is ruled out. In some families, more than one answer remains.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Des familles au hasard</l-fr><l-en>2. Families by chance</l-en></h2>
+  <p><l-fr>Choisis un mode de transmission et fais naître des familles. La plupart des petites familles ne montrent pas tout : combien en faut-il pour voir le caractère sauter une génération?</l-fr><l-en>Choose a mode of inheritance and have families be born. Most small families do not show everything: how many does it take to see the trait skip a generation?</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Du texte à l’arbre</l-fr><l-en>3. From text to pedigree</l-en></h2>
+  <p><l-fr>Lis l’histoire, puis touche chaque symbole pour choisir le bon : cercle ou carré, vide ou plein.</l-fr><l-en>Read the story, then tap each symbol to choose the right one: circle or square, empty or filled.</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Que prouve cet indice?</l-fr><l-en>4. What does this clue prove?</l-en></h2>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Les symboles</l-fr><l-en>5. The symbols</l-en></h2>
+  <div class="associer" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Prévoir pour une famille</l-fr><l-en>6. Predicting for a family</l-en></h2>
+  <div class="calcul" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Face à un arbre inconnu</l-fr><l-en>8. Facing an unknown pedigree</l-en></h2>
+  <div class="ordre" data-exercice="7"></div>
+</section>
+<section class="notes" id="ex9">
+  <h2><l-fr>9. Avec tes mots</l-fr><l-en>9. In your own words</l-en></h2>
+  <div class="ecrit" data-exercice="8"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#six"><l-fr>Le chirurgien aux six doigts</l-fr><l-en>The surgeon with six fingers</l-en></a></li><li><a href="#royal"><l-fr>Un diagnostic, 91 ans plus tard</l-fr><l-en>A diagnosis, 91 years later</l-en></a></li><li><a href="#pieges"><l-fr>Quand un arbre trompe</l-fr><l-en>When a pedigree misleads</l-en></a></li></ul>
+
+<section class="notes" id="six">
+  <h2><l-fr>Le chirurgien aux six doigts</l-fr><l-en>The surgeon with six fingers</l-en></h2>
+  <div class="fr"><p>Vers 1750, à Berlin, le savant français Pierre Louis de Maupertuis s’intéresse à la famille d’un chirurgien, Jacob Ruhe. On y naît souvent avec un sixième doigt. Maupertuis note tous les membres de la famille, ceux qui ont un doigt de plus et ceux qui n’en ont pas, génération après génération.</p><p>Il remarque que le père peut transmettre ce caractère aussi bien que la mère. Puis il calcule. Supposons qu’une personne sur 20 000 naisse ainsi. La probabilité que cela arrive trois générations de suite, par pur hasard, est de 1 sur 20 000 × 20 000 × 20 000, soit une sur 8000 milliards. Ce n’est donc pas du hasard.</p><p>C’est l’un des premiers arbres étudiés par la science, plus de cent ans avant les pois de Mendel. Le plus souvent, un doigt de plus ne pose aucun problème de santé.</p></div>
+  <div class="en"><p>Around 1750, in Berlin, the French scientist Pierre Louis de Maupertuis became interested in the family of a surgeon, Jacob Ruhe. Many people in it were born with a sixth finger. Maupertuis recorded all the members of the family, those with an extra finger and those without, generation after generation.</p><p>He noticed that a father can pass on this trait just as well as a mother. Then he did the math. Suppose that one person in 20,000 is born this way. The probability that it happens three generations in a row, by pure chance, is 1 in 20,000 × 20,000 × 20,000, or one in 8 trillion. So it is not chance.</p><p>It is one of the first pedigrees studied by science, more than a hundred years before Mendel’s peas. Most of the time, an extra finger causes no health problem.</p></div>
+</section>
+<section class="notes" id="royal">
+  <h2><l-fr>Un diagnostic, 91 ans plus tard</l-fr><l-en>A diagnosis, 91 years later</l-en></h2>
+  <div class="fr"><p>Alexeï, arrière-petit-fils de Victoria, était le fils du dernier tsar de Russie. Il était hémophile. Il a été tué avec toute sa famille en juillet 1918, à 13 ans. À cette époque, personne ne savait de quel gène il s’agissait.</p><p>En 2009, une équipe a lu l’ADN de leurs os. Dans le gène F9, sur le chromosome X, une seule lettre est changée : un A est devenu un G. La mère d’Alexeï, Alexandra, avait les deux versions. Lui n’avait que la version changée. C’est l’hémophilie B, la plus rare des deux formes principales.</p><p>On connaît neuf descendants atteints. D’où venait l’allèle? Personne n’était hémophile dans la famille avant Victoria. La lettre a sans doute changé chez l’un de ses parents, au moment de former un gamète. Aujourd’hui, aucun membre connu des familles royales d’Europe ne porte cet allèle.</p></div>
+  <div class="en"><p>Alexei, a great-grandson of Victoria, was the son of the last tsar of Russia. He had hemophilia. He was killed with his whole family in July 1918, at the age of 13. At that time, no one knew which gene was involved.</p><p>In 2009, a team read the DNA of their bones. In the F9 gene, on the X chromosome, a single letter is changed: an A became a G. Alexei’s mother, Alexandra, had both versions. He had only the changed one. This is hemophilia B, the rarer of the two main forms.</p><p>Nine affected descendants are known. Where did the allele come from? No one had hemophilia in the family before Victoria. The letter probably changed in one of her parents, when a gamete was formed. Today, no known member of the royal families of Europe carries this allele.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Quand un arbre trompe</l-fr><l-en>When a pedigree misleads</l-en></h2>
+  <div class="fr"><p><strong>L’âge.</strong> La maladie de Terre-Neuve apparaît vers 32 ans chez les hommes et 44 ans chez les femmes, en moyenne. Une forme vide à 20 ans peut devenir pleine plus tard.</p><p><strong>Une mutation nouvelle.</strong> Parfois, le changement apparaît dans un gamète. Les parents n’ont pas l’allèle, et pourtant l’enfant montre un caractère dominant.</p><p><strong>Le petit nombre.</strong> Deux parents Aa qui ont deux enfants n’en ont aucun d’atteint dans 9 familles sur 16. L’allèle reste invisible, et l’arbre ne dit rien.</p><p><strong>La famille du cœur.</strong> Adoption, don de gamètes, familles recomposées : l’arbre d’une généticienne suit les gènes, pas les liens qui comptent dans la vie. Voilà pourquoi une conseillère ou un conseiller en génétique pose des questions avec tact, et garde les réponses confidentielles.</p></div>
+  <div class="en"><p><strong>Age.</strong> The Newfoundland disease appears at around 32 in men and 44 in women, on average. An empty shape at 20 may become filled later.</p><p><strong>A new mutation.</strong> Sometimes, the change appears in a gamete. The parents do not have the allele, and yet the child shows a dominant trait.</p><p><strong>Small numbers.</strong> Two Aa parents who have two children have no affected child in 9 families out of 16. The allele stays invisible, and the pedigree says nothing.</p><p><strong>The family that raised you.</strong> Adoption, donated gametes, blended families: a geneticist’s pedigree follows genes, not the bonds that matter in life. This is why a genetic counsellor asks questions with tact, and keeps the answers confidential.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2427209"><l-fr>Merner et coll. (2008), le gène TMEM43 et 15 familles de Terre-Neuve (en anglais)</l-fr><l-en>Merner et al. (2008), the TMEM43 gene and 15 Newfoundland families</l-en></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3133766"><l-fr>Hodgkinson et coll. (2005), effet du défibrillateur implanté sur la survie (en anglais)</l-fr><l-en>Hodgkinson et al. (2005), effect of the implanted defibrillator on survival</l-en></a></li><li><a href="https://innovation.gg.ca/winner/terry-lynn-young-sean-connors-kathleen-hodgkinson-daryl-pullman"><l-fr>Prix du Gouverneur général pour l’innovation, l’équipe de l’Université Memorial (en anglais)</l-fr><l-en>Governor General’s Innovation Awards, the Memorial University team</l-en></a></li><li><a href="https://www.mun.ca/marcomm/news-articles/curing-the-newfoundland-curse-memorial-university-marks-heart-month-with-life-saving-arvc-research-update.php"><l-fr>Université Memorial, des nouvelles de la recherche sur cette maladie (en anglais)</l-fr><l-en>Memorial University, news of the research on this disease</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Haemophilia_in_European_royalty"><l-fr>Wikipedia, l’hémophilie dans les familles royales d’Europe (en anglais)</l-fr><l-en>Wikipedia, haemophilia in European royalty</l-en></a></li><li><a href="https://www.mun.ca/biology/scarr/Rogaev_et_al_2009_Science%20326,817.pdf"><l-fr>Rogaev et coll. (2009), la lettre changée dans la famille du tsar (en anglais)</l-fr><l-en>Rogaev et al. (2009), the changed letter in the tsar’s family</l-en></a></li><li><a href="https://geneticmyths.com/mythearwax.html"><l-fr>John McDonald, la cire d’oreilles : familles étudiées par Matsunaga en 1962 (en anglais)</l-fr><l-en>John McDonald, earwax: families studied by Matsunaga in 1962</l-en></a></li><li><a href="https://www.mcgill.ca/oss/node/9942"><l-fr>Université McGill, cire humide et cire sèche (en anglais)</l-fr><l-en>McGill University, wet and dry earwax</l-en></a></li><li><a href="https://ecampusontario.pressbooks.pub/personalizedhealthnursing/?p=2492"><l-fr>eCampusOntario, les symboles d’un arbre généalogique (en anglais)</l-fr><l-en>eCampusOntario, the symbols of a pedigree</l-en></a></li><li><a href="https://medlineplus.gov/genetics/understanding/inheritance/inheritancepatterns"><l-fr>MedlinePlus, les modes de transmission (en anglais)</l-fr><l-en>MedlinePlus, patterns of inheritance</l-en></a></li><li><a href="https://jmg.bmj.com/content/jmedgenet/25/8/561.full.pdf"><l-fr>Emery (1988), Maupertuis et la famille Ruhe (en anglais)</l-fr><l-en>Emery (1988), Maupertuis and the Ruhe family</l-en></a></li><li><a href="https://medlineplus.gov/ency/article/003176.htm"><l-fr>MedlinePlus, les doigts en plus (en anglais)</l-fr><l-en>MedlinePlus, extra fingers</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI3U : D1.3, D2.2, D1.4</l-fr><l-en>SBI3U curriculum (codes of the French document): D1.3, D2.2, D1.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="sexe.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les gènes du chromosome X</l-fr><l-en>Genes on the X chromosome</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biologie, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sbi3u/pedigree.html" data-title="Reading a pedigree | SBI3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Diversity</a>
+<a data-to="index.html#D">Genetics</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mitosis, heart, evolution"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sbi3u/pedigree.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biology, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
