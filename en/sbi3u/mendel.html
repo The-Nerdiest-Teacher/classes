@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mendel’s peas | SBI3U</title>
+<meta name="description" content="A monk crosses peas with purple flowers and peas with white flowers, then he counts.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/bi3/mendel/lecon.js" defer></script>
+<script src="../../assets/bi3/outils/commun.js" defer></script>
+<script src="../../assets/bi3/outils/heredite.js" defer></script>
+<script src="../../assets/bi3/outils/nature.js" defer></script>
+<script src="../../assets/bi3/mendel/film.js" defer></script>
+<script src="../../assets/bi3/mendel/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sbi3u" data-lesson="mendel" data-media="../bi3/mendel/" data-world="bi3D">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Diversity</a>
+<a href="index.html#D">Genetics</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mitosis, evolution, bacteria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sbi3u/mendel.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Continuité génétique</l-fr><l-en>Genetic processes</l-en></a></p>
+<h1><l-fr>Les pois de Mendel</l-fr><l-en>Mendel’s peas</l-en></h1>
+<p class="intro"><l-fr>Un moine croise des pois à fleurs pourpres et des pois à fleurs blanches, puis il compte.</l-fr><l-en>A monk crosses peas with purple flowers and peas with white flowers, then he counts.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Les pois de Mendel" data-en="Animated lesson: Mendel’s peas">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Les pois de Mendel</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Les pois de Mendel"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#sept"><l-fr>Les sept caractères de Mendel, dans la F2</l-fr><l-en>Mendel’s seven traits, in the F2</l-en></a></li><li><a href="#genotypes"><l-fr>Trois génotypes, deux phénotypes</l-fr><l-en>Three genotypes, two phenotypes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Décrire un croisement de Mendel : lignées pures, F1 et F2.</l-fr><l-en>Describe one of Mendel’s crosses: pure lines, F1 and F2.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Reconnaître un caractère dominant et un caractère récessif.</l-fr><l-en>Recognize a dominant trait and a recessive trait.</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Distinguer homozygote et hétérozygote, génotype et phénotype.</l-fr><l-en>Tell apart homozygous and heterozygous, genotype and phenotype.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Expliquer pourquoi un allèle est dominant.</l-fr><l-en>Explain why an allele is dominant.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Relier la loi de la ségrégation à la méiose.</l-fr><l-en>Connect the law of segregation to meiosis.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#dccbf2">1</button></td><td><l-fr>Pourquoi le pois</l-fr><l-en>Why the pea</l-en></td><td><l-fr>Un pois se féconde lui-même : on peut donc garder des lignées pures.</l-fr><l-en>A pea fertilizes itself, so pure lines can be kept.</l-en></td><td><l-fr>Pour un croisement, on retire les étamines d’une fleur et on y apporte le pollen d’un autre plant.</l-fr><l-en>For a cross, the stamens of a flower are removed and pollen from another plant is brought to it.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#dccbf2">2</button></td><td><l-fr>La première génération</l-fr><l-en>The first generation</l-en></td><td><l-fr>Pourpre pur × blanc pur : toute la F1 est pourpre.</l-fr><l-en>Pure purple × pure white: the whole F1 is purple.</l-en></td><td><l-fr>Le caractère dominant se voit dans la F1. Le caractère récessif ne s’y voit pas.</l-fr><l-en>The dominant trait shows in the F1. The recessive trait does not show in it.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#dccbf2">3</button></td><td><l-fr>La deuxième génération</l-fr><l-en>The second generation</l-en></td><td><l-fr>Dans la F2, le caractère récessif revient chez un plant sur quatre, environ.</l-fr><l-en>In the F2, the recessive trait comes back in about one plant out of four.</l-en></td><td><l-fr>F2 de Mendel : 705 pourpres et 224 blancs, un rapport de 3,15 pour 1.</l-fr><l-en>Mendel’s F2: 705 purple and 224 white, a ratio of 3.15 to 1.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#f7c2dc">4</button></td><td><l-fr>Deux allèles par plant</l-fr><l-en>Two alleles in each plant</l-en></td><td><l-fr>Un plant a deux allèles de chaque gène, un de chaque parent.</l-fr><l-en>A plant has two alleles of each gene, one from each parent.</l-en></td><td><l-fr>Homozygote : PP ou pp. Hétérozygote : Pp.</l-fr><l-en>Homozygous: PP or pp. Heterozygous: Pp.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#f7c2dc">5</button></td><td><l-fr>Une seule copie suffit</l-fr><l-en>One copy is enough</l-en></td><td><l-fr>Une copie de P suffit pour fabriquer le pigment : P est dominant.</l-fr><l-en>One copy of P is enough to make the pigment: P is dominant.</l-en></td><td><l-fr>Génotype : les allèles (Pp). Phénotype : ce qu’on voit (fleurs pourpres).</l-fr><l-en>Genotype: the alleles (Pp). Phenotype: what we see (purple flowers).</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c4d8f8">6</button></td><td><l-fr>La méiose sépare les allèles</l-fr><l-en>Meiosis separates the alleles</l-en></td><td><l-fr>Loi de la ségrégation : la méiose sépare les deux allèles d’un gène, et un gamète n’en reçoit qu’un.</l-fr><l-en>Law of segregation: meiosis separates the two alleles of a gene, and a gamete receives only one.</l-en></td><td><l-fr>Pp × Pp : PP, Pp, pP ou pp, soit trois pourpres pour un blanc.</l-fr><l-en>Pp × Pp: PP, Pp, pP or pp, which makes three purple for one white.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="sept">
+  <h2><l-fr>Les sept caractères de Mendel, dans la F2</l-fr><l-en>Mendel’s seven traits, in the F2</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>Caractère</th><th>Dominant</th><th>Récessif</th><th>Rapport</th></tr></thead><tbody><tr><td>Forme de la graine</td><td>lisse : 5 474</td><td>ridée : 1 850</td><td>2,96</td></tr><tr><td>Couleur de la graine</td><td>jaune : 6 022</td><td>verte : 2 001</td><td>3,01</td></tr><tr><td>Couleur de la fleur</td><td>pourpre : 705</td><td>blanche : 224</td><td>3,15</td></tr><tr><td>Forme de la gousse</td><td>renflée : 882</td><td>étranglée : 299</td><td>2,95</td></tr><tr><td>Couleur de la gousse</td><td>verte : 428</td><td>jaune : 152</td><td>2,82</td></tr><tr><td>Place des fleurs</td><td>le long de la tige : 651</td><td>au bout : 207</td><td>3,14</td></tr><tr><td>Hauteur du plant</td><td>grand : 787</td><td>nain : 277</td><td>2,84</td></tr></tbody></table></div></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>Trait</th><th>Dominant</th><th>Recessive</th><th>Ratio</th></tr></thead><tbody><tr><td>Seed shape</td><td>smooth: 5,474</td><td>wrinkled: 1,850</td><td>2.96</td></tr><tr><td>Seed colour</td><td>yellow: 6,022</td><td>green: 2,001</td><td>3.01</td></tr><tr><td>Flower colour</td><td>purple: 705</td><td>white: 224</td><td>3.15</td></tr><tr><td>Pod shape</td><td>inflated: 882</td><td>constricted: 299</td><td>2.95</td></tr><tr><td>Pod colour</td><td>green: 428</td><td>yellow: 152</td><td>2.82</td></tr><tr><td>Position of the flowers</td><td>along the stem: 651</td><td>at the tip: 207</td><td>3.14</td></tr><tr><td>Height of the plant</td><td>tall: 787</td><td>dwarf: 277</td><td>2.84</td></tr></tbody></table></div></div>
+</section>
+<section class="notes" id="genotypes">
+  <h2><l-fr>Trois génotypes, deux phénotypes</l-fr><l-en>Three genotypes, two phenotypes</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>Génotype</th><th>On dit</th><th>Ses gamètes</th><th>Phénotype</th></tr></thead><tbody><tr><td>PP</td><td>homozygote dominant</td><td>tous P</td><td>fleurs pourpres</td></tr><tr><td>Pp</td><td>hétérozygote</td><td>la moitié P, la moitié p</td><td>fleurs pourpres</td></tr><tr><td>pp</td><td>homozygote récessif</td><td>tous p</td><td>fleurs blanches</td></tr></tbody></table></div></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>Genotype</th><th>We say</th><th>Its gametes</th><th>Phenotype</th></tr></thead><tbody><tr><td>PP</td><td>homozygous dominant</td><td>all P</td><td>purple flowers</td></tr><tr><td>Pp</td><td>heterozygous</td><td>half P, half p</td><td>purple flowers</td></tr><tr><td>pp</td><td>homozygous recessive</td><td>all p</td><td>white flowers</td></tr></tbody></table></div></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Refais l’expérience de Mendel</l-fr><l-en>1. Redo Mendel’s experiment</l-en></a></li><li><a href="#ex2"><l-fr>2. Pourpre pur ou pas?</l-fr><l-en>2. Pure purple or not?</l-en></a></li><li><a href="#ex3"><l-fr>3. Les deux fleurs d’un croisement</l-fr><l-en>3. The two flowers of a cross</l-en></a></li><li><a href="#ex4"><l-fr>4. Les étapes d’un croisement</l-fr><l-en>4. The steps of a cross</l-en></a></li><li><a href="#ex5"><l-fr>5. Homozygote ou hétérozygote?</l-fr><l-en>5. Homozygous or heterozygous?</l-en></a></li><li><a href="#ex6"><l-fr>6. Trois pour un, en nombres</l-fr><l-en>6. Three to one, in numbers</l-en></a></li><li><a href="#ex7"><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></a></li><li><a href="#ex8"><l-fr>8. Associe le mot et son sens</l-fr><l-en>8. Match the word and its meaning</l-en></a></li><li><a href="#ex9"><l-fr>9. Explique</l-fr><l-en>9. Explain</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Refais l’expérience de Mendel</l-fr><l-en>1. Redo Mendel’s experiment</l-en></h2>
+  <p><l-fr>Choisis un croisement, passe le pinceau d’une fleur à l’autre, puis sème de plus en plus de graines. Combien en faut-il pour que le rapport se rapproche de trois pour un?</l-fr><l-en>Choose a cross, move the brush from one flower to the other, then plant more and more seeds. How many does it take for the ratio to come close to three to one?</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Pourpre pur ou pas?</l-fr><l-en>2. Pure purple or not?</l-en></h2>
+  <p><l-fr>Ces douze plants pourpres viennent de la F2. Certains cachent un allèle p. Clique sur un plant pour semer dix de ses graines, puis décide : PP ou Pp?</l-fr><l-en>These twelve purple plants come from the F2. Some of them hide a p allele. Click on a plant to plant ten of its seeds, then decide: PP or Pp?</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Les deux fleurs d’un croisement</l-fr><l-en>3. The two flowers of a cross</l-en></h2>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Les étapes d’un croisement</l-fr><l-en>4. The steps of a cross</l-en></h2>
+  <div class="ordre" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Homozygote ou hétérozygote?</l-fr><l-en>5. Homozygous or heterozygous?</l-en></h2>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Trois pour un, en nombres</l-fr><l-en>6. Three to one, in numbers</l-en></h2>
+  <div class="calcul" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Associe le mot et son sens</l-fr><l-en>8. Match the word and its meaning</l-en></h2>
+  <div class="associer" data-exercice="7"></div>
+</section>
+<section class="notes" id="ex9">
+  <h2><l-fr>9. Explique</l-fr><l-en>9. Explain</l-en></h2>
+  <div class="ecrit" data-exercice="8"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#lettre"><l-fr>La lettre qui rend les fleurs blanches</l-fr><l-en>The letter that makes the flowers white</l-en></a></li><li><a href="#eperviere"><l-fr>La plante qui ne donnait pas trois pour un</l-fr><l-en>The plant that did not give three to one</l-en></a></li><li><a href="#beaux"><l-fr>Des nombres trop beaux?</l-fr><l-en>Numbers too good to be true?</l-en></a></li></ul>
+
+<section class="notes" id="lettre">
+  <h2><l-fr>La lettre qui rend les fleurs blanches</l-fr><l-en>The letter that makes the flowers white</l-en></h2>
+  <div class="fr"><p>Mendel n’a jamais vu un gène. En 2010, une équipe de Nouvelle-Zélande, d’Angleterre, de France et des États-Unis a trouvé celui qu’il suivait. Les scientifiques l’appellent A, et non P.</p><p>Dans beaucoup de pois à fleurs blanches, un seul G de l’ADN est devenu un A. À cause de cette lettre, la cellule coupe le message du gène au mauvais endroit, et la protéine s’arrête trop tôt. Sur 88 lignées à fleurs blanches, 78 avaient ce changement.</p><p>Pour vérifier, l’équipe a projeté des copies intactes du gène dans des pétales blancs. Des cellules ont recommencé à fabriquer le pigment pourpre.</p></div>
+  <div class="en"><p>Mendel never saw a gene. In 2010, a team from New Zealand, England, France and the United States found the one he was following. Scientists call it A, not P.</p><p>In many peas with white flowers, a single G in the DNA has become an A. Because of this letter, the cell cuts the message of the gene in the wrong place, and the protein stops too early. Out of 88 lines with white flowers, 78 had this change.</p><p>To check, the team shot intact copies of the gene into white petals. Some cells started making the purple pigment again.</p></div>
+</section>
+<section class="notes" id="eperviere">
+  <h2><l-fr>La plante qui ne donnait pas trois pour un</l-fr><l-en>The plant that did not give three to one</l-en></h2>
+  <div class="fr"><p>Après les pois, Mendel croise des épervières, de petites plantes jaunes qui ressemblent au pissenlit. Surprise : les plants issus de ces croisements donnent des descendants tous pareils à eux. Rien ne se sépare, et il ne peut pas l’expliquer.</p><p>La réponse arrive en 1904, vingt ans après sa mort. Beaucoup d’épervières forment leurs graines <strong>sans méiose et sans fécondation</strong>. Chaque graine est une copie de la plante mère.</p><p>La loi de la ségrégation décrit ce que fait la méiose. Sans méiose, il n’y a rien à séparer.</p></div>
+  <div class="en"><p>After the peas, Mendel crossed hawkweeds, small yellow plants that look like dandelions. Surprise: the plants that came from these crosses gave offspring that were all just like them. Nothing separated, and he could not explain it.</p><p>The answer came in 1904, twenty years after his death. Many hawkweeds form their seeds <strong>without meiosis and without fertilization</strong>. Each seed is a copy of the mother plant.</p><p>The law of segregation describes what meiosis does. Without meiosis, there is nothing to separate.</p></div>
+</section>
+<section class="notes" id="beaux">
+  <h2><l-fr>Des nombres trop beaux?</l-fr><l-en>Numbers too good to be true?</l-en></h2>
+  <div class="fr"><p>En 1936, le statisticien Ronald Fisher refait les calculs de Mendel. Il trouve ses nombres trop proches de trois pour un, comme si quelqu’un les avait arrangés.</p><p>Un exemple. Pour savoir si un plant pourpre était PP ou Pp, Mendel semait dix de ses graines. Or, un plant Pp peut donner dix pourpres de suite, par hasard : (3/4)<sup>10</sup>, soit environ 6 fois sur 100. Tu peux le vérifier dans la simulation « Pourpre pur ou pas? ».</p><p>La question a été discutée pendant des décennies. En 2007, deux généticiens ont conclu qu’on pouvait clore l’affaire : rien ne prouve que Mendel ait triché. La même année, une équipe a refait son croisement : 3 899 pourpres et 1 305 blancs, soit 2,99 pour 1.</p></div>
+  <div class="en"><p>In 1936, the statistician Ronald Fisher redid Mendel’s calculations. He found the numbers too close to three to one, as if someone had arranged them.</p><p>Here is an example. To find out if a purple plant was PP or Pp, Mendel planted ten of its seeds. But a Pp plant can give ten purple ones in a row by chance: (3/4)<sup>10</sup>, or about 6 times in 100. You can check this in the simulation “Pure purple or not?”.</p><p>The question was discussed for decades. In 2007, two geneticists concluded that the case could be closed: nothing proves that Mendel cheated. The same year, a team redid his cross: 3,899 purple and 1,305 white, which is 2.99 to 1.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://academic.oup.com/genetics/article/204/2/407/6072056"><l-fr>Mendel, 1866, traduit par Abbott et Fairbanks, Genetics, 2016 (tous les nombres des croisements; en anglais)</l-fr><l-en>Mendel, 1866, translated by Abbott and Fairbanks, Genetics, 2016 (all the numbers of the crosses)</l-en></a></li><li><a href="https://www.genome.gov/25520230/online-education-kit-1865-mendels-peas"><l-fr>National Human Genome Research Institute, 1865: Mendel’s Peas (en anglais)</l-fr><l-en>National Human Genome Research Institute, 1865: Mendel’s Peas</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Gregor_Mendel"><l-fr>Wikipedia, Gregor Mendel (1856 à 1863, 28 000 plantes, la discussion sur Fisher; en anglais)</l-fr><l-en>Wikipedia, Gregor Mendel (1856 to 1863, 28,000 plants, the discussion about Fisher)</l-en></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2952588"><l-fr>Hellens et autres, PLoS ONE, 2010 (la lettre changée des fleurs blanches; en anglais)</l-fr><l-en>Hellens et al., PLoS ONE, 2010 (the changed letter of the white flowers)</l-en></a></li><li><a href="https://www.jic.ac.uk/research-impact/molecules-from-nature/impact/peas/the-history-of-pea-research-at-the-john-innes-centre/unlocking-mendels-white-and-purple-pea-flowers-2/"><l-fr>John Innes Centre, Unlocking Mendel’s white and purple pea flowers (en anglais)</l-fr><l-en>John Innes Centre, Unlocking Mendel’s white and purple pea flowers</l-en></a></li><li><a href="https://link.springer.com/10.1038/s41586-025-08891-6"><l-fr>Genomic and genetic insights into Mendel’s pea genes, Nature, 2025 (697 lignées de pois, les gènes des sept caractères; en anglais)</l-fr><l-en>Genomic and genetic insights into Mendel’s pea genes, Nature, 2025 (697 pea lines, the genes of the seven traits)</l-en></a></li><li><a href="https://www.genome.gov/25520242/online-education-kit-1902-chromosome-theory-of-heredity"><l-fr>National Human Genome Research Institute, 1902: Chromosome Theory of Heredity (Sutton; en anglais)</l-fr><l-en>National Human Genome Research Institute, 1902: Chromosome Theory of Heredity (Sutton)</l-en></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5161265/"><l-fr>The Full Breadth of Mendel’s Genetics, Genetics, 2016 (les épervières; en anglais)</l-fr><l-en>The Full Breadth of Mendel’s Genetics, Genetics, 2016 (the hawkweeds)</l-en></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2219470"><l-fr>Fairbanks et Schaalje, Genetics, 2007 (le croisement refait, 5 204 plants; en anglais)</l-fr><l-en>Fairbanks and Schaalje, Genetics, 2007 (the cross done again, 5,204 plants)</l-en></a></li><li><a href="https://www.inaturalist.org/photos/512285777"><l-fr>Photo d’Alessandro Popoli (Pisum sativum, CC BY 4.0), détourée, iNaturalist</l-fr><l-en>Photo by Alessandro Popoli (Pisum sativum, CC BY 4.0), cut out, iNaturalist</l-en></a></li><li><a href="https://www.inaturalist.org/"><l-fr>Photos dans le domaine public (CC0), iNaturalist : Jean-Paul Boerekamps, 葉子</l-fr><l-en>Photos in the public domain (CC0), iNaturalist: Jean-Paul Boerekamps, 葉子</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI3U : D1.2, D2.4</l-fr><l-en>SBI3U curriculum (codes of the French document): D1.2, D2.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="gametes.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Spermatozoïdes et ovules</l-fr><l-en>Sperm and eggs</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biology, Grade 11</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sbi3u/mendel.html" data-title="Les pois de Mendel | SBI3U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Biodiversité</a>
+<a data-to="index.html#D">Génétique</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mitose, évolution, bactérie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sbi3u/mendel.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biologie, 11<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
