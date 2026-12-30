@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le pendule de Foucault | SPH4U</title>
+<meta name="description" content="Un pendule change de direction sans que rien ne le pousse. C’est le plancher qui tourne, avec toute la Terre. La même rotation fait tourner les ouragans et rallonge les vols vers l’Ouest.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Le pendule de Foucault | SPH4U">
+<meta property="og:description" content="Un pendule change de direction sans que rien ne le pousse. C’est le plancher qui tourne, avec toute la Terre. La même rotation fait tourner les ouragans et rallonge les vols vers l’Ouest.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyB.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/phy/foucault/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/phy/outils/physique.js" defer></script>
+<script src="../assets/phy/outils/dynamique.js" defer></script>
+<script src="../assets/phy/outils/terre.js" defer></script>
+<script src="../assets/phy/foucault/film.js" defer></script>
+<script src="../assets/phy/foucault/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph4u" data-lesson="foucault" data-media="../phy/foucault/" data-world="phyB">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Dynamique</a>
+<a href="index.html#E">Lumière</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph4u/foucault.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Dynamique</l-fr><l-en>Dynamics</l-en></a></p>
+<h1><l-fr>Le pendule de Foucault</l-fr><l-en>Foucault’s pendulum</l-en></h1>
+<p class="intro"><l-fr>Un pendule change de direction sans que rien ne le pousse. C’est le plancher qui tourne, avec toute la Terre. La même rotation fait tourner les ouragans et rallonge les vols vers l’Ouest.</l-fr><l-en>A pendulum changes direction, but nothing pushes it. The floor is turning, along with the whole Earth. The same rotation makes hurricanes spin and flights to the west take longer.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Le pendule de Foucault" data-en="Animated lesson: Foucault’s pendulum">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Le pendule de Foucault</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Le pendule de Foucault"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#plancher"><l-fr>Calculer la rotation du plancher</l-fr><l-en>Calculating how the floor pivots</l-en></a></li><li><a href="#reelle"><l-fr>Force réelle ou force fictive?</l-fr><l-en>Real force or fictitious force?</l-en></a></li><li><a href="#compter"><l-fr>Quand faut-il compter la rotation de la Terre?</l-fr><l-en>When does the Earth’s rotation matter?</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common traps</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer pourquoi un pendule change de direction sans aucune poussée de côté</l-fr><l-en>explain why a pendulum changes direction with no sideways push</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>calculer la rotation du plancher à une latitude donnée</l-fr><l-en>calculate how fast the floor pivots at a given latitude</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>décrire le même mouvement vu du sol et vu d’un endroit qui tourne</l-fr><l-en>describe the same motion seen from the ground and seen from a place that turns</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>expliquer dans quel sens tournent les ouragans</l-fr><l-en>explain which way hurricanes spin</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>calculer l’effet du courant-jet sur la durée d’un vol</l-fr><l-en>calculate the effect of the jet stream on a flight time</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffe1c7">1</button></td><td><l-fr>Un pendule et un plateau</l-fr><l-en>A pendulum and a turntable</l-en></td><td><l-fr>Un référentiel qui tourne accélère : il n’est pas inertiel. Vu de lui, la 1<sup>re</sup> loi de Newton ne marche plus.</l-fr><l-en>A rotating frame of reference is accelerating: it is not inertial. Seen from it, Newton’s 1st law no longer works.</l-en></td><td><l-fr>Foucault retenait la boule avec un fil de soie, puis il brûlait le fil. Ainsi, la boule partait sans aucune poussée de côté.</l-fr><l-en>Foucault held the ball back with a silk thread, then he burned the thread. This way, the ball started with no sideways push.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffe1c7">2</button></td><td><l-fr>Au pôle et à l’équateur</l-fr><l-en>At the pole and at the equator</l-en></td><td><l-fr>Par rapport aux étoiles, la Terre fait un tour en 23 h 56 min. Le jour dure 24 h parce qu’elle avance aussi autour du Soleil.</l-fr><l-en>Relative to the stars, the Earth makes one turn in 23 h 56 min. The day lasts 24 h because it also moves around the Sun.</l-en></td><td><l-fr>Vu d’au-dessus du pôle Nord, le plancher tourne dans le sens antihoraire. Le balancement semble donc tourner dans le sens horaire.</l-fr><l-en>Seen from above the North Pole, the floor turns counterclockwise. So the swing seems to turn clockwise.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffe1c7">3</button></td><td><l-fr>À ta latitude</l-fr><l-en>At your latitude</l-en></td><td><l-fr>Le pouce de ta main droite donne le sens du vecteur : replie les doigts dans le sens où la Terre tourne, et le pouce pointe vers le Nord.</l-fr><l-en>The thumb of your right hand gives the direction of the vector: curl your fingers the way the Earth turns, and your thumb points north.</l-en></td><td><l-fr>L’autre partie du vecteur est horizontale. Elle fait basculer le plancher vers l’Est, mais elle ne le fait pas pivoter.</l-fr><l-en>The other part of the vector is horizontal. It tilts the floor towards the east, but it does not make it pivot.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#d5e4ff">4</button></td><td><l-fr>Lancer une balle dans un manège</l-fr><l-en>Throwing a ball on a merry-go-round</l-en></td><td><l-fr>Vue du sol, seule la gravité agit sur la balle pendant son vol. Vue d’en haut, sa trajectoire est donc une droite.</l-fr><l-en>Seen from the ground, only gravity acts on the ball during its flight. So seen from above, its path is a straight line.</l-en></td><td><l-fr>Vu du manège, on ajoute aussi une force centrifuge, dirigée vers l’extérieur. Elle est fictive, elle aussi.</l-fr><l-en>Seen from the ride, we also add a centrifugal force, directed outward. It is fictitious too.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#d5e4ff">5</button></td><td><l-fr>Pourquoi les ouragans tournent</l-fr><l-en>Why hurricanes spin</l-en></td><td><l-fr>Vue du ciel, la Terre sous toi tourne dans le sens antihoraire, comme le manège de l’étape 4. C’est pourquoi les vents dévient vers la droite.</l-fr><l-en>Seen from the sky, the Earth below you turns counterclockwise, like the merry-go-round in step 4. That is why winds are deflected to the right.</l-en></td><td><l-fr>Dans l’hémisphère Sud, tout est inversé : les vents dévient vers la gauche et les tempêtes tournent dans le sens horaire.</l-fr><l-en>In the Southern Hemisphere, everything is reversed: winds are deflected to the left and storms turn clockwise.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#d5e4ff">6</button></td><td><l-fr>Un vent dans le dos</l-fr><l-en>A wind at your back</l-en></td><td><l-fr>La distance est de 3 345 km. Avec le vent : 3 345 ÷ (900 + 150) = 3,2 h. Contre lui : 3 345 ÷ (900 − 150) = 4,5 h.</l-fr><l-en>The distance is 3,345 km. With the wind: 3,345 ÷ (900 + 150) = 3.2 h. Against it: 3,345 ÷ (900 − 150) = 4.5 h.</l-en></td><td><l-fr>Air Canada donne 5 h pour Toronto-Vancouver, et 40 minutes de moins au retour. L’écart est plus petit que dans notre calcul, car les pilotes contournent le vent de face.</l-fr><l-en>Air Canada gives 5 h for Toronto to Vancouver, and 40 minutes less on the way back. The gap is smaller than in our calculation, because pilots go around the headwind.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="plancher">
+  <h2><l-fr>Calculer la rotation du plancher</l-fr><l-en>Calculating how the floor pivots</l-en></h2>
+  <div class="fr"><ol><li>Trouve la latitude φ de l’endroit.</li><li>Calcule 15,04° × sin φ. C’est l’angle en une heure.</li><li>Pour un tour complet, divise 360° par ce résultat.</li></ol><p><b>Exemple.</b> Winnipeg est à 49,9° de latitude.</p><p>15,04° × sin 49,9° = 11,5° par heure</p><p>360 ÷ 11,5 = 31,3 h</p><p>Le nombre 15,04 vient de 360° ÷ 23,934 h, la durée d’un tour de la Terre par rapport aux étoiles. Dans un calcul rapide, 15° suffit.</p><p>Vérifie toujours avec les deux cas simples : 15° par heure au pôle, 0 à l’équateur. Plus tu es loin de l’équateur, plus le tour est court, mais il dure toujours au moins 23,9 h.</p></div>
+  <div class="en"><ol><li>Find the latitude φ of the place.</li><li>Calculate 15.04° × sin φ. This is the angle in one hour.</li><li>For a full turn, divide 360° by this result.</li></ol><p><b>Example.</b> Winnipeg is at a latitude of 49.9°.</p><p>15.04° × sin 49.9° = 11.5° per hour</p><p>360 ÷ 11.5 = 31.3 h</p><p>The number 15.04 comes from 360° ÷ 23.934 h, the time of one turn of the Earth relative to the stars. For a quick calculation, 15° is enough.</p><p>Always check with the two simple cases: 15° per hour at the pole, 0 at the equator. The farther you are from the equator, the shorter the turn, but it always takes at least 23.9 h.</p></div>
+</section>
+<section class="notes" id="reelle">
+  <h2><l-fr>Force réelle ou force fictive?</l-fr><l-en>Real force or fictitious force?</l-en></h2>
+  <div class="fr"><p>Pour savoir si une force est réelle, pose-toi une question : <b>quel objet l’exerce?</b></p><ul><li><b>Une force réelle</b> vient d’un objet : la Terre attire, un câble tire, une table pousse. Elle a une réaction sur cet objet (3<sup>e</sup> loi). Tout le monde la voit, peu importe le référentiel.</li><li><b>Une force fictive</b> ne vient d’aucun objet et n’a pas de réaction. On l’ajoute pour pouvoir utiliser F = ma dans un référentiel qui accélère ou qui tourne. Vue du sol, elle disparaît.</li></ul><p>La force de Coriolis agit seulement sur ce qui bouge par rapport au référentiel. Elle est perpendiculaire à la vitesse : elle change la direction, jamais la grandeur de la vitesse.</p><p>Dans un problème, choisis d’abord ton référentiel. Vu du sol, dessine seulement les forces réelles.</p></div>
+  <div class="en"><p>To find out whether a force is real, ask one question: <b>which object exerts it?</b></p><ul><li><b>A real force</b> comes from an object: the Earth attracts, a wire pulls, a table pushes. It has a reaction on that object (3rd law). Everybody sees it, in any frame of reference.</li><li><b>A fictitious force</b> comes from no object and has no reaction. We add it so that F = ma works in a frame that is accelerating or turning. Seen from the ground, it disappears.</li></ul><p>The Coriolis force acts only on things that move relative to the frame. It is perpendicular to the velocity: it changes the direction, never how fast the object goes.</p><p>In a problem, choose your frame of reference first. Seen from the ground, draw only the real forces.</p></div>
+</section>
+<section class="notes" id="compter">
+  <h2><l-fr>Quand faut-il compter la rotation de la Terre?</l-fr><l-en>When does the Earth’s rotation matter?</l-en></h2>
+  <div class="fr"><p>Dans presque tous tes problèmes, tu fais comme si le sol était un référentiel inertiel. Est-ce permis? Voici la déviation vers la droite, à 45° de latitude :</p><ul><li><b>Une rondelle de hockey</b> traverse 60 m de glace à 40 m/s, en 1,5 s : 5 mm.</li><li><b>Un vent de 10 m/s</b> parcourt 36 km en une heure : plus de 6 km.</li></ul><p>Le temps fait toute la différence. En une seconde et demie, la Terre n’a presque pas tourné. En une heure, le plancher a pivoté de plus de 10°.</p><p>Tu peux donc oublier la rotation de la Terre pour une balle, une auto ou une rampe. Il faut la compter pour les vents, les courants marins, les fusées et un pendule qui se balance pendant des heures.</p></div>
+  <div class="en"><p>In almost all of your problems, you act as if the ground were an inertial frame. Is this allowed? Here is the deflection to the right, at a latitude of 45°:</p><ul><li><b>A hockey puck</b> crosses 60 m of ice at 40 m/s, in 1.5 s: 5 mm.</li><li><b>A wind of 10 m/s</b> travels 36 km in one hour: more than 6 km.</li></ul><p>Time makes all the difference. In a second and a half, the Earth has hardly turned. In one hour, the floor has pivoted by more than 10°.</p><p>So you can forget the Earth’s rotation for a ball, a car or a ramp. You have to include it for winds, ocean currents, rockets and a pendulum that swings for hours.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common traps</l-en></h2>
+  <div class="fr"><ul><li><b>Chercher la force qui fait tourner le pendule.</b> Il n’y en a pas. C’est l’endroit d’où tu regardes qui tourne.</li><li><b>Dire que le tour dure 24 h partout.</b> C’est vrai aux pôles seulement, et le temps exact est 23,9 h.</li><li><b>Croire que la masse de la boule compte.</b> Une boule lourde se balance plus longtemps, parce que l’air la freine moins. Elle ne tourne pas plus vite.</li><li><b>Penser que la Terre défile sous un avion.</b> L’air tourne avec la Terre, et l’avion avec l’air. Seul le vent change la durée du vol.</li><li><b>Mélanger les deux points de vue.</b> Vue du sol, la balle va droit et il n’y a pas de force de Coriolis. Vue du manège, elle courbe et il y en a une.</li></ul></div>
+  <div class="en"><ul><li><b>Looking for the force that turns the pendulum.</b> There is none. It is the place you are watching from that turns.</li><li><b>Saying that a turn takes 24 h everywhere.</b> This is true only at the poles, and the exact time is 23.9 h.</li><li><b>Believing that the mass of the ball matters.</b> A heavy ball swings for longer, because air slows it down less. It does not turn faster.</li><li><b>Thinking that the Earth slides by under a plane.</b> The air turns with the Earth, and the plane with the air. Only the wind changes the flight time.</li><li><b>Mixing the two points of view.</b> Seen from the ground, the ball goes straight and there is no Coriolis force. Seen from the ride, it curves and there is one.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Vise juste sur un manège</l-fr><l-en>1. Aim well on a merry-go-round</l-en></a></li><li><a href="#ex2"><l-fr>2. La rotation à ta latitude</l-fr><l-en>2. The rotation at your latitude</l-en></a></li><li><a href="#ex3"><l-fr>3. Qui voit quoi?</l-fr><l-en>3. Who sees what?</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Où est ce pendule?</l-fr><l-en>5. Where is this pendulum?</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Vise juste sur un manège</l-fr><l-en>1. Aim well on a merry-go-round</l-en></h2>
+  <p><l-fr>Tu es au bord du manège. Lance la balle à la personne d’en face. À gauche, la vue du sol. À droite, ce que tu vois du manège.</l-fr><l-en>You are at the edge of the ride. Throw the ball to the person across from you. On the left, the view from the ground. On the right, what you see from the ride.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. La rotation à ta latitude</l-fr><l-en>2. The rotation at your latitude</l-en></h2>
+  <p><l-fr>Trouve chaque partie du schéma.</l-fr><l-en>Find each part of the diagram.</l-en></p>
+  <div class="nommer" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Qui voit quoi?</l-fr><l-en>3. Who sees what?</l-en></h2>
+  <p><l-fr>Quelqu’un lance une balle dans un manège qui tourne. Où faut-il être pour dire cela?</l-fr><l-en>Someone throws a ball on a spinning merry-go-round. Where do you have to be to say this?</l-en></p>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <p><l-fr>La Terre tourne de 15,04° par heure. Elle fait un tour en 23,93 h.</l-fr><l-en>The Earth turns by 15.04° per hour. It makes one turn in 23.93 h.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Où est ce pendule?</l-fr><l-en>5. Where is this pendulum?</l-en></h2>
+  <p><l-fr>On t’a caché le nom de la ville. Laisse passer les heures, lis l’angle au plancher, puis trouve la latitude.</l-fr><l-en>The name of the city is hidden. Let the hours go by, read the angle on the floor, then find the latitude.</l-en></p>
+  <div class="perso" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#paris"><l-fr>Venez voir la Terre tourner</l-fr><l-en>Come and see the Earth turn</l-en></a></li><li><a href="#vols"><l-fr>Pourquoi le vol le plus lent coûte le plus cher</l-fr><l-en>Why the slowest flight costs the most</l-en></a></li><li><a href="#metier"><l-fr>Un métier : prévoir les ouragans</l-fr><l-en>A career: forecasting hurricanes</l-en></a></li></ul>
+
+<section class="notes" id="paris">
+  <h2><l-fr>Venez voir la Terre tourner</l-fr><l-en>Come and see the Earth turn</l-en></h2>
+  <div class="fr"><p>En mars 1851, à Paris, une invitation circule : « Vous êtes invités à venir voir la Terre tourner. » Au Panthéon, Léon Foucault a suspendu une boule de 28 kg à un câble de 67 m. Sous la boule, une pointe trace un sillon dans le sable à chaque passage, toutes les 16 secondes environ.</p><p>Et le sillon se déplace. À Paris, φ = 48,9° : le plancher pivote de 11° par heure, et le tour complet prend presque 32 heures.</p><p>Tout le monde savait déjà que la Terre tourne. Mais pour s’en convaincre, il fallait observer le ciel. Pour la première fois, on le voyait dans une salle fermée.</p><p>À Aurora, en Ontario, le pendule de l’école St. Andrew’s College fonctionne depuis 1971. Un don a permis de l’installer.</p></div>
+  <div class="en"><p>In March 1851, in Paris, an invitation goes around: “You are invited to come and see the Earth turn.” In the Panthéon, Léon Foucault has hung a 28 kg ball from a 67 m wire. Below the ball, a point cuts a groove in the sand on each pass, about every 16 seconds.</p><p>And the groove moves. In Paris, φ = 48.9°: the floor pivots by 11° per hour, and the full turn takes almost 32 hours.</p><p>Everyone already knew that the Earth turns. But to be convinced, you had to watch the sky. For the first time, people could see it in a closed room.</p><p>In Aurora, Ontario, the pendulum at St. Andrew’s College has been running since 1971. A gift made it possible.</p></div>
+</section>
+<section class="notes" id="vols">
+  <h2><l-fr>Pourquoi le vol le plus lent coûte le plus cher</l-fr><l-en>Why the slowest flight costs the most</l-en></h2>
+  <div class="fr"><p>Le courant-jet fait gagner du temps dans un sens et en fait perdre dans l’autre. Est-ce que ça s’annule? Non. Avec nos nombres, Vancouver-Toronto prend 3,19 h et le retour 4,46 h, soit 7,65 h en tout. Sans vent, l’aller-retour durerait 7,43 h.</p><p>L’avion passe plus de temps contre le vent qu’avec lui. La perte est donc toujours plus grande que le gain.</p><p>Une étude des vols au-dessus de l’Atlantique le montre. Les hivers où le courant-jet est le plus fort, un vol vers l’Europe dure en moyenne 19 minutes de moins, mais le retour dure 23 minutes de plus. Sur toute une saison, ces quelques minutes représentent des dizaines de millions de kilogrammes de CO<sub>2</sub>.</p></div>
+  <div class="en"><p>The jet stream saves time one way and costs time the other way. Does it cancel out? No. With our numbers, Vancouver to Toronto takes 3.19 h and the way back 4.46 h, or 7.65 h in all. With no wind, the round trip would take 7.43 h.</p><p>The plane spends more time against the wind than with it. So the loss is always larger than the gain.</p><p>A study of flights over the Atlantic shows this. In winters when the jet stream is strongest, a flight to Europe is 19 minutes shorter on average, but the flight back is 23 minutes longer. Over a whole season, these few minutes add up to tens of millions of kilograms of CO<sub>2</sub>.</p></div>
+</section>
+<section class="notes" id="metier">
+  <h2><l-fr>Un métier : prévoir les ouragans</l-fr><l-en>A career: forecasting hurricanes</l-en></h2>
+  <div class="fr"><p>À Dartmouth, en Nouvelle-Écosse, les météorologues du Centre canadien de prévision des ouragans surveillent les tempêtes de l’Atlantique depuis 1987. Quand l’une d’elles menace le Canada, ce sont ces personnes qui lancent les avertissements.</p><p>Leurs ordinateurs partent des lois que tu connais : F = ma, appliquée à chaque morceau d’air, avec la gravité, la pression et la force de Coriolis. Il faut l’ajouter, puisque les cartes sont dessinées sur une Terre qui tourne.</p><p>Pour faire ce métier à Environnement et Changement climatique Canada, il faut un baccalauréat en sciences, au moins dix cours de physique et de mathématiques, et des cours de météorologie.</p></div>
+  <div class="en"><p>In Dartmouth, Nova Scotia, meteorologists at the Canadian Hurricane Centre have been watching Atlantic storms since 1987. When one of them threatens Canada, these are the people who issue the warnings.</p><p>Their computers start from laws you know: F = ma, applied to every piece of air, with gravity, pressure and the Coriolis force. It has to be added, because the maps are drawn on an Earth that turns.</p><p>To do this job at Environment and Climate Change Canada, you need a science degree, at least ten physics and mathematics courses, and courses in meteorology.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://sac.on.ca/news-detail?pk=1369599">St. Andrew’s College, le pendule de Foucault de l’école (en anglais)</a></li><li><a href="https://www.universalis.fr/encyclopedie/pendules-et-mouvements-pendulaires/5-pendule-de-foucault/">Encyclopædia Universalis, le pendule de Foucault</a></li><li><a href="https://todayinsci.com/F/Foucault_Jean/FoucaultJean-Pendulum.htm">Le texte de Foucault en 1851, traduit (en anglais)</a></li><li><a href="https://aps.org/apsnews/2007/02/foucault-earth-rotates">American Physical Society, Foucault au Panthéon (en anglais)</a></li><li><a href="https://www.letribunaldunet.fr/insolite/pendule-foucault-pantheon-1851.html">Le Tribunal du Net, le pendule du Panthéon</a></li><li><a href="https://www.canada.ca/fr/environnement-changement-climatique/services/previsions-faits-ouragans/a-propos/comment-ou-se-forment-cyclones-tropicaux.html">Gouvernement du Canada, où se forment les cyclones tropicaux</a></li><li><a href="https://meteofrance.com/actualites/record-canadien-de-basse-pression-au-passage-de-fiona">Météo-France, la tempête Fiona</a></li><li><a href="https://theconversation.com/does-the-direction-water-rotates-down-the-drain-depend-on-which-hemisphere-youre-in-debunking-the-coriolis-effect-in-your-sink-208761">The Conversation, la force de Coriolis et les lavabos (en anglais)</a></li><li><a href="https://www.thecanadianencyclopedia.ca/fr/article/courant-jet">L’Encyclopédie canadienne, le courant-jet</a></li><li><a href="https://enroute.aircanada.com/en/aviation/what-s-a-jet-stream/">Air Canada, le courant-jet (en anglais)</a></li><li><a href="https://www.met.reading.ac.uk/~williams/media/TheWeatherNetwork_26Apr2021.txt">Paul Williams, Université de Reading, les vols et le courant-jet (en anglais)</a></li><li><a href="https://www.canada.ca/fr/environnement-changement-climatique/campagnes/50-ans-action-environnementale/equipe-service-meteorologique-canada/centre-canadien-prevision-ouragans.html">Gouvernement du Canada, le Centre canadien de prévision des ouragans</a></li><li><a href="https://www.canada.ca/fr/services/environnement/meteo/emplois-meteorologue/rejoignez-nous.html">Gouvernement du Canada, devenir météorologue</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : B1.6, B3.2</l-fr><l-en>SPH4U curriculum (codes of the French document): B1.6, B3.2</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="kepler.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les lois de Kepler</l-fr><l-en>Kepler’s laws</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph4u/foucault.html" data-title="Foucault’s pendulum | SPH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Dynamics</a>
+<a data-to="index.html#E">Light</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph4u/foucault.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

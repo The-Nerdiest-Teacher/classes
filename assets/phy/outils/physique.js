@@ -93,13 +93,18 @@ const Ph = {
     g.save(); g.globalAlpha = al; g.translate(X, Y); if (o.incline) g.rotate(-o.incline); g.drawImage(c, -R - 1, -R - 1, 2 * R + 2, 2 * R + 2); g.restore(); g.globalAlpha = 1;
   },
   /* the map wrapped around a ball of N pixels of radius: one table of places for each size, read again for each rotation */
+  /* the places on a globe drawn by Ph.astre(n, x, y, r, { rot, vue }) (vue = the latitude above which we stand, 0 to 90): surGlobe(x, y, r, { rot, vue })(lat, lon) gives { p: [x, y], z: > 0 when this place is in front, e, n, h: what one radius towards the east, the north and the sky looks like there } */
+  surGlobe(x, y, r, o = {}) {
+    const b = Ph.rad(o.pole ? 90 : o.vue || 0), cb = Math.cos(b), sb = Math.sin(b), E = (X, Y, Z) => [r * X, r * (Y * cb - Z * sb), Y * sb + Z * cb];
+    return (lat, lon) => { const f = Ph.rad(lat), l = Ph.rad(lon) + (o.rot || 0), cf = Math.cos(f), sf = Math.sin(f), cL = Math.cos(l), sL = Math.sin(l), h = E(cf * sL, sf, cf * cL), n = E(-sf * sL, cf, -sf * cL), e = E(cL, 0, -sL); return { p: [x + h[0], y + h[1]], z: h[2], e: [e[0], e[1]], n: [n[0], n[1]], h: [h[0], h[1]] }; };
+  },
   globe(n, im, N, o) {
-    N = Math.max(8, Math.round(N / 6) * 6); const nuit = o.lum !== 0 && n !== 'soleil', j0 = Math.round((o.jour ?? 135) - (o.incline || 0) * 57.3), cle = n[0] + N + (o.pole ? 'p' : '') + (nuit ? '_' + j0 : ''), M = Ph.GLOBES; let T = M.get(n);
+    N = Math.max(8, Math.round(N / 6) * 6); const nuit = o.lum !== 0 && n !== 'soleil', j0 = Math.round((o.jour ?? 135) - (o.incline || 0) * 57.3), vu = o.pole ? 90 : Math.round(o.vue || 0), cle = n[0] + N + (vu ? 'v' + vu : '') + (nuit ? '_' + j0 : ''), M = Ph.GLOBES; let T = M.get(n);
     if (!T) { try { const w = im.naturalWidth, h = im.naturalHeight, c = document.createElement('canvas'); c.width = w; c.height = h; const q = c.getContext('2d', { willReadFrequently: true }); q.drawImage(im, 0, 0); T = { w, h, d: q.getImageData(0, 0, w, h).data, c: {} }; } catch (e) { T = { non: 1 }; } M.set(n, T); } if (T.non) return null;
     const S = 2 * N + 2; let P = M.get('_' + cle);
     if (!P) {
-      const U = new Float32Array(S * S), V = new Float32Array(S * S), B = new Float32Array(S * S), A = new Uint8Array(S * S), j = Ph.rad(j0), lx = Math.cos(j) * .82, ly = Math.sin(j) * .82, lz = .57;
-      for (let b = 0; b < S; b++) for (let a = 0; a < S; a++) { const X = (a + .5 - S / 2) / N, Y = -(b + .5 - S / 2) / N, q = X * X + Y * Y, i = b * S + a; if (q > 1.03) continue; const Z = Math.sqrt(Math.max(0, 1 - q)); A[i] = 255 * cl((1.004 - Math.sqrt(q)) * N); const [lon, lat] = o.pole ? [Math.atan2(X, -Y), Math.asin(cl(Z, -1, 1))] : [Math.atan2(X, Z), Math.asin(cl(Y, -1, 1))]; U[i] = lon / (2 * Math.PI) + .5; V[i] = .5 - lat / Math.PI; B[i] = n === 'soleil' ? .74 + .34 * Z : nuit ? .16 + 1.04 * cl((X * lx + Y * ly + Z * lz + .12) / 1.12) ** .85 : .80 + .26 * Z; }
+      const U = new Float32Array(S * S), V = new Float32Array(S * S), B = new Float32Array(S * S), A = new Uint8Array(S * S), j = Ph.rad(j0), lx = Math.cos(j) * .82, ly = Math.sin(j) * .82, lz = .57, cb = Math.cos(Ph.rad(vu)), sb = Math.sin(Ph.rad(vu));
+      for (let b = 0; b < S; b++) for (let a = 0; a < S; a++) { const X = (a + .5 - S / 2) / N, Y = -(b + .5 - S / 2) / N, q = X * X + Y * Y, i = b * S + a; if (q > 1.03) continue; const Z = Math.sqrt(Math.max(0, 1 - q)); A[i] = 255 * cl((1.004 - Math.sqrt(q)) * N); const lon = Math.atan2(X, Z * cb - Y * sb), lat = Math.asin(cl(Y * cb + Z * sb, -1, 1)); U[i] = lon / (2 * Math.PI) + .5; V[i] = .5 - lat / Math.PI; B[i] = n === 'soleil' ? .74 + .34 * Z : nuit ? .16 + 1.04 * cl((X * lx + Y * ly + Z * lz + .12) / 1.12) ** .85 : .80 + .26 * Z; }
       P = { U, V, B, A }; let nb = 0; for (const k of M.keys()) if (k[0] === '_') nb++; if (nb > 24) for (const k of [...M.keys()]) if (k[0] === '_') M.delete(k); M.set('_' + cle, P);
     }
     let C = T.c[S]; if (!C) { if (Object.keys(T.c).length > 12) T.c = {}; C = T.c[S] = document.createElement('canvas'); C.width = C.height = S; } const tour = mod((o.rot || 0) / (2 * Math.PI), 1), voulu = cle + tour.toFixed(4); if (C.fait === voulu) return C; C.fait = voulu;
