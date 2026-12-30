@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicting a cross | SBI3U</title>
+<meta name="description" content="Two black bears can have a white cub. A square with four boxes lets you work out this chance.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/bi3/punnett/lecon.js" defer></script>
+<script src="../../assets/bi3/outils/commun.js" defer></script>
+<script src="../../assets/bi3/outils/heredite.js" defer></script>
+<script src="../../assets/bi3/outils/nature.js" defer></script>
+<script src="../../assets/bi3/punnett/film.js" defer></script>
+<script src="../../assets/bi3/punnett/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sbi3u" data-lesson="punnett" data-media="../bi3/punnett/" data-world="bi3D">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Diversity</a>
+<a href="index.html#D">Genetics</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mitosis, heart, evolution"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sbi3u/punnett.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Continuité génétique</l-fr><l-en>Genetic processes</l-en></a></p>
+<h1><l-fr>Prévoir un croisement</l-fr><l-en>Predicting a cross</l-en></h1>
+<p class="intro"><l-fr>Deux ours noirs peuvent avoir un petit blanc. Un carré de quatre cases permet de calculer cette chance.</l-fr><l-en>Two black bears can have a white cub. A square with four boxes lets you work out this chance.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Prévoir un croisement" data-en="Animated lesson: Predicting a cross">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Prévoir un croisement</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Prévoir un croisement"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#croisements"><l-fr>Les six croisements possibles</l-fr><l-en>The six possible crosses</l-en></a></li><li><a href="#resolu"><l-fr>Un problème résolu</l-fr><l-en>A solved problem</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Trouver les gamètes que peut former un parent.</l-fr><l-en>Find the gametes a parent can form.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Construire un échiquier de Punnett et le remplir.</l-fr><l-en>Build a Punnett square and fill it in.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Tirer d’un échiquier les rapports et les probabilités.</l-fr><l-en>Get ratios and probabilities from a Punnett square.</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Expliquer pourquoi une petite famille ne suit pas toujours le rapport prévu.</l-fr><l-en>Explain why a small family does not always follow the predicted ratio.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Trouver un génotype inconnu grâce à un croisement d’épreuve.</l-fr><l-en>Find an unknown genotype with a test cross.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#dccbf2">1</button></td><td><l-fr>D’abord, les gamètes</l-fr><l-en>First, the gametes</l-en></td><td><l-fr>Un petit blanc (nn) prouve que ses deux parents portent un n.</l-fr><l-en>A white cub (nn) proves that both of its parents carry an n.</l-en></td><td><l-fr>Un parent Nn forme deux sortes de gamètes : une moitié N, une moitié n.</l-fr><l-en>An Nn parent forms two kinds of gametes: half N, half n.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#dccbf2">2</button></td><td><l-fr>Remplir le carré</l-fr><l-en>Filling the square</l-en></td><td><l-fr>Sur les bords : les gamètes de chaque parent, un allèle à la fois.</l-fr><l-en>On the edges: the gametes of each parent, one allele at a time.</l-en></td><td><l-fr>Dans une case : l’allèle du haut et l’allèle de gauche, réunis dans un zygote.</l-fr><l-en>In a box: the allele from the top and the allele from the left, together in one zygote.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#dccbf2">3</button></td><td><l-fr>Lire le carré</l-fr><l-en>Reading the square</l-en></td><td><l-fr>Nn × Nn : 1 NN, 2 Nn, 1 nn, donc trois phénotypes dominants pour un récessif.</l-fr><l-en>Nn × Nn: 1 NN, 2 Nn, 1 nn, so three dominant phenotypes for one recessive.</l-en></td><td><l-fr>Pour deux événements indépendants, on multiplie : 1/2 × 1/2 = 1/4.</l-fr><l-en>For two independent events, multiply: 1/2 × 1/2 = 1/4.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#f7c2dc">4</button></td><td><l-fr>Une chance, pas une promesse</l-fr><l-en>A chance, not a promise</l-en></td><td><l-fr>Chaque naissance est un nouveau tirage : la chance reste de 1 sur 4.</l-fr><l-en>Each birth is a new draw: the chance is still 1 in 4.</l-en></td><td><l-fr>Le carré décrit bien un grand nombre de naissances, et mal une petite famille.</l-fr><l-en>The square describes a large number of births well, and a small family poorly.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#f7c2dc">5</button></td><td><l-fr>Avec d’autres parents</l-fr><l-en>With other parents</l-en></td><td><l-fr>NN × nn : tous Nn. Nn × nn : la moitié Nn, la moitié nn.</l-fr><l-en>NN × nn: all Nn. Nn × nn: half Nn, half nn.</l-en></td><td><l-fr>Un porteur a un allèle récessif qui ne se voit pas : ici, Nn.</l-fr><l-en>A carrier has a recessive allele that does not show: here, Nn.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c4d8f8">6</button></td><td><l-fr>Le croisement d’épreuve</l-fr><l-en>The test cross</l-en></td><td><l-fr>Croisement d’épreuve : on croise l’individu inconnu avec un homozygote récessif.</l-fr><l-en>Test cross: the unknown individual is crossed with a homozygous recessive one.</l-en></td><td><l-fr>Un descendant récessif prouve que l’individu est hétérozygote.</l-fr><l-en>One recessive offspring proves that the individual is heterozygous.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="croisements">
+  <h2><l-fr>Les six croisements possibles</l-fr><l-en>The six possible crosses</l-en></h2>
+  <div class="fr"><p>Avec un gène et deux allèles, il n’y a que six croisements différents. Les voici avec les ours : N donne un pelage noir, n un pelage blanc.</p><div class="defile"><table><thead><tr><th>Parents</th><th>Génotypes des petits</th><th>Phénotypes des petits</th></tr></thead><tbody><tr><th>NN × NN</th><td>tous NN</td><td>tous noirs</td></tr><tr><th>NN × Nn</th><td>1/2 NN, 1/2 Nn</td><td>tous noirs</td></tr><tr><th>NN × nn</th><td>tous Nn</td><td>tous noirs</td></tr><tr><th>Nn × Nn</th><td>1/4 NN, 1/2 Nn, 1/4 nn</td><td>3/4 noirs, 1/4 blancs</td></tr><tr><th>Nn × nn</th><td>1/2 Nn, 1/2 nn</td><td>1/2 noirs, 1/2 blancs</td></tr><tr><th>nn × nn</th><td>tous nn</td><td>tous blancs</td></tr></tbody></table></div><p>Inutile de les apprendre par cœur : chacun se retrouve en remplissant un carré.</p></div>
+  <div class="en"><p>With one gene and two alleles, there are only six different crosses. Here they are with the bears: N gives a black coat, n a white coat.</p><div class="defile"><table><thead><tr><th>Parents</th><th>Genotypes of the cubs</th><th>Phenotypes of the cubs</th></tr></thead><tbody><tr><th>NN × NN</th><td>all NN</td><td>all black</td></tr><tr><th>NN × Nn</th><td>1/2 NN, 1/2 Nn</td><td>all black</td></tr><tr><th>NN × nn</th><td>all Nn</td><td>all black</td></tr><tr><th>Nn × Nn</th><td>1/4 NN, 1/2 Nn, 1/4 nn</td><td>3/4 black, 1/4 white</td></tr><tr><th>Nn × nn</th><td>1/2 Nn, 1/2 nn</td><td>1/2 black, 1/2 white</td></tr><tr><th>nn × nn</th><td>all nn</td><td>all white</td></tr></tbody></table></div><p>There is no need to learn them by heart: each one can be found by filling in a square.</p></div>
+</section>
+<section class="notes" id="resolu">
+  <h2><l-fr>Un problème résolu</l-fr><l-en>A solved problem</l-en></h2>
+  <div class="fr"><p><strong>Le problème.</strong> Chez le pois, la graine jaune domine la graine verte. On croise un plant hétérozygote et un plant à graines vertes. Quelle part des descendants aura des graines vertes?</p><p><strong>1. Les lettres.</strong> J pour l’allèle jaune, dominant. j pour l’allèle vert, récessif.</p><p><strong>2. Les parents.</strong> Hétérozygote : Jj. Graines vertes, un caractère récessif : jj.</p><p><strong>3. Les gamètes.</strong> Le premier parent forme des J et des j. Le second ne forme que des j.</p><p><strong>4. Le carré.</strong></p><div class="defile"><table><thead><tr><th></th><th>J</th><th>j</th></tr></thead><tbody><tr><th>j</th><td>Jj, jaune</td><td>jj, verte</td></tr><tr><th>j</th><td>Jj, jaune</td><td>jj, verte</td></tr></tbody></table></div><p><strong>5. La réponse.</strong> Deux cases sur quatre sont jj : la moitié des descendants aura des graines vertes, en moyenne.</p></div>
+  <div class="en"><p><strong>The problem.</strong> In peas, yellow seeds are dominant over green seeds. A heterozygous plant is crossed with a plant with green seeds. What share of the offspring will have green seeds?</p><p><strong>1. The letters.</strong> J for the yellow allele, dominant (jaune means yellow). j for the green allele, recessive.</p><p><strong>2. The parents.</strong> Heterozygous: Jj. Green seeds, a recessive trait: jj.</p><p><strong>3. The gametes.</strong> The first parent forms J and j. The second one forms only j.</p><p><strong>4. The square.</strong></p><div class="defile"><table><thead><tr><th></th><th>J</th><th>j</th></tr></thead><tbody><tr><th>j</th><td>Jj, yellow</td><td>jj, green</td></tr><tr><th>j</th><td>Jj, yellow</td><td>jj, green</td></tr></tbody></table></div><p><strong>5. The answer.</strong> Two boxes out of four are jj: half of the offspring will have green seeds, on average.</p></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. La prévision et le hasard</l-fr><l-en>1. The prediction and chance</l-en></a></li><li><a href="#ex2"><l-fr>2. À toi de remplir le carré</l-fr><l-en>2. Your turn to fill in the square</l-en></a></li><li><a href="#ex3"><l-fr>3. Résoudre un problème de croisement</l-fr><l-en>3. Solving a cross problem</l-en></a></li><li><a href="#ex4"><l-fr>4. Combien de petits blancs?</l-fr><l-en>4. How many white cubs?</l-en></a></li><li><a href="#ex5"><l-fr>5. Du carré aux nombres</l-fr><l-en>5. From the square to numbers</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Associe le mot et son sens</l-fr><l-en>7. Match the word and its meaning</l-en></a></li><li><a href="#ex8"><l-fr>8. Explique</l-fr><l-en>8. Explain</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. La prévision et le hasard</l-fr><l-en>1. The prediction and chance</l-en></h2>
+  <p><l-fr>Choisis le génotype de chaque parent, puis fais naître des petits. Chacun tombe dans une case. À partir de combien de naissances le résultat ressemble-t-il à la prévision?</l-fr><l-en>Choose the genotype of each parent, then let cubs be born. Each one falls in a box. How many births does it take for the result to look like the prediction?</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. À toi de remplir le carré</l-fr><l-en>2. Your turn to fill in the square</l-en></h2>
+  <p><l-fr>Lis le problème, puis clique sur les bords et sur les cases pour choisir les allèles. Réponds à la question, et vérifie. Un nouveau problème arrive chaque fois.</l-fr><l-en>Read the problem, then click on the edges and on the boxes to choose the alleles. Answer the question, and check. A new problem comes each time.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Résoudre un problème de croisement</l-fr><l-en>3. Solving a cross problem</l-en></h2>
+  <div class="ordre" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Combien de petits blancs?</l-fr><l-en>4. How many white cubs?</l-en></h2>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Du carré aux nombres</l-fr><l-en>5. From the square to numbers</l-en></h2>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Associe le mot et son sens</l-fr><l-en>7. Match the word and its meaning</l-en></h2>
+  <div class="associer" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Explique</l-fr><l-en>8. Explain</l-en></h2>
+  <div class="ecrit" data-exercice="7"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#peche"><l-fr>Un pelage utile le jour</l-fr><l-en>A coat that helps by day</l-en></a></li><li><a href="#poils"><l-fr>Suivre un allèle avec du fil barbelé</l-fr><l-en>Tracking an allele with barbed wire</l-en></a></li><li><a href="#inventeur"><l-fr>L’inventeur du carré</l-fr><l-en>The inventor of the square</l-en></a></li></ul>
+
+<section class="notes" id="peche">
+  <h2><l-fr>Un pelage utile le jour</l-fr><l-en>A coat that helps by day</l-en></h2>
+  <div class="fr"><p>À l’automne, les ours de la côte pêchent le saumon dans les rivières. Dan Klinka et Thomas Reimchen, de l’Université de Victoria, ont passé des nuits et des jours à les observer.</p><p>Le jour, les ours blancs attrapent environ 30 % plus de saumons que les noirs. La nuit, ce sont les noirs qui ont un léger avantage. Pour comprendre, les chercheurs sont entrés dans l’eau, habillés de blanc ou de noir. Le jour, les saumons s’éloignaient moins de la silhouette blanche : contre le ciel clair, elle se voit mal.</p><p>Voilà peut-être pourquoi l’allèle n se maintient dans ces îles : il rend service.</p></div>
+  <div class="en"><p>In the fall, the bears of the coast fish for salmon in the rivers. Dan Klinka and Thomas Reimchen, of the University of Victoria, spent nights and days watching them.</p><p>By day, white bears catch about 30% more salmon than black ones. At night, the black ones have a slight advantage. To understand this, the researchers stepped into the water, dressed in white or in black. By day, the salmon moved away less from the white figure: it is hard to see against the bright sky.</p><p>This may be why the n allele persists on these islands: it is useful.</p></div>
+</section>
+<section class="notes" id="poils">
+  <h2><l-fr>Suivre un allèle avec du fil barbelé</l-fr><l-en>Tracking an allele with barbed wire</l-en></h2>
+  <div class="fr"><p>Un ours Nn et un ours NN ont le même pelage. Pour savoir où se trouve l’allèle n, il faut donc lire l’ADN, sans déranger les ours.</p><p>Les Premières Nations Kitasoo/Xai’xais et Gitga’at mènent ce travail avec des scientifiques. L’équipe tend un fil barbelé autour d’un appât qui sent le poisson. L’ours enjambe le fil et y laisse quelques poils. Leur racine contient de l’ADN.</p><p>En 2020, l’étude de 385 ours a montré que l’allèle est plus rare qu’on le pensait. Elle a aussi montré qu’environ la moitié des endroits où il est le plus fréquent ne sont pas protégés.</p></div>
+  <div class="en"><p>An Nn bear and an NN bear have the same coat. To know where the n allele is, the DNA has to be read, without disturbing the bears.</p><p>The Kitasoo/Xai’xais and Gitga’at First Nations lead this work with scientists. The team strings barbed wire around a bait that smells of fish. The bear steps over the wire and leaves a few hairs on it. Their roots contain DNA.</p><p>In 2020, the study of 385 bears showed that the allele is rarer than was thought. It also showed that about half of the places where it is most common are not protected.</p></div>
+</section>
+<section class="notes" id="inventeur">
+  <h2><l-fr>L’inventeur du carré</l-fr><l-en>The inventor of the square</l-en></h2>
+  <div class="fr"><p>Reginald Punnett travaillait à Cambridge, en Angleterre, avec William Bateson, le premier défenseur de Mendel en anglais. Vers 1905, il range les gamètes des deux parents au bord d’un tableau. Depuis, des millions d’élèves dessinent son carré.</p><p>En 1908, on lui demande pourquoi un allèle dominant ne finit pas par envahir toute une population. Il ne sait pas répondre, et pose la question à un ami mathématicien, Godfrey Hardy. La réponse de Hardy est l’une des bases de la génétique des populations : dominant ne veut pas dire « qui se répand ».</p><p>Pendant la Première Guerre mondiale, Punnett étudie les poussins. Grâce à un gène de la couleur du duvet, il apprend à reconnaître les mâles et les femelles dès l’éclosion.</p></div>
+  <div class="en"><p>Reginald Punnett worked in Cambridge, England, with William Bateson, the first champion of Mendel in English. Around 1905, he lined up the gametes of the two parents along the edges of a grid. Since then, millions of students have drawn his square.</p><p>In 1908, he was asked why a dominant allele does not end up taking over a whole population. He could not answer, and put the question to a friend who was a mathematician, Godfrey Hardy. Hardy’s answer is one of the foundations of population genetics: dominant does not mean “spreading”.</p><p>During the First World War, Punnett studied chicks. Thanks to a gene for the colour of their down, he learned to tell males from females as soon as they hatched.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://thecanadianencyclopedia.ca/en/article/spirit-bear"><l-fr>L’Encyclopédie canadienne, Ours Esprit (moksgm’ol, les deux parents porteurs; en anglais)</l-fr><l-en>The Canadian Encyclopedia, Spirit Bear (moksgm’ol, both parents are carriers)</l-en></a></li><li><a href="https://web.uvic.ca/~reimlab/bjlsreimchenklinka.pdf"><l-fr>Reimchen et Klinka, Biological Journal of the Linnean Society, 2009 (gène Mc1r, saumons; en anglais)</l-fr><l-en>Reimchen and Klinka, Biological Journal of the Linnean Society, 2009 (Mc1r gene, salmon)</l-en></a></li><li><a href="https://www.uvic.ca/news/archive/topics/2009+white-outfishes-black-among-bc-bears+media-tip"><l-fr>Université de Victoria, 2009 (les ours blancs pêchent mieux le jour; en anglais)</l-fr><l-en>University of Victoria, 2009 (white bears fish better by day)</l-en></a></li><li><a href="https://doaj.org/article/5220c0fc2b324bfc85067c6438284fda"><l-fr>Service et autres, Ecological Solutions and Evidence, 2020 (385 ours, poils, allèle plus rare; en anglais)</l-fr><l-en>Service et al., Ecological Solutions and Evidence, 2020 (385 bears, hair, rarer allele)</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Kermode_bear"><l-fr>Wikipedia, Kermode bear (une seule lettre changée; en anglais)</l-fr><l-en>Wikipedia, Kermode bear (a single changed letter)</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Punnett_square"><l-fr>Wikipedia, Punnett square (en anglais)</l-fr><l-en>Wikipedia, Punnett square</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Reginald_Punnett"><l-fr>Wikipedia, Reginald Punnett (Hardy, les poussins; en anglais)</l-fr><l-en>Wikipedia, Reginald Punnett (Hardy, the chicks)</l-en></a></li><li><a href="https://www.inaturalist.org/photos/563749277"><l-fr>Photo de Bailey Duncan (Ursus americanus kermodei, CC BY 4.0), détourée, iNaturalist</l-fr><l-en>Photo by Bailey Duncan (Ursus americanus kermodei, CC BY 4.0), cut out, iNaturalist</l-en></a></li><li><a href="https://www.inaturalist.org/photos/512285777"><l-fr>Photo d’Alessandro Popoli (Pisum sativum, CC BY 4.0), détourée, iNaturalist</l-fr><l-en>Photo by Alessandro Popoli (Pisum sativum, CC BY 4.0), cut out, iNaturalist</l-en></a></li><li><a href="https://www.inaturalist.org/photos/413721364"><l-fr>Photo de Bryn (Ursus americanus kermodei, CC BY 4.0), iNaturalist</l-fr><l-en>Photo by Bryn (Ursus americanus kermodei, CC BY 4.0), iNaturalist</l-en></a></li><li><a href="https://www.inaturalist.org/"><l-fr>Photos dans le domaine public (CC0), iNaturalist : Edwin Wilke, 葉子</l-fr><l-en>Photos in the public domain (CC0), iNaturalist: Edwin Wilke, 葉子</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI3U : D2.2, D2.4</l-fr><l-en>SBI3U curriculum (codes of the French document): D2.2, D2.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="mendel.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les pois de Mendel</l-fr><l-en>Mendel’s peas</l-en></a>
+<a rel="next" href="dihybride.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Deux caractères à la fois</l-fr><l-en>Two traits at once</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biology, Grade 11</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sbi3u/punnett.html" data-title="Prévoir un croisement | SBI3U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Biodiversité</a>
+<a data-to="index.html#D">Génétique</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mitose, cœur, évolution"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sbi3u/punnett.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biologie, 11<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

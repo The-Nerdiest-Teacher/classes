@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two traits at once | SBI3U</title>
+<meta name="description" content="An ear of corn bears hundreds of kernels of four kinds. Can we predict how many there will be of each kind?">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/bi3/dihybride/lecon.js" defer></script>
+<script src="../../assets/bi3/outils/commun.js" defer></script>
+<script src="../../assets/bi3/outils/heredite.js" defer></script>
+<script src="../../assets/bi3/outils/nature.js" defer></script>
+<script src="../../assets/bi3/dihybride/film.js" defer></script>
+<script src="../../assets/bi3/dihybride/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sbi3u" data-lesson="dihybride" data-media="../bi3/dihybride/" data-world="bi3D">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Diversity</a>
+<a href="index.html#D">Genetics</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mitosis, heart, evolution"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sbi3u/dihybride.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Continuité génétique</l-fr><l-en>Genetic processes</l-en></a></p>
+<h1><l-fr>Deux caractères à la fois</l-fr><l-en>Two traits at once</l-en></h1>
+<p class="intro"><l-fr>Un épi de maïs porte des centaines de grains de quatre sortes. Peut-on prévoir combien il y en aura de chaque sorte?</l-fr><l-en>An ear of corn bears hundreds of kernels of four kinds. Can we predict how many there will be of each kind?</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Deux caractères à la fois" data-en="Animated lesson: Two traits at once">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Deux caractères à la fois</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Deux caractères à la fois"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#methode"><l-fr>Trouver tous les gamètes</l-fr><l-en>Finding all the gametes</l-en></a></li><li><a href="#resolu"><l-fr>Un problème résolu</l-fr><l-en>A solved problem</l-en></a></li><li><a href="#vrais"><l-fr>Les vrais noms de ces gènes</l-fr><l-en>The real names of these genes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Trouver les gamètes d’un parent quand on suit deux gènes.</l-fr><l-en>Find the gametes of a parent when following two genes.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Remplir un échiquier de seize cases et en tirer le rapport.</l-fr><l-en>Fill in a sixteen-box square and get the ratio from it.</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Calculer une part de descendants en multipliant.</l-fr><l-en>Calculate a share of the offspring by multiplying.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Relier la deuxième loi de Mendel à la méiose.</l-fr><l-en>Connect Mendel’s second law to meiosis.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Reconnaître deux gènes liés grâce à leurs descendants.</l-fr><l-en>Recognize two linked genes from the offspring.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#dccbf2">1</button></td><td><l-fr>Deux gènes, deux chromosomes</l-fr><l-en>Two genes, two chromosomes</l-en></td><td><l-fr>Un individu VvRr est hétérozygote pour deux gènes.</l-fr><l-en>A VvRr individual is heterozygous for two genes.</l-en></td><td><l-fr>Ici, les deux gènes sont sur deux paires de chromosomes différentes.</l-fr><l-en>Here, the two genes are on two different pairs of chromosomes.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#dccbf2">2</button></td><td><l-fr>Les gamètes d’un plant VvRr</l-fr><l-en>The gametes of a VvRr plant</l-en></td><td><l-fr>Un plant VvRr forme quatre sortes de gamètes : VR, Vr, vR et vr, un quart de chaque.</l-fr><l-en>A VvRr plant forms four kinds of gametes: VR, Vr, vR and vr, one quarter of each.</l-en></td><td><l-fr>C’est l’assortiment indépendant des chromosomes, suivi avec deux gènes.</l-fr><l-en>This is the independent assortment of chromosomes, followed with two genes.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#f7c2dc">3</button></td><td><l-fr>Le grand carré</l-fr><l-en>The big square</l-en></td><td><l-fr>VvRr × VvRr : 9 violet lisse, 3 violet ridé, 3 jaune lisse, 1 jaune ridé.</l-fr><l-en>VvRr × VvRr: 9 purple smooth, 3 purple wrinkled, 3 yellow smooth, 1 yellow wrinkled.</l-en></td><td><l-fr>Ce rapport vaut pour deux gènes indépendants, quand chacun a un allèle dominant.</l-fr><l-en>This ratio holds for two independent genes, when each one has a dominant allele.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#f7c2dc">4</button></td><td><l-fr>Sans dessiner le carré</l-fr><l-en>Without drawing the square</l-en></td><td><l-fr>On traite chaque gène à part, puis on multiplie les deux parts.</l-fr><l-en>Treat each gene separately, then multiply the two shares.</l-en></td><td><l-fr>Cette méthode vaut pour tous les croisements de gènes indépendants.</l-fr><l-en>This method works for every cross of independent genes.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#c4d8f8">5</button></td><td><l-fr>Ce que Mendel a compté</l-fr><l-en>What Mendel counted</l-en></td><td><l-fr>Loi de l’assortiment indépendant : les allèles de deux gènes se séparent sans s’influencer.</l-fr><l-en>Law of independent assortment: the alleles of two genes separate without influencing each other.</l-en></td><td><l-fr>Sa cause se voit à la métaphase I : chaque paire de chromosomes s’oriente au hasard.</l-fr><l-en>Its cause can be seen in metaphase I: each pair of chromosomes takes its position at random.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c4d8f8">6</button></td><td><l-fr>Des gènes voisins</l-fr><l-en>Neighbouring genes</l-en></td><td><l-fr>Des gènes liés ne donnent pas 9 : 3 : 3 : 1.</l-fr><l-en>Linked genes do not give 9 : 3 : 3 : 1.</l-en></td><td><l-fr>Plus deux gènes sont proches, plus ils restent ensemble.</l-fr><l-en>The closer two genes are, the more they stay together.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Trouver tous les gamètes</l-fr><l-en>Finding all the gametes</l-en></h2>
+  <div class="fr"><p>Un gamète reçoit <strong>une lettre de chaque gène</strong>. Pour n’en oublier aucun, on prend d’abord chaque lettre du premier gène, puis on lui ajoute chaque lettre du second.</p><div class="defile"><table><thead><tr><th>Parent</th><th>Couleur</th><th>Forme</th><th>Gamètes</th></tr></thead><tbody><tr><th>VvRr</th><td>V ou v</td><td>R ou r</td><td>VR, Vr, vR, vr</td></tr><tr><th>VVRr</th><td>V</td><td>R ou r</td><td>VR, Vr</td></tr><tr><th>Vvrr</th><td>V ou v</td><td>r</td><td>Vr, vr</td></tr><tr><th>vvRR</th><td>v</td><td>R</td><td>vR</td></tr></tbody></table></div><p>Le nombre de sortes double à chaque gène hétérozygote : 2 avec un gène, 4 avec deux, 8 avec trois.</p></div>
+  <div class="en"><p>A gamete receives <strong>one letter of each gene</strong>. To make sure none is forgotten, take each letter of the first gene, then add each letter of the second one to it.</p><div class="defile"><table><thead><tr><th>Parent</th><th>Colour</th><th>Shape</th><th>Gametes</th></tr></thead><tbody><tr><th>VvRr</th><td>V or v</td><td>R or r</td><td>VR, Vr, vR, vr</td></tr><tr><th>VVRr</th><td>V</td><td>R or r</td><td>VR, Vr</td></tr><tr><th>Vvrr</th><td>V or v</td><td>r</td><td>Vr, vr</td></tr><tr><th>vvRR</th><td>v</td><td>R</td><td>vR</td></tr></tbody></table></div><p>The number of kinds doubles with each heterozygous gene: 2 with one gene, 4 with two, 8 with three.</p></div>
+</section>
+<section class="notes" id="resolu">
+  <h2><l-fr>Un problème résolu</l-fr><l-en>A solved problem</l-en></h2>
+  <div class="fr"><p><strong>Le problème.</strong> On croise un plant VvRr et un plant vvRr. L’épi porte 480 grains. Combien de grains de chaque sorte peut-on prévoir?</p><p><strong>1. La couleur.</strong> Vv × vv : 1/2 violet, 1/2 jaune.</p><p><strong>2. La forme.</strong> Rr × Rr : 3/4 lisse, 1/4 ridé.</p><p><strong>3. On multiplie.</strong></p><div class="defile"><table><thead><tr><th>Sorte</th><th>Calcul</th><th>Part</th><th>Grains</th></tr></thead><tbody><tr><th>violet lisse</th><td>1/2 × 3/4</td><td>3/8</td><td>180</td></tr><tr><th>violet ridé</th><td>1/2 × 1/4</td><td>1/8</td><td>60</td></tr><tr><th>jaune lisse</th><td>1/2 × 3/4</td><td>3/8</td><td>180</td></tr><tr><th>jaune ridé</th><td>1/2 × 1/4</td><td>1/8</td><td>60</td></tr></tbody></table></div><p><strong>4. On vérifie.</strong> 3/8 + 1/8 + 3/8 + 1/8 = 1, et 180 + 60 + 180 + 60 = 480.</p></div>
+  <div class="en"><p><strong>The problem.</strong> A VvRr plant is crossed with a vvRr plant. The ear bears 480 kernels. How many kernels of each kind can be expected?</p><p><strong>1. The colour.</strong> Vv × vv: 1/2 purple, 1/2 yellow.</p><p><strong>2. The shape.</strong> Rr × Rr: 3/4 smooth, 1/4 wrinkled.</p><p><strong>3. Multiply.</strong></p><div class="defile"><table><thead><tr><th>Kind</th><th>Calculation</th><th>Share</th><th>Kernels</th></tr></thead><tbody><tr><th>purple smooth</th><td>1/2 × 3/4</td><td>3/8</td><td>180</td></tr><tr><th>purple wrinkled</th><td>1/2 × 1/4</td><td>1/8</td><td>60</td></tr><tr><th>yellow smooth</th><td>1/2 × 3/4</td><td>3/8</td><td>180</td></tr><tr><th>yellow wrinkled</th><td>1/2 × 1/4</td><td>1/8</td><td>60</td></tr></tbody></table></div><p><strong>4. Check.</strong> 3/8 + 1/8 + 3/8 + 1/8 = 1, and 180 + 60 + 180 + 60 = 480.</p></div>
+</section>
+<section class="notes" id="vrais">
+  <h2><l-fr>Les vrais noms de ces gènes</l-fr><l-en>The real names of these genes</l-en></h2>
+  <div class="fr"><p>V et R sont des lettres choisies pour cette leçon. Dans les laboratoires, le gène de la couleur s’appelle <em>r1</em> et se trouve sur le chromosome 10. Le gène de la forme s’appelle <em>su1</em>, de l’anglais <em>sugary</em> (sucré), et se trouve sur le chromosome 4.</p><p>Le gène <em>r1</em> met en marche la fabrication d’un pigment violet dans une couche mince, sous la peau du grain. Le gène <em>su1</em> aide à changer le sucre en amidon. Un grain qui a deux copies de l’allèle récessif garde plus de sucre. En séchant, il perd beaucoup d’eau et se ride.</p><p>C et F, dans la dernière étape, sont deux autres gènes : <em>c1</em>, qu’il faut aussi pour faire le pigment violet, et <em>sh1</em>, de <em>shrunken</em> (ratatiné). Ils sont voisins, sur le chromosome 9.</p></div>
+  <div class="en"><p>V and R are letters chosen for this lesson. In laboratories, the gene for colour is called <em>r1</em> and is found on chromosome 10. The gene for shape is called <em>su1</em>, for <em>sugary</em>, and is found on chromosome 4.</p><p>The <em>r1</em> gene switches on the making of a purple pigment in a thin layer under the skin of the kernel. The <em>su1</em> gene helps change sugar into starch. A kernel with two copies of the recessive allele keeps more sugar. As it dries, it loses a lot of water and wrinkles.</p><p>C and F, in the last step, are two other genes: <em>c1</em>, which is also needed to make the purple pigment, and <em>sh1</em>, for <em>shrunken</em>. They are neighbours, on chromosome 9.</p></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Trouve les gamètes</l-fr><l-en>1. Find the gametes</l-en></a></li><li><a href="#ex2"><l-fr>2. Change les parents</l-fr><l-en>2. Change the parents</l-en></a></li><li><a href="#ex3"><l-fr>3. Quatre épis, quatre croisements</l-fr><l-en>3. Four ears, four crosses</l-en></a></li><li><a href="#ex4"><l-fr>4. Du rapport aux nombres</l-fr><l-en>4. From the ratio to numbers</l-en></a></li><li><a href="#ex5"><l-fr>5. Quel épi attends-tu?</l-fr><l-en>5. What ear do you expect?</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Associe le mot et son sens</l-fr><l-en>7. Match the word and its meaning</l-en></a></li><li><a href="#ex8"><l-fr>8. Explique</l-fr><l-en>8. Explain</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Trouve les gamètes</l-fr><l-en>1. Find the gametes</l-en></h2>
+  <p><l-fr>Un génotype s’affiche. Choisis tous les gamètes que ce parent peut former, et seulement ceux-là.</l-fr><l-en>A genotype appears. Choose all the gametes this parent can form, and only those.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Change les parents</l-fr><l-en>2. Change the parents</l-en></h2>
+  <p><l-fr>Choisis les allèles de chaque parent. Le carré se remplit, et le calcul se fait à côté. Quels parents donnent quatre sortes de grains en parts égales?</l-fr><l-en>Choose the alleles of each parent. The square fills in, and the calculation is done beside it. Which parents give four kinds of kernels in equal shares?</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Quatre épis, quatre croisements</l-fr><l-en>3. Four ears, four crosses</l-en></h2>
+  <p><l-fr>Compte les grains de chaque épi, une rangée à la fois, puis trouve les parents. Regarde un caractère à la fois : est-ce 3 pour 1, ou 1 pour 1?</l-fr><l-en>Count the kernels of each ear, one row at a time, then find the parents. Look at one trait at a time: is it 3 to 1, or 1 to 1?</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Du rapport aux nombres</l-fr><l-en>4. From the ratio to numbers</l-en></h2>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Quel épi attends-tu?</l-fr><l-en>5. What ear do you expect?</l-en></h2>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Associe le mot et son sens</l-fr><l-en>7. Match the word and its meaning</l-en></h2>
+  <div class="associer" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Explique</l-fr><l-en>8. Explain</l-en></h2>
+  <div class="ecrit" data-exercice="7"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#sucre"><l-fr>Le maïs que tu manges est ridé</l-fr><l-en>The corn you eat is wrinkled</l-en></a></li><li><a href="#mcclintock"><l-fr>Voir un enjambement au microscope</l-fr><l-en>Seeing a crossing over under the microscope</l-en></a></li><li><a href="#distance"><l-fr>Une carte dessinée en une nuit</l-fr><l-en>A map drawn in one night</l-en></a></li></ul>
+
+<section class="notes" id="sucre">
+  <h2><l-fr>Le maïs que tu manges est ridé</l-fr><l-en>The corn you eat is wrinkled</l-en></h2>
+  <div class="fr"><p>Le maïs sucré de l’été est un maïs ridé, cueilli avant qu’il sèche. Chez lui, un gène qui aide à changer le sucre en amidon ne fonctionne pas bien. Le grain garde donc plus de sucre.</p><p>Laisse sécher un épi de chaque sorte : le grain plein d’amidon reste lisse, le grain sucré perd beaucoup d’eau et se ride. La forme du grain sec montre ainsi son génotype.</p><p>L’Ontario et le Québec cultivent ensemble plus des trois quarts du maïs sucré du Canada. En 2021, l’Ontario en a produit environ 107 000 tonnes.</p></div>
+  <div class="en"><p>Summer sweet corn is wrinkled corn, picked before it dries. In this corn, a gene that helps change sugar into starch does not work well. So the kernel keeps more sugar.</p><p>Let an ear of each kind dry: the kernel full of starch stays smooth, the sweet kernel loses a lot of water and wrinkles. The shape of the dry kernel shows its genotype.</p><p>Ontario and Quebec together grow more than three quarters of Canada’s sweet corn. In 2021, Ontario produced about 107,000 tonnes of it.</p></div>
+</section>
+<section class="notes" id="mcclintock">
+  <h2><l-fr>Voir un enjambement au microscope</l-fr><l-en>Seeing a crossing over under the microscope</l-en></h2>
+  <div class="fr"><p>En 1931, on pense que les chromosomes échangent des morceaux, mais personne ne l’a encore vu. Harriet Creighton et Barbara McClintock le montrent avec du maïs, à l’université Cornell.</p><p>Elles ont un plant dont l’un des chromosomes 9 est facile à reconnaître : il a un bouton à un bout, et un morceau de trop à l’autre. Il porte aussi deux allèles qui se voient sur les grains. Chez les descendants où ces deux caractères se sont séparés, le chromosome a changé lui aussi : il n’a plus que le bouton, ou plus que le morceau de trop.</p><p>McClintock a continué à lire les grains de maïs. Elle y a découvert des morceaux d’ADN capables de changer de place, et a reçu le prix Nobel en 1983.</p></div>
+  <div class="en"><p>In 1931, people thought that chromosomes exchange pieces, but nobody had seen it yet. Harriet Creighton and Barbara McClintock showed it with corn, at Cornell University.</p><p>They had a plant in which one of the two chromosomes 9 was easy to recognize: it had a knob at one end, and an extra piece at the other. It also carried two alleles that show on the kernels. In the offspring where these two traits had separated, the chromosome had changed as well: it had only the knob left, or only the extra piece.</p><p>McClintock went on reading kernels of corn. In them she discovered pieces of DNA that can change place, and she received the Nobel Prize in 1983.</p></div>
+</section>
+<section class="notes" id="distance">
+  <h2><l-fr>Une carte dessinée en une nuit</l-fr><l-en>A map drawn in one night</l-en></h2>
+  <div class="fr"><p>Plus deux gènes sont éloignés, plus un enjambement a de chances de tomber entre eux. Alfred Sturtevant, qui étudie avec Thomas Morgan à New York, comprend que ce nombre peut servir à mesurer une distance.</p><p>Un soir, il laisse ses devoirs de côté et calcule. Au matin, il a la première carte de gènes, tirée de ses mouches. Elle est publiée en 1913. L’unité qu’il invente s’appelle aujourd’hui le centimorgan : un gamète remanié sur cent.</p><p>Et Mendel? Ses sept gènes sont sur cinq chromosomes seulement. Deux d’entre eux, celui de la taille du plant et celui de la forme de la gousse, sont nettement liés. Leur croisement ne lui aurait pas donné 9 : 3 : 3 : 1.</p></div>
+  <div class="en"><p>The farther apart two genes are, the more likely a crossing over is to fall between them. Alfred Sturtevant, who was studying with Thomas Morgan in New York, understood that this number can be used to measure a distance.</p><p>One evening, he put his homework aside and calculated. By morning, he had the first map of genes, drawn from his flies. It was published in 1913. The unit he invented is now called the centimorgan: one rearranged gamete in a hundred.</p><p>And Mendel? His seven genes are on only five chromosomes. Two of them, the one for plant height and the one for pod shape, are clearly linked. Crossing them would not have given him 9 : 3 : 3 : 1.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.carolina.com/plant-genetics/corn-segregating-ear-r-and-su-alleles-9-3-3-1/176600.pr"><l-fr>Carolina, épi de maïs violet, jaune, lisse, ridé (rapport 9 : 3 : 3 : 1; en anglais)</l-fr><l-en>Carolina, purple, yellow, starchy and sweet ear of corn (9 : 3 : 3 : 1 ratio)</l-en></a></li><li><a href="https://knowledge.carolina.com/?p=99429"><l-fr>Carolina, Corny Genetics (chaque grain est un descendant, pourquoi le grain sucré se ride; en anglais)</l-fr><l-en>Carolina, Corny Genetics (each kernel is an offspring, why the sweet kernel wrinkles)</l-en></a></li><li><a href="https://extension.entm.purdue.edu/newsletters/pestandcrop/article/ear-size-determination-in-corn"><l-fr>Université Purdue (nombre de grains d’un épi; en anglais)</l-fr><l-en>Purdue University (number of kernels on an ear)</l-en></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8022952"><l-fr>Anthocyanes du maïs violet, 2021 (gène r1 sur le chromosome 10; en anglais)</l-fr><l-en>Anthocyanins of purple corn, 2021 (r1 gene on chromosome 10)</l-en></a></li><li><a href="https://agris.fao.org/search/en/records/65dfe1874c5aef494fe62332"><l-fr>AGRIS, repères du gène su1 (chromosome 4; en anglais)</l-fr><l-en>AGRIS, markers of the su1 gene (chromosome 4)</l-en></a></li><li><a href="https://academic.oup.com/genetics/article/204/2/407/6072056"><l-fr>Genetics, 2016 (Mendel : 315, 101, 108 et 32 graines de 15 plants; en anglais)</l-fr><l-en>Genetics, 2016 (Mendel: 315, 101, 108 and 32 seeds from 15 plants)</l-en></a></li><li><a href="https://biology-pages.info/L/Linkage.html"><l-fr>Kimball’s Biology Pages, Linkage (deux gènes voisins du maïs, 3 % de grains remaniés; en anglais)</l-fr><l-en>Kimball’s Biology Pages, Linkage (two neighbouring genes of corn, 3% rearranged)</l-en></a></li><li><a href="https://biology-pages.info/C/Creighton_McClintock.html"><l-fr>Kimball’s Biology Pages, Creighton et McClintock (en anglais)</l-fr><l-en>Kimball’s Biology Pages, Creighton and McClintock</l-en></a></li><li><a href="https://profiles.nlm.nih.gov/spotlight/ll/feature/cornell"><l-fr>Bibliothèque nationale de médecine des États-Unis, Barbara McClintock à Cornell (en anglais)</l-fr><l-en>U.S. National Library of Medicine, Barbara McClintock at Cornell</l-en></a></li><li><a href="https://nobelprize.org/prizes/medicine/1983/mcclintock/facts/"><l-fr>Prix Nobel 1983, Barbara McClintock (en anglais)</l-fr><l-en>Nobel Prize 1983, Barbara McClintock</l-en></a></li><li><a href="https://hr.caltech.edu/news/first-genetic-linkage-map-38798"><l-fr>Caltech, la première carte de gènes (Sturtevant, 1913; en anglais)</l-fr><l-en>Caltech, the first genetic linkage map (Sturtevant, 1913)</l-en></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3176118"><l-fr>Reid et Ross, Genetics, 2011 (place des sept gènes de Mendel; en anglais)</l-fr><l-en>Reid and Ross, Genetics, 2011 (location of Mendel’s seven genes)</l-en></a></li><li><a href="https://www.statcan.gc.ca/o1/en/plus/1526-corn-sweet-corn"><l-fr>Statistique Canada, le maïs sucré (en anglais)</l-fr><l-en>Statistics Canada, sweet corn</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI3U : D1.2, D2.2, D2.3</l-fr><l-en>SBI3U curriculum (codes of the French document): D1.2, D2.2, D2.3</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="punnett.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Prévoir un croisement</l-fr><l-en>Predicting a cross</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biology, Grade 11</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sbi3u/dihybride.html" data-title="Deux caractères à la fois | SBI3U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Biodiversité</a>
+<a data-to="index.html#D">Génétique</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mitose, cœur, évolution"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sbi3u/dihybride.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biologie, 11<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
