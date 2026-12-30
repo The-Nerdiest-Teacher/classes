@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compter le vivant | SBI3U</title>
+<meta name="description" content="Combien de pissenlits dans le pré de l’école? Combien de crapets dans l’étang? Personne ne les compte un par un : on compte bien un petit morceau, choisi au hasard, et on en déduit le reste. Un carré d’un mètre, une ligne en travers du milieu, quelques poissons marqués : trois outils simples, et des nombres honnêtes si on respecte les règles. Cette leçon montre comment on compte le vivant, et comment on se trompe quand on choisit son échantillon.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/bi3/echantillonner/lecon.js" defer></script>
+<script src="../assets/bi3/outils/commun.js" defer></script>
+<script src="../assets/bi3/outils/vivant.js" defer></script>
+<script src="../assets/bi3/outils/nature.js" defer></script>
+<script src="../assets/bi3/echantillonner/film.js" defer></script>
+<script src="../assets/bi3/echantillonner/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sbi3u" data-lesson="echantillonner" data-media="../bi3/echantillonner/" data-world="bi3B">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Biodiversité</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mitose, évolution, bactérie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sbi3u/echantillonner.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Biodiversité</l-fr><l-en>Diversity of living things</l-en></a></p>
+<h1><l-fr>Compter le vivant</l-fr><l-en>Counting living things</l-en></h1>
+<p class="intro"><l-fr>Combien de pissenlits dans le pré de l’école? Combien de crapets dans l’étang? Personne ne les compte un par un : on compte bien un petit morceau, choisi au hasard, et on en déduit le reste. Un carré d’un mètre, une ligne en travers du milieu, quelques poissons marqués : trois outils simples, et des nombres honnêtes si on respecte les règles. Cette leçon montre comment on compte le vivant, et comment on se trompe quand on choisit son échantillon.</l-fr><l-en>How many dandelions in the school meadow? How many sunfish in the pond? Nobody counts them one by one: you count a small piece carefully, chosen at random, and work out the rest. A square one metre across, a line across the habitat, a few marked fish: three simple tools, and honest numbers if the rules are kept. This lesson shows how living things are counted, and how the count goes wrong when the sample is chosen.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Compter le vivant" data-en="Animated lesson: Counting living things">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Compter le vivant</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Compter le vivant"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#methodes"><l-fr>Quelle méthode, pour quoi?</l-fr><l-en>Which method, for what?</l-en></a></li><li><a href="#deuxboises"><l-fr>Deux boisés, même richesse</l-fr><l-en>Two woodlands, same richness</l-en></a></li><li><a href="#regles"><l-fr>Les règles d’un échantillon honnête</l-fr><l-en>The rules of an honest sample</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>dire pourquoi on échantillonne au lieu de tout compter</l-fr><l-en>say why we sample instead of counting everything</l-en></span><button type="button" data-voir="0"><l-fr>Revoir</l-fr><l-en>Watch</l-en></button></li><li><span><l-fr>utiliser un quadrat et calculer une densité</l-fr><l-en>use a quadrat and work out a density</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>estimer une population à partir de quelques quadrats</l-fr><l-en>estimate a population from a few quadrats</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>expliquer pourquoi l’échantillon se tire au hasard</l-fr><l-en>explain why the sample is drawn at random</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>choisir entre un quadrat et un transect</l-fr><l-en>choose between a quadrat and a transect</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>appliquer la formule de capture-marquage-recapture et ses conditions</l-fr><l-en>apply the mark and recapture formula and its conditions</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>distinguer richesse et abondance, et lire un indice de Simpson</l-fr><l-en>tell richness from abundance, and read a Simpson index</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="0" style="--c:#cfd8f5">0</button></td><td><l-fr>On ne peut pas tout compter</l-fr><l-en>You cannot count them all</l-en></td><td><l-fr>Compter un petit morceau, puis multiplier.</l-fr><l-en>Count a small piece, then multiply.</l-en></td><td><l-fr>Un seul carré donne un nombre, pas une réponse.</l-fr><l-en>One square gives a number, not an answer.</l-en></td></tr><tr><td><button type="button" data-voir="1" style="--c:#cfd8f5">1</button></td><td><l-fr>Le quadrat</l-fr><l-en>The quadrat</l-en></td><td><l-fr>Compter dedans, diviser par l’aire, multiplier par le terrain.</l-fr><l-en>Count inside, divide by the area, multiply by the field.</l-en></td><td><l-fr>La moyenne de cinq quadrats vaut mieux qu’un seul.</l-fr><l-en>The mean of five quadrats beats a single one.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe3b8">2</button></td><td><l-fr>Au hasard, et plusieurs fois</l-fr><l-en>At random, and several times</l-en></td><td><l-fr>Choisir l’endroit fausse tout : il faut le hasard.</l-fr><l-en>Choosing the spot spoils it: you need random.</l-en></td><td><l-fr>Plus de quadrats, moins d’incertitude.</l-fr><l-en>More quadrats, less uncertainty.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe3b8">3</button></td><td><l-fr>Le transect</l-fr><l-en>The transect</l-en></td><td><l-fr>Une ligne, des notes tous les deux mètres.</l-fr><l-en>One line, notes every two metres.</l-en></td><td><l-fr>Le transect montre l’ordre des zones.</l-fr><l-en>The transect shows the order of the zones.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffd08a">4</button></td><td><l-fr>Capture et recapture</l-fr><l-en>Catch, mark, catch again</l-en></td><td><l-fr>Marquer, relâcher, attendre, repêcher.</l-fr><l-en>Mark, release, wait, catch again.</l-en></td><td><l-fr>Marqués × repêchés ÷ marqués repêchés.</l-fr><l-en>Marked × caught ÷ marked recaught.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#f6cfc9">5</button></td><td><l-fr>Richesse et abondance</l-fr><l-en>Richness and abundance</l-en></td><td><l-fr>La richesse compte les espèces ; l’abondance compte les individus.</l-fr><l-en>Richness counts species; abundance counts individuals.</l-en></td><td><l-fr>L’indice de Simpson met un nombre sur l’équilibre.</l-fr><l-en>Simpson’s index puts a number on the balance.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#f6cfc9">6</button></td><td><l-fr>Sur le terrain, en Ontario</l-fr><l-en>In the field, in Ontario</l-en></td><td><l-fr>Compter à plusieurs : BioBlitz, applis, atlas.</l-fr><l-en>Counting together: BioBlitz, apps, atlas.</l-en></td><td><l-fr>Le lieu, la date et la méthode font partie du résultat.</l-fr><l-en>The place, the date and the method are part of the result.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="methodes">
+  <h2><l-fr>Quelle méthode, pour quoi?</l-fr><l-en>Which method, for what?</l-en></h2>
+  <div class="fr"><div class="defile"><table class="compare">
+      <thead><tr><th>Méthode</th><th>Pour quoi</th><th>Ce qu’elle donne</th><th>Exemple en Ontario</th></tr></thead>
+      <tbody>
+      <tr><td>Le quadrat</td><td>Ce qui ne bouge pas ou presque : plantes, mousses, escargots</td><td>Une densité par mètre carré, puis une population</td><td>Les pissenlits d’un pré</td></tr>
+      <tr><td>Le transect</td><td>Un milieu qui change le long d’une direction</td><td>L’ordre des zones et les espèces de chacune</td><td>De l’eau libre au boisé, autour d’un étang</td></tr>
+      <tr><td>La capture-recapture</td><td>Des animaux qui se déplacent</td><td>Une estimation de la population entière</td><td>Les crapets d’un étang</td></tr>
+      <tr><td>Le point d’écoute</td><td>Des animaux qu’on entend mieux qu’on ne les voit</td><td>Un indice d’abondance, comparable d’un carré à l’autre</td><td>Les oiseaux nicheurs de l’Atlas</td></tr>
+      </tbody></table></div></div>
+  <div class="en"><div class="defile"><table class="compare">
+      <thead><tr><th>Method</th><th>What for</th><th>What it gives</th><th>Example in Ontario</th></tr></thead>
+      <tbody>
+      <tr><td>The quadrat</td><td>Things that do not move, or barely: plants, mosses, snails</td><td>A density per square metre, then a population</td><td>The dandelions of a meadow</td></tr>
+      <tr><td>The transect</td><td>A habitat that changes along one direction</td><td>The order of the zones and the species in each</td><td>From open water to woodland, around a pond</td></tr>
+      <tr><td>Mark and recapture</td><td>Animals that move around</td><td>An estimate of the whole population</td><td>The sunfish of a pond</td></tr>
+      <tr><td>The point count</td><td>Animals heard more easily than seen</td><td>An index of abundance, comparable between squares</td><td>The breeding birds of the Atlas</td></tr>
+      </tbody></table></div></div>
+</section>
+<section class="notes" id="deuxboises">
+  <h2><l-fr>Deux boisés, même richesse</l-fr><l-en>Two woodlands, same richness</l-en></h2>
+  <div class="fr"><div class="defile"><table class="compare">
+      <thead><tr><th>Espèce</th><th>Boisé A</th><th>(n / N)<sup>2</sup></th><th>Boisé B</th><th>(n / N)<sup>2</sup></th></tr></thead>
+      <tbody>
+      <tr><td>Érable</td><td>97</td><td>0,9409</td><td>25</td><td>0,0625</td></tr>
+      <tr><td>Chêne</td><td>1</td><td>0,0001</td><td>25</td><td>0,0625</td></tr>
+      <tr><td>Bouleau</td><td>1</td><td>0,0001</td><td>25</td><td>0,0625</td></tr>
+      <tr><td>Frêne</td><td>1</td><td>0,0001</td><td>25</td><td>0,0625</td></tr>
+      <tr><td><b>Total</b></td><td>100</td><td>0,9412</td><td>100</td><td>0,25</td></tr>
+      <tr><td><b>1 − Σ (n / N)<sup>2</sup></b></td><td colspan="2">0,06</td><td colspan="2">0,75</td></tr>
+      </tbody></table></div></div>
+  <div class="en"><div class="defile"><table class="compare">
+      <thead><tr><th>Species</th><th>Woodland A</th><th>(n / N)<sup>2</sup></th><th>Woodland B</th><th>(n / N)<sup>2</sup></th></tr></thead>
+      <tbody>
+      <tr><td>Maple</td><td>97</td><td>0.9409</td><td>25</td><td>0.0625</td></tr>
+      <tr><td>Oak</td><td>1</td><td>0.0001</td><td>25</td><td>0.0625</td></tr>
+      <tr><td>Birch</td><td>1</td><td>0.0001</td><td>25</td><td>0.0625</td></tr>
+      <tr><td>Ash</td><td>1</td><td>0.0001</td><td>25</td><td>0.0625</td></tr>
+      <tr><td><b>Total</b></td><td>100</td><td>0.9412</td><td>100</td><td>0.25</td></tr>
+      <tr><td><b>1 − Σ (n / N)<sup>2</sup></b></td><td colspan="2">0.06</td><td colspan="2">0.75</td></tr>
+      </tbody></table></div></div>
+</section>
+<section class="notes" id="regles">
+  <h2><l-fr>Les règles d’un échantillon honnête</l-fr><l-en>The rules of an honest sample</l-en></h2>
+  <div class="fr"><div class="defile"><table class="compare">
+      <thead><tr><th>Règle</th><th>Pourquoi</th><th>Ce qui arrive si on l’oublie</th></tr></thead>
+      <tbody>
+      <tr><td>Tirer les endroits au hasard</td><td>Les coins riches et les coins pauvres ont la même chance</td><td>L’estimation part trop haut ou trop bas</td></tr>
+      <tr><td>Garder la même taille de quadrat</td><td>Les densités se comparent entre elles</td><td>Les nombres ne veulent plus rien dire ensemble</td></tr>
+      <tr><td>Décider d’avance la règle du bord</td><td>Deux personnes comptent pareil</td><td>Le résultat dépend de qui compte</td></tr>
+      <tr><td>Poser assez de quadrats</td><td>La moyenne se resserre autour du vrai nombre</td><td>L’intervalle reste trop large pour conclure</td></tr>
+      <tr><td>Noter lieu, date et méthode</td><td>Le comptage peut être refait et comparé</td><td>Un nombre seul, sans valeur</td></tr>
+      </tbody></table></div></div>
+  <div class="en"><div class="defile"><table class="compare">
+      <thead><tr><th>Rule</th><th>Why</th><th>What happens if it is forgotten</th></tr></thead>
+      <tbody>
+      <tr><td>Draw the spots at random</td><td>Rich corners and poor corners have the same chance</td><td>The estimate starts too high or too low</td></tr>
+      <tr><td>Keep the same quadrat size</td><td>Densities can be compared with one another</td><td>The numbers no longer mean anything together</td></tr>
+      <tr><td>Decide the edge rule in advance</td><td>Two people count the same way</td><td>The result depends on who counts</td></tr>
+      <tr><td>Lay enough quadrats</td><td>The mean tightens around the true number</td><td>The interval stays too wide to conclude</td></tr>
+      <tr><td>Note place, date and method</td><td>The count can be repeated and compared</td><td>A lone number, with no value</td></tr>
+      </tbody></table></div></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Pose tes quadrats dans le pré</l-fr><l-en>1. Lay your quadrats in the meadow</l-en></a></li><li><a href="#ex2"><l-fr>2. Marque, relâche, repêche</l-fr><l-en>2. Mark, release, catch again</l-en></a></li><li><a href="#ex3"><l-fr>3. Les outils du terrain</l-fr><l-en>3. The tools of the field</l-en></a></li><li><a href="#ex4"><l-fr>4. Quadrat ou capture-recapture?</l-fr><l-en>4. Quadrat or mark and recapture?</l-en></a></li><li><a href="#ex5"><l-fr>5. Échantillon honnête ou biaisé?</l-fr><l-en>5. Honest sample or biased sample?</l-en></a></li><li><a href="#ex6"><l-fr>6. Chaque situation et son outil</l-fr><l-en>6. Each situation and its tool</l-en></a></li><li><a href="#ex7"><l-fr>7. Une capture-recapture, dans l’ordre</l-fr><l-en>7. A mark and recapture study, in order</l-en></a></li><li><a href="#ex8"><l-fr>8. Des nombres sur le terrain</l-fr><l-en>8. Numbers in the field</l-en></a></li><li><a href="#ex9"><l-fr>9. Vrai ou faux?</l-fr><l-en>9. True or false?</l-en></a></li><li><a href="#ex10"><l-fr>10. Explique</l-fr><l-en>10. Explain</l-en></a></li><li><a href="#ex11"><l-fr>11. Les mots de la leçon</l-fr><l-en>11. The words of the lesson</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Pose tes quadrats dans le pré</l-fr><l-en>1. Lay your quadrats in the meadow</l-en></h2>
+  <p><l-fr>Le pré contient un nombre de plantes que tu ne connais pas. Choisis combien de quadrats tu poses, leur taille, et où ils tombent. Compare ton estimation au vrai nombre, puis recommence avec plus de quadrats.</l-fr><l-en>The meadow holds a number of plants you do not know. Choose how many quadrats you lay, their size, and where they fall. Compare your estimate with the true number, then start again with more quadrats.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Marque, relâche, repêche</l-fr><l-en>2. Mark, release, catch again</l-en></h2>
+  <p><l-fr>Un étang, des crapets, et deux pêches. Change le nombre de poissons marqués et le nombre repêchés, et regarde ce que devient l’estimation. Que se passe-t-il quand tu marques trop peu de poissons?</l-fr><l-en>A pond, some sunfish, and two catches. Change how many fish you mark and how many you catch back, and watch what happens to the estimate. What happens when you mark too few fish?</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Les outils du terrain</l-fr><l-en>3. The tools of the field</l-en></h2>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Quadrat ou capture-recapture?</l-fr><l-en>4. Quadrat or mark and recapture?</l-en></h2>
+  <div class="trierphotos" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Échantillon honnête ou biaisé?</l-fr><l-en>5. Honest sample or biased sample?</l-en></h2>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Chaque situation et son outil</l-fr><l-en>6. Each situation and its tool</l-en></h2>
+  <div class="associer" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Une capture-recapture, dans l’ordre</l-fr><l-en>7. A mark and recapture study, in order</l-en></h2>
+  <div class="ordre" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Des nombres sur le terrain</l-fr><l-en>8. Numbers in the field</l-en></h2>
+  <div class="calcul" data-exercice="7"></div>
+</section>
+<section class="notes" id="ex9">
+  <h2><l-fr>9. Vrai ou faux?</l-fr><l-en>9. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="8"></div>
+</section>
+<section class="notes" id="ex10">
+  <h2><l-fr>10. Explique</l-fr><l-en>10. Explain</l-en></h2>
+  <div class="ecrit" data-exercice="9"></div>
+</section>
+<section class="notes" id="ex11">
+  <h2><l-fr>11. Les mots de la leçon</l-fr><l-en>11. The words of the lesson</l-en></h2>
+  <div class="cartes" data-exercice="10"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#moyennes"><l-fr>Pourquoi plusieurs petits quadrats valent mieux qu’un grand</l-fr><l-en>Why several small quadrats beat one big one</l-en></a></li><li><a href="#simpson"><l-fr>L’indice de Simpson, pas à pas</l-fr><l-en>Simpson’s index, step by step</l-en></a></li><li><a href="#atlas"><l-fr>Deux mille carrés de dix kilomètres</l-fr><l-en>Two thousand squares of ten kilometres</l-en></a></li></ul>
+
+<section class="notes" id="moyennes">
+  <h2><l-fr>Pourquoi plusieurs petits quadrats valent mieux qu’un grand</l-fr><l-en>Why several small quadrats beat one big one</l-en></h2>
+  <div class="fr"><p>À surface égale, dix quadrats d’un mètre carré donnent une meilleure estimation qu’un seul quadrat de dix mètres carrés. La raison tient en un mot : les plantes ne sont pas réparties au hasard. Elles poussent en touffes, le long d’un fossé, à l’ombre d’un arbre. On dit que la répartition est <em>agrégée</em>.</p>
+      <p>Un grand quadrat tombe dans une seule partie du pré. S’il tombe sur une touffe, tout est surestimé ; s’il tombe sur un coin pelé, tout est sous-estimé, et rien dans le résultat ne te prévient. Dix petits quadrats, eux, tombent un peu partout : certains sur des touffes, d’autres sur des coins vides. Leur moyenne s’approche du vrai nombre, et surtout leur écart te dit à quel point tu peux y croire. Si tes dix quadrats donnent 5, 6, 5, 7, 6, 5, 6, 6, 5 et 6, tu es tranquille. S’ils donnent 0, 14, 1, 9, 0, 12, 2, 11, 0 et 8, la moyenne est la même, mais il te faut bien plus de quadrats pour conclure.</p>
+      <p>C’est pour la même raison que les écologistes posent souvent leurs quadrats le long d’un transect, régulièrement espacés : chaque zone du terrain est visitée, et aucune n’est oubliée.</p></div>
+  <div class="en"><p>For the same total area, ten quadrats of one square metre give a better estimate than one quadrat of ten square metres. The reason fits in one word: plants are not spread out at random. They grow in clumps, along a ditch, in the shade of a tree. The spread is said to be <em>clumped</em>.</p>
+      <p>A big quadrat falls in one single part of the meadow. If it lands on a clump, everything is overestimated; if it lands on a bare corner, everything is underestimated, and nothing in the result warns you. Ten small quadrats fall here and there: some on clumps, some on empty corners. Their mean gets close to the true number, and above all their spread tells you how much you can trust it. If your ten quadrats give 5, 6, 5, 7, 6, 5, 6, 6, 5 and 6, you are safe. If they give 0, 14, 1, 9, 0, 12, 2, 11, 0 and 8, the mean is the same, but you need far more quadrats before concluding.</p>
+      <p>It is for the same reason that ecologists often lay their quadrats along a transect, evenly spaced: every zone of the field is visited, and none is forgotten.</p></div>
+</section>
+<section class="notes" id="simpson">
+  <h2><l-fr>L’indice de Simpson, pas à pas</l-fr><l-en>Simpson’s index, step by step</l-en></h2>
+  <div class="fr"><p>La formule fait peur et le calcul ne prend pas trois minutes. Prends le boisé B : 25 érables, 25 chênes, 25 bouleaux, 25 frênes, soit 100 arbres.</p>
+      <p>Étape 1 : la proportion de chaque espèce, n ÷ N. Ici, 25 ÷ 100 = 0,25 pour les quatre.<br>
+      Étape 2 : chaque proportion au carré. 0,25<sup>2</sup> = 0,0625.<br>
+      Étape 3 : la somme. 0,0625 × 4 = 0,25.<br>
+      Étape 4 : 1 − 0,25 = <b>0,75</b>.</p>
+      <p>Ce 0,25 de l’étape 3 a un sens très concret : c’est la probabilité que deux arbres pris au hasard soient de la même espèce. Dans le boisé A, dominé par l’érable, cette probabilité monte à 0,94, et l’indice tombe à 0,06. Plus les espèces sont équilibrées, plus il est improbable de tirer deux fois la même, et plus l’indice est haut.</p>
+      <p>Attention à deux pièges. D’abord, l’indice ne remplace pas la richesse : un boisé de deux espèces parfaitement équilibrées obtient 0,5, mieux qu’un boisé de dix espèces dont une domine. On donne donc toujours les deux nombres. Ensuite, l’indice se calcule sur un échantillon, pas sur le boisé entier : si tu as compté 100 arbres sur 4 000, ton indice est lui aussi une estimation.</p></div>
+  <div class="en"><p>The formula looks frightening and the arithmetic takes under three minutes. Take woodland B: 25 maples, 25 oaks, 25 birches, 25 ashes, that is 100 trees.</p>
+      <p>Step 1: the proportion of each species, n ÷ N. Here, 25 ÷ 100 = 0.25 for all four.<br>
+      Step 2: each proportion squared. 0.25<sup>2</sup> = 0.0625.<br>
+      Step 3: the sum. 0.0625 × 4 = 0.25.<br>
+      Step 4: 1 − 0.25 = <b>0.75</b>.</p>
+      <p>That 0.25 in step 3 has a very concrete meaning: it is the probability that two trees picked at random are the same species. In woodland A, dominated by maple, that probability rises to 0.94, and the index falls to 0.06. The more balanced the species, the less likely it is to draw the same one twice, and the higher the index.</p>
+      <p>Watch out for two traps. First, the index does not replace richness: a woodland of two perfectly balanced species scores 0.5, better than a woodland of ten species where one dominates. So both numbers are always given. Second, the index is worked out on a sample, not on the whole woodland: if you counted 100 trees out of 4,000, your index is an estimate too.</p></div>
+</section>
+<section class="notes" id="atlas">
+  <h2><l-fr>Deux mille carrés de dix kilomètres</l-fr><l-en>Two thousand squares of ten kilometres</l-en></h2>
+  <div class="fr"><p>L’Atlas des oiseaux nicheurs de l’Ontario est l’un des plus grands comptages de terrain du monde, et il repose entièrement sur des bénévoles. La province est découpée en carrés de 10 km sur 10 km : il y en a près de deux mille au sud d’une ligne qui passe par Sudbury et Sault-Sainte-Marie, et au nord on n’échantillonne qu’une partie des carrés de chaque bloc de 100 km.</p>
+      <p>Dans chaque carré, les bénévoles cherchent le plus d’espèces nicheuses possible, et ceux qui reconnaissent les chants font en plus vingt-cinq « points d’écoute » de cinq minutes : on s’arrête, on note tout ce qu’on entend et voit pendant cinq minutes exactement, puis on repart. Toujours cinq minutes, toujours vingt-cinq points : c’est ce qui permet de comparer un carré avec un autre, et le troisième atlas, commencé le 1<sup>er</sup> janvier 2021 et étalé sur cinq ans, avec le deuxième, fait vingt ans plus tôt.</p>
+      <p>C’est exactement la leçon de ce chapitre, à l’échelle d’une province : personne ne compte tous les oiseaux de l’Ontario, mais un protocole identique, répété partout, donne des cartes et des tendances auxquelles on peut se fier.</p></div>
+  <div class="en"><p>The Ontario Breeding Bird Atlas is one of the largest field counts in the world, and it rests entirely on volunteers. The province is cut into squares of 10 km by 10 km: there are close to two thousand south of a line through Sudbury and Sault Ste. Marie, and in the north only some of the squares in each 100 km block are sampled.</p>
+      <p>In each square, volunteers look for as many breeding species as they can, and those who know the songs also do twenty-five five-minute “point counts”: you stop, note everything you hear and see for exactly five minutes, then move on. Always five minutes, always twenty-five points: that is what lets one square be compared with another, and the third atlas, begun on 1 January 2021 and spread over five years, with the second one, done twenty years earlier.</p>
+      <p>That is exactly the lesson of this chapter, at the scale of a province: nobody counts every bird in Ontario, but one identical protocol, repeated everywhere, gives maps and trends that can be trusted.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/biology-2e/pages/45-1-population-demography"><l-fr>OpenStax, Biology 2<sup>e</sup>, 45.1 : démographie des populations (quadrats, capture-recapture)</l-fr><l-en>OpenStax, Biology 2<sup>e</sup>, 45.1: population demography (quadrats, mark and recapture)</l-en></a></li><li><a href="https://www.birdsontario.org/about/"><l-fr>Atlas des oiseaux nicheurs de l’Ontario, « About the Atlas » (carrés de 10 km, points d’écoute)</l-fr><l-en>Ontario Breeding Bird Atlas, “About the Atlas” (10 km squares, point counts)</l-en></a></li><li><a href="https://blog.ontarioparks.ca/?p=50330"><l-fr>Parcs Ontario, « The Killbear bug blitz »</l-fr><l-en>Ontario Parks, “The Killbear bug blitz”</l-en></a></li><li><a href="https://bio.libretexts.org/Workbench/General_Ecology_Ecology/Chapter_22%3A_Biodiversity/22.5%3A_Measuring_Biodiveristy"><l-fr>LibreTexts, General Ecology, 22.5 : mesurer la biodiversité (richesse, régularité, indice de Simpson)</l-fr><l-en>LibreTexts, General Ecology, 22.5: measuring biodiversity (richness, evenness, Simpson’s index)</l-en></a></li><li><a href="https://www.inaturalist.org/"><l-fr>Photos dans le domaine public (CC0), iNaturalist : Andy Wilson, Carter Dorscht, Christian Kahle, Conway Hawn, d_king, David Bird, Dylan Smith, Eli, ferferrari, Kent P. McFarland, Lynn Harper, Norrland, Stephen James McWilliam, steve b, Theo Summer</l-fr><l-en>Photos in the public domain (CC0), iNaturalist: Andy Wilson, Carter Dorscht, Christian Kahle, Conway Hawn, d_king, David Bird, Dylan Smith, Eli, ferferrari, Kent P. McFarland, Lynn Harper, Norrland, Stephen James McWilliam, steve b, Theo Summer</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI3U : B2.2</l-fr><l-en>SBI3U curriculum (codes of the French document): B2.2</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="cle.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La clé dichotomique</l-fr><l-en>The dichotomous key</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biologie, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sbi3u/echantillonner.html" data-title="Counting living things | SBI3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Diversity</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mitosis, evolution, bacteria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sbi3u/echantillonner.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biology, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
