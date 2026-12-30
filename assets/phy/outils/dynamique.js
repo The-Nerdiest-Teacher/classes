@@ -145,4 +145,23 @@ const Dy = {
       if (o.archet != null) { const b = o.archet * 2.4; p(`M.12 ${-4.2 + b} V${4.0 + b}`, null, '#6b3a1c', .15); p(`M.32 ${-3.9 + b} V${3.8 + b}`, null, '#f7f3e8', .10); p(`M.05 ${-3.9 + b} h.32 v-.45 h-.32 Z`, '#2f2320'); }
     });
   },
+
+  /* ================= the lab on ice =================
+     a winter boot seen from the side, toe to the right, 1 unit long at z = 1; (x, y) = the ice under the middle of its sole. o.c = colour, o.masses = how many 1 kg weights inside, o.rot. Gives the ring where the hook goes and the top */
+  botte(x, y, z, o = {}) {
+    const c = o.c || '#2f6fd6', r = o.rot || 0, P = (a, b) => [x + (a * Math.cos(r) - b * Math.sin(r)) * z, y + (a * Math.sin(r) + b * Math.cos(r)) * z]; for (let i = 0; i < (o.masses || 0); i++) Dc.plume(...P(-.235, .80 + i * .135), z, { rot: r, al: o.al }, (g, p) => { p('M-.15 0 H.15 V.115 C.15 .13 .14 .135 .13 .135 H-.13 C-.14 .135 -.15 .13 -.15 .115 Z', ['#dfe3ec', '#8e97aa', .13, 0], '#59607a', .012); });
+    Dc.plume(x, y, z, { ...o, rot: r }, (g, p) => {
+      p('M-.44 .13 L-.42 .84 C-.42 .87 -.40 .88 -.38 .88 H-.09 C-.07 .88 -.055 .87 -.055 .84 L-.045 .52 C-.03 .42 .10 .40 .24 .36 C.38 .32 .47 .27 .47 .13 Z', [clair(c, .16), sombre(c, .18), .88, .1], sombre(c, .4), .016); p('M-.425 .80 H-.055 L-.052 .93 C-.052 .95 -.07 .965 -.09 .965 H-.39 C-.41 .965 -.427 .95 -.427 .93 Z', '#f4efe4', '#cfc6b2', .012);
+      for (let i = 0; i < 4; i++) p(`M${-.05 + i * .055} ${.50 - i * .035} l-.11 -.07`, null, '#f4efe4', .022); p('M-.445 .30 C-.2 .27 .1 .25 .47 .19', null, sombre(c, .3), .014);
+      p('M-.46 .035 H-.40 V0 H-.33 V.035 H-.26 V0 H-.19 V.035 H-.12 V.02 H.0 V.035 H.05 V0 H.12 V.035 H.18 V0 H.25 V.035 H.31 V0 H.38 V.035 C.46 .04 .50 .08 .49 .15 H-.46 Z', '#2a2e3f'); p('M.455 .175 a.035 .035 0 1 0 .001 0 Z', '#c9cfdb', '#59607a', .012);
+    }); return { crochet: P(.49, .21), haut: P(-.235, .95 + (o.masses || 0) * .135), centre: P(-.12, .40) };
+  },
+  /* a force sensor held by a hand: hook on the left at (x, y), s = the words on its screen, l = its length in units. Gives its right end */
+  capteur(x, y, s, l = 2.6, o = {}) {
+    const al = o.al ?? 1, h = l * .42; if (al < .01) return [x + l, y]; D.ligne([[x, y], [x + l * .16, y]], '#59607a', .07, al); D.ring(x, y, .11, al, '#59607a', .06); D.plaque(x + l * .58, y, l * .84, h, '#2f3448', al, .16); D.plaque(x + l * .58, y, l * .76, h * .74, '#16302a', al, .08); D.big(s, x + l * .58, y, h * .46, al, { c: '#8df0b4', w: 700, note: false }); return [x + l, y];
+  },
+  /* a sheet of ice on a board, tilted: its low corner at (x, y), going up to the right (o.sens = -1: to the left), l units long, a degrees. Gives P(s) = the place at the distance s along the top */
+  glace(x, y, l, a, o = {}) {
+    const al = o.al ?? 1, k = o.sens || 1, r = Ph.rad(a), P = (s, h = 0) => [x + k * (s * Math.cos(r) - h * Math.sin(r)), y + s * Math.sin(r) + h * Math.cos(r)]; if (al < .01) return { P }; D.ligne([P(0), P(l), P(l, -.38), P(0, -.38)], '#8fc4e6', .05, al, { ferme: 1, plein: '#d6eefb' }); D.ligne([P(.1, -.06), P(l - .1, -.06)], '#ffffff', .08, al * .9); D.ligne([P(0, -.38), P(l, -.38), P(l, -.62), P(0, -.62)], '#7c5a34', .04, al, { ferme: 1, plein: '#b98a55' }); return { P, r: k * r };
+  },
 };
