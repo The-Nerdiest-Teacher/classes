@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les structures de Lewis | SCH3U</title>
+<meta name="description" content="Des points et des traits suffisent pour montrer où sont les électrons de valence d’une molécule. Une méthode en quatre temps donne le bon dessin.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ch3/lewis/lecon.js" defer></script>
+<script src="../assets/chi/outils/molecules.js" defer></script>
+<script src="../assets/chi/outils/chimie.js" defer></script>
+<script src="../assets/ch3/outils/commun.js" defer></script>
+<script src="../assets/ch3/outils/nombres.js" defer></script>
+<script src="../assets/chi/outils/structure.js" defer></script>
+<script src="../assets/ch3/outils/matiere.js" defer></script>
+<script src="../assets/ch3/outils/decor.js" defer></script>
+<script src="../assets/ch3/lewis/film.js" defer></script>
+<script src="../assets/ch3/lewis/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sch3u" data-lesson="lewis" data-media="../ch3/lewis/" data-world="ch3B">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Matière et liaisons</a>
+<a href="index.html#C">Réactions</a>
+<a href="index.html#D">Quantités</a>
+<a href="index.html#E">Solutions</a>
+<a href="index.html#F">Gaz et atmosphère</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mole, gaz, acide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sch3u/lewis.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Matière et liaisons chimiques</l-fr><l-en>Matter, chemical trends and bonding</l-en></a></p>
+<h1><l-fr>Les structures de Lewis</l-fr><l-en>Lewis structures</l-en></h1>
+<p class="intro"><l-fr>Des points et des traits suffisent pour montrer où sont les électrons de valence d’une molécule. Une méthode en quatre temps donne le bon dessin.</l-fr><l-en>Dots and lines are enough to show where the valence electrons of a molecule are. A method in four stages gives the right drawing.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Les structures de Lewis" data-en="Animated lesson: Lewis structures">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Les structures de Lewis</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Les structures de Lewis"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#methode"><l-fr>La méthode au complet</l-fr><l-en>The complete method</l-en></a></li><li><a href="#ionique"><l-fr>Et les composés ioniques?</l-fr><l-en>What about ionic compounds?</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>écrire le symbole de Lewis d’un atome à partir de son groupe</l-fr><l-en>write the Lewis symbol of an atom from its group</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>lire une structure : traits, doublets libres, électrons de chaque atome</l-fr><l-en>read a structure: lines, lone pairs, electrons of each atom</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>compter les électrons à placer et choisir l’atome central</l-fr><l-en>count the electrons to place and choose the central atom</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>compléter une structure et la vérifier</l-fr><l-en>complete a structure and check it</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>former une liaison double ou triple quand il manque des électrons</l-fr><l-en>form a double or triple bond when electrons are missing</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>dessiner un ion polyatomique</l-fr><l-en>draw a polyatomic ion</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>reconnaître les exceptions à l’octet</l-fr><l-en>recognize the exceptions to the octet</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffe3a1">1</button></td><td><l-fr>Les points</l-fr><l-en>The dots</l-en></td><td><l-fr>Le symbole montre l’élément et ses électrons de valence.</l-fr><l-en>The symbol shows the element and its valence electrons.</l-en></td><td><l-fr>Le nombre de points seuls est le nombre de liaisons habituel de l’atome.</l-fr><l-en>The number of single dots is the usual number of bonds of the atom.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffe3a1">2</button></td><td><l-fr>Les traits</l-fr><l-en>The lines</l-en></td><td><l-fr>Un trait est une paire partagée. Deux points côte à côte sont un doublet libre.</l-fr><l-en>A line is a shared pair. Two dots side by side are a lone pair.</l-en></td><td><l-fr>L’oxygène a son octet. L’hydrogène a deux électrons, comme l’hélium.</l-fr><l-en>Oxygen has its octet. Hydrogen has two electrons, like helium.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Compter et relier</l-fr><l-en>Count and connect</l-en></td><td><l-fr>On compte tous les électrons de valence, puis on relie les atomes par des traits simples.</l-fr><l-en>We count all the valence electrons, then we connect the atoms with single lines.</l-en></td><td><l-fr>Ce total ne change plus : le dessin final doit montrer 26 électrons, ni plus ni moins.</l-fr><l-en>This total no longer changes: the final drawing must show 26 electrons, no more, no less.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>Compléter</l-fr><l-en>Complete</l-en></td><td><l-fr>Les atomes de l’extérieur sont complétés d’abord. Le centre reçoit ce qui reste.</l-fr><l-en>The outer atoms are completed first. The centre gets what is left.</l-en></td><td><l-fr>Deux vérifications : le total, puis l’octet de chaque atome.</l-fr><l-en>Two checks: the total, then the octet of each atom.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#cfe0ff">5</button></td><td><l-fr>Quand il en manque au centre</l-fr><l-en>When the centre is short</l-en></td><td><l-fr>Un doublet libre d’un voisin devient un doublet liant.</l-fr><l-en>A lone pair of a neighbour becomes a bonding pair.</l-en></td><td><l-fr>On n’ajoute jamais d’électrons : on déplace ceux qui sont déjà là.</l-fr><l-en>We never add electrons: we move the ones already there.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Les ions polyatomiques</l-fr><l-en>Polyatomic ions</l-en></td><td><l-fr>La charge change le nombre d’électrons à placer.</l-fr><l-en>The charge changes the number of electrons to place.</l-en></td><td><l-fr>La charge appartient à tout le groupe d’atomes : les crochets le montrent.</l-fr><l-en>The charge belongs to the whole group of atoms: the brackets show it.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Les exceptions</l-fr><l-en>The exceptions</l-en></td><td><l-fr>Quelques atomes ne suivent pas la règle de l’octet.</l-fr><l-en>A few atoms do not follow the octet rule.</l-en></td><td><l-fr>Un nombre impair d’électrons laisse toujours un électron seul.</l-fr><l-en>An odd number of electrons always leaves one electron alone.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>La méthode au complet</l-fr><l-en>The complete method</l-en></h2>
+  <div class="fr"><ol><li><b>Compte</b> les électrons de valence de tous les atomes. Pour un ion négatif, ajoute un électron par charge. Pour un ion positif, enlèves-en un par charge.</li><li><b>Relie</b> les atomes par des traits simples. L’atome qui forme le plus de liaisons va au centre. L’hydrogène et le fluor sont toujours à l’extérieur. Enlève deux électrons du total pour chaque trait.</li><li><b>Complète</b> l’octet des atomes de l’extérieur, puis mets ce qui reste sur le centre.</li><li><b>Vérifie</b> le centre. S’il lui manque des électrons, un voisin partage un doublet libre de plus : le trait devient double, puis triple s’il le faut.</li></ol><div class="defile"><table><thead><tr><th>Molécule</th><th>Électrons</th><th>Traits</th><th>Doublets libres</th></tr></thead><tbody><tr><th>H<sub>2</sub>O</th><td>8</td><td>2</td><td>2</td></tr><tr><th>NH<sub>3</sub></th><td>8</td><td>3</td><td>1</td></tr><tr><th>CCl<sub>4</sub></th><td>32</td><td>4</td><td>12</td></tr><tr><th>CO<sub>2</sub></th><td>16</td><td>4</td><td>4</td></tr><tr><th>HCN</th><td>10</td><td>4</td><td>1</td></tr><tr><th>CH<sub>2</sub>O</th><td>12</td><td>4</td><td>2</td></tr></tbody></table></div><p>Une liaison double compte pour deux traits, une triple pour trois. Vérifie chaque rangée : 2 × (traits + doublets libres) = électrons.</p></div>
+  <div class="en"><ol><li><b>Count</b> the valence electrons of all the atoms. For a negative ion, add one electron per charge. For a positive ion, remove one per charge.</li><li><b>Connect</b> the atoms with single lines. The atom that forms the most bonds goes in the centre. Hydrogen and fluorine are always on the outside. Take two electrons off the total for each line.</li><li><b>Complete</b> the octet of the outer atoms, then put what is left on the centre.</li><li><b>Check</b> the centre. If it is short of electrons, a neighbour shares one more lone pair: the line becomes double, then triple if needed.</li></ol><div class="defile"><table><thead><tr><th>Molecule</th><th>Electrons</th><th>Lines</th><th>Lone pairs</th></tr></thead><tbody><tr><th>H<sub>2</sub>O</th><td>8</td><td>2</td><td>2</td></tr><tr><th>NH<sub>3</sub></th><td>8</td><td>3</td><td>1</td></tr><tr><th>CCl<sub>4</sub></th><td>32</td><td>4</td><td>12</td></tr><tr><th>CO<sub>2</sub></th><td>16</td><td>4</td><td>4</td></tr><tr><th>HCN</th><td>10</td><td>4</td><td>1</td></tr><tr><th>CH<sub>2</sub>O</th><td>12</td><td>4</td><td>2</td></tr></tbody></table></div><p>A double bond counts as two lines, a triple bond as three. Check each row: 2 × (lines + lone pairs) = electrons.</p></div>
+</section>
+<section class="notes" id="ionique">
+  <h2><l-fr>Et les composés ioniques?</l-fr><l-en>What about ionic compounds?</l-en></h2>
+  <div class="fr"><p>Dans NaCl, aucune paire n’est partagée : il n’y a donc aucun trait. On dessine chaque ion entre crochets, avec sa charge.</p><ul><li>Na<sup>+</sup> a perdu son seul électron de valence : on n’écrit aucun point.</li><li>Cl<sup>−</sup> a reçu cet électron : on écrit huit points autour de Cl, donc quatre paires.</li></ul><p>Pour CaCl<sub>2</sub>, on dessine un ion Ca<sup>2+</sup> sans point et deux ions Cl<sup>−</sup> avec huit points chacun. Dans K<sub>2</sub>SO<sub>4</sub>, il y a des deux : l’ion sulfate est tenu par des traits, mais aucun trait ne le relie aux ions K<sup>+</sup>.</p></div>
+  <div class="en"><p>In NaCl, no pair is shared: so there is no line. We draw each ion in brackets, with its charge.</p><ul><li>Na<sup>+</sup> has lost its only valence electron: we write no dot.</li><li>Cl<sup>−</sup> has received this electron: we write eight dots around Cl, so four pairs.</li></ul><p>For CaCl<sub>2</sub>, we draw a Ca<sup>2+</sup> ion with no dot and two Cl<sup>−</sup> ions with eight dots each. K<sub>2</sub>SO<sub>4</sub> has both: the sulfate ion is held by lines, but no line joins it to the K<sup>+</sup> ions.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Écrire quinze points pour le groupe 15.</b> Pour les groupes 13 à 18, on garde le dernier chiffre : 15 donne 5.</li><li><b>Compter un trait pour un électron.</b> Un trait en vaut deux.</li><li><b>Ajouter des électrons pour finir un octet.</b> Le total est fixé au départ. S’il en manque, un doublet libre se partage.</li><li><b>Oublier les doublets libres de l’extérieur.</b> Dans CCl<sub>4</sub>, chaque chlore en a trois.</li><li><b>Placer l’hydrogène au centre.</b> Il ne forme qu’une liaison.</li><li><b>Prendre le dessin pour la forme.</b> L’eau peut être dessinée droite ou coudée : les électrons sont les mêmes. La vraie molécule, elle, est coudée.</li></ul></div>
+  <div class="en"><ul><li><b>Writing fifteen dots for group 15.</b> For groups 13 to 18, keep the last digit: 15 gives 5.</li><li><b>Counting a line as one electron.</b> A line is worth two.</li><li><b>Adding electrons to finish an octet.</b> The total is set at the start. If some are missing, a lone pair gets shared.</li><li><b>Forgetting the lone pairs on the outside.</b> In CCl<sub>4</sub>, each chlorine has three.</li><li><b>Putting hydrogen in the centre.</b> It forms only one bond.</li><li><b>Taking the drawing for the shape.</b> Water can be drawn straight or bent: the electrons are the same. The real molecule is bent.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Dessine la structure</l-fr><l-en>1. Draw the structure</l-en></a></li><li><a href="#ex2"><l-fr>2. Cherche l’erreur</l-fr><l-en>2. Find the mistake</l-en></a></li><li><a href="#ex3"><l-fr>3. Les étapes dans l’ordre</l-fr><l-en>3. The steps in order</l-en></a></li><li><a href="#ex4"><l-fr>4. Simple, double ou triple?</l-fr><l-en>4. Single, double or triple?</l-en></a></li><li><a href="#ex5"><l-fr>5. Le compte est bon</l-fr><l-en>5. Getting the count right</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Dessine la structure</l-fr><l-en>1. Draw the structure</l-en></h2>
+  <p><l-fr>Règle d’abord la réserve : combien d’électrons de valence faut-il placer? Clique ensuite sur un atome pour lui donner un doublet libre, et sur un trait pour partager une paire de plus.</l-fr><l-en>First set the reserve: how many valence electrons must be placed? Then click an atom to give it a lone pair, and click a line to share one more pair.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Cherche l’erreur</l-fr><l-en>2. Find the mistake</l-en></h2>
+  <p><l-fr>Compte les électrons du dessin, puis ceux qu’il faut. Il y a peut-être une erreur, ou peut-être pas.</l-fr><l-en>Count the electrons in the drawing, then the ones needed. There may be a mistake, or there may not.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Les étapes dans l’ordre</l-fr><l-en>3. The steps in order</l-en></h2>
+  <p><l-fr>Place les étapes de la méthode dans l’ordre.</l-fr><l-en>Put the steps of the method in order.</l-en></p>
+  <div class="ordre" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Simple, double ou triple?</l-fr><l-en>4. Single, double or triple?</l-en></h2>
+  <p><l-fr>Quelle est la liaison la plus forte dans chaque structure? Dessine-la sur une feuille avant de répondre.</l-fr><l-en>What is the strongest bond in each structure? Draw it on paper before you answer.</l-en></p>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Le compte est bon</l-fr><l-en>5. Getting the count right</l-en></h2>
+  <p><l-fr>Sers-toi du tableau périodique.</l-fr><l-en>Use the periodic table.</l-en></p>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#no"><l-fr>Un radical qui détend les artères</l-fr><l-en>A radical that relaxes arteries</l-en></a></li><li><a href="#cubes"><l-fr>Des cubes avant les points</l-fr><l-en>Cubes before the dots</l-en></a></li></ul>
+
+<section class="notes" id="no">
+  <h2><l-fr>Un radical qui détend les artères</l-fr><l-en>A radical that relaxes arteries</l-en></h2>
+  <div class="fr"><p>Le monoxyde d’azote, NO, sort des moteurs et des cheminées. Dans l’air, il devient vite du NO<sub>2</sub>, un polluant. On a donc été bien surpris de le trouver dans le corps humain.</p><p>Les cellules qui tapissent les artères en fabriquent. Ce gaz traverse les membranes, atteint le muscle autour de l’artère et lui donne le signal de se détendre : l’artère s’élargit et la pression baisse. En une dizaine de secondes, le NO a disparu. Pour cette découverte, Robert Furchgott, Louis Ignarro et Ferid Murad ont reçu le prix Nobel de médecine en 1998.</p><p>Elle a aussi réglé une vieille question. Depuis plus d’un siècle, on donnait de la nitroglycérine aux personnes qui avaient des douleurs au cœur, sans savoir pourquoi elle les soulageait. Dans le corps, elle libère du NO. Alfred Nobel, qui avait fait fortune avec la dynamite, faite de nitroglycérine, s’en était vu prescrire à la fin de sa vie. Il avait refusé d’en prendre.</p></div>
+  <div class="en"><p>Nitrogen monoxide, NO, comes out of engines and chimneys. In the air, it soon becomes NO<sub>2</sub>, a pollutant. So it was a great surprise to find it in the human body.</p><p>The cells that line the arteries make it. This gas goes through membranes, reaches the muscle around the artery and signals it to relax: the artery widens and the pressure drops. Within about ten seconds, the NO is gone. For this discovery, Robert Furchgott, Louis Ignarro and Ferid Murad received the Nobel Prize in Medicine in 1998.</p><p>It also settled an old question. For more than a century, nitroglycerin had been given to people with heart pain, without knowing why it helped. In the body, it releases NO. Alfred Nobel, who had made his fortune with dynamite, which contains nitroglycerin, was prescribed some near the end of his life. He refused to take it.</p></div>
+</section>
+<section class="notes" id="cubes">
+  <h2><l-fr>Des cubes avant les points</l-fr><l-en>Cubes before the dots</l-en></h2>
+  <div class="fr"><p>En 1902, le chimiste américain Gilbert Lewis cherche comment expliquer la valence à ses étudiants. Il dessine des atomes en forme de cubes, avec un électron à chaque coin. Un cube a huit coins : l’atome est complet quand tous les coins sont occupés.</p><p>Il publie son idée en 1916, avec celle qui a changé la chimie : une liaison est une paire d’électrons partagée entre deux atomes. Deux cubes qui ont une arête en commun partagent deux électrons : c’est une liaison simple. S’ils ont une face en commun, ils en partagent quatre : c’est une liaison double.</p><p>Et la liaison triple? Aucune façon de placer deux cubes ne donne six électrons en commun. Les cubes ont été abandonnés, mais les paires d’électrons sont restées. Un modèle peut être faux dans ses détails et laisser une idée très utile.</p></div>
+  <div class="en"><p>In 1902, the American chemist Gilbert Lewis was looking for a way to explain valence to his students. He drew atoms as cubes, with an electron at each corner. A cube has eight corners: the atom is complete when all the corners are filled.</p><p>He published his idea in 1916, with the one that changed chemistry: a bond is a pair of electrons shared between two atoms. Two cubes that have an edge in common share two electrons: this is a single bond. If they have a face in common, they share four: this is a double bond.</p><p>And the triple bond? No way of placing two cubes gives six electrons in common. The cubes were abandoned, but the pairs of electrons stayed. A model can be wrong in its details and leave a very useful idea.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/chemistry/pages/7-3-lewis-symbols-and-structures">OpenStax, Chemistry 2<sup>e</sup>, 7.3 Lewis Symbols and Structures</a></li><li><a href="https://encyclopedia.airliquide.com/dimethylether">Air Liquide, Gas Encyclopedia: Dimethylether</a></li><li><a href="https://www.nobelprize.org/prizes/medicine/1998/press-release/">The Nobel Prize in Physiology or Medicine 1998, press release</a></li><li><a href="https://www.canada.ca/en/environment-climate-change/services/air-pollution/pollutants/common-contaminants/nitrogen-oxides.html">Environnement et Changement climatique Canada, Common air pollutants: nitrogen oxides</a></li><li><a href="https://www.sciencehistory.org/education/scientific-biographies/gilbert-newton-lewis/">Science History Institute, Gilbert Newton Lewis</a></li><li><a href="https://en.wikipedia.org/wiki/Cubical_atom">Wikipedia, Cubical atom</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH3U : B2.3</l-fr><l-en>SCH3U curriculum (codes of the French document): B2.3</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="covalente.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La liaison covalente</l-fr><l-en>The covalent bond</l-en></a>
+<a rel="next" href="polaire.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>La liaison covalente polaire</l-fr><l-en>The polar covalent bond</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chimie, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sch3u/lewis.html" data-title="Lewis structures | SCH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Matter and bonding</a>
+<a data-to="index.html#C">Reactions</a>
+<a data-to="index.html#D">Quantities</a>
+<a data-to="index.html#E">Solutions</a>
+<a data-to="index.html#F">Gases and atmosphere</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mole, gas, acid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sch3u/lewis.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chemistry, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

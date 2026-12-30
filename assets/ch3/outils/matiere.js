@@ -58,5 +58,29 @@ const Ma = {
     C.forEach((m, i) => { const R = Math.max(r * F[i], i ? 0 : Math.min(r, rn + te * .9)), a = al * (o.anneau ? o.anneau(i) : 1), w = (o.v ?? .3) * t * (i % 2 ? -1 : 1) / (1 + i * .5), M = Math.ceil(m - 1e-6); if (a < .01) return; if (o.valence && i === n - 1) rond(R, o.valence, te * 2.6, a * (o.kv ?? .6)); rond(R, '#8f9cc0', .045, a * .9);
       for (let k = 0; k < M; k++) { const f = cl(m - k), b = Math.PI / 2 + w - k * 2 * Math.PI / Math.max(M, 1), q = [x + R * Math.cos(b), y + R * Math.sin(b)], d = o.de || [3, 2], p = f < 1 ? [q[0] + d[0] * (1 - f), q[1] + d[1] * (1 - f)] : q; out.push([p[0], p[1], i]); D.ball('E', p[0], p[1], te, a * Math.min(1, f * 4), '−', { ts: 1.7 }); } });
     D.ball(this.P, x, y, rn, al, o.z ?? '+', { tc: '#fff', ts: o.z ? (o.z.length > 2 ? .92 : 1.05) : 1.35 }); return out;
+  },
+  /* ================= polar bonds =================
+     colour of an element (ATOMES has no F, I, K...), and a nucleus with its symbol: Ma.grain('Cl', [x, y], r, al) */
+  COUL: { F: '#7ccf5a', H: '#eef1f7', Na: '#a98be0', K: '#a98be0', Mg: '#a98be0', Al: '#b9c2d6', Cs: '#c9a15a', I: '#8a4bb0', Br: '#b0522d' },
+  coul(s) { return this.COUL[s] || ATOMES[s] || '#c3aeee'; },
+  grain(s, p, r, al = 1) { const c = this.coul(s); D.ball(c, p[0], p[1], r, al, s, { tc: lisible(c), ts: s.length > 1 ? .92 : 1.08 }); },
+  /* ionic character of a bond, 0 to 1, for a difference of electronegativity d (Pauling's formula) */
+  ionique(d) { return 1 - Math.exp(-d * d / 4); },
+  /* a shared pair seen as a cloud: each dot is one place where an electron of the pair was found. A, B = the nuclei, ra, rb = size of the cloud around each of them, p = 0 (shared equally) to 1 (all on B), o.n = number of dots (340), o.g = their size */
+  LIEUX: Array.from({ length: 340 }, (q, i) => { const r = Math.sqrt(-Math.log(1 - .965 * hasard(i * 3 + 1))) * .62, a = 2 * Math.PI * hasard(i * 3 + 2); return [r * Math.cos(a), r * Math.sin(a), hasard(i * 5 + 3), hasard(i * 7 + 5)]; }),
+  partage(A, B, ra, rb, p, al = 1, o = {}) {
+    if (al < .01) return; const n = o.n || 340, g = o.g || .055, m = mix(A, B, .5 + .08 * p), l = 1 - .8 * p;
+    D.ball_(A, ra * 1.12, melange('#ddd4fa', '#cfe0ff', cl(p * 2.2)), al * .55); D.ball_(B, rb * 1.12, melange('#ddd4fa', '#ffd2cc', cl(p * 2.2)), al * .55);
+    for (let i = 0; i < n; i++) { const [a, b, h, w] = this.LIEUX[i], k = ez(cl((p - (2 * h - 1)) / .10 + .5)), q = mix([A[0] + a * ra * 1.5, A[1] + b * ra * 1.5], [B[0] + a * rb * 1.5, B[1] + b * rb * 1.5], k), e = w < .55 * l ? .55 : .06; D.ball_([q[0] + (m[0] - q[0]) * e, q[1] + (m[1] - q[1]) * e * .55], g, '#6f4bd8', al * .5); }
+  },
+  /* the two electrons that wander in this cloud: r = their size, w = how far they go up and down. Gives back their places */
+  duo(A, B, p, t, al = 1, r = .17, w = .5) { return [0, 1].map(i => { const u = .5 + .42 * p + .20 * Math.sin(t * 1.35 + i * Math.PI) + .07 * Math.sin(t * 2.3 + i), q = [L(A[0], B[0], u), L(A[1], B[1], u) + w * Math.cos(t * 1.1 + i * Math.PI)]; D.ball('E', q[0], q[1], r, al, '−', { ts: 1.7 }); return q; }); },
+  /* the scale of ΔEN from 0 to 3.3, between x0 and x1, height h, middle at y. k = 0 (three clear zones) to 1 (a gradual change), z = opacities of the three zones. Gives back e => x */
+  ZONES: ['#bfe6cc', '#ffe08a', '#ffb0a3'],
+  echelle(x0, x1, y, h, k = 1, z = [1, 1, 1], al = 1) {
+    const X = e => L(x0, x1, e / 3.3), n = 66, Z = this.ZONES;
+    for (let i = 0; i < n; i++) { const e = (i + .5) * 3.3 / n, q = e < .5 ? 0 : e < 1.7 ? 1 : 2, d = e < 1.1 ? melange(Z[0], Z[1], ez(cl(e / 1.1))) : melange(Z[1], Z[2], ez(cl((e - 1.1) / 1.2))), c = melange(melange('#e7ebf4', Z[q], z[q]), d, k), w = (x1 - x0) / n; D.plaque(x0 + (i + .5) * w, y, w * 1.12, h, c, al, 0); }
+    for (const e of [0, .5, 1, 1.5, 1.7, 2, 2.5, 3]) { const f = e === .5 || e === 1.7; D.ligne([[X(e), y - h / 2], [X(e), y - h / 2 - (f ? .3 : .16)]], INK, f ? .07 : .04, al); if (f) D.ligne([[X(e), y - h / 2], [X(e), y + h / 2]], INK, .07, al * (1 - .75 * k)); if (f || (e !== 1.5 && !D.v) || (D.v && [0, 1, 3].includes(e))) D.big(Number.isInteger(e) ? String(e) : S3.nb(e, 1), X(e), y - h / 2 - (D.v ? .62 : .66), D.v ? .4 : .46, al, { w: f ? 750 : 550, c: f ? INK : '#6b7690' }); }
+    return X;
   }
 };
