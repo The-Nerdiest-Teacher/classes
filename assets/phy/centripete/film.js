@@ -116,5 +116,5 @@ function creerFilm({ at, SC, _, LG }) {
   };
 }
 const PLANCHES = {
-  schema(d) { const G = [1.4, -.6], k = 2.35, C = Dc.C; D.plaque(0, 0, 14, 7.6, '#e9f1fa', 1, 0); D.plaque(-5.6, 0, .9, 7.6, '#c9d0de', 1, 0); D.ligne([[-5.6, G[1]], G], C.a, .05, 1, { tirets: 1 }); D.ball_([-5.6, G[1]], .16, C.a, 1); D.ligne([[-2.2, 3.0], [1.05, -.25]], '#59607a', .08, .5); D.plaque(-4.1, 3.2, 4.2, .4, '#d8322a', 1, .15); Dy.siege(.62, .18, 1.0, { rot: Math.PI / 4, dos: 1, qui: 1, al: .45 }); Dc.vec(...G, 0, -k, C.Fg, { w: .26 }); Ph.composantes(...G, -k, k, C.T, { coin: 1, cx: C.F, cy: C.FN, w: .26 }); D.ball_(G, .13, '#23222e', 1); }
+  schema: d => Dc.sur(d, () => { const G = [1.4, -.6], k = 2.35, C = Dc.C; D.plaque(0, 0, 14, 7.6, '#e9f1fa', 1, 0); D.plaque(-5.6, 0, .9, 7.6, '#c9d0de', 1, 0); D.ligne([[-5.6, G[1]], G], C.a, .05, 1, { tirets: 1 }); D.ball_([-5.6, G[1]], .16, C.a, 1); D.ligne([[-2.2, 3.0], [1.05, -.25]], '#59607a', .08, .5); D.plaque(-4.1, 3.2, 4.2, .4, '#d8322a', 1, .15); Dy.siege(.62, .18, 1.0, { rot: Math.PI / 4, dos: 1, qui: 1, al: .45 }); Dc.vec(...G, 0, -k, C.Fg, { w: .26 }); Ph.composantes(...G, -k, k, C.T, { coin: 1, cx: C.F, cy: C.FN, w: .26 }); D.ball_(G, .13, '#23222e', 1); })
 };

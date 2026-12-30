@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pourquoi incliner un virage? | SPH4U</title>
+<meta name="description" content="Une bretelle d’autoroute sur la glace, un vélodrome penché de 42°, un avion qui tourne : trouve ce qui pousse vers le centre, et la vitesse à ne pas dépasser.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Pourquoi incliner un virage? | SPH4U">
+<meta property="og:description" content="Une bretelle d’autoroute sur la glace, un vélodrome penché de 42°, un avion qui tourne : trouve ce qui pousse vers le centre, et la vitesse à ne pas dépasser.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyB.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/phy/virage/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/phy/outils/physique.js" defer></script>
+<script src="../assets/phy/outils/dynamique.js" defer></script>
+<script src="../assets/phy/virage/film.js" defer></script>
+<script src="../assets/phy/virage/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph4u" data-lesson="virage" data-media="../phy/virage/" data-world="phyB">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Dynamique</a>
+<a href="index.html#E">Lumière</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph4u/virage.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Dynamique</l-fr><l-en>Dynamics</l-en></a></p>
+<h1><l-fr>Pourquoi incliner un virage?</l-fr><l-en>Why tilt a curve?</l-en></h1>
+<p class="intro"><l-fr>Une bretelle d’autoroute sur la glace, un vélodrome penché de 42°, un avion qui tourne : trouve ce qui pousse vers le centre, et la vitesse à ne pas dépasser.</l-fr><l-en>A highway ramp on ice, a velodrome tilted at 42°, a plane turning: find out what pushes towards the centre, and the speed you must not exceed.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Pourquoi incliner un virage?" data-en="Animated lesson: Why tilt a curve?">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Pourquoi incliner un virage?</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Pourquoi incliner un virage?"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#methode"><l-fr>La méthode</l-fr><l-en>The method</l-en></a></li><li><a href="#exemple"><l-fr>Pente et frottement ensemble</l-fr><l-en>Slope and friction together</l-en></a></li><li><a href="#velo"><l-fr>Pourquoi te penches-tu à vélo?</l-fr><l-en>Why do you lean on a bike?</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>trouver la force centripète dans un virage plat</l-fr><l-en>find the centripetal force in a flat curve</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>calculer la vitesse maximale sur l’asphalte, la neige ou la glace</l-fr><l-en>calculate the maximum speed on asphalt, snow or ice</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>dessiner les forces dans un virage incliné et choisir les bons axes</l-fr><l-en>draw the forces in a banked curve and choose the right axes</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>calculer la vitesse idéale d’un virage incliné</l-fr><l-en>calculate the ideal speed of a banked curve</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>prévoir le sens du frottement quand on va trop lentement ou trop vite</l-fr><l-en>predict the direction of friction when going too slowly or too fast</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#f0dccd">1</button></td><td><l-fr>Sur une route plate</l-fr><l-en>On a flat road</l-en></td><td><l-fr>Sans ce frottement, l’auto irait tout droit.</l-fr><l-en>Without this friction, the car would go straight on.</l-en></td><td><l-fr>Une auto de 1200 kg à 15 m/s, dans un virage de 80 m : 1200 × 15<sup>2</sup> ÷ 80 = 3400 N.</l-fr><l-en>A 1200 kg car at 15 m/s, in an 80 m curve: 1200 × 15<sup>2</sup> ÷ 80 = 3400 N.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#f0dccd">2</button></td><td><l-fr>La vitesse maximale</l-fr><l-en>The maximum speed</l-en></td><td><l-fr>mv<sup>2</sup> ÷ r = μ<sub>s</sub>mg : m est des deux côtés.</l-fr><l-en>mv<sup>2</sup> ÷ r = μ<sub>s</sub>mg: m is on both sides.</l-en></td><td><l-fr>μ<sub>s</sub> = 1,0 sur l’asphalte, 0,40 sur la neige et 0,10 sur la glace, avec un pneu d’hiver.</l-fr><l-en>μ<sub>s</sub> = 1.0 on asphalt, 0.40 on snow and 0.10 on ice, with a winter tire.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfeaf0">3</button></td><td><l-fr>Penche la route</l-fr><l-en>Tilt the road</l-en></td><td><l-fr>Sur le plat, θ = 0, et F<sub>N</sub> sin θ = 0.</l-fr><l-en>On flat ground, θ = 0, and F<sub>N</sub> sin θ = 0.</l-en></td><td><l-fr>C’est l’intérieur du virage qui est le plus bas.</l-fr><l-en>The inside of the curve is the lower side.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfeaf0">4</button></td><td><l-fr>La vitesse idéale</l-fr><l-en>The ideal speed</l-en></td><td><l-fr>Deux axes, deux équations.</l-fr><l-en>Two axes, two equations.</l-en></td><td><l-fr>Encore une fois, la masse disparaît.</l-fr><l-en>Once again, the mass cancels.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#cfeaf0">5</button></td><td><l-fr>Trop lent, trop vite</l-fr><l-en>Too slow, too fast</l-en></td><td><l-fr>Le frottement s’oppose au glissement qui menace.</l-fr><l-en>Friction opposes the sliding that threatens to happen.</l-en></td><td><l-fr>Avec μ<sub>s</sub> = 0,48 entre le pneu et le bois, v<sup>2</sup> = rg tan(42° − 25,6°).</l-fr><l-en>With μ<sub>s</sub> = 0.48 between tire and wood, v<sup>2</sup> = rg tan(42° − 25.6°).</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#f7d6e6">6</button></td><td><l-fr>Et les vraies routes?</l-fr><l-en>What about real roads?</l-en></td><td><l-fr>Une pente de 6 % monte de 6 cm par mètre de largeur : tan θ = 0,06.</l-fr><l-en>A 6% slope rises 6 cm for every metre of width: tan θ = 0.06.</l-en></td><td><l-fr>v<sup>2</sup> ÷ (rg) = 27,8<sup>2</sup> ÷ (440 × 9,8) = 0,18, et la pente donne tan θ = 0,06.</l-fr><l-en>v<sup>2</sup> ÷ (rg) = 27.8<sup>2</sup> ÷ (440 × 9.8) = 0.18, and the slope gives tan θ = 0.06.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#f7d6e6">7</button></td><td><l-fr>Toujours le même triangle</l-fr><l-en>Always the same triangle</l-en></td><td><l-fr>À 60 m/s et incliné de 30°, un petit avion fait un cercle de 640 m de rayon.</l-fr><l-en>At 60 m/s and banked at 30°, a small plane flies a circle with a 640 m radius.</l-en></td><td><l-fr>Chaque fois, deux forces seulement : le poids et une force inclinée.</l-fr><l-en>Each time, there are only two forces: the weight and one tilted force.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>La méthode</l-fr><l-en>The method</l-en></h2>
+  <div class="fr"><ol><li>Dessine le virage <b>vu de derrière</b>, pas d’en haut : c’est là qu’on voit la pente et les forces.</li><li>Dessine le poids, puis la normale, à angle droit avec la route. Ajoute le frottement le long de la surface, s’il y en a.</li><li>Prends un axe <b>horizontal</b>, vers le centre du cercle, et un axe vertical.</li><li>Sépare chaque force inclinée en deux parties.</li><li>Vers le centre : F<sub>rés</sub> = mv<sup>2</sup> ÷ r. À la verticale : F<sub>rés</sub> = 0.</li></ol><table><tr><th>Virage</th><th>Vers le centre</th></tr><tr><td>Plat</td><td>F<sub>f</sub> = mv<sup>2</sup> ÷ r</td></tr><tr><td>Incliné, à la vitesse idéale</td><td>F<sub>N</sub> sin θ = mv<sup>2</sup> ÷ r</td></tr><tr><td>Incliné, plus vite</td><td>F<sub>N</sub> sin θ + F<sub>f</sub> cos θ = mv<sup>2</sup> ÷ r</td></tr><tr><td>Incliné, plus lentement</td><td>F<sub>N</sub> sin θ − F<sub>f</sub> cos θ = mv<sup>2</sup> ÷ r</td></tr></table></div>
+  <div class="en"><ol><li>Draw the curve <b>seen from behind</b>, not from above: that is where the slope and the forces show.</li><li>Draw the weight, then the normal force, at a right angle to the road. Add friction along the surface, if there is any.</li><li>Take one <b>horizontal</b> axis, towards the centre of the circle, and one vertical axis.</li><li>Split each tilted force in two.</li><li>Towards the centre: F<sub>net</sub> = mv<sup>2</sup> ÷ r. Vertically: F<sub>net</sub> = 0.</li></ol><table><tr><th>Curve</th><th>Towards the centre</th></tr><tr><td>Flat</td><td>F<sub>f</sub> = mv<sup>2</sup> ÷ r</td></tr><tr><td>Banked, at the ideal speed</td><td>F<sub>N</sub> sin θ = mv<sup>2</sup> ÷ r</td></tr><tr><td>Banked, faster</td><td>F<sub>N</sub> sin θ + F<sub>f</sub> cos θ = mv<sup>2</sup> ÷ r</td></tr><tr><td>Banked, slower</td><td>F<sub>N</sub> sin θ − F<sub>f</sub> cos θ = mv<sup>2</sup> ÷ r</td></tr></table></div>
+</section>
+<section class="notes" id="exemple">
+  <h2><l-fr>Pente et frottement ensemble</l-fr><l-en>Slope and friction together</l-en></h2>
+  <div class="fr"><p>Une bretelle de 60 m de rayon penche de 4,0°. Elle est couverte de neige tassée, avec μ<sub>s</sub> = 0,40. Quelle est la vitesse maximale?</p><p>À la limite, le frottement vaut μ<sub>s</sub>F<sub>N</sub> et pointe vers le bas de la pente.</p><p><b>Vertical.</b> F<sub>N</sub> cos θ − μ<sub>s</sub>F<sub>N</sub> sin θ = mg</p><p><b>Vers le centre.</b> F<sub>N</sub> sin θ + μ<sub>s</sub>F<sub>N</sub> cos θ = mv<sup>2</sup> ÷ r</p><p><b>Divise la deuxième par la première,</b> puis divise chaque terme par cos θ. F<sub>N</sub> et m disparaissent :</p><p>v<sup>2</sup> ÷ (rg) = (tan θ + μ<sub>s</sub>) ÷ (1 − μ<sub>s</sub> tan θ) = (0,070 + 0,40) ÷ (1 − 0,028) = 0,483</p><p>v = √(0,483 × 60 × 9,8) = 16,9 m/s, soit 61 km/h.</p><p><b>Compare.</b> Sans pente, ce serait √(0,40 × 60 × 9,8) = 15,3 m/s, soit 55 km/h. Quatre degrés donnent 6 km/h de plus.</p></div>
+  <div class="en"><p>A ramp with a 60 m radius is tilted at 4.0°. It is covered with packed snow, with μ<sub>s</sub> = 0.40. What is the maximum speed?</p><p>At the limit, friction is μ<sub>s</sub>F<sub>N</sub> and points down the slope.</p><p><b>Vertical.</b> F<sub>N</sub> cos θ − μ<sub>s</sub>F<sub>N</sub> sin θ = mg</p><p><b>Towards the centre.</b> F<sub>N</sub> sin θ + μ<sub>s</sub>F<sub>N</sub> cos θ = mv<sup>2</sup> ÷ r</p><p><b>Divide the second by the first,</b> then divide each term by cos θ. F<sub>N</sub> and m cancel:</p><p>v<sup>2</sup> ÷ (rg) = (tan θ + μ<sub>s</sub>) ÷ (1 − μ<sub>s</sub> tan θ) = (0.070 + 0.40) ÷ (1 − 0.028) = 0.483</p><p>v = √(0.483 × 60 × 9.8) = 16.9 m/s, or 61 km/h.</p><p><b>Compare.</b> Without a slope, it would be √(0.40 × 60 × 9.8) = 15.3 m/s, or 55 km/h. Four degrees give 6 km/h more.</p></div>
+</section>
+<section class="notes" id="velo">
+  <h2><l-fr>Pourquoi te penches-tu à vélo?</l-fr><l-en>Why do you lean on a bike?</l-en></h2>
+  <div class="fr"><p>Sur une route plate, un vélo doit se pencher pour tourner. La route exerce deux forces sur le pneu : la normale, vers le haut, et le frottement, vers le centre. Ensemble, elles donnent une force inclinée.</p><p>Si cette force ne passe pas par ton centre de masse, elle te fait basculer. Tu te penches donc jusqu’à ce qu’elle y passe : tan θ = F<sub>f</sub> ÷ F<sub>N</sub> = v<sup>2</sup> ÷ (rg). C’est encore la même équation!</p><p>Dans un virage de 12 m de rayon à 8,0 m/s, v<sup>2</sup> ÷ (rg) = 0,54 : tu te penches de 29°. Il faut alors un μ<sub>s</sub> d’au moins 0,54. Sur du gravier ou des feuilles mouillées, le pneu glisse.</p></div>
+  <div class="en"><p>On a flat road, a bike must lean to turn. The road exerts two forces on the tire: the normal force, upwards, and friction, towards the centre. Together, they give one tilted force.</p><p>If this force does not pass through your centre of mass, it tips you over. So you lean until it does: tan θ = F<sub>f</sub> ÷ F<sub>N</sub> = v<sup>2</sup> ÷ (rg). The same equation again!</p><p>In a curve with a 12 m radius at 8.0 m/s, v<sup>2</sup> ÷ (rg) = 0.54: you lean at 29°. Then μ<sub>s</sub> must be at least 0.54. On gravel or wet leaves, the tire slides.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Prendre un axe le long de la pente.</b> L’auto ne monte pas et ne descend pas : elle accélère à l’horizontale, vers le centre.</li><li><b>Écrire F<sub>N</sub> = mg cos θ par habitude.</b> Dans un virage incliné sans frottement, F<sub>N</sub> = mg ÷ cos θ, plus grande que le poids.</li><li><b>Prendre μ<sub>k</sub> pour la vitesse maximale.</b> Tant que les pneus roulent sans glisser, c’est μ<sub>s</sub> qui compte.</li><li><b>Croire que la « force centrifuge » fait sortir l’auto.</b> Elle sort parce que rien ne la ramène assez vers le centre.</li><li><b>Garder des km/h dans la formule.</b> Divise d’abord par 3,6.</li></ul></div>
+  <div class="en"><ul><li><b>Taking an axis along the slope.</b> The car does not go up or down: it accelerates horizontally, towards the centre.</li><li><b>Writing F<sub>N</sub> = mg cos θ out of habit.</b> In a banked curve without friction, F<sub>N</sub> = mg ÷ cos θ, greater than the weight.</li><li><b>Using μ<sub>k</sub> for the maximum speed.</b> As long as the tires roll without sliding, μ<sub>s</sub> is what matters.</li><li><b>Thinking that “centrifugal force” throws the car out.</b> It leaves because nothing brings it back enough towards the centre.</li><li><b>Leaving km/h in the formula.</b> First divide by 3.6.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Prends la bretelle</l-fr><l-en>1. Take the ramp</l-en></a></li><li><a href="#ex2"><l-fr>2. Nomme les flèches</l-fr><l-en>2. Name the arrows</l-en></a></li><li><a href="#ex3"><l-fr>3. Quel est le sens du frottement?</l-fr><l-en>3. Which way does friction point?</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Incline la piste</l-fr><l-en>5. Tilt the track</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Prends la bretelle</l-fr><l-en>1. Take the ramp</l-en></h2>
+  <p><l-fr>Choisis la surface, le rayon et la vitesse, puis lance l’auto. Reste-t-elle sur la route? Calcule la vitesse maximale avant de la trouver par essais.</l-fr><l-en>Choose the surface, the radius and the speed, then send the car. Does it stay on the road? Calculate the maximum speed before finding it by trial.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Nomme les flèches</l-fr><l-en>2. Name the arrows</l-en></h2>
+  <p><l-fr>Voici une auto vue de derrière dans un virage incliné, sans frottement. La normale est séparée en deux.</l-fr><l-en>Here is a car seen from behind in a banked curve, without friction. The normal force is split in two.</l-en></p>
+  <div class="nommer" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Quel est le sens du frottement?</l-fr><l-en>3. Which way does friction point?</l-en></h2>
+  <p><l-fr>Un virage incliné est dessiné pour une vitesse idéale de 60 km/h.</l-fr><l-en>A banked curve is designed for an ideal speed of 60 km/h.</l-en></p>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <p><l-fr>Convertis d’abord les km/h en m/s.</l-fr><l-en>First convert km/h to m/s.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Incline la piste</l-fr><l-en>5. Tilt the track</l-en></h2>
+  <p><l-fr>Règle l’angle et la vitesse, et regarde le frottement changer de sens. Calcule ensuite l’angle qui le rend nul.</l-fr><l-en>Set the angle and the speed, and watch friction change direction. Then calculate the angle that makes it zero.</l-en></p>
+  <div class="perso" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#route"><l-fr>Un métier : dessiner des routes</l-fr><l-en>A career: designing roads</l-en></a></li><li><a href="#milton"><l-fr>Le vélodrome de Milton</l-fr><l-en>The velodrome in Milton</l-en></a></li></ul>
+
+<section class="notes" id="route">
+  <h2><l-fr>Un métier : dessiner des routes</l-fr><l-en>A career: designing roads</l-en></h2>
+  <div class="fr"><p>Une ingénieure ou un ingénieur en transport ne choisit pas un virage au hasard. Des tables donnent le plus petit rayon permis pour chaque vitesse. En voici un extrait, avec une pente de 6 %.</p><table><tr><th>Vitesse</th><th>Rayon minimal</th></tr><tr><td>50 km/h</td><td>90 m</td></tr><tr><td>80 km/h</td><td>250 m</td></tr><tr><td>100 km/h</td><td>440 m</td></tr></table><p>Calcule v<sup>2</sup> ÷ (rg) pour chaque ligne, puis enlève 0,06 pour la pente : il reste un μ<sub>s</sub> de 0,16, 0,14 et 0,12. C’est bien moins que l’asphalte sec, qui permet environ 1,0. La marge sert pour la pluie, la neige, les pneus usés et les gens pressés.</p></div>
+  <div class="en"><p>A transportation engineer does not choose a curve at random. Tables give the smallest radius allowed for each speed. Here is an excerpt, for a 6% slope.</p><table><tr><th>Speed</th><th>Minimum radius</th></tr><tr><td>50 km/h</td><td>90 m</td></tr><tr><td>80 km/h</td><td>250 m</td></tr><tr><td>100 km/h</td><td>440 m</td></tr></table><p>Calculate v<sup>2</sup> ÷ (rg) for each row, then subtract 0.06 for the slope: what is left is a μ<sub>s</sub> of 0.16, 0.14 and 0.12. That is far less than dry asphalt, which allows about 1.0. The margin is there for rain, snow, worn tires and people in a hurry.</p></div>
+</section>
+<section class="notes" id="milton">
+  <h2><l-fr>Le vélodrome de Milton</l-fr><l-en>The velodrome in Milton</l-en></h2>
+  <div class="fr"><p>Le vélodrome a ouvert en janvier 2015, avant les Jeux panaméricains de Toronto. Sa piste de 250 m est en épinette de Sibérie, un bois dur, avec deux virages de 42°. Plusieurs cyclistes olympiques du Canada s’y entraînent, parfois à 80 km/h.</p><p>Sur une piste semblable, il faut rouler à au moins 28 ou 30 km/h dans les virages pour ne pas tomber. C’est ce que donne notre calcul avec μ<sub>s</sub> = 0,48.</p></div>
+  <div class="en"><p>The velodrome opened in January 2015, before the Pan American Games in Toronto. Its 250 m track is made of Siberian spruce, a hard wood, with two 42° curves. Many of Canada’s Olympic cyclists train there, sometimes at 80 km/h.</p><p>On a similar track, you must ride at 28 to 30 km/h or more in the curves to avoid falling. That is what our calculation gives with μ<sub>s</sub> = 0.48.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://en.wikipedia.org/wiki/Mattamy_National_Cycling_Centre">Wikipedia, Mattamy National Cycling Centre</a></li><li><a href="https://www.cbc.ca/sports/olympics/rio2016/cycling/training-home-mattamy-national-cycling-centre-1.3704261">CBC, Where Canada’s track cyclists train</a></li><li><a href="https://parabola.unsw.edu.au/sites/default/files/2024-02/vol57_no1_5.pdf">UNSW Parabola, Track cycling</a></li><li><a href="https://ar5iv.labs.arxiv.org/html/2207.13556">UCI-regulated velodrome track design</a></li><li><a href="https://lup.lub.lu.se/search/files/4590032/8627412.pdf">Université de Lund, frottement des pneus</a></li><li><a href="https://www2.gov.bc.ca/assets/gov/driving-and-transportation/transportation-infrastructure/engineering-standards-and-guidelines/highway-design-and-survey/tac/tac-2019-supplement/bctac2019-chapter-0300.pdf">Colombie-Britannique, Supplement to TAC Geometric Design Guide</a></li><li><a href="https://www.webpages.uidaho.edu/niatt_labmanual/Chapters/geometricdesign/professionalpractice/Superelevation.htm">University of Idaho, Superelevation (AASHTO)</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : B1.8, B2.5, B3.2</l-fr><l-en>SPH4U curriculum (codes of the French document): B1.8, B2.5, B3.2</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="looping.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Pourquoi ne tombes-tu pas en haut d’une boucle?</l-fr><l-en>Why don’t you fall at the top of a loop?</l-en></a>
+<a rel="next" href="satellites.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Les satellites</l-fr><l-en>Satellites</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph4u/virage.html" data-title="Why tilt a curve? | SPH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Dynamics</a>
+<a data-to="index.html#E">Light</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph4u/virage.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

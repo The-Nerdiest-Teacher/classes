@@ -160,9 +160,9 @@ function creerFilm({ at, SC, _, LG }) {
 }
 
 const PLANCHES = {
-  schema(_) {
+  schema: d => Dc.sur(d, () => {
     const C = Dc.C, z = .29, P = LO.piste(10, 10, 6, 6), y = -2.75, x = 0, F = (X, Y, dx, dy, c) => Dc.vec(X, Y, dx, dy, c, { al: 1, w: .26 }); D.plaque(0, 0, 14, 7.6, '#dcecfb', 1, 0); D.plaque(0, -3.55, 14, .9, '#a9d18e', 1, 0); Dy.rails(x, y, z, P, {}); const V = P.V, m = V.L / 2, l = 2 * Math.PI * 10; for (const s of [6 + .3, 6 + l / 4, m]) { const [a, b, q] = V.at(s); Dy.wagonnet(x + a * z, y + b * z, z, { rot: q, qui: [1, 4], k: 1.25 }); }
     for (const q of [.55, 2.6, 3.7]) { const p = Dy.pt(0, y + 10 * z, 11.6 * z + .1, q); Dy.fl(p, q + Math.PI / 2, .8, C.v, 1, .16); } const c = y + 10 * z; D.ball_([0, c], .12, '#23222e', 1);
     F(-.45, y + 18.6 * z, 0, -1.25, C.FN); F(.45, y + 18.6 * z, 0, -1.25, C.Fg); F(0, y + 1.4 * z, 0, 1.95, C.FN); F(10 * z - .4, c, -1.3, 0, C.FN); F(10 * z - .35, c, 0, -1.25, C.Fg);
-  }
+  })
 };

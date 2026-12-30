@@ -95,7 +95,7 @@ const LECON = {
     { type: 'nommer', titre: ['Nomme les flèches', 'Name the arrows'], texte: ['Voici un siège vu de côté, avec son poids et la tension séparée en deux.', 'Here is a seat seen from the side, with its weight and the tension split in two.'], image: 'schema', cadre: [14, 7.6], points: [
       [-1.05, 1.9, ['la tension', 'the tension'], ['La chaîne tire le siège le long d’elle-même.', 'The chain pulls the seat along itself.']],
       [2.0, -2.5, ['le poids', 'the weight'], ['La Terre attire le siège, toujours vers le bas.', 'The Earth attracts the seat, always downwards.']],
-      [2.75, 1.4, ['T cos θ', 'T cos θ'], ['Cette partie équilibre le poids.', 'This part balances the weight.']],
+      [2.0, 1.0, ['T cos θ', 'T cos θ'], ['Cette partie équilibre le poids.', 'This part balances the weight.']],
       [-.4, -1.15, ['T sin θ', 'T sin θ'], ['Cette partie pointe vers le centre : elle fait tourner le siège.', 'This part points to the centre: it makes the seat turn.']],
       [-5.6, -1.15, ['le centre du cercle', 'the centre of the circle'], ['Il est à la hauteur du siège.', 'It is at the height of the seat.']]] },
     { type: 'calcul', titre: ['Calcule', 'Calculate'], texte: ['Dessine d’abord les vraies forces.', 'Draw the real forces first.'], items: [
