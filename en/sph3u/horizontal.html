@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A projectile thrown horizontally | SPH3U</title>
+<meta name="description" content="A water bomber has to put out a fire: when should it drop its water? Two balls falling from a table give the answer.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<meta property="og:title" content="A projectile thrown horizontally | SPH3U">
+<meta property="og:description" content="A water bomber has to put out a fire: when should it drop its water? Two balls falling from a table give the answer.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ph3B.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/ph3/horizontal/lecon.js" defer></script>
+<script src="../../assets/ph3/outils/decor.js" defer></script>
+<script src="../../assets/ph3/outils/b4.js" defer></script>
+<script src="../../assets/ph3/horizontal/film.js" defer></script>
+<script src="../../assets/ph3/horizontal/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sph3u" data-lesson="horizontal" data-media="../ph3/horizontal/" data-world="ph3B">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Kinematics</a>
+<a href="index.html#C">Forces</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="speed, sound, friction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sph3u/horizontal.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Cinématique</l-fr><l-en>Kinematics</l-en></a></p>
+<h1><l-fr>Un projectile lancé à l’horizontale</l-fr><l-en>A projectile thrown horizontally</l-en></h1>
+<p class="intro"><l-fr>Un avion-citerne doit éteindre un feu : à quel moment larguer son eau? Deux balles qui tombent d’une table donnent la réponse.</l-fr><l-en>A water bomber has to put out a fire: when should it drop its water? Two balls falling from a table give the answer.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Un projectile lancé à l’horizontale" data-en="Animated lesson: A projectile thrown horizontally">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Un projectile lancé à l’horizontale</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Un projectile lancé à l’horizontale"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#colonnes"><l-fr>Deux colonnes, un seul temps</l-fr><l-en>Two columns, one time</l-en></a></li><li><a href="#methode"><l-fr>La méthode</l-fr><l-en>The method</l-en></a></li><li><a href="#erreurs"><l-fr>Les erreurs à éviter</l-fr><l-en>Mistakes to avoid</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>reconnaître un projectile et dire ce qu’on néglige</l-fr><l-en>recognize a projectile and say what is ignored</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>expliquer pourquoi une balle lâchée et une balle lancée à l’horizontale tombent ensemble</l-fr><l-en>explain why a dropped ball and a ball thrown horizontally land together</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>décrire séparément le mouvement horizontal et le mouvement vertical</l-fr><l-en>describe the horizontal motion and the vertical motion separately</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>calculer le temps de vol et la portée</l-fr><l-en>calculate the time of flight and the range</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>prévoir l’effet de la vitesse, de la hauteur et de g</l-fr><l-en>predict the effect of the velocity, the height and g</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>trouver la grandeur et la direction de la vitesse finale</l-fr><l-en>find the size and the direction of the final velocity</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Qu’est-ce qu’un projectile?</l-fr><l-en>What is a projectile?</l-en></td><td><l-fr>Un projectile est un objet lancé sur lequel seule la gravité agit.</l-fr><l-en>A projectile is a thrown object on which only gravity acts.</l-en></td><td><l-fr>On néglige l’air quand il change peu le mouvement.</l-fr><l-en>We ignore the air when it hardly changes the motion.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Deux balles partent ensemble</l-fr><l-en>Two balls leave together</l-en></td><td><l-fr>Lâchés ou lancés à l’horizontale de la même hauteur, deux objets tombent pendant le même temps.</l-fr><l-en>Dropped or thrown horizontally from the same height, two objects fall for the same time.</l-en></td><td><l-fr>Le mouvement horizontal ne change pas la chute.</l-fr><l-en>Horizontal motion does not change the fall.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Deux mouvements en même temps</l-fr><l-en>Two motions at the same time</l-en></td><td><l-fr>À l’horizontale : vitesse constante. À la verticale : chute libre.</l-fr><l-en>Horizontally: constant velocity. Vertically: free fall.</l-en></td><td><l-fr>Les deux mouvements durent le même temps.</l-fr><l-en>The two motions last for the same time.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#c9efd9">4</button></td><td><l-fr>Où tombe la balle?</l-fr><l-en>Where does the ball land?</l-en></td><td><l-fr>D’abord la verticale, qui donne le temps : Δt = √(2h ÷ g).</l-fr><l-en>First the vertical, which gives the time: Δt = √(2h ÷ g).</l-en></td><td><l-fr>Ensuite l’horizontale, qui donne la portée : Δd<sub>x</sub> = v<sub>x</sub> × Δt.</l-fr><l-en>Then the horizontal, which gives the range: Δd<sub>x</sub> = v<sub>x</sub> × Δt.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#c9efd9">5</button></td><td><l-fr>Plus vite, ou de plus haut</l-fr><l-en>Faster, or from higher up</l-en></td><td><l-fr>La hauteur décide du temps de chute. La vitesse horizontale n’y change rien.</l-fr><l-en>The height decides the time of the fall. The horizontal velocity does not change it.</l-en></td><td><l-fr>La portée dépend des deux : la vitesse et le temps de chute.</l-fr><l-en>The range depends on both: the velocity and the time of the fall.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>La vitesse à l’arrivée</l-fr><l-en>The velocity on arrival</l-en></td><td><l-fr>v<sub>x</sub> ne change pas. v<sub>y</sub> = g × Δt.</l-fr><l-en>v<sub>x</sub> does not change. v<sub>y</sub> = g × Δt.</l-en></td><td><l-fr>La vitesse finale est leur somme vectorielle. On donne sa grandeur et sa direction.</l-fr><l-en>The final velocity is their vector sum. We give its size and its direction.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ffd9b8">7</button></td><td><l-fr>Le bon moment</l-fr><l-en>The right moment</l-en></td><td><l-fr>Un objet qu’on lâche garde la vitesse de ce qui le portait.</l-fr><l-en>A dropped object keeps the velocity of whatever was carrying it.</l-en></td><td><l-fr>Sans air, il reste à la verticale de l’avion pendant toute sa chute.</l-fr><l-en>Without air, it stays directly below the plane during its whole fall.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="colonnes">
+  <h2><l-fr>Deux colonnes, un seul temps</l-fr><l-en>Two columns, one time</l-en></h2>
+  <div class="fr"><p>Dans cette leçon, le sens positif est vers l’avant à l’horizontale et vers le bas à la verticale.</p>
+<div class="defile"><table><tr><th></th><th>horizontale</th><th>verticale</th></tr>
+<tr><td>force</td><td>aucune</td><td>la gravité</td></tr>
+<tr><td>accélération</td><td>0</td><td>g = 9,8 m/s<sup>2</sup></td></tr>
+<tr><td>vitesse au départ</td><td>v<sub>x</sub>, celle du lancer</td><td>0</td></tr>
+<tr><td>vitesse après Δt</td><td>toujours v<sub>x</sub></td><td>v<sub>y</sub> = g × Δt</td></tr>
+<tr><td>déplacement</td><td>Δd<sub>x</sub> = v<sub>x</sub> × Δt</td><td>Δd<sub>y</sub> = ½g(Δt)<sup>2</sup></td></tr></table></div>
+<p>Une seule grandeur se trouve dans les deux colonnes : Δt. Dès qu’une colonne donne le temps, on peut l’utiliser dans l’autre.</p></div>
+  <div class="en"><p>In this lesson, the positive direction is forward for the horizontal and down for the vertical.</p>
+<div class="defile"><table><tr><th></th><th>horizontal</th><th>vertical</th></tr>
+<tr><td>force</td><td>none</td><td>gravity</td></tr>
+<tr><td>acceleration</td><td>0</td><td>g = 9.8 m/s<sup>2</sup></td></tr>
+<tr><td>starting velocity</td><td>v<sub>x</sub>, that of the throw</td><td>0</td></tr>
+<tr><td>velocity after Δt</td><td>still v<sub>x</sub></td><td>v<sub>y</sub> = g × Δt</td></tr>
+<tr><td>displacement</td><td>Δd<sub>x</sub> = v<sub>x</sub> × Δt</td><td>Δd<sub>y</sub> = ½g(Δt)<sup>2</sup></td></tr></table></div>
+<p>Only one quantity is in both columns: Δt. As soon as one column gives the time, you can use it in the other.</p></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>La méthode</l-fr><l-en>The method</l-en></h2>
+  <div class="fr"><ol><li>Fais un dessin et note les données.</li><li>Range chaque donnée dans sa colonne : la vitesse du lancer à gauche, la hauteur à droite.</li><li>Écris v<sub>y</sub> = 0 au départ, car le lancer est horizontal.</li><li>Trouve le temps, presque toujours avec la colonne verticale : Δt = √(2h ÷ g).</li><li>Utilise ce temps à l’horizontale pour la portée.</li><li>Pour la vitesse finale : v<sub>y</sub> = g × Δt, puis v = √(v<sub>x</sub><sup>2</sup> + v<sub>y</sub><sup>2</sup>) et tan θ = v<sub>y</sub> ÷ v<sub>x</sub>.</li></ol>
+<p>Voici quelques chutes, avec la portée pour un lancer à 2,0 m/s.</p>
+<div class="defile"><table><tr><th>hauteur</th><th>temps de chute</th><th>portée</th></tr>
+<tr><td>0,90 m</td><td>0,43 s</td><td>0,86 m</td></tr><tr><td>1,8 m</td><td>0,61 s</td><td>1,2 m</td></tr><tr><td>3,6 m</td><td>0,86 s</td><td>1,7 m</td></tr><tr><td>10 m</td><td>1,4 s</td><td>2,9 m</td></tr><tr><td>35 m</td><td>2,7 s</td><td>5,3 m</td></tr></table></div>
+<p>De 0,90 m à 3,6 m, la hauteur est quatre fois plus grande, mais le temps de chute seulement deux fois.</p></div>
+  <div class="en"><ol><li>Make a drawing and write down what is given.</li><li>Put each value in its column: the velocity of the throw on the left, the height on the right.</li><li>Write v<sub>y</sub> = 0 at the start, because the throw is horizontal.</li><li>Find the time, almost always with the vertical column: Δt = √(2h ÷ g).</li><li>Use this time in the horizontal column for the range.</li><li>For the final velocity: v<sub>y</sub> = g × Δt, then v = √(v<sub>x</sub><sup>2</sup> + v<sub>y</sub><sup>2</sup>) and tan θ = v<sub>y</sub> ÷ v<sub>x</sub>.</li></ol>
+<p>Here are a few falls, with the range for a throw at 2.0 m/s.</p>
+<div class="defile"><table><tr><th>height</th><th>time of fall</th><th>range</th></tr>
+<tr><td>0.90 m</td><td>0.43 s</td><td>0.86 m</td></tr><tr><td>1.8 m</td><td>0.61 s</td><td>1.2 m</td></tr><tr><td>3.6 m</td><td>0.86 s</td><td>1.7 m</td></tr><tr><td>10 m</td><td>1.4 s</td><td>2.9 m</td></tr><tr><td>35 m</td><td>2.7 s</td><td>5.3 m</td></tr></table></div>
+<p>From 0.90 m to 3.6 m, the height is four times as great, but the time of fall is only twice as long.</p></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Les erreurs à éviter</l-fr><l-en>Mistakes to avoid</l-en></h2>
+  <div class="fr"><ul><li>Croire que la balle avance d’abord tout droit, puis tombe. Elle commence à tomber dès qu’elle quitte la table.</li><li>Mettre la vitesse du lancer dans la colonne verticale. Au départ, v<sub>y</sub> = 0.</li><li>Utiliser 9,8 m/s<sup>2</sup> à l’horizontale. Là, l’accélération est nulle.</li><li>Additionner les vitesses comme de simples nombres : 2,0 et 4,2 m/s ne donnent pas 6,2 m/s, mais 4,7 m/s.</li><li>Écrire que la vitesse finale est nulle. On cherche la vitesse juste avant le sol, pas après le choc.</li></ul></div>
+  <div class="en"><ul><li>Thinking that the ball first goes straight, then falls. It starts to fall as soon as it leaves the table.</li><li>Putting the velocity of the throw in the vertical column. At the start, v<sub>y</sub> = 0.</li><li>Using 9.8 m/s<sup>2</sup> horizontally. There, the acceleration is zero.</li><li>Adding the velocities like plain numbers: 2.0 and 4.2 m/s do not give 6.2 m/s, but 4.7 m/s.</li><li>Writing that the final velocity is zero. We want the velocity just before the ground, not after the impact.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Vise la boîte</l-fr><l-en>1. Aim for the box</l-en></a></li><li><a href="#ex2"><l-fr>2. Largue au bon moment</l-fr><l-en>2. Drop at the right moment</l-en></a></li><li><a href="#ex3"><l-fr>3. Le vol d’une balle</l-fr><l-en>3. The flight of a ball</l-en></a></li><li><a href="#ex4"><l-fr>4. Projectile ou non?</l-fr><l-en>4. Projectile or not?</l-en></a></li><li><a href="#ex5"><l-fr>5. Calcule</l-fr><l-en>5. Calculate</l-en></a></li><li><a href="#ex6"><l-fr>6. Résoudre dans l’ordre</l-fr><l-en>6. Solve in order</l-en></a></li><li><a href="#ex7"><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></a></li><li><a href="#ex8"><l-fr>8. Explique dans tes mots</l-fr><l-en>8. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Vise la boîte</l-fr><l-en>1. Aim for the box</l-en></h2>
+  <p><l-fr>La balle quitte la table à l’horizontale. Calcule où elle va tomber, place la boîte à cet endroit, puis lance.</l-fr><l-en>The ball leaves the table horizontally. Calculate where it will land, put the box there, then throw.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Largue au bon moment</l-fr><l-en>2. Drop at the right moment</l-en></h2>
+  <p><l-fr>Choisis l’altitude et la vitesse de l’avion. À quelle distance avant le feu faut-il larguer l’eau? Ici, on néglige l’air.</l-fr><l-en>Choose the altitude and the velocity of the plane. How far before the fire should the water be dropped? Here, we ignore the air.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Le vol d’une balle</l-fr><l-en>3. The flight of a ball</l-en></h2>
+  <p><l-fr>Voici une balle filmée tous les dixièmes de seconde. Associe chaque numéro à son nom.</l-fr><l-en>Here is a ball filmed every tenth of a second. Match each number with its name.</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Projectile ou non?</l-fr><l-en>4. Projectile or not?</l-en></h2>
+  <p><l-fr>On regarde chaque objet pendant qu’il est en l’air.</l-fr><l-en>We look at each object while it is in the air.</l-en></p>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Calcule</l-fr><l-en>5. Calculate</l-en></h2>
+  <p><l-fr>Prends g = 9,8 m/s<sup>2</sup> et néglige l’air. Tous les départs sont horizontaux.</l-fr><l-en>Use g = 9.8 m/s<sup>2</sup> and ignore the air. Every start is horizontal.</l-en></p>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Résoudre dans l’ordre</l-fr><l-en>6. Solve in order</l-en></h2>
+  <p><l-fr>On cherche la vitesse finale d’une balle qui roule hors d’une table. Remets les étapes dans l’ordre.</l-fr><l-en>We want the final velocity of a ball that rolls off a table. Put the steps back in order.</l-en></p>
+  <div class="ordre" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Explique dans tes mots</l-fr><l-en>8. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="7"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#avion"><l-fr>Neuf avions pour l’Ontario</l-fr><l-en>Nine planes for Ontario</l-en></a></li><li><a href="#canon"><l-fr>Le canon de Newton</l-fr><l-en>Newton’s cannon</l-en></a></li><li><a href="#corneilles"><l-fr>Des corneilles et des coquillages</l-fr><l-en>Crows and shells</l-en></a></li><li><a href="#dessins"><l-fr>La physique des dessins animés</l-fr><l-en>Cartoon physics</l-en></a></li></ul>
+
+<section class="notes" id="avion">
+  <h2><l-fr>Neuf avions pour l’Ontario</l-fr><l-en>Nine planes for Ontario</l-en></h2>
+  <div class="fr"><p>L’Ontario possède neuf avions-citernes Canadair CL-415. L’avion frôle un lac et ramasse environ 6 100 litres d’eau en 12 secondes, sans s’arrêter.</p><p>Il largue cette eau à environ 57 m/s, entre 30 et 45 m au-dessus du sol. Toute la charge part en moins d’une seconde.</p><p>Notre calcul néglige l’air. En réalité, l’eau se défait en gouttes, et l’air freine beaucoup des gouttes. Elle tombe donc bien avant les 147 m calculés.</p></div>
+  <div class="en"><p>Ontario has nine Canadair CL-415 water bombers. The plane skims a lake and picks up about 6,100 litres of water in 12 seconds, without stopping.</p><p>It drops this water at about 57 m/s, between 30 and 45 m above the ground. The whole load leaves in less than a second.</p><p>Our calculation ignores the air. In reality, the water breaks up into drops, and the air slows drops down a lot. So it falls well before the 147 m we calculated.</p></div>
+</section>
+<section class="notes" id="canon">
+  <h2><l-fr>Le canon de Newton</l-fr><l-en>Newton’s cannon</l-en></h2>
+  <div class="fr"><p>Isaac Newton a imaginé un canon au sommet d’une très haute montagne. Plus le boulet part vite, plus il tombe loin.</p><p>En une seconde, un projectile tombe de 4,9 m. Or la Terre est ronde : sur 8 km, le sol descend d’environ 5 m. À 7,9 km/s, le boulet tombe donc aussi vite que le sol s’éloigne sous lui.</p><p>Sans air, il ferait le tour de la Terre en 84 minutes. Un satellite est un projectile qui tombe sans jamais toucher le sol.</p></div>
+  <div class="en"><p>Isaac Newton imagined a cannon at the top of a very high mountain. The faster the cannonball leaves, the farther it lands.</p><p>In one second, a projectile falls 4.9 m. But the Earth is round: over 8 km, the ground drops by about 5 m. So at 7.9 km/s, the cannonball falls as fast as the ground moves away below it.</p><p>Without air, it would go around the Earth in 84 minutes. A satellite is a projectile that falls without ever hitting the ground.</p></div>
+</section>
+<section class="notes" id="corneilles">
+  <h2><l-fr>Des corneilles et des coquillages</l-fr><l-en>Crows and shells</l-en></h2>
+  <div class="fr"><p>Sur l’île Mandarte, en Colombie-Britannique, des corneilles laissent tomber des buccins sur les rochers pour casser leur coquille.</p><p>Le zoologiste Reto Zach a mesuré ces chutes : 5,23 m en moyenne, et un peu plus de quatre essais par buccin. Une chute de 5,23 m dure 1,0 s, et la coquille touche la roche à 10 m/s.</p><p>Si la corneille avance à 4 m/s quand elle ouvre le bec, le buccin garde cette vitesse et tombe environ 4 m plus loin. Pour viser un rocher, il faut lâcher avant.</p></div>
+  <div class="en"><p>On Mandarte Island, in British Columbia, crows drop whelks onto the rocks to break their shells.</p><p>The zoologist Reto Zach measured these falls: 5.23 m on average, and a little more than four tries for each whelk. A 5.23 m fall lasts 1.0 s, and the shell hits the rock at 10 m/s.</p><p>If the crow is moving at 4 m/s when it opens its beak, the whelk keeps this velocity and lands about 4 m farther on. To hit a rock, it has to let go early.</p></div>
+</section>
+<section class="notes" id="dessins">
+  <h2><l-fr>La physique des dessins animés</l-fr><l-en>Cartoon physics</l-en></h2>
+  <div class="fr"><p>Dans un dessin animé, un personnage court au-delà du bord de la falaise, continue tout droit, regarde en bas, puis tombe.</p><p>En 1980, l’humoriste Mark O’Donnell a publié les « lois » du mouvement des dessins animés. Selon l’une d’elles, un corps suspendu dans le vide y reste jusqu’à ce qu’il s’en aperçoive.</p><p>Dans la vraie vie, la chute commence dès le bord. En courant à 6 m/s, on est déjà 20 cm plus bas après 0,2 s, à seulement 1,2 m du bord.</p></div>
+  <div class="en"><p>In a cartoon, a character runs past the edge of the cliff, keeps going straight, looks down, then falls.</p><p>In 1980, the humorist Mark O’Donnell published the “laws” of cartoon motion. According to one of them, a body suspended in space stays there until it notices.</p><p>In real life, the fall starts right at the edge. Running at 6 m/s, you are already 20 cm lower after 0.2 s, only 1.2 m from the edge.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.ontario.ca/page/aviation-services"><l-fr>Gouvernement de l’Ontario : les services aériens et les avions-citernes (en anglais)</l-fr><l-en>Government of Ontario: aviation services and water bombers</l-en></a></li><li><a href="https://www.flightglobal.com/systems-interiors/2009/08/flight-test-bombardier-415-the-superscooper/"><l-fr>FlightGlobal : essai en vol du Bombardier 415 (en anglais)</l-fr><l-en>FlightGlobal: flight test of the Bombardier 415</l-en></a></li><li><a href="https://www.esa.int/ESA_Multimedia/Images/2001/08/Newton_s_cannon"><l-fr>Agence spatiale européenne : le canon de Newton (en anglais)</l-fr><l-en>European Space Agency: Newton’s cannon</l-en></a></li><li><a href="https://www.nsta.org/blog/focus-physics-moon-falling"><l-fr>NSTA : pourquoi la Lune ne tombe pas sur la Terre (en anglais)</l-fr><l-en>NSTA: the falling Moon</l-en></a></li><li><a href="https://www.sciencegate.app/document/10.1163/156853978x00297"><l-fr>Zach, 1978 : le choix et la chute des buccins par les corneilles, résumé (en anglais)</l-fr><l-en>Zach, 1978: selection and dropping of whelks by Northwestern crows, abstract</l-en></a></li><li><a href="https://audubon.org/news/gravity-gives-these-birds-drop-tough-crack-foods"><l-fr>Audubon : ces oiseaux cassent leur nourriture en la laissant tomber (en anglais)</l-fr><l-en>Audubon: birds that drop their food to crack it</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Cartoon_physics"><l-fr>Wikipédia : la physique des dessins animés (en anglais)</l-fr><l-en>Wikipedia: cartoon physics</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH3U : B1.4, B2.7</l-fr><l-en>SPH3U curriculum (codes of the French document): B1.4, B2.7</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="riviere.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Traverser une rivière</l-fr><l-en>Crossing a river</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physics, Grade 11</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sph3u/horizontal.html" data-title="Un projectile lancé à l’horizontale | SPH3U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Cinématique</a>
+<a data-to="index.html#C">Forces</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="vitesse, son, friction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sph3u/horizontal.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physique, 11<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
