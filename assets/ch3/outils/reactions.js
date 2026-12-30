@@ -294,6 +294,34 @@ const Re = {
     const S = this.verre('becher', x, y, h, 0, { al, niveau: nv, couleur: melange(c1, c3, v), opaque: o.op ?? .55, t: o.t, precipite: o.cp ? [p, this.coul(o.cp), o.ep || .10] : null, bulles: o.gaz && k > .16 ? o.t : null, nb: 30, mousse: o.gaz ? seg(k, .18, .3) * (1 - .8 * seg(k, .75, 1)) : 0, dans: o.dans }); S.p = p;
     S.deux = this.verre(o.verre2 || 'becher', X, Y, h2, a, { bec: 1, al: a2, niveau: .46 * (1 - v), couleur: c2, opaque: o.op ?? .55, ombre: false }); return S;
   },
+  /* what happens when two dissolved salts, acids or bases are mixed. Re.double(['Ag⁺', 'NO₃⁻'], ['Na⁺', 'Cl⁻']) =
+     { g: 'solide', 'gaz', 'eau', 'peu' (a product at the limit of the table), 'rien', 'meme' (the two solutions share an ion) or 'plus' (Cu²⁺ and I⁻: electrons move as well),
+       P: the two possible products { ion: [c, a], f, n, s: Q3.dissout }, e: the equation with its states ('' when nothing happens), C: its coefficients, solide: formula of the solid, cp: its colour, c3: colour of the liquid at the end } */
+  double([c, a], [d, b]) {
+    const P = [[c, b], [d, a]].map(([x, y]) => { const s = Q3.sel(x, y); return { ion: [x, y], f: s.f, n: s.n, s: Q3.dissout(x, y) }; }), R = { g: 'rien', P, e: '', C: null, solide: '', cp: null, c3: Q3.solution(c, a, d, b) }; if (c === d || a === b) { R.g = 'meme'; return R; }
+    if (P.some(p => p.ion[0] === 'Cu²⁺' && p.ion[1] === 'I⁻')) { const K = c === 'Cu²⁺' ? [d, a] : [c, b], f = Q3.sel(...K).f, l = [Q3.sel(c, a).f, Q3.sel(d, b).f]; Object.assign(R, { g: 'plus', solide: 'CuI', cp: '#e6d3b8', c3: '#b5773a', e: `${l[0]}(aq) + ${l[1]}(aq) → CuI(s) + I₂(aq) + ${f}(aq)` }); R.C = this.resoudre(R.e); return R; }
+    const G = P.map(p => { const [x, y] = p.ion; return x === 'H⁺' && y === 'OH⁻' ? ['eau', 'H₂O(l)'] : x === 'H⁺' && /^H?CO₃/.test(y) ? ['gaz', 'H₂O(l)', 'CO₂(g)'] : x === 'H⁺' && y === 'SO₃²⁻' ? ['gaz', 'H₂O(l)', 'SO₂(g)'] : x === 'H⁺' && y === 'S²⁻' ? ['gaz', 'H₂S(g)'] : x === 'NH₄⁺' && y === 'OH⁻' ? ['gaz', 'H₂O(l)', 'NH₃(g)'] : x === 'Ag⁺' && y === 'OH⁻' ? ['solide', 'Ag₂O(s)', 'H₂O(l)'] : p.s === 0 ? ['solide', p.f + '(s)'] : [p.s === 1 ? 'rien' : 'peu', p.f + '(aq)']; });
+    R.g = ['solide', 'gaz', 'eau', 'peu', 'rien'].find(k => G.some(q => q[0] === k)); R.c3 = Q3.solution(...P.filter((p, i) => G[i][0] !== 'solide').flatMap(p => p.ion)); const S = G.find(q => q[0] === 'solide'); if (S) { R.solide = S[1].replace('(s)', ''); R.cp = Q3.solide(R.solide); }
+    if (R.g !== 'rien' && R.g !== 'peu') { R.e = `${Q3.sel(c, a).f}(aq) + ${Q3.sel(d, b).f}(aq) → ${G.flatMap(q => q.slice(1)).join(' + ')}`; R.C = this.resoudre(R.e); } return R;
+  },
+  /* the parts of a compound as coloured plates: Re.tuile('Ca²⁺', x, y, w, h, 'p1', al, { size }). Colours: p1, p2 = positive parts of the two compounds, n1, n2 = negative parts, h = hydrogen and hydroxide (they become water), or any colour */
+  CT: { p1: '#2458b8', p2: '#9dbdf2', n1: '#b83a45', n2: '#f0adb0', h: '#d9efe6' },
+  tuile(s, x, y, w, h, c, al, o = {}) { if (al < .01) return; const k = this.CT[c] || c; D.plaque(x + .04, y - .05, w, h, 'rgba(27,22,51,.18)', al, .12); D.plaque(x, y, w, h, k, al, .12); D.big(s, x, y, o.size || h * .46, al, { c: lisible(k) === '#fff' ? '#ffffff' : INK, w: 750, note: false }); },
+  /* a dish of solution over a flame: k = 0 full of water to 1 dry with crystals. (x, y) = foot of the burner, h = height of the tripod. o.feu = 0 to 1, o.c = colour of the solution, o.cs = of the crystals. Gives the place above the dish */
+  evapore(x, y, h, k, t, al = 1, o = {}) {
+    if (al < .01) return [x, y + h]; const w = h * 1.15, feu = o.feu ?? 1, cs = o.cs || '#ffffff'; S3.bunsen(x, y, h * .52, t, { al, air: 1, feu, hf: h * .36, tuyau: 0 }); S3.trepied(x, y, w * 1.05, h, al);
+    S3.coupelle(x, y + h, w * 1.25, al, (X, Y, W, H) => { if (k < .97) S3.nappe(X, Y, W, H, .72 * (1 - k) + .02, o.c || '#cfe3f4', al); const c = seg(k, .45, 1); if (c > 0) for (let i = 0; i < 46; i++) { const a = mod(i * .5698, 1) - .5, r = (.028 + .03 * hasard(i)) * W * c, q = [X + a * W * .72, Y + .06 * H + (.16 - .5 * a * a) * H * mod(i * .7549, 1)]; D.tourne(...q, hasard(i + 3) * 3, () => { D.plaque(q[0], q[1], r * 1.5 + .05, r + .05, sombre(cs, .42), al, r * .15); D.plaque(q[0], q[1], r * 1.5, r, i % 3 ? cs : sombre(cs, .10), al, r * .15); }); } });
+    if (feu > .1 && k < .95) S3.fumee(x, y + h * 1.45, h * .62, t, '#ffffff', al * .8, { w: .5 * h, op: .55 }); return [x, y + h * 1.3];
+  },
+  /* the warning signs of SIMDUT: Re.simdut('corrosif' or 'flamme', x, y, r, al): red diamond, black drawing. (x, y) = middle, r = half height */
+  simdut(nom, x, y, r, al = 1) {
+    if (al < .01) return; const N = '#16181f', P = (a, b) => [x + a * r, y + b * r], F = (L_, n = 6) => D.ligne(n ? D.lisse(L_.map(p => P(...p)), n, true) : L_.map(p => P(...p)), N, .015, al, { ferme: 1, plein: N }), T = (L_, w) => D.ligne(L_.map(p => P(...p)), N, w * r, al); D.ligne([P(0, 1), P(1, 0), P(0, -1), P(-1, 0)], '#d3202b', .15 * r, al, { ferme: 1, plein: '#ffffff' });
+    if (nom === 'flamme') { F([[0, .66], [.10, .38], [.29, .16], [.34, -.10], [.19, -.34], [0, -.38], [-.19, -.34], [-.34, -.10], [-.29, .14], [-.17, .06], [-.13, .34]], 8); T([[-.40, -.45], [.40, -.45]], .09); }
+    if (nom === 'corrosif') for (const s of [-1, 1]) {
+      T([[s * .03, .56], [s * .37, .36]], .17); D.ligne([P(s * .075, .533), P(s * .37, .36)], '#ffffff', .09 * r, al); T([[s * .20, .46], [s * .38, .354]], .075); for (let i = 0; i < 3; i++) F([[s * .415, .27 - i * .125], [s * .445, .20 - i * .125], [s * .415, .165 - i * .125], [s * .385, .20 - i * .125]], 6); for (const d of [-.12, .10]) T(D.lisse ? [[s * .41 + d, -.02], [s * .41 + d + .03, .04], [s * .41 + d, .10], [s * .41 + d + .03, .16]] : [], .028);
+      if (s < 0) { F([[-.61, -.12], [-.49, -.12], [-.455, -.18], [-.375, -.18], [-.34, -.12], [-.12, -.12], [-.12, -.25], [-.57, -.25]], 0); } else { F([[.10, -.14], [.28, -.11], [.37, -.18], [.45, -.18], [.51, -.10], [.64, -.11], [.62, -.17], [.52, -.23], [.40, -.31], [.22, -.33], [.10, -.28]], 6); }
+    }
+  },
   /* a spot plate seen from above: const P = Re.puits({ x, y, w, cols: ['Mg', 'Zn'], rows: ['Cu²⁺', 'Ag⁺'], t, f: (r, c) => ({ eau: 'Cu²⁺' or colour, k: how far, eau1: colour after, m: 'Zn' (a piece of metal), depot: 'Cu', p: [k, colour] (a precipitate), bulles: 0 to 1, q: 0 to 1 full }) or null (empty) }). (x, y) = middle, w = whole width.
      o.l = room for the names of the rows, o.h = height of a row, o.size, o.al, o.coin = name of the corner. P(r, c) = place of a well (r = -1: the name of the column, c = -1: of the row), P.r = its radius */
   puits(o) {

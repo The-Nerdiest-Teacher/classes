@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identifier les produits | SCH3U</title>
+<meta name="description" content="Quel gaz sort de ce tube? Quel solide s’est déposé? On conçoit une expérience, de la première question à l’équation équilibrée.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ch3/identifier/lecon.js" defer></script>
+<script src="../assets/chi/outils/molecules.js" defer></script>
+<script src="../assets/chi/outils/chimie.js" defer></script>
+<script src="../assets/ch3/outils/commun.js" defer></script>
+<script src="../assets/ch3/outils/nombres.js" defer></script>
+<script src="../assets/ch3/outils/reactions.js" defer></script>
+<script src="../assets/ch3/outils/decor.js" defer></script>
+<script src="../assets/ch3/identifier/film.js" defer></script>
+<script src="../assets/ch3/identifier/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sch3u" data-lesson="identifier" data-media="../ch3/identifier/" data-world="ch3C">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Matière et liaisons</a>
+<a href="index.html#C">Réactions</a>
+<a href="index.html#D">Quantités</a>
+<a href="index.html#E">Solutions</a>
+<a href="index.html#F">Gaz et atmosphère</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mole, gaz, acide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sch3u/identifier.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Réactions chimiques</l-fr><l-en>Chemical reactions</l-en></a></p>
+<h1><l-fr>Identifier les produits</l-fr><l-en>Identifying the products</l-en></h1>
+<p class="intro"><l-fr>Quel gaz sort de ce tube? Quel solide s’est déposé? On conçoit une expérience, de la première question à l’équation équilibrée.</l-fr><l-en>Which gas comes out of this tube? Which solid has formed? We design an experiment, from the first question to the balanced equation.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Identifier les produits" data-en="Animated lesson: Identifying the products">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Identifier les produits</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Identifier les produits"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#tests"><l-fr>Les tests à connaître</l-fr><l-en>The tests to know</l-en></a></li><li><a href="#recueil"><l-fr>Trois façons de recueillir un gaz</l-fr><l-en>Three ways to collect a gas</l-en></a></li><li><a href="#plan"><l-fr>Le plan de l’expérience</l-fr><l-en>The plan of the experiment</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Prédire les produits d’un déplacement simple avant de les chercher</l-fr><l-en>Predict the products of a single displacement before looking for them</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Expliquer à quoi sert un témoin</l-fr><l-en>Explain what a control is for</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Choisir la bonne façon de recueillir un gaz</l-fr><l-en>Choose the right way to collect a gas</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Reconnaître l’hydrogène, le dioxygène et le dioxyde de carbone par un test</l-fr><l-en>Recognize hydrogen, oxygen and carbon dioxide with a test</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Montrer la présence d’un sel dissous et d’un métal déposé</l-fr><l-en>Show that a dissolved salt and a deposited metal are present</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Distinguer une observation d’une conclusion</l-fr><l-en>Tell an observation from a conclusion</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>Concevoir l’expérience complète et écrire l’équation équilibrée</l-fr><l-en>Design the whole experiment and write the balanced equation</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Partir d’une question</l-fr><l-en>Start with a question</l-en></td><td><l-fr>On prédit les produits, puis on choisit un test pour chacun.</l-fr><l-en>We predict the products, then choose a test for each one.</l-en></td><td><l-fr>Sans témoin, on ne sait pas si le résultat vient de la réaction.</l-fr><l-en>Without a control, we cannot tell whether the result comes from the reaction.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Recueillir le gaz</l-fr><l-en>Collecting the gas</l-en></td><td><l-fr>Le gaz chasse l’eau du tube renversé. L’air des premières bulles est écarté.</l-fr><l-en>The gas pushes the water out of the upside-down tube. The air in the first bubbles is let go.</l-en></td><td><l-fr>La façon de recueillir dépend de deux choses : le gaz se dissout-il, et est-il plus léger que l’air?</l-fr><l-en>How we collect depends on two things: does the gas dissolve, and is it lighter than air?</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffe3a1">3</button></td><td><l-fr>Le test de l’hydrogène</l-fr><l-en>The hydrogen test</l-en></td><td><l-fr>2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O : la petite explosion est le signe de l’hydrogène.</l-fr><l-en>2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O: the small explosion is the sign of hydrogen.</l-en></td><td><l-fr>On teste un petit tube, loin du flacon : un flacon plein du même mélange éclaterait.</l-fr><l-en>We test a small tube, far from the flask: a flask full of the same mixture would burst.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe3a1">4</button></td><td><l-fr>Reconnaître les autres gaz</l-fr><l-en>Recognizing other gases</l-en></td><td><l-fr>Bûchette encore rouge pour le dioxygène, eau de chaux pour le dioxyde de carbone.</l-fr><l-en>Glowing splint for oxygen, limewater for carbon dioxide.</l-en></td><td><l-fr>Un résultat que deux gaz peuvent donner n’identifie ni l’un ni l’autre.</l-fr><l-en>A result that two gases can give identifies neither of them.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe3a1">5</button></td><td><l-fr>Le sel et le solide</l-fr><l-en>The salt and the solid</l-en></td><td><l-fr>Un sel dissous réapparaît quand l’eau s’évapore. Un métal déposé se reconnaît à ses propriétés.</l-fr><l-en>A dissolved salt reappears when the water evaporates. A deposited metal is recognized by its properties.</l-en></td><td><l-fr>Une couleur seule peut tromper : plusieurs indices ensemble convainquent.</l-fr><l-en>A colour alone can mislead: several clues together are convincing.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Du résultat à l’équation</l-fr><l-en>From result to equation</l-en></td><td><l-fr>On relie chaque observation à une conclusion, puis on écrit l’équation.</l-fr><l-en>We link each observation to a conclusion, then write the equation.</l-en></td><td><l-fr>Une autre personne qui refait l’expérience doit pouvoir arriver à la même équation.</l-fr><l-en>Someone else who repeats the experiment should be able to reach the same equation.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Une flamme au fond de la mine</l-fr><l-en>A flame down the mine</l-en></td><td><l-fr>La hauteur de la flamme dépend des gaz autour d’elle : c’est un test permanent.</l-fr><l-en>The height of the flame depends on the gases around it: it is a test that never stops.</l-en></td><td><l-fr>Reconnaître un gaz invisible à temps sauve des vies.</l-fr><l-en>Recognizing an invisible gas in time saves lives.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="tests">
+  <h2><l-fr>Les tests à connaître</l-fr><l-en>The tests to know</l-en></h2>
+  <div class="fr"><table><thead><tr><th>Gaz</th><th>Test</th><th>Résultat</th></tr></thead><tbody><tr><td>H<sub>2</sub></td><td>bûchette allumée</td><td>petit « pop »</td></tr><tr><td>O<sub>2</sub></td><td>bûchette encore rouge</td><td>elle se rallume</td></tr><tr><td>CO<sub>2</sub></td><td>eau de chaux</td><td>elle devient trouble</td></tr><tr><td>Cl<sub>2</sub></td><td>papier de tournesol humide</td><td>il devient blanc</td></tr><tr><td>NH<sub>3</sub></td><td>papier de tournesol rouge humide</td><td>il devient bleu</td></tr></tbody></table><p>Deux de ces tests sont eux-mêmes des réactions que tu sais équilibrer :</p><ul><li>le « pop » : 2 H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 H<sub>2</sub>O(g)</li><li>l’eau de chaux : Ca(OH)<sub>2</sub>(aq) + CO<sub>2</sub>(g) → CaCO<sub>3</sub>(s) + H<sub>2</sub>O(l)</li></ul><p>La bûchette de bois s’appelle aussi une éclisse. « Encore rouge » veut dire qu’on vient de souffler la flamme et que la braise brille encore.</p></div>
+  <div class="en"><table><thead><tr><th>Gas</th><th>Test</th><th>Result</th></tr></thead><tbody><tr><td>H<sub>2</sub></td><td>lit splint</td><td>small “pop”</td></tr><tr><td>O<sub>2</sub></td><td>glowing splint</td><td>it lights up again</td></tr><tr><td>CO<sub>2</sub></td><td>limewater</td><td>it turns cloudy</td></tr><tr><td>Cl<sub>2</sub></td><td>damp litmus paper</td><td>it turns white</td></tr><tr><td>NH<sub>3</sub></td><td>damp red litmus paper</td><td>it turns blue</td></tr></tbody></table><p>Two of these tests are themselves reactions that you can balance:</p><ul><li>the “pop”: 2 H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 H<sub>2</sub>O(g)</li><li>limewater: Ca(OH)<sub>2</sub>(aq) + CO<sub>2</sub>(g) → CaCO<sub>3</sub>(s) + H<sub>2</sub>O(l)</li></ul><p>A “glowing” splint is one whose flame has just been blown out and whose tip is still red.</p></div>
+</section>
+<section class="notes" id="recueil">
+  <h2><l-fr>Trois façons de recueillir un gaz</l-fr><l-en>Three ways to collect a gas</l-en></h2>
+  <div class="fr"><ul><li><b>Sur l’eau</b> : pour un gaz peu soluble, comme H<sub>2</sub> ou O<sub>2</sub>. On voit quand le tube est plein, et l’air ne s’y mêle pas.</li><li><b>Dans l’air, ouverture vers le bas</b> : pour un gaz très soluble et plus léger que l’air, comme NH<sub>3</sub>.</li><li><b>Dans l’air, ouverture vers le haut</b> : pour un gaz soluble et plus lourd que l’air, comme Cl<sub>2</sub> ou HCl.</li></ul><p>Plus léger ou plus lourd? Compare la masse molaire du gaz à celle de l’air, environ 29 g/mol. NH<sub>3</sub> vaut 17 g/mol : il monte. Cl<sub>2</sub> vaut 71 g/mol : il descend.</p></div>
+  <div class="en"><ul><li><b>Over water</b>: for a gas that is not very soluble, such as H<sub>2</sub> or O<sub>2</sub>. We can see when the tube is full, and no air mixes in.</li><li><b>In air, mouth down</b>: for a gas that is very soluble and lighter than air, such as NH<sub>3</sub>.</li><li><b>In air, mouth up</b>: for a gas that is soluble and heavier than air, such as Cl<sub>2</sub> or HCl.</li></ul><p>Lighter or heavier? Compare the molar mass of the gas with that of air, about 29 g/mol. NH<sub>3</sub> is 17 g/mol: it rises. Cl<sub>2</sub> is 71 g/mol: it sinks.</p></div>
+</section>
+<section class="notes" id="plan">
+  <h2><l-fr>Le plan de l’expérience</l-fr><l-en>The plan of the experiment</l-en></h2>
+  <div class="fr"><ol><li><b>Question</b> : quels sont les produits de la réaction du zinc et de l’acide chlorhydrique?</li><li><b>Prédiction</b> : le zinc est au-dessus de l’hydrogène dans la série d’activités, on attend donc H<sub>2</sub> et ZnCl<sub>2</sub>.</li><li><b>Sécurité</b> : lunettes, acide dilué, aucune flamme près du flacon, cheveux attachés.</li><li><b>Étapes</b> : mettre trop de zinc, pour que tout l’acide réagisse ; laisser partir les premières bulles ; remplir un petit tube ; éloigner le flacon ; approcher la bûchette allumée ; filtrer ; faire évaporer.</li><li><b>Témoin</b> : le même acide, sans zinc, soumis aux mêmes tests.</li><li><b>Observations</b>, puis <b>conclusion</b> et <b>équation</b>.</li></ol><p>Le zinc en trop est important : s’il restait de l’acide, on le respirerait en chauffant la solution.</p></div>
+  <div class="en"><ol><li><b>Question</b>: what are the products of the reaction of zinc and hydrochloric acid?</li><li><b>Prediction</b>: zinc is above hydrogen in the activity series, so we expect H<sub>2</sub> and ZnCl<sub>2</sub>.</li><li><b>Safety</b>: glasses, dilute acid, no flame near the flask, hair tied back.</li><li><b>Steps</b>: use too much zinc, so that all the acid reacts; let the first bubbles go; fill a small tube; move the flask away; bring the lit splint near; filter; evaporate.</li><li><b>Control</b>: the same acid, without zinc, put through the same tests.</li><li><b>Observations</b>, then <b>conclusion</b> and <b>equation</b>.</li></ol><p>The extra zinc matters: if any acid were left, we would breathe it in when heating the solution.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>« Il y a des bulles, donc c’est de l’hydrogène. »</b> Des bulles montrent seulement qu’un gaz se forme. L’acide versé sur du calcaire fait des bulles de CO<sub>2</sub>.</li><li><b>« La flamme s’éteint, donc c’est du CO<sub>2</sub>. »</b> N<sub>2</sub> éteint la flamme aussi. Seule l’eau de chaux tranche.</li><li><b>« Le dioxygène brûle. »</b> Non : c’est le bois qui brûle, plus vite, grâce au dioxygène.</li><li><b>« La solution est claire, donc il n’y a rien dedans. »</b> Un sel incolore dissous ne se voit pas.</li><li><b>Mélanger les deux bûchettes.</b> Allumée pour H<sub>2</sub>, encore rouge pour O<sub>2</sub>.</li></ul></div>
+  <div class="en"><ul><li><b>“There are bubbles, so it is hydrogen.”</b> Bubbles only show that a gas is forming. Acid poured on limestone makes bubbles of CO<sub>2</sub>.</li><li><b>“The flame goes out, so it is CO<sub>2</sub>.”</b> N<sub>2</sub> puts out the flame too. Only limewater settles it.</li><li><b>“Oxygen burns.”</b> No: it is the wood that burns, faster, thanks to the oxygen.</li><li><b>“The solution is clear, so there is nothing in it.”</b> A dissolved colourless salt cannot be seen.</li><li><b>Mixing up the two splints.</b> Lit for H<sub>2</sub>, glowing for O<sub>2</sub>.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Trois gaz à nommer</l-fr><l-en>1. Three gases to name</l-en></a></li><li><a href="#ex2"><l-fr>2. Observation ou conclusion?</l-fr><l-en>2. Observation or conclusion?</l-en></a></li><li><a href="#ex3"><l-fr>3. Comment recueillir ce gaz?</l-fr><l-en>3. How should this gas be collected?</l-en></a></li><li><a href="#ex4"><l-fr>4. Le plan en ordre</l-fr><l-en>4. The plan in order</l-en></a></li><li><a href="#ex5"><l-fr>5. Une preuve pour chaque produit</l-fr><l-en>5. Proof for each product</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. À toi de concevoir</l-fr><l-en>7. Your turn to design</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Trois gaz à nommer</l-fr><l-en>1. Three gases to name</l-en></h2>
+  <p><l-fr>Les tubes A, B et C contiennent chacun un gaz différent, choisi parmi H<sub>2</sub>, O<sub>2</sub>, CO<sub>2</sub> et N<sub>2</sub>. Teste-les, puis nomme-les.</l-fr><l-en>Tubes A, B and C each hold a different gas, chosen from H<sub>2</sub>, O<sub>2</sub>, CO<sub>2</sub> and N<sub>2</sub>. Test them, then name them.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Observation ou conclusion?</l-fr><l-en>2. Observation or conclusion?</l-en></h2>
+  <p><l-fr>Une observation se voit, s’entend ou se mesure. Une conclusion demande un raisonnement.</l-fr><l-en>An observation can be seen, heard or measured. A conclusion takes some reasoning.</l-en></p>
+  <div class="trier" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Comment recueillir ce gaz?</l-fr><l-en>3. How should this gas be collected?</l-en></h2>
+  <p><l-fr>Regarde si le gaz se dissout dans l’eau et compare sa masse molaire à celle de l’air, 29 g/mol. Les gaz ne finissent jamais.</l-fr><l-en>Check whether the gas dissolves in water, and compare its molar mass with that of air, 29 g/mol. There is always another gas.</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Le plan en ordre</l-fr><l-en>4. The plan in order</l-en></h2>
+  <p><l-fr>Tu veux identifier les produits du zinc et de l’acide chlorhydrique. Remets les étapes en ordre.</l-fr><l-en>You want to identify the products of zinc and hydrochloric acid. Put the steps back in order.</l-en></p>
+  <div class="ordre" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Une preuve pour chaque produit</l-fr><l-en>5. Proof for each product</l-en></h2>
+  <p><l-fr>Choisis le test qui convient à chaque produit, puis équilibre l’équation. Les réactions ne finissent jamais.</l-fr><l-en>Choose the right test for each product, then balance the equation. There is always another reaction.</l-en></p>
+  <div class="perso" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. À toi de concevoir</l-fr><l-en>7. Your turn to design</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#ethylotest"><l-fr>L’éthylotest</l-fr><l-en>The breathalyzer</l-en></a></li><li><a href="#judiciaire"><l-fr>Le laboratoire judiciaire</l-fr><l-en>The forensic laboratory</l-en></a></li><li><a href="#chaux"><l-fr>L’eau de chaux qui redevient claire</l-fr><l-en>Limewater that turns clear again</l-en></a></li></ul>
+
+<section class="notes" id="ethylotest">
+  <h2><l-fr>L’éthylotest</l-fr><l-en>The breathalyzer</l-en></h2>
+  <div class="fr"><p>Les premiers appareils de contrôle routier étaient de vrais tests de chimie. L’haleine traversait une solution rouge orangé de dichromate de potassium. S’il y avait de l’éthanol, la solution virait au vert : l’éthanol avait réagi, et le chrome avait changé d’ion.</p><p>Les appareils d’aujourd’hui contiennent une petite pile. L’éthanol de l’haleine y réagit sur une électrode, le dioxygène de l’air sur l’autre, et un courant passe. Plus il y a d’éthanol, plus le courant est grand.</p><p>Aucun test n’est parfait. L’acétone, présente dans l’haleine de certaines personnes diabétiques, peut fausser certains appareils : voilà pourquoi on confirme par une prise de sang.</p></div>
+  <div class="en"><p>The first devices for roadside checks were real chemistry tests. The breath went through a red-orange solution of potassium dichromate. If there was ethanol, the solution turned green: the ethanol had reacted, and the chromium had changed into another ion.</p><p>Today’s devices contain a small cell. The ethanol in the breath reacts on one electrode, the oxygen of the air on the other, and a current flows. The more ethanol there is, the larger the current.</p><p>No test is perfect. Acetone, found in the breath of some people with diabetes, can mislead some devices: this is why a blood test is used to confirm the result.</p></div>
+</section>
+<section class="notes" id="judiciaire">
+  <h2><l-fr>Le laboratoire judiciaire</l-fr><l-en>The forensic laboratory</l-en></h2>
+  <div class="fr"><p>À Toronto, le Centre des sciences judiciaires de l’Ontario identifie des substances pour les enquêtes : une poudre inconnue, un éclat de peinture laissé sur un vélo, des débris d’incendie où l’on cherche de l’essence, la teinture qui marque les billets volés.</p><p>Les spécialistes travaillent comme toi : une question, des tests, un témoin, puis une conclusion prudente. Un résultat peut relier un objet à un lieu, ou montrer au contraire qu’il n’y a pas de lien.</p></div>
+  <div class="en"><p>In Toronto, Ontario’s Centre of Forensic Sciences identifies substances for investigations: an unknown powder, a chip of paint left on a bicycle, fire debris searched for gasoline, the dye that marks stolen banknotes.</p><p>The specialists work the way you do: a question, tests, a control, then a careful conclusion. A result can link an object to a place, or show on the contrary that there is no link.</p></div>
+</section>
+<section class="notes" id="chaux">
+  <h2><l-fr>L’eau de chaux qui redevient claire</l-fr><l-en>Limewater that turns clear again</l-en></h2>
+  <div class="fr"><p>Si l’on fait passer du CO<sub>2</sub> très longtemps, l’eau de chaux trouble redevient claire. Le carbonate de calcium réagit à son tour avec l’eau et le CO<sub>2</sub> :</p><p>CaCO<sub>3</sub>(s) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g) → Ca(HCO<sub>3</sub>)<sub>2</sub>(aq)</p><p>L’hydrogénocarbonate de calcium est soluble. La même réaction creuse les grottes dans le calcaire, et la réaction inverse y dépose les stalactites. Au laboratoire, elle rappelle qu’il faut observer pendant le test, et pas seulement à la fin.</p></div>
+  <div class="en"><p>If CO<sub>2</sub> is bubbled for a very long time, cloudy limewater turns clear again. The calcium carbonate reacts in turn with the water and the CO<sub>2</sub>:</p><p>CaCO<sub>3</sub>(s) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g) → Ca(HCO<sub>3</sub>)<sub>2</sub>(aq)</p><p>Calcium hydrogen carbonate is soluble. The same reaction carves caves in limestone, and the reverse reaction leaves stalactites there. In the lab, it reminds us to watch during the test, and not only at the end.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://edu.rsc.org/resources/generating-collecting-and-testing-gases/693.article">Royal Society of Chemistry, Generating, collecting and testing gases</a></li><li><a href="https://edu.rsc.org/experiments/combustion-of-hydrogen-in-air/438.article">Royal Society of Chemistry, Combustion of hydrogen in air</a></li><li><a href="https://edu.rsc.org/experiments/a-controlled-explosion-using-hydrogen-and-air/747.article">Royal Society of Chemistry, A controlled explosion using hydrogen and air</a></li><li><a href="https://edu.rsc.org/resources/metals-and-acids-experiment/446.article">Royal Society of Chemistry, Metals and acids experiment</a></li><li><a href="https://edu.rsc.org/ideas/5-ways-to-teach-gas-tests/4023150.article">Royal Society of Chemistry, 5 ways to teach gas tests</a></li><li><a href="https://www.ase.org.uk/sites/default/files/chemistry%20PDFs/PDFs/Hydrogen.pdf">Association for Science Education, Hydrogen</a></li><li><a href="https://www.alloprof.qc.ca/en/students/vl/sciences/identification-tests-for-certain-gases-s1511">Alloprof, Identification tests for certain gases</a></li><li><a href="https://chemguide.co.uk/14to16/analysis/gases.html">Chemguide, Testing for gases</a></li><li><a href="https://ehstoday.com/industrial-hygiene/article/21913604/gas-detection-through-the-ages">EHS Today, Gas detection through the ages</a></li><li><a href="https://www.envirotech-online.com/article/gas-detection/8/gas-analysis-and-sensing-group-gasg/flammable-gas-detection-in-coal-mines-ndash-a-historical-perspective/2436">Envirotech, Flammable gas detection in coal mines, a historical perspective</a></li><li><a href="https://www.mcgill.ca/oss/node/6960">Université McGill, Organisation pour la science et la société, éthylotests</a></li><li><a href="https://en.wikipedia.org/wiki/Breathalyzer">Wikipedia, Breathalyzer</a></li><li><a href="https://www.ontario.ca/page/chemistry-unit-centre-forensic-sciences">Gouvernement de l’Ontario, Unité de chimie du Centre des sciences judiciaires</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH3U : C2.4, C1.3</l-fr><l-en>SCH3U curriculum (codes of the French document): C2.4, C1.3</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="halogenes.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Le déplacement des halogènes</l-fr><l-en>Halogen displacement</l-en></a>
+<a rel="next" href="deplacementdouble.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Le déplacement double</l-fr><l-en>Double displacement</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chimie, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sch3u/identifier.html" data-title="Identifying the products | SCH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Matter and bonding</a>
+<a data-to="index.html#C">Reactions</a>
+<a data-to="index.html#D">Quantities</a>
+<a data-to="index.html#E">Solutions</a>
+<a data-to="index.html#F">Gases and atmosphere</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mole, gas, acid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sch3u/identifier.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chemistry, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

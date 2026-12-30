@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le déplacement simple | SCH3U</title>
+<meta name="description" content="Comment un métal prend la place d’un autre, et comment savoir d’avance s’il le peut.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ch3/deplacementsimple/lecon.js" defer></script>
+<script src="../assets/chi/outils/molecules.js" defer></script>
+<script src="../assets/chi/outils/chimie.js" defer></script>
+<script src="../assets/ch3/outils/commun.js" defer></script>
+<script src="../assets/ch3/outils/nombres.js" defer></script>
+<script src="../assets/ch3/outils/reactions.js" defer></script>
+<script src="../assets/ch3/outils/decor.js" defer></script>
+<script src="../assets/ch3/deplacementsimple/film.js" defer></script>
+<script src="../assets/ch3/deplacementsimple/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sch3u" data-lesson="deplacementsimple" data-media="../ch3/deplacementsimple/" data-world="ch3C">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Matière et liaisons</a>
+<a href="index.html#C">Réactions</a>
+<a href="index.html#D">Quantités</a>
+<a href="index.html#E">Solutions</a>
+<a href="index.html#F">Gaz et atmosphère</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mole, gaz, acide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sch3u/deplacementsimple.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Réactions chimiques</l-fr><l-en>Chemical reactions</l-en></a></p>
+<h1><l-fr>Le déplacement simple</l-fr><l-en>Single displacement</l-en></h1>
+<p class="intro"><l-fr>Comment un métal prend la place d’un autre, et comment savoir d’avance s’il le peut.</l-fr><l-en>How one metal takes the place of another, and how to know in advance whether it can.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Le déplacement simple" data-en="Animated lesson: Single displacement">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Le déplacement simple</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Le déplacement simple"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#methode"><l-fr>Prévoir les produits, pas à pas</l-fr><l-en>Predicting the products, step by step</l-en></a></li><li><a href="#serie"><l-fr>Ce que la série annonce</l-fr><l-en>What the series tells you</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>reconnaître un déplacement simple et dire quel élément est remplacé</l-fr><l-en>recognize a single displacement and say which element is replaced</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>expliquer la réaction par les électrons cédés et reçus</l-fr><l-en>explain the reaction with the electrons given up and received</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>utiliser la série d’activités pour prévoir s’il y a une réaction</l-fr><l-en>use the activity series to predict whether there is a reaction</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>écrire la formule des produits et équilibrer l’équation</l-fr><l-en>write the formulas of the products and balance the equation</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>prévoir ce que fait un métal dans un acide</l-fr><l-en>predict what a metal does in an acid</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>prévoir ce que fait un métal dans l’eau froide ou la vapeur d’eau</l-fr><l-en>predict what a metal does in cold water or steam</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>expliquer comment on soude des rails avec de l’aluminium</l-fr><l-en>explain how rails are welded with aluminum</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Un arbre d’argent</l-fr><l-en>A silver tree</l-en></td><td>Cu + 2 AgNO<sub>3</sub> → Cu(NO<sub>3</sub>)<sub>2</sub> + 2 Ag</td><td><l-fr>Au départ, un élément et un composé. À la fin, un autre élément et un autre composé.</l-fr><l-en>At the start, an element and a compound. At the end, another element and another compound.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Des électrons changent de place</l-fr><l-en>Electrons change places</l-en></td><td><l-fr>Cu cède 2 électrons. Deux ions Ag<sup>+</sup> en prennent chacun un.</l-fr><l-en>Cu gives up 2 electrons. Two Ag<sup>+</sup> ions take one each.</l-en></td><td><l-fr>Le nombre d’électrons cédés est toujours égal au nombre d’électrons reçus.</l-fr><l-en>The number of electrons given up is always equal to the number received.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffe3a1">3</button></td><td><l-fr>La série d’activités décide</l-fr><l-en>The activity series decides</l-en></td><td><l-fr>Fe + CuSO<sub>4</sub> → FeSO<sub>4</sub> + Cu ; Ag + CuSO<sub>4</sub> → aucune réaction</l-fr><l-en>Fe + CuSO<sub>4</sub> → FeSO<sub>4</sub> + Cu ; Ag + CuSO<sub>4</sub> → no reaction</l-en></td><td><l-fr>Le métal seul doit être plus haut dans la série que le métal du composé.</l-fr><l-en>The single metal must be higher in the series than the metal in the compound.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe3a1">4</button></td><td><l-fr>Écrire les produits</l-fr><l-en>Writing the products</l-en></td><td>2 Al + 3 CuCl<sub>2</sub> → 2 AlCl<sub>3</sub> + 3 Cu</td><td><l-fr>Les indices viennent des charges. Les coefficients viennent ensuite.</l-fr><l-en>The subscripts come from the charges. The coefficients come after.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#c9efd9">5</button></td><td><l-fr>Un métal et un acide</l-fr><l-en>A metal and an acid</l-en></td><td>Zn + 2 HCl → ZnCl<sub>2</sub> + H<sub>2</sub></td><td><l-fr>Un métal placé au-dessus de H dans la série libère du dihydrogène dans un acide.</l-fr><l-en>A metal placed above H in the series releases hydrogen in an acid.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Un métal et l’eau</l-fr><l-en>A metal and water</l-en></td><td>Ca + 2 H<sub>2</sub>O → Ca(OH)<sub>2</sub> + H<sub>2</sub></td><td><l-fr>Plus un métal est haut dans la série, moins il est difficile de le faire réagir.</l-fr><l-en>The higher a metal is in the series, the easier it is to make it react.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Souder des rails</l-fr><l-en>Welding rails</l-en></td><td>2 Al + Fe<sub>2</sub>O<sub>3</sub> → Al<sub>2</sub>O<sub>3</sub> + 2 Fe</td><td><l-fr>La série d’activités sert aussi quand il n’y a pas d’eau.</l-fr><l-en>The activity series also works when there is no water.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Prévoir les produits, pas à pas</l-fr><l-en>Predicting the products, step by step</l-en></h2>
+  <div class="fr"><ol><li><b>Trouve l’élément seul et le composé.</b></li><li><b>Compare dans la série.</b> Si l’élément seul est au-dessous de l’élément à remplacer, écris « aucune réaction ». C’est fini.</li><li><b>Écris l’élément remplacé.</b> Un métal s’écrit sans indice. L’hydrogène s’écrit H<sub>2</sub>.</li><li><b>Écris le nouveau composé avec les charges.</b> Ne garde pas les anciens indices.</li><li><b>Équilibre.</b></li></ol><p>Exemple : Al + Pb(NO<sub>3</sub>)<sub>2</sub>. L’aluminium est au-dessus du plomb, donc le plomb sort. Al<sup>3+</sup> et NO<sub>3</sub><sup>−</sup> donnent Al(NO<sub>3</sub>)<sub>3</sub>. On équilibre : 2 Al + 3 Pb(NO<sub>3</sub>)<sub>2</sub> → 2 Al(NO<sub>3</sub>)<sub>3</sub> + 3 Pb.</p></div>
+  <div class="en"><ol><li><b>Find the single element and the compound.</b></li><li><b>Compare them in the series.</b> If the single element is below the element to be replaced, write “no reaction”. You are done.</li><li><b>Write the element that is replaced.</b> A metal is written with no subscript. Hydrogen is written H<sub>2</sub>.</li><li><b>Write the new compound from the charges.</b> Do not keep the old subscripts.</li><li><b>Balance.</b></li></ol><p>Example: Al + Pb(NO<sub>3</sub>)<sub>2</sub>. Aluminum is above lead, so lead comes out. Al<sup>3+</sup> and NO<sub>3</sub><sup>−</sup> give Al(NO<sub>3</sub>)<sub>3</sub>. We balance: 2 Al + 3 Pb(NO<sub>3</sub>)<sub>2</sub> → 2 Al(NO<sub>3</sub>)<sub>3</sub> + 3 Pb.</p></div>
+</section>
+<section class="notes" id="serie">
+  <h2><l-fr>Ce que la série annonce</l-fr><l-en>What the series tells you</l-en></h2>
+  <div class="fr"><table><thead><tr><th>Métaux</th><th>Libèrent H<sub>2</sub> dans</th></tr></thead><tbody><tr><td>Li, K, Ba, Ca, Na</td><td>l’eau froide, la vapeur d’eau et les acides</td></tr><tr><td>Mg, Al, Zn, Cr, Fe</td><td>la vapeur d’eau et les acides</td></tr><tr><td>Cd, Co, Ni, Sn, Pb</td><td>les acides, souvent très lentement</td></tr><tr><td>Cu, Hg, Ag, Pt, Au</td><td>rien de tout cela</td></tr></tbody></table><p>La série dit si une réaction est possible. Elle ne dit pas si elle est rapide : dans l’acide dilué et froid, l’étain et le plomb semblent inactifs.</p><p>Avec la vapeur d’eau, il se forme un oxyde au lieu d’un hydroxyde : Mg + H<sub>2</sub>O → MgO + H<sub>2</sub>.</p></div>
+  <div class="en"><table><thead><tr><th>Metals</th><th>Release H<sub>2</sub> in</th></tr></thead><tbody><tr><td>Li, K, Ba, Ca, Na</td><td>cold water, steam and acids</td></tr><tr><td>Mg, Al, Zn, Cr, Fe</td><td>steam and acids</td></tr><tr><td>Cd, Co, Ni, Sn, Pb</td><td>acids, often very slowly</td></tr><tr><td>Cu, Hg, Ag, Pt, Au</td><td>none of these</td></tr></tbody></table><p>The series tells whether a reaction is possible. It does not tell whether it is fast: in cold, dilute acid, tin and lead seem inactive.</p><p>With steam, an oxide forms instead of a hydroxide: Mg + H<sub>2</sub>O → MgO + H<sub>2</sub>.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Garder les anciens indices.</b> CuCl<sub>2</sub> devient AlCl<sub>3</sub>, parce que l’ion aluminium porte trois charges.</li><li><b>Laisser l’hydrogène seul.</b> Le gaz est H<sub>2</sub>, jamais H.</li><li><b>Écrire un ion comme produit.</b> Le métal qui se dépose est neutre : Cu, et non Cu<sup>2+</sup>.</li><li><b>Croire que l’aluminium est peu actif.</b> Une mince couche d’oxyde le protège. Dans le sulfate de cuivre(II), rien ne semble se passer. Si on y ajoute du sel, la réaction devient vive.</li><li><b>Hésiter pour le fer.</b> Dans ces réactions, il forme l’ion Fe<sup>2+</sup>. Les produits sont donc des composés de fer(II).</li><li><b>Appliquer la règle à l’acide nitrique.</b> Cet acide attaque même le cuivre, mais d’une autre façon et sans libérer de H<sub>2</sub>.</li></ul></div>
+  <div class="en"><ul><li><b>Keeping the old subscripts.</b> CuCl<sub>2</sub> becomes AlCl<sub>3</sub>, because the aluminum ion has three charges.</li><li><b>Leaving hydrogen alone.</b> The gas is H<sub>2</sub>, never H.</li><li><b>Writing an ion as a product.</b> The metal that is deposited is neutral: Cu, not Cu<sup>2+</sup>.</li><li><b>Thinking that aluminum is not very active.</b> A thin oxide layer protects it. In copper(II) sulfate, nothing seems to happen. If salt is added, the reaction becomes vigorous.</li><li><b>Hesitating about iron.</b> In these reactions, it forms the Fe<sup>2+</sup> ion. So the products are iron(II) compounds.</li><li><b>Applying the rule to nitric acid.</b> This acid attacks even copper, but in another way and without releasing H<sub>2</sub>.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Choisis le métal et la solution</l-fr><l-en>1. Choose the metal and the solution</l-en></a></li><li><a href="#ex2"><l-fr>2. Réaction ou non?</l-fr><l-en>2. Reaction or not?</l-en></a></li><li><a href="#ex3"><l-fr>3. Autant cédés que reçus</l-fr><l-en>3. As many given as received</l-en></a></li><li><a href="#ex4"><l-fr>4. Prévois toute la réaction</l-fr><l-en>4. Predict the whole reaction</l-en></a></li><li><a href="#ex5"><l-fr>5. Cinq déplacements</l-fr><l-en>5. Five displacements</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux</l-fr><l-en>6. True or false</l-en></a></li><li><a href="#ex7"><l-fr>7. Avec tes mots</l-fr><l-en>7. In your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Choisis le métal et la solution</l-fr><l-en>1. Choose the metal and the solution</l-en></h2>
+  <p><l-fr>Cinq métaux, six solutions. Trouve le bon mélange pour chaque demande.</l-fr><l-en>Five metals, six solutions. Find the right mixture for each request.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Réaction ou non?</l-fr><l-en>2. Reaction or not?</l-en></h2>
+  <p><l-fr>Sers-toi de la série d’activités de l’étape 3.</l-fr><l-en>Use the activity series from step 3.</l-en></p>
+  <div class="trier" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Autant cédés que reçus</l-fr><l-en>3. As many given as received</l-en></h2>
+  <p><l-fr>Ajoute des atomes et des ions jusqu’à ce que chaque électron trouve sa place.</l-fr><l-en>Add atoms and ions until each electron finds its place.</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Prévois toute la réaction</l-fr><l-en>4. Predict the whole reaction</l-en></h2>
+  <p><l-fr>D’abord oui ou non, ensuite la formule, enfin les coefficients. Les questions changent chaque fois.</l-fr><l-en>First yes or no, then the formula, then the coefficients. The questions change every time.</l-en></p>
+  <div class="perso" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Cinq déplacements</l-fr><l-en>5. Five displacements</l-en></h2>
+  <p><l-fr>Équilibre chaque équation avec les plus petits nombres entiers.</l-fr><l-en>Balance each equation with the smallest whole numbers.</l-en></p>
+  <div class="equation" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux</l-fr><l-en>6. True or false</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Avec tes mots</l-fr><l-en>7. In your own words</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#telephones"><l-fr>L’or et le cuivre des vieux appareils</l-fr><l-en>Gold and copper from old devices</l-en></a></li><li><a href="#rails"><l-fr>Vingt secondes pour faire du fer</l-fr><l-en>Twenty seconds to make iron</l-en></a></li><li><a href="#mines"><l-fr>Du cuivre avec de la ferraille</l-fr><l-en>Copper from scrap iron</l-en></a></li></ul>
+
+<section class="notes" id="telephones">
+  <h2><l-fr>L’or et le cuivre des vieux appareils</l-fr><l-en>Gold and copper from old devices</l-en></h2>
+  <div class="fr"><p>Un vieux téléphone contient du cuivre et un peu d’or. À Rouyn-Noranda, au Québec, la fonderie Horne traite des cartes électroniques avec d’autres matières recyclées. Elle en tire en moyenne 33 600 tonnes de cuivre par année, et environ 1,5 million d’onces de métaux précieux.</p><p>Au pays de Galles, une usine peut traiter 4 000 tonnes de cartes électroniques par an. Un procédé mis au point au Canada, par Excir, en retire l’or en quelques minutes, à la température de la pièce.</p><p>Une fois l’or dissous sous forme d’ions, la série d’activités redevient utile. L’or est tout en bas : presque n’importe quel métal peut le faire sortir de la solution. Beaucoup de mines d’or se servent ainsi de poudre de zinc.</p></div>
+  <div class="en"><p>An old phone contains copper and a little gold. In Rouyn-Noranda, Quebec, the Horne smelter processes circuit boards along with other recycled materials. On average, it recovers 33,600 tonnes of copper a year from them, and about 1.5 million ounces of precious metals.</p><p>In Wales, a plant can process 4,000 tonnes of circuit boards a year. A process developed in Canada, by Excir, removes the gold in minutes, at room temperature.</p><p>Once gold is dissolved as ions, the activity series becomes useful again. Gold is at the very bottom: almost any metal can make it leave the solution. Many gold mines use zinc powder in this way.</p></div>
+</section>
+<section class="notes" id="rails">
+  <h2><l-fr>Vingt secondes pour faire du fer</l-fr><l-en>Twenty seconds to make iron</l-en></h2>
+  <div class="fr"><p>Le chimiste allemand Hans Goldschmidt a mis ce procédé au point dans les années 1890. Une première voie a été soudée ainsi à Essen en 1899. On s’en sert encore, car il ne demande ni four ni courant électrique.</p><p>On laisse environ 25 mm entre les deux rails et on entoure cet espace d’un moule de sable. On chauffe d’abord les rails jusqu’à l’orange. Pour un gros rail, 10,8 kg de poudre suffisent, et la réaction dure une vingtaine de secondes. Le fer coule ensuite dans le moule et fait fondre le bout des rails.</p><p>Les trains peuvent repasser environ trente minutes après la coulée.</p></div>
+  <div class="en"><p>The German chemist Hans Goldschmidt developed this process in the 1890s. A first track was welded this way in Essen in 1899. It is still used, because it needs no furnace and no electric current.</p><p>About 25 mm is left between the two rails, and a sand mould is placed around the gap. The rails are first heated until they glow orange. For a large rail, 10.8 kg of powder is enough, and the reaction lasts about twenty seconds. The iron then flows into the mould and melts the ends of the rails.</p><p>Trains can go by again about thirty minutes after the pour.</p></div>
+</section>
+<section class="notes" id="mines">
+  <h2><l-fr>Du cuivre avec de la ferraille</l-fr><l-en>Copper from scrap iron</l-en></h2>
+  <div class="fr"><p>L’eau qui traverse une mine de cuivre peut se charger d’ions cuivre(II). Il suffit d’y mettre du fer pour que le cuivre se dépose : Fe + CuSO<sub>4</sub> → FeSO<sub>4</sub> + Cu.</p><p>En Chine, sous la dynastie Song, on en a fait une industrie. À partir de la fin du 11<sup>e</sup> siècle, de grands ateliers du sud-est du pays employaient des dizaines de milliers de personnes. Ils pouvaient produire plus de 1 000 tonnes de cuivre par année, surtout pour les pièces de monnaie.</p><p>Les chimistes de l’époque ne connaissaient pas les électrons, mais ils savaient déjà quel métal prenait la place de l’autre.</p></div>
+  <div class="en"><p>Water that runs through a copper mine can become loaded with copper(II) ions. Put some iron in it, and the copper is deposited: Fe + CuSO<sub>4</sub> → FeSO<sub>4</sub> + Cu.</p><p>In China, under the Song dynasty, this became an industry. From the end of the 11th century, large workshops in the southeast of the country employed tens of thousands of people. They could produce more than 1,000 tonnes of copper a year, mostly for coins.</p><p>The chemists of the time knew nothing about electrons, but they already knew which metal took the place of the other.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://edu.rsc.org/resources/displacement-reactions-between-metals-and-their-salts/720.article">Royal Society of Chemistry, Displacement reactions between metals and their salts</a></li><li><a href="https://edu.rsc.org/experiments/microscale-reactions-of-metals-with-acids/509.article">Royal Society of Chemistry, Microscale reactions of metals with acids</a></li><li><a href="https://edu.rsc.org/experiments/exothermic-metal-acid-reactions/1731.article">Royal Society of Chemistry, Exothermic metal–acid reactions</a></li><li><a href="https://edu.rsc.org/experiments/the-reaction-of-aluminium-and-copperii-sulfate/439.article">Royal Society of Chemistry, The reaction of aluminium and copper(II) sulfate</a></li><li><a href="https://chem.washington.edu/lecture-demos/replacement-reaction-silver-copper">University of Washington, Replacement reaction: silver onto copper</a></li><li><a href="https://melscience.com/en/articles/silver-tree-experiment">MEL Science, “Silver tree” experiment</a></li><li><a href="https://www-chem.ucsd.edu/undergraduate/teaching-labs/demos/demo36.html">UC San Diego, Aluminum and copper chloride (demonstration 36)</a></li><li><a href="https://chem.libretexts.org/Ancillary_Materials/Reference/Reference_Tables/Electrochemistry_Tables/P3:_Activity_Series_of_Metals">Chemistry LibreTexts, Activity series of metals</a></li><li><a href="https://chemguide.uk/14to16/rs/mandwater.html">Chemguide, Reactions of metals with water and steam</a></li><li><a href="https://irfca.org/docs/thermit-welding.html">IRFCA, Thermit welding of rail joints</a></li><li><a href="https://en.wikipedia.org/wiki/Exothermic_welding">Wikipedia, Exothermic welding</a></li><li><a href="https://en.wikipedia.org/wiki/Cementation_(metallurgy)">Wikipedia, Cementation (metallurgy)</a></li><li><a href="https://glencore.ca/en/horne/ce-que-nous-faisons/Materiaux-recycles-a-la-Fonderie-Horne">Glencore, Matériaux recyclés à la Fonderie Horne</a></li><li><a href="https://royalmint.com/aboutus/press-centre/new-factory-extracting-gold-from-e-waste-unveiled-by-the-royal-mint">The Royal Mint, New factory extracting gold from e-waste</a></li><li><a href="https://bibliographie.uni-tuebingen.de/xmlui/handle/10900/54143">Universität Tübingen, A. Jost, The wet copper industry of Song China</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH3U : C1.3, C2.2</l-fr><l-en>SCH3U curriculum (codes of the French document): C1.3, C2.2</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="combustion.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La combustion, complète ou incomplète</l-fr><l-en>Combustion, complete or incomplete</l-en></a>
+<a rel="next" href="halogenes.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Le déplacement des halogènes</l-fr><l-en>Halogen displacement</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chimie, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sch3u/deplacementsimple.html" data-title="Single displacement | SCH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Matter and bonding</a>
+<a data-to="index.html#C">Reactions</a>
+<a data-to="index.html#D">Quantities</a>
+<a data-to="index.html#E">Solutions</a>
+<a data-to="index.html#F">Gases and atmosphere</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mole, gas, acid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sch3u/deplacementsimple.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chemistry, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

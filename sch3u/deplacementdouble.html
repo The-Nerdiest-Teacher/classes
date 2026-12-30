@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le déplacement double | SCH3U</title>
+<meta name="description" content="On mélange deux liquides clairs, et un solide de couleur apparaît. Les ions ont changé de partenaire : on apprend à prévoir ce qui se forme.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ch3/deplacementdouble/lecon.js" defer></script>
+<script src="../assets/chi/outils/molecules.js" defer></script>
+<script src="../assets/chi/outils/chimie.js" defer></script>
+<script src="../assets/ch3/outils/commun.js" defer></script>
+<script src="../assets/ch3/outils/nombres.js" defer></script>
+<script src="../assets/ch3/outils/reactions.js" defer></script>
+<script src="../assets/ch3/outils/decor.js" defer></script>
+<script src="../assets/ch3/deplacementdouble/film.js" defer></script>
+<script src="../assets/ch3/deplacementdouble/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sch3u" data-lesson="deplacementdouble" data-media="../ch3/deplacementdouble/" data-world="ch3C">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Matière et liaisons</a>
+<a href="index.html#C">Réactions</a>
+<a href="index.html#D">Quantités</a>
+<a href="index.html#E">Solutions</a>
+<a href="index.html#F">Gaz et atmosphère</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mole, gaz, acide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sch3u/deplacementdouble.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Réactions chimiques</l-fr><l-en>Chemical reactions</l-en></a></p>
+<h1><l-fr>Le déplacement double</l-fr><l-en>Double displacement</l-en></h1>
+<p class="intro"><l-fr>On mélange deux liquides clairs, et un solide de couleur apparaît. Les ions ont changé de partenaire : on apprend à prévoir ce qui se forme.</l-fr><l-en>We mix two clear liquids, and a coloured solid appears. The ions have changed partners: we learn to predict what forms.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Le déplacement double" data-en="Animated lesson: Double displacement">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Le déplacement double</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Le déplacement double"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#methode"><l-fr>La méthode en quatre temps</l-fr><l-en>The method in four steps</l-en></a></li><li><a href="#solubilite"><l-fr>Le tableau de solubilité</l-fr><l-en>The solubility table</l-en></a></li><li><a href="#simpledouble"><l-fr>Simple ou double?</l-fr><l-en>Single or double?</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Reconnaître un déplacement double</l-fr><l-en>Recognize a double displacement</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Écrire les formules des deux produits à partir des charges</l-fr><l-en>Write the formulas of the two products from the charges</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Expliquer pourquoi un précipité se forme</l-fr><l-en>Explain why a precipitate forms</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Prévoir le précipité avec un tableau de solubilité</l-fr><l-en>Predict the precipitate with a solubility table</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Reconnaître les cas où il n’y a pas de réaction</l-fr><l-en>Recognize the cases where there is no reaction</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Nommer deux autres issues : un gaz, de l’eau</l-fr><l-en>Name two other outcomes: a gas, water</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>Écrire l’équation équilibrée avec les états</l-fr><l-en>Write the balanced equation with the states</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Quatre ions, un échange</l-fr><l-en>Four ions, one exchange</l-en></td><td><l-fr>AB + CD → AD + CB : chaque partie positive change de partie négative.</l-fr><l-en>AB + CD → AD + CB: each positive part changes its negative part.</l-en></td><td><l-fr>Dans l’eau, les ions sont libres : l’échange se fait en un instant.</l-fr><l-en>In water, the ions are free: the exchange takes only an instant.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Écrire les deux produits</l-fr><l-en>Writing the two products</l-en></td><td>CaCl<sub>2</sub> + Na<sub>2</sub>CO<sub>3</sub> → CaCO<sub>3</sub> + 2 NaCl.</td><td><l-fr>Une formule dépend des charges de ses deux ions, pas de l’endroit d’où ils viennent.</l-fr><l-en>A formula depends on the charges of its two ions, not on where they came from.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffe3a1">3</button></td><td><l-fr>Le précipité</l-fr><l-en>The precipitate</l-en></td><td>Pb(NO<sub>3</sub>)<sub>2</sub>(aq) + 2 KI(aq) → PbI<sub>2</sub>(s) + 2 KNO<sub>3</sub>(aq).</td><td><l-fr>Des ions quittent la solution pour former un solide : voilà pourquoi il y a réaction.</l-fr><l-en>Ions leave the solution to form a solid: that is why there is a reaction.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe3a1">4</button></td><td><l-fr>Soluble ou insoluble?</l-fr><l-en>Soluble or insoluble?</l-en></td><td><l-fr>On cherche chacun des deux produits dans le tableau. L’insoluble est le précipité.</l-fr><l-en>We look up each of the two products in the table. The insoluble one is the precipitate.</l-en></td><td><l-fr>Le tableau résume des milliers d’essais : il permet de prévoir sans mélanger.</l-fr><l-en>The table sums up thousands of tests: it lets us predict without mixing.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe3a1">5</button></td><td><l-fr>Quand rien ne se forme</l-fr><l-en>When nothing forms</l-en></td><td><l-fr>Si tous les produits possibles restent dissous, on écrit « aucune réaction ».</l-fr><l-en>If all the possible products stay dissolved, we write “no reaction”.</l-en></td><td><l-fr>Échanger des noms sur le papier ne suffit pas : il faut que des ions quittent la solution.</l-fr><l-en>Swapping names on paper is not enough: ions must leave the solution.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Un gaz ou de l’eau</l-fr><l-en>A gas or water</l-en></td><td>2 HCl + Na<sub>2</sub>CO<sub>3</sub> → 2 NaCl + H<sub>2</sub>O + CO<sub>2</sub>.</td><td><l-fr>Un solide, un gaz ou de l’eau : trois signes qu’un déplacement double a lieu.</l-fr><l-en>A solid, a gas or water: three signs that a double displacement takes place.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd9">7</button></td><td><l-fr>Un précipité à l’hôpital</l-fr><l-en>A precipitate at the hospital</l-en></td><td><l-fr>BaCl<sub>2</sub> + Na<sub>2</sub>SO<sub>4</sub> → BaSO<sub>4</sub> + 2 NaCl : le baryum se retrouve enfermé dans un solide.</l-fr><l-en>BaCl<sub>2</sub> + Na<sub>2</sub>SO<sub>4</sub> → BaSO<sub>4</sub> + 2 NaCl: the barium ends up locked in a solid.</l-en></td><td><l-fr>La solubilité décide ici entre un poison et un examen sans danger.</l-fr><l-en>Here, solubility makes the difference between a poison and a safe exam.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>La méthode en quatre temps</l-fr><l-en>The method in four steps</l-en></h2>
+  <div class="fr"><ol><li><b>Sépare les ions.</b> CuSO<sub>4</sub> donne Cu<sup>2+</sup> et SO<sub>4</sub><sup>2−</sup>. NaOH donne Na<sup>+</sup> et OH<sup>−</sup>.</li><li><b>Échange.</b> Cu<sup>2+</sup> va avec OH<sup>−</sup>, Na<sup>+</sup> va avec SO<sub>4</sub><sup>2−</sup>.</li><li><b>Écris les formules avec les charges.</b> Cu(OH)<sub>2</sub> et Na<sub>2</sub>SO<sub>4</sub>.</li><li><b>Consulte le tableau de solubilité, puis équilibre.</b> Cu(OH)<sub>2</sub> est insoluble, Na<sub>2</sub>SO<sub>4</sub> est soluble :<br>CuSO<sub>4</sub>(aq) + 2 NaOH(aq) → Cu(OH)<sub>2</sub>(s) + Na<sub>2</sub>SO<sub>4</sub>(aq)</li></ol><p>Pour équilibrer, compte les ions polyatomiques en bloc : un SO<sub>4</sub> de chaque côté, deux OH de chaque côté.</p></div>
+  <div class="en"><ol><li><b>Separate the ions.</b> CuSO<sub>4</sub> gives Cu<sup>2+</sup> and SO<sub>4</sub><sup>2−</sup>. NaOH gives Na<sup>+</sup> and OH<sup>−</sup>.</li><li><b>Swap.</b> Cu<sup>2+</sup> goes with OH<sup>−</sup>, Na<sup>+</sup> goes with SO<sub>4</sub><sup>2−</sup>.</li><li><b>Write the formulas from the charges.</b> Cu(OH)<sub>2</sub> and Na<sub>2</sub>SO<sub>4</sub>.</li><li><b>Look at the solubility table, then balance.</b> Cu(OH)<sub>2</sub> is insoluble, Na<sub>2</sub>SO<sub>4</sub> is soluble:<br>CuSO<sub>4</sub>(aq) + 2 NaOH(aq) → Cu(OH)<sub>2</sub>(s) + Na<sub>2</sub>SO<sub>4</sub>(aq)</li></ol><p>To balance, count the polyatomic ions as blocks: one SO<sub>4</sub> on each side, two OH on each side.</p></div>
+</section>
+<section class="notes" id="solubilite">
+  <h2><l-fr>Le tableau de solubilité</l-fr><l-en>The solubility table</l-en></h2>
+  <div class="fr"><table><thead><tr><th>Ion</th><th>Soluble?</th><th>Sauf avec</th></tr></thead><tbody><tr><td>Na<sup>+</sup>, K<sup>+</sup>, NH<sub>4</sub><sup>+</sup></td><td>oui</td><td></td></tr><tr><td>NO<sub>3</sub><sup>−</sup></td><td>oui</td><td></td></tr><tr><td>Cl<sup>−</sup>, Br<sup>−</sup>, I<sup>−</sup></td><td>oui</td><td>Ag<sup>+</sup>, Pb<sup>2+</sup></td></tr><tr><td>SO<sub>4</sub><sup>2−</sup></td><td>oui</td><td>Ba<sup>2+</sup>, Pb<sup>2+</sup>, Sr<sup>2+</sup></td></tr><tr><td>OH<sup>−</sup></td><td>non</td><td>Na<sup>+</sup>, K<sup>+</sup>, Ba<sup>2+</sup></td></tr><tr><td>CO<sub>3</sub><sup>2−</sup>, PO<sub>4</sub><sup>3−</sup></td><td>non</td><td>Na<sup>+</sup>, K<sup>+</sup>, NH<sub>4</sub><sup>+</sup></td></tr></tbody></table><p>« Insoluble » veut dire « très peu soluble » : quelques ions passent toujours dans l’eau. Le sulfate et l’hydroxyde de calcium sont entre les deux : ils se dissolvent un peu.</p></div>
+  <div class="en"><table><thead><tr><th>Ion</th><th>Soluble?</th><th>Except with</th></tr></thead><tbody><tr><td>Na<sup>+</sup>, K<sup>+</sup>, NH<sub>4</sub><sup>+</sup></td><td>yes</td><td></td></tr><tr><td>NO<sub>3</sub><sup>−</sup></td><td>yes</td><td></td></tr><tr><td>Cl<sup>−</sup>, Br<sup>−</sup>, I<sup>−</sup></td><td>yes</td><td>Ag<sup>+</sup>, Pb<sup>2+</sup></td></tr><tr><td>SO<sub>4</sub><sup>2−</sup></td><td>yes</td><td>Ba<sup>2+</sup>, Pb<sup>2+</sup>, Sr<sup>2+</sup></td></tr><tr><td>OH<sup>−</sup></td><td>no</td><td>Na<sup>+</sup>, K<sup>+</sup>, Ba<sup>2+</sup></td></tr><tr><td>CO<sub>3</sub><sup>2−</sup>, PO<sub>4</sub><sup>3−</sup></td><td>no</td><td>Na<sup>+</sup>, K<sup>+</sup>, NH<sub>4</sub><sup>+</sup></td></tr></tbody></table><p>“Insoluble” means “only very slightly soluble”: a few ions always go into the water. Calcium sulfate and calcium hydroxide are in between: they dissolve a little.</p></div>
+</section>
+<section class="notes" id="simpledouble">
+  <h2><l-fr>Simple ou double?</l-fr><l-en>Single or double?</l-en></h2>
+  <div class="fr"><p>Regarde les réactifs.</p><ul><li><b>Un élément et un composé</b> : déplacement simple.<br>Zn + CuSO<sub>4</sub> → ZnSO<sub>4</sub> + Cu</li><li><b>Deux composés</b> : déplacement double.<br>CuSO<sub>4</sub> + 2 NaOH → Cu(OH)<sub>2</sub> + Na<sub>2</sub>SO<sub>4</sub></li></ul><p>Dans un déplacement simple, des électrons passent d’un métal à un ion : les charges changent. Dans un déplacement double, chaque ion garde sa charge du début à la fin.</p></div>
+  <div class="en"><p>Look at the reactants.</p><ul><li><b>One element and one compound</b>: single displacement.<br>Zn + CuSO<sub>4</sub> → ZnSO<sub>4</sub> + Cu</li><li><b>Two compounds</b>: double displacement.<br>CuSO<sub>4</sub> + 2 NaOH → Cu(OH)<sub>2</sub> + Na<sub>2</sub>SO<sub>4</sub></li></ul><p>In a single displacement, electrons go from a metal to an ion: the charges change. In a double displacement, each ion keeps its charge from start to finish.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Garder les anciens indices.</b> CaCl<sub>2</sub> et Na<sub>2</sub>CO<sub>3</sub> ne donnent pas Ca(CO<sub>3</sub>)<sub>2</sub>. Le 2 de CaCl<sub>2</sub> servait à équilibrer les charges de Ca<sup>2+</sup> et de Cl<sup>−</sup>.</li><li><b>Réunir deux ions positifs.</b> CaNa n’existe pas.</li><li><b>Couper un ion polyatomique.</b> NO<sub>3</sub><sup>−</sup>, SO<sub>4</sub><sup>2−</sup>, CO<sub>3</sub><sup>2−</sup> et OH<sup>−</sup> se déplacent d’un seul bloc.</li><li><b>Écrire une réaction quand tout reste dissous.</b> NaCl(aq) + KNO<sub>3</sub>(aq) : aucune réaction.</li><li><b>Laisser H<sub>2</sub>CO<sub>3</sub> dans les produits.</b> Il se décompose : écris H<sub>2</sub>O + CO<sub>2</sub>.</li></ul></div>
+  <div class="en"><ul><li><b>Keeping the old subscripts.</b> CaCl<sub>2</sub> and Na<sub>2</sub>CO<sub>3</sub> do not give Ca(CO<sub>3</sub>)<sub>2</sub>. The 2 in CaCl<sub>2</sub> was there to balance the charges of Ca<sup>2+</sup> and Cl<sup>−</sup>.</li><li><b>Putting two positive ions together.</b> CaNa does not exist.</li><li><b>Cutting up a polyatomic ion.</b> NO<sub>3</sub><sup>−</sup>, SO<sub>4</sub><sup>2−</sup>, CO<sub>3</sub><sup>2−</sup> and OH<sup>−</sup> move as one block.</li><li><b>Writing a reaction when everything stays dissolved.</b> NaCl(aq) + KNO<sub>3</sub>(aq): no reaction.</li><li><b>Leaving H<sub>2</sub>CO<sub>3</sub> among the products.</b> It decomposes: write H<sub>2</sub>O + CO<sub>2</sub>.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. L’étagère de solutions</l-fr><l-en>1. The shelf of solutions</l-en></a></li><li><a href="#ex2"><l-fr>2. Prévoir toute une plaque</l-fr><l-en>2. Predicting a whole plate</l-en></a></li><li><a href="#ex3"><l-fr>3. Quelle issue?</l-fr><l-en>3. Which outcome?</l-en></a></li><li><a href="#ex4"><l-fr>4. De la formule à l’équation</l-fr><l-en>4. From formula to equation</l-en></a></li><li><a href="#ex5"><l-fr>5. À équilibrer</l-fr><l-en>5. To balance</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Avec tes mots</l-fr><l-en>7. In your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. L’étagère de solutions</l-fr><l-en>1. The shelf of solutions</l-en></h2>
+  <p><l-fr>Choisis deux solutions et mélange-les. Six résultats sont à obtenir : trouve une paire pour chacun.</l-fr><l-en>Choose two solutions and mix them. There are six results to get: find a pair for each one.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Prévoir toute une plaque</l-fr><l-en>2. Predicting a whole plate</l-en></h2>
+  <p><l-fr>Chaque puits recevra une goutte de deux solutions. Marque ceux où tu prévois un solide, puis verse.</l-fr><l-en>Each well will get a drop of two solutions. Mark the ones where you expect a solid, then pour.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Quelle issue?</l-fr><l-en>3. Which outcome?</l-en></h2>
+  <p><l-fr>Range chaque mélange selon ce qui se forme.</l-fr><l-en>Sort each mixture according to what forms.</l-en></p>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. De la formule à l’équation</l-fr><l-en>4. From formula to equation</l-en></h2>
+  <p><l-fr>Écris les deux produits, trouve celui qui précipite, puis équilibre. Les mélanges ne finissent jamais.</l-fr><l-en>Write the two products, find the one that precipitates, then balance. There is always another mixture.</l-en></p>
+  <div class="perso" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. À équilibrer</l-fr><l-en>5. To balance</l-en></h2>
+  <p><l-fr>Compte les ions polyatomiques en bloc.</l-fr><l-en>Count the polyatomic ions as blocks.</l-en></p>
+  <div class="equation" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Avec tes mots</l-fr><l-en>7. In your own words</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#reins"><l-fr>Des cristaux dans les reins</l-fr><l-en>Crystals in the kidneys</l-en></a></li><li><a href="#photo"><l-fr>Des précipités sensibles à la lumière</l-fr><l-en>Precipitates that react to light</l-en></a></li><li><a href="#bleu"><l-fr>Le secret du bleu</l-fr><l-en>The secret of the blue</l-en></a></li></ul>
+
+<section class="notes" id="reins">
+  <h2><l-fr>Des cristaux dans les reins</l-fr><l-en>Crystals in the kidneys</l-en></h2>
+  <div class="fr"><p>L’urine contient des ions calcium et des ions oxalate. Quand elle est trop concentrée, ils se rencontrent et précipitent :</p><p>Ca<sup>2+</sup>(aq) + C<sub>2</sub>O<sub>4</sub><sup>2−</sup>(aq) → CaC<sub>2</sub>O<sub>4</sub>(s)</p><p>Les petits cristaux peuvent grossir et devenir des calculs rénaux. Ceux qui contiennent du calcium sont les plus courants. Le premier conseil de la National Kidney Foundation est de boire assez, afin que les ions restent dissous. L’organisme ajoute qu’il ne faut pas se priver de calcium.</p></div>
+  <div class="en"><p>Urine contains calcium ions and oxalate ions. When it is too concentrated, they meet and precipitate:</p><p>Ca<sup>2+</sup>(aq) + C<sub>2</sub>O<sub>4</sub><sup>2−</sup>(aq) → CaC<sub>2</sub>O<sub>4</sub>(s)</p><p>The small crystals can grow into kidney stones. Those that contain calcium are the most common. The National Kidney Foundation’s first advice is to drink enough, so that the ions stay dissolved. It adds that people should not cut out calcium.</p></div>
+</section>
+<section class="notes" id="photo">
+  <h2><l-fr>Des précipités sensibles à la lumière</l-fr><l-en>Precipitates that react to light</l-en></h2>
+  <div class="fr"><p>Le chlorure d’argent tout frais est blanc. À la lumière vive, il fonce en quelques minutes : la lumière en tire de minuscules grains d’argent métallique. Le bromure d’argent réagit plus lentement, et l’iodure presque pas.</p><p>La photographie en noir et blanc repose sur cette réaction. Le film porte des grains de bromure d’argent, préparés par déplacement double : AgNO<sub>3</sub>(aq) + KBr(aq) → AgBr(s) + KNO<sub>3</sub>(aq). Là où la lumière a frappé, l’image devient noire. Voilà pourquoi le film s’appelle un négatif.</p></div>
+  <div class="en"><p>Fresh silver chloride is white. In bright light, it darkens within minutes: the light draws out tiny grains of silver metal. Silver bromide reacts more slowly, and the iodide hardly at all.</p><p>Black and white photography relies on this reaction. The film carries grains of silver bromide, prepared by double displacement: AgNO<sub>3</sub>(aq) + KBr(aq) → AgBr(s) + KNO<sub>3</sub>(aq). Where the light has struck, the image turns black. That is why the film is called a negative.</p></div>
+</section>
+<section class="notes" id="bleu">
+  <h2><l-fr>Le secret du bleu</l-fr><l-en>The secret of the blue</l-en></h2>
+  <div class="fr"><p>Diesbach voulait obtenir une laque rouge à partir de cochenilles, des insectes séchés. La potasse que lui avait donnée Johann Konrad Dippel avait servi à traiter du sang : elle apportait des ions qui contiennent du fer et du cyanure. Avec le fer de la recette, ils ont formé un solide bleu très peu soluble.</p><p>Avant lui, le seul bleu vif qui durait venait du lapis-lazuli, une pierre hors de prix. Le bleu de Berlin, aussi appelé bleu de Prusse, a vite conquis les peintres : Watteau, les impressionnistes, Picasso, et Hokusai au Japon.</p></div>
+  <div class="en"><p>Diesbach wanted a red lake pigment from cochineal, which is made of dried insects. The potash that Johann Konrad Dippel had given him had been used to treat blood: it brought ions that contain iron and cyanide. With the iron in the recipe, they formed a blue solid that hardly dissolves.</p><p>Before it, the only bright blue that lasted came from lapis lazuli, an extremely expensive stone. Berlin blue, also called Prussian blue, soon won over painters: Watteau, the Impressionists, Picasso, and Hokusai in Japan.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://blog.nationalmuseum.ch/en/2026/03/the-swiss-alchemist-who-invented-a-new-shade-of-blue/">Musée national suisse, L’alchimiste suisse et son nouveau bleu</a></li><li><a href="https://edu.rsc.org/experiments/precipitation-reactions-of-lead-nitrate/515.article">Royal Society of Chemistry, Precipitation reactions of lead nitrate</a></li><li><a href="https://edu.rsc.org/experiments/silver-and-lead-halides/1770.article">Royal Society of Chemistry, Silver and lead halides</a></li><li><a href="https://www.open.edu/openlearn/science-maths-technology/metals-medicine/content-section-2.2.1">The Open University, Metals in medicine : le sulfate de baryum</a></li><li><a href="https://www.kidney.org/kidney-topics/calcium-oxalate-stones">National Kidney Foundation, Calcium oxalate stones</a></li><li><a href="https://acs.org/content/dam/acsorg/education/outreach/celebrating-chemistry/2024-ncw/developing-photographs.pdf">American Chemical Society, Developing photographs</a></li><li><a href="https://edu.rsc.org/resources/an-effervescent-universal-indicator-rainbow/701.article">Royal Society of Chemistry, An effervescent universal indicator rainbow</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH3U : C1.4, C2.2</l-fr><l-en>SCH3U curriculum (codes of the French document): C1.4, C2.2</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="identifier.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Identifier les produits</l-fr><l-en>Identifying the products</l-en></a>
+<a rel="next" href="neutralisation.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>La neutralisation</l-fr><l-en>Neutralization</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chimie, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sch3u/deplacementdouble.html" data-title="Double displacement | SCH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Matter and bonding</a>
+<a data-to="index.html#C">Reactions</a>
+<a data-to="index.html#D">Quantities</a>
+<a data-to="index.html#E">Solutions</a>
+<a data-to="index.html#F">Gases and atmosphere</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mole, gas, acid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sch3u/deplacementdouble.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chemistry, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
