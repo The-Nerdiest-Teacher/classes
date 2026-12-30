@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le pendule et la résonance | SPH4U</title>
+<meta name="description" content="Un fil et une masse suffisent pour mesurer le temps, trouver la gravité d’une planète ou calmer une tour dans le vent.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Le pendule et la résonance | SPH4U">
+<meta property="og:description" content="Un fil et une masse suffisent pour mesurer le temps, trouver la gravité d’une planète ou calmer une tour dans le vent.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyC.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/phy/pendule/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/phy/outils/physique.js" defer></script>
+<script src="../assets/phy/outils/energie.js" defer></script>
+<script src="../assets/phy/outils/dynamique.js" defer></script>
+<script src="../assets/ph3/outils/c5.js" defer></script>
+<script src="../assets/phy/pendule/film.js" defer></script>
+<script src="../assets/phy/pendule/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph4u" data-lesson="pendule" data-media="../phy/pendule/" data-world="phyC">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Dynamique</a>
+<a href="index.html#C">Énergie</a>
+<a href="index.html#E">Lumière</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, laser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph4u/pendule.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Énergie et quantité de mouvement</l-fr><l-en>Energy and momentum</l-en></a></p>
+<h1><l-fr>Le pendule et la résonance</l-fr><l-en>The pendulum and resonance</l-en></h1>
+<p class="intro"><l-fr>Un fil et une masse suffisent pour mesurer le temps, trouver la gravité d’une planète ou calmer une tour dans le vent.</l-fr><l-en>A string and a mass are enough to measure time, find the gravity of a planet or calm a tower in the wind.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Le pendule et la résonance" data-en="Animated lesson: The pendulum and resonance">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Le pendule et la résonance</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Le pendule et la résonance"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#formules"><l-fr>Les formules</l-fr><l-en>The formulas</l-en></a></li><li><a href="#methode"><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></a></li><li><a href="#erreurs"><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Trouver la force de rappel d’un pendule.</l-fr><l-en>Find the restoring force of a pendulum.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Expliquer pourquoi un pendule est harmonique à petit angle.</l-fr><l-en>Explain why a pendulum is harmonic at small angles.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Calculer la période d’un pendule.</l-fr><l-en>Calculate the period of a pendulum.</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Prévoir l’effet de la longueur et de la gravité.</l-fr><l-en>Predict the effect of the length and of gravity.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Dire quand la formule ne suffit plus.</l-fr><l-en>Say when the formula is no longer enough.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Mesurer g avec un fil et un chronomètre.</l-fr><l-en>Measure g with a string and a stopwatch.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>Expliquer l’amortissement et la résonance.</l-fr><l-en>Explain damping and resonance.</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li><li><span><l-fr>Choisir la longueur d’un pendule pour une période donnée.</l-fr><l-en>Choose the length of a pendulum for a given period.</l-en></span><button type="button" data-voir="8"><l-fr>Étape 8</l-fr><l-en>Step 8</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffd9d5">1</button></td><td><l-fr>La force qui ramène</l-fr><l-en>The force that brings it back</l-en></td><td><l-fr>F = mg sin θ. Avec 1,0 kg et 30° : F = 1,0 × 9,8 × 0,50 = 4,9 N, vers le milieu</l-fr><l-en>F = mg sin θ. With 1.0 kg and 30°: F = 1.0 × 9.8 × 0.50 = 4.9 N, toward the middle</l-en></td><td><l-fr>L’autre partie du poids, mg cos θ, garde le fil tendu.</l-fr><l-en>The other part of the weight, mg cos θ, keeps the string tight.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffd9d5">2</button></td><td><l-fr>Les petits angles</l-fr><l-en>Small angles</l-en></td><td><l-fr>F = −mg sin θ ≈ −(mg ÷ L)x. On compare avec F = −kx : k = mg ÷ L.</l-fr><l-en>F = −mg sin θ ≈ −(mg ÷ L)x. Compare with F = −kx: k = mg ÷ L.</l-en></td><td><l-fr>L’arc est plus long que x de 0,5 % à 10°, de 2 % à 20° et de 21 % à 60°.</l-fr><l-en>The arc is longer than x by 0.5% at 10°, 2% at 20° and 21% at 60°.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>La formule de la période</l-fr><l-en>The formula for the period</l-en></td><td><l-fr>T = 2π√(m ÷ k) avec k = mg ÷ L donne T = 2π√(m·L ÷ m·g) = 2π√(L ÷ g)</l-fr><l-en>T = 2π√(m ÷ k) with k = mg ÷ L gives T = 2π√(m·L ÷ m·g) = 2π√(L ÷ g)</l-en></td><td><l-fr>2π√(1,00 ÷ 9,8) = 2,01 s</l-fr><l-en>2π√(1.00 ÷ 9.8) = 2.01 s</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>Un fil plus long</l-fr><l-en>A longer string</l-en></td><td><l-fr>T suit √L : quatre fois la longueur donne √4 = 2 fois la période</l-fr><l-en>T follows √L: four times the length gives √4 = 2 times the period</l-en></td><td><l-fr>Sur la Lune : 2π√(1,00 ÷ 1,62) = 4,9 s</l-fr><l-en>On the Moon: 2π√(1.00 ÷ 1.62) = 4.9 s</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#cfe0ff">5</button></td><td><l-fr>Et à grand angle?</l-fr><l-en>What about a large angle?</l-en></td><td><l-fr>T = 2π√(L ÷ g) suppose un petit angle, moins de 20° environ.</l-fr><l-en>T = 2π√(L ÷ g) assumes a small angle, less than about 20°.</l-en></td><td><l-fr>Vraie période : +0,2 % à 10°, +0,8 % à 20°, +4,0 % à 45° et +7,3 % à 60°</l-fr><l-en>True period: +0.2% at 10°, +0.8% at 20°, +4.0% at 45° and +7.3% at 60°</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#d3f0df">6</button></td><td><l-fr>Mesurer g</l-fr><l-en>Measuring g</l-en></td><td><l-fr>T = 35,9 ÷ 20 = 1,795 s, et T<sup>2</sup> = 4π<sup>2</sup>L ÷ g</l-fr><l-en>T = 35.9 ÷ 20 = 1.795 s, and T<sup>2</sup> = 4π<sup>2</sup>L ÷ g</l-en></td><td><l-fr>g = 4π<sup>2</sup>L ÷ T<sup>2</sup> = 39,48 × 0,80 ÷ 1,795<sup>2</sup> = 9,8 m/s<sup>2</sup></l-fr><l-en>g = 4π<sup>2</sup>L ÷ T<sup>2</sup> = 39.48 × 0.80 ÷ 1.795<sup>2</sup> = 9.8 m/s<sup>2</sup></l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#e4dcfb">7</button></td><td><l-fr>Pousser une balançoire</l-fr><l-en>Pushing a swing</l-en></td><td><l-fr>Une balançoire de 2,5 m : T = 2π√(2,5 ÷ 9,8) = 3,2 s. On pousse donc toutes les 3,2 s.</l-fr><l-en>A 2.5 m swing: T = 2π√(2.5 ÷ 9.8) = 3.2 s. So the pushes come every 3.2 s.</l-en></td><td><l-fr>L’amplitude cesse de grandir quand l’air prend autant d’énergie que chaque poussée en donne.</l-fr><l-en>The amplitude stops growing when the air takes as much energy as each push gives.</l-en></td></tr><tr><td><button type="button" data-voir="8" style="--c:#e4dcfb">8</button></td><td><l-fr>Calmer une tour</l-fr><l-en>Calming a tower</l-en></td><td><l-fr>T<sup>2</sup> = 4π<sup>2</sup>L ÷ g, donc L = gT<sup>2</sup> ÷ 4π<sup>2</sup> = 9,8 × 7,0<sup>2</sup> ÷ 39,5 = 12 m</l-fr><l-en>T<sup>2</sup> = 4π<sup>2</sup>L ÷ g, so L = gT<sup>2</sup> ÷ 4π<sup>2</sup> = 9.8 × 7.0<sup>2</sup> ÷ 39.5 = 12 m</l-en></td><td><l-fr>7,0 s est un exemple. On mesure la période de la vraie tour une fois construite, puis on règle le pendule.</l-fr><l-en>7.0 s is an example. The period of the real tower is measured once it is built, then the pendulum is tuned.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="formules">
+  <h2><l-fr>Les formules</l-fr><l-en>The formulas</l-en></h2>
+  <div class="fr"><table><tr><th>Grandeur</th><th>Équation</th></tr><tr><td>Force de rappel</td><td>F = mg sin θ</td></tr><tr><td>À petit angle</td><td>F ≈ (mg ÷ L)x</td></tr><tr><td>Période d’un pendule</td><td>T = 2π√(L ÷ g)</td></tr><tr><td>Longueur, à partir de la période</td><td>L = gT<sup>2</sup> ÷ 4π<sup>2</sup></td></tr><tr><td>Gravité, à partir de la période</td><td>g = 4π<sup>2</sup>L ÷ T<sup>2</sup></td></tr><tr><td>Deux longueurs au même endroit</td><td>T<sub>2</sub> ÷ T<sub>1</sub> = √(L<sub>2</sub> ÷ L<sub>1</sub>)</td></tr></table><p>L va de l’attache au centre de la masse, en mètres. La formule de la période est juste à 1 % près tant que l’angle de départ ne dépasse pas 23°.</p></div>
+  <div class="en"><table><tr><th>Quantity</th><th>Equation</th></tr><tr><td>Restoring force</td><td>F = mg sin θ</td></tr><tr><td>At a small angle</td><td>F ≈ (mg ÷ L)x</td></tr><tr><td>Period of a pendulum</td><td>T = 2π√(L ÷ g)</td></tr><tr><td>Length, from the period</td><td>L = gT<sup>2</sup> ÷ 4π<sup>2</sup></td></tr><tr><td>Gravity, from the period</td><td>g = 4π<sup>2</sup>L ÷ T<sup>2</sup></td></tr><tr><td>Two lengths in the same place</td><td>T<sub>2</sub> ÷ T<sub>1</sub> = √(L<sub>2</sub> ÷ L<sub>1</sub>)</td></tr></table><p>L goes from the support to the centre of the mass, in metres. The period formula is right to within 1% as long as the starting angle is no more than 23°.</p></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></h2>
+  <div class="fr"><p>Un pendule fait 15 allers-retours en 42,0 s, à un endroit où g = 9,81 m/s<sup>2</sup>. Trouve sa longueur, puis sa période sur Mars, où g = 3,72 m/s<sup>2</sup>.</p><ol><li><b>Trouve la période.</b> T = 42,0 ÷ 15 = 2,80 s.</li><li><b>Isole L dans la formule.</b> T<sup>2</sup> = 4π<sup>2</sup>L ÷ g, donc L = gT<sup>2</sup> ÷ 4π<sup>2</sup>.</li><li><b>Remplace.</b> L = 9,81 × 2,80<sup>2</sup> ÷ 39,48 = <b>1,95 m</b>.</li><li><b>Change de planète.</b> Sur Mars, la longueur reste 1,95 m. Seule g change.</li><li><b>Calcule la nouvelle période.</b> T = 2π√(1,95 ÷ 3,72) = <b>4,55 s</b>.</li><li><b>Vérifie.</b> g est 2,64 fois plus petite, donc T doit être √2,64 = 1,62 fois plus grande : 2,80 × 1,62 = 4,54 s. C’est le même résultat, à l’arrondi près.</li></ol></div>
+  <div class="en"><p>A pendulum makes 15 round trips in 42.0 s, in a place where g = 9.81 m/s<sup>2</sup>. Find its length, then its period on Mars, where g = 3.72 m/s<sup>2</sup>.</p><ol><li><b>Find the period.</b> T = 42.0 ÷ 15 = 2.80 s.</li><li><b>Isolate L in the formula.</b> T<sup>2</sup> = 4π<sup>2</sup>L ÷ g, so L = gT<sup>2</sup> ÷ 4π<sup>2</sup>.</li><li><b>Substitute.</b> L = 9.81 × 2.80<sup>2</sup> ÷ 39.48 = <b>1.95 m</b>.</li><li><b>Change planets.</b> On Mars, the length is still 1.95 m. Only g changes.</li><li><b>Calculate the new period.</b> T = 2π√(1.95 ÷ 3.72) = <b>4.55 s</b>.</li><li><b>Check.</b> g is 2.64 times smaller, so T must be √2.64 = 1.62 times larger: 2.80 × 1.62 = 4.54 s. The result is the same, apart from rounding.</li></ol></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Mettre la masse dans la formule.</b> T = 2π√(m ÷ k) sert pour un ressort. Pour un pendule, la masse s’annule.</li><li><b>Mesurer jusqu’au haut de la boule.</b> La longueur va jusqu’au centre de la masse.</li><li><b>Doubler le fil pour doubler la période.</b> L est sous la racine : il faut un fil quatre fois plus long.</li><li><b>Compter un aller pour une période.</b> Une période est un aller-retour complet.</li><li><b>Croire qu’il faut pousser fort pour la résonance.</b> C’est le rythme qui compte : de petites poussées suffisent.</li></ul></div>
+  <div class="en"><ul><li><b>Putting the mass in the formula.</b> T = 2π√(m ÷ k) is for a spring. For a pendulum, the mass cancels.</li><li><b>Measuring to the top of the ball.</b> The length goes to the centre of the mass.</li><li><b>Doubling the string to double the period.</b> L is under the root: the string must be four times longer.</li><li><b>Counting one way as a period.</b> A period is a full round trip.</li><li><b>Believing that resonance needs strong pushes.</b> It is the pace that matters: small pushes are enough.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Dans quel monde es-tu?</l-fr><l-en>1. Which world are you on?</l-en></a></li><li><a href="#ex2"><l-fr>2. Règle le pendule d’une tour</l-fr><l-en>2. Tune the pendulum of a tower</l-en></a></li><li><a href="#ex3"><l-fr>3. Pousse la balançoire</l-fr><l-en>3. Push the swing</l-en></a></li><li><a href="#ex4"><l-fr>4. Les forces sur la masse</l-fr><l-en>4. The forces on the mass</l-en></a></li><li><a href="#ex5"><l-fr>5. À toi de calculer</l-fr><l-en>5. Your turn to calculate</l-en></a></li><li><a href="#ex6"><l-fr>6. Que devient la période?</l-fr><l-en>6. What happens to the period?</l-en></a></li><li><a href="#ex7"><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Dans quel monde es-tu?</l-fr><l-en>1. Which world are you on?</l-en></h2>
+  <p><l-fr>Les volets sont fermés. Tu as un fil, une masse et un chronomètre. Mesure g, et les volets s’ouvriront.</l-fr><l-en>The shutters are closed. You have a string, a mass and a stopwatch. Measure g, and the shutters will open.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Règle le pendule d’une tour</l-fr><l-en>2. Tune the pendulum of a tower</l-en></h2>
+  <p><l-fr>Trois tours, trois périodes. Calcule la longueur du pendule, puis laisse souffler le vent.</l-fr><l-en>Three towers, three periods. Calculate the length of the pendulum, then let the wind blow.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Pousse la balançoire</l-fr><l-en>3. Push the swing</l-en></h2>
+  <p><l-fr>Choisis le temps entre deux poussées. Chaque essai laisse un point sur le graphique.</l-fr><l-en>Choose the time between two pushes. Each try leaves a dot on the graph.</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Les forces sur la masse</l-fr><l-en>4. The forces on the mass</l-en></h2>
+  <p><l-fr>La masse vient d’être lâchée. Place chaque nom sur le bon numéro.</l-fr><l-en>The mass has just been released. Place each name on the right number.</l-en></p>
+  <div class="nommer" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. À toi de calculer</l-fr><l-en>5. Your turn to calculate</l-en></h2>
+  <p><l-fr>Les angles sont petits. Sauf indication contraire, g = 9,8 m/s<sup>2</sup>.</l-fr><l-en>The angles are small. Unless told otherwise, g = 9.8 m/s<sup>2</sup>.</l-en></p>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Que devient la période?</l-fr><l-en>6. What happens to the period?</l-en></h2>
+  <p><l-fr>Demande-toi d’abord si la longueur ou la gravité change.</l-fr><l-en>First ask yourself whether the length or gravity changes.</l-en></p>
+  <div class="trier" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></h2>
+  <p><l-fr>Appuie-toi sur T = 2π√(L ÷ g).</l-fr><l-en>Rely on T = 2π√(L ÷ g).</l-en></p>
+  <div class="vraifaux" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#tours"><l-fr>Des pendules dans les tours</l-fr><l-en>Pendulums in towers</l-en></a></li><li><a href="#pont"><l-fr>Le pont que les passants ont fait osciller</l-fr><l-en>The bridge that walkers set swaying</l-en></a></li><li><a href="#cayenne"><l-fr>L’horloge qui retardait près de l’équateur</l-fr><l-en>The clock that ran slow near the equator</l-en></a></li><li><a href="#galilee"><l-fr>Galilée et la lampe de Pise</l-fr><l-en>Galileo and the lamp of Pisa</l-en></a></li></ul>
+
+<section class="notes" id="tours">
+  <h2><l-fr>Des pendules dans les tours</l-fr><l-en>Pendulums in towers</l-en></h2>
+  <div class="fr"><p>À Toronto, la tour Pinnacle SkyTower compte 106 étages. Dans la partie technique, près du sommet, une masse de 500 tonnes est suspendue : autant que trois maisons. Elle peut se balancer dans deux directions, nord-sud et est-ouest.</p><p>Le but n’est pas d’empêcher la tour de tomber. Il s’agit du confort des gens, qui sentiraient les oscillations les jours de grand vent. Une fois la tour fermée, on mesure son rythme, puis on règle le pendule.</p><p>Le plus lourd pendule de ce genre se trouve dans la tour Taipei 101, à Taïwan : 660 tonnes. Pendant le typhon Soudelor, en août 2015, il s’est déplacé d’un mètre.</p></div>
+  <div class="en"><p>In Toronto, the Pinnacle SkyTower has 106 storeys. In the mechanical section near the top hangs a mass of 500 tonnes: as much as three houses. It can swing in two directions, north-south and east-west.</p><p>The goal is not to keep the tower from falling. It is the comfort of the people inside, who would feel the sway on windy days. Once the tower is closed in, its pace is measured, and the pendulum is tuned.</p><p>The heaviest pendulum of this kind is in the Taipei 101 tower, in Taiwan: 660 tonnes. During Typhoon Soudelor, in August 2015, it moved by one metre.</p></div>
+</section>
+<section class="notes" id="pont">
+  <h2><l-fr>Le pont que les passants ont fait osciller</l-fr><l-en>The bridge that walkers set swaying</l-en></h2>
+  <div class="fr"><p>Le 10 juin 2000, une nouvelle passerelle ouvre à Londres. Jusqu’à 2000 personnes la traversent en même temps. Elle se met à osciller de côté, d’environ 7 cm.</p><p>Personne ne marchait au pas. Mais quand le sol bouge, chacun ajuste ses pas pour garder l’équilibre. Sans le vouloir, tout le monde pousse alors au rythme du pont.</p><p>On ferme la passerelle deux jours plus tard. Elle rouvre en février 2002, avec 37 amortisseurs remplis de fluide et 52 masses réglées sur le rythme du pont.</p></div>
+  <div class="en"><p>On June 10, 2000, a new footbridge opens in London. Up to 2,000 people cross it at the same time. It starts to sway sideways, by about 7 cm.</p><p>Nobody was marching in step. But when the ground moves, people adjust their steps to keep their balance. Without meaning to, everyone then pushes at the pace of the bridge.</p><p>The footbridge closes two days later. It reopens in February 2002, with 37 dampers filled with fluid and 52 masses tuned to the pace of the bridge.</p></div>
+</section>
+<section class="notes" id="cayenne">
+  <h2><l-fr>L’horloge qui retardait près de l’équateur</l-fr><l-en>The clock that ran slow near the equator</l-en></h2>
+  <div class="fr"><p>En 1672, l’astronome Jean Richer apporte une horloge à pendule de Paris à Cayenne, près de l’équateur. Là-bas, elle retarde de 2 minutes 28 secondes par jour. Pour la corriger, il faut raccourcir le pendule d’environ 3 mm.</p><p>L’horloge n’est pas brisée. Elle bat 0,17 % trop lentement, et T suit l’inverse de √g : la gravité est donc plus faible d’environ 0,34 % à Cayenne.</p><p>Newton en tire une conclusion étonnante : la Terre n’est pas une boule parfaite. Elle est renflée à l’équateur, et Cayenne est plus loin de son centre que Paris.</p></div>
+  <div class="en"><p>In 1672, the astronomer Jean Richer takes a pendulum clock from Paris to Cayenne, near the equator. There, it loses 2 minutes 28 seconds per day. To correct it, the pendulum must be shortened by about 3 mm.</p><p>The clock is not broken. It swings 0.17% too slowly, and T follows the inverse of √g: so gravity is about 0.34% weaker in Cayenne.</p><p>Newton draws a surprising conclusion: the Earth is not a perfect ball. It bulges at the equator, and Cayenne is farther from its centre than Paris.</p></div>
+</section>
+<section class="notes" id="galilee">
+  <h2><l-fr>Galilée et la lampe de Pise</l-fr><l-en>Galileo and the lamp of Pisa</l-en></h2>
+  <div class="fr"><p>On raconte que Galilée, encore aux études, a regardé une lampe se balancer dans la cathédrale de Pise. Avec son pouls comme chronomètre, il aurait vu que la durée ne dépendait pas de l’amplitude. L’histoire vient de Viviani, qui l’a aidé à la fin de sa vie.</p><p>En 1602, Galilée écrit bien que la durée reste la même. Aujourd’hui, on sait que ce n’est vrai qu’à petit angle.</p><p>À la fin de sa vie, il imagine une horloge à pendule. La première qui fonctionne vraiment est montrée par Christiaan Huygens, 15 ans après sa mort.</p></div>
+  <div class="en"><p>The story goes that Galileo, still a student, watched a lamp swing in the cathedral of Pisa. Using his pulse as a stopwatch, he is said to have seen that the time did not depend on the amplitude. The story comes from Viviani, who helped him at the end of his life.</p><p>In 1602, Galileo did write that the time stays the same. Today, we know that this is true only at small angles.</p><p>At the end of his life, he imagined a pendulum clock. The first one that really worked was shown by Christiaan Huygens, 15 years after his death.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.blogto.com/real-estate-toronto/2026/08/giant-pendulum-pinnacle-skytower-toronto/">blogTO : le pendule de la tour Pinnacle SkyTower (en anglais)</a></li><li><a href="https://urbanland.uli.org/development-and-construction/at-home-in-the-clouds-torontos-pinnacle-skytower-tops-off-at-106-stories">Urban Land : les 106 étages de la tour (en anglais)</a></li><li><a href="https://www.guinnessworldrecords.com/world-records/774616-largest-tuned-mass-damper.html">Guinness World Records : le pendule de Taipei 101 (en anglais)</a></li><li><a href="https://en.wikipedia.org/wiki/Millennium_Bridge,_London">Wikipédia : la passerelle du Millénaire, à Londres (en anglais)</a></li><li><a href="https://gutenberg.org/cache/epub/35024/pg35024-images.html">Smithsonian : l’histoire des pendules pour mesurer g (en anglais)</a></li><li><a href="https://en.wikipedia.org/wiki/Jean_Richer">Wikipédia : Jean Richer (en anglais)</a></li><li><a href="https://www.cs.rhul.ac.uk/~adrian/timekeeping/galileo">Royal Holloway : Galilée et l’horloge à pendule (en anglais)</a></li><li><a href="https://hyperphysics.gsu.edu/hbase/pendl.html">HyperPhysics : le pendule à grand angle (en anglais)</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : ['C1.6', 'C2.1', 'C2.4']</l-fr><l-en>SPH4U curriculum (codes of the French document): ['C1.6', 'C2.1', 'C2.4']</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="mhs.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Le mouvement harmonique simple</l-fr><l-en>Simple harmonic motion</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph4u/pendule.html" data-title="The pendulum and resonance | SPH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Dynamics</a>
+<a data-to="index.html#C">Energy</a>
+<a data-to="index.html#E">Light</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, laser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph4u/pendule.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
