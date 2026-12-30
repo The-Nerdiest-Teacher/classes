@@ -492,5 +492,51 @@ const Dy = {
   /* an arrow of n units from the point p in the direction q; o = the options of Dc.vec */
   fl(p, q, n, c, al, w = .2, o = {}) { if (al > .01) Dc.vec(p[0], p[1], n * Math.cos(q), n * Math.sin(q), c, { al, k: al, w, ...o }); },
   /* a part of a circle, from q0 to q1 */
-  arc(x, y, r, q0, q1, c, w, al, o = {}) { if (al < .01 || Math.abs(q1 - q0) < .01) return; const n = Math.max(2, Math.ceil(Math.abs(q1 - q0) * 14)); D.ligne(Array.from({ length: n + 1 }, (_, i) => this.pt(x, y, r, L(q0, q1, i / n))), c, w, al, o); }
+  arc(x, y, r, q0, q1, c, w, al, o = {}) { if (al < .01 || Math.abs(q1 - q0) < .01) return; const n = Math.max(2, Math.ceil(Math.abs(q1 - q0) * 14)); D.ligne(Array.from({ length: n + 1 }, (_, i) => this.pt(x, y, r, L(q0, q1, i / n))), c, w, al, o); },
+  /* ================= the gravitational field =================
+     the Orion spacecraft seen from the side, nose to o.rot, (x, y) = the middle of its body; z = units for one metre (body 8 m, solar wings 15 m from tip to tip). o.feu = size of the flame (0 to 1), o.t makes it tremble */
+  orion(x, y, z, o = {}) {
+    const f = o.feu || 0, t = o.t || 0; Dc.plume(x, y, z, o, (g, p) => {
+      const aile = (s, q, k, a) => { g.save(); g.translate(-1.9, s * 1.6); g.rotate(s * (Math.PI / 2 + q)); p('M0 -.1 H.9 V.1 H0 Z', '#59607a'); for (let i = 0; i < 3; i++) { const X = .8 + i * 2.0; p(`M${X} ${-k} H${X + 1.86} V${k} H${X} Z`, a ? ['#4a61b8', '#2a3a86', k, -k] : ['#33427f', '#1f2a5c', k, -k], '#d9b36a', .10); p(`M${X + .62} ${-k} V${k} M${X + 1.24} ${-k} V${k} M${X} 0 H${X + 1.86}`, null, 'rgba(206,218,255,.42)', .05); } g.restore(); };
+      for (const s of [-1, 1]) aile(s, -.30, .62, 0); if (f > .01) { const l = f * (3.2 + .4 * Math.sin(t * 33)); p(`M-4.1 -.62 Q${-4.6 - l * .5} -.85 ${-4.3 - l} 0 Q${-4.6 - l * .5} .85 -4.1 .62 Z`, 'rgba(120,170,255,.55)'); p(`M-4.1 -.34 Q${-4.4 - l * .3} -.45 ${-4.2 - l * .6} 0 Q${-4.4 - l * .3} .45 -4.1 .34 Z`, '#e6f0ff'); }
+      p('M-3.3 -.42 L-4.2 -.82 V.82 L-3.3 .42 Z', ['#6b7386', '#2f3448', .82, -.82]); p('M-3.3 -1.9 H-.1 V1.9 H-3.3 Z', ['#f6f8fc', '#9aa3b7', 1.9, -1.9], '#6b7386', .07); p('M-2.8 .35 H-.6 V1.45 H-2.8 Z M-2.8 -1.45 H-.6 V-.35 H-2.8 Z', 'rgba(255,255,255,.65)', '#b3bac9', .05); for (const s of [-1, 1]) p(`M-3.1 ${s * 1.9} h.5 v${s * .28} h-.5 Z`, '#59607a');
+      p('M-.1 -2.2 H.55 V2.2 H-.1 Z', ['#e6eaf2', '#8f98ad', 2.2, -2.2], '#6b7386', .06); p('M.55 -2.45 C.2 -1.2 .2 1.2 .55 2.45 Z', '#7a5236'); p('M.55 -2.45 L3.35 -.95 C3.68 -.72 3.68 .72 3.35 .95 L.55 2.45 Z', ['#dfe4ec', '#737c91', 2.3, -2.3], '#4e566b', .08); p('M1.45 -1.96 V1.96 M2.4 -1.46 V1.46 M.55 0 H3.55', null, 'rgba(55,64,88,.35)', .05);
+      p('M2.02 .38 L2.75 .26 V.78 L2.02 1.16 Z M1.02 .55 L1.62 .45 V1.36 L1.02 1.66 Z', '#141a30', '#59607a', .06); p('M1.35 -.85 a.48 .48 0 1 0 .96 0 a.48 .48 0 1 0 -.96 0 Z', '#c6ccd8', '#59607a', .06); p('M3.55 -.55 H4.0 V.55 H3.55 Z', '#8a93a8', '#59607a', .05); for (const s of [-1, 1]) aile(s, .32, .98, 1);
+    });
+  },
+  /* the massif of Mount Logan under the snow; (x, y) = the middle of its foot, z = 1: 12 units wide and 4.2 high. Gives back the place of the summit */
+  logan(x, y, z, o = {}) {
+    Dc.plume(x, y, z, o, (g, p) => {
+      p('M-6.2 0 L-5.1 1.0 L-4.3 .8 L-3.2 2.0 L-2.5 1.8 L-1.5 3.1 L-.9 2.9 L.1 4.2 L.8 3.6 L1.5 3.75 L2.5 2.5 L3.2 2.65 L4.3 1.4 L4.9 1.5 L6.2 0 Z', ['#ffffff', '#c3d3ea', 4.2, 0]);
+      p('M.1 4.2 L.8 3.6 L1.5 3.75 L2.5 2.5 L3.2 2.65 L4.3 1.4 L4.9 1.5 L6.2 0 H1.9 L2.3 1.0 L1.3 1.7 L1.5 2.6 L.6 3.1 Z M-1.5 3.1 L-.9 2.9 L-.55 2.1 L-1.1 1.5 L-.5 .6 L-.9 0 H-2.6 L-2.1 1.1 L-1.6 1.7 Z M-3.2 2.0 L-2.5 1.8 L-2.7 1.0 L-3.2 .55 L-2.9 0 H-4.2 L-3.7 .8 Z', '#a9bfdf');
+      p('M.1 4.2 L-.1 3.5 L.25 3.3 L.15 2.7 L.5 2.4 L.6 3.1 L1.0 2.9 Z M-1.5 3.1 L-1.75 2.5 L-1.45 2.3 L-1.55 1.7 L-1.2 2.2 Z M2.5 2.5 L2.4 1.9 L2.8 1.7 L2.75 2.2 Z M-3.2 2.0 L-3.4 1.4 L-3.1 1.3 L-2.95 1.7 Z M4.3 1.4 L4.2 .9 L4.6 .8 L4.6 1.2 Z', '#6f7f9f'); p('M-6.2 0 L-5.6 .28 L-4.6 .15 L-3.6 .36 L-2.2 .14 L-.8 .34 L.6 .13 L2.2 .36 L3.6 .15 L5.0 .33 L6.2 0 Z', '#7f8ca6');
+    }); return [x + .1 * z, y + 4.2 * z];
+  },
+  /* a gravity meter of the CG-6 kind, w units wide, its feet on (x, y); o.s = what its screen shows. About .95 w high */
+  gravimetre(x, y, w, o = {}) {
+    const al = o.al ?? 1; if (al < .01) return; if (al < .985) return D.groupe(al, () => this.gravimetre(x, y, w, { ...o, al: 1 }));
+    Dc.plume(x, y, w, {}, (g, p) => { p('M-.40 0 L-.33 .12 M.40 0 L.33 .12 M0 -.03 V.10', null, '#2f3448', .045); p('M-.47 -.02 H-.33 M.33 -.02 H.47 M-.07 -.05 H.07', null, '#59607a', .035); p('M-.44 .10 H.44 V.155 H-.44 Z', ['#8a93a8', '#59607a', .16, .10]); p('M-.24 .88 C-.24 1.03 .24 1.03 .24 .88', null, '#2f3448', .05); p('M-.42 .20 Q-.42 .155 -.37 .155 H.37 Q.42 .155 .42 .20 V.82 Q.42 .90 .34 .90 H-.34 Q-.42 .90 -.42 .82 Z', ['#4b556e', '#262c3e', .9, .15], '#1b2036', .012); p('M-.42 .27 H.42 V.345 H-.42 Z', '#e8881c'); p('M-.35 .50 H.35 V.80 Q.35 .83 .32 .83 H-.32 Q-.35 .83 -.35 .80 Z', '#c9ced9'); p('M-.32 .53 H.32 V.80 H-.32 Z', '#16302a'); for (let i = 0; i < 6; i++) p(`M${-.29 + i * .105} .40 h.06 v.045 h-.06 Z`, '#aab2c2'); });
+    if (o.s) { const P = String(o.s).split('|'), n = P.length; P.forEach((q, i) => D.big(q, x, y + w * (.665 + (n - 1) * .055 - i * .115), w * (n > 1 && !i ? .10 : .115), 1, { c: '#8df0b4', w: 700, note: false })); }
+  },
+  /* the ground cut open under a flat field: (x, y) = the middle of the surface, w wide and h deep. o.minerai or o.caverne = [X, depth, half width, half height] in units from (x, y); o.voir = 0 to 1: how well they are seen */
+  sousSol(x, y, w, h, o = {}) {
+    const al = o.al ?? 1, v = o.voir ?? 1, g = D.g; if (al < .01) return; if (al < .985) return D.groupe(al, () => this.sousSol(x, y, w, h, { ...o, al: 1 }));
+    D.coupe(() => { g.beginPath(); g.rect(D.X(x - w / 2), D.Y(y + .3), w * D.u, (h + .3) * D.u); }, () => {
+      D.plaque(x, y - h / 2, w, h, '#a98f78', 1, 0); const N = 26, onde = (k, d) => Array.from({ length: N + 1 }, (_, i) => { const X = -w / 2 + w * i / N; return [x + X, y - d - .16 * Math.sin(X * .55 + k * 1.7) - .08 * Math.sin(X * 1.35 + k * 2.9)]; });
+      const F = ['#b89a7c', '#9d8470', '#8b776a', '#7a6c66', '#6b615f'], n = Math.max(3, Math.min(5, Math.round(h / .9))); for (let k = 0; k < n; k++) D.ligne([...onde(k, .42 + (h - .42) * k / n), [x + w / 2, y - h - .1], [x - w / 2, y - h - .1]], F[k], 0, 1, { ferme: 1, plein: F[k] });
+      for (let i = 0; i < w * h * 1.1; i++) { const X = x + (hasard(i + 5) - .5) * w, Y = y - .6 - hasard(i + 71) * (h - .6); D.ball_([X, Y], .03 + .05 * hasard(i + 33), i % 2 ? '#5b524f' : '#c4ad97', .35); }
+      const blob = ([X, d, a, b], k) => Array.from({ length: 37 }, (_, i) => { const q = i / 36 * 2 * Math.PI, r = k * (1 + .10 * Math.sin(3 * q + 1) + .06 * Math.sin(5 * q)); return [x + X + a * r * Math.cos(q), y - d + b * r * Math.sin(q)]; });
+      if (o.minerai && v > .01) D.groupe(v, () => { const M = o.minerai; D.ligne(blob(M, 1.06), '#5a3d12', 0, 1, { ferme: 1, plein: '#5a3d12' }); D.ligne(blob(M, 1), '#c9922e', 0, 1, { ferme: 1, plein: '#c9922e' }); for (let i = 0; i < 34; i++) { const q = hasard(i + 11) * 6.283, r = Math.sqrt(hasard(i + 57)) * .82; D.ball_([x + M[0] + M[2] * r * Math.cos(q), y - M[1] + M[3] * r * Math.sin(q)], (.05 + .06 * hasard(i + 91)) * Math.min(1.4, M[2]), i % 3 ? '#f2cc6b' : '#8a5f16', .9); } });
+      if (o.caverne && v > .01) D.groupe(v, () => { const M = o.caverne; D.ligne(blob(M, 1.07), '#d6c3b0', 0, 1, { ferme: 1, plein: '#d6c3b0' }); D.ligne(blob(M, 1), '#1d1a22', 0, 1, { ferme: 1, plein: '#1d1a22' }); for (let i = 0; i < 5; i++) { const X = x + M[0] + M[2] * (-.55 + .27 * i), Y = y - M[1] + M[3] * .80 * Math.sqrt(1 - (-.55 + .27 * i) ** 2); D.ligne([[X - .06, Y + .04], [X, Y - M[3] * (.20 + .16 * hasard(i + 3))], [X + .06, Y + .04]], '#d6c3b0', 0, 1, { ferme: 1, plein: '#d6c3b0' }); } });
+      D.plaque(x, y - .16, w, .32, '#7b5a3c', 1, 0); D.plaque(x, y + .02, w, .16, '#6fae52', 1, 0); for (let X = -w / 2; X < w / 2; X += .32) D.ligne([[x + X, y + .06], [x + X + .05, y + .22]], '#4f8f3d', .045, 1);
+    });
+  },
+  /* the Earth cut in half, made of one kind of rock: radius R units; o.q = the inner ball in units of R (1: no layer apart), o.puits = 1 a shaft from the top to the centre. Gives P(k) = the place in the shaft at k radii from the centre */
+  coupeTerre(x, y, R, o = {}) {
+    const al = o.al ?? 1, q = o.q ?? 1, g = D.g; if (al < .01) return k => [x, y + k * R]; if (al < .985) { D.groupe(al, () => this.coupeTerre(x, y, R, { ...o, al: 1 })); return k => [x, y + k * R]; }
+    D.ball_([x, y], R * 1.045, '#8fc4ff', .30); D.ball_([x, y], R * 1.012, '#2f6fc4', 1); for (let i = 0; i < 6; i++) this.arc(x, y, R, -1.2 + i * 1.08, -.72 + i * 1.08 + .25 * hasard(i), '#58a05a', R * .045, 1);
+    const rond = (r, a, b) => { const u = g.createRadialGradient(D.X(x), D.Y(y), 0, D.X(x), D.Y(y), r * D.u); u.addColorStop(0, a); u.addColorStop(1, b); g.fillStyle = u; g.beginPath(); g.arc(D.X(x), D.Y(y), r * D.u, 0, 7); g.fill(); };
+    if (q < .995) { rond(R * .975, '#cdbfb2', '#b5a598'); for (let i = 0; i < 70; i++) { const r = R * (q + (.955 - q) * hasard(i + 3)), a = hasard(i + 47) * 6.283; if (r > R * q + .05) D.ball_(this.pt(x, y, r, a), .03 * R / 3, '#93826f', .55); } } if (q > .012) rond(R * .975 * q, '#e8a35c', '#c9702e');
+    if (o.puits) { const w = .17 * R; D.plaque(x, y + R * .49, w, R * 1.06, '#fdf3e2', 1, 0); for (const e of [-1, 1]) D.ligne([[x + e * w / 2, y - .04 * R], [x + e * w / 2, y + R * 1.02]], '#6b3a1a', .05, 1); D.ligne([[x - w / 2, y - .04 * R], [x + w / 2, y - .04 * R]], '#6b3a1a', .05, 1); } return k => [x, y + k * R];
+  }
 };

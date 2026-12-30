@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The gravitational field | SPH4U</title>
+<meta name="description" content="On the ground, the Earth pulls every kilogram with 9.8 N. Higher up, underground or near the Moon, this is no longer true. The gravitational field tells you what happens at each place.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<meta property="og:title" content="The gravitational field | SPH4U">
+<meta property="og:description" content="On the ground, the Earth pulls every kilogram with 9.8 N. Higher up, underground or near the Moon, this is no longer true. The gravitational field tells you what happens at each place.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyB.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/phy/champg/lecon.js" defer></script>
+<script src="../../assets/ph3/outils/decor.js" defer></script>
+<script src="../../assets/phy/outils/physique.js" defer></script>
+<script src="../../assets/phy/outils/dynamique.js" defer></script>
+<script src="../../assets/phy/champg/film.js" defer></script>
+<script src="../../assets/phy/champg/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sph4u" data-lesson="champg" data-media="../phy/champg/" data-world="phyB">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Dynamics</a>
+<a href="index.html#E">Light</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sph4u/champg.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Dynamique</l-fr><l-en>Dynamics</l-en></a></p>
+<h1><l-fr>Le champ gravitationnel</l-fr><l-en>The gravitational field</l-en></h1>
+<p class="intro"><l-fr>Au sol, la Terre tire chaque kilogramme avec 9,8 N. Plus haut, sous terre ou près de la Lune, ce n’est plus vrai. Le champ gravitationnel dit ce qui se passe à chaque endroit.</l-fr><l-en>On the ground, the Earth pulls every kilogram with 9.8 N. Higher up, underground or near the Moon, this is no longer true. The gravitational field tells you what happens at each place.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Le champ gravitationnel" data-en="Animated lesson: The gravitational field">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Le champ gravitationnel</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Le champ gravitationnel"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#force"><l-fr>Le champ et la force</l-fr><l-en>The field and the force</l-en></a></li><li><a href="#rapports"><l-fr>Comparer avec la Terre</l-fr><l-en>Comparing with the Earth</l-en></a></li><li><a href="#neutre"><l-fr>Trouver un point neutre</l-fr><l-en>Finding a neutral point</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common traps</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer ce qu’est un champ gravitationnel et ce qui le distingue d’une force</l-fr><l-en>explain what a gravitational field is and how it differs from a force</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>calculer g avec GM/r<sup>2</sup>, au sol, en altitude et sur une autre planète</l-fr><l-en>calculate g with GM/r<sup>2</sup>, on the ground, at altitude and on another planet</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>dire quand on peut garder 9,8 N/kg, et quand il faut recalculer</l-fr><l-en>say when you can use 9.8 N/kg, and when you must recalculate</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>décrire g du centre d’une planète jusque dans l’espace</l-fr><l-en>describe g from the centre of a planet out into space</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>trouver le point où deux champs s’annulent</l-fr><l-en>find the point where two fields cancel</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#fbe0c6">1</button></td><td><l-fr>Une valeur à chaque endroit</l-fr><l-en>A value at every place</l-en></td><td><l-fr>Le champ est un vecteur. Ses flèches pointent vers le centre de la Terre.</l-fr><l-en>The field is a vector. Its arrows point towards the centre of the Earth.</l-en></td><td><l-fr>Si tu connais g à un endroit, tu connais la force sur n’importe quel objet : F<sub>g</sub> = mg.</l-fr><l-en>If you know g at a place, you know the force on any object: F<sub>g</sub> = mg.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#fbe0c6">2</button></td><td><l-fr>D’où vient 9,8?</l-fr><l-en>Where does 9.8 come from?</l-en></td><td><l-fr>6,67 × 10<sup>−11</sup> × 5,97 × 10<sup>24</sup> ÷ (6,38 × 10<sup>6</sup>)<sup>2</sup> = 9,78, donc 9,8 N/kg.</l-fr><l-en>6.67 × 10<sup>−11</sup> × 5.97 × 10<sup>24</sup> ÷ (6.38 × 10<sup>6</sup>)<sup>2</sup> = 9.78, or 9.8 N/kg.</l-en></td><td><l-fr>Ne confonds pas G, la même partout, et g, qui change d’un endroit à l’autre.</l-fr><l-en>Do not mix up G, which is the same everywhere, and g, which changes from place to place.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ddd2fb">3</button></td><td><l-fr>Prendre de l’altitude</l-fr><l-en>Gaining altitude</l-en></td><td><l-fr>mont Logan : (6 380 ÷ 6 386)<sup>2</sup> = 0,998.</l-fr><l-en>Mount Logan: (6,380 ÷ 6,386)<sup>2</sup> = 0.998.</l-en></td><td><l-fr>GPS : (6 380 ÷ 26 580)<sup>2</sup> = 0,058, et 0,058 × 9,8 = 0,56 N/kg.</l-fr><l-en>GPS: (6,380 ÷ 26,580)<sup>2</sup> = 0.058, and 0.058 × 9.8 = 0.56 N/kg.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ddd2fb">4</button></td><td><l-fr>Changer de planète</l-fr><l-en>Changing planets</l-en></td><td><l-fr>Lune : (1/81) ÷ (0,27)<sup>2</sup> = 0,17. Un sixième de 9,8 donne 1,6 N/kg.</l-fr><l-en>Moon: (1/81) ÷ (0.27)<sup>2</sup> = 0.17. One sixth of 9.8 gives 1.6 N/kg.</l-en></td><td><l-fr>Jupiter : 318 ÷ 11,2<sup>2</sup> = 2,5. Comme elle n’a pas de sol, on calcule g au sommet de ses nuages.</l-fr><l-en>Jupiter: 318 ÷ 11.2<sup>2</sup> = 2.5. Since it has no solid ground, g is calculated at the top of its clouds.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ddd2fb">5</button></td><td><l-fr>Descendre au centre</l-fr><l-en>Down to the centre</l-en></td><td><l-fr>La boule sous tes pieds a une masse proportionnelle à r<sup>3</sup>. Divise par r<sup>2</sup> : g est proportionnel à r.</l-fr><l-en>The ball under your feet has a mass proportional to r<sup>3</sup>. Divide by r<sup>2</sup>: g is proportional to r.</l-en></td><td><l-fr>La vraie Terre n’est pas uniforme. Son noyau est très dense : vois « Pour aller plus loin ».</l-fr><l-en>The real Earth is not uniform. Its core is very dense: see “Going further”.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd5">6</button></td><td><l-fr>Entre la Terre et la Lune</l-fr><l-en>Between Earth and Moon</l-en></td><td><l-fr>GM<sub>T</sub>/r<sub>T</sub><sup>2</sup> = GM<sub>L</sub>/r<sub>L</sub><sup>2</sup> donne r<sub>T</sub>/r<sub>L</sub> = √81 = 9. La distance totale, 384 000 km, se partage en 9 parts et 1 part.</l-fr><l-en>GM<sub>E</sub>/r<sub>E</sub><sup>2</sup> = GM<sub>M</sub>/r<sub>M</sub><sup>2</sup> gives r<sub>E</sub>/r<sub>M</sub> = √81 = 9. The total distance, 384,000 km, is shared into 9 parts and 1 part.</l-en></td><td><l-fr>En ce point, chaque champ vaut 0,0033 N/kg. Leur somme est nulle.</l-fr><l-en>At this point, each field is 0.0033 N/kg. Their sum is zero.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd5">7</button></td><td><l-fr>Lire le sous-sol</l-fr><l-en>Reading the ground</l-en></td><td><l-fr>Sur le terrain, on compte en milligals : 1 mGal = 0,000 01 N/kg.</l-fr><l-en>In the field, people count in milligals: 1 mGal = 0.000 01 N/kg.</l-en></td><td><l-fr>Un gisement de 200 m de diamètre, à 250 m sous le sol, change g de moins d’un millionième.</l-fr><l-en>A deposit 200 m across, 250 m below the ground, changes g by less than one millionth.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="force">
+  <h2><l-fr>Le champ et la force</l-fr><l-en>The field and the force</l-en></h2>
+  <div class="fr"><p>La <b>force gravitationnelle</b> agit sur un objet précis. Elle dépend de sa masse. Le <b>champ gravitationnel</b> appartient à l’endroit : il dit quelle force agirait sur chaque kilogramme qu’on y mettrait.</p><p>Cette idée coupe un problème en deux. On trouve d’abord ce que la planète fait à cet endroit : g = GM/r<sup>2</sup>. On y place ensuite n’importe quel objet : F<sub>g</sub> = mg.</p><p><b>N/kg ou m/s<sup>2</sup>?</b> Les deux sont justes. Un newton est un kg·m/s<sup>2</sup>, donc 1 N/kg = 1 m/s<sup>2</sup>. Quand la gravité agit seule, a = F<sub>g</sub>/m = g : la valeur du champ est aussi l’accélération de la chute.</p></div>
+  <div class="en"><p>The <b>gravitational force</b> acts on one particular object. It depends on its mass. The <b>gravitational field</b> belongs to the place: it tells you what force would act on each kilogram you put there.</p><p>This idea cuts a problem in two. First you find what the planet does at that place: g = GM/r<sup>2</sup>. Then you put any object there: F<sub>g</sub> = mg.</p><p><b>N/kg or m/s<sup>2</sup>?</b> Both are right. A newton is a kg·m/s<sup>2</sup>, so 1 N/kg = 1 m/s<sup>2</sup>. When gravity acts alone, a = F<sub>g</sub>/m = g: the value of the field is also the acceleration of a falling object.</p></div>
+</section>
+<section class="notes" id="rapports">
+  <h2><l-fr>Comparer avec la Terre</l-fr><l-en>Comparing with the Earth</l-en></h2>
+  <div class="fr"><p>Pour une autre planète, le plus rapide est de tout exprimer en Terres. G disparaît du calcul.</p><p>g = 9,8 N/kg × (masse en Terres) ÷ (rayon en Terres)<sup>2</sup></p><p><b>Exemple.</b> L’exoplanète LHS 1140 b a 5,6 fois la masse de la Terre et 1,73 fois son rayon.</p><p>g = 9,8 × 5,6 ÷ 1,73<sup>2</sup> = 18 N/kg</p><p>Une personne de 60 kg y aurait un poids de 1 100 N, au lieu de 590 N ici.</p></div>
+  <div class="en"><p>For another planet, the quickest way is to express everything in Earths. G disappears from the calculation.</p><p>g = 9.8 N/kg × (mass in Earths) ÷ (radius in Earths)<sup>2</sup></p><p><b>Example.</b> The exoplanet LHS 1140 b has 5.6 times the mass of the Earth and 1.73 times its radius.</p><p>g = 9.8 × 5.6 ÷ 1.73<sup>2</sup> = 18 N/kg</p><p>A 60 kg person would weigh 1,100 N there, instead of 590 N here.</p></div>
+</section>
+<section class="notes" id="neutre">
+  <h2><l-fr>Trouver un point neutre</l-fr><l-en>Finding a neutral point</l-en></h2>
+  <div class="fr"><ol><li>Entre deux astres, leurs champs sont de sens contraires. Écris qu’ils sont égaux : GM<sub>1</sub>/r<sub>1</sub><sup>2</sup> = GM<sub>2</sub>/r<sub>2</sub><sup>2</sup>.</li><li>Simplifie G, puis prends la racine carrée : r<sub>1</sub>/r<sub>2</sub> = √(M<sub>1</sub>/M<sub>2</sub>).</li><li>Les deux distances font le total : r<sub>1</sub> + r<sub>2</sub> = d.</li><li>Partage d en parts.</li></ol><p><b>Exemple.</b> Deux étoiles sont à 12 millions de km l’une de l’autre. La première est 4 fois plus massive.</p><p>r<sub>1</sub>/r<sub>2</sub> = √4 = 2. On partage donc d en 2 + 1 = 3 parts de 4 millions de km. Le point neutre est à 8 millions de km de la grosse étoile, et à 4 millions de km de la petite.</p><p>Le point neutre est toujours plus près de l’astre le moins massif.</p></div>
+  <div class="en"><ol><li>Between two bodies, their fields point in opposite directions. Write that they are equal: GM<sub>1</sub>/r<sub>1</sub><sup>2</sup> = GM<sub>2</sub>/r<sub>2</sub><sup>2</sup>.</li><li>Cancel G, then take the square root: r<sub>1</sub>/r<sub>2</sub> = √(M<sub>1</sub>/M<sub>2</sub>).</li><li>The two distances make up the total: r<sub>1</sub> + r<sub>2</sub> = d.</li><li>Share d into parts.</li></ol><p><b>Example.</b> Two stars are 12 million km apart. The first is 4 times more massive.</p><p>r<sub>1</sub>/r<sub>2</sub> = √4 = 2. So d is shared into 2 + 1 = 3 parts of 4 million km. The neutral point is 8 million km from the large star and 4 million km from the small one.</p><p>The neutral point is always closer to the less massive body.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common traps</l-en></h2>
+  <div class="fr"><ul><li><b>Utiliser l’altitude pour r.</b> r part du centre. Ajoute toujours le rayon de la planète.</li><li><b>Utiliser GM/r<sup>2</sup> sous le sol.</b> La formule compte toute la masse sous tes pieds. Dans un puits, une partie de cette masse est au-dessus de toi, et ses tractions s’annulent.</li><li><b>Croire qu’il n’y a pas de gravité à un point neutre.</b> Il y a deux champs, mais leur somme est nulle. Un peu plus loin, l’un des deux l’emporte.</li><li><b>Garder 9,8 partout.</b> C’est très bien jusqu’à quelques kilomètres du sol. À 400 km, il reste 8,7 N/kg.</li></ul></div>
+  <div class="en"><ul><li><b>Using the altitude for r.</b> r starts at the centre. Always add the radius of the planet.</li><li><b>Using GM/r<sup>2</sup> underground.</b> The formula counts all the mass under your feet. In a shaft, part of that mass is above you, and its pulls cancel.</li><li><b>Believing there is no gravity at a neutral point.</b> There are two fields, but their sum is zero. A little farther on, one of them wins.</li><li><b>Using 9.8 everywhere.</b> That is fine up to a few kilometres above the ground. At 400 km, 8.7 N/kg is left.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Fabrique une planète</l-fr><l-en>1. Build a planet</l-en></a></li><li><a href="#ex2"><l-fr>2. Que devient g?</l-fr><l-en>2. What happens to g?</l-en></a></li><li><a href="#ex3"><l-fr>3. Du plus faible au plus fort</l-fr><l-en>3. From weakest to strongest</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Trouve le minerai</l-fr><l-en>5. Find the ore</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Fabrique une planète</l-fr><l-en>1. Build a planet</l-en></h2>
+  <p><l-fr>Choisis la masse et le rayon d’une planète, et regarde quelqu’un y sauter. L’élan est toujours le même. LHS 1140 b a été étudiée par une équipe de l’Université de Montréal : sa masse vaut 5,6 fois celle de la Terre, et son rayon 1,73 fois.</l-fr><l-en>Choose the mass and the radius of a planet, and watch someone jump on it. The push is always the same. LHS 1140 b was studied by a team from the Université de Montréal: its mass is 5.6 times that of the Earth, and its radius 1.73 times.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Que devient g?</l-fr><l-en>2. What happens to g?</l-en></h2>
+  <div class="trier" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Du plus faible au plus fort</l-fr><l-en>3. From weakest to strongest</l-en></h2>
+  <p><l-fr>Place ces endroits en ordre, du champ gravitationnel total le plus faible au plus fort.</l-fr><l-en>Put these places in order, from the weakest total gravitational field to the strongest.</l-en></p>
+  <div class="ordre" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <p><l-fr>G = 6,67 × 10<sup>−11</sup> N·m<sup>2</sup>/kg<sup>2</sup>. Masse de la Terre : 5,97 × 10<sup>24</sup> kg.</l-fr><l-en>G = 6.67 × 10<sup>−11</sup> N·m<sup>2</sup>/kg<sup>2</sup>. Mass of the Earth: 5.97 × 10<sup>24</sup> kg.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Trouve le minerai</l-fr><l-en>5. Find the ore</l-en></h2>
+  <p><l-fr>Un gisement est caché sous un terrain plat de 1 200 m. Déplace le gravimètre, prends des mesures, puis décide où forer. Chaque mesure a une petite incertitude.</l-fr><l-en>An ore deposit is hidden under 1,200 m of flat ground. Move the gravity meter, take measurements, then decide where to drill. Each measurement has a small uncertainty.</l-en></p>
+  <div class="perso" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#influence"><l-fr>Une nouvelle à vérifier</l-fr><l-en>A news story to check</l-en></a></li><li><a href="#hudson"><l-fr>La gravité manquante de la baie d’Hudson</l-fr><l-en>The missing gravity of Hudson Bay</l-en></a></li><li><a href="#noyau"><l-fr>La vraie Terre n’est pas uniforme</l-fr><l-en>The real Earth is not uniform</l-en></a></li><li><a href="#metier"><l-fr>Un métier : la géophysique</l-fr><l-en>A career: geophysics</l-en></a></li></ul>
+
+<section class="notes" id="influence">
+  <h2><l-fr>Une nouvelle à vérifier</l-fr><l-en>A news story to check</l-en></h2>
+  <div class="fr"><p>En avril 2026, on a pu lire que le vaisseau d’Artemis II venait d’entrer dans la « sphère d’influence » de la Lune, et que la Lune le tirait maintenant plus fort que la Terre. La NASA place cette limite à environ 66 100 km de la Lune. Vérifie avec g = GM/r<sup>2</sup> :</p><p>Champ de la Lune : 6,67 × 10<sup>−11</sup> × 7,35 × 10<sup>22</sup> ÷ (6,61 × 10<sup>7</sup>)<sup>2</sup> = 0,0011 N/kg</p><p>Champ de la Terre, à environ 320 000 km : 6,67 × 10<sup>−11</sup> × 5,97 × 10<sup>24</sup> ÷ (3,2 × 10<sup>8</sup>)<sup>2</sup> = 0,0039 N/kg</p><p>À cet endroit, la Terre tire encore plus de trois fois plus fort! Les deux champs deviennent égaux bien plus près de la Lune, à 38 000 km.</p><p>Alors, à quoi sert cette sphère? La Terre attire le vaisseau, mais elle attire aussi la Lune, presque de la même façon. Vu de la Lune, seule la petite différence compte. À partir de cette limite, il devient plus simple de calculer la trajectoire autour de la Lune qu’autour de la Terre. C’est une limite de calcul, et non un endroit où les forces s’égalisent.</p><p>Jeremy Hansen est né à London, en Ontario, et a fait son secondaire à Ingersoll. Il est le premier Canadien à avoir fait le tour de la Lune.</p></div>
+  <div class="en"><p>In April 2026, you could read that the Artemis II spacecraft had just entered the Moon’s “sphere of influence”, and that the Moon was now pulling it harder than the Earth. NASA places this boundary about 66,100 km from the Moon. Check it with g = GM/r<sup>2</sup>:</p><p>The Moon’s field: 6.67 × 10<sup>−11</sup> × 7.35 × 10<sup>22</sup> ÷ (6.61 × 10<sup>7</sup>)<sup>2</sup> = 0.0011 N/kg</p><p>The Earth’s field, at about 320,000 km: 6.67 × 10<sup>−11</sup> × 5.97 × 10<sup>24</sup> ÷ (3.2 × 10<sup>8</sup>)<sup>2</sup> = 0.0039 N/kg</p><p>At that place, the Earth still pulls more than three times harder! The two fields become equal much closer to the Moon, at 38,000 km.</p><p>So what is this sphere for? The Earth attracts the spacecraft, but it also attracts the Moon, in almost the same way. Seen from the Moon, only the small difference counts. From this boundary on, it becomes simpler to calculate the path around the Moon than around the Earth. It is a boundary for calculations, not a place where the forces become equal.</p><p>Jeremy Hansen was born in London, Ontario, and went to high school in Ingersoll. He is the first Canadian to have travelled around the Moon.</p></div>
+</section>
+<section class="notes" id="hudson">
+  <h2><l-fr>La gravité manquante de la baie d’Hudson</l-fr><l-en>The missing gravity of Hudson Bay</l-en></h2>
+  <div class="fr"><p>Autour de la baie d’Hudson, g est un peu plus faible que prévu. L’écart ne se sent pas, mais il intrigue les scientifiques depuis longtemps.</p><p>Une partie de l’explication vient de la dernière glaciation. Une calotte de glace d’environ 3 km d’épaisseur couvrait le centre et l’est du Canada. Son poids a enfoncé le sol et poussé la roche du manteau sur les côtés. La glace a fondu, mais la roche revient très lentement. Il manque donc encore de la masse sous la baie, et le sol continue de remonter.</p><p>De 2002 à 2006, les deux satellites jumeaux GRACE ont mesuré ce creux. Ils se suivaient sur la même orbite. Quand le premier survolait une région où g est plus fort, il prenait un peu d’avance, et la distance entre les deux changeait. Ils la mesuraient au millième de millimètre près.</p><p>Résultat : l’ancienne glace explique de 25 à 45 % du déficit. Le reste viendrait des mouvements lents du manteau, qui tirent le continent vers le bas.</p><p>Le Canada mesure sa gravité depuis 1944. Sa base de données contient plus de 755 000 mesures.</p></div>
+  <div class="en"><p>Around Hudson Bay, g is a little weaker than expected. You cannot feel the difference, but it has puzzled scientists for a long time.</p><p>Part of the explanation comes from the last ice age. An ice sheet about 3 km thick covered central and eastern Canada. Its weight pushed the ground down and squeezed the rock of the mantle out to the sides. The ice has melted, but the rock is coming back very slowly. So some mass is still missing under the bay, and the ground is still rising.</p><p>From 2002 to 2006, the twin GRACE satellites measured this low. They followed each other on the same orbit. When the first one flew over a region where g is stronger, it got a little ahead, and the distance between the two changed. They measured it to a thousandth of a millimetre.</p><p>The result: the ancient ice explains 25 to 45% of the deficit. The rest probably comes from slow movements of the mantle, which pull the continent down.</p><p>Canada has been measuring its gravity since 1944. Its database holds more than 755,000 measurements.</p></div>
+</section>
+<section class="notes" id="noyau">
+  <h2><l-fr>La vraie Terre n’est pas uniforme</l-fr><l-en>The real Earth is not uniform</l-en></h2>
+  <div class="fr"><p>Dans une Terre uniforme, g diminuerait dès le premier mètre de descente. Dans la vraie Terre, il augmente d’abord un peu!</p><p>C’est à cause du noyau de fer. Il ne prend que la moitié du rayon de la Terre, environ, mais il contient presque un tiers de sa masse. Quand tu descends dans le manteau, tu perds la traction de la roche légère au-dessus de toi, mais tu te rapproches de ce noyau très dense. Les deux effets se compensent presque, et g reste voisin de 10 N/kg.</p><p>Le maximum, 10,7 N/kg, se trouve juste au-dessus du noyau, à environ 2 900 km de profondeur. Vérifie : la masse du noyau est de 1,94 × 10<sup>24</sup> kg, et son rayon de 3,48 × 10<sup>6</sup> m.</p><p>g = 6,67 × 10<sup>−11</sup> × 1,94 × 10<sup>24</sup> ÷ (3,48 × 10<sup>6</sup>)<sup>2</sup> = 10,7 N/kg</p><p>Ensuite, g diminue presque en ligne droite jusqu’à zéro. Personne n’y est jamais allé : on connaît l’intérieur de la Terre grâce aux ondes des tremblements de terre.</p></div>
+  <div class="en"><p>In a uniform Earth, g would start to drop from the very first metre of the descent. In the real Earth, it first increases a little!</p><p>The iron core is the reason. It takes up only about half of the Earth’s radius, but it holds almost a third of its mass. When you go down through the mantle, you lose the pull of the light rock above you, but you get closer to this very dense core. The two effects almost balance, and g stays close to 10 N/kg.</p><p>The maximum, 10.7 N/kg, is found just above the core, at a depth of about 2,900 km. Check it: the mass of the core is 1.94 × 10<sup>24</sup> kg, and its radius is 3.48 × 10<sup>6</sup> m.</p><p>g = 6.67 × 10<sup>−11</sup> × 1.94 × 10<sup>24</sup> ÷ (3.48 × 10<sup>6</sup>)<sup>2</sup> = 10.7 N/kg</p><p>After that, g drops almost in a straight line down to zero. Nobody has ever been there: we know the inside of the Earth thanks to the waves of earthquakes.</p></div>
+</section>
+<section class="notes" id="metier">
+  <h2><l-fr>Un métier : la géophysique</l-fr><l-en>A career: geophysics</l-en></h2>
+  <div class="fr"><p>En géophysique, on étudie ce qu’on ne voit pas : le sous-sol. On mesure la gravité, le magnétisme ou les vibrations à la surface, puis on calcule ce qui se cache dessous.</p><p>À Voisey’s Bay, au Labrador, un gisement de nickel appelé l’Ovoïde a été étudié ainsi : l’Université de la Colombie-Britannique fait travailler ses classes sur 1 900 mesures de gravité prises autour de lui.</p><p>Le gravimètre CG-6, fabriqué à Concord, au nord de Toronto, pèse 5,5 kg. À l’intérieur, une petite masse pend à un ressort de quartz. Si g change, le ressort s’étire un tout petit peu plus. L’écran affiche jusqu’à 0,1 microgal, soit un dix-milliardième de g.</p><p>Ces appareils servent aussi à trouver des cavités avant de construire, à suivre l’eau souterraine et à préparer des fouilles archéologiques. On apprend ce métier à l’université, en géophysique, en physique ou en génie géologique.</p></div>
+  <div class="en"><p>In geophysics, you study what cannot be seen: what lies underground. You measure gravity, magnetism or vibrations at the surface, then you calculate what is hidden below.</p><p>At Voisey’s Bay, in Labrador, a nickel deposit called the Ovoid was studied this way: the University of British Columbia has its classes work on 1,900 gravity measurements taken around it.</p><p>The CG-6 gravity meter, made in Concord, north of Toronto, weighs 5.5 kg. Inside, a small mass hangs from a quartz spring. If g changes, the spring stretches a tiny bit more. The screen shows down to 0.1 microgal, or one ten-billionth of g.</p><p>These devices are also used to find cavities before building, to follow groundwater and to prepare archaeological digs. You learn this work at university, in geophysics, physics or geological engineering.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.canada.ca/fr/agence-spatiale/nouvelles/2026/04/au-dela-de-la-lune--les-astronautes-dartemis-ii-se-rendent-plus-loin-de-la-terre-que-quiconque-avant-eux.html">Agence spatiale canadienne, Artemis II autour de la Lune</a></li><li><a href="https://www.nasa.gov/?p=981257">NASA, Artemis II et la sphère d’influence de la Lune (en anglais)</a></li><li><a href="https://www.asc-csa.gc.ca/eng/astronauts/canadian/active/bio-jeremy-hansen.asp">Agence spatiale canadienne, biographie de Jeremy Hansen (en anglais)</a></li><li><a href="https://parcs.canada.ca/pn-np/yt/kluane/nature">Parcs Canada, le mont Logan</a></li><li><a href="https://www.eurekalert.org/news-releases/1050853">Université de Montréal, l’exoplanète LHS 1140 b (en anglais)</a></li><li><a href="https://pdf.arxiv.org/abs/2310.15490">Cadieux et ses collègues, masse et rayon de LHS 1140 b (en anglais)</a></li><li><a href="https://phys.libretexts.org/Courses/Prince_Georges_Community_College/General_Physics_I%3A_Classical_Mechanics/54%3A_Gravity/54.05%3A_Earth_Density_Model">LibreTexts, la gravité à l’intérieur de la Terre (en anglais)</a></li><li><a href="https://cfa.harvard.edu/news/rebounding-ice-age">Center for Astrophysics, la gravité de la baie d’Hudson (en anglais)</a></li><li><a href="https://livescience.com/1507-weird-gravity-canada-blamed-hefty-glaciers.html">Live Science, la calotte de glace et les satellites GRACE (en anglais)</a></li><li><a href="https://ouvert.canada.ca/data/fr/dataset/5a4e46fe-3e52-57ce-9335-832b5e79fecc">Gouvernement du Canada, compilation de données gravimétriques</a></li><li><a href="https://microglacoste.com/wp-content/uploads/2019/01/CG-6-Brochure_R5.pdf">Scintrex, le gravimètre CG-6 (en anglais)</a></li><li><a href="https://www.eoas.ubc.ca/courses/eosc350/content/casehist/voisey/survey.html">Université de la Colombie-Britannique, Voisey’s Bay (en anglais)</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : B1.4</l-fr><l-en>SPH4U curriculum (codes of the French document): B1.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="gravitation.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La gravitation universelle</l-fr><l-en>Universal gravitation</l-en></a>
+<a rel="next" href="satellites.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Les satellites</l-fr><l-en>Satellites</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sph4u/champg.html" data-title="Le champ gravitationnel | SPH4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Dynamique</a>
+<a data-to="index.html#E">Lumière</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sph4u/champg.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
