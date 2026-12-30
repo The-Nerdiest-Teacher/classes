@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les mycètes | SBI3U</title>
+<meta name="description" content="Le champignon que tu ramasses n’est que le fruit. L’organisme, lui, est un réseau de fils blancs qui traverse le sol, digère le bois en dehors de lui, nourrit les arbres et fabrique des spores par milliards.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/bi3/mycetes/lecon.js" defer></script>
+<script src="../assets/bi3/outils/commun.js" defer></script>
+<script src="../assets/bi3/outils/vivant.js" defer></script>
+<script src="../assets/bi3/outils/nature.js" defer></script>
+<script src="../assets/bi3/mycetes/film.js" defer></script>
+<script src="../assets/bi3/mycetes/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sbi3u" data-lesson="mycetes" data-media="../bi3/mycetes/" data-world="bi3B">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Biodiversité</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mitose, évolution, bactérie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sbi3u/mycetes.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Biodiversité</l-fr><l-en>Diversity of living things</l-en></a></p>
+<h1><l-fr>Les mycètes</l-fr><l-en>Fungi</l-en></h1>
+<p class="intro"><l-fr>Le champignon que tu ramasses n’est que le fruit. L’organisme, lui, est un réseau de fils blancs qui traverse le sol, digère le bois en dehors de lui, nourrit les arbres et fabrique des spores par milliards.</l-fr><l-en>The mushroom you pick is only the fruit. The organism itself is a network of white threads running through the soil, digesting wood outside its own body, feeding trees and making spores by the billions.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Les mycètes" data-en="Animated lesson: Fungi">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Les mycètes</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Les mycètes"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#donne"><l-fr>Qui donne quoi</l-fr><l-en>Who gives what</l-en></a></li><li><a href="#nombres"><l-fr>Les nombres à retenir</l-fr><l-en>The numbers to remember</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>The traps</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Expliquer pourquoi le champignon qu’on ramasse n’est que le fruit du mycélium.</l-fr><l-en>Explain why the mushroom you pick is only the fruit of the mycelium.</l-en></span><button type="button" data-voir="0"><l-fr>Revoir</l-fr><l-en>Watch</l-en></button></li><li><span><l-fr>Décrire la digestion externe et dire pourquoi les mycètes sont indispensables au sol.</l-fr><l-en>Describe external digestion and say why fungi are vital to the soil.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Distinguer la reproduction asexuée et sexuée des mycètes, et dire ce qu’est une levure.</l-fr><l-en>Tell asexual from sexual reproduction in fungi, and say what a yeast is.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Expliquer la fermentation dans le pain et reconnaître les mycètes de la cuisine.</l-fr><l-en>Explain fermentation in bread and recognize the fungi of the kitchen.</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Dire ce qu’est une mycorhize et ce que chaque partenaire donne à l’autre.</l-fr><l-en>Say what a mycorrhiza is and what each partner gives the other.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Expliquer ce qu’est un lichen et pourquoi il pousse là où rien ne pousse.</l-fr><l-en>Explain what a lichen is and why it grows where nothing else does.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Donner un mycète qui nuit et un mycète qui soigne, avec un exemple canadien.</l-fr><l-en>Give a fungus that harms and a fungus that heals, with a Canadian example.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="0" style="--c:#e3d3b8">0</button></td><td><l-fr>Ce que tu vois n’est que le fruit</l-fr><l-en>What you see is only the fruit</l-en></td><td><l-fr>Le chapeau est le fruit ; l’organisme est le mycélium, un réseau d’hyphes dans le sol ou le bois.</l-fr><l-en>The cap is the fruit; the organism is the mycelium, a network of hyphae in the soil or the wood.</l-en></td><td><l-fr>La paroi d’un mycète contient de la chitine, pas de la cellulose comme celle d’une plante.</l-fr><l-en>A fungal wall contains chitin, not cellulose like a plant’s.</l-en></td></tr><tr><td><button type="button" data-voir="1" style="--c:#e3d3b8">1</button></td><td><l-fr>Manger en dehors de soi</l-fr><l-en>Eating outside yourself</l-en></td><td><l-fr>Digestion externe : les enzymes sortent, la nourriture est digérée dehors, puis absorbée.</l-fr><l-en>External digestion: the enzymes go out, the food is digested outside, then absorbed.</l-en></td><td><l-fr>Les saprophytes décomposent le bois et les feuilles, et rendent les éléments au sol.</l-fr><l-en>Saprobes break down wood and leaves, and give the elements back to the soil.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffd08a">2</button></td><td><l-fr>Des spores par milliards</l-fr><l-en>Spores by the billions</l-en></td><td><l-fr>Une spore est une cellule qui voyage : légère, résistante, emportée par le vent ou par un animal.</l-fr><l-en>A spore is a travelling cell: light, tough, carried by the wind or by an animal.</l-en></td><td><l-fr>Asexuée : des spores identiques au parent. Sexuée : deux mycéliums fusionnent, souvent quand le milieu devient dur.</l-fr><l-en>Asexual: spores identical to the parent. Sexual: two mycelia fuse, often when the place turns hard.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffd08a">3</button></td><td><l-fr>La levure et la moisissure dans ta cuisine</l-fr><l-en>Yeast and mould in your kitchen</l-en></td><td><l-fr>La levure mange le sucre et rejette du dioxyde de carbone et de l’alcool : c’est la fermentation.</l-fr><l-en>Yeast eats sugar and gives off carbon dioxide and alcohol: that is fermentation.</l-en></td><td><l-fr>Le froid ralentit un mycète, il ne l’arrête pas : une moisissure pousse aussi au réfrigérateur.</l-fr><l-en>Cold slows a fungus down, it does not stop it: mould grows in the fridge too.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe3b8">4</button></td><td><l-fr>Les mycorhizes</l-fr><l-en>Mycorrhizae</l-en></td><td><l-fr>Une mycorhize est une association entre un mycète et les racines d’une plante : sucre d’un côté, eau et minéraux de l’autre.</l-fr><l-en>A mycorrhiza is a partnership between a fungus and a plant’s roots: sugar one way, water and minerals the other.</l-en></td><td><l-fr>Presque 90 % des plantes vasculaires vivent avec un partenaire mycorhizien.</l-fr><l-en>Nearly 90% of vascular plants live with a mycorrhizal partner.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#cfe3b8">5</button></td><td><l-fr>Les lichens</l-fr><l-en>Lichens</l-en></td><td><l-fr>Un lichen est un mycète et un partenaire photosynthétique (algue verte ou cyanobactérie) qui vivent ensemble.</l-fr><l-en>A lichen is a fungus and a photosynthetic partner (a green alga or a cyanobacterium) living together.</l-en></td><td><l-fr>Il pousse de quelques millimètres par an, sur la roche nue ou l’écorce, et disparaît quand l’air est pollué.</l-fr><l-en>It grows a few millimetres a year, on bare rock or bark, and disappears where the air is polluted.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#f7b3bd">6</button></td><td><l-fr>Contre nous, et pour nous</l-fr><l-en>Against us, and for us</l-en></td><td><l-fr>Le syndrome du museau blanc est causé par un champignon microscopique, <i>Pseudogymnoascus destructans</i>, qui attaque les chauves-souris pendant leur hibernation.</l-fr><l-en>White-nose syndrome is caused by a microscopic fungus, <i>Pseudogymnoascus destructans</i>, which attacks bats during hibernation.</l-en></td><td><l-fr>La pénicilline, le premier antibiotique, vient d’une moisissure du genre <i>Penicillium</i>.</l-fr><l-en>Penicillin, the first antibiotic, comes from a mould of the genus <i>Penicillium</i>.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="donne">
+  <h2><l-fr>Qui donne quoi</l-fr><l-en>Who gives what</l-en></h2>
+  <div class="fr"><div class="defile"><table class="compare"><thead><tr><td></td><th scope="col">Mycorhize</th><th scope="col">Lichen</th></tr></thead><tbody>
+      <tr><th scope="row">Les partenaires</th><td>un mycète et les racines d’une plante</td><td>un mycète et une algue verte ou une cyanobactérie</td></tr>
+      <tr><th scope="row">Le mycète donne</th><td>eau, phosphore, autres minéraux, surface d’absorption</td><td>eau, minéraux, abri contre la sécheresse et le soleil</td></tr>
+      <tr><th scope="row">L’autre donne</th><td>du sucre fabriqué par photosynthèse</td><td>du sucre fabriqué par photosynthèse</td></tr>
+      <tr><th scope="row">Où</th><td>presque 90 % des plantes</td><td>roche nue, écorce, toundra</td></tr>
+      </tbody></table></div></div>
+  <div class="en"><div class="defile"><table class="compare"><thead><tr><td></td><th scope="col">Mycorrhiza</th><th scope="col">Lichen</th></tr></thead><tbody>
+      <tr><th scope="row">The partners</th><td>a fungus and the roots of a plant</td><td>a fungus and a green alga or a cyanobacterium</td></tr>
+      <tr><th scope="row">The fungus gives</th><td>water, phosphorus, other minerals, absorbing surface</td><td>water, minerals, shelter from dryness and sun</td></tr>
+      <tr><th scope="row">The other gives</th><td>sugar made by photosynthesis</td><td>sugar made by photosynthesis</td></tr>
+      <tr><th scope="row">Where</th><td>nearly 90% of plants</td><td>bare rock, bark, tundra</td></tr>
+      </tbody></table></div></div>
+</section>
+<section class="notes" id="nombres">
+  <h2><l-fr>Les nombres à retenir</l-fr><l-en>The numbers to remember</l-en></h2>
+  <div class="fr"><div class="defile"><table class="compare"><tbody>
+      <tr><th scope="row">La plus grande armillaire connue</th><td>plus de 2 000 acres, en Oregon</td></tr>
+      <tr><th scope="row">Plantes qui ont une mycorhize</th><td>presque 90 %</td></tr>
+      <tr><th scope="row">Croissance d’un lichen</th><td>quelques millimètres par an</td></tr>
+      <tr><th scope="row">Museau blanc, premières années</th><td>mortalité qui peut dépasser 90 %</td></tr>
+      <tr><th scope="row">Pénicilline</th><td>moisissure trouvée en 1928, médicament à partir de 1940</td></tr>
+      </tbody></table></div></div>
+  <div class="en"><div class="defile"><table class="compare"><tbody>
+      <tr><th scope="row">The largest Armillaria known</th><td>more than 2,000 acres, in Oregon</td></tr>
+      <tr><th scope="row">Plants with a mycorrhiza</th><td>nearly 90%</td></tr>
+      <tr><th scope="row">Growth of a lichen</th><td>a few millimetres a year</td></tr>
+      <tr><th scope="row">White-nose syndrome, first years</th><td>death rate that can pass 90%</td></tr>
+      <tr><th scope="row">Penicillin</th><td>mould found in 1928, a medicine from 1940</td></tr>
+      </tbody></table></div></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>The traps</l-en></h2>
+  <div class="fr"><div class="defile"><table class="compare"><thead><tr><th scope="col">On dit souvent</th><th scope="col">En fait</th></tr></thead><tbody>
+      <tr><td>« Le champignon, c’est le chapeau. »</td><td>Le chapeau est le fruit. L’organisme est le mycélium, dans le sol ou le bois.</td></tr>
+      <tr><td>« Un champignon est une plante. »</td><td>Il ne fait pas de photosynthèse, et sa paroi est en chitine, pas en cellulose.</td></tr>
+      <tr><td>« Les moisissures sont sales. »</td><td>Elles décomposent, et certaines nous nourrissent ou nous soignent. D’autres gâtent les aliments.</td></tr>
+      <tr><td>« Le lichen est une plante de roche. »</td><td>Ce sont deux êtres vivants ensemble : un mycète et un partenaire qui photosynthétise.</td></tr>
+      <tr><td>« Les mycètes attaquent les arbres. »</td><td>Quelques-uns, oui. Mais presque 90 % des plantes vivent avec un mycète sur leurs racines.</td></tr>
+      <tr><td>« Au froid, rien ne pousse. »</td><td>Une moisissure pousse au réfrigérateur, lentement ; le museau blanc attaque des chauves-souris en hiver.</td></tr>
+      </tbody></table></div></div>
+  <div class="en"><div class="defile"><table class="compare"><thead><tr><th scope="col">People often say</th><th scope="col">In fact</th></tr></thead><tbody>
+      <tr><td>“The fungus is the cap.”</td><td>The cap is the fruit. The organism is the mycelium, in the soil or the wood.</td></tr>
+      <tr><td>“A mushroom is a plant.”</td><td>It does no photosynthesis, and its wall is chitin, not cellulose.</td></tr>
+      <tr><td>“Moulds are dirty.”</td><td>They decompose, and some feed us or heal us. Others spoil food.</td></tr>
+      <tr><td>“A lichen is a rock plant.”</td><td>It is two living things together: a fungus and a partner that photosynthesizes.</td></tr>
+      <tr><td>“Fungi attack trees.”</td><td>A few do. But nearly 90% of plants live with a fungus on their roots.</td></tr>
+      <tr><td>“Nothing grows in the cold.”</td><td>Mould grows in the fridge, slowly; white-nose syndrome attacks bats in winter.</td></tr>
+      </tbody></table></div></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Le tronc qui disparaît</l-fr><l-en>1. The log that disappears</l-en></a></li><li><a href="#ex2"><l-fr>2. Avec ou sans partenaire</l-fr><l-en>2. With or without a partner</l-en></a></li><li><a href="#ex3"><l-fr>3. Les pièces d’un mycète</l-fr><l-en>3. The parts of a fungus</l-en></a></li><li><a href="#ex4"><l-fr>4. Mycète ou pas?</l-fr><l-en>4. Fungus or not?</l-en></a></li><li><a href="#ex5"><l-fr>5. Dans une mycorhize, qui donne quoi?</l-fr><l-en>5. In a mycorrhiza, who gives what?</l-en></a></li><li><a href="#ex6"><l-fr>6. Chaque mot, sa définition</l-fr><l-en>6. Each word and its meaning</l-en></a></li><li><a href="#ex7"><l-fr>7. La vie d’un mycète, dans l’ordre</l-fr><l-en>7. The life of a fungus, in order</l-en></a></li><li><a href="#ex8"><l-fr>8. Compter avec les mycètes</l-fr><l-en>8. Counting with fungi</l-en></a></li><li><a href="#ex9"><l-fr>9. Vrai ou faux?</l-fr><l-en>9. True or false?</l-en></a></li><li><a href="#ex10"><l-fr>10. Explique</l-fr><l-en>10. Explain</l-en></a></li><li><a href="#ex11"><l-fr>11. Les mots de la leçon</l-fr><l-en>11. The words of the lesson</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Le tronc qui disparaît</l-fr><l-en>1. The log that disappears</l-en></h2>
+  <p><l-fr>Une spore tombe sur un tronc mort. Choisis l’humidité et la température, puis regarde le mycélium se répandre et le tronc perdre sa masse. Quand les champignons apparaissent-ils?</l-fr><l-en>A spore lands on a dead log. Choose the humidity and the temperature, then watch the mycelium spread and the log lose mass. When do the mushrooms appear?</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Avec ou sans partenaire</l-fr><l-en>2. With or without a partner</l-en></h2>
+  <p><l-fr>Deux semis, l’un avec une mycorhize, l’autre sans. Fais varier le phosphore du sol et la sécheresse. Dans quel sol le partenaire aide-t-il le plus? Dans lequel coûte-t-il plus qu’il ne rapporte?</l-fr><l-en>Two seedlings, one with a mycorrhiza, one without. Change the phosphorus in the soil and the drought. In which soil does the partner help most? In which does it cost more than it brings?</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Les pièces d’un mycète</l-fr><l-en>3. The parts of a fungus</l-en></h2>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Mycète ou pas?</l-fr><l-en>4. Fungus or not?</l-en></h2>
+  <div class="trierphotos" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Dans une mycorhize, qui donne quoi?</l-fr><l-en>5. In a mycorrhiza, who gives what?</l-en></h2>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Chaque mot, sa définition</l-fr><l-en>6. Each word and its meaning</l-en></h2>
+  <div class="associer" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. La vie d’un mycète, dans l’ordre</l-fr><l-en>7. The life of a fungus, in order</l-en></h2>
+  <div class="ordre" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Compter avec les mycètes</l-fr><l-en>8. Counting with fungi</l-en></h2>
+  <div class="calcul" data-exercice="7"></div>
+</section>
+<section class="notes" id="ex9">
+  <h2><l-fr>9. Vrai ou faux?</l-fr><l-en>9. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="8"></div>
+</section>
+<section class="notes" id="ex10">
+  <h2><l-fr>10. Explique</l-fr><l-en>10. Explain</l-en></h2>
+  <div class="ecrit" data-exercice="9"></div>
+</section>
+<section class="notes" id="ex11">
+  <h2><l-fr>11. Les mots de la leçon</l-fr><l-en>11. The words of the lesson</l-en></h2>
+  <div class="cartes" data-exercice="10"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#fleming"><l-fr>La boîte oubliée de 1928</l-fr><l-en>The forgotten dish of 1928</l-en></a></li><li><a href="#museau"><l-fr>Le museau blanc, dans nos cavernes</l-fr><l-en>White-nose syndrome, in our caves</l-en></a></li><li><a href="#armillaire"><l-fr>Le plus grand être vivant connu</l-fr><l-en>The largest living thing known</l-en></a></li></ul>
+
+<section class="notes" id="fleming">
+  <h2><l-fr>La boîte oubliée de 1928</l-fr><l-en>The forgotten dish of 1928</l-en></h2>
+  <div class="fr"><p>En septembre 1928, Alexander Fleming revient de vacances. Une boîte de Petri couverte de staphylocoques est restée sur sa paillasse, sans être mise à l’étuve. Une spore de moisissure y est tombée, venue probablement d’un laboratoire de l’étage du dessous. Autour de la tache verte, Fleming voit un anneau clair : les bactéries y ont été détruites.</p>
+      <p>Il identifie la moisissure comme un <i>Penicillium</i> et appelle « pénicilline » la substance qu’elle fabrique. Mais il la voit surtout comme un antiseptique à mettre sur une plaie, et il n’arrive pas à en purifier assez.</p>
+      <p>Ce sont Howard Florey et Ernst Chain qui, en 1940, montrent qu’injectée, elle guérit une infection. La production industrielle suit pendant la Seconde Guerre mondiale. Les trois hommes reçoivent le prix Nobel de médecine en 1945. Une moisissure oubliée sur une paillasse a changé la médecine.</p></div>
+  <div class="en"><p>In September 1928, Alexander Fleming came back from holiday. A petri dish covered in staphylococci had been left on his bench and never put in the incubator. A mould spore had fallen into it, probably from a laboratory on the floor below. Around the green patch, Fleming saw a clear ring: the bacteria there had been destroyed.</p>
+      <p>He identified the mould as a <i>Penicillium</i> and called the substance it made “penicillin”. But he mostly saw it as an antiseptic to put on a wound, and he could not purify enough of it.</p>
+      <p>It was Howard Florey and Ernst Chain who, in 1940, showed that injected, it cured an infection. Industrial production followed during the Second World War. The three men received the Nobel Prize in Medicine in 1945. A mould forgotten on a bench changed medicine.</p></div>
+</section>
+<section class="notes" id="museau">
+  <h2><l-fr>Le museau blanc, dans nos cavernes</l-fr><l-en>White-nose syndrome, in our caves</l-en></h2>
+  <div class="fr"><p>Le syndrome du museau blanc est une infection causée par un champignon microscopique, <i>Pseudogymnoascus destructans</i>. Il aime le froid et l’humidité : exactement les conditions d’une caverne en hiver. Pendant que la chauve-souris hiberne, il s’introduit dans ses tissus et dessine des taches blanches sur le museau, les oreilles et les ailes.</p>
+      <p>L’animal se réveille trop souvent et trop tôt. Chaque réveil coûte de l’énergie, et il n’y a aucun insecte à manger en février. On retrouve les individus touchés avec peu ou pas de réserves de graisse. Les premières années après l’arrivée de la maladie dans une population, la mortalité peut dépasser 90 %.</p>
+      <p>Le champignon viendrait d’Europe, probablement transporté par un humain. Le gouvernement du Canada a inscrit trois espèces de chauves-souris sur la Liste des espèces en péril à cause de cette maladie. Avant et après chaque visite d’une caverne, il faut décontaminer bottes et vêtements, et visiter les sites sains avant les sites touchés.</p></div>
+  <div class="en"><p>White-nose syndrome is an infection caused by a microscopic fungus, <i>Pseudogymnoascus destructans</i>. It likes cold and damp: exactly the conditions of a cave in winter. While the bat hibernates, it works its way into its tissue and draws white patches on the muzzle, the ears and the wings.</p>
+      <p>The animal wakes too often and too early. Every waking costs energy, and there is no insect to eat in February. Affected bats are found with little or no fat left. In the first years after the disease reaches a population, mortality can pass 90%.</p>
+      <p>The fungus is thought to come from Europe, probably carried by a human. The Government of Canada has added three bat species to the List of Species at Risk because of this disease. Before and after every visit to a cave, boots and clothes must be decontaminated, and healthy sites should be visited before affected ones.</p></div>
+</section>
+<section class="notes" id="armillaire">
+  <h2><l-fr>Le plus grand être vivant connu</l-fr><l-en>The largest living thing known</l-en></h2>
+  <div class="fr"><p>Dans l’est de l’Oregon, des forestiers cherchaient pourquoi des pins mouraient par taches. En suivant les fils blancs sous l’écorce et dans le sol, puis en comparant l’ADN des échantillons, ils ont découvert qu’il s’agissait d’un seul individu : une armillaire, <i>Armillaria solidipes</i>, dont le mycélium couvre plus de 2 000 acres.</p>
+      <p>Personne ne « voit » cet organisme. Ce qu’on aperçoit à l’automne, ce sont de petits bouquets de champignons miel, et le reste de l’année, des rubans noirs et des fils blancs sous l’écorce des arbres malades.</p>
+      <p>Son âge est estimé à plusieurs milliers d’années. Il grandit de quelques dizaines de centimètres par an, en continu, depuis une seule spore. On trouve des armillaires partout au Canada : la prochaine fois que tu verras un tronc dont l’écorce se détache, regarde dessous.</p></div>
+  <div class="en"><p>In eastern Oregon, foresters were trying to find out why pines were dying in patches. By following the white threads under the bark and in the soil, then comparing the DNA of the samples, they found it was a single individual: an <i>Armillaria solidipes</i> whose mycelium covers more than 2,000 acres.</p>
+      <p>Nobody ever “sees” that organism. What shows up in autumn are small clumps of honey mushrooms, and for the rest of the year black ribbons and white threads under the bark of sick trees.</p>
+      <p>Its age is estimated at several thousand years. It grows a few tens of centimetres a year, without stopping, from a single spore. Armillaria is found all over Canada: next time you see a trunk whose bark is peeling, look underneath.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/biology-2e/pages/24-1-characteristics-of-fungi"><l-fr>OpenStax, <i>Biology 2<sup>e</sup></i>, 24.1 « Characteristics of Fungi » (chitine, hyphes et mycélium, digestion externe, saprophytes, levures et bourgeonnement, armillaire de plus de 2 000 acres)</l-fr><l-en>OpenStax, <i>Biology 2<sup>e</sup></i>, 24.1 “Characteristics of Fungi” (chitin, hyphae and mycelium, external digestion, saprobes, yeasts and budding, Armillaria over 2,000 acres)</l-en></a></li><li><a href="https://openstax.org/books/biology-2e/pages/24-3-ecology-of-fungi"><l-fr>OpenStax, <i>Biology 2<sup>e</sup></i>, 24.3 « Ecology of Fungi » (presque 90 % des plantes vasculaires, lichens, croissance de quelques millimètres par an, sensibilité à la pollution)</l-fr><l-en>OpenStax, <i>Biology 2<sup>e</sup></i>, 24.3 “Ecology of Fungi” (nearly 90% of vascular plants, lichens, growth of a few millimetres a year, sensitivity to pollution)</l-en></a></li><li><a href="https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/sante-animale/maladies-animales/liste-maladies-animales/syndrome-museau-blanc"><l-fr>Gouvernement du Québec, « Syndrome du museau blanc » (<i>Pseudogymnoascus destructans</i>, réveil hâtif, réserves de graisse, mortalité de plus de 90 %, décontamination)</l-fr><l-en>Government of Quebec, “White-nose syndrome” (<i>Pseudogymnoascus destructans</i>, early waking, fat reserves, over 90% mortality, decontamination)</l-en></a></li><li><a href="https://www.canada.ca/fr/environnement-changement-climatique/services/registre-public-especes-peril/fiches-information/chauves-souris-syndrome-museau-blanc.html"><l-fr>Environnement et Changement climatique Canada, « Les chauves-souris et le syndrome du museau blanc » (trois espèces inscrites à la Liste des espèces en péril)</l-fr><l-en>Environment and Climate Change Canada, “Bats and white-nose syndrome” (three species added to the List of Species at Risk)</l-en></a></li><li><a href="https://www.hww.ca/assets/pdfs/factsheets/caribou-fr.pdf"><l-fr>Faune et flore du pays, « Le caribou » (l’hiver, les caribous se nourrissent principalement de lichens terricoles, qu’ils repèrent à l’odorat sous la neige)</l-fr><l-en>Hinterland Who’s Who, “Caribou” (in winter caribou feed mostly on ground lichens, which they find by smell under the snow)</l-en></a></li><li><a href="https://sciencehistory.org/education/scientific-biographies/alexander-fleming/"><l-fr>Science History Institute, « Alexander Fleming » (la boîte oubliée de 1928, le <i>Penicillium</i>, Florey et Chain en 1940, le prix Nobel de 1945)</l-fr><l-en>Science History Institute, “Alexander Fleming” (the forgotten dish of 1928, the <i>Penicillium</i>, Florey and Chain in 1940, the 1945 Nobel Prize)</l-en></a></li><li><a href="https://www.inaturalist.org/photos/173503180"><l-fr>Photo de Mark Richman (Penicillium, CC BY 4.0), iNaturalist</l-fr><l-en>Photo by Mark Richman (Penicillium, CC BY 4.0), iNaturalist</l-en></a></li><li><a href="https://www.inaturalist.org/photos/537160420"><l-fr>Photo de Pablo H Capovilla (Rhizopus stolonifer, CC BY 4.0), détourée, iNaturalist</l-fr><l-en>Photo by Pablo H Capovilla (Rhizopus stolonifer, CC BY 4.0), cut out, iNaturalist</l-en></a></li><li><a href="https://www.inaturalist.org/photos/770659905"><l-fr>Photo de Deniz Wilson (Penicillium digitatum, CC BY 4.0), détourée, iNaturalist</l-fr><l-en>Photo by Deniz Wilson (Penicillium digitatum, CC BY 4.0), cut out, iNaturalist</l-en></a></li><li><a href="https://www.inaturalist.org/"><l-fr>Photos dans le domaine public (CC0), iNaturalist : Alexandra Gillespie, Andy Wallace, Barbara Terhal, Ben Keen, Bruce Cook, Christian Kahle, dande, davidbroadland, Eric Bartkowski, Erin Springinotic, Garrett Taylor, Ian Whyte, inthecave, JAMES NELSON, Jason Webb, Jim, paleobiome, Peta McDonald, Scott, Stephen James McWilliam, Troy McConaghy, Yehor Yatsiuk</l-fr><l-en>Photos in the public domain (CC0), iNaturalist: Alexandra Gillespie, Andy Wallace, Barbara Terhal, Ben Keen, Bruce Cook, Christian Kahle, dande, davidbroadland, Eric Bartkowski, Erin Springinotic, Garrett Taylor, Ian Whyte, inthecave, JAMES NELSON, Jason Webb, Jim, paleobiome, Peta McDonald, Scott, Stephen James McWilliam, Troy McConaghy, Yehor Yatsiuk</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI3U : B1.3, B2.1, B2.4</l-fr><l-en>SBI3U curriculum (codes of the French document): B1.3, B2.1, B2.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="protistes.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les protistes</l-fr><l-en>Protists</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biologie, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sbi3u/mycetes.html" data-title="Fungi | SBI3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Diversity</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mitosis, evolution, bacteria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sbi3u/mycetes.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biology, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
