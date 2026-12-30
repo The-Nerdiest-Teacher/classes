@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibrations, période et fréquence | SPH3U</title>
+<meta name="description" content="Une balançoire, un cœur, une corde de guitare : beaucoup de choses vont et viennent de façon régulière. Tu vas apprendre à décrire ces mouvements avec trois nombres, puis découvrir ce qui fixe le rythme d’un pendule et celui d’un ressort.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Vibrations, période et fréquence | SPH3U">
+<meta property="og:description" content="Une balançoire, un cœur, une corde de guitare : beaucoup de choses vont et viennent de façon régulière. Tu vas apprendre à décrire ces mouvements avec trois nombres, puis découvrir ce qui fixe le rythme d’un pendule et celui d’un ressort.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ph3D.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ph3/vibrations/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/ph3/outils/c5.js" defer></script>
+<script src="../assets/ph3/outils/ondes.js" defer></script>
+<script src="../assets/ph3/vibrations/film.js" defer></script>
+<script src="../assets/ph3/vibrations/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph3u" data-lesson="vibrations" data-media="../ph3/vibrations/" data-world="ph3D">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Cinématique</a>
+<a href="index.html#C">Forces</a>
+<a href="index.html#D">Ondes</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="vitesse, circuit, son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph3u/vibrations.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Ondes sonores</l-fr><l-en>Sound waves</l-en></a></p>
+<h1><l-fr>Vibrations, période et fréquence</l-fr><l-en>Vibrations, period and frequency</l-en></h1>
+<p class="intro"><l-fr>Une balançoire, un cœur, une corde de guitare : beaucoup de choses vont et viennent de façon régulière. Tu vas apprendre à décrire ces mouvements avec trois nombres, puis découvrir ce qui fixe le rythme d’un pendule et celui d’un ressort.</l-fr><l-en>A swing, a heart, a guitar string: many things go back and forth in a regular way. You will learn to describe these motions with three numbers, then find out what sets the rhythm of a pendulum and that of a spring.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Vibrations, période et fréquence" data-en="Animated lesson: Vibrations, period and frequency">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Vibrations, période et fréquence</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Vibrations, période et fréquence"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#nombres"><l-fr>Trois nombres pour une vibration</l-fr><l-en>Three numbers for a vibration</l-en></a></li><li><a href="#change"><l-fr>Ce qui change la période</l-fr><l-en>What changes the period</l-en></a></li><li><a href="#pieges"><l-fr>Quatre pièges</l-fr><l-en>Four traps</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Reconnaître un cycle complet dans un mouvement qui se répète.</l-fr><l-en>Recognize one complete cycle in a motion that repeats.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Trouver la période et la fréquence en chronométrant plusieurs cycles.</l-fr><l-en>Find the period and the frequency by timing several cycles.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Passer de la fréquence à la période, et le contraire.</l-fr><l-en>Go from the frequency to the period, and back.</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Distinguer l’amplitude de la distance d’un bout à l’autre.</l-fr><l-en>Tell the amplitude apart from the distance between the two ends.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Lire la période et l’amplitude sur une courbe.</l-fr><l-en>Read the period and the amplitude on a curve.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Dire ce qui change la période d’un pendule et d’un ressort.</l-fr><l-en>Say what changes the period of a pendulum and of a spring.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Un cycle complet</l-fr><l-en>One complete cycle</l-en></td><td><l-fr>1 cycle : un aller et un retour</l-fr><l-en>1 cycle: there and back</l-en></td><td><l-fr>de gauche à droite : ½ cycle</l-fr><l-en>from left to right: ½ cycle</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>La période et la fréquence</l-fr><l-en>Period and frequency</l-en></td><td><l-fr>T = durée ÷ nombre de cycles</l-fr><l-en>T = time ÷ number of cycles</l-en></td><td>f = 1 ÷ T</td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>De la balançoire à la guitare</l-fr><l-en>From the swing to the guitar</l-en></td><td><l-fr>f = 110 Hz : T = 1 ÷ 110 = 0,0091 s</l-fr><l-en>f = 110 Hz: T = 1 ÷ 110 = 0.0091 s</l-en></td><td><l-fr>grande fréquence, courte période</l-fr><l-en>high frequency, short period</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#c9efd9">4</button></td><td><l-fr>L’amplitude</l-fr><l-en>Amplitude</l-en></td><td><l-fr>A : du milieu jusqu’au bout</l-fr><l-en>A: from the middle to the end</l-en></td><td><l-fr>d’un bout à l’autre : 2A</l-fr><l-en>from end to end: 2A</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#c9efd9">5</button></td><td><l-fr>La courbe d’une vibration</l-fr><l-en>The curve of a vibration</l-en></td><td><l-fr>de crête à crête : T</l-fr><l-en>from crest to crest: T</l-en></td><td><l-fr>du milieu à une crête : A</l-fr><l-en>from the middle to a crest: A</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffd9b8">6</button></td><td><l-fr>La période d’un pendule</l-fr><l-en>The period of a pendulum</l-en></td><td><l-fr>fil 4 fois plus long : période 2 fois plus longue</l-fr><l-en>string 4 times as long: period 2 times as long</l-en></td><td><l-fr>ni la masse, ni (presque) l’amplitude</l-fr><l-en>not the mass, and hardly the amplitude</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ffd9b8">7</button></td><td><l-fr>La période d’un ressort</l-fr><l-en>The period of a spring</l-en></td><td><l-fr>4 fois plus de masse : période 2 fois plus longue</l-fr><l-en>4 times the mass: period 2 times as long</l-en></td><td><l-fr>ressort plus raide : période plus courte</l-fr><l-en>stiffer spring: shorter period</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="nombres">
+  <h2><l-fr>Trois nombres pour une vibration</l-fr><l-en>Three numbers for a vibration</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>grandeur</th><th>ce qu’elle dit</th><th>unité</th></tr></thead><tbody><tr><td>période T</td><td>la durée d’un cycle</td><td>s</td></tr><tr><td>fréquence f</td><td>le nombre de cycles en une seconde</td><td>Hz</td></tr><tr><td>amplitude A</td><td>la distance entre l’équilibre et le point le plus éloigné</td><td>m</td></tr></tbody></table></div><p>On compte des cycles et on mesure une durée. Avec N cycles pendant un temps Δt :</p><ul><li>T = Δt ÷ N</li><li>f = N ÷ Δt</li><li>donc f = 1 ÷ T et T = 1 ÷ f</li></ul><div class="defile"><table><thead><tr><th>vibration</th><th>f</th><th>T</th></tr></thead><tbody><tr><td>balançoire</td><td>0,40 Hz</td><td>2,5 s</td></tr><tr><td>cœur au repos</td><td>1,2 Hz</td><td>0,83 s</td></tr><tr><td>ailes d’un colibri</td><td>60 Hz</td><td>0,017 s</td></tr><tr><td>corde de guitare (la grave)</td><td>110 Hz</td><td>0,0091 s</td></tr></tbody></table></div></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>quantity</th><th>what it tells</th><th>unit</th></tr></thead><tbody><tr><td>period T</td><td>the time taken by one cycle</td><td>s</td></tr><tr><td>frequency f</td><td>the number of cycles in one second</td><td>Hz</td></tr><tr><td>amplitude A</td><td>the distance between equilibrium and the farthest point</td><td>m</td></tr></tbody></table></div><p>We count cycles and measure a time. With N cycles during a time Δt:</p><ul><li>T = Δt ÷ N</li><li>f = N ÷ Δt</li><li>so f = 1 ÷ T and T = 1 ÷ f</li></ul><div class="defile"><table><thead><tr><th>vibration</th><th>f</th><th>T</th></tr></thead><tbody><tr><td>swing</td><td>0.40 Hz</td><td>2.5 s</td></tr><tr><td>resting heart</td><td>1.2 Hz</td><td>0.83 s</td></tr><tr><td>wings of a hummingbird</td><td>60 Hz</td><td>0.017 s</td></tr><tr><td>guitar string (low A)</td><td>110 Hz</td><td>0.0091 s</td></tr></tbody></table></div></div>
+</section>
+<section class="notes" id="change">
+  <h2><l-fr>Ce qui change la période</l-fr><l-en>What changes the period</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>si on augmente…</th><th>pendule</th><th>masse et ressort</th></tr></thead><tbody><tr><td>la masse</td><td>aucun effet</td><td>T augmente</td></tr><tr><td>la longueur du fil</td><td>T augmente</td><td>ne s’applique pas</td></tr><tr><td>la raideur du ressort</td><td>ne s’applique pas</td><td>T diminue</td></tr><tr><td>l’amplitude</td><td>presque aucun effet si elle est petite</td><td>aucun effet</td></tr><tr><td>la gravité</td><td>T diminue</td><td>aucun effet</td></tr></tbody></table></div><p>Voici les formules, pour vérifier tes mesures. L est la longueur du fil en mètres, m la masse en kilogrammes et k la raideur du ressort en newtons par mètre.</p><ul><li>pendule : T = 2π × √(L ÷ g)</li><li>ressort : T = 2π × √(m ÷ k)</li></ul><p>La racine carrée explique la règle du film : √4 = 2. Un fil quatre fois plus long, ou une masse quatre fois plus grande sur un ressort, double la période.</p></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>if we increase…</th><th>pendulum</th><th>mass on a spring</th></tr></thead><tbody><tr><td>the mass</td><td>no effect</td><td>T increases</td></tr><tr><td>the length of the string</td><td>T increases</td><td>does not apply</td></tr><tr><td>the stiffness of the spring</td><td>does not apply</td><td>T decreases</td></tr><tr><td>the amplitude</td><td>almost no effect if it is small</td><td>no effect</td></tr><tr><td>gravity</td><td>T decreases</td><td>no effect</td></tr></tbody></table></div><p>Here are the formulas, to check your measurements. L is the length of the string in metres, m the mass in kilograms and k the stiffness of the spring in newtons per metre.</p><ul><li>pendulum: T = 2π × √(L ÷ g)</li><li>spring: T = 2π × √(m ÷ k)</li></ul><p>The square root explains the rule in the film: √4 = 2. A string four times as long, or a mass four times as large on a spring, doubles the period.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Quatre pièges</l-fr><l-en>Four traps</l-en></h2>
+  <div class="fr"><ul><li>De gauche à droite, une balançoire fait un demi-cycle. Le cycle est complet quand elle est revenue au même endroit et va dans le même sens.</li><li>L’amplitude part du milieu. La distance d’un bout à l’autre vaut deux amplitudes.</li><li>La période et la fréquence ne grandissent pas ensemble : quand l’une double, l’autre est divisée par deux.</li><li>Ne chronomètre pas un seul cycle. Ton doigt réagit avec environ 0,2 s de retard, et cette erreur compte alors en entier. Sur dix cycles, elle est divisée par dix.</li></ul></div>
+  <div class="en"><ul><li>From left to right, a swing does half a cycle. The cycle is complete when it is back at the same place, moving the same way.</li><li>The amplitude starts from the middle. The distance from end to end is two amplitudes.</li><li>Period and frequency do not grow together: when one doubles, the other is divided by two.</li><li>Do not time a single cycle. Your finger reacts about 0.2 s late, and that whole error would count. Over ten cycles, it is divided by ten.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Chronomètre un pendule</l-fr><l-en>1. Time a pendulum</l-en></a></li><li><a href="#ex2"><l-fr>2. Le ressort qui écrit</l-fr><l-en>2. The spring that writes</l-en></a></li><li><a href="#ex3"><l-fr>3. Lire la courbe</l-fr><l-en>3. Reading the curve</l-en></a></li><li><a href="#ex4"><l-fr>4. Des cycles et des secondes</l-fr><l-en>4. Cycles and seconds</l-en></a></li><li><a href="#ex5"><l-fr>5. La période change-t-elle?</l-fr><l-en>5. Does the period change?</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Les mots de la leçon</l-fr><l-en>7. The words of the lesson</l-en></a></li><li><a href="#ex8"><l-fr>8. Explique avec tes mots</l-fr><l-en>8. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Chronomètre un pendule</l-fr><l-en>1. Time a pendulum</l-en></h2>
+  <p><l-fr>Règle le pendule et lâche la bille. Chronomètre dix cycles, puis calcule la période. Change une seule chose à la fois pour savoir ce qui compte.</l-fr><l-en>Set the pendulum and release the ball. Time ten cycles, then calculate the period. Change only one thing at a time to find out what matters.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Le ressort qui écrit</l-fr><l-en>2. The spring that writes</l-en></h2>
+  <p><l-fr>La masse porte un crayon, et chaque carreau de la feuille vaut 0,25 s. Lis la période sur la courbe. Ensuite, trouve deux réglages différents qui donnent une fréquence de 1,0 Hz.</l-fr><l-en>The mass carries a pencil, and each square of the paper is worth 0.25 s. Read the period on the curve. Then find two different settings that give a frequency of 1.0 Hz.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Lire la courbe</l-fr><l-en>3. Reading the curve</l-en></h2>
+  <p><l-fr>Cette courbe donne la position d’une masse suspendue à un ressort, selon le temps. Quel nom va à chaque endroit?</l-fr><l-en>This curve gives the position of a mass on a spring over time. Which name goes with each place?</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Des cycles et des secondes</l-fr><l-en>4. Cycles and seconds</l-en></h2>
+  <p><l-fr>Compte les cycles, regarde les unités, puis choisis : T ou f?</l-fr><l-en>Count the cycles, look at the units, then choose: T or f?</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. La période change-t-elle?</l-fr><l-en>5. Does the period change?</l-en></h2>
+  <p><l-fr>On change une seule chose. Que devient la période?</l-fr><l-en>We change only one thing. What happens to the period?</l-en></p>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <p><l-fr>Décide, puis lis l’explication.</l-fr><l-en>Decide, then read the explanation.</l-en></p>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Les mots de la leçon</l-fr><l-en>7. The words of the lesson</l-en></h2>
+  <p><l-fr>Lis le mot, dis ce qu’il veut dire, puis retourne la carte.</l-fr><l-en>Read the word, say what it means, then turn the card.</l-en></p>
+  <div class="cartes" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Explique avec tes mots</l-fr><l-en>8. Explain in your own words</l-en></h2>
+  <p><l-fr>Écris ta réponse, puis compare-la.</l-fr><l-en>Write your answer, then compare it.</l-en></p>
+  <div class="ecrit" data-exercice="7"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#horloge"><l-fr>L’horloge qui a changé l’heure</l-fr><l-en>The clock that changed timekeeping</l-en></a></li><li><a href="#quartz"><l-fr>Un minuscule diapason à ton poignet</l-fr><l-en>A tiny tuning fork on your wrist</l-en></a></li><li><a href="#metier"><l-fr>Un métier : écouter les machines</l-fr><l-en>A career: listening to machines</l-en></a></li></ul>
+
+<section class="notes" id="horloge">
+  <h2><l-fr>L’horloge qui a changé l’heure</l-fr><l-en>The clock that changed timekeeping</l-en></h2>
+  <div class="fr"><p>En 1656, le savant néerlandais Christiaan Huygens attache un pendule à une horloge. À chaque cycle, le pendule laisse avancer une roue d’une seule dent. Comme sa période ne change presque pas, l’horloge garde un rythme régulier.</p><p>Avant, les horloges se trompaient d’environ 15 minutes par jour. Avec le pendule, l’erreur tombe à environ 15 secondes.</p><p>Dans une grande horloge de parquet, le pendule mesure presque un mètre. Il met une seconde pour aller et une seconde pour revenir : sa période est de deux secondes. En 1790, en France, on a même proposé de définir le mètre par la longueur de ce pendule. L’idée n’a pas été retenue. Cette longueur change d’ailleurs un peu d’un endroit à l’autre de la Terre.</p></div>
+  <div class="en"><p>In 1656, the Dutch scientist Christiaan Huygens attached a pendulum to a clock. At each cycle, the pendulum lets a wheel move forward by a single tooth. Since its period hardly changes, the clock keeps a regular rhythm.</p><p>Before that, clocks were off by about 15 minutes a day. With the pendulum, the error dropped to about 15 seconds.</p><p>In a tall grandfather clock, the pendulum is almost one metre long. It takes one second to go and one second to come back: its period is two seconds. In 1790, in France, someone even proposed defining the metre by the length of this pendulum. The idea was not adopted. This length also changes a little from one place on Earth to another.</p></div>
+</section>
+<section class="notes" id="quartz">
+  <h2><l-fr>Un minuscule diapason à ton poignet</l-fr><l-en>A tiny tuning fork on your wrist</l-en></h2>
+  <div class="fr"><p>Dans une montre à quartz, le pendule est remplacé par un cristal de quelques millimètres, taillé en forme de diapason. Une pile le fait vibrer à 32 768 Hz.</p><p>Pourquoi ce nombre étrange? Parce que 32 768 = 2<sup>15</sup>. Un circuit électronique divise la fréquence par deux, quinze fois de suite. Il reste une impulsion par seconde, qui fait avancer l’aiguille.</p><p>Une montre ordinaire de ce type se trompe d’environ 15 secondes en un mois. Le cristal vibre juste au-dessus des sons que l’oreille humaine peut entendre : la montre semble donc silencieuse.</p></div>
+  <div class="en"><p>In a quartz watch, the pendulum is replaced by a crystal a few millimetres long, cut in the shape of a tuning fork. A battery makes it vibrate at 32,768 Hz.</p><p>Why such a strange number? Because 32,768 = 2<sup>15</sup>. An electronic circuit divides the frequency by two, fifteen times in a row. What is left is one pulse per second, which moves the hand forward.</p><p>An ordinary watch of this kind is off by about 15 seconds in a month. The crystal vibrates just above the sounds that the human ear can hear, so the watch seems silent.</p></div>
+</section>
+<section class="notes" id="metier">
+  <h2><l-fr>Un métier : écouter les machines</l-fr><l-en>A career: listening to machines</l-en></h2>
+  <div class="fr"><p>Un moteur, une pompe ou une éolienne vibre toujours un peu. Des spécialistes posent des capteurs sur ces machines et étudient leurs vibrations, avant même qu’une panne arrive.</p><p>L’amplitude dit si la vibration devient dangereuse. La fréquence dit d’où vient le problème. Si une machine vibre au rythme de sa rotation, une pièce est peut-être mal équilibrée. Un roulement abîmé, lui, laisse d’autres fréquences.</p><p>On répare alors une seule pièce au bon moment, plutôt que d’arrêter toute l’usine. Ce travail existe dans les mines, les papetières et les centrales électriques.</p></div>
+  <div class="en"><p>A motor, a pump or a wind turbine always vibrates a little. Specialists put sensors on these machines and study their vibrations, before any breakdown happens.</p><p>The amplitude tells whether the vibration is becoming dangerous. The frequency tells where the problem comes from. If a machine vibrates at the rhythm of its rotation, a part may be out of balance. A damaged bearing leaves other frequencies.</p><p>Then a single part is repaired at the right time, instead of stopping the whole plant. This work exists in mines, paper mills and power stations.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.hww.ca/assets/pdfs/factsheets/ruby-throated-hummingbird-en.pdf"><l-fr>Faune et flore du pays : le Colibri à gorge rubis (en anglais)</l-fr><l-en>Hinterland Who’s Who: the Ruby-throated Hummingbird</l-en></a></li><li><a href="https://openstax.org/books/physics/pages/5-5-simple-harmonic-motion"><l-fr>OpenStax, Physics : le mouvement harmonique simple (en anglais)</l-fr><l-en>OpenStax, Physics: simple harmonic motion</l-en></a></li><li><a href="https://www.withings.com/fr-ca/blogs/withings-blog/what-is-a-normal-heart-rate-the-ultimate-heart-rate-guide"><l-fr>Withings : la fréquence cardiaque au repos</l-fr><l-en>Withings: the resting heart rate (in French)</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Guitar_tunings"><l-fr>Wikipédia : l’accord de la guitare (en anglais)</l-fr><l-en>Wikipedia: guitar tunings</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Pendulum_clock"><l-fr>Wikipédia : l’horloge à pendule (en anglais)</l-fr><l-en>Wikipedia: the pendulum clock</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Seconds_pendulum"><l-fr>Wikipédia : le pendule battant la seconde (en anglais)</l-fr><l-en>Wikipedia: the seconds pendulum</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Quartz_clock"><l-fr>Wikipédia : l’horloge à quartz (en anglais)</l-fr><l-en>Wikipedia: the quartz clock</l-en></a></li><li><a href="https://www.ibm.com/think/topics/vibration-analysis"><l-fr>IBM : l’analyse des vibrations (en anglais)</l-fr><l-en>IBM: vibration analysis</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH3U : D2.2, D2.6</l-fr><l-en>SPH3U curriculum (codes of the French document): D2.2, D2.6</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physique, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph3u/vibrations.html" data-title="Vibrations, period and frequency | SPH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Kinematics</a>
+<a data-to="index.html#C">Forces</a>
+<a data-to="index.html#D">Waves</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="speed, circuit, sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph3u/vibrations.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physics, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
