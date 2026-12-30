@@ -109,7 +109,7 @@ function tour(n) {
   if (voix() && !son.paused && !son.seeking && son.readyState >= 3 && cible == null && muet < 1.2) { muet = son.currentTime === vieux ? muet + dt : 0; vieux = son.currentTime; const e = vieux - t; t += Math.abs(e) > .3 ? e : e * .12; }
   t = Math.max(t, plancher);
   if (t >= fin && id !== ORDRE[0]) { t = fin; peindre(); arret(); finEtape(id); return; }
-  if (predire(avant)) return; peindre(); encore();
+  if (predire(avant)) return; try { peindre(); } finally { encore(); }          // a picture that fails does not stop the film
 }
 /* slow computer: draw fewer pixels */
 let lent = 0, nb = 0; function mesure(dt) { lent += dt; nb++; if (nb >= 60) { if (lent / nb > .042 && finesse > .7) { finesse = Math.max(.7, Math.min(finesse, D.k) * .75); setTimeout(taille); } lent = nb = 0; } }

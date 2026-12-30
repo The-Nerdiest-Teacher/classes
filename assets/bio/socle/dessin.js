@@ -188,7 +188,7 @@ const OUTILS = {
   accolade(x0, x1, y, d, al = 1, c = INK) { this.ligne([[x0, y + d], [x0, y], [x1, y], [x1, y + d]], c, .07, al); },
 
   /* ---- plates and labels ---- */
-  rr(x, y, w, h, r) { const g = this.g; r = Math.min(r, w / 2, h / 2); g.beginPath(); if (g.roundRect) { g.roundRect(x, y, w, h, r); return; } g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); },
+  rr(x, y, w, h, r) { const g = this.g; w = Math.max(0, w); h = Math.max(0, h); r = Math.min(r, w / 2, h / 2); g.beginPath(); if (g.roundRect) { g.roundRect(x, y, w, h, r); return; } g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); },
   /* a rounded rectangle centred on (x,y); carte: the same in white with a soft shadow */
   plaque(x, y, w, h, c, al = 1, r = .3) { if (al < .01) return; const g = this.g; g.globalAlpha = al; g.fillStyle = c; this.rr(this.X(x - w / 2), this.Y(y + h / 2), w * this.u, h * this.u, r * this.u); g.fill(); g.globalAlpha = 1; },
   carte(x, y, w, h, al = 1, c = '#fff') { if (al < .01) return; this.plaque(x + .02, y - .09, w, h, 'rgba(27,22,51,.13)', al, .32); this.plaque(x, y, w, h, c, al, .32); },
