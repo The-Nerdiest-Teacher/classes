@@ -400,6 +400,34 @@ const Dy = {
       p('M-1.7 -.02 H1.7 L1.55 .09 H-1.55 Z', '#e3e8f1', '#8d96a8', .02); p('M-.05 .0 H.05 V1.62 H-.05 Z', c); g.fillStyle = '#23222e'; g.beginPath(); g.arc(0, -.05, .07, 0, 7); g.fill(); });
   },
 
+  /* ================= the whirling stopper (lesson labocercle) =================
+     a rubber stopper seen from the side; (x, y) = its middle, s = its length in units, rot = the direction of its wide end */
+  bouchon(x, y, s, rot = 0, o = {}) {
+    const al = o.al ?? 1, c = o.c || '#c2553b'; if (al < .01) return;
+    Dc.plume(x, y, s, { rot, al }, (g, p) => { p('M-.5 -.29 L.40 -.42 C.49 -.42 .52 -.2 .52 0 C.52 .2 .49 .42 .40 .42 L-.5 .29 C-.55 .2 -.55 -.2 -.5 -.29 Z', [clair(c, .16), sombre(c, .2), .42, -.42], sombre(c, .35), .03); p('M.40 -.42 C.49 -.42 .53 -.2 .53 0 C.53 .2 .49 .42 .40 .42 C.32 .3 .32 -.3 .40 -.42 Z', clair(c, .34)); });
+  },
+  /* washers on a wire hook; (x, y) = the end of the string, w = their width in units, n of them. Gives the middle of the pile */
+  rondelles(x, y, w, n, o = {}) {
+    const al = o.al ?? 1, h = w * .17, H = w * .42 + n * h; if (al < .01) return [x, y - H]; D.ligne([[x, y], [x, y - H - .02 * w], [x + w * .24, y - H - .02 * w], [x + w * .24, y - H + w * .14]], '#59607a', w * .05, al);
+    for (let i = 0; i < n; i++) { const Y = y - H + h * (i + .5); D.plaque(x, Y, w, h * .9, i % 2 ? '#a9b2c3' : '#bcc4d2', al, h * .22); D.ligne([[x - w * .44, Y + h * .22], [x + w * .44, Y + h * .22]], '#e7ebf2', h * .13, al); } D.ligne([[x, y], [x, y - H + n * h]], '#59607a', w * .05, al); return [x, y - H + n * h / 2];
+  },
+  /* the whole set-up seen from the side: (x, y) = the top of the tube, z = units for one metre. o.q = place of the stopper on its circle (radians: 0 = right, 1.57 = behind), o.L = string from the tube to the stopper (.8 m), o.a = its slope in degrees, o.n = washers, o.dy = metres the clip has moved up, o.p = how round the circle looks (.2), o.m = size of the stopper, o.main = a colour of skin: a hand on the tube, o.cercle = 1 the dashed circle, o.sous = metres from the tube to the hook (.22), o.k = size of the small parts, o.c = colour of the stopper. Gives { b: stopper, h: top of the tube, p: clip, r: washers, q0: slope of the string in the picture } */
+  moulinet(x, y, z, o = {}) {
+    const al = o.al ?? 1, L_ = o.L ?? .8, a = (o.a ?? 8) * Math.PI / 180, q = o.q ?? 0, P = o.p ?? .2, k = o.k ?? 1, R = L_ * Math.cos(a) * z, yc = y - L_ * z * Math.sin(a), b = [x + R * Math.cos(q), yc + P * R * Math.sin(q)], H = (o.tube ?? .16) * z, W = .034 * z * k, e = Math.max(.035, .0045 * z), loin = Math.sin(q) > 0, demi = (q0, q1) => o.cercle && D.ligne(Array.from({ length: 41 }, (_, i) => { const w = q0 + (q1 - q0) * i / 40; return [x + R * Math.cos(w), yc + P * R * Math.sin(w)]; }), '#8d96a8', .045, al * o.cercle, { tirets: 1 });
+    const corde = () => { D.ligne([[x, y], b], '#3b4256', e, al); this.bouchon(...b, .085 * z * k * (o.m ?? 1), Math.atan2(b[1] - y, b[0] - x), { al, c: o.c }); }, yp = y - H - .02 * z + (o.dy || 0) * z, yr = y - H - (o.sous ?? .22) * z + (o.dy || 0) * z; demi(0, Math.PI); if (loin) corde();
+    D.ligne([[x, y - H], [x, yr]], '#3b4256', e, al); const r = this.rondelles(x, yr, .11 * z * k, o.n ?? 4, { al }); D.groupe(al, () => { D.ligne([[x - .022 * z * k, yp], [x + .034 * z * k, yp]], '#d8322a', .020 * z * k, 1); D.ligne([[x + .03 * z * k, yp], [x + .052 * z * k, yp + .012 * z * k]], '#a3231c', .010 * z * k, 1); });
+    if (o.main) { const X = x - W * .2, Y = y - H * .60; D.ligne([[X, Y], [X - 1.6 * H, Y - 1.25 * H]], o.main, H * .42, al, { rond: 1 }); D.ligne([[X - 1.0 * H, Y - .79 * H], [X - 2.6 * H, Y - 2.04 * H]], o.manche || '#1f6fd0', H * .56, al); }
+    D.groupe(al, () => { D.plaque(x, y - H / 2, W, H, '#cfe3f2', .95, W * .2); D.ligne([[x - W * .28, y - H * .06], [x - W * .28, y - H * .94]], '#ffffff', W * .14, .9); D.ligne([[x - W / 2, y], [x + W / 2, y]], '#7fa3bf', W * .14, 1); D.ligne([[x - W / 2, y - H], [x + W / 2, y - H]], '#7fa3bf', W * .14, 1); });
+    if (o.main) for (let i = 0; i < 4; i++) D.ligne([[x - W * .75, y - H * (.36 + i * .15)], [x + W * .75, y - H * (.36 + i * .15)]], i % 2 ? sombre(o.main, .06) : o.main, H * .145, al, { rond: 1 });
+    demi(Math.PI, 2 * Math.PI); if (!loin) corde(); return { b, h: [x, y], p: [x, yp], r, q0: Math.atan2(b[1] - y, b[0] - x) };
+  },
+  /* the same from above: (x, y) = the tube, R = radius in units, q = place of the stopper. o.s = length of the stopper, o.F, o.v = lengths of the arrows of the tension and of the speed, o.main = a colour of skin, o.cercle = 0 no circle, o.t = opacity of the string. Gives the place of the stopper */
+  moulinHaut(x, y, R, q, o = {}) {
+    const al = o.al ?? 1, b = this.pt(x, y, R, q), s = o.s ?? .55; if (al < .01) return b; if (o.cercle !== 0) D.ring(x, y, R, al * .8, '#9aa3b5', .045);
+    if (o.main) { const h = o.h ?? .42; D.ligne([[x, y], [x - h * 1.5, y - h * 2.2]], o.main, h * .62, al, { rond: 1 }); D.ligne([[x - h * .95, y - h * 1.4], [x - h * 2.5, y - h * 3.7]], o.manche || '#1f6fd0', h * .85, al); D.ball_([x, y], h * .66, o.main, al); for (let i = 0; i < 4; i++) D.ball_(this.pt(x, y, h * .52, .5 + i * .72), h * .24, i % 2 ? sombre(o.main, .06) : o.main, al); }
+    D.ball_([x, y], .15, '#7fa3bf', al); D.ball_([x, y], .10, '#e9f3fa', al); D.ball_([x, y], .04, '#3b4256', al); D.ligne([[x, y], b], '#3b4256', .05, al * (o.t ?? 1)); this.bouchon(...b, s, q, { al, c: o.c });
+    if (o.v > .05) this.fl(b, q + Math.PI / 2, o.v, Dc.C.v, al, .2); if (o.F > .05) this.fl(b, q + Math.PI, o.F, Dc.C.T, al, .26); return b;
+  },
   /* ================= small helpers for circles, angles in radians =================
      the place at the distance r from (x, y) in the direction q */
   pt: (x, y, r, q) => [x + r * Math.cos(q), y + r * Math.sin(q)],

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measuring the centripetal force | SPH4U</title>
+<meta name="description" content="A stopper spinning at the end of a string, some washers and a stopwatch: enough to discover how the force depends on frequency, mass and radius.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<meta property="og:title" content="Measuring the centripetal force | SPH4U">
+<meta property="og:description" content="A stopper spinning at the end of a string, some washers and a stopwatch: enough to discover how the force depends on frequency, mass and radius.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyB.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/phy/labocercle/lecon.js" defer></script>
+<script src="../../assets/ph3/outils/decor.js" defer></script>
+<script src="../../assets/phy/outils/physique.js" defer></script>
+<script src="../../assets/phy/outils/dynamique.js" defer></script>
+<script src="../../assets/phy/labocercle/film.js" defer></script>
+<script src="../../assets/phy/labocercle/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sph4u" data-lesson="labocercle" data-media="../phy/labocercle/" data-world="phyB">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Dynamics</a>
+<a href="index.html#E">Light</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sph4u/labocercle.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Dynamique</l-fr><l-en>Dynamics</l-en></a></p>
+<h1><l-fr>Mesurer la force centripète</l-fr><l-en>Measuring the centripetal force</l-en></h1>
+<p class="intro"><l-fr>Un bouchon qui tourne au bout d’une corde, des rondelles et un chronomètre : de quoi découvrir comment la force dépend de la fréquence, de la masse et du rayon.</l-fr><l-en>A stopper spinning at the end of a string, some washers and a stopwatch: enough to discover how the force depends on frequency, mass and radius.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Mesurer la force centripète" data-en="Animated lesson: Measuring the centripetal force">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Mesurer la force centripète</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Mesurer la force centripète"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#montage"><l-fr>Le montage</l-fr><l-en>The set-up</l-en></a></li><li><a href="#exemple"><l-fr>Du tableau à la pente</l-fr><l-en>From the table to the slope</l-en></a></li><li><a href="#angle"><l-fr>Pourquoi l’angle disparaît</l-fr><l-en>Why the angle disappears</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>connaître la tension d’une corde sans capteur de force</l-fr><l-en>know the tension in a string without a force sensor</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>mesurer une fréquence avec une petite incertitude</l-fr><l-en>measure a frequency with a small uncertainty</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>choisir les axes qui donnent une droite, et interpréter sa pente</l-fr><l-en>choose the axes that give a straight line, and interpret its slope</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>prévoir l’effet de la masse et du rayon selon ce qui reste constant</l-fr><l-en>predict the effect of mass and radius depending on what stays constant</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>comparer une mesure et une théorie à l’aide de l’incertitude</l-fr><l-en>compare a measurement and a theory using the uncertainty</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#f3e2b0">1</button></td><td><l-fr>Une force connue</l-fr><l-en>A known force</l-en></td><td><l-fr>M est la masse des rondelles, m celle du bouchon.</l-fr><l-en>M is the mass of the washers, m that of the stopper.</l-en></td><td><l-fr>0,200 kg × 9,8 N/kg = 1,96 N.</l-fr><l-en>0.200 kg × 9.8 N/kg = 1.96 N.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#f3e2b0">2</button></td><td><l-fr>Vingt tours, pas un</l-fr><l-en>Twenty turns, not one</l-en></td><td><l-fr>T = 11,4 ÷ 20 = 0,57 s, et f = 1 ÷ 0,57 = 1,75 Hz.</l-fr><l-en>T = 11.4 ÷ 20 = 0.57 s, and f = 1 ÷ 0.57 = 1.75 Hz.</l-en></td><td><l-fr>Sur un seul tour, 0,2 s représente 35 % de la mesure. Sur vingt tours, moins de 2 %.</l-fr><l-en>On a single turn, 0.2 s is 35% of the measurement. On twenty turns, less than 2%.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#dbe4ff">3</button></td><td><l-fr>Plus vite, beaucoup plus fort</l-fr><l-en>Faster, much stronger</l-en></td><td><l-fr>50, 100, 150, 200 et 250 g donnent 0,87, 1,26, 1,52, 1,75 et 1,96 Hz.</l-fr><l-en>50, 100, 150, 200 and 250 g give 0.87, 1.26, 1.52, 1.75 and 1.96 Hz.</l-en></td><td><l-fr>Variables contrôlées : la masse du bouchon et la longueur de la corde.</l-fr><l-en>Controlled variables: the mass of the stopper and the length of the string.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#dbe4ff">4</button></td><td><l-fr>Redresse la courbe</l-fr><l-en>Straighten the curve</l-en></td><td><l-fr>F = 4π<sup>2</sup>mrf<sup>2</sup> a la forme y = pente × x, avec x = f<sup>2</sup>.</l-fr><l-en>F = 4π<sup>2</sup>mrf<sup>2</sup> has the form y = slope × x, with x = f<sup>2</sup>.</l-en></td><td><l-fr>4π<sup>2</sup> × 0,020 kg × 0,80 m = 0,63 N/Hz<sup>2</sup>.</l-fr><l-en>4π<sup>2</sup> × 0.020 kg × 0.80 m = 0.63 N/Hz<sup>2</sup>.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe0cc">5</button></td><td><l-fr>Un plus grand cercle</l-fr><l-en>A bigger circle</l-en></td><td><l-fr>Même f : F = 4π<sup>2</sup>mrf<sup>2</sup>, et la force augmente avec r.</l-fr><l-en>Same f: F = 4π<sup>2</sup>mrf<sup>2</sup>, and the force increases with r.</l-en></td><td><l-fr>Même v : F = mv<sup>2</sup> ÷ r, et la force diminue quand r augmente.</l-fr><l-en>Same v: F = mv<sup>2</sup> ÷ r, and the force decreases when r increases.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffe0cc">6</button></td><td><l-fr>Et si la corde penche?</l-fr><l-en>What if the string slopes?</l-en></td><td><l-fr>F<sub>T</sub> cos α = 4π<sup>2</sup>m(L cos α)f<sup>2</sup>, donc F<sub>T</sub> = 4π<sup>2</sup>mLf<sup>2</sup>.</l-fr><l-en>F<sub>T</sub> cos α = 4π<sup>2</sup>m(L cos α)f<sup>2</sup>, so F<sub>T</sub> = 4π<sup>2</sup>mLf<sup>2</sup>.</l-en></td><td><l-fr>Avec 50 g de rondelles, la corde penche de 24°. Avec 250 g, de 5° seulement.</l-fr><l-en>With 50 g of washers, the string slopes at 24°. With 250 g, at only 5°.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#c9efd5">7</button></td><td><l-fr>Que valent tes mesures?</l-fr><l-en>How good are your measurements?</l-en></td><td><l-fr>Erreur aléatoire : les points s’éparpillent autour de la droite.</l-fr><l-en>Random error: the points scatter around the line.</l-en></td><td><l-fr>Erreur systématique : toute la droite est déplacée, ou trop inclinée.</l-fr><l-en>Systematic error: the whole line is shifted, or too steep.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="montage">
+  <h2><l-fr>Le montage</l-fr><l-en>The set-up</l-en></h2>
+  <div class="fr"><p><b>Il te faut</b> un bouchon de caoutchouc, 1,5 m de ficelle solide, un tube de plastique aux bords lisses, des rondelles, une petite pince, une règle de 1 m, une balance et un chronomètre.</p><ol><li>Pèse le bouchon et les rondelles.</li><li>Attache le bouchon, passe la ficelle dans le tube et accroche les rondelles en bas.</li><li>Tire sur le bouchon. Quand il est à 80 cm du haut du tube, fixe la pince 1 cm sous le tube.</li><li>Tiens le tube à la verticale, au-dessus de ta tête. Fais de petits cercles avec la main jusqu’à ce que la pince reste immobile.</li><li>Une autre personne compte et chronomètre : « zéro, un, deux… vingt ».</li></ol><p><b>La sécurité.</b> Tout le monde porte des lunettes. Tire fort sur les nœuds avant chaque série. Travaille dans un espace libre : si la ficelle casse, le bouchon part en ligne droite, à près de 10 m/s.</p></div>
+  <div class="en"><p><b>You need</b> a rubber stopper, 1.5 m of strong string, a plastic tube with smooth edges, washers, a small clip, a metre stick, a balance and a stopwatch.</p><ol><li>Weigh the stopper and the washers.</li><li>Tie the stopper, pass the string through the tube and hook the washers at the bottom.</li><li>Pull on the stopper. When it is 80 cm from the top of the tube, attach the clip 1 cm below the tube.</li><li>Hold the tube vertically, above your head. Make small circles with your hand until the clip stays still.</li><li>Another person counts and times: “zero, one, two… twenty”.</li></ol><p><b>Safety.</b> Everyone wears goggles. Pull hard on the knots before each series. Work in an open space: if the string breaks, the stopper leaves in a straight line, at almost 10 m/s.</p></div>
+</section>
+<section class="notes" id="exemple">
+  <h2><l-fr>Du tableau à la pente</l-fr><l-en>From the table to the slope</l-en></h2>
+  <div class="fr"><p>Voici les mesures d’une équipe. Le bouchon a une masse de 20 g, et la corde mesure 80 cm.</p><div class="defile"><table><tr><th>M (g)</th><th>F<sub>T</sub> (N)</th><th>20 tours (s)</th><th>f (Hz)</th><th>f<sup>2</sup> (Hz<sup>2</sup>)</th></tr><tr><td>50</td><td>0,49</td><td>22,9</td><td>0,87</td><td>0,76</td></tr><tr><td>100</td><td>0,98</td><td>15,9</td><td>1,26</td><td>1,58</td></tr><tr><td>150</td><td>1,47</td><td>13,2</td><td>1,52</td><td>2,30</td></tr><tr><td>200</td><td>1,96</td><td>11,4</td><td>1,75</td><td>3,08</td></tr><tr><td>250</td><td>2,45</td><td>10,2</td><td>1,96</td><td>3,84</td></tr></table></div><p><b>Pente.</b> Choisis deux points <b>sur la droite</b>, loin l’un de l’autre, et non deux mesures. Ici, la droite passe par (0; 0) et (3,50; 2,23) : 2,23 ÷ 3,50 = 0,64 N/Hz<sup>2</sup>.</p><p><b>Vérifie.</b> 4π<sup>2</sup>mL = 4π<sup>2</sup> × 0,020 × 0,80 = 0,63 N/Hz<sup>2</sup>. L’écart est de 0,01, plus petit que l’incertitude de 0,03.</p><p><b>Sers-t’en à l’envers.</b> Si tu ne connais pas la masse du bouchon, la pente te la donne : m = pente ÷ (4π<sup>2</sup>L) = 0,64 ÷ 31,6 = 0,020 kg.</p></div>
+  <div class="en"><p>Here are the measurements of one team. The stopper has a mass of 20 g, and the string is 80 cm long.</p><div class="defile"><table><tr><th>M (g)</th><th>F<sub>T</sub> (N)</th><th>20 turns (s)</th><th>f (Hz)</th><th>f<sup>2</sup> (Hz<sup>2</sup>)</th></tr><tr><td>50</td><td>0.49</td><td>22.9</td><td>0.87</td><td>0.76</td></tr><tr><td>100</td><td>0.98</td><td>15.9</td><td>1.26</td><td>1.58</td></tr><tr><td>150</td><td>1.47</td><td>13.2</td><td>1.52</td><td>2.30</td></tr><tr><td>200</td><td>1.96</td><td>11.4</td><td>1.75</td><td>3.08</td></tr><tr><td>250</td><td>2.45</td><td>10.2</td><td>1.96</td><td>3.84</td></tr></table></div><p><b>Slope.</b> Choose two points <b>on the line</b>, far from each other, and not two measurements. Here, the line goes through (0, 0) and (3.50, 2.23): 2.23 ÷ 3.50 = 0.64 N/Hz<sup>2</sup>.</p><p><b>Check.</b> 4π<sup>2</sup>mL = 4π<sup>2</sup> × 0.020 × 0.80 = 0.63 N/Hz<sup>2</sup>. The difference is 0.01, smaller than the uncertainty of 0.03.</p><p><b>Use it backwards.</b> If you do not know the mass of the stopper, the slope gives it to you: m = slope ÷ (4π<sup>2</sup>L) = 0.64 ÷ 31.6 = 0.020 kg.</p></div>
+</section>
+<section class="notes" id="angle">
+  <h2><l-fr>Pourquoi l’angle disparaît</l-fr><l-en>Why the angle disappears</l-en></h2>
+  <div class="fr"><p>La corde fait un angle α avec l’horizontale. Sépare la tension en deux.</p><p><b>Vertical.</b> F<sub>T</sub> sin α = mg. Cette partie porte le bouchon.</p><p><b>Vers le centre.</b> F<sub>T</sub> cos α = 4π<sup>2</sup>mrf<sup>2</sup>, avec r = L cos α.</p><p>Remplace r : F<sub>T</sub> cos α = 4π<sup>2</sup>m(L cos α)f<sup>2</sup>. Divise par cos α : <b>F<sub>T</sub> = 4π<sup>2</sup>mLf<sup>2</sup></b>.</p><p><b>Un exemple.</b> Avec 50 g de rondelles et un bouchon de 20 g, sin α = 20 ÷ 50, donc α = 24°. Le rayon est 0,80 × cos 24° = 0,73 m, et la force centripète est 0,49 × cos 24° = 0,45 N. Les deux sont plus petits dans le même rapport, et la fréquence est la même que si la corde était horizontale.</p></div>
+  <div class="en"><p>The string makes an angle α with the horizontal. Split the tension in two.</p><p><b>Vertically.</b> F<sub>T</sub> sin α = mg. This part holds the stopper up.</p><p><b>Towards the centre.</b> F<sub>T</sub> cos α = 4π<sup>2</sup>mrf<sup>2</sup>, with r = L cos α.</p><p>Replace r: F<sub>T</sub> cos α = 4π<sup>2</sup>m(L cos α)f<sup>2</sup>. Divide by cos α: <b>F<sub>T</sub> = 4π<sup>2</sup>mLf<sup>2</sup></b>.</p><p><b>An example.</b> With 50 g of washers and a 20 g stopper, sin α = 20 ÷ 50, so α = 24°. The radius is 0.80 × cos 24° = 0.73 m, and the centripetal force is 0.49 × cos 24° = 0.45 N. Both are smaller in the same ratio, and the frequency is the same as if the string were horizontal.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Confondre M et m.</b> Les rondelles (M) donnent la force. Le bouchon (m) est l’objet qui tourne.</li><li><b>Relier les points un par un.</b> Trace une seule droite, qui passe entre les points.</li><li><b>Changer deux choses à la fois.</b> Si tu allonges la corde en ajoutant des rondelles, tu ne sauras pas quel changement a compté.</li><li><b>Laisser la pince toucher le tube.</b> Le tube porte alors une partie du poids, et la tension n’est plus Mg.</li><li><b>Dire « la force augmente avec le rayon » sans finir la phrase.</b> C’est vrai à fréquence constante, et faux à vitesse constante.</li></ul></div>
+  <div class="en"><ul><li><b>Mixing up M and m.</b> The washers (M) give the force. The stopper (m) is the object that turns.</li><li><b>Joining the points one by one.</b> Draw a single straight line that passes between the points.</li><li><b>Changing two things at once.</b> If you make the string longer while adding washers, you will not know which change mattered.</li><li><b>Letting the clip touch the tube.</b> The tube then holds part of the weight, and the tension is no longer Mg.</li><li><b>Saying “the force increases with the radius” without finishing the sentence.</b> It is true at constant frequency, and false at constant speed.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Au laboratoire</l-fr><l-en>1. In the lab</l-en></a></li><li><a href="#ex2"><l-fr>2. Mets les étapes en ordre</l-fr><l-en>2. Put the steps in order</l-en></a></li><li><a href="#ex3"><l-fr>3. Quelle sorte d’erreur?</l-fr><l-en>3. What kind of error?</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Même fréquence ou même vitesse?</l-fr><l-en>5. Same frequency or same speed?</l-en></a></li><li><a href="#ex6"><l-fr>6. Écris ta conclusion</l-fr><l-en>6. Write your conclusion</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Au laboratoire</l-fr><l-en>1. In the lab</l-en></h2>
+  <p><l-fr>Choisis les rondelles, puis chronomètre 20 tours. Chaque mesure devient un point. Avec f<sup>2</sup> sur l’axe et trois points, la droite apparaît. Trouve la masse du bouchon mystère.</l-fr><l-en>Choose the washers, then time 20 turns. Each measurement becomes a point. With f<sup>2</sup> on the axis and three points, the line appears. Find the mass of the mystery stopper.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Mets les étapes en ordre</l-fr><l-en>2. Put the steps in order</l-en></h2>
+  <p><l-fr>Une équipe étudie l’effet de la fréquence. Remets son travail en ordre.</l-fr><l-en>A team studies the effect of frequency. Put its work in order.</l-en></p>
+  <div class="ordre" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Quelle sorte d’erreur?</l-fr><l-en>3. What kind of error?</l-en></h2>
+  <p><l-fr>Une erreur aléatoire éparpille les points. Une erreur systématique les déplace tous dans le même sens.</l-fr><l-en>A random error scatters the points. A systematic error shifts them all the same way.</l-en></p>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <p><l-fr>Utilise F<sub>T</sub> = Mg et F<sub>T</sub> = 4π<sup>2</sup>mLf<sup>2</sup>.</l-fr><l-en>Use F<sub>T</sub> = Mg and F<sub>T</sub> = 4π<sup>2</sup>mLf<sup>2</sup>.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Même fréquence ou même vitesse?</l-fr><l-en>5. Same frequency or same speed?</l-en></h2>
+  <p><l-fr>Choisis ce qui reste constant, puis change le rayon et la masse. Compare avec le bouchon de départ, en gris.</l-fr><l-en>Choose what stays constant, then change the radius and the mass. Compare with the starting stopper, in grey.</l-en></p>
+  <div class="perso" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Écris ta conclusion</l-fr><l-en>6. Write your conclusion</l-en></h2>
+  <div class="ecrit" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#telephone"><l-fr>Avec un téléphone et une essoreuse à salade</l-fr><l-en>With a phone and a salad spinner</l-en></a></li><li><a href="#reflexe"><l-fr>Mesure ton réflexe</l-fr><l-en>Measure your reflex</l-en></a></li><li><a href="#kilogramme"><l-fr>Un métier : mesurer à un milliardième près</l-fr><l-en>A career: measuring to one part in a billion</l-en></a></li></ul>
+
+<section class="notes" id="telephone">
+  <h2><l-fr>Avec un téléphone et une essoreuse à salade</l-fr><l-en>With a phone and a salad spinner</l-en></h2>
+  <div class="fr"><p>Un téléphone contient un gyroscope, qui mesure la vitesse angulaire ω, et un accéléromètre, qui mesure l’accélération. L’application phyphox les lit en même temps.</p><p>Enveloppe le téléphone dans un linge et coince-le contre le bord du panier. Tourne lentement, puis de plus en plus vite. Trace ensuite l’accélération en fonction de ω<sup>2</sup> : tu obtiens une droite, car a = ω<sup>2</sup>r. Sa pente est le rayon, en mètres!</p><p>N’attache jamais ton téléphone à une ficelle. S’il part, il part en ligne droite.</p></div>
+  <div class="en"><p>A phone contains a gyroscope, which measures the angular velocity ω, and an accelerometer, which measures acceleration. The phyphox app reads both at the same time.</p><p>Wrap the phone in a cloth and wedge it against the edge of the basket. Turn slowly, then faster and faster. Then plot the acceleration against ω<sup>2</sup>: you get a straight line, because a = ω<sup>2</sup>r. Its slope is the radius, in metres!</p><p>Never tie your phone to a string. If it comes off, it leaves in a straight line.</p></div>
+</section>
+<section class="notes" id="reflexe">
+  <h2><l-fr>Mesure ton réflexe</l-fr><l-en>Measure your reflex</l-en></h2>
+  <div class="fr"><p>L’Université Athabasca, en Alberta, propose cette façon de connaître ton erreur de chronomètre. Regarde l’aiguille des secondes d’une horloge et chronomètre exactement 5 secondes. Recommence dix fois.</p><p>Dans leur exemple, les résultats vont de 4,77 à 5,17 s. Le plus grand écart avec 5 s est de 0,23 s : c’est leur incertitude. Quelle est la tienne? Change-t-elle si tu regardes la trotteuse au lieu d’écouter quelqu’un compter?</p></div>
+  <div class="en"><p>Athabasca University, in Alberta, suggests this way to find your stopwatch error. Watch the second hand of a clock and time exactly 5 seconds. Do it ten times.</p><p>In their example, the results go from 4.77 to 5.17 s. The largest difference from 5 s is 0.23 s: that is their uncertainty. What is yours? Does it change if you watch the second hand instead of listening to someone count?</p></div>
+</section>
+<section class="notes" id="kilogramme">
+  <h2><l-fr>Un métier : mesurer à un milliardième près</l-fr><l-en>A career: measuring to one part in a billion</l-en></h2>
+  <div class="fr"><p>À Ottawa, des métrologues du Conseil national de recherches du Canada travaillent dans un laboratoire souterrain, derrière des murs de béton d’un mètre d’épaisseur. En 2017, leur équipe a mesuré la constante de Planck avec une incertitude de 9,1 milliardièmes, la plus petite jamais obtenue à ce moment.</p><p>C’est comme compter les cheveux de 1100 personnes sans se tromper de plus d’un cheveu. Cette mesure a aidé à redéfinir le kilogramme, qui était jusque-là un cylindre de métal gardé en France.</p><p>Leur travail ressemble au tien : une force connue, une balance, et beaucoup de temps passé à chercher les erreurs qui se cachent.</p></div>
+  <div class="en"><p>In Ottawa, metrologists at the National Research Council of Canada work in an underground laboratory, behind concrete walls one metre thick. In 2017, their team measured the Planck constant with an uncertainty of 9.1 parts per billion, the smallest ever achieved at that time.</p><p>That is like counting the hairs of 1100 people without being off by more than one hair. This measurement helped redefine the kilogram, which until then was a metal cylinder kept in France.</p><p>Their work looks like yours: a known force, a balance, and a lot of time spent looking for hidden errors.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.nasa.gov/wp-content/uploads/2023/03/edu-stemonstration-centripetal-force-classroom-connection-508.pdf">NASA, Centripetal Force Classroom Connection</a></li><li><a href="https://www.sfu.ca/physics/demos/demos-experiments/whirligig-burnaby.html">Simon Fraser University, Whirligig</a></li><li><a href="https://www.webassign.net/question_assets/ncsucalcphysmechl3/lab_5_1_kit/manual.html">NC State University, Uniform Circular Motion</a></li><li><a href="https://www.uvm.edu/~ldonfort/P21S20/5_Centripetal_Force.pdf">University of Vermont, Centripetal Force</a></li><li><a href="https://phys.athabascau.ca/201/r5/pdfs/phys201_exp1_analysis.pdf">Athabasca University, Physics 201, Experiment 1</a></li><li><a href="https://phyphox.org/wiki/index.php/Experiment:_Centrifugal_Acceleration">phyphox, Centrifugal Acceleration</a></li><li><a href="https://www.canada.ca/fr/conseil-national-recherches/nouvelles/2017/11/le_kilogramme_unpoidsquipeselourddanslabalance.html">Conseil national de recherches du Canada, 2017</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : B2.4</l-fr><l-en>SPH4U curriculum (codes of the French document): B2.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="virage.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Pourquoi incliner un virage?</l-fr><l-en>Why tilt a curve?</l-en></a>
+<a rel="next" href="satellites.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Les satellites</l-fr><l-en>Satellites</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sph4u/labocercle.html" data-title="Mesurer la force centripète | SPH4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Dynamique</a>
+<a data-to="index.html#E">Lumière</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sph4u/labocercle.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
