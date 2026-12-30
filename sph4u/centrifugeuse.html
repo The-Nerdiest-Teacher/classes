@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séparer en tournant | SPH4U</title>
+<meta name="description" content="Une centrifugeuse sépare un don de sang en quelques minutes. La même idée pompe l’eau d’une ville et prépare des astronautes à leur retour. Vois pourquoi ce qui est dense s’éloigne de l’axe, sans que rien ne l’attire vers l’extérieur.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Séparer en tournant | SPH4U">
+<meta property="og:description" content="Une centrifugeuse sépare un don de sang en quelques minutes. La même idée pompe l’eau d’une ville et prépare des astronautes à leur retour. Vois pourquoi ce qui est dense s’éloigne de l’axe, sans que rien ne l’attire vers l’extérieur.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyB.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/phy/centrifugeuse/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/phy/outils/physique.js" defer></script>
+<script src="../assets/phy/outils/dynamique.js" defer></script>
+<script src="../assets/phy/centrifugeuse/film.js" defer></script>
+<script src="../assets/phy/centrifugeuse/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph4u" data-lesson="centrifugeuse" data-media="../phy/centrifugeuse/" data-world="phyB">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Dynamique</a>
+<a href="index.html#E">Lumière</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph4u/centrifugeuse.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Dynamique</l-fr><l-en>Dynamics</l-en></a></p>
+<h1><l-fr>Séparer en tournant</l-fr><l-en>Separating by spinning</l-en></h1>
+<p class="intro"><l-fr>Une centrifugeuse sépare un don de sang en quelques minutes. La même idée pompe l’eau d’une ville et prépare des astronautes à leur retour. Vois pourquoi ce qui est dense s’éloigne de l’axe, sans que rien ne l’attire vers l’extérieur.</l-fr><l-en>A centrifuge separates a blood donation in a few minutes. The same idea pumps the water of a city and prepares astronauts for their return. See why dense things move away from the axis, even though nothing pulls them outward.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Séparer en tournant" data-en="Animated lesson: Separating by spinning">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Séparer en tournant</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Séparer en tournant"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#gees"><l-fr>Calculer le nombre de g</l-fr><l-en>Calculating the number of g</l-en></a></li><li><a href="#points"><l-fr>Vu du sol, vu du tube</l-fr><l-en>Seen from the ground, seen from the tube</l-en></a></li><li><a href="#parties"><l-fr>Ce que devient un don de sang</l-fr><l-en>What becomes of a blood donation</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer pourquoi une centrifugeuse sépare bien plus vite que la gravité</l-fr><l-en>explain why a centrifuge separates much faster than gravity</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>calculer une accélération en multiples de g</l-fr><l-en>calculate an acceleration in multiples of g</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>prédire de quel côté va un objet plus dense ou moins dense que le liquide</l-fr><l-en>predict which way an object goes when it is denser or less dense than the liquid</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>équilibrer un rotor avec une somme de vecteurs</l-fr><l-en>balance a rotor with a sum of vectors</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>évaluer ce que les centrifugeuses changent en santé, dans une ville et dans l’espace</l-fr><l-en>assess what centrifuges change in health care, in a city and in space</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffd9d3">1</button></td><td><l-fr>Attendre ou tourner?</l-fr><l-en>Wait or spin?</l-en></td><td><l-fr>Le tube penche selon la même équation que les chaises volantes, tan θ = v<sup>2</sup> ÷ (rg). À 3000 tours par minute, θ dépasse 89,9°.</l-fr><l-en>The tube tilts according to the same equation as a swing ride, tan θ = v<sup>2</sup> ÷ (rg). At 3000 turns per minute, θ is more than 89.9°.</l-en></td><td><l-fr>Un sang laissé debout coagule ou s’abîme avant de se séparer. La vitesse rend le tri possible.</l-fr><l-en>Blood left standing clots or spoils before it separates. Speed makes the sorting possible.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffd9d3">2</button></td><td><l-fr>Combien de g?</l-fr><l-en>How many g?</l-en></td><td><l-fr>Pour f, divise toujours les tours par minute par 60.</l-fr><l-en>To get f, always divide the turns per minute by 60.</l-en></td><td><l-fr>Avec 1300 × g, deux laboratoires obtiennent le même tri, même si leurs machines n’ont pas la même taille.</l-fr><l-en>With 1300 × g, two labs get the same separation, even if their machines are not the same size.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffd9d3">3</button></td><td><l-fr>Pourquoi le plus dense s’éloigne</l-fr><l-en>Why denser things move outward</l-en></td><td><l-fr>C’est la poussée d’Archimède, tournée vers le centre au lieu du haut. Elle dépend du volume du globule, pas de sa masse.</l-fr><l-en>This is buoyancy, pointing toward the centre instead of up. It depends on the volume of the cell, not on its mass.</l-en></td><td><l-fr>La même règle trie le sang, le lait, le minerai et les boues d’une usine d’eaux usées.</l-fr><l-en>The same rule sorts blood, milk, ore and the sludge of a wastewater plant.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffd9d3">4</button></td><td><l-fr>Les trois parties du sang</l-fr><l-en>The three parts of blood</l-en></td><td><l-fr>Les globules rouges ont une masse volumique de 1,09 à 1,12 g/mL, les plaquettes de 1,07 à 1,08, et le plasma de 1,02.</l-fr><l-en>Red blood cells have a density of 1.09 to 1.12 g/mL, platelets 1.07 to 1.08, and plasma 1.02.</l-en></td><td><l-fr>Une personne qui saigne reçoit des plaquettes, sans utiliser les globules rouges dont une autre a besoin.</l-fr><l-en>A person who is bleeding receives platelets, without using the red blood cells that someone else needs.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#cfe6f7">5</button></td><td><l-fr>Équilibrer le rotor</l-fr><l-en>Balancing the rotor</l-en></td><td><l-fr>222 N, c’est le poids d’une valise de 23 kg, pour un tube de 15 g.</l-fr><l-en>222 N is the weight of a 23 kg suitcase, for a 15 g tube.</l-en></td><td><l-fr>On équilibre selon la masse, pas selon le volume. S’il manque un tube, on ajoute un tube rempli d’eau, de la même masse.</l-fr><l-en>You balance by mass, not by volume. If a tube is missing, you add a tube filled with water, with the same mass.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#cfe6f7">6</button></td><td><l-fr>Pomper de l’eau en tournant</l-fr><l-en>Pumping water by spinning</l-en></td><td><l-fr>Une roue de 40 cm, à 1200 tours par minute, donne 25 m/s. Alors v<sup>2</sup> ÷ (2g) = 32 m.</l-fr><l-en>A 40 cm wheel, at 1200 turns per minute, gives 25 m/s. Then v<sup>2</sup> ÷ (2g) = 32 m.</l-en></td><td><l-fr>À Toronto, les boues passent de 2 % à 26 % de matière solide : il y a beaucoup moins d’eau à transporter par camion.</l-fr><l-en>In Toronto, the sludge goes from 2% to 26% solids: there is much less water to truck away.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#cfe6f7">7</button></td><td><l-fr>Des humains qui tournent</l-fr><l-en>Spinning humans</l-en></td><td><l-fr>Tous les points du bras ont la même fréquence. L’accélération est donc proportionnelle au rayon.</l-fr><l-en>Every point of the arm has the same frequency. So the acceleration is proportional to the radius.</l-en></td><td><l-fr>Vers Mars, un vaisseau qui tourne pourrait un jour remplacer la gravité, et garder les os solides.</l-fr><l-en>On the way to Mars, a spinning ship could one day replace gravity, and keep bones strong.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="gees">
+  <h2><l-fr>Calculer le nombre de g</l-fr><l-en>Calculating the number of g</l-en></h2>
+  <div class="fr"><p>Divise les tours par minute par 60 pour avoir f, en tours par seconde. Mesure r de l’axe jusqu’au fond du tube. Puis a = 4π<sup>2</sup>rf<sup>2</sup>, et tu divises par 9,8 m/s<sup>2</sup> pour avoir le nombre de g.</p><table><thead><tr><th>Tours par minute</th><th>f</th><th>a, si r = 0,15 m</th><th>Nombre de g</th></tr></thead><tbody><tr><th>1000</th><td>16,7 Hz</td><td>1 640 m/s<sup>2</sup></td><td>168</td></tr><tr><th>1500</th><td>25 Hz</td><td>3 700 m/s<sup>2</sup></td><td>378</td></tr><tr><th>3000</th><td>50 Hz</td><td>14 800 m/s<sup>2</sup></td><td>1 510</td></tr><tr><th>6000</th><td>100 Hz</td><td>59 200 m/s<sup>2</sup></td><td>6 040</td></tr></tbody></table><p><b>Dans l’autre sens.</b> Un protocole demande 1300 × g, et ton rotor a un rayon de 12 cm. Alors a = 1300 × 9,8 = 12 740 m/s<sup>2</sup>.</p><p>f = √(a ÷ (4π<sup>2</sup>r)) = √(12 740 ÷ 4,74) = 51,9 tours par seconde</p><p>Règle donc la machine à 51,9 × 60 = 3 110 tours par minute.</p></div>
+  <div class="en"><p>Divide the turns per minute by 60 to get f, in turns per second. Measure r from the axis to the bottom of the tube. Then a = 4π<sup>2</sup>rf<sup>2</sup>, and you divide by 9.8 m/s<sup>2</sup> to get the number of g.</p><table><thead><tr><th>Turns per minute</th><th>f</th><th>a, if r = 0.15 m</th><th>Number of g</th></tr></thead><tbody><tr><th>1000</th><td>16.7 Hz</td><td>1,640 m/s<sup>2</sup></td><td>168</td></tr><tr><th>1500</th><td>25 Hz</td><td>3,700 m/s<sup>2</sup></td><td>378</td></tr><tr><th>3000</th><td>50 Hz</td><td>14,800 m/s<sup>2</sup></td><td>1,510</td></tr><tr><th>6000</th><td>100 Hz</td><td>59,200 m/s<sup>2</sup></td><td>6,040</td></tr></tbody></table><p><b>The other way around.</b> A protocol asks for 1300 × g, and your rotor has a radius of 12 cm. Then a = 1300 × 9.8 = 12,740 m/s<sup>2</sup>.</p><p>f = √(a ÷ (4π<sup>2</sup>r)) = √(12,740 ÷ 4.74) = 51.9 turns per second</p><p>So set the machine to 51.9 × 60 = 3,110 turns per minute.</p></div>
+</section>
+<section class="notes" id="points">
+  <h2><l-fr>Vu du sol, vu du tube</l-fr><l-en>Seen from the ground, seen from the tube</l-en></h2>
+  <div class="fr"><p>On parle souvent de « force centrifuge ». Existe-t-elle? Tout dépend du système de référence.</p><table><thead><tr><th></th><th>Vu du sol</th><th>Vu du tube</th></tr></thead><tbody><tr><th>Le tube</th><td>il tourne</td><td>il est immobile</td></tr><tr><th>Une goutte de plasma</th><td>la pression la pousse vers le centre, juste assez pour qu’elle suive son cercle</td><td>la pression équilibre une force fictive, qui pointe vers l’extérieur</td></tr><tr><th>Un globule rouge</th><td>la pression ne suffit pas à le garder sur son cercle</td><td>il « tombe » vers le fond, comme si g était 1500 fois plus grand</td></tr></tbody></table><p>Le sol est un système inertiel : on y dessine seulement les vraies forces, et leur somme donne ma. Le tube qui tourne est un système non inertiel. Pour y utiliser les lois de Newton, on ajoute une force fictive, égale à m × 4π<sup>2</sup>rf<sup>2</sup>, vers l’extérieur.</p><p>Les deux descriptions prédisent la même chose. Mais dans un diagramme de forces vu du sol, la force centrifuge n’a pas sa place.</p></div>
+  <div class="en"><p>People often talk about “centrifugal force”. Does it exist? It all depends on the frame of reference.</p><table><thead><tr><th></th><th>From the ground</th><th>From the tube</th></tr></thead><tbody><tr><th>The tube</th><td>it turns</td><td>it is at rest</td></tr><tr><th>A drop of plasma</th><td>the pressure pushes it toward the centre, just enough to make it follow its circle</td><td>the pressure balances a fictitious force, which points outward</td></tr><tr><th>A red blood cell</th><td>the pressure is not enough to keep it on its circle</td><td>it “falls” to the bottom, as if g were 1500 times larger</td></tr></tbody></table><p>The ground is an inertial frame: you draw only the real forces, and their sum gives ma. The spinning tube is a non-inertial frame. To use Newton’s laws there, you add a fictitious force, equal to m × 4π<sup>2</sup>rf<sup>2</sup>, pointing outward.</p><p>Both descriptions predict the same thing. But in a free-body diagram seen from the ground, centrifugal force has no place.</p></div>
+</section>
+<section class="notes" id="parties">
+  <h2><l-fr>Ce que devient un don de sang</l-fr><l-en>What becomes of a blood donation</l-en></h2>
+  <div class="fr"><table><thead><tr><th>Partie</th><th>Masse volumique</th><th>Durée</th><th>Rôle</th></tr></thead><tbody><tr><th>globules rouges</th><td>1,09 à 1,12 g/mL</td><td>42 jours, entre 1 et 6 °C</td><td>porter l’oxygène</td></tr><tr><th>plaquettes</th><td>1,07 à 1,08 g/mL</td><td>7 jours, entre 20 et 24 °C, en les agitant sans arrêt</td><td>boucher une plaie</td></tr><tr><th>plasma</th><td>1,02 g/mL</td><td>12 mois, à −18 °C ou moins</td><td>aider le sang à coaguler</td></tr></tbody></table><p>La personne qui donne remplit une seule poche, d’environ 480 mL. La couche du milieu s’appelle la couche leucoplaquettaire. La Société canadienne du sang mélange celles de plusieurs dons pour préparer une seule dose de plaquettes.</p><p>Sans centrifugeuse, on donnerait du sang entier à chaque malade, même quand une seule partie suffit. Il faudrait beaucoup plus de dons.</p></div>
+  <div class="en"><table><thead><tr><th>Part</th><th>Density</th><th>Storage</th><th>Role</th></tr></thead><tbody><tr><th>red blood cells</th><td>1.09 to 1.12 g/mL</td><td>42 days, between 1 and 6 °C</td><td>carry oxygen</td></tr><tr><th>platelets</th><td>1.07 to 1.08 g/mL</td><td>7 days, between 20 and 24 °C, with constant shaking</td><td>plug a wound</td></tr><tr><th>plasma</th><td>1.02 g/mL</td><td>12 months, at −18 °C or colder</td><td>help blood to clot</td></tr></tbody></table><p>A donor fills a single bag, about 480 mL. The middle layer is called the buffy coat. Canadian Blood Services mixes those of several donations to prepare a single dose of platelets.</p><p>Without centrifuges, every patient would receive whole blood, even when they need only one part of it. Many more donations would be needed.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Dessiner une force vers l’extérieur.</b> Vu du sol, aucune force ne pousse le globule vers le fond. La poussée vers le centre est seulement trop faible pour sa masse.</li><li><b>Oublier de diviser par 60.</b> Dans a = 4π<sup>2</sup>rf<sup>2</sup>, f est en tours par seconde. Avec des tours par minute, le résultat est 3600 fois trop grand.</li><li><b>Prendre le diamètre pour le rayon.</b> Mesure depuis l’axe, jusqu’au fond du tube.</li><li><b>Lire 1300 g comme des grammes.</b> 1300 × g veut dire 1300 fois 9,8 m/s<sup>2</sup>.</li><li><b>Équilibrer deux tubes de même volume.</b> Un tube d’eau et un tube de sang de même volume n’ont pas la même masse. Utilise une balance.</li></ul></div>
+  <div class="en"><ul><li><b>Drawing an outward force.</b> Seen from the ground, no force pushes the cell toward the bottom. The push toward the centre is simply too weak for its mass.</li><li><b>Forgetting to divide by 60.</b> In a = 4π<sup>2</sup>rf<sup>2</sup>, f is in turns per second. With turns per minute, the result is 3600 times too large.</li><li><b>Using the diameter instead of the radius.</b> Measure from the axis to the bottom of the tube.</li><li><b>Reading 1300 g as grams.</b> 1300 × g means 1300 times 9.8 m/s<sup>2</sup>.</li><li><b>Balancing two tubes of the same volume.</b> A tube of water and a tube of blood with the same volume do not have the same mass. Use a scale.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Équilibre le rotor</l-fr><l-en>1. Balance the rotor</l-en></a></li><li><a href="#ex2"><l-fr>2. Dans le tube qui tourne</l-fr><l-en>2. Inside the spinning tube</l-en></a></li><li><a href="#ex3"><l-fr>3. Vers l’axe ou vers le bord?</l-fr><l-en>3. Toward the axis or toward the rim?</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Règle la centrifugeuse</l-fr><l-en>5. Set the centrifuge</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Équilibre le rotor</l-fr><l-en>1. Balance the rotor</l-en></h2>
+  <p><l-fr>Ce rotor a douze places. Touche une place pour y mettre un tube, ou pour l’enlever. Trouve un placement où la somme des forces est nulle, puis démarre.</l-fr><l-en>This rotor has twelve places. Tap a place to add a tube, or to take it out. Find an arrangement where the sum of the forces is zero, then start.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Dans le tube qui tourne</l-fr><l-en>2. Inside the spinning tube</l-en></h2>
+  <p><l-fr>Le tube est vu d’en haut, et l’axe est à gauche. Trouve chaque partie.</l-fr><l-en>The tube is seen from above, and the axis is on the left. Find each part.</l-en></p>
+  <div class="nommer" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Vers l’axe ou vers le bord?</l-fr><l-en>3. Toward the axis or toward the rim?</l-en></h2>
+  <p><l-fr>Tout tourne. De quel côté va cet objet?</l-fr><l-en>Everything is spinning. Which way does this object go?</l-en></p>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <p><l-fr>Prends g = 9,8 m/s<sup>2</sup>. Divise d’abord les tours par minute par 60.</l-fr><l-en>Use g = 9.8 m/s<sup>2</sup>. First divide the turns per minute by 60.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Règle la centrifugeuse</l-fr><l-en>5. Set the centrifuge</l-en></h2>
+  <p><l-fr>Le protocole donne un nombre de g, et ta machine compte en tours par minute. Lis le rayon, calcule la fréquence, puis essaie.</l-fr><l-en>The protocol gives a number of g, and your machine counts in turns per minute. Read the radius, calculate the frequency, then try it.</l-en></p>
+  <div class="perso" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Explique avec tes mots</l-fr><l-en>7. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#outils"><l-fr>Travailler près d’une roue qui tourne</l-fr><l-en>Working near a spinning wheel</l-en></a></li><li><a href="#papier"><l-fr>Une centrifugeuse à 20 cents</l-fr><l-en>A 20-cent centrifuge</l-en></a></li><li><a href="#pales"><l-fr>Jusqu’où allonger les pales d’une éolienne?</l-fr><l-en>How long can the blades of a wind turbine be?</l-en></a></li><li><a href="#labo"><l-fr>Un métier : le laboratoire médical</l-fr><l-en>A career: the medical laboratory</l-en></a></li></ul>
+
+<section class="notes" id="outils">
+  <h2><l-fr>Travailler près d’une roue qui tourne</l-fr><l-en>Working near a spinning wheel</l-en></h2>
+  <div class="fr"><p>Le disque d’une meuleuse de 125 mm fait 11 500 tours par minute. Son bord va à 271 km/h, et il accélère à plus de 9000 fois g. Seule la solidité du disque fournit cette force vers le centre.</p><p>Si le disque se fend, plus rien ne retient le morceau. Il part tout droit, le long de la tangente, à 271 km/h. Le Centre canadien d’hygiène et de sécurité au travail demande donc de :</p><ul><li>choisir un disque prévu pour une fréquence au moins égale à celle de l’outil;</li><li>chercher les fissures avant de commencer;</li><li>garder le protecteur en place;</li><li>s’éloigner du disque au démarrage, et faire reculer les autres;</li><li>laisser tourner un disque neuf pendant une minute avant de s’en servir.</li></ul><p>Pourquoi la première règle est-elle si stricte? À une fréquence deux fois trop grande, le disque devrait fournir quatre fois plus de force.</p></div>
+  <div class="en"><p>The disc of a 125 mm grinder makes 11,500 turns per minute. Its rim moves at 271 km/h, and it accelerates at more than 9000 times g. Only the strength of the disc provides this force toward the centre.</p><p>If the disc cracks, nothing holds the piece any more. It leaves in a straight line, along the tangent, at 271 km/h. So the Canadian Centre for Occupational Health and Safety asks workers to:</p><ul><li>choose a disc rated for a frequency at least equal to that of the tool;</li><li>look for cracks before starting;</li><li>keep the guard in place;</li><li>stand away from the disc when starting, and tell others to do the same;</li><li>let a new disc run for one minute before using it.</li></ul><p>Why is the first rule so strict? At twice the frequency, the disc would have to provide four times the force.</p></div>
+</section>
+<section class="notes" id="papier">
+  <h2><l-fr>Une centrifugeuse à 20 cents</l-fr><l-en>A 20-cent centrifuge</l-en></h2>
+  <div class="fr"><p>Une centrifugeuse de laboratoire coûte de 1000 à 5000 dollars, et il lui faut une prise électrique. En 2017, Saad Bhamla et Manu Prakash, de l’Université Stanford, en Californie, ont présenté la leur : du papier, de la ficelle et du plastique, pour 20 cents et 2 grammes.</p><p>Ils ont copié un vieux jouet, le bouton enfilé sur une ficelle. On tire sur les deux bouts, la ficelle se déroule, et le disque tourne jusqu’à 125 000 tours par minute, soit 30 000 fois g. Le plasma se sépare en une minute et demie. En quinze minutes, on peut isoler le parasite de la malaria.</p></div>
+  <div class="en"><p>A laboratory centrifuge costs from 1000 to 5000 dollars, and it needs a power outlet. In 2017, Saad Bhamla and Manu Prakash, of Stanford University in California, presented theirs: paper, string and plastic, for 20 cents and 2 grams.</p><p>They copied an old toy, the button threaded on a string. You pull on both ends, the string unwinds, and the disc spins at up to 125,000 turns per minute, or 30,000 times g. The plasma separates in a minute and a half. In fifteen minutes, the malaria parasite can be isolated.</p></div>
+</section>
+<section class="notes" id="pales">
+  <h2><l-fr>Jusqu’où allonger les pales d’une éolienne?</l-fr><l-en>How long can the blades of a wind turbine be?</l-en></h2>
+  <div class="fr"><p>Une éolienne capte le vent qui traverse le cercle balayé par ses pales. L’aire de ce cercle est πr<sup>2</sup> : deux fois plus long, quatre fois plus de vent. Au Canada, le diamètre moyen est passé de 23 m dans les années 1990 à 114 m en 2018. L’aire est 25 fois plus grande, et la puissance, 22 fois.</p><p>Mais chaque pale est aussi un objet en rotation. Si un rotor de 114 m fait 12 tours par minute, le bout des pales va à 258 km/h et accélère à 9 fois g. Le moyeu doit retenir toute la pale. Des pales plus longues font aussi plus de bruit, et elles sont plus difficiles à transporter. Le meilleur rayon est donc un compromis.</p></div>
+  <div class="en"><p>A wind turbine catches the wind that goes through the circle swept by its blades. The area of this circle is πr<sup>2</sup>: twice as long, four times as much wind. In Canada, the average diameter went from 23 m in the 1990s to 114 m in 2018. The area is 25 times larger, and the power, 22 times.</p><p>But each blade is also a spinning object. If a 114 m rotor makes 12 turns per minute, the tips of the blades move at 258 km/h and accelerate at 9 times g. The hub has to hold the whole blade. Longer blades also make more noise, and they are harder to transport. So the best radius is a compromise.</p></div>
+</section>
+<section class="notes" id="labo">
+  <h2><l-fr>Un métier : le laboratoire médical</l-fr><l-en>A career: the medical laboratory</l-en></h2>
+  <div class="fr"><p>Les technologistes de laboratoire médical préparent les échantillons, les centrifugent, puis analysent le plasma et les cellules. À Windsor, le Collège St. Clair offre un programme de trois ans. On y demande les mathématiques de 12<sup>e</sup> année, et des cours de chimie, de physique et de biologie.</p><p>À Brampton, la Société canadienne du sang prépare les poches de globules rouges, de plaquettes et de plasma pour les hôpitaux.</p></div>
+  <div class="en"><p>Medical laboratory technologists prepare samples, spin them, then analyse the plasma and the cells. In Windsor, St. Clair College offers a three-year program. It asks for Grade 12 math, and senior courses in chemistry, physics and biology.</p><p>In Brampton, Canadian Blood Services prepares bags of red blood cells, platelets and plasma for hospitals.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://profedu.blood.ca/en/node/120">Société canadienne du sang, les composants sanguins (en anglais)</a></li><li><a href="https://profedu.blood.ca/sites/default/files/chapter_2_b1b2poster_revised_nov_2020_fr.pdf">Société canadienne du sang, la préparation des composants</a></li><li><a href="https://blood.ca/fr/node/1014602">Société canadienne du sang, l’équipement de séparation à Brampton (en anglais)</a></li><li><a href="https://hemaquebec.ca/en/learn/blood/blood-components">Héma-Québec, les composants du sang (en anglais)</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5297886/table/T1">Biotechnology Progress, les masses volumiques des parties du sang, 2016 (en anglais)</a></li><li><a href="https://ncbi.nlm.nih.gov/books/NBK557485">StatPearls, la sédimentation des globules rouges (en anglais)</a></li><li><a href="https://lab.easternhealth.ca/wp-content/uploads/sites/22/2025/11/Centrifuge-RCF-g-Force-Determination.pdf">Services de santé de Terre-Neuve-et-Labrador, choisir le nombre de g (en anglais)</a></li><li><a href="https://www.queensu.ca/risk/sites/rsswww/files/uploaded_files/EHS/SOPs/Biosafety/SOP-Biosafety-12-Centrifuges%20Safety%20and%20Operation%20V2.pdf">Université Queen’s, la sécurité des centrifugeuses (en anglais)</a></li><li><a href="https://mattbaker.blog/2018/06/25/the-balanced-centrifuge-problem/">Matt Baker, le problème de la centrifugeuse équilibrée, 2018 (en anglais)</a></li><li><a href="https://books.lib.uoguelph.ca/dairyscienceandtechnologyebook/chapter/clarification-and-cream-separation">Université de Guelph, séparer la crème du lait (en anglais)</a></li><li><a href="https://www.physlink.com/education/askexperts/ae683.cfm">PhysLink, un ballon d’hélium dans une auto qui tourne (en anglais)</a></li><li><a href="https://pumpsandsystems.com/centrifugal-pump-primer-part-1">Pumps and Systems, le principe des pompes centrifuges (en anglais)</a></li><li><a href="https://www.toronto.ca/wp-content/uploads/2026/06/9914-2025-TAB-Annual-Report-Final-AODA.pdf">Ville de Toronto, l’usine d’Ashbridges Bay en 2025 (en anglais)</a></li><li><a href="https://asc-csa.gc.ca/eng/vehicles/soyuz/flight-training-and-simulations.asp">Agence spatiale canadienne, l’entraînement pour Soyouz (en anglais)</a></li><li><a href="https://www.asc-csa.gc.ca/eng/multimedia/search/image/9063">Agence spatiale canadienne, David Saint-Jacques et l’examen en centrifugeuse, 2018 (en anglais)</a></li><li><a href="https://outpost42.esa.int/blog/diario-di-bordo/single/l-495-ballistic/">Agence spatiale européenne, 8 g avec Samantha Cristoforetti (en anglais)</a></li><li><a href="https://blogs.esa.int/luca-parmitano/?p=45">Agence spatiale européenne, 8 g avec Luca Parmitano (en anglais)</a></li><li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9492851/">L’étude AGBRESA sur la gravité artificielle (en anglais)</a></li><li><a href="https://ohri.ca/en/newsroom/spinning-toward-stronger-bones-artificial-gravity-shows-promise-bones-space-and-earth">L’Hôpital d’Ottawa, tourner pour garder ses os, 2026 (en anglais)</a></li><li><a href="https://www.ccohs.ca/oshanswers/safety_haz/power_tools/powered-hand-tools-use-of-grinder-attachments.html">Centre canadien d’hygiène et de sécurité au travail, les meuleuses (en anglais)</a></li><li><a href="https://www.ccohs.ca/oshanswers/safety_haz/abrasive_wheels/safeuse1.pdf">Centre canadien d’hygiène et de sécurité au travail, les meules portatives (en anglais)</a></li><li><a href="https://www.bosch-professional.com/gb/en/products/gws-11-125-060179D070">Bosch, une meuleuse de 125 mm (en anglais)</a></li><li><a href="https://news.stanford.edu/stories/2017/01/whirligig-toy-bioengineers-develop-20-cent-hand-powered-blood-centrifuge">Université Stanford, la centrifugeuse de papier, 2017 (en anglais)</a></li><li><a href="https://neb-one.gc.ca/en/data-analysis/energy-markets/market-snapshots/2019/market-snapshot-wind-turbines-in-canada-have-increased-in-both-size-generation-capacity.html">Régie de l’énergie du Canada, la taille des éoliennes (en anglais)</a></li><li><a href="https://www.scientificamerican.com/article/longer-turbine-blades-have-slashed-wind-energy-costs/">Scientific American, des pales plus longues (en anglais)</a></li><li><a href="https://www.stclaircollege.ca/programs/medical-laboratory-science">Collège St. Clair, sciences de laboratoire médical (en anglais)</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : B1.8, B3.2</l-fr><l-en>SPH4U curriculum (codes of the French document): B1.8, B3.2</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="adherence.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Adhérer ou glisser</l-fr><l-en>Grip or glide</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph4u/centrifugeuse.html" data-title="Separating by spinning | SPH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Dynamics</a>
+<a data-to="index.html#E">Light</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph4u/centrifugeuse.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
