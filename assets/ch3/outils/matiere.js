@@ -21,6 +21,8 @@ const Ma = {
   particule(k, x, y, r, al = 1) { D.ball(k === 'p' ? this.P : k === 'n' ? this.N : 'E', x, y, r, al, k === 'p' ? '+' : k === 'e' ? '−' : '', { ombre: 1, tc: k === 'e' ? undefined : '#fff', ts: 1.35 }); },
   /* the energy levels of an atom with n electrons: 2, 8, 8, 2 up to calcium */
   niveaux(n) { const o = []; let r = n; for (const m of [2, 8, 8, 18, 18, 32]) { if (r <= 1e-6) break; const q = Math.min(r, m); o.push(q); r -= q; } return o; },
+  /* the same for every element, with the d electrons on their inner level: Ma.parNiveau(26) = [2, 8, 14, 2]. For an ion with the electrons of a noble gas, give this number of electrons */
+  parNiveau(n) { const o = []; for (const [s, q] of St.config(n)) if (q) o[+s[0] - 1] = (o[+s[0] - 1] || 0) + q; return o; },
   /* the electrons on their levels, seen from the front. C = [2, 8, 1] or a number of electrons (2.4: the third one is on its way, from o.de = [dx, dy]). r0 = radius of the first level, dr = gap.
      o.t = they turn, o.v = speed, o.te = size of an electron (.17), o.valence = colour of a ring behind the last level, o.al, o.anneau(i) = opacity of a level, o.libre = levels always drawn (so that an empty one stays). Gives back the places [[x, y, level], ...] */
   couches(x, y, C, r0, dr, o = {}) {
@@ -42,5 +44,19 @@ const Ma = {
   nom(z) { const n = NOMS_EL[z - 1]; return Array.isArray(n) ? n[LG === 'en' ? 1 : 0] : n; },
   du(z) { const n = this.nom(z); return LG === 'en' ? n : (/^[aeéèioôuyh]/.test(n) ? 'de l’' : 'du ') + n; },          // du carbone, de l’azote (English: carbon, nitrogen)
   /* one square of the periodic table: number, symbol, name. (x, y) = middle, w = side. o.nom = false, o.c = colour, o.masse = text under the name */
-  carreau(z, x, y, w, al = 1, o = {}) { if (al < .01) return; const s = SYMBOLES[z - 1], h = o.h || w * (o.masse ? 1.2 : 1.06); D.plaque(x + .03, y - .07, w, h, 'rgba(27,22,51,.14)', al, .07 * w); D.plaque(x, y, w, h, o.c || this.FAMILLE[this.famille(z)], al, .07 * w); D.big(String(z), x - w * .42, y + h * .5 - w * .15, w * .19, al, { al: 'left', c: o.cz || '#c2262e', w: 700, note: false }); D.big(s, x, y + h * .5 - w * .44, w * .42, al, { w: 750, note: false }); if (o.nom !== false) { const n = this.nom(z), l = D.width(n, 100, 600) / 100; D.big(n, x, y + h * .5 - w * .82, Math.min(w * .17, w * .88 / l), al, { w: 600, note: false }); } if (o.masse) D.big(o.masse, x, y - h * .5 + w * .14, w * .17, al, { w: 650, note: false, c: o.cm }); }
+  carreau(z, x, y, w, al = 1, o = {}) { if (al < .01) return; const s = SYMBOLES[z - 1], h = o.h || w * (o.masse ? 1.2 : 1.06); D.plaque(x + .03, y - .07, w, h, 'rgba(27,22,51,.14)', al, .07 * w); D.plaque(x, y, w, h, o.c || this.FAMILLE[this.famille(z)], al, .07 * w); D.big(String(z), x - w * .42, y + h * .5 - w * .15, w * .19, al, { al: 'left', c: o.cz || '#c2262e', w: 700, note: false }); D.big(s, x, y + h * .5 - w * .44, w * .42, al, { w: 750, note: false }); if (o.nom !== false) { const n = this.nom(z), l = D.width(n, 100, 600) / 100; D.big(n, x, y + h * .5 - w * .82, Math.min(w * .17, w * .88 / l), al, { w: 600, note: false }); } if (o.masse) D.big(o.masse, x, y - h * .5 + w * .14, w * .17, al, { w: 650, note: false, c: o.cm }); },
+  /* ================= real sizes =================
+     radius in pm of an atom (covalent, Cordero 2008) or of an ion (Shannon, six neighbours): Ma.rayon('Na') = 166, Ma.rayon('Na⁺') = 102 */
+  IONS: { 'Li⁺': 76, 'Na⁺': 102, 'K⁺': 138, 'Rb⁺': 152, 'Cs⁺': 167, 'Be²⁺': 45, 'Mg²⁺': 72, 'Ca²⁺': 100, 'Sr²⁺': 118, 'Ba²⁺': 135, 'Al³⁺': 54, 'Fe²⁺': 78, 'Fe³⁺': 65, 'N³⁻': 146, 'O²⁻': 140, 'S²⁻': 184, 'Se²⁻': 198, 'F⁻': 133, 'Cl⁻': 181, 'Br⁻': 196, 'I⁻': 220 },
+  rayon(s) { return this.IONS[s] || RAYON_COV[St.Z(s)]; },
+  /* an atom or an ion with its levels, the last one at the distance r from the nucleus: r = its real size at the scale of the picture. Ma.taille(x, y, 166 * k, [2, 8, 1], { t, z: '11+' })
+     C = electrons of each level (2.4: the third one is on its way, from o.de = [dx, dy]), o.z = words on the nucleus, o.rn = its size, o.te = size of an electron, o.fond = colour inside, o.valence = colour of a ring behind the last level, o.anneau(i) = opacity of a level, o.f = place of each level as a part of r, o.v = speed, o.ecran = 0 to 1: violet over the inner levels. Gives back the places [[x, y, level], ...] */
+  RANGS: [[1], [.38, 1], [.27, .61, 1], [.20, .44, .70, 1], [.16, .34, .55, .77, 1], [.13, .28, .44, .61, .80, 1]],
+  taille(x, y, r, C, o = {}) {
+    const al = o.al ?? 1, out = []; if (al < .01) return out; const n = C.length, F = o.f || this.RANGS[n - 1], t = o.t || 0, te = o.te || .16, rn = o.rn || .3, rond = (q, c, w, a) => D.ligne(Array.from({ length: 73 }, (_, k) => [x + q * Math.cos(k * Math.PI / 36), y + q * Math.sin(k * Math.PI / 36)]), c, w, a);
+    D.ball_([x, y], r, o.fond || '#dfe6fb', al * .8); if (o.ecran && n > 1) D.ball_([x, y], r * F[n - 2] + te * 1.5, '#b9a2f2', al * o.ecran * .75);
+    C.forEach((m, i) => { const R = Math.max(r * F[i], i ? 0 : Math.min(r, rn + te * .9)), a = al * (o.anneau ? o.anneau(i) : 1), w = (o.v ?? .3) * t * (i % 2 ? -1 : 1) / (1 + i * .5), M = Math.ceil(m - 1e-6); if (a < .01) return; if (o.valence && i === n - 1) rond(R, o.valence, te * 2.6, a * (o.kv ?? .6)); rond(R, '#8f9cc0', .045, a * .9);
+      for (let k = 0; k < M; k++) { const f = cl(m - k), b = Math.PI / 2 + w - k * 2 * Math.PI / Math.max(M, 1), q = [x + R * Math.cos(b), y + R * Math.sin(b)], d = o.de || [3, 2], p = f < 1 ? [q[0] + d[0] * (1 - f), q[1] + d[1] * (1 - f)] : q; out.push([p[0], p[1], i]); D.ball('E', p[0], p[1], te, a * Math.min(1, f * 4), '−', { ts: 1.7 }); } });
+    D.ball(this.P, x, y, rn, al, o.z ?? '+', { tc: '#fff', ts: o.z ? (o.z.length > 2 ? .92 : 1.05) : 1.35 }); return out;
+  }
 };

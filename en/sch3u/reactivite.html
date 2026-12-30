@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reactivity and the periodic table | SCH3U</title>
+<meta name="description" content="Sodium races across water, fizzing. Magnesium, its neighbour, does almost nothing there. The place of an element in the table lets you predict what it will do.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/ch3/reactivite/lecon.js" defer></script>
+<script src="../../assets/chi/outils/molecules.js" defer></script>
+<script src="../../assets/chi/outils/chimie.js" defer></script>
+<script src="../../assets/ch3/outils/commun.js" defer></script>
+<script src="../../assets/ch3/outils/nombres.js" defer></script>
+<script src="../../assets/chi/outils/structure.js" defer></script>
+<script src="../../assets/ch3/outils/matiere.js" defer></script>
+<script src="../../assets/ch3/outils/reactions.js" defer></script>
+<script src="../../assets/ch3/reactivite/film.js" defer></script>
+<script src="../../assets/ch3/reactivite/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sch3u" data-lesson="reactivite" data-media="../ch3/reactivite/" data-world="ch3B">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Matter and bonding</a>
+<a href="index.html#C">Reactions</a>
+<a href="index.html#D">Quantities</a>
+<a href="index.html#E">Solutions</a>
+<a href="index.html#F">Gases and atmosphere</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mole, gas, acid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sch3u/reactivite.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Matière et liaisons chimiques</l-fr><l-en>Matter, chemical trends and bonding</l-en></a></p>
+<h1><l-fr>La réactivité et le tableau périodique</l-fr><l-en>Reactivity and the periodic table</l-en></h1>
+<p class="intro"><l-fr>Le sodium file sur l’eau en pétillant. Le magnésium, son voisin, n’y fait presque rien. La place d’un élément dans le tableau permet de prévoir ce qu’il fera.</l-fr><l-en>Sodium races across water, fizzing. Magnesium, its neighbour, does almost nothing there. The place of an element in the table lets you predict what it will do.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : La réactivité et le tableau périodique" data-en="Animated lesson: Reactivity and the periodic table">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">La réactivité et le tableau périodique</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="La réactivité et le tableau périodique"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#methode"><l-fr>Prévoir et justifier</l-fr><l-en>Predicting and justifying</l-en></a></li><li><a href="#boule"><l-fr>Pourquoi le sodium file-t-il sur l’eau?</l-fr><l-en>Why does sodium race across water?</l-en></a></li><li><a href="#pieges"><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>définir la réactivité</l-fr><l-en>define reactivity</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>décrire la réaction des métaux alcalins avec l’eau et l’expliquer</l-fr><l-en>describe and explain the reaction of alkali metals with water</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>comparer les métaux d’une même période</l-fr><l-en>compare the metals of one period</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>expliquer pourquoi la réactivité des halogènes diminue de haut en bas</l-fr><l-en>explain why the reactivity of the halogens decreases from top to bottom</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>relier l’emploi des gaz nobles à leur dernier niveau</l-fr><l-en>relate the uses of noble gases to their outer level</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>prévoir la réactivité d’un élément d’après sa place</l-fr><l-en>predict the reactivity of an element from its place</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffe3a1">1</button></td><td><l-fr>Céder des électrons</l-fr><l-en>Giving up electrons</l-en></td><td>2 Na(s) + 2 H<sub>2</sub>O(l) → 2 NaOH(aq) + H<sub>2</sub>(g)</td><td><l-fr>Un métal réagit en cédant des électrons.</l-fr><l-en>A metal reacts by giving up electrons.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Les métaux alcalins</l-fr><l-en>The alkali metals</l-en></td><td><l-fr>Réactivité : Li < Na < K < Rb < Cs.</l-fr><l-en>Reactivity: Li < Na < K < Rb < Cs.</l-en></td><td><l-fr>Énergie d’ionisation : 520, 496, 419, 403, 376 kJ/mol.</l-fr><l-en>Ionization energy: 520, 496, 419, 403, 376 kJ/mol.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Le long d’une période</l-fr><l-en>Along a period</l-en></td><td><l-fr>Énergie pour ioniser une mole d’atomes : 496 kJ pour Na<sup>+</sup>, 2 189 kJ pour Mg<sup>2+</sup>, 5 140 kJ pour Al<sup>3+</sup>.</l-fr><l-en>Energy to ionize one mole of atoms: 496 kJ for Na<sup>+</sup>, 2,189 kJ for Mg<sup>2+</sup>, 5,140 kJ for Al<sup>3+</sup>.</l-en></td><td><l-fr>Chez les métaux d’une période, la réactivité diminue de gauche à droite.</l-fr><l-en>Among the metals of a period, reactivity decreases from left to right.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffd5c2">4</button></td><td><l-fr>Les halogènes, à l’envers</l-fr><l-en>The halogens, the other way round</l-en></td><td><l-fr>Réactivité : F<sub>2</sub> > Cl<sub>2</sub> > Br<sub>2</sub> > I<sub>2</sub>.</l-fr><l-en>Reactivity: F<sub>2</sub> > Cl<sub>2</sub> > Br<sub>2</sub> > I<sub>2</sub>.</l-en></td><td>2 Fe(s) + 3 Cl<sub>2</sub>(g) → 2 FeCl<sub>3</sub>(s)</td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffd5c2">5</button></td><td><l-fr>Les gaz nobles</l-fr><l-en>The noble gases</l-en></td><td><l-fr>Gaz noble : dernier niveau complet, réactivité presque nulle.</l-fr><l-en>Noble gas: full outer level, almost no reactivity.</l-en></td><td><l-fr>Les gaz nobles servent là où rien ne doit réagir.</l-fr><l-en>Noble gases are used where nothing should react.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Prévoir avec le tableau</l-fr><l-en>Predicting with the table</l-en></td><td>2 Na(s) + Cl<sub>2</sub>(g) → 2 NaCl(s)</td><td><l-fr>L’un cède facilement un électron, l’autre l’attire fortement.</l-fr><l-en>One easily gives up an electron, the other attracts it strongly.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Prévoir et justifier</l-fr><l-en>Predicting and justifying</l-en></h2>
+  <div class="fr"><ol><li><b>Est-ce un métal, un non-métal ou un gaz noble?</b> Un métal cède des électrons. Un non-métal en gagne. Un gaz noble ne fait presque jamais ni l’un ni l’autre.</li><li><b>Compare les niveaux.</b> Avec plus de niveaux, les électrons de valence sont plus loin du noyau. C’est bon pour un métal, qui les cède. C’est mauvais pour un non-métal, dont le noyau doit en attirer un de plus.</li><li><b>À niveaux égaux, compare la place dans la période.</b> Le métal le plus à gauche a le moins d’électrons à céder. L’halogène a le moins d’électrons à gagner.</li></ol><p>Exemple de réponse complète : « Le potassium réagit plus vivement que le sodium avec l’eau, car son électron de valence est sur le quatrième niveau au lieu du troisième. Il est plus loin du noyau, l’effet d’écran est plus grand, et il part donc plus facilement. »</p></div>
+  <div class="en"><ol><li><b>Is it a metal, a non-metal or a noble gas?</b> A metal gives up electrons. A non-metal gains some. A noble gas almost never does either.</li><li><b>Compare the levels.</b> With more levels, the valence electrons are farther from the nucleus. This is good for a metal, which gives them up. It is bad for a non-metal, whose nucleus must attract one more.</li><li><b>With equal levels, compare the place in the period.</b> The metal farthest to the left has the fewest electrons to give up. The halogen has the fewest electrons to gain.</li></ol><p>Example of a complete answer: “Potassium reacts more vigorously than sodium with water, because its valence electron is on the fourth level instead of the third. It is farther from the nucleus, shielding is greater, and so it leaves more easily.”</p></div>
+</section>
+<section class="notes" id="boule">
+  <h2><l-fr>Pourquoi le sodium file-t-il sur l’eau?</l-fr><l-en>Why does sodium race across water?</l-en></h2>
+  <div class="fr"><p>Le sodium est un peu moins dense que l’eau : 0,97 g/cm<sup>3</sup> contre 1,00. Il flotte donc. La réaction dégage beaucoup de chaleur. Or, le sodium fond à 98 °C : le morceau devient une boule liquide. Le dihydrogène qui s’échappe tout autour la pousse dans tous les sens.</p><p>La chaleur peut aussi enflammer ce gaz. Avec le potassium, cela arrive tout de suite, et la vapeur de potassium colore la flamme en lilas.</p><p>Voici une surprise : pour une mole d’atomes, le lithium, le sodium et le potassium dégagent à peu près la même quantité de chaleur dans l’eau. C’est la vitesse qui change. Le potassium libère sa chaleur en quelques secondes, le lithium prend son temps.</p></div>
+  <div class="en"><p>Sodium is slightly less dense than water: 0.97 g/cm<sup>3</sup> against 1.00. So it floats. The reaction gives off a lot of heat. Since sodium melts at 98 °C, the piece becomes a liquid ball. The hydrogen gas that escapes all around it pushes it in every direction.</p><p>The heat can also set this gas on fire. With potassium, it happens right away, and potassium vapour colours the flame lilac.</p><p>Here is a surprise: for one mole of atoms, lithium, sodium and potassium give off about the same amount of heat in water. It is the speed that changes. Potassium releases its heat in a few seconds, lithium takes its time.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Les pièges</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Donner la même règle à tous.</b> En descendant un groupe, la réactivité des métaux augmente, mais celle des halogènes diminue.</li><li><b>Oublier les gaz nobles.</b> Ils sont tout à droite, mais ils ne réagissent presque pas.</li><li><b>Croire que l’aluminium est peu réactif.</b> Il l’est assez pour s’oxyder dès qu’il touche l’air. C’est justement cette couche d’oxyde qui le protège ensuite.</li><li><b>Croire que la règle est parfaite.</b> Le diazote, N<sub>2</sub>, réagit très peu, même si l’azote est en haut à droite. La triple liaison qui unit ses deux atomes est difficile à briser.</li><li><b>Confondre l’élément et ses ions.</b> Le sodium réagit violemment avec l’eau. Les ions Na<sup>+</sup> du sel de table, eux, ont déjà cédé leur électron : ils s’y dissolvent tranquillement.</li></ul></div>
+  <div class="en"><ul><li><b>Giving everyone the same rule.</b> Going down a group, the reactivity of metals increases, but that of the halogens decreases.</li><li><b>Forgetting the noble gases.</b> They are at the far right, but they hardly react.</li><li><b>Thinking that aluminum is not very reactive.</b> It is reactive enough to oxidize as soon as it touches air. It is this very layer of oxide that then protects it.</li><li><b>Thinking that the rule is perfect.</b> Nitrogen gas, N<sub>2</sub>, reacts very little, even though nitrogen is at the top right. The triple bond that joins its two atoms is hard to break.</li><li><b>Mixing up the element and its ions.</b> Sodium reacts violently with water. The Na<sup>+</sup> ions of table salt have already given up their electron: they dissolve quietly.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Six métaux dans l’eau</l-fr><l-en>1. Six metals in water</l-en></a></li><li><a href="#ex2"><l-fr>2. Qui réagit le plus?</l-fr><l-en>2. Which one reacts most?</l-en></a></li><li><a href="#ex3"><l-fr>3. Céder, gagner ou rien</l-fr><l-en>3. Give up, gain or neither</l-en></a></li><li><a href="#ex4"><l-fr>4. Du plus tranquille au plus vif</l-fr><l-en>4. From calmest to most vigorous</l-en></a></li><li><a href="#ex5"><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></a></li><li><a href="#ex6"><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Six métaux dans l’eau</l-fr><l-en>1. Six metals in water</l-en></h2>
+  <p><l-fr>Choisis un métal, puis dépose-le dans le bac. L’eau contient de la phénolphtaléine, qui rosit quand des ions OH<sup>−</sup> se forment.</l-fr><l-en>Choose a metal, then drop it into the trough. The water contains phenolphthalein, which turns pink when OH<sup>−</sup> ions form.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Qui réagit le plus?</l-fr><l-en>2. Which one reacts most?</l-en></h2>
+  <p><l-fr>Repère les trois éléments dans le tableau, puis réponds. Il y a toujours une autre question.</l-fr><l-en>Find the three elements in the table, then answer. There is always another question.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Céder, gagner ou rien</l-fr><l-en>3. Give up, gain or neither</l-en></h2>
+  <p><l-fr>Que fait chaque élément quand il réagit?</l-fr><l-en>What does each element do when it reacts?</l-en></p>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Du plus tranquille au plus vif</l-fr><l-en>4. From calmest to most vigorous</l-en></h2>
+  <p><l-fr>Range ces métaux selon leur réaction avec l’eau froide, de la plus lente à la plus vive.</l-fr><l-en>Put these metals in order of their reaction with cold water, from slowest to most vigorous.</l-en></p>
+  <div class="ordre" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Vrai ou faux?</l-fr><l-en>5. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Explique avec tes mots</l-fr><l-en>6. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#xenon"><l-fr>Le jour où un gaz noble a réagi</l-fr><l-en>The day a noble gas reacted</l-en></a></li><li><a href="#francium"><l-fr>Le francium, presque introuvable</l-fr><l-en>Francium, almost impossible to find</l-en></a></li></ul>
+
+<section class="notes" id="xenon">
+  <h2><l-fr>Le jour où un gaz noble a réagi</l-fr><l-en>The day a noble gas reacted</l-en></h2>
+  <div class="fr"><p>Pendant longtemps, on a cru que les gaz nobles ne réagissaient jamais. En 1962, à l’Université de la Colombie-Britannique, à Vancouver, le chimiste Neil Bartlett travaille avec un gaz rouge très avide d’électrons, l’hexafluorure de platine, PtF<sub>6</sub>. Il découvre que ce gaz peut arracher un électron à une molécule de dioxygène.</p><p>Il compare alors deux nombres. Pour arracher un électron au dioxygène, il faut 1 175 kJ/mol. Pour le xénon, il faut 1 170 kJ/mol. Si le premier réagit, pourquoi pas le second? Il met du xénon, incolore, en contact avec le gaz rouge. Un solide jaune se forme aussitôt : c’est le premier vrai composé d’un gaz noble.</p><p>Depuis, on a préparé beaucoup d’autres composés du xénon. L’hélium et le néon, eux, n’ont toujours pas de composé stable : leurs électrons sont trop près du noyau.</p></div>
+  <div class="en"><p>For a long time, people believed that noble gases never reacted. In 1962, at the University of British Columbia in Vancouver, the chemist Neil Bartlett was working with a red gas very hungry for electrons, platinum hexafluoride, PtF<sub>6</sub>. He discovered that this gas could pull an electron off an oxygen molecule.</p><p>He then compared two numbers. Pulling an electron off an oxygen molecule takes 1,175 kJ/mol. For xenon, it takes 1,170 kJ/mol. If the first one reacts, why not the second? He put xenon, which is colourless, in contact with the red gas. A yellow solid formed at once: it was the first true compound of a noble gas.</p><p>Since then, many other xenon compounds have been made. Helium and neon still have no stable compound: their electrons are too close to the nucleus.</p></div>
+</section>
+<section class="notes" id="francium">
+  <h2><l-fr>Le francium, presque introuvable</l-fr><l-en>Francium, almost impossible to find</l-en></h2>
+  <div class="fr"><p>Sous le césium se trouve le francium. D’après sa place, il devrait être parmi les métaux les plus réactifs. Mais personne n’en a jamais déposé un morceau dans l’eau, car personne n’en a jamais eu un morceau. Son isotope le plus durable a une demi-vie d’environ 22 minutes. On estime qu’il y en a moins de 30 grammes dans toute la croûte terrestre à un moment donné.</p><p>C’est la chimiste française Marguerite Perey qui l’a découvert, en 1939, en étudiant la désintégration de l’actinium.</p><p>À Vancouver, le laboratoire TRIUMF en produit avec un accélérateur, atome par atome. Des lasers et des aimants retiennent ensuite ces atomes dans le vide : jusqu’à 250 000 à la fois. C’est assez pour étudier les forces qui agissent dans le noyau, mais bien trop peu pour en voir un grain.</p></div>
+  <div class="en"><p>Below cesium is francium. From its place, it should be among the most reactive metals. But nobody has ever dropped a piece of it into water, because nobody has ever had a piece of it. Its longest-lived isotope has a half-life of about 22 minutes. It is estimated that there are less than 30 grams of it in the whole of the Earth’s crust at any one time.</p><p>It was discovered by the French chemist Marguerite Perey in 1939, while she was studying the decay of actinium.</p><p>In Vancouver, the TRIUMF laboratory makes some with an accelerator, atom by atom. Lasers and magnets then hold these atoms in a vacuum: up to 250,000 at a time. This is enough to study the forces at work in the nucleus, but far too few to see a grain of it.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://edu.rsc.org/experiments/reactivity-trends-of-the-alkali-metals/731.article">RSC Education, Reactivity trends of the alkali metals</a></li><li><a href="https://edu.rsc.org/experiments/halogen-reactions-with-iron-wool/804.article">RSC Education, Halogen reactions with iron wool</a></li><li><a href="https://openstax.org/books/chemistry-2e/pages/18-1-periodicity">OpenStax, Chemistry 2e, section 18.1</a></li><li><a href="https://natural-resources.canada.ca/energy-efficiency/product-energy-ratings/technology-primer">Ressources naturelles Canada, fenêtres et gaz isolants</a></li><li><a href="https://en.wikipedia.org/wiki/Xenon_hexafluoroplatinate">Wikipedia, Xenon hexafluoroplatinate</a></li><li><a href="https://education.jlab.org/itselemental/ele087.html">Jefferson Lab, The element francium</a></li><li><a href="https://arxiv.org/pdf/1312.3562">TRIUMF, Commissioning of the Francium Trapping Facility</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SCH3U : B1.4</l-fr><l-en>SCH3U curriculum (codes of the French document): B1.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="electronegativite.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>L’électronégativité</l-fr><l-en>Electronegativity</l-en></a>
+<a rel="next" href="ionique.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>La liaison ionique</l-fr><l-en>The ionic bond</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chemistry, Grade 11</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sch3u/reactivite.html" data-title="La réactivité et le tableau périodique | SCH3U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SCH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Matière et liaisons</a>
+<a data-to="index.html#C">Réactions</a>
+<a data-to="index.html#D">Quantités</a>
+<a data-to="index.html#E">Solutions</a>
+<a data-to="index.html#F">Gaz et atmosphère</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mole, gaz, acide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sch3u/reactivite.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SCH3U, Chimie, 11<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

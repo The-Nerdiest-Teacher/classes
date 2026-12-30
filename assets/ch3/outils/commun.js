@@ -147,5 +147,5 @@ const S3 = {
     S.suite(); return S;
   },
   /* the point of a click on the picture of an activity, in units: S3.clic(S.d, (x, y) => { ... }) */
-  clic(d, f) { d.toile.style.cursor = 'pointer'; d.toile.addEventListener('click', e => { const r = d.toile.getBoundingClientRect(); f(((e.clientX - r.left) * d.W / r.width - d.ox) / d.u, (d.oy - (e.clientY - r.top) * d.H / r.height) / d.u); }); }
+  clic(d, f) { d.toile.style.cursor = 'pointer'; d.toile.d_ = d; d.toile.addEventListener('click', e => { const r = d.toile.getBoundingClientRect(); f(((e.clientX - r.left) * d.W / r.width - d.ox) / d.u, (d.oy - (e.clientY - r.top) * d.H / r.height) / d.u); }); }
 };
