@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un projectile lancé en angle | SPH3U</title>
+<meta name="description" content="Un coup franc à 20 mètres du but : quel angle fait passer le ballon au-dessus du mur, puis sous la barre? On coupe sa vitesse en deux pour le savoir.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Un projectile lancé en angle | SPH3U">
+<meta property="og:description" content="Un coup franc à 20 mètres du but : quel angle fait passer le ballon au-dessus du mur, puis sous la barre? On coupe sa vitesse en deux pour le savoir.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ph3B.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ph3/projectile/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/ph3/outils/b4.js" defer></script>
+<script src="../assets/ph3/projectile/film.js" defer></script>
+<script src="../assets/ph3/projectile/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph3u" data-lesson="projectile" data-media="../ph3/projectile/" data-world="ph3B">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Cinématique</a>
+<a href="index.html#C">Forces</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="vitesse, son, friction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph3u/projectile.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#B"><l-fr>Cinématique</l-fr><l-en>Kinematics</l-en></a></p>
+<h1><l-fr>Un projectile lancé en angle</l-fr><l-en>A projectile thrown at an angle</l-en></h1>
+<p class="intro"><l-fr>Un coup franc à 20 mètres du but : quel angle fait passer le ballon au-dessus du mur, puis sous la barre? On coupe sa vitesse en deux pour le savoir.</l-fr><l-en>A free kick 20 metres from the goal: which angle takes the ball over the wall, then under the crossbar? We split its velocity in two to find out.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Un projectile lancé en angle" data-en="Animated lesson: A projectile thrown at an angle">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Un projectile lancé en angle</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Un projectile lancé en angle"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+    <div id="pari" class="pari" role="status" hidden></div>
+  </div>
+  <div class="bande" id="bande">
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#colonnes"><l-fr>Un tir, deux colonnes</l-fr><l-en>One kick, two columns</l-en></a></li><li><a href="#methode"><l-fr>La méthode</l-fr><l-en>The method</l-en></a></li><li><a href="#erreurs"><l-fr>Les erreurs à éviter</l-fr><l-en>Mistakes to avoid</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>remplacer la vitesse de départ par ses deux composantes</l-fr><l-en>replace the starting velocity with its two components</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>dire ce qui change et ce qui reste constant pendant le vol</l-fr><l-en>say what changes and what stays constant during the flight</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>trouver le temps de montée et la hauteur maximale</l-fr><l-en>find the time to go up and the maximum height</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>calculer le temps de vol et la portée</l-fr><l-en>calculate the time of flight and the range</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>prévoir l’effet de l’angle sur la portée</l-fr><l-en>predict the effect of the angle on the range</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>résoudre un problème où le projectile retombe plus bas ou plus haut</l-fr><l-en>solve a problem where the projectile lands lower or higher</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Couper la vitesse en deux</l-fr><l-en>Splitting the velocity in two</l-en></td><td><l-fr>v<sub>x</sub> = v cos θ et v<sub>iy</sub> = v sin θ, si l’angle θ est mesuré à partir de l’horizontale.</l-fr><l-en>v<sub>x</sub> = v cos θ and v<sub>iy</sub> = v sin θ, if the angle θ is measured from the horizontal.</l-en></td><td><l-fr>Dans les calculs, les deux composantes remplacent les 20 m/s.</l-fr><l-en>In the calculations, the two components replace the 20 m/s.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Comme une balle lancée tout droit</l-fr><l-en>Like a ball thrown straight up</l-en></td><td><l-fr>À l’horizontale : v<sub>x</sub> ne change pas.</l-fr><l-en>Horizontally: v<sub>x</sub> does not change.</l-en></td><td><l-fr>À la verticale, avec le haut positif : l’accélération vaut −9,8 m/s<sup>2</sup>, à la montée comme à la descente.</l-fr><l-en>Vertically, with up as positive: the acceleration is −9.8 m/s<sup>2</sup>, on the way up and on the way down.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Au sommet</l-fr><l-en>At the top</l-en></td><td><l-fr>Au sommet, v<sub>y</sub> = 0. Le temps de montée est donc v<sub>iy</sub> ÷ g.</l-fr><l-en>At the top, v<sub>y</sub> = 0. So the time to go up is v<sub>iy</sub> ÷ g.</l-en></td><td><l-fr>La vitesse au sommet n’est pas nulle : il reste v<sub>x</sub>.</l-fr><l-en>The velocity at the top is not zero: v<sub>x</sub> is left.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#c9efd9">4</button></td><td><l-fr>Où retombe-t-il?</l-fr><l-en>Where does it land?</l-en></td><td><l-fr>Si l’arrivée est à la hauteur du départ, le vol dure deux fois le temps de montée.</l-fr><l-en>If it lands at its starting height, the flight lasts twice the time to go up.</l-en></td><td><l-fr>Portée : Δd<sub>x</sub> = v<sub>x</sub> × Δt, avec le temps de vol complet.</l-fr><l-en>Range: Δd<sub>x</sub> = v<sub>x</sub> × Δt, with the full time of flight.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#c9efd9">5</button></td><td><l-fr>Quel angle pour aller loin?</l-fr><l-en>Which angle goes farthest?</l-en></td><td><l-fr>Au même niveau et sans air, la portée est la plus grande à 45°.</l-fr><l-en>On level ground and without air, the range is greatest at 45°.</l-en></td><td><l-fr>Les angles θ et 90° − θ donnent la même portée, mais pas la même hauteur ni la même durée.</l-fr><l-en>The angles θ and 90° − θ give the same range, but not the same height or the same time.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Retomber plus bas</l-fr><l-en>Landing lower</l-en></td><td><l-fr>Si l’arrivée est plus basse ou plus haute que le départ, on ne double pas le temps de montée.</l-fr><l-en>If it lands lower or higher than it started, we do not double the time to go up.</l-en></td><td><l-fr>On trouve v<sub>fy</sub> avec v<sub>fy</sub><sup>2</sup> = v<sub>iy</sub><sup>2</sup> + 2a<sub>y</sub>Δd<sub>y</sub>, puis Δt = (v<sub>fy</sub> − v<sub>iy</sub>) ÷ a<sub>y</sub>.</l-fr><l-en>We find v<sub>fy</sub> with v<sub>fy</sub><sup>2</sup> = v<sub>iy</sub><sup>2</sup> + 2a<sub>y</sub>Δd<sub>y</sub>, then Δt = (v<sub>fy</sub> − v<sub>iy</sub>) ÷ a<sub>y</sub>.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ffd9b8">7</button></td><td><l-fr>But!</l-fr><l-en>Goal!</l-en></td><td><l-fr>Si on connaît la distance horizontale, elle donne le temps : Δt = Δd<sub>x</sub> ÷ v<sub>x</sub>.</l-fr><l-en>If we know the horizontal distance, it gives the time: Δt = Δd<sub>x</sub> ÷ v<sub>x</sub>.</l-en></td><td><l-fr>Ce temps donne la hauteur : Δd<sub>y</sub> = v<sub>iy</sub>Δt − ½g(Δt)<sup>2</sup>.</l-fr><l-en>This time gives the height: Δd<sub>y</sub> = v<sub>iy</sub>Δt − ½g(Δt)<sup>2</sup>.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="colonnes">
+  <h2><l-fr>Un tir, deux colonnes</l-fr><l-en>One kick, two columns</l-en></h2>
+  <div class="fr"><p>Le ballon part à 20 m/s, à 35° du sol. L’avant et le haut sont positifs.</p>
+<div class="defile"><table><tr><th></th><th>horizontale</th><th>verticale</th></tr>
+<tr><td>au départ</td><td>v<sub>x</sub> = 20 × cos 35° = 16,4 m/s</td><td>v<sub>iy</sub> = 20 × sin 35° = 11,5 m/s</td></tr>
+<tr><td>accélération</td><td>0</td><td>−9,8 m/s<sup>2</sup></td></tr>
+<tr><td>au sommet, à 1,17 s</td><td>16,4 m/s</td><td>0</td></tr>
+<tr><td>à l’arrivée, à 2,34 s</td><td>16,4 m/s</td><td>−11,5 m/s</td></tr>
+<tr><td>déplacement en tout</td><td>38 m</td><td>0</td></tr></table></div>
+<p>Le déplacement vertical est nul parce que le ballon revient à sa hauteur de départ. Entre les deux, il est quand même monté à 6,7 m.</p></div>
+  <div class="en"><p>The ball leaves at 20 m/s, 35° above the ground. Forward and up are positive.</p>
+<div class="defile"><table><tr><th></th><th>horizontal</th><th>vertical</th></tr>
+<tr><td>at the start</td><td>v<sub>x</sub> = 20 × cos 35° = 16.4 m/s</td><td>v<sub>iy</sub> = 20 × sin 35° = 11.5 m/s</td></tr>
+<tr><td>acceleration</td><td>0</td><td>−9.8 m/s<sup>2</sup></td></tr>
+<tr><td>at the top, at 1.17 s</td><td>16.4 m/s</td><td>0</td></tr>
+<tr><td>on arrival, at 2.34 s</td><td>16.4 m/s</td><td>−11.5 m/s</td></tr>
+<tr><td>displacement in all</td><td>38 m</td><td>0</td></tr></table></div>
+<p>The vertical displacement is zero because the ball comes back to its starting height. In between, it still went up to 6.7 m.</p></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>La méthode</l-fr><l-en>The method</l-en></h2>
+  <div class="fr"><ol><li>Fais un dessin, choisis le sens positif et note les données.</li><li>Calcule v<sub>x</sub> = v cos θ et v<sub>iy</sub> = v sin θ.</li><li>Cherche la direction qui donne le temps :<ul><li>Arrivée à la hauteur du départ : Δt = 2v<sub>iy</sub> ÷ g.</li><li>Arrivée plus basse ou plus haute : trouve d’abord v<sub>fy</sub>, puis le temps.</li><li>Distance horizontale connue : Δt = Δd<sub>x</sub> ÷ v<sub>x</sub>.</li></ul></li><li>Utilise ce temps dans l’autre direction.</li><li>Relis la question : demande-t-elle une portée, une hauteur, un temps ou une vitesse?</li></ol>
+<p>Voici le même ballon, toujours à 20 m/s, sur un terrain plat et sans air.</p>
+<div class="defile"><table><tr><th>angle</th><th>hauteur maximale</th><th>portée</th></tr>
+<tr><td>15°</td><td>1,4 m</td><td>20 m</td></tr><tr><td>30°</td><td>5,1 m</td><td>35 m</td></tr><tr><td>45°</td><td>10 m</td><td>41 m</td></tr><tr><td>60°</td><td>15 m</td><td>35 m</td></tr><tr><td>75°</td><td>19 m</td><td>20 m</td></tr></table></div>
+<p>Avec l’air, toutes les portées diminuent, et le meilleur angle devient un peu plus petit que 45°.</p></div>
+  <div class="en"><ol><li>Make a drawing, choose the positive direction and write down what is given.</li><li>Calculate v<sub>x</sub> = v cos θ and v<sub>iy</sub> = v sin θ.</li><li>Look for the direction that gives the time:<ul><li>It lands at its starting height: Δt = 2v<sub>iy</sub> ÷ g.</li><li>It lands lower or higher: find v<sub>fy</sub> first, then the time.</li><li>The horizontal distance is known: Δt = Δd<sub>x</sub> ÷ v<sub>x</sub>.</li></ul></li><li>Use this time in the other direction.</li><li>Read the question again: does it ask for a range, a height, a time or a velocity?</li></ol>
+<p>Here is the same ball, still at 20 m/s, on level ground and without air.</p>
+<div class="defile"><table><tr><th>angle</th><th>maximum height</th><th>range</th></tr>
+<tr><td>15°</td><td>1.4 m</td><td>20 m</td></tr><tr><td>30°</td><td>5.1 m</td><td>35 m</td></tr><tr><td>45°</td><td>10 m</td><td>41 m</td></tr><tr><td>60°</td><td>15 m</td><td>35 m</td></tr><tr><td>75°</td><td>19 m</td><td>20 m</td></tr></table></div>
+<p>With air, all the ranges get smaller, and the best angle becomes a little less than 45°.</p></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Les erreurs à éviter</l-fr><l-en>Mistakes to avoid</l-en></h2>
+  <div class="fr"><ul><li>Dire que la vitesse est nulle au sommet. Seule la composante verticale est nulle.</li><li>Croire que la force du coup de pied accompagne le ballon. Elle s’arrête dès que le pied ne le touche plus.</li><li>Inverser sinus et cosinus. Si l’angle est mesuré à partir du sol, le cosinus donne l’horizontale.</li><li>Calculer la portée avec 20 m/s au lieu de 16,4 m/s.</li><li>Doubler le temps de montée quand l’arrivée n’est pas à la hauteur du départ.</li><li>Changer le signe de l’accélération à la descente. Avec le haut positif, elle vaut −9,8 m/s<sup>2</sup> pendant tout le vol.</li></ul></div>
+  <div class="en"><ul><li>Saying that the velocity is zero at the top. Only the vertical component is zero.</li><li>Thinking that the force of the kick stays with the ball. It stops as soon as the foot no longer touches it.</li><li>Mixing up sine and cosine. If the angle is measured from the ground, the cosine gives the horizontal.</li><li>Calculating the range with 20 m/s instead of 16.4 m/s.</li><li>Doubling the time to go up when it does not land at its starting height.</li><li>Changing the sign of the acceleration on the way down. With up as positive, it is −9.8 m/s<sup>2</sup> during the whole flight.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Marque le coup franc</l-fr><l-en>1. Score the free kick</l-en></a></li><li><a href="#ex2"><l-fr>2. Deux angles pour une cible</l-fr><l-en>2. Two angles for one target</l-en></a></li><li><a href="#ex3"><l-fr>3. Lire une trajectoire</l-fr><l-en>3. Reading a trajectory</l-en></a></li><li><a href="#ex4"><l-fr>4. Constant ou non?</l-fr><l-en>4. Constant or not?</l-en></a></li><li><a href="#ex5"><l-fr>5. Calcule</l-fr><l-en>5. Calculate</l-en></a></li><li><a href="#ex6"><l-fr>6. Résoudre dans l’ordre</l-fr><l-en>6. Solve in order</l-en></a></li><li><a href="#ex7"><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></a></li><li><a href="#ex8"><l-fr>8. Explique dans tes mots</l-fr><l-en>8. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Marque le coup franc</l-fr><l-en>1. Score the free kick</l-en></h2>
+  <p><l-fr>Choisis la distance et la vitesse, puis trouve un angle qui passe au-dessus du mur et sous la barre. Ici, on néglige l’air.</l-fr><l-en>Choose the distance and the speed, then find an angle that goes over the wall and under the crossbar. Here, we ignore the air.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Deux angles pour une cible</l-fr><l-en>2. Two angles for one target</l-en></h2>
+  <p><l-fr>Le ballon part toujours à 20 m/s. Chaque tir ajoute un point au graphique de la portée. Trouve les deux angles qui atteignent la cible.</l-fr><l-en>The ball always leaves at 20 m/s. Each kick adds a point to the graph of the range. Find the two angles that hit the target.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Lire une trajectoire</l-fr><l-en>3. Reading a trajectory</l-en></h2>
+  <p><l-fr>Associe chaque numéro à son nom.</l-fr><l-en>Match each number with its name.</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Constant ou non?</l-fr><l-en>4. Constant or not?</l-en></h2>
+  <p><l-fr>Un ballon vole. On néglige l’air. Que devient chaque grandeur pendant le vol?</l-fr><l-en>A ball is flying. We ignore the air. What happens to each quantity during the flight?</l-en></p>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Calcule</l-fr><l-en>5. Calculate</l-en></h2>
+  <p><l-fr>Prends g = 9,8 m/s<sup>2</sup> et néglige l’air. Les angles sont mesurés à partir du sol.</l-fr><l-en>Use g = 9.8 m/s<sup>2</sup> and ignore the air. The angles are measured from the ground.</l-en></p>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Résoudre dans l’ordre</l-fr><l-en>6. Solve in order</l-en></h2>
+  <p><l-fr>On cherche la portée d’un boulet qui retombe plus bas que la main. Remets les étapes dans l’ordre.</l-fr><l-en>We want the range of a shot that lands lower than the hand. Put the steps back in order.</l-en></p>
+  <div class="ordre" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Explique dans tes mots</l-fr><l-en>8. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="7"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#lune"><l-fr>Du golf sur la Lune</l-fr><l-en>Golf on the Moon</l-en></a></li><li><a href="#boulet"><l-fr>Le boulet ne part pas à 45°</l-fr><l-en>The shot does not leave at 45°</l-en></a></li><li><a href="#golf"><l-fr>Les creux d’une balle de golf</l-fr><l-en>The dimples of a golf ball</l-en></a></li><li><a href="#archer"><l-fr>Un poisson qui vise</l-fr><l-en>A fish that takes aim</l-en></a></li></ul>
+
+<section class="notes" id="lune">
+  <h2><l-fr>Du golf sur la Lune</l-fr><l-en>Golf on the Moon</l-en></h2>
+  <div class="fr"><p>Le 6 février 1971, l’astronaute Alan Shepard frappe deux balles de golf sur la Lune, pendant la mission Apollo 14. Il annonce que la deuxième part à « des miles et des miles ».</p><p>Cinquante ans plus tard, le spécialiste de l’image Andy Saunders retrouve les deux balles sur les photos de la mission. La première a parcouru environ 22 m, et la deuxième, environ 37 m. Une combinaison gonflée gêne beaucoup l’élan.</p><p>Pourtant, la Lune aide : g y est six fois plus petit. À la même vitesse et au même angle, une balle y vole six fois plus longtemps et retombe six fois plus loin, sans air pour la freiner.</p></div>
+  <div class="en"><p>On February 6, 1971, astronaut Alan Shepard hit two golf balls on the Moon, during the Apollo 14 mission. He announced that the second one went “miles and miles and miles”.</p><p>Fifty years later, imaging specialist Andy Saunders found both balls in the photos of the mission. The first had gone about 22 m, and the second, about 37 m. An inflated suit makes swinging very hard.</p><p>Yet the Moon helps: g is six times smaller there. At the same speed and the same angle, a ball flies six times as long and lands six times as far, with no air to slow it down.</p></div>
+</section>
+<section class="notes" id="boulet">
+  <h2><l-fr>Le boulet ne part pas à 45°</l-fr><l-en>The shot does not leave at 45°</l-en></h2>
+  <div class="fr"><p>Au lancer du poids, les meilleurs athlètes lancent le boulet à 37 ou 38 degrés, et non à 45. Pourquoi?</p><p>D’abord, le boulet part de la hauteur de l’épaule et retombe plus bas. Ce détail fait passer le meilleur angle à environ 42 degrés.</p><p>Ensuite, le corps pousse plus fort vers l’avant que vers le haut. Vers le haut, une partie de l’effort sert à soulever le boulet. En choisissant un angle plus petit, on lui donne une plus grande vitesse. Deux chercheurs ont mis tout cela dans un calcul en 2010, et ils ont trouvé 37 ou 38 degrés, comme dans les concours.</p></div>
+  <div class="en"><p>In the shot put, the best athletes throw the ball at 37 or 38 degrees, not at 45. Why?</p><p>First, the ball leaves from shoulder height and lands lower. This detail brings the best angle to about 42 degrees.</p><p>Next, the body pushes harder forward than upward. Going up, part of the effort is used to lift the ball. A smaller angle gives it a greater speed. Two researchers put all this in a calculation in 2010, and they found 37 or 38 degrees, as in competitions.</p></div>
+</section>
+<section class="notes" id="golf">
+  <h2><l-fr>Les creux d’une balle de golf</l-fr><l-en>The dimples of a golf ball</l-en></h2>
+  <div class="fr"><p>Une balle de golf porte de 300 à 500 petits creux. Ils ne sont pas là pour décorer : avec le même coup, une balle lisse irait environ deux fois moins loin.</p><p>Les creux brassent une mince couche d’air autour de la balle. L’air suit alors mieux sa surface et laisse derrière elle un sillage plus étroit. La résistance de l’air diminue de moitié environ.</p><p>La balle tourne aussi sur elle-même, et l’air la soulève un peu. Sa trajectoire n’est donc plus une parabole.</p></div>
+  <div class="en"><p>A golf ball has 300 to 500 small dimples. They are not there for decoration: with the same swing, a smooth ball would go about half as far.</p><p>The dimples stir a thin layer of air around the ball. The air then follows its surface better and leaves a narrower wake behind it. Air resistance drops by about half.</p><p>The ball also spins, and the air lifts it a little. So its path is no longer a parabola.</p></div>
+</section>
+<section class="notes" id="archer">
+  <h2><l-fr>Un poisson qui vise</l-fr><l-en>A fish that takes aim</l-en></h2>
+  <div class="fr"><p>Le poisson-archer crache un jet d’eau sur les insectes posés au-dessus de la rivière. L’insecte tombe à l’eau, et le poisson le mange.</p><p>Son jet est un projectile : il se courbe vers le bas. Lawrence Dill, de l’Université Simon Fraser en Colombie-Britannique, a filmé 480 tirs à 200 images par seconde. L’eau partait à environ 3,6 m/s, et 69 % des tirs touchaient leur cible.</p><p>Le poisson corrige deux choses à la fois : la chute de l’eau, et la lumière, qui change de direction en entrant dans l’eau et lui montre l’insecte au mauvais endroit.</p></div>
+  <div class="en"><p>The archerfish spits a jet of water at insects sitting above the river. The insect falls into the water, and the fish eats it.</p><p>Its jet is a projectile: it curves downward. Lawrence Dill, of Simon Fraser University in British Columbia, filmed 480 shots at 200 pictures per second. The water left at about 3.6 m/s, and 69% of the shots hit their target.</p><p>The fish corrects two things at once: the fall of the water, and the light, which changes direction when it enters the water and shows the insect in the wrong place.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.thefa.com/football-rules-governance/lawsandrules/laws/football-11-11/law-13---free-kicks"><l-fr>The FA : règle 13, les coups francs (en anglais)</l-fr><l-en>The FA: Law 13, free kicks</l-en></a></li><li><a href="https://www.thefa.com/football-rules-governance/lawsandrules/laws/football-11-11/law-1---the-field-of-play"><l-fr>The FA : règle 1, le terrain et les buts (en anglais)</l-fr><l-en>The FA: Law 1, the field of play</l-en></a></li><li><a href="https://www.usga.org/content/usga/home-page/articles/2021/02/shepard-moon-club-50th-anniversary-usga-museum.html"><l-fr>USGA : les coups de golf d’Alan Shepard sur la Lune (en anglais)</l-fr><l-en>USGA: Alan Shepard’s golf shots on the Moon</l-en></a></li><li><a href="https://arxiv.org/abs/1007.3689"><l-fr>Lenz et Rappl, 2010 : le meilleur angle au lancer du poids, résumé (en anglais)</l-fr><l-en>Lenz and Rappl, 2010: the optimal angle of release in shot put, abstract</l-en></a></li><li><a href="https://www.technologyreview.com/2010/08/03/201730/biomechanical-problem-of-shot-putting-finally-solved/"><l-fr>MIT Technology Review : le problème du lancer du poids (en anglais)</l-fr><l-en>MIT Technology Review: the shot putting problem</l-en></a></li><li><a href="https://www.scientificamerican.com/article/how-do-dimples-in-golf-ba/"><l-fr>Scientific American : à quoi servent les creux d’une balle de golf (en anglais)</l-fr><l-en>Scientific American: how dimples in golf balls affect their flight</l-en></a></li><li><a href="https://www.sfu.ca/biology/faculty/dill/publications/art%253A10.1007%252FBF00361900.pdf"><l-fr>Dill, 1977 : la réfraction et le tir du poisson-archer (en anglais)</l-fr><l-en>Dill, 1977: refraction and the spitting behaviour of the archerfish</l-en></a></li><li><a href="https://sites.nd.edu/biomechanics-in-the-wild/2019/03/06/__trashed-2/"><l-fr>Université Notre Dame : le tir du poisson-archer (en anglais)</l-fr><l-en>University of Notre Dame: archerfish</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH3U : B1.4, B2.7</l-fr><l-en>SPH3U curriculum (codes of the French document): B1.4, B2.7</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="horizontal.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Un projectile lancé à l’horizontale</l-fr><l-en>A projectile thrown horizontally</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physique, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph3u/projectile.html" data-title="A projectile thrown at an angle | SPH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Kinematics</a>
+<a data-to="index.html#C">Forces</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="speed, sound, friction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph3u/projectile.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physics, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
