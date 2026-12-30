@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conservation of momentum | SPH4U</title>
+<meta name="description" content="You jump from a canoe and it shoots backward. See why the total momentum does not change, and calculate the speed of a canoe, an astronaut or a sled.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<meta property="og:title" content="Conservation of momentum | SPH4U">
+<meta property="og:description" content="You jump from a canoe and it shoots backward. See why the total momentum does not change, and calculate the speed of a canoe, an astronaut or a sled.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyC.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/phy/conservation/lecon.js" defer></script>
+<script src="../../assets/ph3/outils/decor.js" defer></script>
+<script src="../../assets/phy/outils/physique.js" defer></script>
+<script src="../../assets/phy/outils/energie.js" defer></script>
+<script src="../../assets/ph3/outils/b1.js" defer></script>
+<script src="../../assets/phy/conservation/film.js" defer></script>
+<script src="../../assets/phy/conservation/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sph4u" data-lesson="conservation" data-media="../phy/conservation/" data-world="phyC">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Dynamics</a>
+<a href="index.html#C">Energy</a>
+<a href="index.html#E">Light</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sph4u/conservation.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Énergie et quantité de mouvement</l-fr><l-en>Energy and momentum</l-en></a></p>
+<h1><l-fr>La conservation de la quantité de mouvement</l-fr><l-en>Conservation of momentum</l-en></h1>
+<p class="intro"><l-fr>Tu sautes d’un canot et il part en arrière. Découvre pourquoi la quantité de mouvement totale ne change pas, et calcule la vitesse d’un canot, d’une astronaute ou d’un traîneau.</l-fr><l-en>You jump from a canoe and it shoots backward. See why the total momentum does not change, and calculate the speed of a canoe, an astronaut or a sled.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : La conservation de la quantité de mouvement" data-en="Animated lesson: Conservation of momentum">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">La conservation de la quantité de mouvement</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="La conservation de la quantité de mouvement"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#formules"><l-fr>Les formules et leurs lettres</l-fr><l-en>The formulas and their letters</l-en></a></li><li><a href="#methode"><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></a></li><li><a href="#erreurs"><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>expliquer la conservation de p avec la troisième loi de Newton</l-fr><l-en>explain the conservation of p with Newton’s third law</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>choisir un système et reconnaître s’il est isolé</l-fr><l-en>choose a system and tell whether it is isolated</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>écrire l’égalité « avant = après » et trouver une vitesse</l-fr><l-en>write “before = after” and find a velocity</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>calculer un recul</l-fr><l-en>calculate a recoil</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>appliquer la conservation sur chaque axe</l-fr><l-en>apply conservation along each axis</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>dire quand on peut négliger le frottement</l-fr><l-en>say when friction can be ignored</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffd9d3">1</button></td><td><l-fr>Deux impulsions opposées</l-fr><l-en>Two opposite impulses</l-en></td><td><l-fr>Δ<span class="vec">p</span><sub>1</sub> = −Δ<span class="vec">p</span><sub>2</sub>, donc <span class="vec">p</span><sub>1</sub> + <span class="vec">p</span><sub>2</sub> ne change pas.</l-fr><l-en>Δ<span class="vec">p</span><sub>1</sub> = −Δ<span class="vec">p</span><sub>2</sub>, so <span class="vec">p</span><sub>1</sub> + <span class="vec">p</span><sub>2</sub> does not change.</l-en></td><td><l-fr>C’est vrai pour une poussée, un choc, une explosion ou une attraction.</l-fr><l-en>This is true for a push, a collision, an explosion or an attraction.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffd9d3">2</button></td><td><l-fr>Un système isolé</l-fr><l-en>An isolated system</l-en></td><td><l-fr><span class="vec">F</span>~externe résultante~ = 0 ⇒ <span class="vec">p</span><sub>totale</sub> constante</l-fr><l-en><span class="vec">F</span>~net external~ = 0 ⇒ <span class="vec">p</span><sub>total</sub> constant</l-en></td><td><l-fr>Sur la glace, le poids et la normale sont externes, mais ils s’annulent.</l-fr><l-en>On ice, the weight and the normal force are external, but they cancel out.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#f8dcf3">3</button></td><td><l-fr>Avant et après</l-fr><l-en>Before and after</l-en></td><td><l-fr>m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub> = m<sub>1</sub>v<sub>1</sub>′ + m<sub>2</sub>v<sub>2</sub>′. Le signe ′ veut dire « après ».</l-fr><l-en>m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub> = m<sub>1</sub>v<sub>1</sub>′ + m<sub>2</sub>v<sub>2</sub>′. The mark ′ means “after”.</l-en></td><td><l-fr>Partis de l’arrêt, les deux objets ont des vitesses inversement proportionnelles à leurs masses.</l-fr><l-en>Starting from rest, the two speeds are inversely proportional to the masses.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#f8dcf3">4</button></td><td><l-fr>Le canot</l-fr><l-en>The canoe</l-en></td><td><l-fr>0 = 65 × 2,0 + 30 × v, donc v = −4,3 m/s.</l-fr><l-en>0 = 65 × 2.0 + 30 × v, so v = −4.3 m/s.</l-en></td><td><l-fr>Le signe moins veut dire : dans l’autre sens.</l-fr><l-en>The minus sign means: the other way.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#f8dcf3">5</button></td><td><l-fr>Revenir à la station</l-fr><l-en>Back to the station</l-en></td><td><l-fr>Pour avancer dans le vide, il faut lancer quelque chose derrière soi.</l-fr><l-en>To move forward in empty space, you have to throw something behind you.</l-en></td><td><l-fr>Une fusée fait la même chose avec ses gaz.</l-fr><l-en>A rocket does the same with its gases.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#cfe0ff">6</button></td><td><l-fr>Un axe à la fois</l-fr><l-en>One axis at a time</l-en></td><td><l-fr>p<sub>x</sub> avant = p<sub>x</sub> après, et p<sub>y</sub> avant = p<sub>y</sub> après.</l-fr><l-en>p<sub>x</sub> before = p<sub>x</sub> after, and p<sub>y</sub> before = p<sub>y</sub> after.</l-en></td><td><l-fr>Le traîneau et la personne ont 80 kg : 60 ÷ 80 = 0,75 m/s vers le sud.</l-fr><l-en>The sled and the person have a mass of 80 kg: 60 ÷ 80 = 0.75 m/s to the south.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#cfe0ff">7</button></td><td><l-fr>Et le frottement?</l-fr><l-en>What about friction?</l-en></td><td><l-fr>Pendant un choc ou une poussée brève, on néglige l’impulsion des forces externes.</l-fr><l-en>During a collision or a short push, we ignore the impulse of the external forces.</l-en></td><td><l-fr>On prend les vitesses juste avant et juste après, pas dix secondes plus tard.</l-fr><l-en>Use the velocities just before and just after, not ten seconds later.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="formules">
+  <h2><l-fr>Les formules et leurs lettres</l-fr><l-en>The formulas and their letters</l-en></h2>
+  <div class="fr"><p>Système isolé : <b><span class="vec">p</span>~totale avant~ = <span class="vec">p</span>~totale après~</b>.</p><p>Avec deux objets : <b>m<sub>1</sub><span class="vec">v</span><sub>1</sub> + m<sub>2</sub><span class="vec">v</span><sub>2</sub> = m<sub>1</sub><span class="vec">v</span><sub>1</sub>′ + m<sub>2</sub><span class="vec">v</span><sub>2</sub>′</b>.</p><div class="defile"><table><thead><tr><th>Lettre</th><th>Ce qu’elle mesure</th><th>Unité</th></tr></thead><tbody><tr><th>m<sub>1</sub>, m<sub>2</sub></th><td>masses des deux objets</td><td>kilogramme (kg)</td></tr><tr><th><span class="vec">v</span><sub>1</sub>, <span class="vec">v</span><sub>2</sub></th><td>vitesses juste avant</td><td>m/s</td></tr><tr><th><span class="vec">v</span><sub>1</sub>′, <span class="vec">v</span><sub>2</sub>′</th><td>vitesses juste après</td><td>m/s</td></tr></tbody></table></div><p>Sur une ligne, on remplace les flèches par des signes : + dans un sens, − dans l’autre. En deux dimensions, on écrit une égalité pour x et une pour y.</p><p>Toutes les vitesses sont mesurées par rapport au sol, pas par rapport à l’autre objet.</p></div>
+  <div class="en"><p>Isolated system: <b><span class="vec">p</span>~total before~ = <span class="vec">p</span>~total after~</b>.</p><p>With two objects: <b>m<sub>1</sub><span class="vec">v</span><sub>1</sub> + m<sub>2</sub><span class="vec">v</span><sub>2</sub> = m<sub>1</sub><span class="vec">v</span><sub>1</sub>′ + m<sub>2</sub><span class="vec">v</span><sub>2</sub>′</b>.</p><div class="defile"><table><thead><tr><th>Letter</th><th>What it measures</th><th>Unit</th></tr></thead><tbody><tr><th>m<sub>1</sub>, m<sub>2</sub></th><td>masses of the two objects</td><td>kilogram (kg)</td></tr><tr><th><span class="vec">v</span><sub>1</sub>, <span class="vec">v</span><sub>2</sub></th><td>velocities just before</td><td>m/s</td></tr><tr><th><span class="vec">v</span><sub>1</sub>′, <span class="vec">v</span><sub>2</sub>′</th><td>velocities just after</td><td>m/s</td></tr></tbody></table></div><p>Along a line, replace the arrows with signs: + one way, − the other. In two dimensions, write one equation for x and one for y.</p><p>All the velocities are measured relative to the ground, not relative to the other object.</p></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></h2>
+  <div class="fr"><p>Un canot de 28 kg transporte une personne de 62 kg. Il avance vers le quai à 1,0 m/s. La personne saute vers le quai à 2,5 m/s par rapport à l’eau. Quelle est la vitesse du canot juste après?</p><ol><li><b>Choisis le système.</b> La personne et le canot. Pendant le saut, l’eau agit très peu.</li><li><b>Choisis un sens positif.</b> Vers le quai.</li><li><b>Calcule p avant.</b> Les deux avancent ensemble : (62 + 28) × 1,0 = +90 kg·m/s.</li><li><b>Écris p après.</b> 62 × 2,5 + 28 × v = 155 + 28v.</li><li><b>Égale et résous.</b> 90 = 155 + 28v, donc v = −65 ÷ 28 = <b>−2,3 m/s</b>.</li><li><b>Interprète.</b> Le canot recule : il s’éloigne du quai à 2,3 m/s.</li></ol><p>Vérifie : 155 − 65 = 90. Le total n’a pas changé.</p></div>
+  <div class="en"><p>A 28 kg canoe carries a 62 kg person. It moves towards the dock at 1.0 m/s. The person jumps towards the dock at 2.5 m/s relative to the water. What is the velocity of the canoe just after?</p><ol><li><b>Choose the system.</b> The person and the canoe. During the jump, the water does very little.</li><li><b>Choose a positive direction.</b> Towards the dock.</li><li><b>Calculate p before.</b> Both move together: (62 + 28) × 1.0 = +90 kg·m/s.</li><li><b>Write p after.</b> 62 × 2.5 + 28 × v = 155 + 28v.</li><li><b>Set them equal and solve.</b> 90 = 155 + 28v, so v = −65 ÷ 28 = <b>−2.3 m/s</b>.</li><li><b>Interpret.</b> The canoe moves backward: it leaves the dock at 2.3 m/s.</li></ol><p>Check: 155 − 65 = 90. The total has not changed.</p></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Oublier un signe.</b> Un objet qui recule a une quantité de mouvement négative.</li><li><b>Conserver la vitesse.</b> C’est la somme des mv qui reste la même, pas la somme des v.</li><li><b>Étudier un seul objet.</b> Sa quantité de mouvement change. Il faut le système entier.</li><li><b>Croire que p nulle veut dire « rien ne bouge ».</b> Deux objets peuvent partir en sens contraires.</li><li><b>Mélanger les axes.</b> On écrit une égalité pour x et une autre pour y.</li></ul></div>
+  <div class="en"><ul><li><b>Forgetting a sign.</b> An object moving backward has a negative momentum.</li><li><b>Conserving velocity.</b> It is the sum of the mv that stays the same, not the sum of the v.</li><li><b>Studying only one object.</b> Its momentum changes. You need the whole system.</li><li><b>Thinking that zero p means “nothing moves”.</b> Two objects can leave in opposite directions.</li><li><b>Mixing the axes.</b> Write one equation for x and another for y.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. La masse mystère</l-fr><l-en>1. The mystery mass</l-en></a></li><li><a href="#ex2"><l-fr>2. Ramène l’astronaute</l-fr><l-en>2. Bring the astronaut back</l-en></a></li><li><a href="#ex3"><l-fr>3. Isolé ou non?</l-fr><l-en>3. Isolated or not?</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Résoudre un problème de conservation</l-fr><l-en>5. Solving a conservation problem</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. La masse mystère</l-fr><l-en>1. The mystery mass</l-en></h2>
+  <p><l-fr>Un ressort repousse deux chariots arrêtés. Compare les distances parcourues et trouve la masse du chariot orange.</l-fr><l-en>A spring pushes two carts apart, starting from rest. Compare the distances they travel and find the mass of the orange cart.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Ramène l’astronaute</l-fr><l-en>2. Bring the astronaut back</l-en></h2>
+  <p><l-fr>L’astronaute et sa combinaison ont une masse de 200 kg. Choisis la direction et la vitesse du lancer pour rejoindre la porte de la station à temps.</l-fr><l-en>The astronaut and her suit have a mass of 200 kg. Choose the direction and the speed of the throw to reach the hatch of the station in time.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Isolé ou non?</l-fr><l-en>3. Isolated or not?</l-en></h2>
+  <p><l-fr>La quantité de mouvement totale du système nommé reste-t-elle constante?</l-fr><l-en>Does the total momentum of the named system stay constant?</l-en></p>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Résoudre un problème de conservation</l-fr><l-en>5. Solving a conservation problem</l-en></h2>
+  <p><l-fr>Remets les étapes dans l’ordre.</l-fr><l-en>Put the steps back in order.</l-en></p>
+  <div class="ordre" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#terre"><l-fr>Fais-tu bouger la Terre?</l-fr><l-en>Do you move the Earth?</l-en></a></li><li><a href="#dart"><l-fr>Pousser un astéroïde</l-fr><l-en>Pushing an asteroid</l-en></a></li><li><a href="#calmar"><l-fr>Nager comme une fusée</l-fr><l-en>Swimming like a rocket</l-en></a></li></ul>
+
+<section class="notes" id="terre">
+  <h2><l-fr>Fais-tu bouger la Terre?</l-fr><l-en>Do you move the Earth?</l-en></h2>
+  <div class="fr"><p>Saute sur place. Tu montes, donc la Terre descend. La règle ne fait pas d’exception pour les planètes!</p><p>Avec 60 kg et 3,0 m/s, tu as 180 kg·m/s. La Terre en reçoit autant, mais sa masse est de 6 × 10<sup>24</sup> kg. Sa vitesse : 3 × 10<sup>−23</sup> m/s.</p><p>Et si les huit milliards de personnes sautaient ensemble au même endroit? La Terre reculerait de moins que la largeur d’un atome. Puis tout le monde retomberait, et elle reviendrait à sa place.</p></div>
+  <div class="en"><p>Jump on the spot. You go up, so the Earth goes down. The rule makes no exception for planets!</p><p>At 60 kg and 3.0 m/s, you have 180 kg·m/s. The Earth receives as much, but its mass is 6 × 10<sup>24</sup> kg. Its speed: 3 × 10<sup>−23</sup> m/s.</p><p>And if all eight billion people jumped together in the same place? The Earth would move back by less than the width of an atom. Then everyone would fall back, and it would return to its place.</p></div>
+</section>
+<section class="notes" id="dart">
+  <h2><l-fr>Pousser un astéroïde</l-fr><l-en>Pushing an asteroid</l-en></h2>
+  <div class="fr"><p>Le 26 septembre 2022, la sonde DART de la NASA a foncé exprès sur le petit astéroïde Dimorphos. Elle avait une masse de 579 kg et arrivait à 6,14 km/s. L’astéroïde a une masse d’environ 4,3 milliards de kilogrammes.</p><p>Divise la quantité de mouvement de la sonde par la masse de l’astéroïde : tu trouves 0,83 millimètre par seconde. Mais les astronomes ont mesuré 2,7 millimètres par seconde, trois fois plus!</p><p>Pourquoi? Le choc a projeté des tonnes de roche vers l’arrière. Comme l’outil de l’astronaute, ces débris ont poussé l’astéroïde vers l’avant.</p></div>
+  <div class="en"><p>On September 26, 2022, NASA’s DART probe flew into the small asteroid Dimorphos on purpose. Its mass was 579 kg and it arrived at 6.14 km/s. The asteroid has a mass of about 4.3 billion kilograms.</p><p>Divide the probe’s momentum by the mass of the asteroid: you get 0.83 millimetres per second. But astronomers measured 2.7 millimetres per second, three times as much!</p><p>Why? The impact threw tonnes of rock backward. Like the astronaut’s tool, this debris pushed the asteroid forward.</p></div>
+</section>
+<section class="notes" id="calmar">
+  <h2><l-fr>Nager comme une fusée</l-fr><l-en>Swimming like a rocket</l-en></h2>
+  <div class="fr"><p>Un calmar n’a ni hélice ni palmes. Il remplit son corps d’eau de mer, puis la chasse d’un coup par un petit tube.</p><p>Des biologistes ont étudié un calmar de 350 grammes. En deux dixièmes de seconde, il rejette environ 200 millilitres d’eau, plus de la moitié de sa propre masse. Il atteint ainsi près de 2 m/s.</p><p>L’eau part d’un côté, le calmar de l’autre. En orientant le tube, il choisit sa direction.</p></div>
+  <div class="en"><p>A squid has no propeller and no flippers. It fills its body with sea water, then shoots it out through a small tube.</p><p>Biologists studied a 350-gram squid. In two tenths of a second, it throws out about 200 millilitres of water, more than half its own mass. This takes it to nearly 2 m/s.</p><p>The water goes one way, the squid the other. By turning the tube, it chooses its direction.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10115643/table/Tab1">Nature, 2023 : l’impact de DART (en anglais)</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10115652">Nature, 2023 : le transfert de quantité de mouvement de DART (en anglais)</a></li><li><a href="https://cob.silverchair.com/jeb/article-pdf/2401545/jexbio_56_1_155.pdf">Journal of Experimental Biology, 1972 : la propulsion du calmar (en anglais)</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : ['C1.2', 'C2.1']</l-fr><l-en>SPH4U curriculum (codes of the French document): ['C1.2', 'C2.1']</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="impulsion.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>L’impulsion</l-fr><l-en>Impulse</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sph4u/conservation.html" data-title="La conservation de la quantité de mouvement | SPH4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Dynamique</a>
+<a data-to="index.html#C">Énergie</a>
+<a data-to="index.html#E">Lumière</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sph4u/conservation.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

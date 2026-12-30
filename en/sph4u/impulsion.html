@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impulse | SPH4U</title>
+<meta name="description" content="Why does an egg survive in a bed sheet but not against a wall? See what force and time do together in an impact, and read impulse from a graph.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<meta property="og:title" content="Impulse | SPH4U">
+<meta property="og:description" content="Why does an egg survive in a bed sheet but not against a wall? See what force and time do together in an impact, and read impulse from a graph.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyC.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/phy/impulsion/lecon.js" defer></script>
+<script src="../../assets/ph3/outils/decor.js" defer></script>
+<script src="../../assets/phy/outils/physique.js" defer></script>
+<script src="../../assets/phy/outils/energie.js" defer></script>
+<script src="../../assets/ph3/outils/b2.js" defer></script>
+<script src="../../assets/ph3/outils/b1.js" defer></script>
+<script src="../../assets/phy/impulsion/film.js" defer></script>
+<script src="../../assets/phy/impulsion/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sph4u" data-lesson="impulsion" data-media="../phy/impulsion/" data-world="phyC">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Dynamics</a>
+<a href="index.html#C">Energy</a>
+<a href="index.html#E">Light</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sph4u/impulsion.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Énergie et quantité de mouvement</l-fr><l-en>Energy and momentum</l-en></a></p>
+<h1><l-fr>L’impulsion</l-fr><l-en>Impulse</l-en></h1>
+<p class="intro"><l-fr>Pourquoi un œuf survit-il dans un drap, mais pas contre un mur? Découvre ce que font ensemble la force et la durée d’un choc, et lis l’impulsion sur un graphique.</l-fr><l-en>Why does an egg survive in a bed sheet but not against a wall? See what force and time do together in an impact, and read impulse from a graph.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : L’impulsion" data-en="Animated lesson: Impulse">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">L’impulsion</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="L’impulsion"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#formules"><l-fr>Les formules et leurs lettres</l-fr><l-en>The formulas and their letters</l-en></a></li><li><a href="#methode"><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></a></li><li><a href="#erreurs"><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>calculer une impulsion et la relier à Δp</l-fr><l-en>calculate an impulse and relate it to Δp</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>expliquer comment la durée d’un choc change la force</l-fr><l-en>explain how the time of an impact changes the force</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>lire une impulsion et une force moyenne sur un graphique F–t</l-fr><l-en>read an impulse and an average force from an F–t graph</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>trouver la force moyenne d’un coup</l-fr><l-en>find the average force of a hit</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>tenir compte du sens dans un rebond</l-fr><l-en>take direction into account in a bounce</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>soustraire deux quantités de mouvement en deux dimensions</l-fr><l-en>subtract two momenta in two dimensions</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffd9d3">1</button></td><td><l-fr>Force fois durée</l-fr><l-en>Force times time</l-en></td><td><l-fr>Impulsion : <span class="vec">F</span><sub>moy</sub> × Δt = Δ<span class="vec">p</span>, en newtons-secondes (N·s).</l-fr><l-en>Impulse: <span class="vec">F</span><sub>av</sub> × Δt = Δ<span class="vec">p</span>, in newton-seconds (N·s).</l-en></td><td><l-fr>1 N·s et 1 kg·m/s sont la même unité.</l-fr><l-en>1 N·s and 1 kg·m/s are the same unit.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffd9d3">2</button></td><td><l-fr>Le mur ou le drap</l-fr><l-en>The wall or the sheet</l-en></td><td><l-fr>F<sub>moy</sub> = Δp ÷ Δt : pour réduire la force, on allonge la durée.</l-fr><l-en>F<sub>av</sub> = Δp ÷ Δt: to make the force smaller, make the time longer.</l-en></td><td><l-fr>L’impulsion, elle, ne dépend que de la masse et des vitesses.</l-fr><l-en>The impulse itself depends only on the mass and the velocities.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>L’aire sous la courbe</l-fr><l-en>The area under the curve</l-en></td><td><l-fr>Impulsion = aire entre la courbe F–t et l’axe du temps.</l-fr><l-en>Impulse = area between the F–t curve and the time axis.</l-en></td><td><l-fr>Une aire sous l’axe compte comme négative.</l-fr><l-en>An area below the axis counts as negative.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>Le lancer frappé</l-fr><l-en>The slap shot</l-en></td><td><l-fr>F<sub>moy</sub> = m(v<sub>2</sub> − v<sub>1</sub>) ÷ Δt</l-fr><l-en>F<sub>av</sub> = m(v<sub>2</sub> − v<sub>1</sub>) ÷ Δt</l-en></td><td><l-fr>Ici, on cherche une longue durée pour gagner de la vitesse, pas pour réduire la force.</l-fr><l-en>Here, a long time is used to gain speed, not to make the force smaller.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#f8dcf3">5</button></td><td><l-fr>Coller ou rebondir</l-fr><l-en>Stick or bounce</l-en></td><td><l-fr>Δp = mv<sub>2</sub> − mv<sub>1</sub>, avec un signe pour chaque vitesse.</l-fr><l-en>Δp = mv<sub>2</sub> − mv<sub>1</sub>, with a sign for each velocity.</l-en></td><td><l-fr>Si la balle revient, v<sub>2</sub> et v<sub>1</sub> ont des signes contraires : les grandeurs s’additionnent.</l-fr><l-en>If the ball comes back, v<sub>2</sub> and v<sub>1</sub> have opposite signs: the sizes add up.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#f8dcf3">6</button></td><td><l-fr>En deux dimensions</l-fr><l-en>In two dimensions</l-en></td><td><l-fr>Δ<span class="vec">p</span> = <span class="vec">p</span><sub>2</sub> + (−<span class="vec">p</span><sub>1</sub>) : on inverse <span class="vec">p</span><sub>1</sub>, puis on place les flèches bout à bout.</l-fr><l-en>Δ<span class="vec">p</span> = <span class="vec">p</span><sub>2</sub> + (−<span class="vec">p</span><sub>1</sub>): reverse <span class="vec">p</span><sub>1</sub>, then place the arrows tip to tail.</l-en></td><td><l-fr>La force moyenne a toujours la direction de Δ<span class="vec">p</span>, pas celle de la vitesse.</l-fr><l-en>The average force always has the direction of Δ<span class="vec">p</span>, not that of the velocity.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="formules">
+  <h2><l-fr>Les formules et leurs lettres</l-fr><l-en>The formulas and their letters</l-en></h2>
+  <div class="fr"><p>Impulsion : <b><span class="vec">F</span><sub>moy</sub>Δt = Δ<span class="vec">p</span> = m<span class="vec">v</span><sub>2</sub> − m<span class="vec">v</span><sub>1</sub></b>.</p><p>Sur un graphique : <b>impulsion = aire sous la courbe F–t</b>.</p><div class="defile"><table><thead><tr><th>Lettre</th><th>Ce qu’elle mesure</th><th>Unité</th></tr></thead><tbody><tr><th><span class="vec">F</span><sub>moy</sub></th><td>force résultante moyenne pendant le choc</td><td>newton (N)</td></tr><tr><th>Δt</th><td>durée du choc</td><td>seconde (s)</td></tr><tr><th>Δ<span class="vec">p</span></th><td>variation de la quantité de mouvement</td><td>kg·m/s ou N·s</td></tr><tr><th><span class="vec">v</span><sub>1</sub>, <span class="vec">v</span><sub>2</sub></th><td>vitesses juste avant et juste après</td><td>m/s</td></tr></tbody></table></div><p>Une milliseconde (ms) vaut 0,001 seconde.</p><p>Pendant un choc très court, on néglige souvent le poids : il est bien plus petit que la force du choc.</p></div>
+  <div class="en"><p>Impulse: <b><span class="vec">F</span><sub>av</sub>Δt = Δ<span class="vec">p</span> = m<span class="vec">v</span><sub>2</sub> − m<span class="vec">v</span><sub>1</sub></b>.</p><p>On a graph: <b>impulse = area under the F–t curve</b>.</p><div class="defile"><table><thead><tr><th>Letter</th><th>What it measures</th><th>Unit</th></tr></thead><tbody><tr><th><span class="vec">F</span><sub>av</sub></th><td>average net force during the impact</td><td>newton (N)</td></tr><tr><th>Δt</th><td>time the impact lasts</td><td>second (s)</td></tr><tr><th>Δ<span class="vec">p</span></th><td>change in momentum</td><td>kg·m/s or N·s</td></tr><tr><th><span class="vec">v</span><sub>1</sub>, <span class="vec">v</span><sub>2</sub></th><td>velocities just before and just after</td><td>m/s</td></tr></tbody></table></div><p>One millisecond (ms) is 0.001 second.</p><p>During a very short impact, the weight is often ignored: it is much smaller than the force of the impact.</p></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></h2>
+  <div class="fr"><p>Une balle de tennis de 58 g arrive à 25 m/s. La raquette la renvoie dans l’autre sens à 35 m/s. Le contact dure 5,0 ms. Quelle est la force moyenne sur la balle?</p><ol><li><b>Choisis un sens positif.</b> Le sens de l’arrivée. Donc v<sub>1</sub> = +25 m/s et v<sub>2</sub> = −35 m/s.</li><li><b>Convertis.</b> m = 0,058 kg et Δt = 0,0050 s.</li><li><b>Trouve Δp.</b> 0,058 × (−35) − 0,058 × 25 = −2,03 − 1,45 = <b>−3,48 kg·m/s</b>.</li><li><b>Divise par la durée.</b> F<sub>moy</sub> = −3,48 ÷ 0,0050 = −696 N.</li><li><b>Réponds.</b> <b>7,0 × 10<sup>2</sup> N</b>, dans le sens du retour.</li></ol><p>Vérifie le bon sens : le poids de la balle est de 0,57 N. On pouvait bien le négliger.</p></div>
+  <div class="en"><p>A 58 g tennis ball comes in at 25 m/s. The racket sends it back the other way at 35 m/s. The contact lasts 5.0 ms. What is the average force on the ball?</p><ol><li><b>Choose a positive direction.</b> The way the ball comes in. So v<sub>1</sub> = +25 m/s and v<sub>2</sub> = −35 m/s.</li><li><b>Convert.</b> m = 0.058 kg and Δt = 0.0050 s.</li><li><b>Find Δp.</b> 0.058 × (−35) − 0.058 × 25 = −2.03 − 1.45 = <b>−3.48 kg·m/s</b>.</li><li><b>Divide by the time.</b> F<sub>av</sub> = −3.48 ÷ 0.0050 = −696 N.</li><li><b>Answer.</b> <b>7.0 × 10<sup>2</sup> N</b>, in the direction of the return.</li></ol><p>Check that it makes sense: the weight of the ball is 0.57 N. It was fine to ignore it.</p></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Oublier le signe quand l’objet revient.</b> Pour +10 puis −8, la variation est de −18, pas de −2.</li><li><b>Laisser la durée en millisecondes.</b> 5 ms = 0,005 s.</li><li><b>Croire qu’un coussin réduit l’impulsion.</b> Il allonge la durée. C’est la force qui diminue.</li><li><b>Confondre force maximale et force moyenne.</b> Le sommet de la courbe est plus haut que la moyenne.</li><li><b>Faire p<sub>1</sub> − p<sub>2</sub>.</b> Une variation, c’est toujours la fin moins le début.</li></ul></div>
+  <div class="en"><ul><li><b>Forgetting the sign when the object comes back.</b> For +10 then −8, the change is −18, not −2.</li><li><b>Leaving the time in milliseconds.</b> 5 ms = 0.005 s.</li><li><b>Thinking that a cushion reduces the impulse.</b> It makes the time longer. It is the force that gets smaller.</li><li><b>Mixing up maximum force and average force.</b> The top of the curve is higher than the average.</li><li><b>Doing p<sub>1</sub> − p<sub>2</sub>.</b> A change is always the end minus the beginning.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Sauve l’œuf</l-fr><l-en>1. Save the egg</l-en></a></li><li><a href="#ex2"><l-fr>2. Frappe et vérifie au radar</l-fr><l-en>2. Shoot and check with the radar</l-en></a></li><li><a href="#ex3"><l-fr>3. Allonger ou raccourcir le choc?</l-fr><l-en>3. Make the impact longer or shorter?</l-en></a></li><li><a href="#ex4"><l-fr>4. Trouver la force d’un rebond</l-fr><l-en>4. Finding the force of a bounce</l-en></a></li><li><a href="#ex5"><l-fr>5. Calcule</l-fr><l-en>5. Calculate</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Sauve l’œuf</l-fr><l-en>1. Save the egg</l-en></h2>
+  <p><l-fr>Choisis la hauteur de la chute et l’épaisseur de mousse qui s’écrase. Défi : sauve un œuf lâché de 3,0 m avec le moins de mousse possible.</l-fr><l-en>Choose the height of the fall and the thickness of foam that squashes. Challenge: save an egg dropped from 3.0 m with as little foam as possible.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Frappe et vérifie au radar</l-fr><l-en>2. Shoot and check with the radar</l-en></h2>
+  <p><l-fr>La rondelle de 0,170 kg arrive vers toi, puis tu la frappes. Calcule sa vitesse de départ avant de lancer.</l-fr><l-en>The 0.170 kg puck comes towards you, then you shoot it. Work out its final speed before you shoot.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Allonger ou raccourcir le choc?</l-fr><l-en>3. Make the impact longer or shorter?</l-en></h2>
+  <p><l-fr>Un choc long donne une petite force, un choc court, une grande. Que veut-on dans chaque cas?</l-fr><l-en>A long impact gives a small force, a short one a large force. What do we want in each case?</l-en></p>
+  <div class="trier" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Trouver la force d’un rebond</l-fr><l-en>4. Finding the force of a bounce</l-en></h2>
+  <p><l-fr>Remets les étapes dans l’ordre.</l-fr><l-en>Put the steps back in order.</l-en></p>
+  <div class="ordre" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Calcule</l-fr><l-en>5. Calculate</l-en></h2>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#frappe"><l-fr>Le secret des meilleurs lancers</l-fr><l-en>The secret of the best shots</l-en></a></li><li><a href="#dawn"><l-fr>Un moteur aussi faible qu’une feuille de papier</l-fr><l-en>An engine as weak as a sheet of paper</l-en></a></li><li><a href="#newton"><l-fr>Ce que Newton a vraiment écrit</l-fr><l-en>What Newton really wrote</l-en></a></li></ul>
+
+<section class="notes" id="frappe">
+  <h2><l-fr>Le secret des meilleurs lancers</l-fr><l-en>The secret of the best shots</l-en></h2>
+  <div class="fr"><p>Des chercheurs ont filmé des lancers frappés à très haute vitesse. Chez l’élite, la palette restait en contact avec la rondelle pendant 38 millisecondes, et la rondelle partait à 120 km/h. Chez les gens qui jouent pour le plaisir : 27 millisecondes et 80 km/h.</p><p>Calcule la force moyenne dans les deux cas. Tu trouves 149 newtons pour l’élite et 140 newtons pour les autres. C’est presque la même chose!</p><p>La différence vient surtout de la durée. L’élite accompagne la rondelle plus longtemps, donc lui donne plus d’impulsion.</p></div>
+  <div class="en"><p>Researchers filmed slap shots at very high speed. With elite players, the blade stayed in contact with the puck for 38 milliseconds, and the puck left at 120 km/h. With people who play for fun: 27 milliseconds and 80 km/h.</p><p>Work out the average force in both cases. You get 149 newtons for the elite and 140 newtons for the others. That is almost the same!</p><p>Most of the difference comes from the time. Elite players stay with the puck longer, so they give it more impulse.</p></div>
+</section>
+<section class="notes" id="dawn">
+  <h2><l-fr>Un moteur aussi faible qu’une feuille de papier</l-fr><l-en>An engine as weak as a sheet of paper</l-en></h2>
+  <div class="fr"><p>La sonde Dawn a visité deux mondes de la ceinture d’astéroïdes, Vesta et Cérès. Son moteur ionique poussait avec 0,091 newton au maximum, environ le poids d’une feuille de papier dans ta main.</p><p>À ce rythme, il lui fallait quatre jours pour passer de 0 à 100 km/h. Mais le moteur a poussé pendant plus de 2 000 jours!</p><p>Force minuscule, durée énorme : au total, la sonde a gagné à peu près autant de vitesse qu’avec la fusée qui l’avait lancée.</p></div>
+  <div class="en"><p>The Dawn probe visited two worlds of the asteroid belt, Vesta and Ceres. Its ion engine pushed with 0.091 newtons at most, about the weight of a sheet of paper in your hand.</p><p>At that rate, it needed four days to go from 0 to 100 km/h. But the engine pushed for more than 2,000 days!</p><p>Tiny force, enormous time: in total, the probe gained about as much speed as it got from the rocket that launched it.</p></div>
+</section>
+<section class="notes" id="newton">
+  <h2><l-fr>Ce que Newton a vraiment écrit</l-fr><l-en>What Newton really wrote</l-en></h2>
+  <div class="fr"><p>Tu connais la deuxième loi sous la forme F = ma. Newton ne l’a jamais écrite ainsi. En 1687, il parle d’un « changement de mouvement » proportionnel à la force imprimée.</p><p>Son « mouvement », c’est la masse et la vitesse ensemble : notre quantité de mouvement. Et sa force imprimée ressemble à une poussée, donnée d’un seul coup ou peu à peu. Aujourd’hui, on dirait une impulsion.</p><p>La formule F × Δt = Δp est donc plus proche de son texte que F = ma. Elle marche même quand la masse change, comme celle d’une fusée.</p></div>
+  <div class="en"><p>You know the second law as F = ma. Newton never wrote it that way. In 1687, he speaks of a “change of motion” proportional to the force impressed.</p><p>His “motion” is mass and velocity together: our momentum. And his impressed force is like a push, given all at once or bit by bit. Today we would call it an impulse.</p><p>So the formula F × Δt = Δp is closer to his text than F = ma. It even works when the mass changes, like that of a rocket.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8072786/table/foods-10-00897-t002">Foods, 2021 : solidité de la coquille des œufs (en anglais)</a></li><li><a href="https://www.bisp-surf.de/Record/PU200708002177">Villaseñor et coll., 2006 : lancers frappés, élite et loisir (en anglais)</a></li><li><a href="https://science.nasa.gov/mission/dawn/technology/ion-propulsion/">NASA : la propulsion ionique de Dawn (en anglais)</a></li><li><a href="https://www.marxists.org/reference/subject/philosophy/works/en/newton.htm">Newton : Principes mathématiques, deuxième loi (en anglais)</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : ['C1.1', 'C2.4']</l-fr><l-en>SPH4U curriculum (codes of the French document): ['C1.1', 'C2.4']</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="quantite.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La quantité de mouvement</l-fr><l-en>Momentum</l-en></a>
+<a rel="next" href="conservation.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>La conservation de la quantité de mouvement</l-fr><l-en>Conservation of momentum</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sph4u/impulsion.html" data-title="L’impulsion | SPH4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Dynamique</a>
+<a data-to="index.html#C">Énergie</a>
+<a data-to="index.html#E">Lumière</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, projectile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sph4u/impulsion.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
