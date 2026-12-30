@@ -75,6 +75,15 @@ const LECON = {
       ['Un composé moléculaire fond à température plus {basse}basse et ne conduit presque {jamais}jamais.', 'A molecular compound melts at a {basse}lower temperature and almost {jamais}never conducts.']
     ] }
   ],
+  buts: [
+    ['expliquer ce qui tient ensemble un solide ionique et un solide moléculaire', 'explain what holds together an ionic solid and a molecular solid', 1],
+    ['comparer les températures de fusion des deux familles', 'compare the melting points of the two families', 2],
+    ['prévoir si un composé conduit le courant, solide, fondu ou dissous', 'predict whether a compound conducts as a solid, melted or dissolved', 3],
+    ['décrire ce qui se passe quand on met un solide dans l’eau', 'describe what happens when a solid is put in water', 4],
+    ['expliquer pourquoi un cristal ionique casse net', 'explain why an ionic crystal breaks cleanly', 5],
+    ['reconnaître un métal et un réseau covalent', 'recognize a metal and a covalent network', 6],
+    ['identifier la famille d’un solide inconnu avec plusieurs tests', 'identify the family of an unknown solid with several tests', 7]
+  ],
   comprendre: [
     { id: 'tableau', titre: ['Comparer', 'Comparing'], html: [
       '<div class="defile"><table><thead><tr><th>Propriété</th><th>Composé ionique</th><th>Composé moléculaire</th></tr></thead><tbody><tr><th>Particules</th><td>cations et anions</td><td>molécules neutres</td></tr><tr><th>À 25 °C</th><td>solide</td><td>solide, liquide ou gaz</td></tr><tr><th>Fusion</th><td>haute (NaCl : 801 °C)</td><td>basse (glace : 0 °C)</td></tr><tr><th>Courant, solide</th><td>non</td><td>non</td></tr><tr><th>Courant, fondu</th><td>oui</td><td>non</td></tr><tr><th>Courant, dissous</th><td>oui</td><td>non, sauf les acides</td></tr><tr><th>Dans l’eau</th><td>souvent soluble</td><td>soluble s’il est polaire</td></tr><tr><th>Sous un coup</th><td>casse net</td><td>souvent mou ou friable</td></tr></tbody></table></div>',

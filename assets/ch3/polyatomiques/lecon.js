@@ -62,6 +62,15 @@ const LECON = {
       ['S’il en faut plusieurs, les {par}parenthèses gardent le groupe {ensemble}ensemble.', 'If several are needed, the {par}parentheses keep the group {ensemble}together.']
     ] }
   ],
+  buts: [
+    ['expliquer ce qu’est un ion polyatomique', 'explain what a polyatomic ion is', 1],
+    ['nommer les ions polyatomiques courants', 'name the common polyatomic ions', 2],
+    ['écrire une formule avec des parenthèses quand il en faut', 'write a formula with parentheses when they are needed', 3],
+    ['passer d’un ion en -ate à un ion en -ite', 'go from an ion in -ate to an ion in -ite', 4],
+    ['utiliser les préfixes per- et hypo-', 'use the prefixes per- and hypo-', 5],
+    ['nommer un ion qui porte un hydrogène de plus', 'name an ion that carries one more hydrogen', 6],
+    ['nommer un hydrate et lire sa formule', 'name a hydrate and read its formula', 7]
+  ],
   comprendre: [
     { id: 'liste', titre: ['Les ions de ta liste', 'The ions of your list'], html: ['<table><tr><th>Ion</th><th>Nom</th></tr><tr><td>NH₄⁺</td><td>ammonium</td></tr><tr><td>NO₃⁻</td><td>nitrate</td></tr><tr><td>OH⁻</td><td>hydroxyde</td></tr><tr><td>CH₃COO⁻</td><td>acétate</td></tr><tr><td>HCO₃⁻</td><td>hydrogénocarbonate</td></tr><tr><td>ClO₃⁻</td><td>chlorate</td></tr><tr><td>CO₃²⁻</td><td>carbonate</td></tr><tr><td>SO₄²⁻</td><td>sulfate</td></tr><tr><td>PO₄³⁻</td><td>phosphate</td></tr></table><p>Avec les règles -ite, per-, hypo- et hydrogéno-, ces neuf ions en donnent une vingtaine.</p>', '<table><tr><th>Ion</th><th>Name</th></tr><tr><td>NH₄⁺</td><td>ammonium</td></tr><tr><td>NO₃⁻</td><td>nitrate</td></tr><tr><td>OH⁻</td><td>hydroxide</td></tr><tr><td>CH₃COO⁻</td><td>acetate</td></tr><tr><td>HCO₃⁻</td><td>hydrogen carbonate</td></tr><tr><td>ClO₃⁻</td><td>chlorate</td></tr><tr><td>CO₃²⁻</td><td>carbonate</td></tr><tr><td>SO₄²⁻</td><td>sulfate</td></tr><tr><td>PO₄³⁻</td><td>phosphate</td></tr></table><p>With the rules for -ite, per-, hypo- and hydrogen, these nine ions give about twenty.</p>'] },
     { id: 'methode', titre: ['Du nom à la formule', 'From the name to the formula'], html: ['<p>Exemple : le phosphate de calcium.</p><ol><li>Les ions : Ca²⁺ et PO₄³⁻.</li><li>Une somme nulle : 3 × 2 − 2 × 3 = 0, donc trois Ca²⁺ et deux PO₄³⁻.</li><li>Deux groupes, donc des parenthèses : Ca₃(PO₄)₂.</li></ol><p>Dans l’autre sens, cherche d’abord le groupe que tu connais : dans Fe(NO₃)₃, c’est NO₃⁻. Trois charges négatives pour un seul fer : nitrate de fer(III).</p>', '<p>Example: calcium phosphate.</p><ol><li>The ions: Ca²⁺ and PO₄³⁻.</li><li>A sum of zero: 3 × 2 − 2 × 3 = 0, so three Ca²⁺ and two PO₄³⁻.</li><li>Two groups, so parentheses: Ca₃(PO₄)₂.</li></ol><p>The other way round, first look for the group you know: in Fe(NO₃)₃, it is NO₃⁻. Three negative charges for a single iron: iron(III) nitrate.</p>'] },

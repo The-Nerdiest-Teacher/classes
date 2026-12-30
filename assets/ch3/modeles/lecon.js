@@ -76,6 +76,15 @@ const LECON = {
       ['Une molécule a un nombre {fixe}fixe d’atomes. Un cristal {continue}continue dans toutes les directions.', 'A molecule has a {fixe}fixed number of atoms. A crystal {continue}goes on in every direction.']
     ] }
   ],
+  buts: [
+    ['choisir le modèle qui répond à une question', 'choose the model that answers a question', 1],
+    ['expliquer la forme d’une molécule par la répulsion des paires d’électrons', 'explain the shape of a molecule by the repulsion of electron pairs', 2],
+    ['prévoir l’effet des doublets libres sur la forme', 'predict the effect of lone pairs on the shape', 3],
+    ['construire une molécule simple avec une trousse de modèles', 'build a simple molecule with a model kit', 4],
+    ['décrire un cristal ionique et le sens de sa formule', 'describe an ionic crystal and what its formula means', 5],
+    ['comparer le diamant et le graphite', 'compare diamond and graphite', 6],
+    ['nommer les limites d’un modèle', 'name the limits of a model', 7]
+  ],
   comprendre: [
     { id: 'methode', titre: ['Monter un modèle', 'Building a model'], html: [
       '<ol><li>Dessine la structure de Lewis.</li><li>Prends une boule de la bonne couleur pour chaque atome.</li><li>Relie-les : une tige pour une liaison simple, deux pour une double, trois pour une triple.</li><li>Vérifie qu’il ne reste aucun trou vide.</li><li>Tourne le modèle pour voir sa forme.</li></ol><div class="defile"><table><thead><tr><th>Boule</th><th>Couleur</th><th>Trous</th></tr></thead><tbody><tr><th>H</th><td>blanc</td><td>1</td></tr><tr><th>O</th><td>rouge</td><td>2</td></tr><tr><th>N</th><td>bleu</td><td>3</td></tr><tr><th>C</th><td>noir</td><td>4</td></tr><tr><th>Cl</th><td>vert</td><td>1</td></tr></tbody></table></div>',

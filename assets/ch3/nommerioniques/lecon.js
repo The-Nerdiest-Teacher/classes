@@ -73,6 +73,15 @@ const LECON = {
       ['La formule dit {combien}combien d’ions il faut pour que la somme des charges soit {nulle}nulle.', 'The formula says {combien}how many ions are needed for the sum of the charges to be {nulle}zero.']
     ] }
   ],
+  buts: [
+    ['nommer un composé formé de deux ions simples', 'name a compound made of two simple ions', 1],
+    ['trouver une formule avec la somme des charges', 'find a formula from the sum of the charges', 2],
+    ['trouver une formule en croisant les charges, puis en simplifiant', 'find a formula by crossing the charges, then simplifying', 3],
+    ['utiliser un chiffre romain quand un métal a plusieurs charges possibles', 'use a Roman numeral when a metal has several possible charges', 4],
+    ['déduire la charge du métal à partir de la formule', 'work out the charge of the metal from the formula', 5],
+    ['reconnaître les anciens noms en -eux et en -ique', 'recognize the old names in -ous and -ic', 6],
+    ['écrire la formule à partir du nom', 'write the formula from the name', 7]
+  ],
   comprendre: [
     { id: 'tableau', titre: ['Les ions à connaître', 'The ions to know'], html: [
       '<div class="defile"><table><thead><tr><th>Non-métal</th><th>Anion</th><th>Nom</th></tr></thead><tbody><tr><td>fluor, chlore, brome, iode</td><td>F⁻, Cl⁻, Br⁻, I⁻</td><td>fluorure, chlorure, bromure, iodure</td></tr><tr><td>oxygène, soufre</td><td>O²⁻, S²⁻</td><td>oxyde, sulfure</td></tr><tr><td>azote, phosphore</td><td>N³⁻, P³⁻</td><td>nitrure, phosphure</td></tr></tbody></table></div><div class="defile"><table><thead><tr><th>Métal</th><th>-eux</th><th>-ique</th></tr></thead><tbody><tr><td>fer</td><td>Fe²⁺, ferreux</td><td>Fe³⁺, ferrique</td></tr><tr><td>cuivre</td><td>Cu⁺, cuivreux</td><td>Cu²⁺, cuivrique</td></tr><tr><td>étain</td><td>Sn²⁺, stanneux</td><td>Sn⁴⁺, stannique</td></tr><tr><td>plomb</td><td>Pb²⁺, plombeux</td><td>Pb⁴⁺, plombique</td></tr></tbody></table></div><p>Une seule charge : le groupe 1 (1+), le groupe 2 (2+), Al³⁺, Zn²⁺ et Ag⁺. Pour les autres métaux, écris le chiffre romain.</p>',

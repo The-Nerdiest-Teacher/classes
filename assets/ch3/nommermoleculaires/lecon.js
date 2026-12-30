@@ -56,6 +56,13 @@ const LECON = {
       ['Un métal : ce sont les {charges}charges qui donnent la {formule}formule.', 'A metal: the {charges}charges are what gives the {formule}formula.']
     ] }
   ],
+  buts: [
+    ['utiliser les préfixes de un à dix', 'use the prefixes from one to ten', 1],
+    ['nommer une molécule formée de deux non-métaux', 'name a molecule made of two non-metals', 3],
+    ['écrire une formule à partir du nom', 'write a formula from the name', 4],
+    ['reconnaître les quatre noms d’usage à savoir par cœur', 'recognize the four common names to know by heart', 5],
+    ['choisir entre des préfixes et des charges pour nommer un composé', 'choose between prefixes and charges to name a compound', 6]
+  ],
   comprendre: [
     { id: 'tableau', titre: ['Les préfixes', 'The prefixes'], html: ['<table><tr><th>1</th><td>mono</td><th>6</th><td>hexa</td></tr><tr><th>2</th><td>di</td><th>7</th><td>hepta</td></tr><tr><th>3</th><td>tri</td><th>8</th><td>octa</td></tr><tr><th>4</th><td>tétra</td><th>9</th><td>nona</td></tr><tr><th>5</th><td>penta</td><th>10</th><td>déca</td></tr></table><p>On garde les deux voyelles : tétraoxyde, pentaoxyde. Seul monoxyde perd un o. Tu verras aussi « tétroxyde » et « pentoxyde » : ce sont les mêmes composés.</p>', '<table><tr><th>1</th><td>mono</td><th>6</th><td>hexa</td></tr><tr><th>2</th><td>di</td><th>7</th><td>hepta</td></tr><tr><th>3</th><td>tri</td><th>8</th><td>octa</td></tr><tr><th>4</th><td>tetra</td><th>9</th><td>nona</td></tr><tr><th>5</th><td>penta</td><th>10</th><td>deca</td></tr></table><p>We keep both vowels: tetraoxide, pentaoxide. Only monoxide loses an o. You will also see “tetroxide” and “pentoxide”: they are the same compounds.</p>'] },
     { id: 'choisir', titre: ['Choisir la bonne règle', 'Choosing the right rule'], html: ['<ol><li>La formule commence par un métal ou par NH₄ : <b>composé ionique</b>. Trouve les ions. Ajoute un chiffre romain si le métal a plusieurs charges.</li><li>Elle commence par un non-métal : <b>composé moléculaire</b>. Compte les atomes et mets des préfixes.</li><li>Elle commence par H : c’est souvent un acide. La prochaine leçon s’en occupe.</li></ol><p>Compare : CuO est l’oxyde de cuivre(II), CO est le monoxyde de carbone. Une majuscule change tout.</p>', '<ol><li>The formula starts with a metal or with NH₄: <b>ionic compound</b>. Find the ions. Add a Roman numeral if the metal has several charges.</li><li>It starts with a non-metal: <b>molecular compound</b>. Count the atoms and use prefixes.</li><li>It starts with H: it is often an acid. The next lesson deals with that.</li></ol><p>Compare: CuO is copper(II) oxide, CO is carbon monoxide. One capital letter changes everything.</p>'] },
