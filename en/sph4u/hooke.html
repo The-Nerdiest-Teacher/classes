@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Springs and Hooke’s law | SPH4U</title>
+<meta name="description" content="Pull twice as hard on a spring, and it stretches twice as much. This very simple rule lets us weigh a suitcase or feel an atom.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<meta property="og:title" content="Springs and Hooke’s law | SPH4U">
+<meta property="og:description" content="Pull twice as hard on a spring, and it stretches twice as much. This very simple rule lets us weigh a suitcase or feel an atom.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyC.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/phy/hooke/lecon.js" defer></script>
+<script src="../../assets/ph3/outils/decor.js" defer></script>
+<script src="../../assets/phy/outils/physique.js" defer></script>
+<script src="../../assets/phy/outils/energie.js" defer></script>
+<script src="../../assets/phy/outils/dynamique.js" defer></script>
+<script src="../../assets/ph3/outils/c5.js" defer></script>
+<script src="../../assets/phy/hooke/film.js" defer></script>
+<script src="../../assets/phy/hooke/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sph4u" data-lesson="hooke" data-media="../phy/hooke/" data-world="phyC">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Dynamics</a>
+<a href="index.html#C">Energy</a>
+<a href="index.html#E">Light</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, laser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sph4u/hooke.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Énergie et quantité de mouvement</l-fr><l-en>Energy and momentum</l-en></a></p>
+<h1><l-fr>Les ressorts et la loi de Hooke</l-fr><l-en>Springs and Hooke’s law</l-en></h1>
+<p class="intro"><l-fr>Tire deux fois plus fort sur un ressort, et il s’allonge deux fois plus. Cette règle toute simple permet de peser une valise ou de sentir un atome.</l-fr><l-en>Pull twice as hard on a spring, and it stretches twice as much. This very simple rule lets us weigh a suitcase or feel an atom.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Les ressorts et la loi de Hooke" data-en="Animated lesson: Springs and Hooke’s law">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Les ressorts et la loi de Hooke</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Les ressorts et la loi de Hooke"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#formules"><l-fr>Les formules</l-fr><l-en>The formulas</l-en></a></li><li><a href="#methode"><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></a></li><li><a href="#erreurs"><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Mesurer la constante de rappel d’un ressort avec des masses et une règle.</l-fr><l-en>Measure the spring constant of a spring with masses and a ruler.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Distinguer l’allongement de la longueur.</l-fr><l-en>Tell the stretch from the length.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Lire k dans la pente d’un graphique de F en fonction de x.</l-fr><l-en>Read k in the slope of a graph of F against x.</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Donner la direction de la force d’un ressort étiré ou comprimé.</l-fr><l-en>Give the direction of the force of a stretched or squeezed spring.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Reconnaître la limite d’élasticité sur un graphique.</l-fr><l-en>Recognize the elastic limit on a graph.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>Trouver k pour deux ressorts côte à côte ou bout à bout.</l-fr><l-en>Find k for two springs side by side or end to end.</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#d3f0df">1</button></td><td><l-fr>Même masse, même pas</l-fr><l-en>Equal masses, equal steps</l-en></td><td><l-fr>100 g pèsent 0,98 N : 4,0 cm. 200 g : 8,0 cm. 300 g : 12,0 cm.</l-fr><l-en>100 g weigh 0.98 N: 4.0 cm. 200 g: 8.0 cm. 300 g: 12.0 cm.</l-en></td><td><l-fr>F = kx, avec k la constante de rappel du ressort</l-fr><l-en>F = kx, where k is the spring constant</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#d3f0df">2</button></td><td><l-fr>L’allongement, pas la longueur</l-fr><l-en>The stretch, not the length</l-en></td><td><l-fr>x = longueur − longueur au repos = 27 cm − 15 cm = 12 cm</l-fr><l-en>x = length − rest length = 27 cm − 15 cm = 12 cm</l-en></td><td><l-fr>12 cm = 0,12 m</l-fr><l-en>12 cm = 0.12 m</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#d3f0df">3</button></td><td><l-fr>La pente, c’est k</l-fr><l-en>The slope is k</l-en></td><td><l-fr>k = F ÷ x = 2,94 N ÷ 0,12 m = 24,5 N/m, donc environ 25 N/m</l-fr><l-en>k = F ÷ x = 2.94 N ÷ 0.12 m = 24.5 N/m, so about 25 N/m</l-en></td><td><l-fr>La pente utilise tous les points : elle est plus sûre qu’une seule mesure.</l-fr><l-en>The slope uses every point: it is safer than a single measurement.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffeec4">4</button></td><td><l-fr>Ferme ou souple?</l-fr><l-en>Stiff or soft?</l-en></td><td><l-fr>Ressort-jouet qui descend les escaliers : environ 0,8 N/m. Ressort d’une roue d’auto : environ 17 000 N/m.</l-fr><l-en>Toy spring that walks down stairs: about 0.8 N/m. Spring of one car wheel: about 17,000 N/m.</l-en></td><td><l-fr>k dépend du métal, de l’épaisseur du fil et du nombre de tours, pas de la charge.</l-fr><l-en>k depends on the metal, the thickness of the wire and the number of coils, not on the load.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffeec4">5</button></td><td><l-fr>Il ramène toujours au repos</l-fr><l-en>It always pulls back to rest</l-en></td><td><l-fr>Force du ressort : <span class="vec">F</span><sub>r</sub> = −k <span class="vec">x</span>, toujours opposée au déplacement</l-fr><l-en>Force of the spring: <span class="vec">F</span><sub>s</sub> = −k <span class="vec">x</span>, always opposite to the displacement</l-en></td><td><l-fr>Force de ta main : <span class="vec">F</span> = +k <span class="vec">x</span>. Les deux ont la même grandeur, kx.</l-fr><l-en>Force of your hand: <span class="vec">F</span> = +k <span class="vec">x</span>. Both have the same magnitude, kx.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffd9d2">6</button></td><td><l-fr>Trop, c’est trop</l-fr><l-en>Too much is too much</l-en></td><td><l-fr>Sous la limite, le métal reprend sa forme. Au-delà, ses atomes ont glissé et ne reviennent pas.</l-fr><l-en>Below the limit, the metal goes back to its shape. Beyond it, its atoms have slipped and do not come back.</l-en></td><td><l-fr>Un ressort idéal suit la loi de Hooke et n’a pas de masse. Un vrai ressort s’en approche, sous sa limite.</l-fr><l-en>An ideal spring follows Hooke’s law and has no mass. A real spring comes close to it, below its limit.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#cfe0ff">7</button></td><td><l-fr>Deux ressorts ensemble</l-fr><l-en>Two springs together</l-en></td><td><l-fr>Côte à côte : k = k<sub>1</sub> + k<sub>2</sub></l-fr><l-en>Side by side: k = k<sub>1</sub> + k<sub>2</sub></l-en></td><td><l-fr>Bout à bout : 1 ÷ k = 1 ÷ k<sub>1</sub> + 1 ÷ k<sub>2</sub></l-fr><l-en>End to end: 1 ÷ k = 1 ÷ k<sub>1</sub> + 1 ÷ k<sub>2</sub></l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="formules">
+  <h2><l-fr>Les formules</l-fr><l-en>The formulas</l-en></h2>
+  <div class="fr"><table><tr><th>Situation</th><th>Équation</th></tr><tr><td>Allongement</td><td>x = longueur − longueur au repos</td></tr><tr><td>Loi de Hooke</td><td>F = kx</td></tr><tr><td>Constante de rappel</td><td>k = F ÷ x, la pente du graphique, en N/m</td></tr><tr><td>Force du ressort</td><td><span class="vec">F</span><sub>r</sub> = −k <span class="vec">x</span></td></tr><tr><td>Masse suspendue et immobile</td><td>kx = mg</td></tr><tr><td>Côte à côte</td><td>k = k<sub>1</sub> + k<sub>2</sub></td></tr><tr><td>Bout à bout</td><td>1 ÷ k = 1 ÷ k<sub>1</sub> + 1 ÷ k<sub>2</sub></td></tr></table><p>Ces équations valent sous la limite d’élasticité, avec x en mètres.</p></div>
+  <div class="en"><table><tr><th>Situation</th><th>Equation</th></tr><tr><td>Stretch</td><td>x = length − rest length</td></tr><tr><td>Hooke’s law</td><td>F = kx</td></tr><tr><td>Spring constant</td><td>k = F ÷ x, the slope of the graph, in N/m</td></tr><tr><td>Force of the spring</td><td><span class="vec">F</span><sub>s</sub> = −k <span class="vec">x</span></td></tr><tr><td>Hanging mass, at rest</td><td>kx = mg</td></tr><tr><td>Side by side</td><td>k = k<sub>1</sub> + k<sub>2</sub></td></tr><tr><td>End to end</td><td>1 ÷ k = 1 ÷ k<sub>1</sub> + 1 ÷ k<sub>2</sub></td></tr></table><p>These equations hold below the elastic limit, with x in metres.</p></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></h2>
+  <div class="fr"><p>Un ressort mesure 18,0 cm au repos. Il mesure 25,0 cm quand on y suspend 0,50 kg. Trouve sa constante de rappel, puis sa longueur avec 0,80 kg.</p><ol><li><b>Trouve l’allongement.</b> x = 25,0 − 18,0 = 7,0 cm, donc 0,070 m.</li><li><b>Trouve la force.</b> F = mg = 0,50 × 9,8 = 4,9 N.</li><li><b>Divise.</b> k = 4,9 ÷ 0,070 = <b>70 N/m</b>.</li><li><b>Change la charge.</b> F = 0,80 × 9,8 = 7,84 N.</li><li><b>Trouve le nouvel allongement.</b> x = 7,84 ÷ 70 = 0,112 m, donc 11,2 cm.</li><li><b>Reviens à la longueur.</b> 18,0 + 11,2 = <b>29,2 cm</b>.</li></ol></div>
+  <div class="en"><p>A spring is 18.0 cm long at rest. It is 25.0 cm long when 0.50 kg hangs from it. Find its spring constant, then its length with 0.80 kg.</p><ol><li><b>Find the stretch.</b> x = 25.0 − 18.0 = 7.0 cm, so 0.070 m.</li><li><b>Find the force.</b> F = mg = 0.50 × 9.8 = 4.9 N.</li><li><b>Divide.</b> k = 4.9 ÷ 0.070 = <b>70 N/m</b>.</li><li><b>Change the load.</b> F = 0.80 × 9.8 = 7.84 N.</li><li><b>Find the new stretch.</b> x = 7.84 ÷ 70 = 0.112 m, so 11.2 cm.</li><li><b>Go back to the length.</b> 18.0 + 11.2 = <b>29.2 cm</b>.</li></ol></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Prendre la longueur totale pour x.</b> x est seulement ce que le ressort a gagné.</li><li><b>Garder les centimètres.</b> Avec k en N/m, 4,0 cm s’écrit 0,040 m.</li><li><b>Mettre des kilogrammes à la place de F.</b> Une masse de 0,10 kg tire avec 0,98 N.</li><li><b>Croire que k grandit avec la charge.</b> k décrit le ressort. Il ne change pas quand on ajoute une masse.</li><li><b>Utiliser F = kx au-delà de la limite.</b> Quand le graphique se courbe, la loi ne tient plus.</li></ul></div>
+  <div class="en"><ul><li><b>Taking the whole length for x.</b> x is only what the spring has gained.</li><li><b>Keeping centimetres.</b> With k in N/m, 4.0 cm is written 0.040 m.</li><li><b>Putting kilograms in place of F.</b> A mass of 0.10 kg pulls with 0.98 N.</li><li><b>Thinking that k grows with the load.</b> k describes the spring. It does not change when a mass is added.</li><li><b>Using F = kx beyond the limit.</b> When the graph bends, the law no longer holds.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Le ressort mystère</l-fr><l-en>1. The mystery spring</l-en></a></li><li><a href="#ex2"><l-fr>2. Le pèse-bagages</l-fr><l-en>2. The luggage scale</l-en></a></li><li><a href="#ex3"><l-fr>3. Trois ressorts pareils</l-fr><l-en>3. Three identical springs</l-en></a></li><li><a href="#ex4"><l-fr>4. Le montage du laboratoire</l-fr><l-en>4. The lab set-up</l-en></a></li><li><a href="#ex5"><l-fr>5. À toi de calculer</l-fr><l-en>5. Your turn to calculate</l-en></a></li><li><a href="#ex6"><l-fr>6. Hooke ou pas?</l-fr><l-en>6. Hooke or not?</l-en></a></li><li><a href="#ex7"><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Le ressort mystère</l-fr><l-en>1. The mystery spring</l-en></h2>
+  <p><l-fr>Accroche des masses, lis la règle et note chaque mesure. La pente de ta droite donne la constante de rappel.</l-fr><l-en>Hang masses, read the ruler and record each measurement. The slope of your line gives the spring constant.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Le pèse-bagages</l-fr><l-en>2. The luggage scale</l-en></h2>
+  <p><l-fr>La compagnie aérienne accepte 23 kg. Choisis un ressort qui utilise presque toute l’échelle, sans la dépasser.</l-fr><l-en>The airline accepts 23 kg. Choose a spring that uses almost the whole scale, without going past it.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Trois ressorts pareils</l-fr><l-en>3. Three identical springs</l-en></h2>
+  <p><l-fr>Chaque ressort a un k de 100 N/m. Assemble-les pour obtenir le k demandé.</l-fr><l-en>Each spring has a k of 100 N/m. Put them together to get the k you are asked for.</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Le montage du laboratoire</l-fr><l-en>4. The lab set-up</l-en></h2>
+  <p><l-fr>À gauche, le ressort est au repos. À droite, il porte une masse. Trouve chaque partie.</l-fr><l-en>On the left, the spring is at rest. On the right, it holds a mass. Find each part.</l-en></p>
+  <div class="nommer" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. À toi de calculer</l-fr><l-en>5. Your turn to calculate</l-en></h2>
+  <p><l-fr>Prends g = 9,8 m/s<sup>2</sup>. Tous les ressorts suivent la loi de Hooke.</l-fr><l-en>Use g = 9.8 m/s<sup>2</sup>. All the springs follow Hooke’s law.</l-en></p>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Hooke ou pas?</l-fr><l-en>6. Hooke or not?</l-en></h2>
+  <p><l-fr>Regarde les mesures. La force et l’allongement sont-ils proportionnels?</l-fr><l-en>Look at the measurements. Are force and stretch proportional?</l-en></p>
+  <div class="trier" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></h2>
+  <p><l-fr>Pense à la pente, à la longueur au repos et à la limite.</l-fr><l-en>Think about the slope, the rest length and the limit.</l-en></p>
+  <div class="vraifaux" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#anagramme"><l-fr>Une loi cachée dans un code</l-fr><l-en>A law hidden in a code</l-en></a></li><li><a href="#broches"><l-fr>Des broches qui poussent toujours pareil</l-fr><l-en>Braces that always push the same</l-en></a></li><li><a href="#atome"><l-fr>Sentir un atome avec un ressort</l-fr><l-en>Feeling an atom with a spring</l-en></a></li></ul>
+
+<section class="notes" id="anagramme">
+  <h2><l-fr>Une loi cachée dans un code</l-fr><l-en>A law hidden in a code</l-en></h2>
+  <div class="fr"><p>En 1676, Robert Hooke publie une étrange suite de lettres : ceiiinosssttuv. C’est une anagramme. Il montre qu’il a trouvé quelque chose, sans dire quoi.</p><p>Deux ans plus tard, il donne la solution, en latin : <i>ut tensio, sic vis</i>. « Telle l’extension, telle la force. »</p><p>Galilée et Huygens ont fait la même chose avec leurs découvertes. L’anagramme prouvait la date de la découverte. Aujourd’hui, c’est la date de publication d’un article qui joue ce rôle.</p></div>
+  <div class="en"><p>In 1676, Robert Hooke published a strange string of letters: ceiiinosssttuv. It is an anagram. It shows that he had found something, without saying what.</p><p>Two years later, he gave the answer, in Latin: <i>ut tensio, sic vis</i>. “As the extension, so the force.”</p><p>Galileo and Huygens did the same thing with their discoveries. The anagram proved the date of the discovery. Today, the publication date of an article plays that role.</p></div>
+</section>
+<section class="notes" id="broches">
+  <h2><l-fr>Des broches qui poussent toujours pareil</l-fr><l-en>Braces that always push the same</l-en></h2>
+  <div class="fr"><p>Le fil d’acier d’un appareil dentaire se comporte comme un ressort. Plus il est plié, plus il pousse sur la dent. Quand la dent avance, le fil se redresse et sa force baisse. Il faut alors le resserrer.</p><p>Un fil de nickel-titane, lui, ne suit pas la loi de Hooke. Quand il se redresse, sa force reste presque la même : son graphique a un long plateau. Dans une étude de huit marques, elle allait de 1 à 2 N.</p><p>Une poussée légère et continue déplace mieux les dents. Ici, on choisit le fil parce qu’il désobéit à Hooke.</p></div>
+  <div class="en"><p>The steel wire of a set of braces behaves like a spring. The more it is bent, the harder it pushes on the tooth. When the tooth moves, the wire straightens and its force drops. It then has to be tightened.</p><p>A nickel-titanium wire does not follow Hooke’s law. As it straightens, its force stays almost the same: its graph has a long plateau. In a study of eight brands, it ranged from 1 to 2 N.</p><p>A light and steady push moves teeth better. Here, the wire is chosen because it disobeys Hooke.</p></div>
+</section>
+<section class="notes" id="atome">
+  <h2><l-fr>Sentir un atome avec un ressort</l-fr><l-en>Feeling an atom with a spring</l-en></h2>
+  <div class="fr"><p>Un microscope à force atomique n’a pas de lentille. Il promène une pointe minuscule au bout d’une petite lame, tout près d’une surface. La lame plie comme un ressort.</p><p>Un laser rebondit sur la lame et mesure cette flexion. La loi de Hooke donne la force.</p><p>Les lames les plus souples ont une constante de rappel de 0,03 N/m, bien moins qu’un ressort-jouet. Pour une flexion d’un nanomètre, F = 0,03 × 10<sup>−9</sup> = 3 × 10<sup>−11</sup> N.</p></div>
+  <div class="en"><p>An atomic force microscope has no lens. It moves a tiny tip at the end of a small lever, very close to a surface. The lever bends like a spring.</p><p>A laser bounces off the lever and measures this bending. Hooke’s law gives the force.</p><p>The softest levers have a spring constant of 0.03 N/m, much less than a toy spring. For a bend of one nanometre, F = 0.03 × 10<sup>−9</sup> = 3 × 10<sup>−11</sup> N.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://ebsco.com/research-starters/law/hookes-law">EBSCO : la loi de Hooke et son anagramme (en anglais)</a></li><li><a href="https://ar5iv.arxiv.org/html/1208.4629">Cross et Wheatland : la chute d’un ressort-jouet (en anglais)</a></li><li><a href="https://pp.bme.hu/tr/article/download/12999/8368/56069">Periodica Polytechnica : la suspension d’une auto (en anglais)</a></li><li><a href="https://www.aircanada.com/ca/en/aco/home/legal/products-and-services.html">Air Canada : le poids des bagages (en anglais)</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5021743">PubMed Central : les fils de nickel-titane en orthodontie (en anglais)</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4435172">PubMed Central : les lames des microscopes à force atomique (en anglais)</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : ['C1.5', 'C2.2', 'C2.3', 'C2.4']</l-fr><l-en>SPH4U curriculum (codes of the French document): ['C1.5', 'C2.2', 'C2.3', 'C2.4']</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="explosion.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les explosions et les fusées</l-fr><l-en>Explosions and rockets</l-en></a>
+<a rel="next" href="elastique.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>L’énergie élastique</l-fr><l-en>Elastic energy</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sph4u/hooke.html" data-title="Les ressorts et la loi de Hooke | SPH4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Dynamique</a>
+<a data-to="index.html#C">Énergie</a>
+<a data-to="index.html#E">Lumière</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, laser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sph4u/hooke.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elastic energy | SPH4U</title>
+<meta name="description" content="A drawn bow, a sagging trampoline, the cord of a bungee jump: each one keeps energy, then gives it back. Stretch it twice as far, and it keeps four times as much.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<meta property="og:title" content="Elastic energy | SPH4U">
+<meta property="og:description" content="A drawn bow, a sagging trampoline, the cord of a bungee jump: each one keeps energy, then gives it back. Stretch it twice as far, and it keeps four times as much.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyC.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/phy/elastique/lecon.js" defer></script>
+<script src="../../assets/ph3/outils/decor.js" defer></script>
+<script src="../../assets/phy/outils/physique.js" defer></script>
+<script src="../../assets/phy/outils/energie.js" defer></script>
+<script src="../../assets/phy/outils/dynamique.js" defer></script>
+<script src="../../assets/ph3/outils/c5.js" defer></script>
+<script src="../../assets/ph3/outils/c4.js" defer></script>
+<script src="../../assets/phy/elastique/film.js" defer></script>
+<script src="../../assets/phy/elastique/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sph4u" data-lesson="elastique" data-media="../phy/elastique/" data-world="phyC">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Dynamics</a>
+<a href="index.html#C">Energy</a>
+<a href="index.html#E">Light</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, laser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sph4u/elastique.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#C"><l-fr>Énergie et quantité de mouvement</l-fr><l-en>Energy and momentum</l-en></a></p>
+<h1><l-fr>L’énergie élastique</l-fr><l-en>Elastic energy</l-en></h1>
+<p class="intro"><l-fr>Un arc tendu, un trampoline creusé, l’élastique d’un grand saut : chacun garde de l’énergie, puis la rend. Étire-le deux fois plus, et il en garde quatre fois plus.</l-fr><l-en>A drawn bow, a sagging trampoline, the cord of a bungee jump: each one keeps energy, then gives it back. Stretch it twice as far, and it keeps four times as much.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : L’énergie élastique" data-en="Animated lesson: Elastic energy">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">L’énergie élastique</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="L’énergie élastique"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#formules"><l-fr>Les formules</l-fr><l-en>The formulas</l-en></a></li><li><a href="#methode"><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></a></li><li><a href="#erreurs"><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Trouver l’énergie d’un ressort à partir de l’aire sous son graphique.</l-fr><l-en>Find the energy of a spring from the area under its graph.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Prévoir ce que devient l’énergie quand l’allongement double ou triple.</l-fr><l-en>Predict what happens to the energy when the stretch doubles or triples.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Expliquer comment un arc rend vite l’énergie reçue lentement.</l-fr><l-en>Explain how a bow quickly gives back energy received slowly.</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Calculer la vitesse d’un objet lancé par un ressort.</l-fr><l-en>Calculate the speed of an object launched by a spring.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Suivre trois énergies pendant un saut sur un trampoline.</l-fr><l-en>Follow three energies during a jump on a trampoline.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Trouver le point le plus bas d’un saut à l’élastique.</l-fr><l-en>Find the lowest point of a bungee jump.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>Lire l’énergie perdue dans la boucle d’un graphique.</l-fr><l-en>Read the lost energy in the loop of a graph.</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffe3cc">1</button></td><td><l-fr>L’aire sous la droite</l-fr><l-en>The area under the line</l-en></td><td><l-fr>Aire = ½ × base × hauteur = ½ × 0,30 m × 60 N = 9,0 J</l-fr><l-en>Area = ½ × base × height = ½ × 0.30 m × 60 N = 9.0 J</l-en></td><td><l-fr>E<sub>e</sub> = ½ × x × kx = ½kx<sup>2</sup>, avec x en mètres et k en N/m</l-fr><l-en>E<sub>e</sub> = ½ × x × kx = ½kx<sup>2</sup>, with x in metres and k in N/m</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffe3cc">2</button></td><td><l-fr>Deux fois plus loin</l-fr><l-en>Twice as far</l-en></td><td><l-fr>Les 10 premiers centimètres coûtent 1 J, les 10 suivants 3 J, les 10 derniers 5 J.</l-fr><l-en>The first 10 centimetres cost 1 J, the next 10 cost 3 J, the last 10 cost 5 J.</l-en></td><td><l-fr>E<sub>e</sub> = ½ × 200 × 0,30<sup>2</sup> = 9,0 J, étiré ou comprimé</l-fr><l-en>E<sub>e</sub> = ½ × 200 × 0.30<sup>2</sup> = 9.0 J, stretched or squeezed</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Un arc tendu</l-fr><l-en>A drawn bow</l-en></td><td><l-fr>Tendre : 45 J en 1,5 s, soit 30 W. Lâcher : 36 J en 0,013 s, soit près de 2800 W.</l-fr><l-en>Drawing: 45 J in 1.5 s, or 30 W. Releasing: 36 J in 0.013 s, or almost 2800 W.</l-en></td><td><l-fr>Rendement : 36 ÷ 45 = 80 %. Un arc rend souvent de 70 à 85 % de son énergie.</l-fr><l-en>Efficiency: 36 ÷ 45 = 80%. A bow often gives back 70 to 85% of its energy.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>Un ressort lance un chariot</l-fr><l-en>A spring launches a cart</l-en></td><td><l-fr>½kx<sup>2</sup> = ½mv<sup>2</sup>, donc v = x√(k ÷ m)</l-fr><l-en>½kx<sup>2</sup> = ½mv<sup>2</sup>, so v = x√(k ÷ m)</l-en></td><td><l-fr>√(200 ÷ 0,50) = 20 : avec 0,10 m, 2,0 m/s ; avec 0,20 m, 4,0 m/s</l-fr><l-en>√(200 ÷ 0.50) = 20: with 0.10 m, 2.0 m/s; with 0.20 m, 4.0 m/s</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#d3f0df">5</button></td><td><l-fr>Le trampoline</l-fr><l-en>The trampoline</l-en></td><td><l-fr>E<sub>g</sub> + E<sub>c</sub> + E<sub>e</sub> = constante, si on néglige les pertes</l-fr><l-en>E<sub>g</sub> + E<sub>k</sub> + E<sub>e</sub> = constant, if losses are ignored</l-en></td><td><l-fr>Chute de 3,0 m, k = 6000 N/m : la toile se creuse de 0,87 m, et E<sub>e</sub> = 2280 J.</l-fr><l-en>Fall of 3.0 m, k = 6000 N/m: the bed sinks by 0.87 m, and E<sub>e</sub> = 2280 J.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#d3f0df">6</button></td><td><l-fr>Le saut à l’élastique</l-fr><l-en>The bungee jump</l-en></td><td><l-fr>mg(20 + x) = ½kx<sup>2</sup> : 40x<sup>2</sup> − 686x − 13 720 = 0, donc x = 29,0 m et d = 49,0 m</l-fr><l-en>mg(20 + x) = ½kx<sup>2</sup>: 40x<sup>2</sup> − 686x − 13,720 = 0, so x = 29.0 m and d = 49.0 m</l-en></td><td><l-fr>Au point le plus bas, l’élastique tire avec kx = 2320 N, soit 3,4 fois le poids.</l-fr><l-en>At the lowest point, the cord pulls with kx = 2320 N, or 3.4 times the weight.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ffd9d2">7</button></td><td><l-fr>L’énergie perdue</l-fr><l-en>Lost energy</l-en></td><td><l-fr>Énergie perdue = énergie reçue − énergie rendue = aire entre les deux courbes</l-fr><l-en>Lost energy = energy received − energy given back = area between the two curves</l-en></td><td><l-fr>Un ressort d’acier perd très peu d’énergie. La voûte de ton pied en perd environ 22 % à chaque pas.</l-fr><l-en>A steel spring loses very little energy. The arch of your foot loses about 22% of it at each step.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="formules">
+  <h2><l-fr>Les formules</l-fr><l-en>The formulas</l-en></h2>
+  <div class="fr"><table><tr><th>Situation</th><th>Équation</th></tr><tr><td>Énergie potentielle élastique</td><td>E<sub>e</sub> = ½kx<sup>2</sup></td></tr><tr><td>D’où elle vient</td><td>aire sous le graphique de F en fonction de x</td></tr><tr><td>Conservation, sans pertes</td><td>E<sub>g</sub> + E<sub>c</sub> + E<sub>e</sub> = constante</td></tr><tr><td>Objet lancé à l’horizontale</td><td>½kx<sup>2</sup> = ½mv<sup>2</sup>, donc v = x√(k ÷ m)</td></tr><tr><td>Chute d’une hauteur h sur un ressort</td><td>mg(h + x) = ½kx<sup>2</sup></td></tr><tr><td>Énergie perdue</td><td>aire entre la courbe d’aller et celle du retour</td></tr></table><p>x est toujours l’allongement ou la compression, en mètres. E<sub>e</sub> est en joules, et elle n’est jamais négative.</p></div>
+  <div class="en"><table><tr><th>Situation</th><th>Equation</th></tr><tr><td>Elastic potential energy</td><td>E<sub>e</sub> = ½kx<sup>2</sup></td></tr><tr><td>Where it comes from</td><td>area under the graph of F against x</td></tr><tr><td>Conservation, without losses</td><td>E<sub>g</sub> + E<sub>k</sub> + E<sub>e</sub> = constant</td></tr><tr><td>Object launched horizontally</td><td>½kx<sup>2</sup> = ½mv<sup>2</sup>, so v = x√(k ÷ m)</td></tr><tr><td>Fall from a height h onto a spring</td><td>mg(h + x) = ½kx<sup>2</sup></td></tr><tr><td>Lost energy</td><td>area between the outward curve and the return curve</td></tr></table><p>x is always the stretch or the compression, in metres. E<sub>e</sub> is in joules, and it is never negative.</p></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>Un problème, étape par étape</l-fr><l-en>A problem, step by step</l-en></h2>
+  <div class="fr"><p>Une personne de 50 kg tombe de 2,0 m sur un trampoline qui agit comme un ressort de 5000 N/m. De combien la toile se creuse-t-elle?</p><ol><li><b>Choisis deux moments où la vitesse est nulle.</b> Le début de la chute et le point le plus bas.</li><li><b>Place le niveau zéro au point le plus bas.</b> La personne part alors d’une hauteur de 2,0 + x.</li><li><b>Écris la conservation.</b> mg(2,0 + x) = ½kx<sup>2</sup>.</li><li><b>Remplace.</b> 490(2,0 + x) = 2500x<sup>2</sup>, donc 2500x<sup>2</sup> − 490x − 980 = 0.</li><li><b>Résous l’équation du second degré.</b> x = (490 + √(490<sup>2</sup> + 4 × 2500 × 980)) ÷ 5000 = <b>0,73 m</b>. L’autre réponse est négative : elle ne convient pas.</li><li><b>Vérifie.</b> 490 × 2,73 = 1340 J, et 2500 × 0,73<sup>2</sup> = 1330 J. C’est la même énergie, à l’arrondi près.</li></ol></div>
+  <div class="en"><p>A 50 kg person falls 2.0 m onto a trampoline that acts like a 5000 N/m spring. How far does the bed sink?</p><ol><li><b>Choose two moments when the speed is zero.</b> The start of the fall and the lowest point.</li><li><b>Put the zero level at the lowest point.</b> The person then starts from a height of 2.0 + x.</li><li><b>Write the conservation of energy.</b> mg(2.0 + x) = ½kx<sup>2</sup>.</li><li><b>Substitute.</b> 490(2.0 + x) = 2500x<sup>2</sup>, so 2500x<sup>2</sup> − 490x − 980 = 0.</li><li><b>Solve the quadratic equation.</b> x = (490 + √(490<sup>2</sup> + 4 × 2500 × 980)) ÷ 5000 = <b>0.73 m</b>. The other answer is negative: it does not fit.</li><li><b>Check.</b> 490 × 2.73 = 1340 J, and 2500 × 0.73<sup>2</sup> = 1330 J. It is the same energy, within rounding.</li></ol></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Oublier le ½.</b> kx est la force à la fin. En moyenne, elle vaut la moitié.</li><li><b>Doubler l’énergie quand x double.</b> x est au carré : l’énergie est multipliée par quatre.</li><li><b>Prendre toute la chute pour x.</b> Dans un saut à l’élastique, x = d − longueur de l’élastique au repos.</li><li><b>Oublier la descente pendant l’étirement.</b> Sur un trampoline, la hauteur perdue est h + x, pas h.</li><li><b>Croire que la vitesse baisse dès que l’élastique se tend.</b> Elle augmente encore tant que le poids est plus grand que la force de l’élastique.</li></ul></div>
+  <div class="en"><ul><li><b>Forgetting the ½.</b> kx is the force at the end. On average, it is half of that.</li><li><b>Doubling the energy when x doubles.</b> x is squared: the energy is multiplied by four.</li><li><b>Taking the whole fall for x.</b> In a bungee jump, x = d − rest length of the cord.</li><li><b>Forgetting the way down during the stretch.</b> On a trampoline, the height lost is h + x, not h.</li><li><b>Thinking that the speed drops as soon as the cord stretches.</b> It still increases while the weight is larger than the force of the cord.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Choisis l’élastique</l-fr><l-en>1. Choose the cord</l-en></a></li><li><a href="#ex2"><l-fr>2. Le petit train à ressort</l-fr><l-en>2. The spring train</l-en></a></li><li><a href="#ex3"><l-fr>3. Quel arc garde le plus d’énergie?</l-fr><l-en>3. Which bow keeps the most energy?</l-en></a></li><li><a href="#ex4"><l-fr>4. À toi de calculer</l-fr><l-en>4. Your turn to calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Un rebond, image par image</l-fr><l-en>5. A bounce, frame by frame</l-en></a></li><li><a href="#ex6"><l-fr>6. Où est l’énergie?</l-fr><l-en>6. Where is the energy?</l-en></a></li><li><a href="#ex7"><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Choisis l’élastique</l-fr><l-en>1. Choose the cord</l-en></h2>
+  <p><l-fr>La plateforme est à 60 m de l’eau. Pour chaque personne, trouve une longueur et une constante de rappel qui donnent un saut réussi. (La personne est dessinée plus grande que l’échelle.)</l-fr><l-en>The platform is 60 m above the water. For each person, find a length and a spring constant that give a good jump. (The person is drawn larger than the scale.)</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Le petit train à ressort</l-fr><l-en>2. The spring train</l-en></h2>
+  <p><l-fr>Un ressort lance le wagonnet, qui doit s’arrêter sur un quai. Règle la compression, lance, et cherche la règle qui relie la compression et la hauteur.</l-fr><l-en>A spring launches the small car, which must stop at a platform. Set the compression, launch, and look for the rule that links compression and height.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Quel arc garde le plus d’énergie?</l-fr><l-en>3. Which bow keeps the most energy?</l-en></h2>
+  <p><l-fr>Ces trois arcs demandent la même force maximale, mais leurs graphiques ne sont pas pareils. Compte les carreaux sous chaque courbe.</l-fr><l-en>These three bows need the same maximum force, but their graphs are not alike. Count the squares under each curve.</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. À toi de calculer</l-fr><l-en>4. Your turn to calculate</l-en></h2>
+  <p><l-fr>Prends g = 9,8 m/s<sup>2</sup> et néglige les pertes.</l-fr><l-en>Use g = 9.8 m/s<sup>2</sup> and ignore losses.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Un rebond, image par image</l-fr><l-en>5. A bounce, frame by frame</l-en></h2>
+  <p><l-fr>Replace les moments d’un saut sur un trampoline, du sommet jusqu’au retour vers le haut.</l-fr><l-en>Put the moments of a jump on a trampoline in order, from the top to the way back up.</l-en></p>
+  <div class="ordre" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Où est l’énergie?</l-fr><l-en>6. Where is the energy?</l-en></h2>
+  <p><l-fr>À chaque moment, une des trois énergies domine. Laquelle?</l-fr><l-en>At each moment, one of the three energies is the largest. Which one?</l-en></p>
+  <div class="trier" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></h2>
+  <p><l-fr>Pense au triangle, à sa base et à sa hauteur.</l-fr><l-en>Think about the triangle, its base and its height.</l-en></p>
+  <div class="vraifaux" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#olympique"><l-fr>À huit mètres du sol</l-fr><l-en>Eight metres above the floor</l-en></a></li><li><a href="#insecte"><l-fr>Un insecte tendu comme un arc</l-fr><l-en>An insect drawn like a bow</l-en></a></li><li><a href="#pesee"><l-fr>Pourquoi on te pèse avant le saut</l-fr><l-en>Why they weigh you before the jump</l-en></a></li><li><a href="#pied"><l-fr>Le ressort sous ton pied</l-fr><l-en>The spring under your foot</l-en></a></li></ul>
+
+<section class="notes" id="olympique">
+  <h2><l-fr>À huit mètres du sol</l-fr><l-en>Eight metres above the floor</l-en></h2>
+  <div class="fr"><p>Autour de la toile d’un trampoline de compétition, il y a 118 ressorts d’acier. Aux Jeux olympiques, les athlètes montent à plus de 8 mètres et retombent à plus de 40 km/h.</p><p>À chaque rebond, un peu d’énergie se perd dans la toile, les ressorts et l’air. Pour rester à cette hauteur, les jambes doivent la remettre. Elles poussent au bon moment, quand la toile est creusée.</p><p>Rosie MacLennan, née à Toronto, a gagné l’or à Londres en 2012, puis à Rio en 2016. Personne au Canada n’avait encore défendu avec succès un titre olympique d’été.</p></div>
+  <div class="en"><p>Around the bed of a competition trampoline, there are 118 steel springs. At the Olympic Games, athletes rise more than 8 metres and come back down at more than 40 km/h.</p><p>At each bounce, a little energy is lost in the bed, the springs and the air. To stay at this height, the legs have to put it back. They push at the right moment, when the bed has sunk.</p><p>Rosie MacLennan, born in Toronto, won gold in London in 2012, then in Rio in 2016. No other Canadian athlete had ever successfully defended a Summer Olympic title.</p></div>
+</section>
+<section class="notes" id="insecte">
+  <h2><l-fr>Un insecte tendu comme un arc</l-fr><l-en>An insect drawn like a bow</l-en></h2>
+  <div class="fr"><p>Dans les prés, l’écume blanche collée aux tiges cache la larve d’un petit insecte, le cercope. L’adulte pèse environ 12 mg. Il peut décoller à 4,7 m/s en moins d’une milliseconde.</p><p>La force au décollage dépasse 400 fois son poids. Aucun muscle ne peut libérer autant d’énergie aussi vite. Alors l’insecte s’y prend comme un archer : il bloque ses pattes, contracte lentement ses muscles et plie une petite pièce de sa carapace. Puis il relâche tout d’un coup.</p><p>Un saut moyen demande 88 millionièmes de joule. La carapace les garde jusqu’au départ.</p></div>
+  <div class="en"><p>In meadows, the white foam stuck to stems hides the larva of a small insect, the spittlebug. The adult has a mass of about 12 mg. It can take off at 4.7 m/s in less than one millisecond.</p><p>The force at take-off is more than 400 times its weight. No muscle can release that much energy so fast. So the insect does what an archer does: it locks its legs, slowly contracts its muscles and bends a small part of its shell. Then it releases everything at once.</p><p>An average jump takes 88 millionths of a joule. The shell keeps them until take-off.</p></div>
+</section>
+<section class="notes" id="pesee">
+  <h2><l-fr>Pourquoi on te pèse avant le saut</l-fr><l-en>Why they weigh you before the jump</l-en></h2>
+  <div class="fr"><p>Pour le même élastique, une personne de 90 kg descend plus bas qu’une personne de 50 kg. On pèse donc tout le monde, puis on choisit l’élastique.</p><p>Il ne suffit pas d’éviter l’eau. Un élastique trop ferme arrête la chute trop vite, et les chevilles reçoivent une force trop grande. En Ohio, par exemple, la règle permet au plus 3,5 fois le poids avec un harnais aux chevilles. L’élastique doit aussi résister à cinq fois la plus grande force prévue.</p><p>Enfin, le caoutchouc vieillit. Le fabricant fixe un nombre de sauts, et on remplace l’élastique avant de l’atteindre.</p></div>
+  <div class="en"><p>With the same cord, a 90 kg person goes lower than a 50 kg person. So everyone is weighed, and then the cord is chosen.</p><p>Staying out of the water is not enough. A cord that is too stiff stops the fall too fast, and the ankles receive too much force. In Ohio, for example, the rule allows at most 3.5 times the weight with an ankle harness. The cord must also withstand five times the greatest force expected.</p><p>Finally, rubber gets old. The manufacturer sets a number of jumps, and the cord is replaced before reaching it.</p></div>
+</section>
+<section class="notes" id="pied">
+  <h2><l-fr>Le ressort sous ton pied</l-fr><l-en>The spring under your foot</l-en></h2>
+  <div class="fr"><p>Quand tu cours, la voûte de ton pied s’écrase, puis reprend sa forme. En 1987, une équipe a estimé qu’elle garde et rend environ 17 % du travail mécanique de la course.</p><p>En 2016, d’autres scientifiques ont bloqué cette voûte avec une semelle rigide. Les personnes couraient à la même vitesse, mais dépensaient 6 % d’énergie de plus.</p><p>Une chaussure trop rigide enlève un ressort. Une semelle qui rend bien l’énergie en ajoute un autre.</p></div>
+  <div class="en"><p>When you run, the arch of your foot flattens, then goes back to its shape. In 1987, a team estimated that it keeps and gives back about 17% of the mechanical work of running.</p><p>In 2016, other scientists blocked this arch with a stiff insole. People ran at the same speed, but used 6% more energy.</p><p>A shoe that is too stiff takes away one spring. A sole that gives energy back well adds another one.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.pleinairalacarte.com/en/qc/outaouais-en/great-canadian-bungee">Great Canadian Bungee, à Chelsea (en anglais)</a></li><li><a href="https://codes.ohio.gov/ohio-administrative-code/rule-901:9-1-29">Ohio : les règles du saut à l’élastique (en anglais)</a></li><li><a href="https://en.wikipedia.org/wiki/Compound_bow">Wikipédia : l’arc à poulies et le rendement d’un arc (en anglais)</a></li><li><a href="https://olympics.com/en/paris-2024/sports/trampoline-gymnastics">Olympics.com : la gymnastique au trampoline (en anglais)</a></li><li><a href="https://www.eurotramp.com/ultimate">Eurotramp : un trampoline de compétition (en anglais)</a></li><li><a href="https://olympic.ca/team-canada/rosie-maclennan/">Équipe Canada : Rosie MacLennan (en anglais)</a></li><li><a href="https://bmcbiol.biomedcentral.com/track/pdf/10.1186/1741-7007-6-41">BMC Biology : le saut du cercope (en anglais)</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4726102">PubMed Central : la voûte du pied pendant la course (en anglais)</a></li><li><a href="https://www.vernier.com/vernier-ideas/elastic-hysteresis-of-a-rubber-band/">Vernier : la boucle d’un élastique (en anglais)</a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : ['C1.5', 'C2.2', 'C2.3', 'C2.4']</l-fr><l-en>SPH4U curriculum (codes of the French document): ['C1.5', 'C2.2', 'C2.3', 'C2.4']</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="hooke.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les ressorts et la loi de Hooke</l-fr><l-en>Springs and Hooke’s law</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sph4u/elastique.html" data-title="L’énergie élastique | SPH4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Dynamique</a>
+<a data-to="index.html#C">Énergie</a>
+<a data-to="index.html#E">Lumière</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, laser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sph4u/elastique.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
