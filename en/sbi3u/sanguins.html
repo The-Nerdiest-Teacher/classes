@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood types | SBI3U</title>
+<meta name="description" content="A single gene, three alleles, one sugar more or less on the red blood cells. This is enough for a transfusion to save a life or put a person in danger.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/bi3/sanguins/lecon.js" defer></script>
+<script src="../../assets/bi3/outils/commun.js" defer></script>
+<script src="../../assets/bi3/outils/heredite.js" defer></script>
+<script src="../../assets/bi3/outils/nature.js" defer></script>
+<script src="../../assets/bi3/sanguins/film.js" defer></script>
+<script src="../../assets/bi3/sanguins/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sbi3u" data-lesson="sanguins" data-media="../bi3/sanguins/" data-world="bi3D">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Diversity</a>
+<a href="index.html#D">Genetics</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mitosis, heart, evolution"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sbi3u/sanguins.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Continuité génétique</l-fr><l-en>Genetic processes</l-en></a></p>
+<h1><l-fr>Les groupes sanguins</l-fr><l-en>Blood types</l-en></h1>
+<p class="intro"><l-fr>Un seul gène, trois allèles, un sucre de plus ou de moins sur les globules rouges. Cela suffit pour qu’une transfusion sauve une vie ou mette une personne en danger.</l-fr><l-en>A single gene, three alleles, one sugar more or less on the red blood cells. This is enough for a transfusion to save a life or put a person in danger.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Les groupes sanguins" data-en="Animated lesson: Blood types">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Les groupes sanguins</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Les groupes sanguins"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#tableau"><l-fr>Les quatre groupes en un tableau</l-fr><l-en>The four types in one table</l-en></a></li><li><a href="#resolu"><l-fr>Un problème résolu</l-fr><l-en>A solved problem</l-en></a></li><li><a href="#surprise"><l-fr>Quand les groupes d’une famille surprennent</l-fr><l-en>When a family’s blood types are surprising</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Dire ce qui distingue les globules A, B, AB et O.</l-fr><l-en>Say what makes A, B, AB and O cells different.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Expliquer pourquoi certains mélanges de sang font des grumeaux.</l-fr><l-en>Explain why some mixtures of blood form clumps.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Relier les trois allèles aux quatre groupes.</l-fr><l-en>Link the three alleles to the four types.</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Prévoir les groupes possibles des enfants.</l-fr><l-en>Predict the possible types of the children.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Suivre le rhésus en même temps que le groupe ABO.</l-fr><l-en>Follow the Rh factor along with the ABO type.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Trouver quels globules une personne peut recevoir.</l-fr><l-en>Find which red cells a person can receive.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#f9cfd2">1</button></td><td><l-fr>Le dernier sucre</l-fr><l-en>The last sugar</l-en></td><td><l-fr>Le groupe sanguin dépend du dernier sucre que portent les globules rouges.</l-fr><l-en>Blood type depends on the last sugar carried by the red blood cells.</l-en></td><td><l-fr>Groupe O : la chaîne est là, mais sans sucre A ni sucre B.</l-fr><l-en>Type O: the chain is there, but without sugar A or sugar B.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#f9cfd2">2</button></td><td><l-fr>Pourquoi le sang fait des grumeaux</l-fr><l-en>Why the blood clumps</l-en></td><td><l-fr>Chaque personne a des anticorps contre les sucres A et B qu’elle ne porte pas.</l-fr><l-en>Each person has antibodies against the A and B sugars that they do not carry.</l-en></td><td><l-fr>Liquide bleu : anti-A. Liquide jaune : anti-B. Les grumeaux disent quel sucre est présent.</l-fr><l-en>Blue liquid: anti-A. Yellow liquid: anti-B. The clumps tell which sugar is present.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#d3dcf5">3</button></td><td><l-fr>Un gène, trois allèles</l-fr><l-en>One gene, three alleles</l-en></td><td><l-fr>Groupe A : I<sup>A</sup>I<sup>A</sup> ou I<sup>A</sup>i. Groupe B : I<sup>B</sup>I<sup>B</sup> ou I<sup>B</sup>i. Groupe AB : I<sup>A</sup>I<sup>B</sup>. Groupe O : ii.</l-fr><l-en>Type A: I<sup>A</sup>I<sup>A</sup> or I<sup>A</sup>i. Type B: I<sup>B</sup>I<sup>B</sup> or I<sup>B</sup>i. Type AB: I<sup>A</sup>I<sup>B</sup>. Type O: ii.</l-en></td><td><l-fr>Trois allèles donnent six génotypes, mais seulement quatre groupes.</l-fr><l-en>Three alleles give six genotypes, but only four types.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#d3dcf5">4</button></td><td><l-fr>Une mère A, un père B</l-fr><l-en>A type A mother, a type B father</l-en></td><td><l-fr>Un parent I<sup>A</sup>i et un parent I<sup>B</sup>i peuvent avoir des enfants des quatre groupes.</l-fr><l-en>An I<sup>A</sup>i parent and an I<sup>B</sup>i parent can have children of all four types.</l-en></td><td><l-fr>Un enfant du groupe O a reçu un i de chacun de ses parents.</l-fr><l-en>A child with type O received an i from each parent.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#d3dcf5">5</button></td><td><l-fr>Positif ou négatif</l-fr><l-en>Positive or negative</l-en></td><td><l-fr>Rh positif : DD ou Dd. Rh négatif : dd.</l-fr><l-en>Rh positive: DD or Dd. Rh negative: dd.</l-en></td><td><l-fr>Une personne Rh négatif ne fabrique des anti-D qu’après un contact avec des globules D.</l-fr><l-en>An Rh negative person makes anti-D only after contact with D cells.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#d8ecd9">6</button></td><td><l-fr>Qui peut donner à qui?</l-fr><l-en>Who can give to whom?</l-en></td><td><l-fr>Pour des globules rouges, le donneur ne doit rien porter que le receveur n’a pas : ni A, ni B, ni D.</l-fr><l-en>For red blood cells, the donor must not carry anything that the recipient does not have: A, B or D.</l-en></td><td><l-fr>O− donne à tous. AB+ reçoit de tous.</l-fr><l-en>O− gives to all. AB+ receives from all.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="tableau">
+  <h2><l-fr>Les quatre groupes en un tableau</l-fr><l-en>The four types in one table</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>Groupe</th><th>Génotypes</th><th>Sucres sur les globules</th><th>Anticorps dans le plasma</th><th>Peut recevoir des globules</th></tr></thead><tbody><tr><th>A</th><td>I<sup>A</sup>I<sup>A</sup> ou I<sup>A</sup>i</td><td>A</td><td>anti-B</td><td>A ou O</td></tr><tr><th>B</th><td>I<sup>B</sup>I<sup>B</sup> ou I<sup>B</sup>i</td><td>B</td><td>anti-A</td><td>B ou O</td></tr><tr><th>AB</th><td>I<sup>A</sup>I<sup>B</sup></td><td>A et B</td><td>aucun des deux</td><td>A, B, AB ou O</td></tr><tr><th>O</th><td>ii</td><td>ni A, ni B</td><td>anti-A et anti-B</td><td>O seulement</td></tr></tbody></table></div><p>Lis le tableau de gauche à droite : les allèles décident des sucres, les sucres décident des anticorps, et les anticorps décident de ce qu’on peut recevoir.</p><p>Pour le rhésus, ajoute une règle : une personne Rh négatif reçoit des globules Rh négatif.</p></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>Type</th><th>Genotypes</th><th>Sugars on the red cells</th><th>Antibodies in the plasma</th><th>Can receive red cells</th></tr></thead><tbody><tr><th>A</th><td>I<sup>A</sup>I<sup>A</sup> or I<sup>A</sup>i</td><td>A</td><td>anti-B</td><td>A or O</td></tr><tr><th>B</th><td>I<sup>B</sup>I<sup>B</sup> or I<sup>B</sup>i</td><td>B</td><td>anti-A</td><td>B or O</td></tr><tr><th>AB</th><td>I<sup>A</sup>I<sup>B</sup></td><td>A and B</td><td>neither one</td><td>A, B, AB or O</td></tr><tr><th>O</th><td>ii</td><td>neither A nor B</td><td>anti-A and anti-B</td><td>O only</td></tr></tbody></table></div><p>Read the table from left to right: the alleles decide the sugars, the sugars decide the antibodies, and the antibodies decide what can be received.</p><p>For the Rh factor, add one rule: an Rh negative person receives Rh negative cells.</p></div>
+</section>
+<section class="notes" id="resolu">
+  <h2><l-fr>Un problème résolu</l-fr><l-en>A solved problem</l-en></h2>
+  <div class="fr"><p><strong>Le problème.</strong> Une mère est A+, un père est B+. Leur premier enfant est O−. Quelle est la probabilité que le prochain enfant soit AB+?</p><p><strong>1. Les génotypes.</strong> L’enfant O− est ii et dd. Il a reçu un i et un d de chaque parent. La mère est donc I<sup>A</sup>i Dd, et le père I<sup>B</sup>i Dd.</p><p><strong>2. Un caractère à la fois.</strong> Pour ABO, le croisement I<sup>A</sup>i × I<sup>B</sup>i donne AB une fois sur quatre : 1/4. Pour le rhésus, Dd × Dd donne Rh positif trois fois sur quatre : 3/4.</p><p><strong>3. Les deux ensemble.</strong> Les deux gènes sont sur des chromosomes différents, alors on multiplie : 1/4 × 3/4 = 3/16, soit environ 19 %.</p><p>Un carré de seize cases donne la même réponse, mais la multiplication est plus rapide.</p></div>
+  <div class="en"><p><strong>The problem.</strong> A mother is A+, a father is B+. Their first child is O−. What is the probability that the next child will be AB+?</p><p><strong>1. The genotypes.</strong> The O− child is ii and dd. This child received an i and a d from each parent. So the mother is I<sup>A</sup>i Dd, and the father I<sup>B</sup>i Dd.</p><p><strong>2. One trait at a time.</strong> For ABO, the cross I<sup>A</sup>i × I<sup>B</sup>i gives AB one time in four: 1/4. For the Rh factor, Dd × Dd gives Rh positive three times in four: 3/4.</p><p><strong>3. Both together.</strong> The two genes are on different chromosomes, so we multiply: 1/4 × 3/4 = 3/16, or about 19%.</p><p>A square with sixteen boxes gives the same answer, but multiplying is faster.</p></div>
+</section>
+<section class="notes" id="surprise">
+  <h2><l-fr>Quand les groupes d’une famille surprennent</l-fr><l-en>When a family’s blood types are surprising</l-en></h2>
+  <div class="fr"><p>Tu connais peut-être les groupes sanguins de certains membres de ta famille. S’ils semblent ne pas suivre les règles de cette leçon, il y a plusieurs explications possibles.</p><ul><li>Le groupe noté ou retenu est faux. C’est une erreur courante quand on se fie à sa mémoire.</li><li>Il existe des allèles rares. Par exemple, avec l’allèle « cis-AB » ou le phénotype « Bombay », un parent AB peut avoir un enfant O.</li><li>Une famille ne se fonde pas toujours sur les gènes : il y a l’adoption, le don de sperme ou d’ovules, les familles recomposées.</li></ul><p>Un groupe sanguin sert à préparer une transfusion. Ce n’est pas un test pour savoir qui est parent de qui.</p></div>
+  <div class="en"><p>You may know the blood types of some members of your family. If they do not seem to follow the rules of this lesson, there are several possible explanations.</p><ul><li>The type that was written down or remembered is wrong. This is a common mistake when people trust their memory.</li><li>Rare alleles exist. For example, with the “cis-AB” allele or the “Bombay” phenotype, an AB parent can have an O child.</li><li>A family is not always built on genes: there is adoption, sperm or egg donation, blended families.</li></ul><p>A blood type is used to prepare a transfusion. It is not a test to find out who is whose parent.</p></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Le laboratoire</l-fr><l-en>1. The laboratory</l-en></a></li><li><a href="#ex2"><l-fr>2. Le réfrigérateur des poches</l-fr><l-en>2. The blood bag fridge</l-en></a></li><li><a href="#ex3"><l-fr>3. Récessif, et pourtant fréquent</l-fr><l-en>3. Recessive, and yet common</l-en></a></li><li><a href="#ex4"><l-fr>4. Où est-ce que ça se trouve?</l-fr><l-en>4. Where is it found?</l-en></a></li><li><a href="#ex5"><l-fr>5. Prévoir et compter</l-fr><l-en>5. Predict and count</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Associe le mot et son sens</l-fr><l-en>7. Match the word and its meaning</l-en></a></li><li><a href="#ex8"><l-fr>8. Explique</l-fr><l-en>8. Explain</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Le laboratoire</l-fr><l-en>1. The laboratory</l-en></h2>
+  <p><l-fr>Trois gouttes du même sang attendent. Touche chaque flacon pour en verser un peu, regarde où se forment des grumeaux, puis trouve le groupe.</l-fr><l-en>Three drops of the same blood are waiting. Tap each bottle to pour a little, see where clumps form, then find the type.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Le réfrigérateur des poches</l-fr><l-en>2. The blood bag fridge</l-en></h2>
+  <p><l-fr>Une personne a besoin de globules rouges. Touche toutes les poches qu’elle peut recevoir sans danger, puis vérifie.</l-fr><l-en>A person needs red blood cells. Tap all the bags that they can safely receive, then check.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Récessif, et pourtant fréquent</l-fr><l-en>3. Recessive, and yet common</l-en></h2>
+  <p><l-fr>Chaque personne reçoit deux allèles tirés au hasard parmi ceux de son pays. Choisis un pays et forme 100 personnes. Dans quel pays le groupe B est-il presque aussi fréquent que le groupe O? Que vois-tu alors dans le bocal?</l-fr><l-en>Each person receives two alleles drawn at random from those of their country. Choose a country and make 100 people. In which country is type B almost as common as type O? What do you then see in the jar?</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Où est-ce que ça se trouve?</l-fr><l-en>4. Where is it found?</l-en></h2>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Prévoir et compter</l-fr><l-en>5. Predict and count</l-en></h2>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Associe le mot et son sens</l-fr><l-en>7. Match the word and its meaning</l-en></h2>
+  <div class="associer" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Explique</l-fr><l-en>8. Explain</l-en></h2>
+  <div class="ecrit" data-exercice="7"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#enzymes"><l-fr>Changer du sang A en sang O</l-fr><l-en>Turning type A blood into type O</l-en></a></li><li><a href="#winnipeg"><l-fr>Winnipeg et la maladie du rhésus</l-fr><l-en>Winnipeg and Rh disease</l-en></a></li><li><a href="#lettre"><l-fr>Une lettre en moins</l-fr><l-en>One missing letter</l-en></a></li></ul>
+
+<section class="notes" id="enzymes">
+  <h2><l-fr>Changer du sang A en sang O</l-fr><l-en>Turning type A blood into type O</l-en></h2>
+  <div class="fr"><p>Le groupe O manque souvent dans les hôpitaux. À Vancouver, l’équipe du chimiste Stephen Withers s’est posé une question simple : peut-on enlever le dernier sucre d’un globule A?</p><p>Elle a cherché une enzyme capable de le faire parmi les bactéries qui vivent dans l’intestin humain. En 2019, elle en a trouvé deux qui travaillent ensemble. La première modifie le sucre A, la seconde le détache. Il reste la chaîne d’un globule O.</p><p>En 2022, à Toronto, une équipe a utilisé ces enzymes sur des poumons du groupe A, maintenus en état hors du corps par une machine. Du sang O a pu y circuler sans les abîmer. En 2025, des chercheurs ont annoncé une première greffe d’un rein ainsi transformé. La personne qui l’a reçu était en état de mort cérébrale, et sa famille avait donné son accord. Le rein a bien fonctionné pendant deux jours, puis des sucres A sont réapparus.</p><p>D’autres essais sont nécessaires avant qu’un hôpital puisse s’en servir.</p></div>
+  <div class="en"><p>Type O is often in short supply in hospitals. In Vancouver, the team of chemist Stephen Withers asked a simple question: can the last sugar of an A cell be removed?</p><p>They looked for an enzyme able to do it among the bacteria that live in the human gut. In 2019, they found two that work together. The first one changes sugar A, the second one takes it off. What remains is the chain of an O cell.</p><p>In 2022, in Toronto, a team used these enzymes on type A lungs, kept in good condition outside the body by a machine. Type O blood was able to flow through them without damaging them. In 2025, researchers announced a first transplant of a kidney changed in this way. The person who received it was brain-dead, and the family had given consent. The kidney worked well for two days, then some A sugars came back.</p><p>More trials are needed before a hospital can use this.</p></div>
+</section>
+<section class="notes" id="winnipeg">
+  <h2><l-fr>Winnipeg et la maladie du rhésus</l-fr><l-en>Winnipeg and Rh disease</l-en></h2>
+  <div class="fr"><p>Une personne enceinte peut être Rh négatif et porter un bébé Rh positif. À la naissance, un peu de sang du bébé passe parfois dans le sien. Son corps apprend alors à fabriquer des anti-D. Le premier bébé va bien, le plus souvent. Mais pendant une grossesse suivante, ces anti-D peuvent traverser le placenta et détruire les globules d’un bébé Rh positif.</p><p>En 1944, le médecin Bruce Chown et la chercheuse Marion Lewis ont fondé à Winnipeg un laboratoire consacré à cette maladie, qui tuait alors beaucoup de nouveau-nés. En 1967, leur équipe a commencé à essayer un traitement qui paraît étrange : donner à la mère une petite dose d’anti-D. Son corps n’apprend plus à en fabriquer lui-même.</p><p>Le produit mis au point au Manitoba s’appelle WinRho, avec « Win » pour Winnipeg. Au Canada, les décès dus à cette maladie sont devenus très rares. Dans le monde, elle tue encore plus de 100 000 bébés par an, là où le traitement manque.</p></div>
+  <div class="en"><p>A pregnant person can be Rh negative and carry an Rh positive baby. At birth, a little of the baby’s blood sometimes gets into theirs. Their body then learns to make anti-D. The first baby is usually fine. But during a later pregnancy, this anti-D can cross the placenta and destroy the red cells of an Rh positive baby.</p><p>In 1944, doctor Bruce Chown and researcher Marion Lewis founded a laboratory in Winnipeg devoted to this disease, which was killing many newborns at the time. In 1967, their team began to try a treatment that seems strange: giving the mother a small dose of anti-D. Her body then no longer learns to make its own.</p><p>The product developed in Manitoba is called WinRho, with “Win” for Winnipeg. In Canada, deaths from this disease have become very rare. Worldwide, it still kills more than 100,000 babies a year, where the treatment is missing.</p></div>
+</section>
+<section class="notes" id="lettre">
+  <h2><l-fr>Une lettre en moins</l-fr><l-en>One missing letter</l-en></h2>
+  <div class="fr"><p>L’allèle i le plus courant ressemble beaucoup à I<sup>A</sup>. À un endroit précis du gène, il lui manque une seule lettre, un G.</p><p>Une seule lettre, est-ce grave? La cellule lit un gène par groupes de trois lettres. Quand une lettre manque, tous les groupes suivants sont décalés, et la suite ne veut plus rien dire. La cellule rencontre bientôt un signal d’arrêt, et l’enzyme reste trop courte pour fonctionner.</p><p>Ce changement ne rend pas malade. Il laisse simplement la chaîne de sucres telle quelle, et près de la moitié des gens au Canada vivent très bien avec deux copies de cet allèle.</p><p>Tu retrouveras ces changements de lettres dans la leçon sur les mutations et les maladies.</p></div>
+  <div class="en"><p>The most common i allele looks a lot like I<sup>A</sup>. At one precise spot in the gene, it is missing a single letter, a G.</p><p>Is a single letter serious? The cell reads a gene in groups of three letters. When one letter is missing, all the groups after it are shifted, and what follows no longer makes sense. The cell soon meets a stop signal, and the enzyme stays too short to work.</p><p>This change does not make anyone ill. It simply leaves the chain of sugars as it is, and nearly half of the people in Canada live very well with two copies of this allele.</p><p>You will find these changes of letters again in the lesson on mutations and diseases.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://blood.ca/en/stories/blood-types-canada-how-common-or-rare-are-they"><l-fr>Société canadienne du sang, groupes sanguins au Canada (en anglais)</l-fr><l-en>Canadian Blood Services, blood types in Canada</l-en></a></li><li><a href="https://blood.ca/en/stories/why-o-negative-blood-critical-life-or-death-situations"><l-fr>Société canadienne du sang, O négatif et urgences (en anglais)</l-fr><l-en>Canadian Blood Services, O negative blood and emergencies</l-en></a></li><li><a href="https://professionaleducation.blood.ca/en/transfusion/clinical-guide/pre-transfusion-testing"><l-fr>Société canadienne du sang, guide clinique : analyses avant une transfusion (en anglais)</l-fr><l-en>Canadian Blood Services, clinical guide: pre-transfusion testing</l-en></a></li><li><a href="https://hemaquebec.ca/en/learn/blood/blood-types"><l-fr>Héma-Québec, les groupes sanguins (en anglais)</l-fr><l-en>Héma-Québec, blood types</l-en></a></li><li><a href="https://sites.ualberta.ca/~pletendr/tm-modules/abo/70abo-inherit.html"><l-fr>Université de l’Alberta, hérédité du système ABO : enzymes et sucres (en anglais)</l-fr><l-en>University of Alberta, inheritance of the ABO system: enzymes and sugars</l-en></a></li><li><a href="https://sites.ualberta.ca/~pletendr/tm-modules/abo/70abo-front.html"><l-fr>Université de l’Alberta, les réactifs anti-A (bleu) et anti-B (jaune) (en anglais)</l-fr><l-en>University of Alberta, the anti-A (blue) and anti-B (yellow) reagents</l-en></a></li><li><a href="https://medlineplus.gov/ency/article/001303.htm"><l-fr>MedlinePlus, réaction à une transfusion incompatible (en anglais)</l-fr><l-en>MedlinePlus, reaction to an incompatible transfusion</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Rh_blood_group_system"><l-fr>Wikipedia, système Rh : gène, dominance, anti-D (en anglais)</l-fr><l-en>Wikipedia, Rh blood group system: gene, dominance, anti-D</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/ABO_blood_group_system"><l-fr>Wikipedia, système ABO : chromosome 9, cas rares (en anglais)</l-fr><l-en>Wikipedia, ABO blood group system: chromosome 9, rare cases</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Blood_type_distribution_by_country"><l-fr>Wikipedia, groupes sanguins par pays (en anglais)</l-fr><l-en>Wikipedia, blood types by country</l-en></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6956546"><l-fr>Rahfeld et Withers (2019), enzymes qui changent A et B en O (en anglais)</l-fr><l-en>Rahfeld and Withers (2019), enzymes that turn A and B into O</l-en></a></li><li><a href="https://www.uhnresearch.ca/news/2-16-2022/the-future-of-organ-transplantation"><l-fr>University Health Network, Toronto, poumons changés de A en O, 2022 (en anglais)</l-fr><l-en>University Health Network, Toronto, lungs turned from A to O, 2022</l-en></a></li><li><a href="https://science.ubc.ca/news/2025-10/ubc-enzyme-technology-clears-first-human-test-toward-universal-donor-organs"><l-fr>Université de la Colombie-Britannique, premier essai d’un rein changé en O, 2025 (en anglais)</l-fr><l-en>University of British Columbia, first test of a kidney turned to type O, 2025</l-en></a></li><li><a href="https://researchmanitoba.ca/wp-content/uploads/2022/11/RPT_Rh_disease_impact_report_FNL_web_31May19.pdf"><l-fr>Recherche Manitoba, bilan sur la maladie du rhésus (en anglais)</l-fr><l-en>Research Manitoba, impact report on Rh disease</l-en></a></li><li><a href="https://link.springer.com/article/10.1186/1471-2156-4-17"><l-fr>Hosseini-Maaf et coll. (2003), les allèles O et la lettre manquante (en anglais)</l-fr><l-en>Hosseini-Maaf et al. (2003), O alleles and the missing letter</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI3U : D1.3, D2.2</l-fr><l-en>SBI3U curriculum (codes of the French document): D1.3, D2.2</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="nuances.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Ni l’un ni l’autre</l-fr><l-en>Neither one nor the other</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biology, Grade 11</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sbi3u/sanguins.html" data-title="Les groupes sanguins | SBI3U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Biodiversité</a>
+<a data-to="index.html#D">Génétique</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mitose, cœur, évolution"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sbi3u/sanguins.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biologie, 11<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
