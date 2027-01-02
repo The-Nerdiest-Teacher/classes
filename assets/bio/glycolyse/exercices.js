@@ -129,7 +129,7 @@ if($('#lexique'))$('#lexique').innerHTML=MOTS.map(([m,d])=>`<tr><th scope="row">
 /* ---- the full text, in two columns. A sentence can be heard in its own language, without going back to the player ---- */
 (()=>{const T=$('#script');if(!T||FILM)return;const LECT={};let actuel=null,fin=0,bouton=null;
  const stop=()=>{if(actuel)actuel.pause();if(bouton)bouton.classList.remove('parle');bouton=null},net=(s,l)=>signe((l==='en'?s:typo(s)).replace(/\[(\w):([^\]]*)\]/g,'$2'));
- const dire=(l,b,e)=>{if(bouton===e){stop();return}stop();if(joue)arret();if(!SONS[l])return;if(!LECT[l]){const a=LECT[l]=new Audio(MEDIA+SONS[l]);a.addEventListener('timeupdate',()=>{if(a===actuel&&a.currentTime>=fin)stop()})}
+ const dire=(l,b,e)=>{if(bouton===e){stop();return}stop();if(joue)arret();if(!SONS[l])return;if(!LECT[l]){const a=LECT[l]=new Audio((SONS[l][0]=='/'?'':MEDIA)+SONS[l]);a.addEventListener('timeupdate',()=>{if(a===actuel&&a.currentTime>=fin)stop()})}
   const a=actuel=LECT[l];fin=b.off+.12;bouton=e;e.classList.add('parle');const va=()=>{a.currentTime=Math.max(0,b.on-.06);a.play().catch(stop)};if(a.readyState>=1)va();else a.addEventListener('loadedmetadata',va,{once:true})};
  // the sentences are written only when the student opens the text
  const D_=T.closest('details'),ecrire=()=>{if(T.firstChild)return;for(const id of ORDRE){const F=FILMS.fr.SC[id],E=FILMS.en.SC[id],h=el('h3','',`<span lang="fr">${numero(id)?`<b style="--c:${TEINTE(id)}">${id}</b>`:''}${signe(F.titre)}</span><span lang="en">${signe(E.titre)}</span>`);T.append(h);

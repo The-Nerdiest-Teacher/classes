@@ -113,5 +113,5 @@ const LECON = {
       `<p>The glucose transporters of the proximal tubule have a limit. When blood glucose goes above about 10 mmol/L, there is too much glucose in the filtrate: all the transporters are busy, and the rest leaves in the urine.</p><p>This glucose holds water in the tube by osmosis. The person therefore urinates a lot and is very thirsty. These are two common signs of untreated diabetes.</p>`] }
   ],
   sources: [['OpenStax, Anatomy and Physiology 2e, 25.5 Physiology of Urine Formation', 'https://openstax.org/books/anatomy-and-physiology-2e/pages/25-5-physiology-of-urine-formation'], ['OpenStax, Anatomy and Physiology 2e, 25.6 Tubular Reabsorption', 'https://openstax.org/books/anatomy-and-physiology-2e/pages/25-6-tubular-reabsorption']],
-  dire: { fr: { 'Henlé': 'henné-lé' }, en: {} }
+  dire: { fr: { 'Henlé': 'ènelé' }, en: {} }
 };

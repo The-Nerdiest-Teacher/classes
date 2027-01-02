@@ -142,5 +142,5 @@ const LECON = {
     ['Challenges (2014), les pesticides dans dix ruisseaux de l’Ontario', 'https://mdpi.com/2078-1547/5/1/138'],
     [['Photos dans le domaine public (CC0), iNaturalist : Gordon Shepherd, jeffcherry, Joshua Smith, Roman A. Lagazyuk', 'Public domain photos (CC0), iNaturalist: Gordon Shepherd, jeffcherry, Joshua Smith, Roman A. Lagazyuk'], 'https://www.inaturalist.org/photos/616757946']
   ],
-  dire: { fr: { 'DDT': 'dédété', 'Bayer': 'bayère', '2,4-D': 'deux quatre dé' }, en: {} }
+  dire: { fr: { 'DDT': 'dédété', 'Bayer': 'baillère', '2,4-D': 'deux quatre dé' }, en: {} }
 };

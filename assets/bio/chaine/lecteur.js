@@ -78,7 +78,7 @@ function taille(){const haut=!FILM&&innerWidth/innerHeight<1.02;boite.classList.
 /* ---- clock and voice ---- */
 let t=0,joue=false,vitesse=1,dernier=0,ici=null,phrase=-1,ouverte=false,commence=false,cible=null,muet=0,vieux=-1,attente=0;
 /* one sound for each language, made when it is needed */
-const PISTES={};let son;function prendreSon(){if(!PISTES[LG]){const a=PISTES[LG]=new Audio;a.preload='auto';if(SONS[LG]&&!FILM)a.src=MEDIA+SONS[LG];a.addEventListener('loadedmetadata',()=>{if(a===son&&cible!=null)placer(t)})}son=PISTES[LG]}
+const PISTES={};let son;function prendreSon(){if(!PISTES[LG]){const a=PISTES[LG]=new Audio;a.preload='auto';if(SONS[LG]&&!FILM)a.src=(SONS[LG][0]=='/'?'':MEDIA)+SONS[LG];a.addEventListener('loadedmetadata',()=>{if(a===son&&cible!=null)placer(t)})}son=PISTES[LG]}
 const voix=()=>$('#oVoix').checked&&!!SONS[LG];
 const placer=x=>{cible=x;if(son.readyState>=1){try{son.currentTime=x;cible=null}catch(e){}}};
 prendreSon();

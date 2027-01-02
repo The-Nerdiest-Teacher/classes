@@ -110,5 +110,5 @@ const LECON = {
     [['Ontario, conduite avec facultés affaiblies : tolérance zéro à 21 ans ou moins', 'Ontario, impaired driving: zero tolerance at 21 or under'], 'https://www.ontario.ca/page/impaired-driving'],
     [['Michalopoulos et Bhushan, la régénération du foie (70 %)', 'Michalopoulos and Bhushan, liver regeneration (70 %)'], 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5700459']
   ],
-  dire: { fr: { 'acétaldéhyde': 'assétaldéide', 'rythme': 'ritme', 'glutathion': 'glutation', 'ADH': 'a-dé-ache', 'ALDH': 'a-èl-dé-ache', 'CO₂': 'cé o deux', 'g': 'grammes', 'kg': 'kilogrammes', '%': 'pour-cent' }, en: { 'ADH': 'A D H', 'ALDH': 'A L D H', 'CO₂': 'C O two', '%': 'percent' } }
+  dire: { fr: { 'acétaldéhyde': 'assétaldéide', 'rythme': 'ritme', 'glutathion': 'glutatyon', 'ADH': 'a-dé-ache', 'ALDH': 'a-èl-dé-ache', 'CO₂': 'cé o deux', 'g': 'grammes', 'kg': 'kilogrammes', '%': 'pour-cent' }, en: { 'ADH': 'A D H', 'ALDH': 'A L D H', 'CO₂': 'C O two', '%': 'percent' } }
 };

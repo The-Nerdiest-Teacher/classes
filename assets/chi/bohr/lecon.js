@@ -149,5 +149,5 @@ const LECON = {
     ['Penn State, EGEE 102, 8.5 Types of Lighting: Fluorescent Bulbs', 'https://courses.ems.psu.edu/egee102/node/2365'],
     ['L’Encyclopédie canadienne, Gerhard Herzberg', 'https://www.thecanadianencyclopedia.ca/fr/article/herzberg-gerhard']
   ],
-  dire: { fr: { 'Max': 'maxe', 'Einstein': 'aïnnchtaïne', 'Niels': 'nilse' }, en: { 'Planck': 'plahnk' } }
+  dire: { fr: { 'Max': 'maxe', 'Einstein': 'einstein', 'Niels': 'nilse' }, en: { 'Planck': 'plahnk' } }
 };

@@ -164,5 +164,5 @@ PEt(...PEb, 'Pedigree: two unaffected parents, an affected daughter, an unaffect
     [['Emery (1988), Maupertuis et la famille Ruhe (en anglais)', 'Emery (1988), Maupertuis and the Ruhe family'], 'https://jmg.bmj.com/content/jmedgenet/25/8/561.full.pdf'],
     [['MedlinePlus, les doigts en plus (en anglais)', 'MedlinePlus, extra fingers'], 'https://medlineplus.gov/ency/article/003176.htm']
   ],
-  dire: { fr: { 'TMEM43': 'té-mem quarante-trois', 'hh': 'petit-ache petit-ache', 'Rupert': 'Rupère' }, en: { 'TMEM43': 'tee-mem forty-three', 'ww': 'small-double-u small-double-u' } }
+  dire: { fr: { 'TMEM43': 'té-mem quarante-trois', 'hh': 'petit-ache petit-ache', 'Rupert': 'Rupère' }, en: { 'TMEM43': 'tee-mem forty-three' } }
 };

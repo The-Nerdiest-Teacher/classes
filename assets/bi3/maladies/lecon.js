@@ -192,5 +192,5 @@ const LECON = {
     [['MedlinePlus, digérer le lait à l’âge adulte (en anglais)', 'MedlinePlus, digesting milk as an adult'], 'https://medlineplus.gov/genetics/condition/lactose-intolerance'],
     [['Natural Earth, le contour des terres (domaine public; en anglais)', 'Natural Earth, the outline of the land (public domain)'], 'https://www.naturalearthdata.com'],
   ],
-  dire: { fr: { 'Tay-Sachs': 'Tessaks', 'Huntington': 'Eunntingtonne', 'CAG': 'cé a gé' }, en: { 'Tay-Sachs': 'Tay-Sacks', 'CAG': 'C A G' } }
+  dire: { fr: { 'CAG': 'cé a gé' }, en: { 'Tay-Sachs': 'Tay-Sacks', 'CAG': 'C A G' } }
 };

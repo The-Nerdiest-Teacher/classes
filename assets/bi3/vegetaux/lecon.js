@@ -19,7 +19,7 @@ const LECON = {
 
     { id: 1, titre: ['Les mousses', 'Mosses'], tag: ['mousses', 'mosses'], phrases: [
       ['Les mousses n’ont pas de vaisseaux : {sansvaisseaux}sans tuyaux pour monter l’eau, elles restent {petites}petites, quelques centimètres.', 'Mosses have no vascular tissue: {sansvaisseaux}with no tubes to lift water, they stay {petites}small, a few centimetres.'],
-      ['L’eau entre par {toute}the whole {surface}surface de leurs petites feuilles, comme dans une éponge.', 'Water comes in through {toute}the whole {surface}surface of their little leaves, as in a sponge.'],
+      ['L’eau entre par {toute}toute la {surface}surface de leurs petites feuilles, comme dans une éponge.', 'Water comes in through {toute}the whole {surface}surface of their little leaves, as in a sponge.'],
       ['Leurs [w:{rhizoides}rhizoïdes] ne sont pas des racines : ils {accrochent}accrochent la mousse au sol et ne boivent presque pas.', 'Their [w:{rhizoides}rhizoids] are not roots: they {accrochent}hold the moss to the ground and hardly drink at all.'],
       ['Pour se reproduire, les {spermato}spermatozoïdes {nagent}nagent : il faut un film d’eau entre deux mousses.', 'To reproduce, the {spermato}sperm have to {nagent}swim: a film of water is needed between two mosses.'],
       ['Il existe plus de {vingtcinq}25 000 {especes1}espèces de mousses et d’hépatiques.', 'There are more than {vingtcinq}25,000 {especes1}species of mosses and liverworts.'] ],

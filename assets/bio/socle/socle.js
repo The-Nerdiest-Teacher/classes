@@ -7,7 +7,7 @@ const langue_ = p => p[LG === 'en' ? 1 : 0];
 const NUMERO = id => typeof id === 'number' && id > 0;
 
 /* ---- the text and the times of the voice ---- */
-const MARQUE = /\{([a-zà-ÿ][\wà-ÿ]*)\}/gi, sansMarques = s => s.replace(MARQUE, ''), nu = s => sansMarques(s).replace(/\[\w:([^\]]*)\]/g, '$1');
+const MARQUE = /\{([a-zà-ÿ][\wà-ÿ]*)\}/gi, sansMarques = s => s.replace(MARQUE, ''), nu = s => sansMarques(s).replace(/\[\w+:([^\]]*)\]/g, '$1').replace(/<\/?[a-z]+>/g, '');
 const VOIX_ = typeof VOIX === 'undefined' ? null : VOIX;
 if (!VOIX_) { console.warn('no voix.js yet: the times are guessed from the length of the sentences'); $('#oVoix').checked = false; $('#oVoix').closest('label').hidden = true; }
 function preparer(l) {
@@ -77,7 +77,7 @@ function taille() {
 }
 
 /* ---- caption: a long one is cut at the end of a sentence, so that each line makes sense ---- */
-const riche = s => signe((LG === 'en' ? colle(s) : lie(typo(s))).replace(/[ \u202f]+(?=[?!])/g, '').replace(/\[(\w):([^\]]*)\]/g, (m, c, w) => `<span class="${c}"${LECON.couleurs && LECON.couleurs[c] ? ` style="color:${LECON.couleurs[c]}"` : ''}>${w}</span>`));
+const riche = s => signe((LG === 'en' ? colle(s) : lie(typo(s))).replace(/[ \u202f]+(?=[?!])/g, '').replace(/\[(\w+):([^\]]*)\]/g, (m, c, w) => `<span class="${c}"${LECON.couleurs && LECON.couleurs[c] ? ` style="color:${LECON.couleurs[c]}"` : ''}>${w}</span>`));
 function lignes(s) { const n = nu(s).length; if (n < 66) return s; let b = -1, e = .24; for (let i = 1; i < s.length; i++) { const c = s[i - 1]; if (s[i] !== ' ' || !'.?!:,'.includes(c)) continue; const q = Math.abs(nu(s.slice(0, i)).length / n - .5) + (c === ',' ? .17 : c === ':' ? .12 : 0); if (q < e) { e = q; b = i; } } return b < 0 || Math.max(nu(s.slice(0, b)).length, nu(s.slice(b + 1)).length) > 84 ? s : s.slice(0, b) + ' <br>' + s.slice(b + 1); }
 
 /* ---- the map of the steps ---- */

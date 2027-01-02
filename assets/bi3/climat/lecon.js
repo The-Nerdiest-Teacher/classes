@@ -205,5 +205,5 @@ const LECON = {
     [['Woodland Trust, le décalage entre le chêne, les chenilles et les oiseaux', 'Woodland Trust, the mismatch between oak, caterpillars and birds'], 'https://naturescalendar.woodlandtrust.org.uk/analysis/research-reports/2017/tritrophic-phenological-match-mismatch-in-space-and-time'],
     [['Photos dans le domaine public (CC0), iNaturalist : Andy Wallace, Braden J. Judson, cgmayers, Eli, Josh, joy4birds, Russ Namitz, steve b, Timothy Hennekey', 'Photos in the public domain (CC0), iNaturalist: Andy Wallace, Braden J. Judson, cgmayers, Eli, Josh, joy4birds, Russ Namitz, steve b, Timothy Hennekey'], 'https://www.inaturalist.org/']
   ],
-  dire: { fr: { 'pica': 'pika', 'touladi': 'touladi', 'Algonquin': 'Algonquine', 'mésangeai': 'mézangé', 'Lyme': 'Lime', 'Guelph': 'Guelf', 'achigan': 'achigan' }, en: { 'pika': 'pie ka', 'Algonquin': 'al gon kwin', 'Guelph': 'gwelf', 'Lyme': 'lime' } }
+  dire: { fr: { 'pica': 'pika', 'touladi': 'touladi', 'mésangeai': 'mézangé', 'Lyme': 'Lime', 'achigan': 'achigan' }, en: { 'pika': 'pie ka', 'Guelph': 'gwelf', 'Lyme': 'lime' } }
 };

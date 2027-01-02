@@ -249,5 +249,5 @@ const LECON = {
     [['Photo de Nicole Michel (Acipenser fulvescens, CC BY 4.0), détourée, iNaturalist', 'Photo by Nicole Michel (Acipenser fulvescens, CC BY 4.0), cut out, iNaturalist'], 'https://www.inaturalist.org/photos/206360906'],
     [['Photos dans le domaine public (CC0), iNaturalist : Adam Jackson, David Bird, davidbroadland, Dylan Smith, Ed McNierney, Neville Park, Rob Norris, Roy Boyle, Shawn Severance, Yehor Yatsiuk', 'Photos in the public domain (CC0), iNaturalist: Adam Jackson, David Bird, davidbroadland, Dylan Smith, Ed McNierney, Neville Park, Rob Norris, Roy Boyle, Shawn Severance, Yehor Yatsiuk'], 'https://www.inaturalist.org/']
   ],
-  dire: { fr: { 'agrile': 'agrile', 'DDT': 'dé dé té', 'Windsor': 'Ouinnesor', 'Detroit': 'Détroït', 'iNaturalist': 'i-natchouraliste', 'TreeAzin': 'tri-azine', 'cichlidés': 'siklidés' }, en: { 'DDT': 'dee dee tee', 'Blanding': 'blan ding', 'cichlid': 'sik lid', 'iNaturalist': 'eye naturalist' } }
+  dire: { fr: { 'agrile': 'agrile', 'DDT': 'dé dé té', 'Windsor': 'Ouinnesor', 'Detroit': 'Détroit', 'iNaturalist': 'i-natchouraliste', 'TreeAzin': 'tri-azine', 'cichlidés': 'siklidés' }, en: { 'DDT': 'dee dee tee', 'Blanding': 'blan ding', 'cichlid': 'sik lid', 'iNaturalist': 'eye naturalist' } }
 };
