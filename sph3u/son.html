@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le son | SPH3U</title>
+<meta name="description" content="Un tambour, une voix, un réveil : comment leur son arrive-t-il jusqu’à toi? Tu vas voir l’air se serrer et s’étirer, retirer l’air autour d’un réveil qui sonne, et découvrir ce qui rend un son grave, aigu, fort ou faible.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Le son | SPH3U">
+<meta property="og:description" content="Un tambour, une voix, un réveil : comment leur son arrive-t-il jusqu’à toi? Tu vas voir l’air se serrer et s’étirer, retirer l’air autour d’un réveil qui sonne, et découvrir ce qui rend un son grave, aigu, fort ou faible.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ph3D.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ph3/son/lecon.js" defer></script>
+<script src="../assets/ph3/son/voix.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/ph3/outils/c5.js" defer></script>
+<script src="../assets/ph3/outils/ondes.js" defer></script>
+<script src="../assets/ph3/son/film.js" defer></script>
+<script src="../assets/ph3/son/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph3u" data-lesson="son" data-media="../ph3/son/" data-world="ph3D">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Cinématique</a>
+<a href="index.html#C">Forces</a>
+<a href="index.html#D">Ondes</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="vitesse, circuit, son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph3u/son.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Ondes sonores</l-fr><l-en>Sound waves</l-en></a></p>
+<h1><l-fr>Le son</l-fr><l-en>Sound</l-en></h1>
+<p class="intro"><l-fr>Un tambour, une voix, un réveil : comment leur son arrive-t-il jusqu’à toi? Tu vas voir l’air se serrer et s’étirer, retirer l’air autour d’un réveil qui sonne, et découvrir ce qui rend un son grave, aigu, fort ou faible.</l-fr><l-en>A drum, a voice, an alarm clock: how does their sound get to you? You will see air squeeze together and spread out, take away the air around a ringing alarm clock, and find out what makes a sound low, high, loud or soft.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Le son" data-en="Animated lesson: Sound">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Le son</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Le son"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#qualites"><l-fr>Trois façons de changer un son</l-fr><l-en>Three ways to change a sound</l-en></a></li><li><a href="#orage"><l-fr>À quelle distance est l’orage?</l-fr><l-en>How far away is the storm?</l-en></a></li><li><a href="#pieges"><l-fr>Quatre pièges</l-fr><l-en>Four traps</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Décrire ce que fait l’air quand un son passe.</l-fr><l-en>Describe what the air does when a sound goes by.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Expliquer pourquoi l’air ne voyage pas avec le son.</l-fr><l-en>Explain why the air does not travel with the sound.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Dire pourquoi il n’y a pas de son dans le vide.</l-fr><l-en>Say why there is no sound in a vacuum.</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Relier la hauteur à la fréquence, et la force du son à l’amplitude.</l-fr><l-en>Link pitch to frequency, and loudness to amplitude.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Reconnaître le timbre à la forme de l’onde.</l-fr><l-en>Recognize timbre from the shape of the wave.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Donner les limites de l’oreille humaine, et nommer les sons qu’elle n’entend pas.</l-fr><l-en>Give the limits of the human ear, and name the sounds it does not hear.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>De l’air serré, de l’air étiré</l-fr><l-en>Air squeezed, air spread out</l-en></td><td><l-fr>compression : air serré</l-fr><l-en>compression: air squeezed</l-en></td><td><l-fr>raréfaction : air étiré</l-fr><l-en>rarefaction: air spread out</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>L’air ne voyage pas</l-fr><l-en>The air does not travel</l-en></td><td><l-fr>l’air va et vient sur place</l-fr><l-en>the air moves back and forth in place</l-en></td><td><l-fr>l’énergie voyage</l-fr><l-en>the energy travels</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Sans matière, pas de son</l-fr><l-en>No matter, no sound</l-en></td><td><l-fr>pas de matière, pas de son</l-fr><l-en>no matter, no sound</l-en></td><td><l-fr>la lumière, elle, traverse le vide</l-fr><l-en>light goes through a vacuum</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffe7ad">4</button></td><td><l-fr>Grave ou aigu, fort ou faible</l-fr><l-en>Low or high, loud or soft</l-en></td><td><l-fr>grave ou aigu : la fréquence</l-fr><l-en>low or high: the frequency</l-en></td><td><l-fr>fort ou faible : l’amplitude</l-fr><l-en>loud or soft: the amplitude</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffe7ad">5</button></td><td><l-fr>Le timbre</l-fr><l-en>Timbre</l-en></td><td><l-fr>même rythme : même note</l-fr><l-en>same rate: same note</l-en></td><td><l-fr>autre forme : autre timbre</l-fr><l-en>other shape: other timbre</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Ce que l’oreille entend</l-fr><l-en>What the ear hears</l-en></td><td><l-fr>l’oreille humaine : de 20 Hz à 20 000 Hz</l-fr><l-en>the human ear: from 20 Hz to 20,000 Hz</l-en></td><td><l-fr>plus bas : infrasons. Plus haut : ultrasons</l-fr><l-en>lower: infrasound. Higher: ultrasound</l-en></td></tr><tr><td><button type="button" data-voir="bilan" style="--c:#ffd35c">bilan</button></td><td><l-fr>À retenir</l-fr><l-en>Summary</l-en></td><td><l-fr>fréquence : grave ou aigu</l-fr><l-en>frequency: low or high</l-en></td><td><l-fr>amplitude : fort ou faible</l-fr><l-en>amplitude: loud or soft</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="qualites">
+  <h2><l-fr>Trois façons de changer un son</l-fr><l-en>Three ways to change a sound</l-en></h2>
+  <div class="fr"><div class="defile"><table><thead><tr><th>ce qu’on entend</th><th>ce qui change</th><th>exemple</th></tr></thead><tbody><tr><td>grave ou aigu : la hauteur</td><td>la fréquence, en hertz</td><td>une contrebasse, un sifflet</td></tr><tr><td>fort ou faible</td><td>l’amplitude</td><td>crier, chuchoter</td></tr><tr><td>le timbre</td><td>la forme de l’onde</td><td>une flûte, un violon</td></tr></tbody></table></div><p>Les trois sont indépendants. Une souris peut pousser un cri aigu et faible. Un camion fait un bruit grave et fort.</p></div>
+  <div class="en"><div class="defile"><table><thead><tr><th>what you hear</th><th>what changes</th><th>example</th></tr></thead><tbody><tr><td>low or high: the pitch</td><td>the frequency, in hertz</td><td>a double bass, a whistle</td></tr><tr><td>loud or soft</td><td>the amplitude</td><td>shouting, whispering</td></tr><tr><td>the timbre</td><td>the shape of the wave</td><td>a flute, a violin</td></tr></tbody></table></div><p>The three are independent. A mouse can give a cry that is high and soft. A truck makes a noise that is low and loud.</p></div>
+</section>
+<section class="notes" id="orage">
+  <h2><l-fr>À quelle distance est l’orage?</l-fr><l-en>How far away is the storm?</l-en></h2>
+  <div class="fr"><p>L’éclair et le tonnerre partent en même temps. Tu vois l’éclair presque aussitôt, parce que la lumière va presque un million de fois plus vite que le son. Le son, lui, met environ 3 secondes pour faire un kilomètre : 1000 m ÷ 343 m/s = 2,9 s.</p><p>Compte donc les secondes entre l’éclair et le tonnerre, puis divise par trois. Avec 15 secondes, l’orage est à 5 km.</p><p>Si tu entends le tonnerre, l’orage est déjà assez près pour que la foudre te touche. Environnement Canada demande de rentrer tout de suite, et d’attendre 30 minutes après le dernier grondement avant de ressortir.</p></div>
+  <div class="en"><p>Lightning and thunder leave at the same time. You see the lightning almost at once, because light goes almost a million times faster than sound. Sound takes about 3 seconds to cover one kilometre: 1000 m ÷ 343 m/s = 2.9 s.</p><p>So count the seconds between the lightning and the thunder, then divide by three. With 15 seconds, the storm is 5 km away.</p><p>If you can hear thunder, the storm is already close enough for lightning to strike you. Environment Canada asks you to go indoors right away, and to wait 30 minutes after the last rumble before you go back out.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Quatre pièges</l-fr><l-en>Four traps</l-en></h2>
+  <div class="fr"><ul><li>Croire que le son est un vent. Quand tu parles, l’air avance de bien moins d’un millimètre, puis revient.</li><li>Croire que plus fort veut dire plus aigu. Un tambour peut être très fort et très grave.</li><li>Prendre la courbe de l’écran pour un dessin de l’air. Elle montre la pression près du micro, à chaque instant. Dans l’air, il n’y a ni crête ni creux, seulement des zones serrées et des zones étirées.</li><li>Oublier l’agitation des molécules. En réalité, elles bougent déjà dans tous les sens, très vite. Le film ne montre que le petit va-et-vient que le son ajoute.</li></ul></div>
+  <div class="en"><ul><li>Thinking that sound is a wind. When you speak, the air moves forward by much less than a millimetre, then comes back.</li><li>Thinking that louder means higher. A drum can be very loud and very low.</li><li>Taking the curve on the screen for a drawing of the air. It shows the pressure near the microphone, at each moment. In the air, there are no crests or troughs, only squeezed zones and spread out zones.</li><li>Forgetting that molecules are never at rest. In fact, they already move every which way, very fast. The film only shows the small back and forth that the sound adds.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Retrouve le son</l-fr><l-en>1. Find the sound</l-en></a></li><li><a href="#ex2"><l-fr>2. Qui l’entend?</l-fr><l-en>2. Who hears it?</l-en></a></li><li><a href="#ex3"><l-fr>3. Nomme les parties</l-fr><l-en>3. Name the parts</l-en></a></li><li><a href="#ex4"><l-fr>4. Qu’est-ce qui change?</l-fr><l-en>4. What changes?</l-en></a></li><li><a href="#ex5"><l-fr>5. Calcule</l-fr><l-en>5. Calculate</l-en></a></li><li><a href="#ex6"><l-fr>6. Du tambour à ton oreille</l-fr><l-en>6. From the drum to your ear</l-en></a></li><li><a href="#ex7"><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></a></li><li><a href="#ex8"><l-fr>8. Les mots de la leçon</l-fr><l-en>8. The words of the lesson</l-en></a></li><li><a href="#ex9"><l-fr>9. Explique avec tes mots</l-fr><l-en>9. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Retrouve le son</l-fr><l-en>1. Find the sound</l-en></h2>
+  <p><l-fr>La courbe orange est celle d’un son mystère. Règle la fréquence, le volume et la forme de ton son, en vert, jusqu’à ce que les deux courbes se superposent. Tu peux écouter les deux sons. Commence avec un volume bas sur ton appareil.</l-fr><l-en>The orange curve is that of a mystery sound. Adjust the frequency, the volume and the shape of your sound, in green, until the two curves overlap. You can listen to both sounds. Start with a low volume on your device.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Qui l’entend?</l-fr><l-en>2. Who hears it?</l-en></h2>
+  <p><l-fr>Chaque barre va du son le plus grave au son le plus aigu que l’animal entend. Déplace le curseur de fréquence pour répondre à chaque défi.</l-fr><l-en>Each bar goes from the lowest to the highest sound that the animal hears. Move the frequency slider to meet each challenge.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Nomme les parties</l-fr><l-en>3. Name the parts</l-en></h2>
+  <p><l-fr>Voici l’air devant un haut-parleur qui joue une note.</l-fr><l-en>Here is the air in front of a loudspeaker that plays a note.</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Qu’est-ce qui change?</l-fr><l-en>4. What changes?</l-en></h2>
+  <p><l-fr>Dans chaque situation, une seule chose change. Laquelle?</l-fr><l-en>In each situation, only one thing changes. Which one?</l-en></p>
+  <div class="trier" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Calcule</l-fr><l-en>5. Calculate</l-en></h2>
+  <p><l-fr>Prends 343 m/s pour la vitesse du son dans l’air.</l-fr><l-en>Use 343 m/s for the speed of sound in air.</l-en></p>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Du tambour à ton oreille</l-fr><l-en>6. From the drum to your ear</l-en></h2>
+  <p><l-fr>Mets les étapes dans l’ordre.</l-fr><l-en>Put the steps in order.</l-en></p>
+  <div class="ordre" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></h2>
+  <p><l-fr>Décide, puis lis l’explication.</l-fr><l-en>Decide, then read the explanation.</l-en></p>
+  <div class="vraifaux" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Les mots de la leçon</l-fr><l-en>8. The words of the lesson</l-en></h2>
+  <p><l-fr>Lis le mot, dis ce qu’il veut dire, puis retourne la carte.</l-fr><l-en>Read the word, say what it means, then turn the card.</l-en></p>
+  <div class="cartes" data-exercice="7"></div>
+</section>
+<section class="notes" id="ex9">
+  <h2><l-fr>9. Explique avec tes mots</l-fr><l-en>9. Explain in your own words</l-en></h2>
+  <p><l-fr>Écris ta réponse, puis compare-la.</l-fr><l-en>Write your answer, then compare it.</l-en></p>
+  <div class="ecrit" data-exercice="8"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#elephants"><l-fr>Les appels secrets des éléphants</l-fr><l-en>The secret calls of elephants</l-en></a></li><li><a href="#moustique"><l-fr>La sonnerie que les profs n’entendent pas</l-fr><l-en>The ringtone that teachers cannot hear</l-en></a></li><li><a href="#mars"><l-fr>Écouter Mars</l-fr><l-en>Listening to Mars</l-en></a></li><li><a href="#katajjaq"><l-fr>Le katajjaq, un jeu de gorge</l-fr><l-en>Katajjaq, a throat game</l-en></a></li></ul>
+
+<section class="notes" id="elephants">
+  <h2><l-fr>Les appels secrets des éléphants</l-fr><l-en>The secret calls of elephants</l-en></h2>
+  <div class="fr"><p>En 1984, dans un zoo de Portland, aux États-Unis, la chercheuse Katy Payne se tient près des éléphants. Elle n’entend rien de spécial, mais elle sent l’air vibrer, comme quand elle chantait Bach dans un chœur, à côté d’un grand orgue. Elle revient avec un enregistreur, puis passe la bande en accéléré : les éléphants se parlaient, avec des sons trop graves pour nos oreilles.</p><p>Une partie de leur grondement est sous 20 Hz. Les sons graves se perdent moins en route : dans la savane, des éléphants ont répondu à des appels venus de 2 km. Plus tard, son équipe a installé des micros dans une forêt d’Afrique, pour relier chaque appel à ce que font les éléphants.</p></div>
+  <div class="en"><p>In 1984, at a zoo in Portland, in the United States, the researcher Katy Payne was standing near the elephants. She heard nothing special, but she felt the air vibrate, as when she used to sing Bach in a choir, next to a large organ. She came back with a recorder, then played the tape faster: the elephants were talking to each other, with sounds too low for our ears.</p><p>Part of their rumble is below 20 Hz. Low sounds are lost less along the way: in the savannah, elephants have answered calls from 2 km away. Later, her team set up microphones in a forest in Africa, to link each call to what the elephants are doing.</p></div>
+</section>
+<section class="notes" id="moustique">
+  <h2><l-fr>La sonnerie que les profs n’entendent pas</l-fr><l-en>The ringtone that teachers cannot hear</l-en></h2>
+  <div class="fr"><p>En 2005, le Britannique Howard Stapleton invente un appareil pour éloigner les jeunes des magasins. Il joue un son d’environ 17 400 Hz, très agaçant, que presque personne n’entend après 25 ou 30 ans. Son nom : le Moustique.</p><p>Des élèves ont vite retourné l’idée. Ils ont fait de ce son une sonnerie de téléphone : elle annonçait un message en pleine classe, sans que l’adulte devant le tableau entende quoi que ce soit.</p><p>L’appareil, lui, a été très critiqué, entre autres par une association qui défend les personnes autistes. En 2010, un rapport du Conseil de l’Europe a demandé de l’interdire.</p></div>
+  <div class="en"><p>In 2005, Howard Stapleton, from Britain, invented a device to keep young people away from shops. It plays a very annoying sound of about 17,400 Hz, which almost nobody hears after the age of 25 or 30. Its name: the Mosquito.</p><p>Students soon turned the idea around. They made this sound into a ringtone: it announced a message in the middle of class, without the adult at the board hearing anything.</p><p>The device itself has been strongly criticized, among others by an association that supports autistic people. In 2010, a report of the Council of Europe asked for it to be banned.</p></div>
+</section>
+<section class="notes" id="mars">
+  <h2><l-fr>Écouter Mars</l-fr><l-en>Listening to Mars</l-en></h2>
+  <div class="fr"><p>Le robot Perseverance porte des micros. Ils ont enregistré ses propres déclics dans le vent, le ronflement d’un petit hélicoptère et le claquement d’un laser sur la roche. L’air de Mars est si mince que l’équipe a d’abord cru le micro en panne.</p><p>Un son qui porte à 65 m sur Terre s’éteint là-bas après 8 m environ, et les aigus se perdent encore plus vite. Le son y avance aussi plus lentement : 240 m/s pour les graves, 250 m/s pour les aigus. Là-bas, les aigus d’une musique arriveraient donc avant les graves.</p></div>
+  <div class="en"><p>The rover Perseverance carries microphones. They have recorded its own clicks in the wind, the whir of a small helicopter and the crack of a laser on rock. The air of Mars is so thin that the team first thought that the microphone was broken.</p><p>A sound that carries for 65 m on Earth dies out there after about 8 m, and high sounds are lost even sooner. Sound also moves more slowly: 240 m/s for low sounds, 250 m/s for high ones. So the high notes of a piece of music would arrive there before the low ones.</p></div>
+</section>
+<section class="notes" id="katajjaq">
+  <h2><l-fr>Le katajjaq, un jeu de gorge</l-fr><l-en>Katajjaq, a throat game</l-en></h2>
+  <div class="fr"><p>Dans l’Arctique canadien, deux femmes inuites se font face, tout près l’une de l’autre, parfois en se tenant les épaules. L’une lance un motif court, l’autre répond aussitôt dans les silences. Les deux voix se mêlent si bien qu’on ne sait plus qui chante quoi.</p><p>Le jeu alterne des sons où les cordes vocales vibrent et des sons de souffle, en expirant et en inspirant. Chaque voix change donc de timbre plusieurs fois par seconde. La partie s’arrête quand l’une des deux manque d’air ou se met à rire.</p></div>
+  <div class="en"><p>In the Canadian Arctic, two Inuit women stand face to face, very close to each other, sometimes holding each other by the shoulders. One of them starts a short pattern, the other answers at once in the silences. The two voices blend so well that you no longer know who sings what.</p><p>The game alternates sounds in which the vocal cords vibrate and sounds of breath, breathing out and breathing in. So each voice changes its timbre several times per second. The game stops when one of the two runs out of breath or starts to laugh.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/college-physics/pages/17-6-hearing"><l-fr>OpenStax, College Physics : l’oreille et les sons (en anglais)</l-fr><l-en>OpenStax, College Physics: hearing</l-en></a></li><li><a href="https://www.lsu.edu/deafness/HearingRange.html"><l-fr>Louisiana State University : ce qu’entendent les animaux (en anglais)</l-fr><l-en>Louisiana State University: what animals hear</l-en></a></li><li><a href="https://www.canada.ca/fr/environnement-changement-climatique/services/foudre/foire-questions.html"><l-fr>Environnement et Changement climatique Canada : la foudre, questions et réponses</l-fr><l-en>Environment and Climate Change Canada: lightning, questions and answers (in French)</l-en></a></li><li><a href="https://www.birds.cornell.edu/ccb/elephant-listening-project/sound"><l-fr>Cornell University : les sons des éléphants (en anglais)</l-fr><l-en>Cornell University: the sounds of elephants</l-en></a></li><li><a href="https://www.npr.org/2015/08/20/432616506/to-decode-elephant-conversation-you-must-feel-the-jungle-rumble"><l-fr>NPR : Katy Payne et les appels des éléphants (en anglais)</l-fr><l-en>NPR: Katy Payne and the calls of elephants</l-en></a></li><li><a href="https://www.npr.org/2006/05/26/5434687/teens-turn-repeller-into-adult-proof-ringtone"><l-fr>NPR : la sonnerie que les adultes n’entendent pas (en anglais)</l-fr><l-en>NPR: the ringtone that adults cannot hear</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Teen_Buzz"><l-fr>Wikipédia : le Moustique (en anglais)</l-fr><l-en>Wikipedia: The Mosquito</l-en></a></li><li><a href="https://www.jpl.nasa.gov/news/what-sounds-captured-by-nasas-perseverance-rover-reveal-about-mars/"><l-fr>NASA : ce que révèlent les sons de Mars (en anglais)</l-fr><l-en>NASA: what the sounds of Mars reveal</l-en></a></li><li><a href="https://encyclopediecanadienne.ca/article/inuit-vocal-games-emc"><l-fr>L’Encyclopédie canadienne : les jeux vocaux inuits (en anglais)</l-fr><l-en>The Canadian Encyclopedia: Inuit vocal games</l-en></a></li><li><a href="https://www.inaturalist.org"><l-fr>Photos dans le domaine public (CC0), iNaturalist</l-fr><l-en>Photos in the public domain (CC0), iNaturalist</l-en></a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kitten TTS 2).</l-fr><l-en>Both voices are synthetic (Kitten TTS 2).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH3U : D1.1, D1.2, D2.6</l-fr><l-en>SPH3U curriculum (codes of the French document): D1.1, D1.2, D2.6</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="stationnaires.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les ondes stationnaires</l-fr><l-en>Standing waves</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physique, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph3u/son.html" data-title="Sound | SPH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Kinematics</a>
+<a data-to="index.html#C">Forces</a>
+<a data-to="index.html#D">Waves</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="speed, circuit, sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph3u/son.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physics, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
