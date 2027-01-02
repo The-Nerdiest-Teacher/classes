@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quand deux ondes se croisent | SPH3U</title>
+<meta name="description" content="Un casque antibruit efface le bruit d’un avion en ajoutant un autre son. Comment est-ce possible? Quand deux ondes se croisent, elles s’ajoutent, et la somme peut être plus grande ou plus petite. Tu vas tracer des sommes au doigt, puis chercher les endroits où deux haut-parleurs se taisent presque.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Quand deux ondes se croisent | SPH3U">
+<meta property="og:description" content="Un casque antibruit efface le bruit d’un avion en ajoutant un autre son. Comment est-ce possible? Quand deux ondes se croisent, elles s’ajoutent, et la somme peut être plus grande ou plus petite. Tu vas tracer des sommes au doigt, puis chercher les endroits où deux haut-parleurs se taisent presque.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ph3D.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/ph3/superposition/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/ph3/outils/c5.js" defer></script>
+<script src="../assets/ph3/outils/ondes.js" defer></script>
+<script src="../assets/ph3/superposition/film.js" defer></script>
+<script src="../assets/ph3/superposition/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph3u" data-lesson="superposition" data-media="../ph3/superposition/" data-world="ph3D">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Cinématique</a>
+<a href="index.html#C">Forces</a>
+<a href="index.html#D">Ondes</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="vitesse, circuit, son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph3u/superposition.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Ondes sonores</l-fr><l-en>Sound waves</l-en></a></p>
+<h1><l-fr>Quand deux ondes se croisent</l-fr><l-en>When two waves cross</l-en></h1>
+<p class="intro"><l-fr>Un casque antibruit efface le bruit d’un avion en ajoutant un autre son. Comment est-ce possible? Quand deux ondes se croisent, elles s’ajoutent, et la somme peut être plus grande ou plus petite. Tu vas tracer des sommes au doigt, puis chercher les endroits où deux haut-parleurs se taisent presque.</l-fr><l-en>Noise-cancelling headphones erase the noise of a plane by adding another sound. How is that possible? When two waves cross, they add up, and the sum can be larger or smaller. You will draw sums with your finger, then look for the places where two loudspeakers almost go silent.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Quand deux ondes se croisent" data-en="Animated lesson: When two waves cross">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Quand deux ondes se croisent</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Quand deux ondes se croisent"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#somme"><l-fr>Additionner deux ondes</l-fr><l-en>Adding two waves</l-en></a></li><li><a href="#trajets"><l-fr>Fort ou faible?</l-fr><l-en>Loud or faint?</l-en></a></li><li><a href="#pieges"><l-fr>Quatre pièges</l-fr><l-en>Four traps</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Additionner deux impulsions qui se croisent.</l-fr><l-en>Add two pulses that cross.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Dire ce que deviennent les impulsions et leur énergie après le croisement.</l-fr><l-en>Say what becomes of the pulses and their energy after the crossing.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Tracer la somme de deux ondes, point par point.</l-fr><l-en>Draw the sum of two waves, point by point.</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Distinguer l’interférence constructive de l’interférence destructive.</l-fr><l-en>Tell constructive interference from destructive interference.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Prédire si le son est fort ou faible devant deux haut-parleurs.</l-fr><l-en>Predict whether the sound is loud or faint in front of two loudspeakers.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Expliquer comment marche un casque antibruit.</l-fr><l-en>Explain how noise-cancelling headphones work.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Les hauteurs s’ajoutent</l-fr><l-en>The heights add up</l-en></td><td><l-fr>au croisement : 20 cm + 30 cm = 50 cm</l-fr><l-en>at the crossing: 20 cm + 30 cm = 50 cm</l-en></td><td><l-fr>après : les deux impulsions sont intactes</l-fr><l-en>after: both pulses are unchanged</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Une en haut, une en bas</l-fr><l-en>One up, one down</l-en></td><td><l-fr>au croisement : 30 cm − 30 cm = 0 cm</l-fr><l-en>at the crossing: 30 cm − 30 cm = 0 cm</l-en></td><td><l-fr>l’énergie est dans le mouvement de la corde</l-fr><l-en>the energy is in the motion of the rope</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Tracer la somme</l-fr><l-en>Drawing the sum</l-en></td><td><l-fr>superposition : en chaque point, les déplacements s’ajoutent</l-fr><l-en>superposition: at each point, the displacements add up</l-en></td><td><l-fr>exemple : 2 + (−1) = 1</l-fr><l-en>example: 2 + (−1) = 1</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ddd2fb">4</button></td><td><l-fr>Crête sur crête, crête sur creux</l-fr><l-en>Crest on crest, crest on trough</l-en></td><td><l-fr>crête sur crête : interférence constructive</l-fr><l-en>crest on crest: constructive interference</l-en></td><td><l-fr>crête sur creux : interférence destructive</l-fr><l-en>crest on trough: destructive interference</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#ddd2fb">5</button></td><td><l-fr>Deux haut-parleurs, une note</l-fr><l-en>Two loudspeakers, one note</l-en></td><td><l-fr>différence de marche de 0, λ, 2λ : son fort</l-fr><l-en>path difference of 0, λ, 2λ: loud sound</l-en></td><td><l-fr>½ λ, 1½ λ, 2½ λ : son faible</l-fr><l-en>½ λ, 1½ λ, 2½ λ: faint sound</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#ffd9b8">6</button></td><td><l-fr>Le casque antibruit</l-fr><l-en>Noise-cancelling headphones</l-en></td><td><l-fr>son + son opposé = presque rien</l-fr><l-en>sound + opposite sound = almost nothing</l-en></td><td><l-fr>bien avec un ronronnement, moins bien avec des voix</l-fr><l-en>works well with a hum, less well with voices</l-en></td></tr><tr><td><button type="button" data-voir="bilan" style="--c:#ffd35c">bilan</button></td><td><l-fr>À retenir</l-fr><l-en>Summary</l-en></td><td><l-fr>différence de 0, λ, 2λ : fort</l-fr><l-en>difference of 0, λ, 2λ: loud</l-en></td><td><l-fr>différence de ½ λ, 1½ λ, 2½ λ : faible</l-fr><l-en>difference of ½ λ, 1½ λ, 2½ λ: faint</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="somme">
+  <h2><l-fr>Additionner deux ondes</l-fr><l-en>Adding two waves</l-en></h2>
+  <div class="fr"><p>À chaque endroit, on additionne les deux déplacements. Au-dessus de la ligne du milieu, un déplacement est positif. En dessous, il est négatif.</p><div class="defile"><table><thead><tr><th>onde bleue</th><th>onde orange</th><th>corde</th></tr></thead><tbody><tr><td>+3 cm</td><td>0 cm</td><td>+3 cm</td></tr><tr><td>+2 cm</td><td>−1 cm</td><td>+1 cm</td></tr><tr><td>+1 cm</td><td>−2 cm</td><td>−1 cm</td></tr><tr><td>+2 cm</td><td>+2 cm</td><td>+4 cm</td></tr><tr><td>−2 cm</td><td>−2 cm</td><td>−4 cm</td></tr></tbody></table></div><p>La somme ne dure que le temps du croisement. Après, chaque impulsion a gardé sa forme, sa hauteur et sa vitesse.</p></div>
+  <div class="en"><p>At each place, add the two displacements. Above the middle line, a displacement is positive. Below it, it is negative.</p><div class="defile"><table><thead><tr><th>blue wave</th><th>orange wave</th><th>rope</th></tr></thead><tbody><tr><td>+3 cm</td><td>0 cm</td><td>+3 cm</td></tr><tr><td>+2 cm</td><td>−1 cm</td><td>+1 cm</td></tr><tr><td>+1 cm</td><td>−2 cm</td><td>−1 cm</td></tr><tr><td>+2 cm</td><td>+2 cm</td><td>+4 cm</td></tr><tr><td>−2 cm</td><td>−2 cm</td><td>−4 cm</td></tr></tbody></table></div><p>The sum only lasts as long as the crossing. Afterward, each pulse has kept its shape, its height and its speed.</p></div>
+</section>
+<section class="notes" id="trajets">
+  <h2><l-fr>Fort ou faible?</l-fr><l-en>Loud or faint?</l-en></h2>
+  <div class="fr"><p>Deux haut-parleurs jouent la même note, au même moment. À ta place, on compare les deux trajets du son. Leur différence s’appelle la <b>différence de marche</b>. Divise-la par la longueur d’onde :</p><div class="defile"><table><thead><tr><th>différence ÷ λ</th><th>ce qui arrive ensemble</th><th>son</th></tr></thead><tbody><tr><td>0, 1, 2, 3</td><td>une crête et une crête</td><td>fort</td></tr><tr><td>½, 1½, 2½</td><td>une crête et un creux</td><td>faible</td></tr><tr><td>une autre valeur</td><td>un mélange</td><td>entre les deux</td></tr></tbody></table></div><p>Exemple : 5,5 m et 5,0 m, avec λ = 1,0 m. La différence est de 0,5 m, soit ½ λ : le son est faible.</p><p>Dans une vraie pièce, les murs renvoient aussi le son. Il s’affaiblit à certains endroits, mais il ne disparaît pas tout à fait.</p></div>
+  <div class="en"><p>Two loudspeakers play the same note, at the same time. Where you stand, compare the two paths of the sound. Their difference is called the <b>path difference</b>. Divide it by the wavelength:</p><div class="defile"><table><thead><tr><th>difference ÷ λ</th><th>what arrives together</th><th>sound</th></tr></thead><tbody><tr><td>0, 1, 2, 3</td><td>a crest and a crest</td><td>loud</td></tr><tr><td>½, 1½, 2½</td><td>a crest and a trough</td><td>faint</td></tr><tr><td>another value</td><td>a mix</td><td>in between</td></tr></tbody></table></div><p>Example: 5.5 m and 5.0 m, with λ = 1.0 m. The difference is 0.5 m, or ½ λ: the sound is faint.</p><p>In a real room, the walls send sound back too. It gets weaker in some places, but it does not disappear completely.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Quatre pièges</l-fr><l-en>Four traps</l-en></h2>
+  <div class="fr"><ul><li>Croire que deux ondes rebondissent l’une sur l’autre. Elles se traversent.</li><li>Croire que l’énergie est détruite là où le son est faible. Elle est aux endroits où il est fort.</li><li>Croire que deux creux s’annulent. Deux creux font un creux deux fois plus profond : l’interférence est constructive.</li><li>Regarder la distance au lieu de la différence. Près ou loin, c’est la différence entre les deux trajets qui décide.</li></ul></div>
+  <div class="en"><ul><li>Thinking that two waves bounce off each other. They go through each other.</li><li>Thinking that the energy is destroyed where the sound is faint. It is in the places where the sound is loud.</li><li>Thinking that two troughs cancel out. Two troughs make a trough twice as deep: the interference is constructive.</li><li>Looking at the distance instead of the difference. Near or far, the difference between the two paths decides.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Trace la somme</l-fr><l-en>1. Draw the sum</l-en></a></li><li><a href="#ex2"><l-fr>2. Cherche le silence</l-fr><l-en>2. Look for silence</l-en></a></li><li><a href="#ex3"><l-fr>3. Fort ou faible à ta place?</l-fr><l-en>3. Loud or faint where you stand?</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Constructive ou destructive?</l-fr><l-en>5. Constructive or destructive?</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Les mots de la leçon</l-fr><l-en>7. The words of the lesson</l-en></a></li><li><a href="#ex8"><l-fr>8. Explique avec tes mots</l-fr><l-en>8. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Trace la somme</l-fr><l-en>1. Draw the sum</l-en></h2>
+  <p><l-fr>Une impulsion bleue et une impulsion orange se croisent. Place chaque point violet à la hauteur de la corde : glisse-le avec le doigt ou la souris, ou sers-toi des deux réglages. Vérifie, puis regarde le croisement.</l-fr><l-en>A blue pulse and an orange pulse are crossing. Put each purple point at the height of the rope: drag it with your finger or the mouse, or use the two sliders. Check, then watch the crossing.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Cherche le silence</l-fr><l-en>2. Look for silence</l-en></h2>
+  <p><l-fr>Voici, vue d’en haut, une pièce sans écho. Deux haut-parleurs y jouent la même note, au même moment. Fais jouer la note, déplace la personne et relève les défis.</l-fr><l-en>Here is a room without echoes, seen from above. Two loudspeakers play the same note in it, at the same time. Play the note, move the person and take up the challenges.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Fort ou faible à ta place?</l-fr><l-en>3. Loud or faint where you stand?</l-en></h2>
+  <p><l-fr>Deux haut-parleurs jouent la même note. Remets les étapes en ordre pour prédire ce que tu entends.</l-fr><l-en>Two loudspeakers play the same note. Put the steps in order to predict what you hear.</l-en></p>
+  <div class="ordre" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <p><l-fr>Dans l’air, le son va à 343 m/s. Écris un signe moins pour une hauteur sous la ligne.</l-fr><l-en>In air, sound goes at 343 m/s. Write a minus sign for a height below the line.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Constructive ou destructive?</l-fr><l-en>5. Constructive or destructive?</l-en></h2>
+  <p><l-fr>Demande-toi si les deux ondes tirent du même côté.</l-fr><l-en>Ask yourself whether the two waves pull to the same side.</l-en></p>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <p><l-fr>Décide, puis lis l’explication.</l-fr><l-en>Decide, then read the explanation.</l-en></p>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Les mots de la leçon</l-fr><l-en>7. The words of the lesson</l-en></h2>
+  <p><l-fr>Lis le mot, dis ce qu’il veut dire, puis retourne la carte.</l-fr><l-en>Read the word, say what it means, then turn the card.</l-en></p>
+  <div class="cartes" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Explique avec tes mots</l-fr><l-en>8. Explain in your own words</l-en></h2>
+  <p><l-fr>Écris ta réponse, puis compare-la.</l-fr><l-en>Write your answer, then compare it.</l-en></p>
+  <div class="ecrit" data-exercice="7"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#scelerate"><l-fr>Une vague trois fois plus haute que ses voisines</l-fr><l-en>A wave three times as high as its neighbours</l-en></a></li><li><a href="#avion"><l-fr>L’avion qui combat son propre bruit</l-fr><l-en>The plane that fights its own noise</l-en></a></li><li><a href="#basses"><l-fr>Les trous de basses des concerts</l-fr><l-en>The bass holes of concerts</l-en></a></li></ul>
+
+<section class="notes" id="scelerate">
+  <h2><l-fr>Une vague trois fois plus haute que ses voisines</l-fr><l-en>A wave three times as high as its neighbours</l-en></h2>
+  <div class="fr"><p>Le 17 novembre 2020, une bouée au large d’Ucluelet, en Colombie-Britannique, a mesuré une vague de 17,6 m : la hauteur d’un immeuble de quatre étages. Autour d’elle, les vagues avaient environ 6 m. Par rapport à ses voisines, c’est probablement la plus haute jamais mesurée.</p><p>Une vague plus de deux fois plus haute que les autres s’appelle une vague scélérate. La première preuve date du 1<sup>er</sup> janvier 1995 : en mer du Nord, le laser de la plateforme Draupner a mesuré 25,6 m, parmi des vagues d’environ 12 m.</p><p>D’où viennent-elles? La mer mélange des vagues de longueurs et de vitesses différentes. De temps en temps, plusieurs crêtes arrivent au même endroit au même moment, et leurs hauteurs s’ajoutent. Pour la vague d’Ucluelet, l’équipe de l’Université de Victoria conclut que cette superposition au hasard est l’explication la plus probable.</p></div>
+  <div class="en"><p>On November 17, 2020, a buoy off Ucluelet, in British Columbia, measured a 17.6 m wave: the height of a four-storey building. Around it, the waves were about 6 m high. Compared with its neighbours, it is probably the highest ever measured.</p><p>A wave more than twice as high as the others is called a rogue wave. The first proof dates from January 1, 1995: in the North Sea, the laser of the Draupner platform measured 25.6 m, among waves of about 12 m.</p><p>Where do they come from? The sea mixes waves of different lengths and speeds. Now and then, several crests arrive at the same place at the same time, and their heights add up. For the Ucluelet wave, the team at the University of Victoria concludes that this random superposition is the most likely explanation.</p></div>
+</section>
+<section class="notes" id="avion">
+  <h2><l-fr>L’avion qui combat son propre bruit</l-fr><l-en>The plane that fights its own noise</l-en></h2>
+  <div class="fr"><p>Les pales des hélices d’un avion passent toujours au même rythme près de la cabine. Cela fait un bruit grave et régulier, exactement le genre de bruit qu’une onde opposée peut effacer.</p><p>À Downsview, à Toronto, on a travaillé huit ans sur cette idée pour le Dash 8, un avion à hélices canadien. Des micros sont cachés derrière les panneaux de la cabine : on n’en voit qu’un trou minuscule. Un ordinateur les écoute et commande des vibreurs fixés à la structure de l’avion, qui la font vibrer en sens contraire. À certains sièges, le bruit des hélices a baissé de plus de 12 décibels. Depuis, le nom de l’avion porte la lettre Q, comme dans « quiet », qui veut dire « silencieux ».</p></div>
+  <div class="en"><p>The propeller blades of a plane always go by the cabin at the same rhythm. This makes a low and steady noise, exactly the kind of noise that an opposite wave can erase.</p><p>In Downsview, in Toronto, people worked for eight years on this idea for the Dash 8, a Canadian propeller plane. Microphones are hidden behind the cabin panels: all you can see is a tiny hole. A computer listens to them and drives vibrators attached to the frame of the plane, which make it vibrate the opposite way. At some seats, the noise of the propellers dropped by more than 12 decibels. Since then, the name of the plane has carried the letter Q, as in “quiet”.</p></div>
+</section>
+<section class="notes" id="basses">
+  <h2><l-fr>Les trous de basses des concerts</l-fr><l-en>The bass holes of concerts</l-en></h2>
+  <div class="fr"><p>À un concert, on place souvent un gros haut-parleur de basses de chaque côté de la scène. Une note de 60 Hz a une longueur d’onde de presque 6 m. Au milieu de la salle, les deux trajets sont égaux et les basses cognent. Quelques pas plus loin, la différence de marche atteint 3 m, et la note s’efface presque.</p><p>Chaque note a ses propres trous, à des places différentes. C’est pourquoi beaucoup de spécialistes du son regroupent plutôt ces haut-parleurs au centre, devant la scène : pour tout le monde, les deux trajets sont alors presque pareils.</p></div>
+  <div class="en"><p>At a concert, there is often a large bass loudspeaker on each side of the stage. A 60 Hz note has a wavelength of almost 6 m. In the middle of the room, the two paths are equal and the bass pounds. A few steps away, the path difference reaches 3 m, and the note almost disappears.</p><p>Each note has its own holes, in different places. That is why many sound specialists group these loudspeakers in the centre instead, in front of the stage: for everyone, the two paths are then almost the same.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/college-physics/pages/16-10-superposition-and-interference"><l-fr>OpenStax, College Physics : superposition et interférence (en anglais)</l-fr><l-en>OpenStax, College Physics: superposition and interference</l-en></a></li><li><a href="https://openstax.org/books/college-physics-ap-courses/pages/17-5-sound-interference-and-resonance-standing-waves-in-air-columns"><l-fr>OpenStax, College Physics : interférence du son et casques (en anglais)</l-fr><l-en>OpenStax, College Physics: sound interference and headphones</l-en></a></li><li><a href="https://www.soundguys.com/how-noise-cancelling-headphones-work-12380"><l-fr>SoundGuys : comment marche un casque antibruit (en anglais)</l-fr><l-en>SoundGuys: how noise-cancelling headphones work</l-en></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8811055/"><l-fr>Gemmrich et Cicon, Scientific Reports : la vague d’Ucluelet (en anglais)</l-fr><l-en>Gemmrich and Cicon, Scientific Reports: the Ucluelet wave</l-en></a></li><li><a href="https://globalnews.ca/news/8607359/biggest-rogue-wave-vancouver-island-coast"><l-fr>Global News : une vague scélérate près de l’île de Vancouver (en anglais)</l-fr><l-en>Global News: a rogue wave near Vancouver Island</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Draupner_wave"><l-fr>Wikipédia : la vague de Draupner (en anglais)</l-fr><l-en>Wikipedia: the Draupner wave</l-en></a></li><li><a href="https://jcaa.caa-aca.ca/index.php/jcaa/article/view/1289"><l-fr>Acoustique canadienne : le bruit dans la cabine du Dash 8 Q (en anglais)</l-fr><l-en>Canadian Acoustics: cabin noise in the Dash 8 Q</l-en></a></li><li><a href="https://flightglobal.com/dash-8-passengers-hear-the-difference/22771.article"><l-fr>FlightGlobal : les passagers du Dash 8 entendent la différence (en anglais)</l-fr><l-en>FlightGlobal: Dash 8 passengers hear the difference</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8"><l-fr>Wikipédia : le Dash 8 (en anglais)</l-fr><l-en>Wikipedia: the Dash 8</l-en></a></li><li><a href="https://www.soundonsound.com/techniques/bass-place"><l-fr>Sound On Sound : où placer les basses (en anglais)</l-fr><l-en>Sound On Sound: where to place the bass</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH3U : D1.3, D2.3, D2.4</l-fr><l-en>SPH3U curriculum (codes of the French document): D1.3, D2.3, D2.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="frontieres.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Quand une onde arrive au bout</l-fr><l-en>When a wave reaches the end</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physique, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph3u/superposition.html" data-title="When two waves cross | SPH3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Kinematics</a>
+<a data-to="index.html#C">Forces</a>
+<a data-to="index.html#D">Waves</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="speed, circuit, sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph3u/superposition.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physics, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
