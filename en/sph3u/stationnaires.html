@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standing waves | SPH3U</title>
+<meta name="description" content="Shake a rope tied to a wall. Usually, it moves every which way. At certain rhythms, large loops appear and stay in place. You will see how two waves that cross make these loops, then use them to measure the speed of a wave.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<meta property="og:title" content="Standing waves | SPH3U">
+<meta property="og:description" content="Shake a rope tied to a wall. Usually, it moves every which way. At certain rhythms, large loops appear and stay in place. You will see how two waves that cross make these loops, then use them to measure the speed of a wave.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/ph3D.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/ph3/stationnaires/lecon.js" defer></script>
+<script src="../../assets/ph3/stationnaires/voix.js" defer></script>
+<script src="../../assets/ph3/outils/decor.js" defer></script>
+<script src="../../assets/ph3/outils/c5.js" defer></script>
+<script src="../../assets/ph3/outils/ondes.js" defer></script>
+<script src="../../assets/ph3/stationnaires/film.js" defer></script>
+<script src="../../assets/ph3/stationnaires/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sph3u" data-lesson="stationnaires" data-media="../ph3/stationnaires/" data-world="ph3D">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Kinematics</a>
+<a href="index.html#C">Forces</a>
+<a href="index.html#D">Waves</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="speed, circuit, sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sph3u/stationnaires.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Ondes sonores</l-fr><l-en>Sound waves</l-en></a></p>
+<h1><l-fr>Les ondes stationnaires</l-fr><l-en>Standing waves</l-en></h1>
+<p class="intro"><l-fr>Secoue une corde attachée à un mur. D’habitude, elle s’agite dans tous les sens. À certains rythmes, de grandes boucles apparaissent et restent sur place. Tu vas voir comment deux ondes qui se croisent fabriquent ces boucles, puis t’en servir pour mesurer la vitesse d’une onde.</l-fr><l-en>Shake a rope tied to a wall. Usually, it moves every which way. At certain rhythms, large loops appear and stay in place. You will see how two waves that cross make these loops, then use them to measure the speed of a wave.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Les ondes stationnaires" data-en="Animated lesson: Standing waves">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Les ondes stationnaires</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Les ondes stationnaires"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#boucles"><l-fr>Une corde, plusieurs boucles</l-fr><l-en>One string, several loops</l-en></a></li><li><a href="#change"><l-fr>Changer la corde</l-fr><l-en>Changing the string</l-en></a></li><li><a href="#pieges"><l-fr>Quatre pièges</l-fr><l-en>Four traps</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Expliquer comment se forme une onde stationnaire.</l-fr><l-en>Explain how a standing wave forms.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Montrer les nœuds et les ventres.</l-fr><l-en>Point out the nodes and the antinodes.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Trouver la longueur d’onde à partir des nœuds.</l-fr><l-en>Find the wavelength from the nodes.</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Dire quelles fréquences donnent des boucles sur une corde.</l-fr><l-en>Say which frequencies give loops on a string.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Calculer la vitesse d’une onde avec un vibreur.</l-fr><l-en>Calculate the speed of a wave with a vibrator.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Expliquer les dessins du sable sur une plaque qui vibre.</l-fr><l-en>Explain the drawings of the sand on a vibrating plate.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#cfe0ff">1</button></td><td><l-fr>Une onde et son reflet</l-fr><l-en>A wave and its reflection</l-en></td><td><l-fr>deux ondes égales, en sens contraires</l-fr><l-en>two equal waves, opposite ways</l-en></td><td><l-fr>leur somme : une onde stationnaire</l-fr><l-en>their sum: a standing wave</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Les nœuds et les ventres</l-fr><l-en>Nodes and antinodes</l-en></td><td><l-fr>nœud : la corde ne bouge jamais</l-fr><l-en>node: the rope never moves</l-en></td><td><l-fr>ventre : la corde bouge le plus</l-fr><l-en>antinode: the rope moves the most</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>D’un nœud au suivant</l-fr><l-en>From one node to the next</l-en></td><td><l-fr>de nœud à nœud : ½ λ</l-fr><l-en>node to node: ½ λ</l-en></td><td><l-fr>1,20 m ÷ 3 = 0,40 m, donc λ = 0,80 m</l-fr><l-en>1.20 m ÷ 3 = 0.40 m, so λ = 0.80 m</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffd9b8">4</button></td><td><l-fr>Les fréquences qui marchent</l-fr><l-en>The frequencies that work</l-en></td><td><l-fr>deux bouts fixes : un nombre entier de boucles</l-fr><l-en>two fixed ends: a whole number of loops</l-en></td><td>6 Hz, 12 Hz, 18 Hz, 24 Hz…</td></tr><tr><td><button type="button" data-voir="5" style="--c:#ffd9b8">5</button></td><td><l-fr>Mesurer une vitesse</l-fr><l-en>Measuring a speed</l-en></td><td><l-fr>v = f λ = 18 × 0,80 = 14,4 m/s</l-fr><l-en>v = f λ = 18 × 0.80 = 14.4 m/s</l-en></td><td><l-fr>corde plus tendue : v et λ plus grandes</l-fr><l-en>tighter string: larger v and λ</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Le sable qui dessine</l-fr><l-en>Sand that draws</l-en></td><td><l-fr>sur une plaque, les nœuds forment des lignes</l-fr><l-en>on a plate, the nodes form lines</l-en></td><td><l-fr>note plus aiguë : plus de lignes</l-fr><l-en>higher note: more lines</l-en></td></tr><tr><td><button type="button" data-voir="bilan" style="--c:#ffd35c">bilan</button></td><td><l-fr>À retenir</l-fr><l-en>Summary</l-en></td><td><l-fr>de nœud à nœud : ½ λ</l-fr><l-en>node to node: ½ λ</l-en></td><td>v = f λ</td></tr></tbody></table></div>
+</section>
+<section class="notes" id="boucles">
+  <h2><l-fr>Une corde, plusieurs boucles</l-fr><l-en>One string, several loops</l-en></h2>
+  <div class="fr"><p>La corde de la leçon mesure 1,20 m, et l’onde y va à 14,4 m/s. Chaque boucle mesure une demi-longueur d’onde.</p><div class="defile"><table><thead><tr><th>boucles</th><th>longueur d’onde</th><th>fréquence</th></tr></thead><tbody><tr><td>1</td><td>2,40 m</td><td>6 Hz</td></tr><tr><td>2</td><td>1,20 m</td><td>12 Hz</td></tr><tr><td>3</td><td>0,80 m</td><td>18 Hz</td></tr><tr><td>4</td><td>0,60 m</td><td>24 Hz</td></tr><tr><td>5</td><td>0,48 m</td><td>30 Hz</td></tr></tbody></table></div><p>Dans chaque ligne, f × λ donne 14,4 m/s. Avec deux fois plus de boucles, λ est deux fois plus courte et f deux fois plus grande.</p></div>
+  <div class="en"><p>The string of the lesson measures 1.20 m, and the wave goes at 14.4 m/s in it. Each loop measures half a wavelength.</p><div class="defile"><table><thead><tr><th>loops</th><th>wavelength</th><th>frequency</th></tr></thead><tbody><tr><td>1</td><td>2.40 m</td><td>6 Hz</td></tr><tr><td>2</td><td>1.20 m</td><td>12 Hz</td></tr><tr><td>3</td><td>0.80 m</td><td>18 Hz</td></tr><tr><td>4</td><td>0.60 m</td><td>24 Hz</td></tr><tr><td>5</td><td>0.48 m</td><td>30 Hz</td></tr></tbody></table></div><p>In each row, f × λ gives 14.4 m/s. With twice as many loops, λ is half as long and f is twice as large.</p></div>
+</section>
+<section class="notes" id="change">
+  <h2><l-fr>Changer la corde</l-fr><l-en>Changing the string</l-en></h2>
+  <div class="fr"><p>Pour obtenir des boucles à une autre fréquence, on peut changer la corde elle-même. C’est ce que font les musiciens.</p><div class="defile"><table><thead><tr><th>ce qu’on change</th><th>ce qui arrive</th></tr></thead><tbody><tr><td>corde plus tendue</td><td>l’onde va plus vite : chaque boucle demande une fréquence plus grande</td></tr><tr><td>corde plus courte</td><td>λ est plus courte : chaque boucle demande une fréquence plus grande</td></tr><tr><td>corde plus lourde</td><td>l’onde va moins vite : chaque boucle demande une fréquence plus petite</td></tr></tbody></table></div><p>Exemple : on met une corde de 1,20 m à 0,60 m. Une seule boucle a maintenant λ = 1,20 m, et il faut 14,4 ÷ 1,20 = 12 Hz au lieu de 6 Hz.</p></div>
+  <div class="en"><p>To get loops at another frequency, you can change the string itself. That is what musicians do.</p><div class="defile"><table><thead><tr><th>what is changed</th><th>what happens</th></tr></thead><tbody><tr><td>tighter string</td><td>the wave goes faster: each loop needs a higher frequency</td></tr><tr><td>shorter string</td><td>λ is shorter: each loop needs a higher frequency</td></tr><tr><td>heavier string</td><td>the wave goes slower: each loop needs a lower frequency</td></tr></tbody></table></div><p>Example: a 1.20 m string is shortened to 0.60 m. A single loop now has λ = 1.20 m, and it takes 14.4 ÷ 1.20 = 12 Hz instead of 6 Hz.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Quatre pièges</l-fr><l-en>Four traps</l-en></h2>
+  <div class="fr"><ul><li>Croire que les ondes se sont arrêtées. Les deux ondes avancent toujours. Seule leur somme reste sur place.</li><li>Prendre la distance entre deux nœuds pour la longueur d’onde. Ce n’est que la moitié.</li><li>Oublier les nœuds des deux bouts. Une corde qui fait trois boucles a quatre nœuds.</li><li>Croire qu’il suffit de secouer plus fort. C’est la fréquence qui compte.</li></ul></div>
+  <div class="en"><ul><li>Thinking that the waves have stopped. Both waves are still travelling. Only their sum stays in place.</li><li>Taking the distance between two nodes for the wavelength. It is only half of it.</li><li>Forgetting the nodes at both ends. A string with three loops has four nodes.</li><li>Thinking that shaking harder is enough. The frequency is what matters.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Le vibreur et la corde</l-fr><l-en>1. The vibrator and the string</l-en></a></li><li><a href="#ex2"><l-fr>2. Deux drapeaux sur les nœuds</l-fr><l-en>2. Two flags on the nodes</l-en></a></li><li><a href="#ex3"><l-fr>3. Nomme les parties</l-fr><l-en>3. Name the parts</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Elle voyage ou elle reste?</l-fr><l-en>5. Does it travel or stay?</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Les mots de la leçon</l-fr><l-en>7. The words of the lesson</l-en></a></li><li><a href="#ex8"><l-fr>8. Explique avec tes mots</l-fr><l-en>8. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Le vibreur et la corde</l-fr><l-en>1. The vibrator and the string</l-en></h2>
+  <p><l-fr>La corde mesure 1,20 m. Règle la fréquence jusqu’à voir de grandes boucles bien nettes, compte-les, puis calcule la vitesse de l’onde. Recommence avec une autre masse.</l-fr><l-en>The string measures 1.20 m. Adjust the frequency until you see large, clear loops, count them, then calculate the speed of the wave. Do it again with another mass.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Deux drapeaux sur les nœuds</l-fr><l-en>2. Two flags on the nodes</l-en></h2>
+  <p><l-fr>Une onde bleue et son reflet orange s’ajoutent. Regarde leur somme, en violet, puis place les deux drapeaux sur deux nœuds voisins. Ils te donneront la longueur d’onde.</l-fr><l-en>A blue wave and its orange reflection add up. Watch their sum, in purple, then put the two flags on two neighbouring nodes. They will give you the wavelength.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Nomme les parties</l-fr><l-en>3. Name the parts</l-en></h2>
+  <p><l-fr>Voici une corde qui vibre, et toute la zone qu’elle parcourt.</l-fr><l-en>Here is a vibrating string, with the whole zone that it covers.</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <p><l-fr>Toutes les cordes sont tenues aux deux bouts.</l-fr><l-en>All the strings are held at both ends.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Elle voyage ou elle reste?</l-fr><l-en>5. Does it travel or stay?</l-en></h2>
+  <p><l-fr>Décide s’il s’agit d’une onde qui voyage ou d’une onde stationnaire.</l-fr><l-en>Decide whether it is a travelling wave or a standing wave.</l-en></p>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <p><l-fr>Décide, puis lis l’explication.</l-fr><l-en>Decide, then read the explanation.</l-en></p>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Les mots de la leçon</l-fr><l-en>7. The words of the lesson</l-en></h2>
+  <p><l-fr>Lis le mot, dis ce qu’il veut dire, puis retourne la carte.</l-fr><l-en>Read the word, say what it means, then turn the card.</l-en></p>
+  <div class="cartes" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Explique avec tes mots</l-fr><l-en>8. Explain in your own words</l-en></h2>
+  <p><l-fr>Écris ta réponse, puis compare-la.</l-fr><l-en>Write your answer, then compare it.</l-en></p>
+  <div class="ecrit" data-exercice="7"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#chocolat"><l-fr>Mesurer la lumière avec du chocolat</l-fr><l-en>Measuring light with chocolate</l-en></a></li><li><a href="#germain"><l-fr>Sophie Germain et les plaques qui chantent</l-fr><l-en>Sophie Germain and the singing plates</l-en></a></li><li><a href="#seiche"><l-fr>Quand un lac se balance</l-fr><l-en>When a lake rocks</l-en></a></li></ul>
+
+<section class="notes" id="chocolat">
+  <h2><l-fr>Mesurer la lumière avec du chocolat</l-fr><l-en>Measuring light with chocolate</l-en></h2>
+  <div class="fr"><p>Dans un four à micro-ondes, les ondes rebondissent sur les parois de métal. Elles se croisent et forment une onde stationnaire. Aux ventres, l’aliment chauffe beaucoup. Aux nœuds, il reste froid. C’est pour cela que le plateau tourne.</p><p>Avec une personne adulte, enlève le plateau tournant et pose une tablette de chocolat sur une assiette renversée. Chauffe quelques secondes, jusqu’à ce que le chocolat commence à fondre par endroits. La distance entre deux taches voisines est d’environ 6 cm, soit ½ λ.</p><p>Au dos du four, on lit souvent 2 450 MHz. Multiplie cette fréquence, en hertz, par la longueur d’onde, en mètres : tu obtiens à peu près 300 millions de mètres par seconde, la vitesse de la lumière.</p></div>
+  <div class="en"><p>In a microwave oven, the waves bounce off the metal walls. They cross and form a standing wave. At the antinodes, the food gets very hot. At the nodes, it stays cold. That is why the plate turns.</p><p>With an adult, remove the turning plate and put a bar of chocolate on an upside-down dish. Heat it for a few seconds, until the chocolate starts to melt in places. The distance between two neighbouring spots is about 6 cm, or ½ λ.</p><p>On the back of the oven, you will often read 2,450 MHz. Multiply this frequency, in hertz, by the wavelength, in metres: you get about 300 million metres per second, the speed of light.</p></div>
+</section>
+<section class="notes" id="germain">
+  <h2><l-fr>Sophie Germain et les plaques qui chantent</l-fr><l-en>Sophie Germain and the singing plates</l-en></h2>
+  <div class="fr"><p>Vers 1800, le physicien allemand Ernst Chladni parcourait l’Europe pour montrer ses expériences : il versait du sable sur une plaque, la frottait avec un archet de violon, et le sable dessinait des étoiles et des grilles. Personne ne savait calculer ces dessins. L’Institut de France a offert un prix à qui trouverait comment.</p><p>Une seule personne a essayé jusqu’au bout : Sophie Germain. L’école où elle aurait voulu étudier n’admettait pas les femmes. Elle avait donc appris seule, et remis des travaux sous un nom d’homme. Ses deux premières réponses ont été refusées. En 1816, à la troisième, elle a gagné le prix. Ses idées ont servi de base à la théorie des plaques.</p></div>
+  <div class="en"><p>Around 1800, the German physicist Ernst Chladni travelled across Europe to show his experiments: he poured sand on a plate, rubbed it with a violin bow, and the sand drew stars and grids. Nobody knew how to calculate these drawings. The Institut de France offered a prize to whoever found out how.</p><p>Only one person kept trying to the end: Sophie Germain. The school where she would have liked to study did not admit women. So she had learned on her own, and handed in work under a man’s name. Her first two answers were turned down. In 1816, with the third one, she won the prize. Her ideas became a basis for the theory of plates.</p></div>
+</section>
+<section class="notes" id="seiche">
+  <h2><l-fr>Quand un lac se balance</l-fr><l-en>When a lake rocks</l-en></h2>
+  <div class="fr"><p>Quand un vent fort souffle longtemps du sud-ouest, il pousse l’eau du lac Érié vers Buffalo et le Niagara. Le niveau monte à un bout et baisse à l’autre : l’écart peut atteindre près de 5 m. Quand le vent tombe, l’eau repart, puis revient, comme dans une baignoire. C’est une onde stationnaire, qu’on appelle une seiche.</p><p>Les ventres sont aux deux bouts du lac, et il y a un nœud vers le milieu, où le niveau change peu. D’un bout à l’autre, l’eau met de 6 à 12 heures, et le balancement dure souvent plus d’une journée. En 1844, une seiche a passé par-dessus un mur de plus de 4 m à Buffalo. La glace poussée par l’eau a même arrêté les chutes du Niagara pendant un moment.</p></div>
+  <div class="en"><p>When a strong wind blows for a long time from the southwest, it pushes the water of Lake Erie toward Buffalo and the Niagara River. The level rises at one end and drops at the other: the difference can reach almost 5 m. When the wind dies, the water goes back, then returns, as in a bathtub. This is a standing wave, called a seiche.</p><p>The antinodes are at the two ends of the lake, and there is a node near the middle, where the level changes little. From one end to the other, the water takes 6 to 12 hours, and the rocking often lasts for more than a day. In 1844, a seiche went over a wall more than 4 m high in Buffalo. The ice pushed by the water even stopped Niagara Falls for a while.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://openstax.org/books/college-physics/pages/16-10-superposition-and-interference"><l-fr>OpenStax, College Physics : superposition et ondes stationnaires (en anglais)</l-fr><l-en>OpenStax, College Physics: superposition and standing waves</l-en></a></li><li><a href="https://www.open.edu/openlearn/science-maths-technology/science/physics-and-astronomy/physics/measure-the-speed-light-your-microwave"><l-fr>Open University : mesurer la vitesse de la lumière avec un four à micro-ondes (en anglais)</l-fr><l-en>Open University: measure the speed of light with your microwave</l-en></a></li><li><a href="https://aps.org/publications/apsnews/200405/history.cfm"><l-fr>American Physical Society : Sophie Germain et les plaques (en anglais)</l-fr><l-en>American Physical Society: Sophie Germain and the plates</l-en></a></li><li><a href="https://oceanservice.noaa.gov/facts/seiche.html"><l-fr>NOAA : qu’est-ce qu’une seiche? (en anglais)</l-fr><l-en>NOAA: what is a seiche?</l-en></a></li><li><a href="https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/geology/OhioGeologyEXTRA_RecentSeicheActivityLakeErie_20111026.pdf"><l-fr>Service géologique de l’Ohio : les seiches du lac Érié (en anglais)</l-fr><l-en>Ohio Geological Survey: seiches on Lake Erie</l-en></a></li></ul>
+  <p class="petit"><l-fr>Les deux voix sont des voix de synthèse (Kitten TTS 2).</l-fr><l-en>Both voices are synthetic (Kitten TTS 2).</l-en></p>
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH3U : D1.4, D2.3</l-fr><l-en>SPH3U curriculum (codes of the French document): D1.4, D2.3</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="superposition.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Quand deux ondes se croisent</l-fr><l-en>When two waves cross</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physics, Grade 11</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sph3u/stationnaires.html" data-title="Les ondes stationnaires | SPH3U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SPH3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Cinématique</a>
+<a data-to="index.html#C">Forces</a>
+<a data-to="index.html#D">Ondes</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="vitesse, circuit, son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sph3u/stationnaires.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH3U, Physique, 11<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
