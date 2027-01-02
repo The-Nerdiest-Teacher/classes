@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plusieurs charges à la fois | SPH4U</title>
+<meta name="description" content="Trois charges, quatre, ou des milliards : la méthode reste la même. Calcule chaque force seule, puis additionne les flèches.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<meta property="og:title" content="Plusieurs charges à la fois | SPH4U">
+<meta property="og:description" content="Trois charges, quatre, ou des milliards : la méthode reste la même. Calcule chaque force seule, puis additionne les flèches.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyD.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/phy/coulomb2d/lecon.js" defer></script>
+<script src="../assets/ph3/outils/decor.js" defer></script>
+<script src="../assets/phy/outils/physique.js" defer></script>
+<script src="../assets/phy/outils/champs.js" defer></script>
+<script src="../assets/phy/coulomb2d/film.js" defer></script>
+<script src="../assets/phy/coulomb2d/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sph4u" data-lesson="coulomb2d" data-media="../phy/coulomb2d/" data-world="phyD">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Dynamique</a>
+<a href="index.html#C">Énergie</a>
+<a href="index.html#D">Champs</a>
+<a href="index.html#E">Lumière</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, laser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sph4u/coulomb2d.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Champs électriques et magnétiques</l-fr><l-en>Electric and magnetic fields</l-en></a></p>
+<h1><l-fr>Plusieurs charges à la fois</l-fr><l-en>Several charges at once</l-en></h1>
+<p class="intro"><l-fr>Trois charges, quatre, ou des milliards : la méthode reste la même. Calcule chaque force seule, puis additionne les flèches.</l-fr><l-en>Three charges, four, or billions: the method stays the same. Calculate each force on its own, then add the arrows.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Plusieurs charges à la fois" data-en="Animated lesson: Several charges at once">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Plusieurs charges à la fois</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Plusieurs charges à la fois"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#methode"><l-fr>La méthode, dans l’ordre</l-fr><l-en>The method, in order</l-en></a></li><li><a href="#probleme"><l-fr>Un problème résolu</l-fr><l-en>A worked problem</l-en></a></li><li><a href="#erreurs"><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>énoncer le principe de superposition</l-fr><l-en>state the principle of superposition</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>trouver la force totale sur une charge quand elles sont toutes sur une ligne</l-fr><l-en>find the total force on a charge when all of them are in a line</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>trouver l’endroit où la force totale est nulle</l-fr><l-en>find the place where the total force is zero</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>additionner deux forces perpendiculaires et donner l’angle</l-fr><l-en>add two perpendicular forces and give the angle</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>utiliser les composantes pour un angle quelconque</l-fr><l-en>use components for any angle</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>trouver une charge à partir de l’angle de deux ballons suspendus</l-fr><l-en>find a charge from the angle of two hanging balloons</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffd0e4">1</button></td><td><l-fr>Chaque force, toute seule</l-fr><l-en>Each force on its own</l-en></td><td><l-fr>La force entre deux charges ne dépend pas des autres charges autour.</l-fr><l-en>The force between two charges does not depend on the other charges around.</l-en></td><td><l-fr>On calcule autant de forces qu’il y a de voisines, puis on fait une somme de vecteurs.</l-fr><l-en>Calculate one force for each neighbour, then add the vectors.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#cfe0ff">2</button></td><td><l-fr>Trois charges sur une ligne</l-fr><l-en>Three charges in a line</l-en></td><td><l-fr>F<sub>A</sub> = +0,43 N et F<sub>B</sub> = −0,80 N. Total : −0,37 N.</l-fr><l-en>F<sub>A</sub> = +0.43 N and F<sub>B</sub> = −0.80 N. Total: −0.37 N.</l-en></td><td><l-fr>Le signe de la force dit son sens. Il ne vient pas du signe de la charge.</l-fr><l-en>The sign of a force tells its direction. It does not come from the sign of the charge.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#cfe0ff">3</button></td><td><l-fr>Le point d’équilibre</l-fr><l-en>The balance point</l-en></td><td><l-fr>4/r<sub>1</sub><sup>2</sup> = 1/r<sub>2</sub><sup>2</sup>, donc r<sub>1</sub> = 2r<sub>2</sub>.</l-fr><l-en>4/r<sub>1</sub><sup>2</sup> = 1/r<sub>2</sub><sup>2</sup>, so r<sub>1</sub> = 2r<sub>2</sub>.</l-en></td><td><l-fr>La troisième charge se simplifie : sa grandeur ne change pas l’endroit.</l-fr><l-en>The third charge cancels out: its size does not change the place.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#c9efd9">4</button></td><td><l-fr>Deux forces à angle droit</l-fr><l-en>Two forces at a right angle</l-en></td><td><l-fr>F<sup>2</sup> = 0,30<sup>2</sup> + 0,40<sup>2</sup>, donc F = 0,50 N.</l-fr><l-en>F<sup>2</sup> = 0.30<sup>2</sup> + 0.40<sup>2</sup>, so F = 0.50 N.</l-en></td><td><l-fr>Une réponse complète donne la grandeur et la direction.</l-fr><l-en>A complete answer gives the size and the direction.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#c9efd9">5</button></td><td><l-fr>Tous les autres angles</l-fr><l-en>Every other angle</l-en></td><td><l-fr>F<sub>x</sub> = 0 et F<sub>y</sub> = 2 × 0,40 × sin 60° = 0,69 N.</l-fr><l-en>F<sub>x</sub> = 0 and F<sub>y</sub> = 2 × 0.40 × sin 60° = 0.69 N.</l-en></td><td><l-fr>Les composantes marchent pour tous les angles et toutes les distances.</l-fr><l-en>Components work for any angle and any distance.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#c9efd9">6</button></td><td><l-fr>Mesurer une charge avec deux ballons</l-fr><l-en>Measuring a charge with two balloons</l-en></td><td><l-fr>À l’équilibre, tan θ = F<sub>E</sub>/F<sub>g</sub>.</l-fr><l-en>At equilibrium, tan θ = F<sub>E</sub>/F<sub>g</sub>.</l-en></td><td><l-fr>Un fil, un rapporteur et une balance suffisent pour mesurer une charge.</l-fr><l-en>A string, a protractor and a scale are enough to measure a charge.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="methode">
+  <h2><l-fr>La méthode, dans l’ordre</l-fr><l-en>The method, in order</l-en></h2>
+  <div class="fr"><ol><li><b>Dessine.</b> Place les charges, avec leurs signes et leurs distances. Entoure celle qui subit les forces.</li><li><b>Trace une flèche par voisine.</b> Vers la voisine si elle attire, à l’opposé si elle repousse.</li><li><b>Calcule chaque grandeur</b> avec F<sub>E</sub> = k|q<sub>1</sub>q<sub>2</sub>| ÷ r<sup>2</sup>, sans les signes.</li><li><b>Choisis les sens positifs</b> : en général, la droite et le haut.</li><li><b>Additionne.</b> Sur une ligne, avec des signes. Dans un plan, F<sub>x</sub> d’un côté et F<sub>y</sub> de l’autre.</li><li><b>Réponds avec une grandeur et une direction.</b> F = √(F<sub>x</sub><sup>2</sup> + F<sub>y</sub><sup>2</sup>) et tan θ = F<sub>y</sub> ÷ F<sub>x</sub>.</li></ol><div class="defile"><table><tr><th>Force à θ de l’horizontale</th><th>Partie</th></tr><tr><td>horizontale</td><td>F<sub>x</sub> = F cos θ</td></tr><tr><td>verticale</td><td>F<sub>y</sub> = F sin θ</td></tr></table></div></div>
+  <div class="en"><ol><li><b>Draw.</b> Place the charges, with their signs and distances. Circle the one that feels the forces.</li><li><b>Draw one arrow per neighbour.</b> Towards the neighbour if it attracts, away from it if it repels.</li><li><b>Calculate each size</b> with F<sub>E</sub> = k|q<sub>1</sub>q<sub>2</sub>| ÷ r<sup>2</sup>, without the signs.</li><li><b>Choose the positive directions</b>: usually right and up.</li><li><b>Add.</b> Along a line, with signs. In a plane, F<sub>x</sub> on one side and F<sub>y</sub> on the other.</li><li><b>Answer with a size and a direction.</b> F = √(F<sub>x</sub><sup>2</sup> + F<sub>y</sub><sup>2</sup>) and tan θ = F<sub>y</sub> ÷ F<sub>x</sub>.</li></ol><div class="defile"><table><tr><th>Force at θ from the horizontal</th><th>Part</th></tr><tr><td>horizontal</td><td>F<sub>x</sub> = F cos θ</td></tr><tr><td>vertical</td><td>F<sub>y</sub> = F sin θ</td></tr></table></div></div>
+</section>
+<section class="notes" id="probleme">
+  <h2><l-fr>Un problème résolu</l-fr><l-en>A worked problem</l-en></h2>
+  <div class="fr"><p>Une charge C de +2,0 µC est à l’origine. A, de +3,0 µC, est à 0,40 m à sa gauche. B, de −1,0 µC, est à 0,20 m au-dessus d’elle. Quelle est la force totale sur C?</p><p><b>Les sens.</b> A repousse C : vers la droite. B attire C : vers le haut.</p><p><b>Les grandeurs.</b> F<sub>A</sub> = 8,99 × 10<sup>9</sup> × 3,0 × 10<sup>−6</sup> × 2,0 × 10<sup>−6</sup> ÷ 0,40<sup>2</sup> = 0,34 N. F<sub>B</sub> = 8,99 × 10<sup>9</sup> × 1,0 × 10<sup>−6</sup> × 2,0 × 10<sup>−6</sup> ÷ 0,20<sup>2</sup> = 0,45 N.</p><p><b>L’addition.</b> Les deux forces sont perpendiculaires : F = √(0,34<sup>2</sup> + 0,45<sup>2</sup>) = 0,56 N.</p><p><b>La direction.</b> tan θ = 0,45 ÷ 0,34 = 1,33, donc θ = 53°.</p><p><b>Réponse.</b> 0,56 N, à 53° au-dessus de la droite.</p></div>
+  <div class="en"><p>A charge C of +2.0 µC is at the origin. A, of +3.0 µC, is 0.40 m to its left. B, of −1.0 µC, is 0.20 m above it. What is the total force on C?</p><p><b>The directions.</b> A repels C: to the right. B attracts C: upwards.</p><p><b>The sizes.</b> F<sub>A</sub> = 8.99 × 10<sup>9</sup> × 3.0 × 10<sup>−6</sup> × 2.0 × 10<sup>−6</sup> ÷ 0.40<sup>2</sup> = 0.34 N. F<sub>B</sub> = 8.99 × 10<sup>9</sup> × 1.0 × 10<sup>−6</sup> × 2.0 × 10<sup>−6</sup> ÷ 0.20<sup>2</sup> = 0.45 N.</p><p><b>The sum.</b> The two forces are perpendicular: F = √(0.34<sup>2</sup> + 0.45<sup>2</sup>) = 0.56 N.</p><p><b>The direction.</b> tan θ = 0.45 ÷ 0.34 = 1.33, so θ = 53°.</p><p><b>Answer.</b> 0.56 N, at 53° above the right.</p></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Additionner les grandeurs.</b> 0,30 N et 0,40 N ne font 0,70 N que si les deux flèches sont dans le même sens.</li><li><b>Mélanger les distances.</b> Chaque force a son propre r : de A à C, puis de B à C. La distance de A à B ne sert pas.</li><li><b>Prendre les forces sur la mauvaise charge.</b> On additionne seulement les forces que subit la charge choisie.</li><li><b>Copier le signe de la charge devant la force.</b> Le signe vient du sens de la flèche.</li><li><b>Oublier l’angle.</b> « 0,50 N » est une réponse incomplète.</li></ul></div>
+  <div class="en"><ul><li><b>Adding the sizes.</b> 0.30 N and 0.40 N make 0.70 N only if both arrows point the same way.</li><li><b>Mixing up the distances.</b> Each force has its own r: from A to C, then from B to C. The distance from A to B is not needed.</li><li><b>Using forces on the wrong charge.</b> Add only the forces felt by the chosen charge.</li><li><b>Copying the sign of the charge in front of the force.</b> The sign comes from the direction of the arrow.</li><li><b>Forgetting the angle.</b> “0.50 N” is an incomplete answer.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Place les charges toi-même</l-fr><l-en>1. Place the charges yourself</l-en></a></li><li><a href="#ex2"><l-fr>2. Quelle charge portent ces ballons?</l-fr><l-en>2. What charge do these balloons carry?</l-en></a></li><li><a href="#ex3"><l-fr>3. Les forces sur un ballon</l-fr><l-en>3. The forces on a balloon</l-en></a></li><li><a href="#ex4"><l-fr>4. La méthode, étape par étape</l-fr><l-en>4. The method, step by step</l-en></a></li><li><a href="#ex5"><l-fr>5. Calcule</l-fr><l-en>5. Calculate</l-en></a></li><li><a href="#ex6"><l-fr>6. Dans quel sens va la force totale?</l-fr><l-en>6. Which way does the total force point?</l-en></a></li><li><a href="#ex7"><l-fr>7. Explique dans tes mots</l-fr><l-en>7. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Place les charges toi-même</l-fr><l-en>1. Place the charges yourself</l-en></h2>
+  <p><l-fr>Fais glisser A et B sur la grille. Les flèches roses montrent chaque force sur q, et la rouge, leur somme.</l-fr><l-en>Drag A and B on the grid. The pink arrows show each force on q, and the red one shows their sum.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Quelle charge portent ces ballons?</l-fr><l-en>2. What charge do these balloons carry?</l-en></h2>
+  <p><l-fr>Lis l’angle sur le rapporteur, puis calcule la charge de chaque ballon. Elle change à chaque nouvelle paire.</l-fr><l-en>Read the angle on the protractor, then calculate the charge of each balloon. It changes with every new pair.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Les forces sur un ballon</l-fr><l-en>3. The forces on a balloon</l-en></h2>
+  <p><l-fr>Deux ballons chargés pendent au même clou. Place chaque nom sur le bon numéro.</l-fr><l-en>Two charged balloons hang from the same nail. Place each name on the right number.</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. La méthode, étape par étape</l-fr><l-en>4. The method, step by step</l-en></h2>
+  <p><l-fr>Tu cherches la force totale sur une charge. Remets les étapes dans l’ordre.</l-fr><l-en>You are looking for the total force on a charge. Put the steps back in order.</l-en></p>
+  <div class="ordre" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Calcule</l-fr><l-en>5. Calculate</l-en></h2>
+  <p><l-fr>k = 8,99 × 10<sup>9</sup> N·m<sup>2</sup>/C<sup>2</sup> et g = 9,8 N/kg. Fais un dessin avant chaque calcul.</l-fr><l-en>k = 8.99 × 10<sup>9</sup> N·m<sup>2</sup>/C<sup>2</sup> and g = 9.8 N/kg. Make a drawing before each calculation.</l-en></p>
+  <div class="calcul" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Dans quel sens va la force totale?</l-fr><l-en>6. Which way does the total force point?</l-en></h2>
+  <p><l-fr>La charge q est positive et se trouve au milieu, à égale distance de A, à gauche, et de B, à droite.</l-fr><l-en>The charge q is positive and sits in the middle, at the same distance from A, on the left, and B, on the right.</l-en></p>
+  <div class="trier" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Explique dans tes mots</l-fr><l-en>7. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#marees"><l-fr>Les marées de Fundy, une somme de forces</l-fr><l-en>The Fundy tides, a sum of forces</l-en></a></li><li><a href="#troiscorps"><l-fr>Quand les trois charges bougent</l-fr><l-en>When all three charges move</l-en></a></li></ul>
+
+<section class="notes" id="marees">
+  <h2><l-fr>Les marées de Fundy, une somme de forces</l-fr><l-en>The Fundy tides, a sum of forces</l-en></h2>
+  <div class="fr"><p>La gravité suit aussi le principe de superposition. La Lune et le Soleil tirent tous les deux sur l’océan, et leurs effets s’additionnent comme des vecteurs.</p><p>À la nouvelle lune et à la pleine lune, les trois astres sont alignés : les deux effets se renforcent. Ce sont les marées de vive-eau, deux fois par mois. Au premier et au dernier quartier, le Soleil et la Lune sont à angle droit, et les marées sont plus petites. Dans la baie de Fundy, entre le Nouveau-Brunswick et la Nouvelle-Écosse, où l’on trouve les plus hautes marées du monde, une vive-eau peut atteindre 16 mètres quand la Lune est au plus près de la Terre.</p></div>
+  <div class="en"><p>Gravity follows the principle of superposition too. The Moon and the Sun both pull on the ocean, and their effects add up like vectors.</p><p>At the new moon and the full moon, all three bodies are lined up: the two effects reinforce each other. These are spring tides, twice a month. At the first and last quarter, the Sun and the Moon are at a right angle, and the tides are smaller. In the Bay of Fundy, between New Brunswick and Nova Scotia, home of the highest tides in the world, a spring tide can reach 16 metres when the Moon is closest to Earth.</p></div>
+</section>
+<section class="notes" id="troiscorps">
+  <h2><l-fr>Quand les trois charges bougent</l-fr><l-en>When all three charges move</l-en></h2>
+  <div class="fr"><p>Dans cette leçon, les charges sont fixées. Si on les lâche, tout change à chaque instant : les distances, donc les forces, donc les accélérations. Pour deux charges, une formule donne tout le mouvement. Pour trois, il n’existe pas de formule simple dans le cas général.</p><p>On fait alors travailler un ordinateur. Il calcule chaque force, l’additionne aux autres, avance d’un tout petit instant, puis recommence. C’est exactement ta méthode, répétée des millions de fois. Les chimistes simulent ainsi des protéines entières, atome par atome.</p></div>
+  <div class="en"><p>In this lesson, the charges are held in place. If they are released, everything changes at every instant: the distances, so the forces, so the accelerations. For two charges, a formula gives the whole motion. For three, there is no simple formula in the general case.</p><p>So a computer does the work. It calculates each force, adds it to the others, moves forward by a tiny instant, then starts again. This is exactly your method, repeated millions of times. Chemists simulate whole proteins this way, atom by atom.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.edu.gov.on.ca/fre/curriculum/secondary/2009science11_12Fr.pdf"><l-fr>Curriculum de l’Ontario, Sciences, 11<sup>e</sup> et 12<sup>e</sup> année (2008)</l-fr><l-en>Ontario curriculum, Science, Grades 11 and 12 (2008), in French</l-en></a></li><li><a href="https://openstax.org/books/college-physics-2e/pages/18-3-coulombs-law"><l-fr>OpenStax, College Physics 2<sup>e</sup> : la loi de Coulomb</l-fr><l-en>OpenStax, College Physics 2<sup>e</sup>: Coulomb’s law</l-en></a></li><li><a href="https://parks.canada.ca/pn-np/nb/fundy/nature/environment/marees-tides/vives-mortes-spring-neap"><l-fr>Parcs Canada : marées de vive-eau et de morte-eau, parc national Fundy</l-fr><l-en>Parks Canada: spring tides and neap tides, Fundy National Park</l-en></a></li><li><a href="https://oceanservice.noaa.gov/facts/highesttide.html"><l-fr>NOAA : où sont les plus hautes marées?</l-fr><l-en>NOAA: where are the highest tides?</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : D2.3, D2.7</l-fr><l-en>SPH4U curriculum (codes of the French document): D2.3, D2.7</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="coulomb.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>La loi de Coulomb</l-fr><l-en>Coulomb’s law</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sph4u/coulomb2d.html" data-title="Several charges at once | SPH4U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Dynamics</a>
+<a data-to="index.html#C">Energy</a>
+<a data-to="index.html#D">Fields</a>
+<a data-to="index.html#E">Light</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, laser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sph4u/coulomb2d.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>

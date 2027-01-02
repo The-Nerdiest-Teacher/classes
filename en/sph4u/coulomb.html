@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coulomb’s law | SPH4U</title>
+<meta name="description" content="Two charges push or pull on each other, but how hard? A single formula gives the answer, and it looks a lot like the one for gravity.">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../../assets/bio/bio.css">
+<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/search.css">
+<script src="../../assets/search.js" defer></script>
+<meta property="og:title" content="Coulomb’s law | SPH4U">
+<meta property="og:description" content="Two charges push or pull on each other, but how hard? A single formula gives the answer, and it looks a lot like the one for gravity.">
+<meta property="og:image" content="https://the-nerdiest-teacher.github.io/classes/assets/share/phyD.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script src="../../assets/bio/bio.js" defer></script>
+<script src="../../assets/bio/socle/dessin.js" defer></script>
+<script src="../../assets/phy/coulomb/lecon.js" defer></script>
+<script src="../../assets/ph3/outils/decor.js" defer></script>
+<script src="../../assets/phy/outils/physique.js" defer></script>
+<script src="../../assets/phy/outils/champs.js" defer></script>
+<script src="../../assets/phy/coulomb/film.js" defer></script>
+<script src="../../assets/phy/coulomb/activites.js" defer></script>
+<script src="../../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../../" data-course="sph4u" data-lesson="coulomb" data-media="../phy/coulomb/" data-world="phyD">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">My courses</a> <a class="in" href="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a href="index.html">Lessons</a>
+<a href="index.html#B">Dynamics</a>
+<a href="index.html#C">Energy</a>
+<a href="index.html#D">Fields</a>
+<a href="index.html#E">Light</a>
+<a href="../notes.html">My marks</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="satellite, magnet, laser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../../sph4u/coulomb.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Champs électriques et magnétiques</l-fr><l-en>Electric and magnetic fields</l-en></a></p>
+<h1><l-fr>La loi de Coulomb</l-fr><l-en>Coulomb’s law</l-en></h1>
+<p class="intro"><l-fr>Deux charges se poussent ou s’attirent, mais avec quelle force? Une seule formule répond, et elle ressemble beaucoup à celle de la gravité.</l-fr><l-en>Two charges push or pull on each other, but how hard? A single formula gives the answer, and it looks a lot like the one for gravity.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : La loi de Coulomb" data-en="Animated lesson: Coulomb’s law">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">La loi de Coulomb</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="La loi de Coulomb"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#formule"><l-fr>La formule et ses lettres</l-fr><l-en>The formula and its letters</l-en></a></li><li><a href="#probleme"><l-fr>Un problème résolu</l-fr><l-en>A worked problem</l-en></a></li><li><a href="#erreurs"><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>dire comment la force change quand une charge change</l-fr><l-en>say how the force changes when a charge changes</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>dire comment la force change quand la distance change</l-fr><l-en>say how the force changes when the distance changes</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>écrire la loi de Coulomb et nommer chaque lettre avec son unité</l-fr><l-en>write Coulomb’s law and name each letter with its unit</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>tracer les deux forces avec le bon sens et la même grandeur</l-fr><l-en>draw the two forces with the right direction and the same size</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>calculer une force, une charge ou une distance avec la loi de Coulomb</l-fr><l-en>calculate a force, a charge or a distance with Coulomb’s law</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li><li><span><l-fr>comparer la force électrique et la force de gravité</l-fr><l-en>compare the electric force and the gravitational force</l-en></span><button type="button" data-voir="7"><l-fr>Étape 7</l-fr><l-en>Step 7</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#ffd0e4">1</button></td><td><l-fr>Une force sur chaque charge</l-fr><l-en>A force on each charge</l-en></td><td><l-fr>Les deux charges exercent l’une sur l’autre des forces égales et opposées.</l-fr><l-en>The two charges exert equal and opposite forces on each other.</l-en></td><td><l-fr>Une seule formule donne la grandeur des deux forces.</l-fr><l-en>A single formula gives the size of both forces.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#ffd0e4">2</button></td><td><l-fr>Plus de charge, plus de force</l-fr><l-en>More charge, more force</l-en></td><td><l-fr>Doubler une charge double la force. Doubler les deux la quadruple.</l-fr><l-en>Doubling one charge doubles the force. Doubling both makes it four times larger.</l-en></td><td><l-fr>La force est proportionnelle au produit des deux charges.</l-fr><l-en>The force is proportional to the product of the two charges.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffd0e4">3</button></td><td><l-fr>Plus loin, bien moins de force</l-fr><l-en>Farther away, much less force</l-en></td><td><l-fr>Deux fois plus loin : 4 fois moins. Trois fois plus loin : 9 fois moins.</l-fr><l-en>Twice as far: 4 times less. Three times as far: 9 times less.</l-en></td><td><l-fr>F est proportionnelle à 1/r<sup>2</sup>. La distance compte plus que les charges.</l-fr><l-en>F is proportional to 1/r<sup>2</sup>. Distance matters more than charge.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#cfe0ff">4</button></td><td><l-fr>La formule</l-fr><l-en>The formula</l-en></td><td><l-fr>F = k|q<sub>1</sub>q<sub>2</sub>|/r<sup>2</sup>, avec k = 8,99 × 10<sup>9</sup> N·m<sup>2</sup>/C<sup>2</sup>.</l-fr><l-en>F = k|q<sub>1</sub>q<sub>2</sub>|/r<sup>2</sup>, with k = 8.99 × 10<sup>9</sup> N·m<sup>2</sup>/C<sup>2</sup>.</l-en></td><td><l-fr>Les charges sont en coulombs et la distance en mètres.</l-fr><l-en>Charges are in coulombs and distance is in metres.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#cfe0ff">5</button></td><td><l-fr>À quoi sert le signe</l-fr><l-en>What the sign is for</l-en></td><td><l-fr>La formule donne la grandeur. Les signes donnent le sens.</l-fr><l-en>The formula gives the size. The signs give the direction.</l-en></td><td><l-fr>Même signe : répulsion. Signes contraires : attraction.</l-fr><l-en>Same sign: repulsion. Opposite signs: attraction.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#cfe0ff">6</button></td><td><l-fr>Deux ballons, en nombres</l-fr><l-en>Two balloons, in numbers</l-en></td><td><l-fr>F = 8,99 × 10<sup>9</sup> × (0,50 × 10<sup>−6</sup>)<sup>2</sup> ÷ 0,30<sup>2</sup> = 0,025 N.</l-fr><l-en>F = 8.99 × 10<sup>9</sup> × (0.50 × 10<sup>−6</sup>)<sup>2</sup> ÷ 0.30<sup>2</sup> = 0.025 N.</l-en></td><td><l-fr>Convertis d’abord : µC en C, cm en m. Mets ensuite r au carré.</l-fr><l-en>Convert first: µC to C, cm to m. Then square r.</l-en></td></tr><tr><td><button type="button" data-voir="7" style="--c:#ddd2fb">7</button></td><td><l-fr>Contre la gravité</l-fr><l-en>Against gravity</l-en></td><td><l-fr>Dans l’hydrogène : force électrique 8,2 × 10<sup>−8</sup> N, gravité 3,6 × 10<sup>−47</sup> N.</l-fr><l-en>In hydrogen: electric force 8.2 × 10<sup>−8</sup> N, gravity 3.6 × 10<sup>−47</sup> N.</l-en></td><td><l-fr>La force électrique règle les atomes. La gravité règle les planètes, qui sont neutres.</l-fr><l-en>The electric force rules atoms. Gravity rules planets, which are neutral.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="formule">
+  <h2><l-fr>La formule et ses lettres</l-fr><l-en>The formula and its letters</l-en></h2>
+  <div class="fr"><p class="formule">F<sub>E</sub> = k|q<sub>1</sub>q<sub>2</sub>| ÷ r<sup>2</sup></p><div class="defile"><table><tr><th>Lettre</th><th>Ce que c’est</th><th>Unité</th></tr><tr><td>F<sub>E</sub></td><td>la grandeur de la force électrique</td><td>N</td></tr><tr><td>k</td><td>la constante de Coulomb, 8,99 × 10<sup>9</sup></td><td>N·m<sup>2</sup>/C<sup>2</sup></td></tr><tr><td>q<sub>1</sub>, q<sub>2</sub></td><td>les deux charges</td><td>C</td></tr><tr><td>r</td><td>la distance entre leurs centres</td><td>m</td></tr></table></div><p>Pour isoler une autre grandeur : r = √(k|q<sub>1</sub>q<sub>2</sub>| ÷ F<sub>E</sub>), et |q<sub>1</sub>| = F<sub>E</sub>r<sup>2</sup> ÷ (k|q<sub>2</sub>|).</p><p>La loi est exacte pour des charges ponctuelles, c’est-à-dire très petites par rapport à la distance. Elle marche aussi pour des boules chargées également partout.</p></div>
+  <div class="en"><p class="formule">F<sub>E</sub> = k|q<sub>1</sub>q<sub>2</sub>| ÷ r<sup>2</sup></p><div class="defile"><table><tr><th>Letter</th><th>What it is</th><th>Unit</th></tr><tr><td>F<sub>E</sub></td><td>the size of the electric force</td><td>N</td></tr><tr><td>k</td><td>Coulomb’s constant, 8.99 × 10<sup>9</sup></td><td>N·m<sup>2</sup>/C<sup>2</sup></td></tr><tr><td>q<sub>1</sub>, q<sub>2</sub></td><td>the two charges</td><td>C</td></tr><tr><td>r</td><td>the distance between their centres</td><td>m</td></tr></table></div><p>To isolate another quantity: r = √(k|q<sub>1</sub>q<sub>2</sub>| ÷ F<sub>E</sub>), and |q<sub>1</sub>| = F<sub>E</sub>r<sup>2</sup> ÷ (k|q<sub>2</sub>|).</p><p>The law is exact for point charges, meaning charges that are very small compared with the distance. It also works for balls charged evenly all over.</p></div>
+</section>
+<section class="notes" id="probleme">
+  <h2><l-fr>Un problème résolu</l-fr><l-en>A worked problem</l-en></h2>
+  <div class="fr"><p>Une balle de +3,0 µC et une balle de −5,0 µC sont à 20 cm l’une de l’autre. a) Quelle est la force sur chacune? b) À quelle distance la force serait-elle de 1,0 N?</p><p><b>Données.</b> q<sub>1</sub> = 3,0 × 10<sup>−6</sup> C, q<sub>2</sub> = 5,0 × 10<sup>−6</sup> C, r = 0,20 m.</p><p><b>a) La force.</b> F<sub>E</sub> = 8,99 × 10<sup>9</sup> × 3,0 × 10<sup>−6</sup> × 5,0 × 10<sup>−6</sup> ÷ 0,20<sup>2</sup> = 0,135 ÷ 0,040 = 3,4 N. Les signes sont contraires : chaque balle est attirée vers l’autre, avec 3,4 N.</p><p><b>b) La distance.</b> r = √(k|q<sub>1</sub>q<sub>2</sub>| ÷ F<sub>E</sub>) = √(0,135 ÷ 1,0) = 0,37 m.</p><p><b>Vérifie.</b> La force est 3,4 fois plus petite qu’avant. La distance doit donc être √3,4 = 1,8 fois plus grande : 0,20 × 1,8 = 0,37 m. C’est bien ça.</p></div>
+  <div class="en"><p>A +3.0 µC ball and a −5.0 µC ball are 20 cm apart. a) What is the force on each one? b) At what distance would the force be 1.0 N?</p><p><b>Given.</b> q<sub>1</sub> = 3.0 × 10<sup>−6</sup> C, q<sub>2</sub> = 5.0 × 10<sup>−6</sup> C, r = 0.20 m.</p><p><b>a) The force.</b> F<sub>E</sub> = 8.99 × 10<sup>9</sup> × 3.0 × 10<sup>−6</sup> × 5.0 × 10<sup>−6</sup> ÷ 0.20<sup>2</sup> = 0.135 ÷ 0.040 = 3.4 N. The signs are opposite: each ball is pulled towards the other, with 3.4 N.</p><p><b>b) The distance.</b> r = √(k|q<sub>1</sub>q<sub>2</sub>| ÷ F<sub>E</sub>) = √(0.135 ÷ 1.0) = 0.37 m.</p><p><b>Check.</b> The force is 3.4 times smaller than before. The distance must be √3.4 = 1.8 times larger: 0.20 × 1.8 = 0.37 m. It matches.</p></div>
+</section>
+<section class="notes" id="erreurs">
+  <h2><l-fr>Les erreurs fréquentes</l-fr><l-en>Common mistakes</l-en></h2>
+  <div class="fr"><ul><li><b>Oublier de convertir.</b> 1 µC = 10<sup>−6</sup> C, 1 nC = 10<sup>−9</sup> C, 1 cm = 0,01 m.</li><li><b>Oublier le carré de r.</b> C’est l’erreur la plus courante. Écris r<sup>2</sup> dès la première ligne.</li><li><b>Mettre le signe dans la formule.</b> Une force de « −3 N » ne dit pas si les charges s’attirent. Calcule la grandeur, puis trace le sens.</li><li><b>Mesurer r à partir des surfaces.</b> La distance va d’un centre à l’autre.</li><li><b>Donner la plus grande force à la plus grande charge.</b> Les deux forces sont toujours égales.</li><li><b>Tout recalculer.</b> Si une seule grandeur change, fais un rapport : distance × 3, force ÷ 9.</li></ul></div>
+  <div class="en"><ul><li><b>Forgetting to convert.</b> 1 µC = 10<sup>−6</sup> C, 1 nC = 10<sup>−9</sup> C, 1 cm = 0.01 m.</li><li><b>Forgetting to square r.</b> This is the most common mistake. Write r<sup>2</sup> from the very first line.</li><li><b>Putting the sign in the formula.</b> A force of “−3 N” does not tell you whether the charges attract. Calculate the size, then draw the direction.</li><li><b>Measuring r from the surfaces.</b> The distance goes from centre to centre.</li><li><b>Giving the larger force to the larger charge.</b> The two forces are always equal.</li><li><b>Calculating everything again.</b> If only one quantity changes, use a ratio: distance × 3, force ÷ 9.</li></ul></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Deux charges à régler</l-fr><l-en>1. Two charges to adjust</l-en></a></li><li><a href="#ex2"><l-fr>2. Combien de fois plus forte?</l-fr><l-en>2. How many times stronger?</l-en></a></li><li><a href="#ex3"><l-fr>3. Le schéma d’un problème</l-fr><l-en>3. The diagram of a problem</l-en></a></li><li><a href="#ex4"><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Que devient la force?</l-fr><l-en>5. What happens to the force?</l-en></a></li><li><a href="#ex6"><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></a></li><li><a href="#ex7"><l-fr>7. Explique dans tes mots</l-fr><l-en>7. Explain in your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Deux charges à régler</l-fr><l-en>1. Two charges to adjust</l-en></h2>
+  <p><l-fr>Change les charges et la distance. Regarde les deux flèches et la courbe, puis réussis les trois défis.</l-fr><l-en>Change the charges and the distance. Watch the two arrows and the curve, then complete the three challenges.</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Combien de fois plus forte?</l-fr><l-en>2. How many times stronger?</l-en></h2>
+  <p><l-fr>On change une charge, l’autre, la distance, ou tout à la fois. Trouve le nouveau multiple de F sans calculatrice.</l-fr><l-en>One charge changes, or the other, or the distance, or everything at once. Find the new multiple of F without a calculator.</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Le schéma d’un problème</l-fr><l-en>3. The diagram of a problem</l-en></h2>
+  <p><l-fr>Deux charges de signes contraires. Place chaque nom sur le bon numéro.</l-fr><l-en>Two charges with opposite signs. Place each name on the right number.</l-en></p>
+  <div class="nommer" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. Calcule</l-fr><l-en>4. Calculate</l-en></h2>
+  <p><l-fr>k = 8,99 × 10<sup>9</sup> N·m<sup>2</sup>/C<sup>2</sup>. Convertis d’abord en coulombs et en mètres.</l-fr><l-en>k = 8.99 × 10<sup>9</sup> N·m<sup>2</sup>/C<sup>2</sup>. Convert to coulombs and metres first.</l-en></p>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Que devient la force?</l-fr><l-en>5. What happens to the force?</l-en></h2>
+  <p><l-fr>Compare chaque changement avec le départ.</l-fr><l-en>Compare each change with the starting point.</l-en></p>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Vrai ou faux?</l-fr><l-en>6. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Explique dans tes mots</l-fr><l-en>7. Explain in your own words</l-en></h2>
+  <div class="ecrit" data-exercice="6"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#ingenieur"><l-fr>Coulomb, un ingénieur devenu physicien</l-fr><l-en>Coulomb, an engineer turned physicist</l-en></a></li><li><a href="#sel"><l-fr>Le sel sous le lac Huron</l-fr><l-en>The salt under Lake Huron</l-en></a></li><li><a href="#contact"><l-fr>Tu ne touches jamais vraiment rien</l-fr><l-en>You never really touch anything</l-en></a></li></ul>
+
+<section class="notes" id="ingenieur">
+  <h2><l-fr>Coulomb, un ingénieur devenu physicien</l-fr><l-en>Coulomb, an engineer turned physicist</l-en></h2>
+  <div class="fr"><p>Charles-Augustin de Coulomb, né en 1736, est d’abord ingénieur militaire. De 1764 à 1772, il dirige la construction d’un fort en Martinique. Les maladies attrapées là-bas abîment sa santé pour toujours.</p><p>De retour en France, il se tourne vers la physique. Pour mesurer des forces minuscules, il suspend une aiguille à un fil très fin d’argent, de cuivre ou de soie. Une petite balle chargée repousse l’aiguille, et le fil se tord. Plus la force est grande, plus il se tord. En 1785, ses mémoires paraissent à l’Académie des sciences : la force diminue avec le carré de la distance. L’unité de charge porte aujourd’hui son nom.</p></div>
+  <div class="en"><p>Charles-Augustin de Coulomb, born in 1736, was a military engineer first. From 1764 to 1772, he directed the building of a fort in Martinique. The illnesses he caught there harmed his health for the rest of his life.</p><p>Back in France, he turned to physics. To measure tiny forces, he hung a needle from a very fine thread of silver, copper or silk. A small charged ball pushed the needle away, and the thread twisted. The larger the force, the more it twisted. In 1785, his papers were published by the Academy of Sciences: the force decreases with the square of the distance. The unit of charge is now named after him.</p></div>
+</section>
+<section class="notes" id="sel">
+  <h2><l-fr>Le sel sous le lac Huron</l-fr><l-en>The salt under Lake Huron</l-en></h2>
+  <div class="fr"><p>À Goderich, en Ontario, des mineurs extraient du sel à environ 550 mètres sous le lac Huron. Selon l’entreprise qui l’exploite, c’est la plus grande mine de sel souterraine du monde. Une bonne partie de ce sel finit sur les routes en hiver.</p><p>Ce qui tient un grain de sel ensemble, c’est la loi de Coulomb. Chaque ion sodium, positif, est entouré d’ions chlorure, négatifs, et l’inverse. Les voisins de signes contraires s’attirent, avec environ 3 nanonewtons par paire. C’est minuscule pour nous, mais énorme pour un ion. L’eau, elle, affaiblit beaucoup ces attractions : le sel se dissout, et ses ions se mêlent à la glace qui fond.</p></div>
+  <div class="en"><p>In Goderich, Ontario, miners dig salt about 550 metres below Lake Huron. According to the company that runs it, this is the largest underground salt mine in the world. Much of this salt ends up on winter roads.</p><p>What holds a grain of salt together is Coulomb’s law. Each positive sodium ion is surrounded by negative chloride ions, and the other way around. Neighbours with opposite signs attract, with about 3 nanonewtons per pair. That is tiny for us, but huge for an ion. Water greatly weakens these attractions: the salt dissolves, and its ions mix with the melting ice.</p></div>
+</section>
+<section class="notes" id="contact">
+  <h2><l-fr>Tu ne touches jamais vraiment rien</l-fr><l-en>You never really touch anything</l-en></h2>
+  <div class="fr"><p>Pose la main sur une table. La table te pousse vers le haut : c’est la force normale. Or, les atomes de ta main et ceux de la table ne se touchent pas comme deux billes. Quand leurs électrons s’approchent trop, ils se repoussent, et c’est ce que tu sens.</p><p>Le frottement, la tension d’une corde et la résistance d’une planche viennent aussi de forces électriques entre des atomes. À part la gravité, presque toutes les forces que tu dessines sur un diagramme de forces sont donc électriques, vues de très près.</p></div>
+  <div class="en"><p>Put your hand on a table. The table pushes you up: that is the normal force. Yet the atoms of your hand and those of the table do not touch like two marbles. When their electrons get too close, they repel, and that is what you feel.</p><p>Friction, the tension in a rope and the strength of a board also come from electric forces between atoms. Apart from gravity, almost every force you draw on a free-body diagram is electric when seen from very close up.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://www.edu.gov.on.ca/fre/curriculum/secondary/2009science11_12Fr.pdf"><l-fr>Curriculum de l’Ontario, Sciences, 11e et 12e année (2008)</l-fr><l-en>Ontario curriculum, Science, Grades 11 and 12 (2008), in French</l-en></a></li><li><a href="https://openstax.org/books/college-physics-2e/pages/18-3-coulombs-law"><l-fr>OpenStax, College Physics 2e : la loi de Coulomb</l-fr><l-en>OpenStax, College Physics 2e: Coulomb’s law</l-en></a></li><li><a href="https://openstax.org/books/college-physics-2e/pages/4-8-extended-topic-the-four-basic-forces-an-introduction"><l-fr>OpenStax, College Physics 2e : les quatre forces fondamentales</l-fr><l-en>OpenStax, College Physics 2e: the four basic forces</l-en></a></li><li><a href="https://www.aps.org/apsnews/2016/06/coulomb-measures-electric-force"><l-fr>American Physical Society : Coulomb mesure la force électrique</l-fr><l-en>American Physical Society: Coulomb measures the electric force</l-en></a></li><li><a href="https://www.compassminerals.com/?p=243"><l-fr>Compass Minerals : la mine de Goderich</l-fr><l-en>Compass Minerals: the Goderich mine</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SPH4U : D1.1, D2.3, D2.7</l-fr><l-en>SPH4U curriculum (codes of the French document): D1.1, D2.3, D2.7</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="charges.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Les charges électriques</l-fr><l-en>Electric charges</l-en></a>
+<a rel="next" href="coulomb2d.html"><b><l-fr>Leçon suivante</l-fr><l-en>Next lesson</l-en></b> <l-fr>Plusieurs charges à la fois</l-fr><l-en>Several charges at once</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physics, Grade 12</p>
+<p><a href="../index.html">My courses</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sbi3u/index.html">SBI3U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+<template id="other" lang="fr" data-to="../../sph4u/coulomb.html" data-title="La loi de Coulomb | SPH4U">
+<a class="skip" data-to="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">Mes cours</a> <a class="in" data-to="index.html">SPH4U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a data-to="index.html">Leçons</a>
+<a data-to="index.html#B">Dynamique</a>
+<a data-to="index.html#C">Énergie</a>
+<a data-to="index.html#D">Champs</a>
+<a data-to="index.html#E">Lumière</a>
+<a data-to="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="satellite, aimant, laser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../en/sph4u/coulomb.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SPH4U, Physique, 12<sup>e</sup> année</p>
+<p><a data-to="../index.html">Mes cours</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sbi3u/index.html">SBI3U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
