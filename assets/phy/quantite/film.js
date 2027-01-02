@@ -53,7 +53,7 @@ function creerFilm({ at, SC, _, LG }) {
         const h = y + z * 1.95, Lp = v ? 3.0 : 4.6, k = un(t, dbt(2, 0) + 1.6), kp = un(t, T.pointe), q = seg(t, dbt(2, 3) + .05, dbt(2, 3) + .65), kz = ez(seg(t, dbt(2, 3), T.zero)); vv(xA + .1, h, v ? 2.2 : 3.0, 0, { al: k * seul, k, cote: 1, ou: .6, size: .6 }); const Y0 = v ? 2.9 : 1.55, X0 = v ? -1.5 : -2.3;
         const a0 = [xA + .1, h + (seul ? 1.0 * seul : 0)], A = mix(a0, [X0, Y0 + .32], kz), B = mix([xB + (v ? .6 : -.1), h + (v ? 1.35 : 0)], [X0 + Lp, Y0 - .32], kz), kb = un(t, T.moins - .5); vp(...A, Lp * L(.72, 1, 1 - seul), 0, { al: kp, k: kp, nom: q > .5 ? '' : 'p', val: seul > .5 || q > .5 ? '' : (t > T.plus ? `+300 ${U}` : ''), cote: 1, ou: seul > .5 ? .6 : .55, size: v ? .5 : .6 }); if (kb > 0) vp(...B, -Lp, 0, { al: kb, k: kb, nom: q > .5 ? '' : 'p', val: q > .5 ? '' : (t > T.moins ? `−300 ${U}` : ''), cote: -1, ou: .55, size: v ? .5 : .6 });
         const s = un(t, T.est2 - .6) * (1 - q); if (s > 0) { const Ys = v ? 4.9 : 3.35; D.carte(0, Ys, 7.0, .95, s); D.arrow(-1.2, Ys, 1.0, Ys, s, INK, .10); D.big('+', 1.50, Ys, .72, s, { w: 760 }); D.big(_('ouest', 'west'), -2.35, Ys, .50, s, { w: 650 }); D.big(_('est', 'east'), 2.45, Ys, .50, s, { w: 650 }); }
-        if (q > 0) { D.big('+300', X0 + Lp / 2, Y0 + 1.0, .56, kz * q, { c: Cp, w: 740 }); D.big('−300', X0 + Lp / 2, Y0 - 1.0, .56, kz * q, { c: Cp, w: 740 }); lab(_('total : 0', 'total: 0'), v ? 0 : 5.4, v ? 4.9 : 1.6, un(t, T.zero), Pp, .72); }
+        if (q > 0) { Dc.mot('+300', X0 + Lp / 2, Y0 + 1.0, .56, kz * q, { c: Cp, w: 740 }); Dc.mot('−300', X0 + Lp / 2, Y0 - 1.0, .56, kz * q, { c: Cp, w: 740 }); lab(_('total : 0', 'total: 0'), v ? 0 : 5.4, v ? 4.9 : 1.6, un(t, T.zero), Pp, .72); }
       });
     },
 

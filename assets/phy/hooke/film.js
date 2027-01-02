@@ -8,6 +8,8 @@ const HK = {
   /* the spring of the lesson hanging from (x, y): z = units for one centimetre, e = its stretch (cm), n = how many masses of 100 g. Gives the height of its end */
   pend(x, y, z, e, n, o = {}) { const b = y - (15 + e) * z; En.ressort([x, y], [x, b], { n: 11, w: o.w || .92, f: o.f || .095, m: .20, al: o.al, c: o.c }); if (n) En.masses(x, b, n, { w: 1.12, h: .46, e: .15, txt: Dc.q(100, 0, 'g'), al: o.al, ...o.m }); return b; },
   /* the metal bar that holds the springs, on two stands: from x0 to x1 at the height y, bas = the top of the bench */
+/* a ruler that hangs from (x, y), z units for one centimetre: n centimetres, and « cm » under the last number */
+  regle(x, y, z, n, o) { const zt = o.size, yc = y - n * z - zt * 1.06, al = o.al ?? 1; if (al < .01) return; const f = n + zt * 1.66 / z; Dc.regle([x, y], [x, y - f * z], { de: 0, a: f, pas: 5, ...o }); D.big('cm', x - .70 * o.h, yc, zt, al, { w: 600, note: false }); },
   barre(x0, x1, y, bas, al = 1, P = []) { for (const x of [x0, x1]) { D.ligne([[x, bas], [x, y + .35]], '#6b7690', .15, al); D.ligne([[x - .03, bas], [x - .03, y + .35]], '#dfe4ec', .04, al); D.plaque(x, bas + .09, 1.3, .18, '#454c63', al, .05); D.plaque(x, y, .34, .34, '#454c63', al, .06); } D.ligne([[x0 - .3, y], [x1 + .3, y]], '#6b7690', .17, al); D.ligne([[x0 - .3, y + .035], [x1 + .3, y + .035]], '#e3e8f0', .045, al); for (const x of P) D.plaque(x, y, .26, .30, '#454c63', al, .05); },
   /* a market stall: the sky, the counter with its crates of fruit (their front edge at y), the awning whose lower edge is at h. o.x = middles of the crates, o.w = their width */
   marche(y, h, o = {}) { const B = D.bords; Dc.ciel('jour', 1, { y: y + 1.5 }); Dc.collines(y + .7, 1.7); for (const [x, w, k, c] of o.toits || []) { D.plaque(x, y + .7 + k / 2, w, k, c, 1, 0); D.ligne([[x - w / 2 - .15, y + .7 + k], [x, y + .7 + k + w * .32], [x + w / 2 + .15, y + .7 + k]], '#8a4b3a', .05, 1, { ferme: 1, plein: '#b5644c' }); for (const a of [-.26, .26]) D.plaque(x + a * w, y + .7 + k * .55, w * .17, k * .3, '#dcebf8', 1, .04); }
@@ -79,7 +81,7 @@ function creerFilm({ at, SC, _, LG }) {
     2(t) {
       const v = D.v, al = scene(t, SC[2].t0); D.groupe(al, () => {
         const y = v ? 5.15 : 3.62, bas = v ? -1.95 : -3.62, z = v ? .165 : .178, xr = v ? -4.68 : -9.2, xa = v ? -2.62 : -6.3, xb = v ? 1.75 : -2.0, S = v ? .50 : .58, m = v ? { h: .42, e: .13, w: 1.05 } : {}; C5.labo(bas, 1, {}); HK.barre(v ? -5.75 : -10.4, v ? 5.75 : 1.75, y, bas, 1, [xa, xb]);
-        const h = T.l1 - 1.0, e = HK.suit(t, [[-9, 0], [h, 12, 8]]), y0 = y - 15 * z, y1 = y - 27 * z, ru = un(t, SC[2].t0 + .5); Dc.regle([xr, y], [xr, y - 30 * z], { de: 0, a: 30, pas: 5, unit: 'cm', h: v ? .95 : 1.05, al: ru, size: v ? .36 : .42 });
+        const h = T.l1 - 1.0, e = HK.suit(t, [[-9, 0], [h, 12, 8]]), y0 = y - 15 * z, y1 = y - 27 * z, ru = un(t, SC[2].t0 + .5); HK.regle(xr, y, z, 30, { h: v ? .95 : 1.05, al: ru, size: v ? .36 : .42 });
         const A = un(t, T.l0 - .2), B = un(t, T.l1 - .1), xq = un(t, T.x12 - .2); trait(xr, xb + (v ? 3.2 : 2.9), y0, A, '#5c6780', .055); trait(xr, xb + (v ? 3.2 : 2.9), y1, B, '#5c6780', .055);
         HK.pend(xa, y, z, 0, 0, {}); const pose = t >= h, b = HK.pend(xb, y, z, e, pose ? 3 : 0, { m }); if (!pose) { const u = cl((t - h + 1.1) / 1.1); if (u > 0) { const yy = b - (1 - ez(u)) * 1.7; En.masses(xb, yy, 3, { w: 1.12, h: .46, e: .15, txt: q_(100, 0, 'g'), al: cl(u * 3), ...m }); C5.main(xb + .52, yy - 1.6, v ? 4.6 : 5.2, { sens: -1, al: cl(u * 3), haut: '#1f7f8c', l: 1.1 }); } }
         const da = v ? .72 : .80; Dc.cote(xa + da, y - .12, xa + da, y0, '', A); lab(q_(15, 0, 'cm'), xa + da + (v ? .92 : 1.12), y - 8.5 * z, A, P.gris, S); Dc.cote(xb - da, y - .12, xb - da, y1, '', B); lab(q_(27, 0, 'cm'), xb - da - (v ? .92 : 1.12), y - 21 * z, B, P.gris, S);
@@ -191,7 +193,7 @@ function creerFilm({ at, SC, _, LG }) {
 /* the picture of the naming exercise */
 const PLANCHES = {
   labo: d => Dc.sur(d, () => {
-    const y = 3.55, bas = -3.75, z = .175, xa = -3.6, xb = 2.6, xr = -.55, y0 = y - 15 * z, y1 = y - 27 * z; C5.labo(bas, 1, {}); HK.barre(-6.3, 6.3, y, bas, 1, [xa, xb]); Dc.regle([xr, y], [xr, y - 30 * z], { de: 0, a: 30, pas: 5, unit: 'cm', h: .95, size: .38 }); for (const [a, b, h] of [[-5.9, 5.6, y0], [-1.6, 5.6, y1]]) D.ligne([[a, h], [b, h]], '#5c6780', .05, 1, { tirets: 1 });
+    const y = 3.55, bas = -3.75, z = .175, xa = -3.6, xb = 2.6, xr = -.55, y0 = y - 15 * z, y1 = y - 27 * z; C5.labo(bas, 1, {}); HK.barre(-6.3, 6.3, y, bas, 1, [xa, xb]); HK.regle(xr, y, z, 30, { h: .95, size: .38 }); for (const [a, b, h] of [[-5.9, 5.6, y0], [-1.6, 5.6, y1]]) D.ligne([[a, h], [b, h]], '#5c6780', .05, 1, { tirets: 1 });
     HK.pend(xa, y, z, 0, 0, {}); HK.pend(xb, y, z, 12, 1, { m: { w: 1.5, h: .8, txt: Dc.q(300, 0, 'g'), size: .40 } }); D.ligne([[xa - 1.5, y - .1], [xa - 1.5, y0]], '#59647c', .09, 1); for (const h of [y - .1, y0]) D.ligne([[xa - 1.75, h], [xa - 1.25, h]], '#59647c', .09, 1); D.ligne([[xb + 1.75, y0], [xb + 1.75, y1]], HK.X, .12, 1); for (const h of [y0, y1]) D.ligne([[xb + 1.5, h], [xb + 2.0, h]], HK.X, .10, 1);
     Dc.vec(xb - 1.05, y1 - .25, 0, 2.0, HK.F, { nom: '', w: .26 }); Dc.vec(xb - 1.05, y1 - .52, 0, -2.0, Dc.C.Fg, { nom: '', w: .24 });
   })
