@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Est-ce le hasard? | SBI3U</title>
+<meta name="description" content="La règle d’un croisement prévoit des nombres, et l’on en compte d’autres. Cette leçon montre comment mesurer l’écart entre les deux avec le khi carré, et comment décider si le hasard suffit à l’expliquer.">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/bio/socle/style.css">
+<link rel="stylesheet" href="../assets/bio/bio.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/search.css">
+<script src="../assets/search.js" defer></script>
+<script src="../assets/bio/bio.js" defer></script>
+<script src="../assets/bio/socle/dessin.js" defer></script>
+<script src="../assets/bi3/khicarre/lecon.js" defer></script>
+<script src="../assets/bi3/outils/commun.js" defer></script>
+<script src="../assets/bi3/outils/heredite.js" defer></script>
+<script src="../assets/bi3/outils/nature.js" defer></script>
+<script src="../assets/bi3/khicarre/film.js" defer></script>
+<script src="../assets/bi3/khicarre/activites.js" defer></script>
+<script src="../assets/bio/socle/socle.js" defer></script>
+</head>
+<body data-base="../" data-course="sbi3u" data-lesson="khicarre" data-media="../bi3/khicarre/" data-world="bi3D">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a href="../index.html">Mes cours</a> <a class="in" href="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Menu du cours" popover>
+<a href="index.html">Leçons</a>
+<a href="index.html#B">Biodiversité</a>
+<a href="index.html#D">Génétique</a>
+<a href="../notes.html">Mes notes</a>
+</nav>
+<a class="seek" href="index.html#chercher" title="Chercher une animation" aria-label="Chercher une animation" data-example="mitose, cœur, évolution"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" href="../en/sbi3u/khicarre.html" lang="en" title="Read this page in English">English</a>
+</div></header>
+
+<main class="wrap" id="main">
+<div class="bio">
+<header class="title">
+<p class="where"><a href="index.html#D"><l-fr>Continuité génétique</l-fr><l-en>Genetic processes</l-en></a></p>
+<h1><l-fr>Est-ce le hasard?</l-fr><l-en>Is it only chance?</l-en></h1>
+<p class="intro"><l-fr>La règle d’un croisement prévoit des nombres, et l’on en compte d’autres. Cette leçon montre comment mesurer l’écart entre les deux avec le khi carré, et comment décider si le hasard suffit à l’expliquer.</l-fr><l-en>The rule of a cross predicts some numbers, and we count others. This lesson shows how to measure the gap between them with chi-square, and how to decide whether chance is enough to explain it.</l-en></p>
+</header>
+
+<section id="lecteur" class="lecteur" aria-label="Leçon animée : Est-ce le hasard?" data-en="Animated lesson: Is it only chance?">
+  <header class="tete">
+    <div class="titre"><b id="num" hidden></b><p id="nom" class="nom_">Est-ce le hasard?</p></div>
+    <nav id="carte" class="carte" aria-label="Les étapes" data-en="The steps"></nav>
+    <div class="langue" role="group" aria-label="Langue de la leçon" data-en="Language of the lesson"><button type="button" value="fr" title="Leçon en français (touche L)" data-en="Lesson in French (L key)">FR</button><button type="button" value="en" title="Leçon en anglais (touche L)" data-en="Lesson in English (L key)">EN</button></div>
+  </header>
+  <div class="scene" id="scene">
+    <canvas id="c" role="img" aria-label="Est-ce le hasard?"></canvas>
+    <div class="depart" id="depart"><button id="debut" class="debut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><l-fr>Commencer</l-fr><l-en>Start</l-en></button><button id="reprise" class="debut reprise" type="button" hidden></button></div>
+  </div>
+  <div class="bande" id="bande">
+    <div id="pari" class="pari" role="status" hidden></div>
+    <p id="phrase" class="phrase"></p>
+    <div id="question" class="question" hidden></div>
+  </div>
+  <div class="barre">
+    <button id="avant" type="button" title="Étape précédente (flèche gauche)" data-en="Previous step (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg><span><l-fr>Précédent</l-fr><l-en>Previous</l-en></span></button>
+    <button id="lire" type="button" class="fort" title="Lecture ou pause (barre d’espace)" data-en="Play or pause (space bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M7 4.5v15l12.5-7.5z"/></svg><span id="lireT"></span></button>
+    <button id="apres" type="button" title="Étape suivante (flèche droite)" data-en="Next step (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9.5-7zM15.4 5H18v14h-2.6z"/></svg><span><l-fr>Suivant</l-fr><l-en>Next</l-en></span></button>
+    <i class="trait"></i>
+    <label><input type="checkbox" id="oVoix" checked><span><l-fr>Voix</l-fr><l-en>Voice</l-en></span></label>
+    <label title="Une question rapide à la fin de chaque étape" data-en="A quick question at the end of each step"><input type="checkbox" id="oQuestions" checked><span>Questions</span></label>
+    <label title="L’animation attend à la fin de chaque étape" data-en="The animation waits at the end of each step"><input type="checkbox" id="oPause" checked><span>Pause<span class="long"><l-fr> entre les étapes</l-fr><l-en> between steps</l-en></span></span></label>
+    <label class="vit"><l-fr>Vitesse</l-fr><l-en>Speed</l-en> <select id="vitesse"><option value="0.8" data-en="slow">lente</option><option value="1" data-en="normal" selected>normale</option><option value="1.25" data-en="fast">rapide</option></select></label>
+    <button id="plein" type="button" title="Plein écran (touche F)" data-en="Full screen (F key)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.4H6.4V9zM15 4h5v5h-2.4V6.4H15zM4 15h2.4v2.6H9V20H4zM17.6 15H20v5h-5v-2.4h2.6z"/></svg><span><l-fr>Plein écran</l-fr><l-en>Full screen</l-en></span></button>
+  </div>
+</section>
+<p class="muette"><l-fr>La voix de cette leçon arrive bientôt. En attendant, lis les phrases sous l’image.</l-fr><l-en>The voice of this lesson is coming soon. For now, read the sentences under the picture.</l-en></p>
+
+<nav class="onglets" aria-label="Sous la leçon" data-en="Under the lesson"><a href="#comprendre" aria-current="true"><l-fr>Comprendre</l-fr><l-en>Understand</l-en></a><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></nav>
+
+<div class="groupe" id="comprendre">
+<ul class="dans"><li><a href="#etapesS"><l-fr>Les étapes</l-fr><l-en>The steps</l-en></a></li><li><a href="#tableau"><l-fr>Le calcul dans un tableau</l-fr><l-en>The calculation in a table</l-en></a></li><li><a href="#limites"><l-fr>Quelle limite choisir?</l-fr><l-en>Which limit to choose?</l-en></a></li><li><a href="#resolu"><l-fr>Un problème résolu</l-fr><l-en>A worked problem</l-en></a></li><li><a href="#pieges"><l-fr>Quatre pièges</l-fr><l-en>Four traps</l-en></a></li><li><a href="#motsstat"><l-fr>Les mots des statistiques</l-fr><l-en>The words of statistics</l-en></a></li></ul>
+
+<section class="notes" id="buts">
+  <h2><l-fr>À la fin, tu pourras…</l-fr><l-en>By the end, you will be able to…</l-en></h2>
+  <ul class="buts"><li><span><l-fr>Expliquer d’où vient la différence entre plusieurs plants d’un même croisement.</l-fr><l-en>Explain where the difference between several plants of the same cross comes from.</l-en></span><button type="button" data-voir="1"><l-fr>Étape 1</l-fr><l-en>Step 1</l-en></button></li><li><span><l-fr>Dire pourquoi il faut compter beaucoup de graines.</l-fr><l-en>Say why you need to count many seeds.</l-en></span><button type="button" data-voir="2"><l-fr>Étape 2</l-fr><l-en>Step 2</l-en></button></li><li><span><l-fr>Calculer un khi carré à partir de nombres comptés.</l-fr><l-en>Calculate a chi-square from counted numbers.</l-en></span><button type="button" data-voir="3"><l-fr>Étape 3</l-fr><l-en>Step 3</l-en></button></li><li><span><l-fr>Comparer un khi carré à la limite, puis conclure.</l-fr><l-en>Compare a chi-square with the limit, then conclude.</l-en></span><button type="button" data-voir="4"><l-fr>Étape 4</l-fr><l-en>Step 4</l-en></button></li><li><span><l-fr>Analyser les données d’un croisement dihybride.</l-fr><l-en>Analyse the data of a dihybrid cross.</l-en></span><button type="button" data-voir="5"><l-fr>Étape 5</l-fr><l-en>Step 5</l-en></button></li><li><span><l-fr>Dire ce que le test ne prouve pas.</l-fr><l-en>Say what the test does not prove.</l-en></span><button type="button" data-voir="6"><l-fr>Étape 6</l-fr><l-en>Step 6</l-en></button></li></ul>
+</section>
+<section class="notes" id="etapesS">
+  <h2><l-fr>Les étapes en un coup d’œil</l-fr><l-en>The steps at a glance</l-en></h2>
+  <div class="defile"><table class="etapes"><thead><tr><th><l-fr>Étape</l-fr><l-en>Step</l-en></th><th></th><th><l-fr>Ce qui se passe</l-fr><l-en>What happens</l-en></th><th><l-fr>Ce que ça change</l-fr><l-en>Why it matters</l-en></th></tr></thead><tbody><tr><td><button type="button" data-voir="1" style="--c:#fbe6a6">1</button></td><td><l-fr>Dix plants de Mendel</l-fr><l-en>Ten of Mendel’s plants</l-en></td><td><l-fr>Même quand la règle est juste, le hasard fait des écarts.</l-fr><l-en>Even when the rule is right, chance makes gaps.</l-en></td><td><l-fr>Un plant de Mendel donnait environ 30 pois : c’est peu pour retrouver un rapport exact.</l-fr><l-en>One of Mendel’s plants gave about 30 peas: that is few for finding an exact ratio.</l-en></td></tr><tr><td><button type="button" data-voir="2" style="--c:#fbe6a6">2</button></td><td><l-fr>Compter plus</l-fr><l-en>Counting more</l-en></td><td><l-fr>Plus on compte, plus la part observée se rapproche de la part prévue.</l-fr><l-en>The more we count, the closer the observed share gets to the expected share.</l-en></td><td><l-fr>En 2007, une équipe a compté 3899 plants à fleurs violettes et 1305 à fleurs blanches : 74,9 % de violettes.</l-fr><l-en>In 2007, a team counted 3,899 plants with purple flowers and 1,305 with white ones: 74.9% purple.</l-en></td></tr><tr><td><button type="button" data-voir="3" style="--c:#ffd9c2">3</button></td><td><l-fr>Un seul nombre pour l’écart</l-fr><l-en>One number for the gap</l-en></td><td><l-fr>χ<sup>2</sup> est la somme de tous les (observé − prévu)<sup>2</sup> ÷ prévu.</l-fr><l-en>χ<sup>2</sup> is the sum of every (observed − expected)<sup>2</sup> ÷ expected.</l-en></td><td><l-fr>Karl Pearson a publié ce calcul en 1900, l’année où le travail de Mendel est sorti de l’oubli.</l-fr><l-en>Karl Pearson published this calculation in 1900, the year Mendel’s forgotten work was found again.</l-en></td></tr><tr><td><button type="button" data-voir="4" style="--c:#ffd9c2">4</button></td><td><l-fr>La limite</l-fr><l-en>The limit</l-en></td><td><l-fr>Sous la limite, le hasard suffit. Au-dessus, on doute de la règle.</l-fr><l-en>Below the limit, chance is enough. Above it, we doubt the rule.</l-en></td><td><l-fr>Avec 100 pois et une règle juste, on trouve sept pois d’écart ou plus environ 13 fois sur 100.</l-fr><l-en>With 100 peas and a true rule, a gap of seven peas or more comes up about 13 times out of 100.</l-en></td></tr><tr><td><button type="button" data-voir="5" style="--c:#d3dcf5">5</button></td><td><l-fr>Quatre sortes à la fois</l-fr><l-en>Four kinds at once</l-en></td><td><l-fr>La limite dépend du nombre de sortes : 3,84 pour deux, 5,99 pour trois, 7,81 pour quatre.</l-fr><l-en>The limit depends on the number of kinds: 3.84 for two, 5.99 for three, 7.81 for four.</l-en></td><td><l-fr>Le test dit que la règle ne va pas. Il ne dit pas pourquoi : c’est à nous de chercher.</l-fr><l-en>The test says that the rule does not fit. It does not say why: that part is up to us.</l-en></td></tr><tr><td><button type="button" data-voir="6" style="--c:#d3dcf5">6</button></td><td><l-fr>Les souris jaunes</l-fr><l-en>The yellow mice</l-en></td><td><l-fr>Rester sous la limite ne prouve pas la règle. Compter plus peut tout changer.</l-fr><l-en>Staying below the limit does not prove the rule. Counting more can change everything.</l-en></td><td><l-fr>L’allèle jaune domine pour la couleur, mais aucun embryon ne survit avec deux copies.</l-fr><l-en>The yellow allele is dominant for colour, but no embryo survives with two copies.</l-en></td></tr></tbody></table></div>
+</section>
+<section class="notes" id="tableau">
+  <h2><l-fr>Le calcul dans un tableau</l-fr><l-en>The calculation in a table</l-en></h2>
+  <div class="fr"><p>Pour ne rien oublier, on fait une ligne par sorte. Voici nos 100 pois, avec la règle 3 : 1.</p><div class="defile"><table><thead><tr><th>Sorte</th><th>Compté</th><th>Prévu</th><th>Écart</th><th>Écart au carré</th><th>Divisé par le prévu</th></tr></thead><tbody><tr><th>jaunes</th><td>68</td><td>100 × 3/4 = 75</td><td>−7</td><td>49</td><td>0,65</td></tr><tr><th>verts</th><td>32</td><td>100 × 1/4 = 25</td><td>+7</td><td>49</td><td>1,96</td></tr><tr><th>total</th><td>100</td><td>100</td><td>0</td><td></td><td><strong>χ<sup>2</sup> = 2,61</strong></td></tr></tbody></table></div><p>Deux vérifications utiles : les nombres prévus ont le même total que les nombres comptés, et la somme des écarts fait toujours zéro.</p></div>
+  <div class="en"><p>To avoid missing anything, use one line per kind. Here are our 100 peas, with the 3 : 1 rule.</p><div class="defile"><table><thead><tr><th>Kind</th><th>Counted</th><th>Expected</th><th>Gap</th><th>Gap squared</th><th>Divided by expected</th></tr></thead><tbody><tr><th>yellow</th><td>68</td><td>100 × 3/4 = 75</td><td>−7</td><td>49</td><td>0.65</td></tr><tr><th>green</th><td>32</td><td>100 × 1/4 = 25</td><td>+7</td><td>49</td><td>1.96</td></tr><tr><th>total</th><td>100</td><td>100</td><td>0</td><td></td><td><strong>χ<sup>2</sup> = 2.61</strong></td></tr></tbody></table></div><p>Two useful checks: the expected numbers have the same total as the counted numbers, and the gaps always add up to zero.</p></div>
+</section>
+<section class="notes" id="limites">
+  <h2><l-fr>Quelle limite choisir?</l-fr><l-en>Which limit to choose?</l-en></h2>
+  <div class="fr"><p>La limite dépend du nombre de sortes, pas du nombre de graines.</p><div class="defile"><table><thead><tr><th>Nombre de sortes</th><th>Degrés de liberté</th><th>Limite que le hasard dépasse 5 fois sur 100</th><th>1 fois sur 100</th></tr></thead><tbody><tr><th>2</th><td>1</td><td><strong>3,84</strong></td><td>6,63</td></tr><tr><th>3</th><td>2</td><td><strong>5,99</strong></td><td>9,21</td></tr><tr><th>4</th><td>3</td><td><strong>7,81</strong></td><td>11,34</td></tr></tbody></table></div><p>Les tables des manuels parlent de <strong>degrés de liberté</strong> : c’est le nombre de sortes moins un. Sur 100 pois de deux couleurs, dès que tu connais les jaunes, les verts sont fixés. Un seul nombre est libre.</p><p>Le choix de 5 fois sur 100 est une habitude des scientifiques. Pour une question grave, on peut être plus exigeant et prendre 1 fois sur 100.</p></div>
+  <div class="en"><p>The limit depends on the number of kinds, not on the number of seeds.</p><div class="defile"><table><thead><tr><th>Number of kinds</th><th>Degrees of freedom</th><th>Limit that chance exceeds 5 times out of 100</th><th>1 time out of 100</th></tr></thead><tbody><tr><th>2</th><td>1</td><td><strong>3.84</strong></td><td>6.63</td></tr><tr><th>3</th><td>2</td><td><strong>5.99</strong></td><td>9.21</td></tr><tr><th>4</th><td>3</td><td><strong>7.81</strong></td><td>11.34</td></tr></tbody></table></div><p>The tables in textbooks speak of <strong>degrees of freedom</strong>: this is the number of kinds minus one. With 100 peas of two colours, once you know the yellow ones, the green ones are fixed. Only one number is free.</p><p>The choice of 5 times out of 100 is a habit among scientists. For a serious question, they can be stricter and take 1 time out of 100.</p></div>
+</section>
+<section class="notes" id="resolu">
+  <h2><l-fr>Un problème résolu</l-fr><l-en>A worked problem</l-en></h2>
+  <div class="fr"><p><strong>Le problème.</strong> Un épi de maïs porte 160 grains : 82 violets lisses, 38 violets ridés, 29 jaunes lisses et 11 jaunes ridés. Ces nombres vont-ils avec la règle 9 : 3 : 3 : 1?</p><p><strong>1. Prévoir.</strong> 9 + 3 + 3 + 1 = 16, et 160 ÷ 16 = 10. On attend donc 90, 30, 30 et 10 grains.</p><p><strong>2. Trouver les écarts.</strong> −8, +8, −1 et +1. Leur somme fait zéro : c’est bon signe.</p><p><strong>3. Mettre au carré et diviser.</strong> 64 ÷ 90 = 0,71; 64 ÷ 30 = 2,13; 1 ÷ 30 = 0,03; 1 ÷ 10 = 0,10.</p><p><strong>4. Additionner.</strong> χ<sup>2</sup> = 2,98 avec les nombres non arrondis.</p><p><strong>5. Conclure.</strong> Avec quatre sortes, la limite est 7,81. 2,98 est en dessous : le hasard suffit à expliquer ces écarts.</p><p><strong>À toi.</strong> Un autre épi porte 75, 35, 35 et 15 grains. Refais le calcul : tu devrais trouver 6,67.</p></div>
+  <div class="en"><p><strong>The problem.</strong> An ear of corn has 160 kernels: 82 purple smooth, 38 purple wrinkled, 29 yellow smooth and 11 yellow wrinkled. Do these numbers fit the 9 : 3 : 3 : 1 rule?</p><p><strong>1. Predict.</strong> 9 + 3 + 3 + 1 = 16, and 160 ÷ 16 = 10. So we expect 90, 30, 30 and 10 kernels.</p><p><strong>2. Find the gaps.</strong> −8, +8, −1 and +1. They add up to zero: a good sign.</p><p><strong>3. Square and divide.</strong> 64 ÷ 90 = 0.71; 64 ÷ 30 = 2.13; 1 ÷ 30 = 0.03; 1 ÷ 10 = 0.10.</p><p><strong>4. Add up.</strong> χ<sup>2</sup> = 2.98 with the unrounded numbers.</p><p><strong>5. Conclude.</strong> With four kinds, the limit is 7.81. 2.98 is below it: chance is enough to explain these gaps.</p><p><strong>Your turn.</strong> Another ear has 75, 35, 35 and 15 kernels. Do the calculation again: you should find 6.67.</p></div>
+</section>
+<section class="notes" id="pieges">
+  <h2><l-fr>Quatre pièges</l-fr><l-en>Four traps</l-en></h2>
+  <div class="fr"><ul><li><strong>Utiliser des pourcentages.</strong> Le calcul se fait avec les nombres comptés. 68 % de jaunes donne χ<sup>2</sup> = 2,61 sur 100 pois, mais 26,1 sur 1000 pois.</li><li><strong>Compter trop peu.</strong> Le test marche bien si l’on prévoit au moins cinq graines dans chaque sorte. Avec 12 pois et la règle 3 : 1, on ne prévoit que trois verts : c’est trop peu.</li><li><strong>Choisir la règle après avoir compté.</strong> On écrit d’abord ce que l’on attend, puis on compte. Sinon, on trouve toujours une règle qui passe.</li><li><strong>Croire que la règle est prouvée.</strong> Avec 8 pois jaunes et 4 verts, les règles 3 : 1 et 2 : 1 vont toutes les deux.</li></ul></div>
+  <div class="en"><ul><li><strong>Using percentages.</strong> The calculation is done with the counted numbers. 68% yellow gives χ<sup>2</sup> = 2.61 with 100 peas, but 26.1 with 1,000 peas.</li><li><strong>Counting too few.</strong> The test works well if at least five seeds are expected in each kind. With 12 peas and the 3 : 1 rule, only three green ones are expected: that is too few.</li><li><strong>Choosing the rule after counting.</strong> First write down what you expect, then count. Otherwise, you can always find a rule that passes.</li><li><strong>Believing that the rule is proven.</strong> With 8 yellow peas and 4 green ones, the 3 : 1 and 2 : 1 rules both fit.</li></ul></div>
+</section>
+<section class="notes" id="motsstat">
+  <h2><l-fr>Les mots des statistiques</l-fr><l-en>The words of statistics</l-en></h2>
+  <div class="fr"><p>Dans un manuel ou une vidéo, tu verras d’autres mots pour les mêmes idées.</p><div class="defile"><table><thead><tr><th>Dans cette leçon</th><th>En statistiques</th></tr></thead><tbody><tr><td>le nombre compté</td><td>l’effectif observé</td></tr><tr><td>le nombre prévu</td><td>l’effectif théorique, ou attendu</td></tr><tr><td>« seul le hasard fait les écarts »</td><td>l’hypothèse nulle</td></tr><tr><td>la limite, 3,84 par exemple</td><td>la valeur critique, au seuil de 5 %</td></tr><tr><td>χ<sup>2</sup> est au-dessus : on doute de la règle</td><td>on rejette l’hypothèse nulle</td></tr><tr><td>χ<sup>2</sup> est en dessous : le hasard suffit</td><td>on ne rejette pas l’hypothèse nulle</td></tr></tbody></table></div><p>On ne dit jamais que l’hypothèse est « prouvée », ni même « acceptée » : on dit seulement qu’on ne la rejette pas.</p></div>
+  <div class="en"><p>In a textbook or a video, you will see other words for the same ideas.</p><div class="defile"><table><thead><tr><th>In this lesson</th><th>In statistics</th></tr></thead><tbody><tr><td>the counted number</td><td>the observed count</td></tr><tr><td>the expected number</td><td>the expected count</td></tr><tr><td>“only chance makes the gaps”</td><td>the null hypothesis</td></tr><tr><td>the limit, 3.84 for example</td><td>the critical value, at the 5% level</td></tr><tr><td>χ<sup>2</sup> is above it: we doubt the rule</td><td>we reject the null hypothesis</td></tr><tr><td>χ<sup>2</sup> is below it: chance is enough</td><td>we do not reject the null hypothesis</td></tr></tbody></table></div><p>We never say that the hypothesis is “proven”, or even “accepted”: we only say that we do not reject it.</p></div>
+</section>
+<p class="suivant"><a href="#exercer"><l-fr>S’exercer</l-fr><l-en>Practise</l-en></a></p>
+</div>
+
+<div class="groupe" id="exercer" data-closed>
+<ul class="dans"><li><a href="#ex1"><l-fr>1. Tire des récoltes au hasard</l-fr><l-en>1. Draw harvests at random</l-en></a></li><li><a href="#ex2"><l-fr>2. Franchis la limite</l-fr><l-en>2. Cross the limit</l-en></a></li><li><a href="#ex3"><l-fr>3. Quel croisement se cache dans ce sac?</l-fr><l-en>3. Which cross is hiding in this bag?</l-en></a></li><li><a href="#ex4"><l-fr>4. À toi de calculer</l-fr><l-en>4. Your turn to calculate</l-en></a></li><li><a href="#ex5"><l-fr>5. Le hasard suffit-il?</l-fr><l-en>5. Is chance enough?</l-en></a></li><li><a href="#ex6"><l-fr>6. Les étapes du test</l-fr><l-en>6. The steps of the test</l-en></a></li><li><a href="#ex7"><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></a></li><li><a href="#ex8"><l-fr>8. Associe le mot et son sens</l-fr><l-en>8. Match the word and its meaning</l-en></a></li><li><a href="#ex9"><l-fr>9. Avec tes mots</l-fr><l-en>9. In your own words</l-en></a></li><li><a href="#fin">Questions</a></li></ul>
+
+<section class="notes" id="ex1">
+  <h2><l-fr>1. Tire des récoltes au hasard</l-fr><l-en>1. Draw harvests at random</l-en></h2>
+  <p><l-fr>Choisis le nombre de pois d’une récolte, puis tire cent récoltes d’un coup. Fais-le pour les quatre tailles, l’une après l’autre. Où sont les plus grands écarts?</l-fr><l-en>Choose the number of peas in a harvest, then draw a hundred harvests at once. Do it for the four sizes, one after another. Where are the largest gaps?</l-en></p>
+  <div class="perso" data-exercice="0"></div>
+</section>
+<section class="notes" id="ex2">
+  <h2><l-fr>2. Franchis la limite</l-fr><l-en>2. Cross the limit</l-en></h2>
+  <p><l-fr>Règle la part des jaunes et le nombre de pois comptés, et regarde χ<sup>2</sup>. Garde ensuite la même part, et compte de plus en plus de pois. Quand la limite est-elle franchie?</l-fr><l-en>Set the share of yellow peas and the number of peas counted, and watch χ<sup>2</sup>. Then keep the same share, and count more and more peas. When is the limit crossed?</l-en></p>
+  <div class="perso" data-exercice="1"></div>
+</section>
+<section class="notes" id="ex3">
+  <h2><l-fr>3. Quel croisement se cache dans ce sac?</l-fr><l-en>3. Which cross is hiding in this bag?</l-en></h2>
+  <p><l-fr>Quatre sacs de pois viennent de quatre croisements différents. Prends des pois par poignées de vingt. Quand une seule règle tient encore, décide. Combien de pois t’a-t-il fallu?</l-fr><l-en>Four bags of peas come from four different crosses. Take peas by handfuls of twenty. When only one rule still holds, decide. How many peas did it take?</l-en></p>
+  <div class="perso" data-exercice="2"></div>
+</section>
+<section class="notes" id="ex4">
+  <h2><l-fr>4. À toi de calculer</l-fr><l-en>4. Your turn to calculate</l-en></h2>
+  <div class="calcul" data-exercice="3"></div>
+</section>
+<section class="notes" id="ex5">
+  <h2><l-fr>5. Le hasard suffit-il?</l-fr><l-en>5. Is chance enough?</l-en></h2>
+  <div class="trier" data-exercice="4"></div>
+</section>
+<section class="notes" id="ex6">
+  <h2><l-fr>6. Les étapes du test</l-fr><l-en>6. The steps of the test</l-en></h2>
+  <div class="ordre" data-exercice="5"></div>
+</section>
+<section class="notes" id="ex7">
+  <h2><l-fr>7. Vrai ou faux?</l-fr><l-en>7. True or false?</l-en></h2>
+  <div class="vraifaux" data-exercice="6"></div>
+</section>
+<section class="notes" id="ex8">
+  <h2><l-fr>8. Associe le mot et son sens</l-fr><l-en>8. Match the word and its meaning</l-en></h2>
+  <div class="associer" data-exercice="7"></div>
+</section>
+<section class="notes" id="ex9">
+  <h2><l-fr>9. Avec tes mots</l-fr><l-en>9. In your own words</l-en></h2>
+  <div class="ecrit" data-exercice="8"></div>
+</section>
+<section class="notes" id="fin">
+  <h2><l-fr>Questions sur toute la leçon</l-fr><l-en>Questions on the whole lesson</l-en></h2>
+  <div id="quiz" class="quiz"></div>
+  <p id="score" class="score" role="status"></p>
+</section>
+<p class="suivant"><a href="#loin"><l-fr>Aller plus loin</l-fr><l-en>Go further</l-en></a></p>
+</div>
+
+<div class="groupe" id="loin" data-closed>
+<ul class="dans"><li><a href="#beaux"><l-fr>Des résultats trop beaux?</l-fr><l-en>Results too good?</l-en></a></li><li><a href="#naissances"><l-fr>Garçons et filles, un petit écart bien réel</l-fr><l-en>Boys and girls, a small but real gap</l-en></a></li><li><a href="#quinze"><l-fr>Quinze personnes comptent le même épi</l-fr><l-en>Fifteen people count the same ear</l-en></a></li></ul>
+
+<section class="notes" id="beaux">
+  <h2><l-fr>Des résultats trop beaux?</l-fr><l-en>Results too good?</l-en></h2>
+  <div class="fr"><p>En 1936, le statisticien Ronald Fisher refait les calculs de Mendel. Les nombres tombent si souvent près de la prévision que cela lui paraît louche. Il se demande si un assistant, qui savait trop bien ce que Mendel attendait, n’a pas arrangé des comptes.</p><p>En 1986, un autre chercheur additionne 84 khi carrés de Mendel. Quand seul le hasard agit, chacun vaut en moyenne 1 : on attend donc environ 84. Il trouve 49.</p><p>En 2019, une équipe qui étudie le pois remarque un oubli. Ces calculs laissaient de côté des plants extrêmes que Mendel avait pourtant publiés. L’un d’eux portait 32 pois jaunes et un seul vert. Avec eux, la somme redevient normale.</p><p>Un khi carré trop petit pose donc aussi une question.</p></div>
+  <div class="en"><p>In 1936, the statistician Ronald Fisher redid Mendel’s calculations. The numbers fell so often near the prediction that it seemed suspicious to him. He wondered whether an assistant, who knew too well what Mendel expected, had adjusted some of the counts.</p><p>In 1986, another researcher added up 84 of Mendel’s chi-squares. When only chance is at work, each one is 1 on average: so we expect about 84. He found 49.</p><p>In 2019, a team that studies peas noticed something missing. These calculations left out some extreme plants that Mendel had in fact published. One of them carried 32 yellow peas and a single green one. With them, the sum becomes normal again.</p><p>So a chi-square that is too small raises a question as well.</p></div>
+</section>
+<section class="notes" id="naissances">
+  <h2><l-fr>Garçons et filles, un petit écart bien réel</l-fr><l-en>Boys and girls, a small but real gap</l-en></h2>
+  <div class="fr"><p>Un spermatozoïde sur deux porte un X, et un sur deux porte un Y. On prévoit donc autant de filles que de garçons.</p><p>En 2022, 351 679 bébés sont nés au Canada : 51,4 % de garçons et 48,6 % de filles. Sur 1000 naissances, un tel écart passerait inaperçu : χ<sup>2</sup> vaudrait 0,78. Sur toutes les naissances de l’année, il vaut environ 276. Le hasard ne suffit pas.</p><p>Le même écart existe presque partout : en moyenne, il naît 105 garçons pour 100 filles. D’après une étude de 2015, il y a pourtant autant de garçons que de filles à la fécondation. La différence apparaît plus tard, parce qu’un peu plus d’embryons et de fœtus filles sont perdus pendant la grossesse.</p></div>
+  <div class="en"><p>One sperm in two carries an X, and one in two carries a Y. So we expect as many girls as boys.</p><p>In 2022, 351,679 babies were born in Canada: 51.4% boys and 48.6% girls. With 1,000 births, such a gap would go unnoticed: χ<sup>2</sup> would be 0.78. With all the births of the year, it is about 276. Chance is not enough.</p><p>The same gap exists almost everywhere: on average, 105 boys are born for every 100 girls. Yet according to a 2015 study, there are as many boys as girls at fertilization. The difference appears later, because slightly more female embryos and fetuses are lost during pregnancy.</p></div>
+</section>
+<section class="notes" id="quinze">
+  <h2><l-fr>Quinze personnes comptent le même épi</l-fr><l-en>Fifteen people count the same ear</l-en></h2>
+  <div class="fr"><p>En 1911, Raymond Pearl veut savoir si la personne qui compte change le résultat. Il fait trier les 422 grains d’un même épi de maïs par quinze personnes, dont plusieurs biologistes, un professeur de philosophie et un fermier.</p><p>La règle 9 : 3 : 3 : 1 prévoit 237 grains jaunes et lisses. Les quinze personnes en trouvent de 227 à 249. Certains grains sont entre deux sortes, et chacun les classe à sa façon.</p><p>Pour quatorze personnes, χ<sup>2</sup> reste sous 7,81. Pour la quinzième, il vaut environ 10,6 : avec les mêmes grains, elle aurait douté de la règle.</p><p>Si ta classe compte des grains, faites trier le même épi par deux équipes, puis comparez vos nombres.</p></div>
+  <div class="en"><p>In 1911, Raymond Pearl wanted to know whether the person who counts changes the result. He had the 422 kernels of a single ear of corn sorted by fifteen people, including several biologists, a philosophy professor and a farmer.</p><p>The 9 : 3 : 3 : 1 rule predicts 237 yellow smooth kernels. The fifteen people found from 227 to 249. Some kernels are between two kinds, and each person sorts them in their own way.</p><p>For fourteen people, χ<sup>2</sup> stays below 7.81. For the fifteenth, it is about 10.6: with the same kernels, that person would have doubted the rule.</p><p>If your class counts kernels, have two teams sort the same ear, then compare your numbers.</p></div>
+</section>
+<section class="notes" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources"><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5068836"><l-fr>Mendel (1866), Expériences sur les hybrides de plantes, traduction de 2016 (en anglais)</l-fr><l-en>Mendel (1866), Experiments on Plant Hybrids, 2016 translation</l-en></a></li><li><a href="https://cs.brown.edu/people/rblumber/MendelWeb/Mendel.html"><l-fr>Mendel, le même article sur MendelWeb (en anglais)</l-fr><l-en>Mendel, the same article on MendelWeb</l-en></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2219470"><l-fr>Fairbanks et Schaalje (2007), 5204 plants de pois comptés (en anglais)</l-fr><l-en>Fairbanks and Schaalje (2007), 5,204 pea plants counted</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Chi-squared_test"><l-fr>Wikipédia, le test du khi carré (en anglais)</l-fr><l-en>Wikipedia, the chi-squared test</l-en></a></li><li><a href="https://itl.nist.gov/div898/handbook/eda/section3/eda3674.htm"><l-fr>NIST, la table des limites du khi carré (en anglais)</l-fr><l-en>NIST, the table of chi-square limits</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Genetic_linkage"><l-fr>Wikipédia, les gènes liés et les pois de senteur de 1905 (en anglais)</l-fr><l-en>Wikipedia, genetic linkage and the sweet peas of 1905</l-en></a></li><li><a href="https://link.springer.com/article/10.1007/BF01778348"><l-fr>Castle et Little (1910), les souris jaunes, article résumé (en anglais)</l-fr><l-en>Castle and Little (1910), the yellow mice, article review</l-en></a></li><li><a href="https://en.wikipedia.org/wiki/Lethal_allele"><l-fr>Wikipédia, l’allèle létal et les souris de Cuénot (en anglais)</l-fr><l-en>Wikipedia, the lethal allele and Cuénot’s mice</l-en></a></li><li><a href="https://arxiv.org/pdf/1104.2975"><l-fr>Fisher et Mendel, l’histoire de la controverse (en anglais)</l-fr><l-en>Fisher and Mendel, the history of the controversy</l-en></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6823958"><l-fr>Ellis et coll. (2019), les croisements de Mendel recalculés (en anglais)</l-fr><l-en>Ellis et al. (2019), Mendel’s crosses recalculated</l-en></a></li><li><a href="https://www.statcan.gc.ca/o1/en/node/4565"><l-fr>Statistique Canada, les naissances de 2022 (en anglais)</l-fr><l-en>Statistics Canada, births in 2022</l-en></a></li><li><a href="https://ourworldindata.org/grapher/sex-ratio-at-birth"><l-fr>Our World in Data, garçons et filles à la naissance (en anglais)</l-fr><l-en>Our World in Data, sex ratio at birth</l-en></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4413259"><l-fr>Orzack et coll. (2015), de la fécondation à la naissance (en anglais)</l-fr><l-en>Orzack et al. (2015), from conception to birth</l-en></a></li><li><a href="https://www.journals.uchicago.edu/doi/reader/10.2307/1536152"><l-fr>Pearl (1911), quinze personnes et quatre épis de maïs (en anglais)</l-fr><l-en>Pearl (1911), fifteen people and four ears of corn</l-en></a></li><li><a href="https://search.r-project.org/CRAN/refmans/agridat/html/pearl.kernels.html"><l-fr>Pearl (1911), description des données (en anglais)</l-fr><l-en>Pearl (1911), description of the data</l-en></a></li></ul>
+  
+</section>
+</div>
+
+<p class="codes small"><l-fr>Programme-cadre SBI3U : D2.3, D2.4</l-fr><l-en>SBI3U curriculum (codes of the French document): D2.3, D2.4</l-en></p>
+<nav class="pager" aria-label="Leçon précédente et leçon suivante" data-en="Previous and next lesson">
+<a rel="prev" href="maladies.html"><b><l-fr>Leçon précédente</l-fr><l-en>Previous lesson</l-en></b> <l-fr>Quand un gène est changé</l-fr><l-en>When a gene is changed</l-en></a>
+</nav>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biologie, 11<sup>e</sup> année</p>
+<p><a href="../index.html">Mes cours</a> <a href="../ics3u/index.html">ICS3U</a> <a href="../asm2o/index.html">ASM2O</a> <a href="../sbi4u/index.html">SBI4U</a> <a href="../sch4u/index.html">SCH4U</a> <a href="../sch3u/index.html">SCH3U</a> <a href="../sph4u/index.html">SPH4U</a> <a href="../sph3u/index.html">SPH3U</a> <a href="../carnet/index.html">Carnet de notes (enseignant)</a></p>
+</div></footer>
+<template id="other" lang="en" data-to="../en/sbi3u/khicarre.html" data-title="Is it only chance? | SBI3U">
+<a class="skip" data-to="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<p class="name"><a data-to="../index.html">My courses</a> <a class="in" data-to="index.html">SBI3U</a></p>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" aria-label="Course menu" popover>
+<a data-to="index.html">Lessons</a>
+<a data-to="index.html#B">Diversity</a>
+<a data-to="index.html#D">Genetics</a>
+<a data-to="../notes.html">My marks</a>
+</nav>
+<a class="seek" data-to="index.html#chercher" title="Find an animation" aria-label="Find an animation" data-example="mitosis, heart, evolution"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></svg></a>
+<a class="lang" data-to="../../sbi3u/khicarre.html" lang="fr" title="Lire cette page en français">Français</a>
+</div></header>
+<footer class="foot"><div class="wrap">
+<p>SBI3U, Biology, Grade 11</p>
+<p><a data-to="../index.html">My courses</a> <a data-to="../ics3u/index.html">ICS3U</a> <a data-to="../asm2o/index.html">ASM2O</a> <a data-to="../sbi4u/index.html">SBI4U</a> <a data-to="../sch4u/index.html">SCH4U</a> <a data-to="../sch3u/index.html">SCH3U</a> <a data-to="../sph4u/index.html">SPH4U</a> <a data-to="../sph3u/index.html">SPH3U</a> <a data-to="../../carnet/index.html">Gradebook (teacher)</a></p>
+</div></footer>
+</template>
+</body>
+</html>
